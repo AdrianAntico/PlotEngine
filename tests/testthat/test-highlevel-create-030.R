@@ -3,7 +3,7 @@ test_that("data-to-chart core consumes the agreed owner preparation boundary", {
   before<-data.table::copy(dt)
   ds<-vi_data_settings(mode="aggregate",by=c("week","region"),
     statistics=list(orders=list(column="orders",method="sum")),missing="reject")
-  chart<-VisualizationIntelligence:::.vi_create_chart(dt,"week","orders",type="line",group="region",data_settings=ds,
+  chart<-PlotEngine:::.vi_create_chart(dt,"week","orders",type="line",group="region",data_settings=ds,
     metadata=list(source=list(id="literal-planning-example"),units=list(list(ref=vi_ref("orders"),unit="count"))))
   expect_identical(dt,before)
   expect_equal(chart$prepared$data$orders,c(60,65))
@@ -15,7 +15,7 @@ test_that("data-to-chart core consumes the agreed owner preparation boundary", {
 test_that("simple and mixed charts retain mapping and unit admission", {
   dt<-data.table::data.table(period=c("Q1","Q2"),revenue=c(100000,115000),rate=c(.18,.22))
   meta<-list(units=list(list(ref=vi_ref("revenue"),unit="USD"),list(ref=vi_ref("rate"),unit="ratio")))
-  make<-VisualizationIntelligence:::.vi_create_chart
+  make<-PlotEngine:::.vi_create_chart
   simple<-make(dt,"period","revenue")
   expect_equal(vi_plot_option(simple)$series[[1]]$type,"bar")
   mixed<-make(dt,"period",c("revenue","rate"),type=c("bar","line"),y_axis=c(0L,1L),metadata=meta)
@@ -31,7 +31,7 @@ test_that("simple and mixed charts retain mapping and unit admission", {
 
 test_that("retain does not silently aggregate duplicate x or discard metadata", {
   dt<-data.table::data.table(x=c(1,1,2),y=c(2,3,4))
-  make<-VisualizationIntelligence:::.vi_create_chart
+  make<-PlotEngine:::.vi_create_chart
   scatter<-make(dt,"x","y",type="scatter")
   expect_identical(scatter$prepared$data$y,dt$y)
   meta<-list(source=list(id="literal-witness"),custom_scientific_note="Retain this witness")
@@ -50,7 +50,7 @@ test_that("retain does not silently aggregate duplicate x or discard metadata", 
 test_that("whole axis containers and complete domains validate before extraction", {
   dt<-data.table::data.table(x=c("A","B"),a=c(1,2),b=c(3,4))
   meta<-list(units=lapply(c("a","b"),function(n)list(ref=vi_ref(n),unit="count")))
-  make<-VisualizationIntelligence:::.vi_create_chart
+  make<-PlotEngine:::.vi_create_chart
   for(bad in list(matrix(c(0L,1L),1,2),structure(c(0L,1L),class="index_class"),c(a=0L,b=1L)))
     expect_error(make(dt,"x",c("a","b"),y_axis=bad,metadata=meta),class="vi_parameter_error")
   for(bad in list(c(0,1.5),c(0,Inf),c(0,-1),c(0,2)))
@@ -63,7 +63,7 @@ test_that("supplied interval metadata is preserved and cannot be silently omitte
     uncertainty=list(list(id="prediction",target=vi_ref("estimate"),lower=vi_ref("lower"),upper=vi_ref("upper"),kind="prediction",level=.8)),
     source=list(id="supplied-model-witness"),currentness="stale")
   prepared<-vi_prepare_data(dt,meta);before<-serialize(prepared,NULL)
-  make<-VisualizationIntelligence:::.vi_create_chart
+  make<-PlotEngine:::.vi_create_chart
   chart<-make(prepared,"x","estimate",type="line",intervals=list(vi_interval("estimate","prediction",connect=TRUE)))
   expect_identical(chart$prepared$metadata,prepared$metadata)
   expect_identical(chart$prepared$data,prepared$data)
@@ -77,7 +77,7 @@ test_that("supplied interval metadata is preserved and cannot be silently omitte
 })
 
 test_that("components and aggregation output names retain explicit semantics", {
-  make<-VisualizationIntelligence:::.vi_create_chart
+  make<-PlotEngine:::.vi_create_chart
   dt<-data.table::data.table(category=c("A","A","B"),region=c("N","N","S"),amount=c(2,3,4))
   ds<-vi_data_settings(mode="aggregate",by="category",statistics=list(total=list(column="amount",method="sum")),missing="reject")
   chart<-make(dt,"category","total",data_settings=ds,

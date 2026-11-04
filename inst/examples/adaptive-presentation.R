@@ -2,7 +2,7 @@
 # The series below are supplied display fixtures, not fitted results.
 # Close loadings, a quiet sigma window, long stage names, and a declared USD
 # unit show the default reading. The axis pad on sigma is visual.
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 adaptive_close <- data.frame(
   item = c("x2 strong", "x2 mild", "x3 strong", "x3 mild"),

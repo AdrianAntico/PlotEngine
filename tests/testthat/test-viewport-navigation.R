@@ -26,7 +26,7 @@ test_that("semantic export preserves native and quiet choices",{
 
 test_that("different supplied cardinalities do not reuse stale width queries",{
  d<-rbind(data.frame(t=0,id=as.character(1:60),x=1:60,y=as.numeric((1:60)%%17)),data.frame(t=1,id=as.character(1:120),x=1:120,y=as.numeric((1:120)%%17)))
- chart<-Lines(d,"x","y");f<-vi_prepare_frames(d,"t","id");build<-VisualizationIntelligence:::.vi_evolution_spec
+ chart<-Lines(d,"x","y");f<-vi_prepare_frames(d,"t","id");build<-PlotEngine:::.vi_evolution_spec
  args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
  a<-do.call(build,c(args,list(reuse=TRUE)));b<-do.call(build,c(args,list(reuse=FALSE)))
  expect_identical(a$frames,b$frames);expect_identical(a$compilation,"per-frame")

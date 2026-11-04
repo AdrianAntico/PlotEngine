@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_ten_dimension_mobile_uses_native_vertical_axes_without_data_changes(tmp_path):
  d=pl.DataFrame({f'Long dimension {i}':[float(j)*10**i for j in range(12)] for i in range(10)})

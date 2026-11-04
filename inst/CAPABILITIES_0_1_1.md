@@ -1,7 +1,7 @@
-# VisualizationIntelligence 0.1.1: prepared chart capabilities
+# PlotEngine 0.1.1: prepared chart capabilities
 
 The public API takes copied, validated `vi_prepared_data` envelopes. Scientific
-packages supply results. VisualizationIntelligence draws them; it does not fit
+packages supply results. PlotEngine draws them; it does not fit
 models, calculate intervals, bin samples or infer source authority.
 
 | Public route | Supplied data | Implemented scope and limits |
@@ -18,7 +18,7 @@ models, calculate intervals, bin samples or infer source authority.
 ## Ordinary composition without JavaScript
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 data <- vi_prepare_data(data.frame(category=c("A","B"),first=c(6,-3),second=c(-2,4)),
   metadata=list(units=lapply(c("first","second"),function(n)
     list(ref=vi_ref(n),unit="USD")),source=list(id="supplied-example"),currentness="unknown"))
@@ -33,7 +33,7 @@ saveRDS(panels,"supplied-panels.rds")
 Run the complete installed examples:
 
 ```r
-source(system.file("examples","capabilities-0.1.1.R",package="VisualizationIntelligence"))
+source(system.file("examples","capabilities-0.1.1.R",package="PlotEngine"))
 examples$histogram
 examples$band
 small_multiples

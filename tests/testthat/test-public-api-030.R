@@ -162,7 +162,7 @@ test_that("default discovery preserves historical IDs and explicitly appends imp
   # New analytical capabilities may be appended; ordinary API arguments are not new plot types.
   expect_setequal(setdiff(current_ids,historical_ids),c("analytical.ternary","analytical.effect_intervals","analytical.event_time","analytical.phase_space","analytical.joint_geometry","analytical.surface_sections","experience.inquiry","experience.network","experience.probability","experience.forecast","experience.mathematical","experience.decision","experience.ranking","experience.measurement","experience.structural","experience.survey","experience.financial","scientific.data_only_option","workflow.editable_archive"))
   expect_identical(current$parameter_management$selected_design,"C_REFINED_WITH_B_TYPED_CORE")
-  expect_true(all(vapply(current$parameter_management$public_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
+  expect_true(all(vapply(current$parameter_management$public_exports,exists,logical(1),envir=asNamespace("PlotEngine"),inherits=FALSE)))
   expect_identical(attr(vi_capabilities(),"catalog_version"),"0.3.0")
 })
 

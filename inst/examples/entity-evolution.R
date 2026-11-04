@@ -1,5 +1,5 @@
 # Rscript entity-evolution.R NEW_EXPORT_DIRECTORY
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 registry<-data.table(time=c(0,3,6,9))
 observations<-data.table(time=rep(c(0,3,9),each=6),
  entity=rep(rep(c("Model","Review"),each=3),3),

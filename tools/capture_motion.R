@@ -2,7 +2,7 @@
 # Install this source tree first. Headless Chrome must keep the GPU.
 local({
   suppressPackageStartupMessages({
-    library(VisualizationIntelligence)
+    library(PlotEngine)
     library(htmltools)
     library(htmlwidgets)
     library(data.table)

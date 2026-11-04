@@ -2,7 +2,7 @@
 # Run after the package on .libPaths includes this source tree.
 local({
   suppressPackageStartupMessages({
-    library(VisualizationIntelligence)
+    library(PlotEngine)
     library(htmlwidgets)
     library(htmltools)
     library(data.table)
@@ -67,7 +67,7 @@ local({
     transition = FALSE, style = list(route = "orthogonal")
   ), width = 960, height = 560), "1000,640")
 
-  fixtures <- system.file("examples", "transition-system", package = "VisualizationIntelligence")
+  fixtures <- system.file("examples", "transition-system", package = "PlotEngine")
   states <- fread(file.path(fixtures, "states.csv"))
   transitions <- fread(file.path(fixtures, "transitions.csv"))
   holding <- fread(file.path(fixtures, "holding.csv"))

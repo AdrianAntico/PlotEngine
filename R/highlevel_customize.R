@@ -61,11 +61,11 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     return(do.call(vi_update,c(list(proxy=chart),mget(fields,envir=environment(),inherits=FALSE))))
   }
-  if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout"))) {
+  if(inherits(chart,c("plotengine","vi_board","vi_tabs","vi_sections","vi_chart_layout"))) {
     fields<-intersect(provided,setdiff(names(formals(vi_customize)),"chart"))
     values<-mget(fields,envir=environment(),inherits=FALSE)
     fn<-function(x)do.call(vi_customize,c(list(chart=x),values))
-    if(inherits(chart,"visualizationintelligence"))return(.vi_widget_transform(chart,fn))
+    if(inherits(chart,"plotengine"))return(.vi_widget_transform(chart,fn))
     if(inherits(chart,"vi_chart_layout")){chart$plots<-lapply(chart$plots,fn);return(chart)}
     if(inherits(chart,"vi_tabs")){chart$widgets<-lapply(chart$widgets,function(w)do.call(vi_customize,c(list(chart=w),values)));return(chart)}
     return(.vi_display_map(chart,function(w)do.call(vi_customize,c(list(chart=w),values))))

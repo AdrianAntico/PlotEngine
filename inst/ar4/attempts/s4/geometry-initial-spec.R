@@ -1,7 +1,7 @@
-list(contract = "visualizationintelligence.spec", version = "1.0", 
+list(contract = "plotengine.spec", version = "1.0", 
     family = "board", data = NULL, mapping = list(), args = list(
         columns = 2), layers = list(), style = list(), native = list(), 
-    children = list(list(contract = "visualizationintelligence.spec", 
+    children = list(list(contract = "plotengine.spec", 
         version = "1.0", family = "vi_points_3d", data = "points", 
         mapping = list(x = "x", y = "y", z = "z", id = "id"), 
         args = list(title = "Supplied simulated 3D points"), 
@@ -9,7 +9,7 @@ list(contract = "visualizationintelligence.spec", version = "1.0",
         interactions = list(), frames = list(data_ref = "points", 
             time = "time", keys = "id", scenario = "scenario", 
             playback_group = "synthetic-geometry"), design = "scientific"), 
-        list(contract = "visualizationintelligence.spec", version = "1.0", 
+        list(contract = "plotengine.spec", version = "1.0", 
             family = "vi_scatter", data = "points", mapping = list(
                 x = "x", y = "y", group = "id"), args = list(
                 title = "Supplied simulated 2D position"), layers = list(), 

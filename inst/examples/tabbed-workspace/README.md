@@ -2,7 +2,7 @@
 
 Layout integration `41e5ea0`; composed-player sizing correction `2387b4aeb75d3aecc939aa7d3d8ce33beefc068d`.
 
-Run `source(system.file("examples/tabbed-workspace.R",package="VisualizationIntelligence"))` or pass a new export directory to Rscript. Existing `vi_board()` and `vi_sections()` displays can be tab entries. No new layout/data model is introduced. Composed entries default to auto height; explicit fixed-height entries scroll. Ordinary direct-widget tabs keep their default height. Shared `link_mode="selection"` maps supplied identities across all children while native positional actions stay local.
+Run `source(system.file("examples/tabbed-workspace.R",package="PlotEngine"))` or pass a new export directory to Rscript. Existing `vi_board()` and `vi_sections()` displays can be tab entries. No new layout/data model is introduced. Composed entries default to auto height; explicit fixed-height entries scroll. Ordinary direct-widget tabs keep their default height. Shared `link_mode="selection"` maps supplied identities across all children while native positional actions stay local.
 
 Ten actual Chromium checks cover four existing players, physical selection into hidden report peers, explicit empty frames/latent selection, returning rows, keyboard tab reveal, report collapse, mobile board flow, inner control/canvas bounds, unchanged instance/frame state and restoring original height/priority when controls are removed. Eighteen new installed composition expectations plus existing composition/keyboard/link suites pass. Screenshots show actual mobile and report layouts.
 

@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.spec",
+  "contract": "plotengine.spec",
   "version": "1.0",
   "family": "board",
   "data": {},
@@ -17,7 +17,7 @@
   "native": [],
   "children": [
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {
@@ -37,7 +37,7 @@
       "data": "curves"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {
@@ -59,7 +59,7 @@
       "interactions": []
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {

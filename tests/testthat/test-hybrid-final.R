@@ -31,6 +31,6 @@ test_that("supplied frame charts retain exact values and identity", {
 test_that("vectorized winner paths match the scalar authority exactly", {
  keys<-c("xAxis", "xAxis[0]", "xAxis[1]", "xAxis[0].name", "xAxis.name", "series[0].label.color", "series[1].label", "other")
  for(p in c("",keys,"series","series[0]","xAxis[0].name"))
-  expect_identical(VisualizationIntelligence:::.vi_cfg_keys_match(keys,p),
-    unname(vapply(keys,VisualizationIntelligence:::.vi_cfg_key_matches,logical(1),path=p)))
+  expect_identical(PlotEngine:::.vi_cfg_keys_match(keys,p),
+    unname(vapply(keys,PlotEngine:::.vi_cfg_key_matches,logical(1),path=p)))
 })

@@ -41,7 +41,7 @@ test_that('supplied color and size stay display scales and native bounds win', {
  expect_true(o$grid$bottom >= 112)
  expect_identical(lapply(p$prepared$data, serialize, NULL), before)
  native <- Points(data = d, x = 'x', y = 'y', color_by = 'score', native = list(visualMap = list(id = 'vi-color', min = -50, max = 500)), theme = 'studio')
- vm <- VisualizationIntelligence:::.vi_config_components(vi_plot_option(native)$visualMap)[[1]]
+ vm <- PlotEngine:::.vi_config_components(vi_plot_option(native)$visualMap)[[1]]
  expect_identical(vm$id, 'vi-color')
  expect_equal(vm$min, -50)
  expect_equal(vm$max, 500)

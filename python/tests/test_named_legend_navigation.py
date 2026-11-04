@@ -1,4 +1,4 @@
-import visualization_intelligence as vi
+import plotengine as vi
 import polars as pl
 import pytest
 

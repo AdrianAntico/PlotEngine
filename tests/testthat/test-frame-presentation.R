@@ -4,12 +4,12 @@ test_that("presentation edits retain the original frame wire and bound memory", 
  original<-serialize(w,NULL);wire<-w$jsHooks$render[[2]]$data$wire
  out<-vi_customize(w,title="Published",font_family="Georgia",y_formatter="{value} kg")
  expect_identical(out$jsHooks$render[[2]]$data$wire,wire)
- hook<-out$jsHooks$render[[3]];expect_identical(hook$code,VisualizationIntelligence:::.vi_style_hook)
+ hook<-out$jsHooks$render[[3]];expect_identical(hook$code,PlotEngine:::.vi_style_hook)
  ops<-attr(hook,"vi_style_ops");expect_true(length(ops)>0)
- f<-VisualizationIntelligence:::.vi_wire_read(wire)$spec$frames[[4]]$widget$option
- styled<-VisualizationIntelligence:::.vi_style_apply_r(f,ops)
+ f<-PlotEngine:::.vi_wire_read(wire)$spec$frames[[4]]$widget$option
+ styled<-PlotEngine:::.vi_style_apply_r(f,ops)
  expect_identical(styled$dataset,f$dataset);expect_identical(styled$title$text,"Published")
- expect_identical(VisualizationIntelligence:::.vi_config_components(styled$yAxis)[[1]]$axisLabel$formatter,"{value} kg")
+ expect_identical(PlotEngine:::.vi_config_components(styled$yAxis)[[1]]$axisLabel$formatter,"{value} kg")
  for(i in 1:5)out<-vi_customize(out,title=paste("Edit",i))
  expect_length(out$jsHooks$render,3);expect_identical(out$jsHooks$render[[2]]$data$wire,wire)
  expect_identical(serialize(w,NULL),original)
@@ -19,7 +19,7 @@ test_that("presentation edits retain the original frame wire and bound memory", 
  expect_identical(reopened$x$option$backgroundColor,"#fef3c7")
 })
 test_that("style overlays refuse analytical and structural edits", {
- delta<-VisualizationIntelligence:::.vi_style_delta
+ delta<-PlotEngine:::.vi_style_delta
  expect_null(delta(list(dataset=list(source=list(x=1))),list(dataset=list(source=list(x=2)))))
  expect_null(delta(list(series=list(list(type="line",data=1))),list(series=list(list(type="bar",data=1)))))
  expect_null(delta(list(series=list(list(type="line",data=1))),list(series=list(list(type="line",data=2)))))
@@ -31,17 +31,17 @@ test_that("acknowledged live collection style messages contain no frame observat
  f<-vi_prepare_frames(d,"t","id");c<-Bars(vi_frame_data(f,1),"id","y")
  s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("plot",s,c);vi_bind_frames(p,f)
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
+ PlotEngine:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
  source<-p$frame_source;collection<-p$frame_collection
  vi_customize(p,title="Live edits",y_formatter="{value} kg")
- packet<-VisualizationIntelligence:::.vi_wire_read(s$wire)
+ packet<-PlotEngine:::.vi_wire_read(s$wire)
  expect_identical(packet$op,"frame_style");expect_identical(packet$collection,collection)
  expect_null(packet$spec);expect_null(packet$widget);expect_true(nchar(s$wire)<6000)
  expect_identical(p$frame_source,source);expect_identical(p$frame_collection,collection)
  expect_identical(vi_plot_option(p$chart)$title$text,"Live edits")
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=collection,key=p$frame_keys[[1]])))
+ PlotEngine:::.vi_accept_ack(p,list(status="refused",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=collection,key=p$frame_keys[[1]])))
  expect_null(p$frame_style_pending_sequence);expect_identical(p$frame_template,c)
- vi_customize(p,title="Recovered edit");expect_identical(VisualizationIntelligence:::.vi_wire_read(s$wire)$op,"frame_style")
+ vi_customize(p,title="Recovered edit");expect_identical(PlotEngine:::.vi_wire_read(s$wire)$op,"frame_style")
 })
 
 test_that("ordinary one-call constructors accept accessible supplied descriptions", {
@@ -72,7 +72,7 @@ test_that("widget hooks keep compact design edits when later events require full
  expect_identical(dark$jsHooks$render[[2]]$data$wire,w$jsHooks$render[[2]]$data$wire)
  expect_length(dark$jsHooks$render,3)
  out<-vi_customize(dark,on_hover=htmlwidgets::JS("function(p){window.hover=p.value;}"))
- message<-VisualizationIntelligence:::.vi_wire_read(out$jsHooks$render[[2]]$data$wire)
+ message<-PlotEngine:::.vi_wire_read(out$jsHooks$render[[2]]$data$wire)
  for(f in message$spec$frames)if(!is.null(f$widget)) {
   expect_identical(f$widget$controls$theme,"vi-dark")
   expect_identical(f$widget$option$backgroundColor,"#0f172a")
@@ -84,11 +84,11 @@ test_that("responsive defaults contain axis names and retain explicit native lay
  d<-data.frame(x=c("a","b"),y=c(1,2))
  c<-vi_plot_option(Bars(d,"x","y",y_formatter="{value} very long units"))
  expect_false(c$grid$containLabel);expect_identical(c$grid$outerBoundsContain,"all")
- expect_true(all(vapply(c$media,function(m){g<-VisualizationIntelligence:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$outerBoundsContain,"all")&&!g$containLabel},logical(1))))
+ expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$outerBoundsContain,"all")&&!g$containLabel},logical(1))))
  explicit<-list(grid=list(left=91,containLabel=TRUE,outerBoundsMode="none"))
  c<-vi_plot_option(Bars(d,"x","y",native=explicit))
  expect_true(c$grid$containLabel);expect_identical(c$grid$outerBoundsMode,"none")
- expect_true(all(vapply(c$media,function(m){g<-VisualizationIntelligence:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$left,91)&&isTRUE(g$containLabel)&&identical(g$outerBoundsMode,"none")},logical(1))))
+ expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$left,91)&&isTRUE(g$containLabel)&&identical(g$outerBoundsMode,"none")},logical(1))))
  designed<-vi_plot_option(vi_design_apply(Bars(d,"x","y"),vi_design(mode="dark")))
  expect_identical(designed$grid$outerBoundsContain,"all");expect_false(designed$grid$containLabel)
  expect_equal(designed$media[[2]]$option$grid$left,4)
@@ -100,7 +100,7 @@ test_that("registered designs follow changing supplied groups and empty frames",
  r<-vi_design_register(vi_design_registry(),"review",list(mode="dark"))
  chart<-vi_design_apply(vi_line(vi_frame_data(f,1),"x","y",group="series"),"review",r)
  before<-serialize(f,NULL);w<-vi_evolution(chart,f)
- spec<-VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[2]]$data$wire)$spec
+ spec<-PlotEngine:::.vi_wire_read(w$jsHooks$render[[2]]$data$wire)$spec
  second<-spec$frames[[2]]$widget$option;empty<-spec$frames[[3]]$widget$option
  expect_identical(vapply(second$series,`[[`,"","name"),c("C","D","E"))
  expect_identical(vapply(second$series,function(s)s$data[[1]][[2]],numeric(1)),c(3,4,5))
@@ -117,7 +117,7 @@ test_that("live replacement data refreshes generated group styles through the sa
  proxy<-vi_proxy("plot",session,chart)
  supplied<-data.frame(x=c(0,1,2),y=c(3,4,5),series=c("C","D","E"))
  vi_update(proxy,data=supplied)
- msg<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ msg<-PlotEngine:::.vi_wire_read(session$wire)
  expect_identical(vapply(msg$widget$option$series,`[[`,"","name"),c("C","D","E"))
  expect_identical(msg$widget$option$backgroundColor,"#0f172a")
  expect_identical(msg$widget$controls$theme,"vi-dark")
@@ -134,7 +134,7 @@ test_that("merged title wrapping distinguishes semantic defaults from authored n
 })
 
 test_that("responsive presentation changes remain compact without admitting media data or queries", {
- delta<-VisualizationIntelligence:::.vi_style_delta
+ delta<-PlotEngine:::.vi_style_delta
  a<-list(media=list(list(query=list(maxWidth=420),option=list(grid=list(top=80)))))
  b<-a;b$media[[1]]$option$grid$top<-100
  expect_length(delta(a,b),1)
@@ -144,7 +144,7 @@ test_that("responsive presentation changes remain compact without admitting medi
  f<-vi_prepare_frames(d,"t","id");chart<-Bars(vi_frame_data(f,1),"id","y")
  s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("plot",s,chart);vi_bind_frames(p,f)
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
+ PlotEngine:::.vi_accept_ack(p,list(status="applied",revision=1L,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id=p$frame_collection,key=p$frame_keys[[1]])))
  vi_design_apply(p,vi_design(mode="dark",colors="#38bdf8"))
- expect_identical(VisualizationIntelligence:::.vi_wire_read(s$wire)$op,"frame_style")
+ expect_identical(PlotEngine:::.vi_wire_read(s$wire)$op,"frame_style")
 })

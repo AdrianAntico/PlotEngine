@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.spec",
+  "contract": "plotengine.spec",
   "version": "1.0",
   "family": "board",
   "data": {},
@@ -12,7 +12,7 @@
   "native": [],
   "children": [
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {
@@ -31,7 +31,7 @@
       "data": "paths"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_heatmap",
       "mapping": {
@@ -50,7 +50,7 @@
       "data": "grid"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_bar",
       "mapping": {
@@ -69,7 +69,7 @@
       "data": "prices"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_bar",
       "mapping": {
@@ -94,7 +94,7 @@
       "data": "greeks"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_bar",
       "mapping": {

@@ -1,7 +1,7 @@
 from pathlib import Path
 import tempfile,math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def data():return pl.DataFrame({'time':[0,0,7,7],'id':['A','B']*2,'value':[1.+2**-52,-0.,2.,3.],'lo':[.5,-1.,1.5,2.5],'hi':[1.5,1.,2.5,3.5],'note':['supplied']*4})
 

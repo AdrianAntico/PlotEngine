@@ -2,7 +2,7 @@
 from pathlib import Path
 import statistics,time,tracemalloc,gc,json,sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 n=50000;d=pl.DataFrame({'x':pl.Series(range(n),dtype=pl.Float64),'y':pl.Series(range(n),dtype=pl.Float64)})
 chart=vi.Lines(d,'x','y',native={'animation':False});times=[]

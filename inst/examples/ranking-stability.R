@@ -2,7 +2,7 @@
 # The fixtures supply the items. The probabilities, ranks, and intervals are returned.
 # The Gaussian correlation is an input to the copula call, not a fixture output.
 # A ranking revision is not a decision authorization.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(RankingIntelligence)
 library(data.table)
 

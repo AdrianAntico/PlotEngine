@@ -1,5 +1,5 @@
 # Installed VI; compose existing reproducible source-bound examples.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args<-commandArgs(TRUE);out<-args[[1]];if(dir.exists(out))stop("Use a fresh output directory");dir.create(out,recursive=TRUE)
 here<-dirname(normalizePath(sub("^--file=","",grep("^--file=",commandArgs(),value=TRUE)[[1]]),winslash="/"));source<-file.path(dirname(here),"spectacular-worlds")
 rscript<-file.path(R.home("bin"),"Rscript.exe")

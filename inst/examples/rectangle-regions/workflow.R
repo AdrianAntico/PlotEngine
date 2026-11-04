@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 make_rectangle_chart<-function(scenario="reference",include_decision=TRUE){
- dir<-system.file("examples","rectangle-regions",package="VisualizationIntelligence")
+ dir<-system.file("examples","rectangle-regions",package="PlotEngine")
  regions<-fread(file.path(dir,"regions.csv"));draws<-fread(file.path(dir,"draws.csv"))
  selected<-scenario;d<-regions[regions$scenario==selected];p<-draws[draws$scenario==selected]
  if(!include_decision)d<-d[d$id!="decision"]

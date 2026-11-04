@@ -5,7 +5,7 @@
   "example_md5": "13266d6500092f1a608c2005133a6e7a",
   "package": "FinancialIntelligence",
   "VI_version": "0.3.0",
-  "VI_path": "C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-reliability-4.0/library-baseline/VisualizationIntelligence",
+  "VI_path": "C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-reliability-4.0/library-baseline/PlotEngine",
   "provenance": "Supplied claim terms and grid coordinates; returned prices, MC payoffs/summary, sensitivity and risk. Each grid value is fi_bs output; no VI pricing.",
   "package_path": "C:/Users/Bizon/AppData/Local/R/win-library/4.5/FinancialIntelligence",
   "package_version": "0.4.4",

@@ -14,7 +14,7 @@ vi_panel(
 )
 }
 \arguments{
-\item{chart}{A visualizationintelligence htmlwidget, a \code{vi_chart},
+\item{chart}{A plotengine htmlwidget, a \code{vi_chart},
 a \code{vi_visualization}, or a named ECharts option list.}
 
 \item{row, col}{1-based grid position. Supply both, or neither.}

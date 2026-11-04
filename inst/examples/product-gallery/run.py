@@ -5,7 +5,7 @@ Fixture tables are illustrative supplied geometry, never scientific estimates.
 from pathlib import Path
 import json,sys,time,traceback,hashlib
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def numbers(x):
  if type(x) in (int,float):return [x]

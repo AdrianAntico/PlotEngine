@@ -11,7 +11,7 @@ test_that("declared intents resolve deterministically without invented matches",
 test_that("catalog templates use the shared compiler and real public arguments", {
   catalog <- vi_capability_catalog()
   for(r in catalog$capabilities) for(con in r$discovery$constructors) {
-    expect_true(exists(con$name,asNamespace("VisualizationIntelligence"),inherits=FALSE))
+    expect_true(exists(con$name,asNamespace("PlotEngine"),inherits=FALSE))
     expect_true(vi_spec_validate(con$minimal_spec))
     expect_true(all(names(con$minimal_spec$mapping)%in%names(formals(get(con$name)))))
   }
@@ -28,7 +28,7 @@ test_that("every discovered workflow reference is installed and all sixteen scie
   for(w in workflows) {
     paths <- c(w$entry, w$app, w$receipt, unlist(w$renders, use.names = FALSE))
     paths <- paths[nzchar(paths)]
-    for(path in paths) expect_true(nzchar(system.file(path, package = "VisualizationIntelligence")), info = path)
+    for(path in paths) expect_true(nzchar(system.file(path, package = "PlotEngine")), info = path)
   }
 })
 

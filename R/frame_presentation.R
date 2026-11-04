@@ -61,9 +61,9 @@
  }
  prior
 }
-.vi_style_hook <- "function(el,x,data){VisualizationIntelligence.restyleFrames(el,data.wire);}"
+.vi_style_hook <- "function(el,x,data){PlotEngine.restyleFrames(el,data.wire);}"
 .vi_style_widget <- function(widget,initial) {
- frames<-which(vapply(widget$jsHooks$render,function(h)identical(h$code,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}"),logical(1)))
+ frames<-which(vapply(widget$jsHooks$render,function(h)identical(h$code,"function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}"),logical(1)))
  if(length(frames)!=1L||!isTRUE(attr(widget$jsHooks$render[[frames]],"vi_uniform_shape")))return(NULL)
  if(!identical(.vi_style_shape(widget$x$option),.vi_style_shape(initial$option)))return(NULL)
  ops<-.vi_style_delta(widget$x$option,initial$option);if(is.null(ops))return(NULL)
@@ -74,7 +74,7 @@
  at<-which(vapply(widget$jsHooks$render,function(h)identical(h$code,.vi_style_hook),logical(1)))
  prior<-if(length(at))attr(widget$jsHooks$render[[at]],"vi_style_ops") else list()
  ops<-.vi_style_combine(prior,ops)
- hook<-list(code=.vi_style_hook,data=list(wire=.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frame_style",ops=ops,controls=controls))))
+ hook<-list(code=.vi_style_hook,data=list(wire=.vi_live_wire(list(contract="plotengine.update",version="1.0.0",op="frame_style",ops=ops,controls=controls))))
  attr(hook,"vi_style_ops")<-ops;attr(hook,"vi_style_controls")<-controls;attr(hook,"vi_style_intent")<-attr(initial,"vi_presentation_native")
  if(length(at))widget$jsHooks$render[[at]]<-hook else widget$jsHooks$render[[length(widget$jsHooks$render)+1L]]<-hook
  widget$x<-initial;widget

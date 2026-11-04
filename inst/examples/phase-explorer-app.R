@@ -1,15 +1,15 @@
 # Rscript phase-explorer-app.R [PORT]
 library(shiny)
-library(VisualizationIntelligence)
-source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","phase-explorer","workflow.R",package="PlotEngine"))
 fixture<-phase_fixture()
 ui<-fluidPage(h2("Explore supplied phase-space states"),
  p("Observed and supplied simulated paths have irregular observation times. Only exact supplied current states are marked; missing entities remain absent. Lines connect supplied coordinates visually, without creating analytical states."),
  actionButton("observed","Observed state at 0.5"),actionButton("simulated","Simulated state at 1.8"),
  actionButton("empty","Registered empty state at 6"),
- visualizationintelligenceOutput("phase",height="440px"),
- fluidRow(column(6,visualizationintelligenceOutput("x",height="400px")),
-          column(6,visualizationintelligenceOutput("y",height="400px"))),
+ plotengineOutput("phase",height="440px"),
+ fluidRow(column(6,plotengineOutput("x",height="400px")),
+          column(6,plotengineOutput("y",height="400px"))),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  proxies<-lapply(names(fixture$builders),function(name)vi_proxy(name,session,chart=fixture$builders[[name]],frames=fixture$frames))

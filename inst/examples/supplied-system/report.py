@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json,hashlib
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 from reportintelligence import chart_from_visualization,evidence,section,package_report,table_from_polars
 from reportintelligence.errors import ReportError
 from reportintelligence.spec import save_report

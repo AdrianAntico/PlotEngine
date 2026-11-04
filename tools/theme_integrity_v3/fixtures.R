@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()))
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 root<-args[[2]];dir.create(root,recursive=TRUE,showWarnings=FALSE)
 d<-data.table(x=c(0,1,0,1),y=c(0,0,1,1),z=c(0,1,2,3),path='A',xe=c(1,2,1,2),ye=c(1,1,2,2),ze=c(1,2,3,4))
 cases<-list(surface=Surface3D(d,'x','y','z',zlim=c(-1,3),z_formatter='{value} m'),
@@ -13,7 +13,7 @@ for(family in names(cases))for(theme in c('nocturne','studio','editorial')) {
   a<-cases[[family]];b<-vi_design_apply(a,theme)
   b<-vi_customize(b,z_label='Supplied depth (m)',font_family='Georgia')
   b<-vi_design_apply(b,theme)
-  axes<-VisualizationIntelligence:::.vi_config_components(b$option$zAxis3D)
+  axes<-PlotEngine:::.vi_config_components(b$option$zAxis3D)
   stopifnot(length(axes)==1,axes[[1]]$min==-1)
   stopifnot(identical(lapply(a$option$series,function(s)s$data),lapply(b$option$series,function(s)s$data)))
   file<-file.path(root,paste0(name,'.rds'));vi_save(b,file,overwrite=TRUE);b<-vi_open(file)

@@ -1,7 +1,7 @@
 import sys,json,time,traceback,struct
 from pathlib import Path
 E=Path(sys.argv[1]);E.mkdir(parents=True,exist_ok=True)
-import visualization_intelligence as vi
+import plotengine as vi
 import polars as pl
 d=pl.DataFrame(dict(id=['u0','u1','u2','u3'],x=[-0.,1.+2**-52,2.,3.],y=[2.,3.,4.,5.],other=[3.,4.,3.,2.],cohort=['A','A','B','B']))
 a=vi.Lines(data=d,x='x',y=['y','other'],theme='nocturne',title='Supplied grouped signal',height=320)

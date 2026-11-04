@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 args<-commandArgs(TRUE);out<-args[1];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 d<-data.table::fread(args[2]);d$date<-as.Date(d$date)
 first<-d[1:5]

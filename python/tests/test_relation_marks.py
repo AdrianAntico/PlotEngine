@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_sankey_keeps_supplied_weights_and_distinguishes_nodes():

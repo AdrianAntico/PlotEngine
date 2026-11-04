@@ -170,7 +170,7 @@ def build():
  payload['entries']=entries
  encoded=json.dumps(payload,indent=2)+'\n'
  path.write_text(encoded,encoding='utf-8',newline='\n')
- (ROOT/'python/src/visualization_intelligence/assets/curated-designs.json').write_text(encoded,encoding='utf-8',newline='\n')
+ (ROOT/'python/src/plotengine/assets/curated-designs.json').write_text(encoded,encoding='utf-8',newline='\n')
  (ROOT/'inst/designs/theme-catalog.json').write_text(json.dumps(descriptions,indent=2)+'\n',encoding='utf-8',newline='\n')
 
 if __name__=='__main__':build()

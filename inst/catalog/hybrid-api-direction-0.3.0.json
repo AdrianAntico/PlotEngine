@@ -28,10 +28,10 @@
     "requirement": "VI-UPDATE-1.0",
     "issue": 13,
     "public_js": [
-      "VisualizationIntelligence.getChart",
-      "VisualizationIntelligence.update",
-      "VisualizationIntelligence.append",
-      "VisualizationIntelligence.action"
+      "PlotEngine.getChart",
+      "PlotEngine.update",
+      "PlotEngine.append",
+      "PlotEngine.action"
     ],
     "complete": false
   },

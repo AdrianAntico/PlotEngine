@@ -7,12 +7,12 @@ Status: **working native Python package; cross-language parity PARTIAL**. Engine
 Tested runtime: `ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9` on main. Evidence/documentation-only successors do not change this runtime attribution.
 
 ```sh
-python -m pip install "git+https://github.com/AdrianAntico/VisualizationIntelligence.git@ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9#subdirectory=python"
-python -m visualization_intelligence.examples.complete_workflow my-analysis
-python -m visualization_intelligence.examples.gallery gallery
+python -m pip install "git+https://github.com/AdrianAntico/PlotEngine.git@ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9#subdirectory=python"
+python -m plotengine.examples.complete_workflow my-analysis
+python -m plotengine.examples.gallery gallery
 ```
 
-Distribution `visualization-intelligence` 0.1.0; import `visualization_intelligence`. Only Polars is required. Pandas/Arrow and notebook dependencies are optional. No PyPI publication is claimed.
+Distribution `plotengine` 0.1.0; import `plotengine`. Only Polars is required. Pandas/Arrow and notebook dependencies are optional. No PyPI publication is claimed.
 
 The installed wheel runs without R, Rscript, rpy2, Shiny, HTMLWidgets, an R package, or an R service. Native compilation, mapping, designs, frames, archives, live hosting and updates are implemented in Python. Shared JavaScript assets are bundled without an R build step. Python directly calls Grok's shared `mount()` API and existing lifecycle; there is no second renderer or capability registry.
 
@@ -20,7 +20,7 @@ The installed wheel runs without R, Rscript, rpy2, Shiny, HTMLWidgets, an R pack
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 prepared = pl.DataFrame({"quarter": ["Q1", "Q2", "Q3"],
                          "actual": [42, 53, 68], "planned": [40, 55, 65]})
@@ -37,7 +37,7 @@ restored.show()
 - Named Bars/Lines/Areas/Points signatures, grouping, stacks, horizontal orientation, multiple measures, mixed layers, secondary axes, limits, formatting, labels, descriptions, controls, JavaScript callbacks and native overrides.
 - Supplied Forest intervals, distributions, diagnostic coordinates, five-summary Boxes, heatmaps, candles, pie, Sankey, network/process/transition graphs; Surface3D, Points3D, Path3D and Vectors3D. Scientific estimates and model states are supplied upstream.
 - Display, Tabs and Sections use the same chart lifecycle. Evolution supplies play/pause, stepping, irregular times, scenarios, stable keys and future-frame presentation overlays. Native Polars grouping/ordering preserves nanosecond coordinates and supplied scenario order.
-- Reusable designs share `visualizationintelligence.designs` 1.0, semantic styling and explicit native precedence. Shared specification `visualizationintelligence.spec` 1.0 compiles through the human public API, with external data references, layers, callbacks, designs, children, interactions and frames. Unsupported families refuse explicitly.
+- Reusable designs share `plotengine.designs` 1.0, semantic styling and explicit native precedence. Shared specification `plotengine.spec` 1.0 compiles through the human public API, with external data references, layers, callbacks, designs, children, interactions and frames. Unsupported families refuse explicitly.
 - Editable `.vi` archives carry the shared specification, external Polars IPC tables and designs. Reopening/modification preserves explicit NULL clears and native overrides. HTML supports local assets or one self-contained offline file; notebook output uses an iframe.
 - Python `serve()` provides browser-acknowledged update/update_many, small presentation patches, frame restyling, selection, append_data where native ECharts supports it, dispatch_action, frame seek/play/pause, paint receipts and Python click/selection callbacks. Retained `Chart.update()` alone is not a live update.
 

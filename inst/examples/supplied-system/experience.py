@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
 data=pl.read_csv(sys.argv[2] if len(sys.argv)>2 else Path(__file__).with_name('states.csv'))

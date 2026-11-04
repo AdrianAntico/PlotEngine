@@ -1,4 +1,4 @@
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 args<-commandArgs(TRUE);source<-args[[1]];out<-args[[2]];dir.create(out,recursive=TRUE)
 p<-fread(file.path(source,"phase.csv"),colClasses=c(frequency="character"))
 p[,chapter:=fifelse(shift==0,"1 / Start with the supplied signal",fifelse(shift<16,"2 / Follow a frequency identity","3 / Reverse and compare"))]

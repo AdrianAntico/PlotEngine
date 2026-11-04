@@ -33,7 +33,7 @@ resolver. A successful example is not canonical release qualification. The
 0.2.0 release remains the rollback point.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d <- data.table(product = c("Cedar", "Pine"), revenue = c(12450, 10820))
 chart <- vi_create(d, "product", "revenue")

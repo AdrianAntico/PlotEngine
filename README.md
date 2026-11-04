@@ -1,6 +1,6 @@
-# VisualizationIntelligence
+# PlotEngine
 
-VisualizationIntelligence draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
+PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
 
 Ordinary chart wrappers often choose the statistic, the aggregation, or the theme for you. This library does not estimate, bin, smooth, or roll a hierarchy up. A forest interval, a histogram count, a survival curve, and a node annotation are columns in the table. The chart preserves them. The work of computing those values stays with you, or with the analytical package that produced the table.
 
@@ -280,7 +280,7 @@ A line needs a table, an x column, and a y column. The block below builds one ye
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -295,7 +295,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 **R / data.table**
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -330,7 +330,7 @@ Capability `customize`. API: `Lines`, `customize`, `vi_customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -349,7 +349,7 @@ chart = chart.customize(x_label="Month", y_label="Takings", legend="bottom", zoo
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -378,7 +378,7 @@ Capability `spec`. API: `spec`, `from_spec`, `vi_spec`, `vi_spec_render`, `custo
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -398,7 +398,7 @@ chart = chart.customize(y_label="Takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -428,7 +428,7 @@ Capability `native`. API: `Lines`, `customize`, `vi_customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -447,7 +447,7 @@ chart = chart.customize(y_label="Takings", legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -491,7 +491,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -509,7 +509,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -535,7 +535,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -553,7 +553,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", x_l
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -581,7 +581,7 @@ Capability `lines`. API: `Lines`, `customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -601,7 +601,7 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -629,7 +629,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -647,7 +647,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -675,7 +675,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -693,7 +693,7 @@ chart = vi.Lines(data=sales, x="month", y=["amount", "plan"], title="Takings and
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -719,7 +719,7 @@ Capability `lines`. API: `Lines`, `layer`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -737,7 +737,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", smoot
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -765,7 +765,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -783,7 +783,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -809,7 +809,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -827,7 +827,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -853,7 +853,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -871,7 +871,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -899,7 +899,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -917,7 +917,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -943,7 +943,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -961,7 +961,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -989,7 +989,7 @@ Capability `lines`. API: `Lines`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1008,7 +1008,7 @@ chart = vi.Lines(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1037,7 +1037,7 @@ Capability `lines`. API: `Lines`, `layer`, `vi_layer`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1055,7 +1055,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", layers=[vi.layer("plan", typ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1090,7 +1090,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1108,7 +1108,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1134,7 +1134,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1152,7 +1152,7 @@ chart = vi.Bars(data=sales, x="month", y="amount", title="Counter takings", x_la
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1180,7 +1180,7 @@ Capability `bars`. API: `Bars`, `customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1200,7 +1200,7 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1228,7 +1228,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1246,7 +1246,7 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", title=
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1274,7 +1274,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1292,7 +1292,7 @@ chart = vi.Bars(data=sales, x="month", y=["amount", "plan"], title="Takings and 
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1318,7 +1318,7 @@ Capability `bars`. API: `Bars`, `layer`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1336,7 +1336,7 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", stacke
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1364,7 +1364,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1382,7 +1382,7 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1408,7 +1408,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1426,7 +1426,7 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1452,7 +1452,7 @@ Capability `bars`. API: `Bars`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1470,7 +1470,7 @@ chart = vi.Bars(data=sales_region, x="month", y="amount", group="region", displa
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1505,7 +1505,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1523,7 +1523,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1549,7 +1549,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1567,7 +1567,7 @@ chart = vi.Areas(data=sales, x="month", y="amount", title="Counter takings", x_l
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1595,7 +1595,7 @@ Capability `areas`. API: `Areas`, `customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1615,7 +1615,7 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1643,7 +1643,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1661,7 +1661,7 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", title
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1689,7 +1689,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -1707,7 +1707,7 @@ chart = vi.Areas(data=sales, x="month", y=["amount", "plan"], title="Takings and
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -1733,7 +1733,7 @@ Capability `areas`. API: `Areas`, `layer`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1751,7 +1751,7 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", stack
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1779,7 +1779,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1797,7 +1797,7 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1823,7 +1823,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1841,7 +1841,7 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1867,7 +1867,7 @@ Capability `areas`. API: `Areas`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales_region = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul", "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct", "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -1885,7 +1885,7 @@ chart = vi.Areas(data=sales_region, x="month", y="amount", group="region", displ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales_region <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26))
@@ -1920,7 +1920,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -1938,7 +1938,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", title="Tickets and plan")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -1964,7 +1964,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -1982,7 +1982,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", color_by="region", size_by=
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2010,7 +2010,7 @@ Capability `points`. API: `Points`, `customize`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2030,7 +2030,7 @@ chart = chart.customize(legend="bottom")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2058,7 +2058,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2076,7 +2076,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2104,7 +2104,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2122,7 +2122,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2148,7 +2148,7 @@ Capability `points`. API: `Points`, `layer`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2166,7 +2166,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", title="By c
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2194,7 +2194,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2212,7 +2212,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display="gr
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2238,7 +2238,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2256,7 +2256,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"t
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2282,7 +2282,7 @@ Capability `points`. API: `Points`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 orders = pl.DataFrame({
     "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
     "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
@@ -2300,7 +2300,7 @@ chart = vi.Points(data=orders, x="amount", y="plan", group="region", display={"t
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 orders <- data.table(region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"), amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27), plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24))
@@ -2335,7 +2335,7 @@ Capability `pie`. API: `Pie`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
 print(pie)
 chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
@@ -2349,7 +2349,7 @@ chart = vi.Pie(data=pie, label="name", value="n", title="Counter mix")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))
@@ -2375,7 +2375,7 @@ Capability `pie`. API: `Pie`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
 print(pie)
 chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix")
@@ -2389,7 +2389,7 @@ chart = vi.Pie(data=pie, label="name", value="n", hole=0.55, title="Counter mix"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))
@@ -2417,7 +2417,7 @@ Capability `pie`. API: `Pie`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 pie_desk = pl.DataFrame({
     "name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other", "Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
     "n": [40.0, 28.0, 18.0, 32.0, 10.0, 6.0, 46.0, 26.0, 23.0, 31.0, 12.0, 8.0],
@@ -2435,7 +2435,7 @@ chart = vi.Pie(data=pie_desk, label="name", value="n", rose="area", title="Count
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 pie_desk <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other","Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(40,28,18,32,10,6,46,26,23,31,12,8), desk=c("Front","Front","Front","Front","Front","Front","Patio","Patio","Patio","Patio","Patio","Patio"))
@@ -2470,7 +2470,7 @@ Capability `funnel`. API: `Funnel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
 print(funnel_a)
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to commits")
@@ -2484,7 +2484,7 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", title="Visits to comm
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
@@ -2510,7 +2510,7 @@ Capability `funnel`. API: `Funnel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
 print(funnel_a)
 chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", title="Visits to commits")
@@ -2524,7 +2524,7 @@ chart = vi.Funnel(data=funnel_a, label="stage", value="n", sort="descending", ti
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
@@ -2550,7 +2550,7 @@ Capability `funnel`. API: `Funnel`, `Display`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
 funnel_b = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [90.0, 60.0, 33.0, 20.0, 11.0]})
 print(funnel_a)
@@ -2566,7 +2566,7 @@ chart = vi.Display(vi.Funnel(data=funnel_a, label="stage", value="n", title="Fro
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 funnel_a <- data.table(stage=c("Visit","Inquire","Propose","Revise","Commit"), n=c(120,74,41,28,16))
@@ -2603,7 +2603,7 @@ Capability `gauge`. API: `Gauge`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
 print(gauge)
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster")
@@ -2617,7 +2617,7 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, titl
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 gauge <- data.table(name="Roaster", reading=72)
@@ -2645,7 +2645,7 @@ Capability `gauge`. API: `Gauge`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 gauges = pl.DataFrame({"name": ["Roaster", "Bar"], "reading": [72.0, 64.0]})
 print(gauges)
 chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, title="Stations")
@@ -2659,7 +2659,7 @@ chart = vi.Gauge(data=gauges, value="reading", label="name", min=0, max=100, tit
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 gauges <- data.table(name=c("Roaster","Bar"), reading=c(72,64))
@@ -2685,7 +2685,7 @@ Capability `gauge`. API: `Gauge`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
 print(gauge)
 chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, title="Roaster", native={"series": [{"axisLine": {"lineStyle": {"width": 14}}}]})
@@ -2699,7 +2699,7 @@ chart = vi.Gauge(data=gauge, value="reading", label="name", min=0, max=100, titl
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 gauge <- data.table(name="Roaster", reading=72)
@@ -2744,7 +2744,7 @@ Capability `histogram`. API: `Histogram`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
 print(hist)
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts")
@@ -2758,7 +2758,7 @@ chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", tit
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 hist <- data.table(lower=c(0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80), count=c(6,14,28,36,31,18,9,4))
@@ -2784,7 +2784,7 @@ Capability `histogram`. API: `Histogram`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
 print(hist)
 chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", title="Counts").customize(x_label="Bin", y_label="Count")
@@ -2798,7 +2798,7 @@ chart = vi.Histogram(data=hist, lower="lower", upper="upper", count="count", tit
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 hist <- data.table(lower=c(0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80), count=c(6,14,28,36,31,18,9,4))
@@ -2826,7 +2826,7 @@ Capability `histogram`. API: `Histogram`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 hist_site = pl.DataFrame({
     "lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0],
     "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
@@ -2845,7 +2845,7 @@ chart = vi.Histogram(data=hist_site, lower="lower", upper="upper", count="count"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 hist_site <- data.table(lower=c(0,10,20,30,40,50,60,70,0,10,20,30,40,50,60,70), upper=c(10,20,30,40,50,60,70,80,10,20,30,40,50,60,70,80), count=c(4,11,22,30,24,14,7,3,8,16,26,28,22,12,6,2), site=c("North","North","North","North","North","North","North","North","South","South","South","South","South","South","South","South"))
@@ -2880,7 +2880,7 @@ Capability `distribution`. API: `Distribution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 dens = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
 print(dens)
 chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")
@@ -2894,7 +2894,7 @@ chart = vi.Distribution(data=dens, x="x", y="y", kind="density", title="Curve")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 dens <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04))
@@ -2922,7 +2922,7 @@ Capability `distribution`. API: `Distribution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 dens_series = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
     "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
@@ -2940,7 +2940,7 @@ chart = vi.Distribution(data=dens_series, x="x", y="y", group="series", kind="de
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 dens_series <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03), series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening"))
@@ -2968,7 +2968,7 @@ Capability `distribution`. API: `Distribution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 dens_series = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
     "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03],
@@ -2986,7 +2986,7 @@ chart = vi.Distribution(data=dens_series, x="x", y="y", kind="density", title="C
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 dens_series <- data.table(x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12), y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03), series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening"))
@@ -3021,7 +3021,7 @@ Capability `boxes`. API: `Boxes`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 boxes = pl.DataFrame({
     "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
     "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
@@ -3042,7 +3042,7 @@ chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="medi
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
@@ -3070,7 +3070,7 @@ Capability `boxes`. API: `Boxes`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 boxes = pl.DataFrame({
     "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
     "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
@@ -3093,7 +3093,7 @@ chart = vi.Boxes(data=boxes, label="label", lower="lower", q1="q1", median="medi
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 boxes <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), lower=c(2,2,3,8,4,1), q1=c(3.5,3,4,11,9,2), median=c(4.5,3.5,5.5,13,14,3), q3=c(6,4.5,7,16,21,5), upper=c(9,7,11,22,36,8))
@@ -3123,7 +3123,7 @@ Capability `boxes`. API: `Boxes`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 boxes_lab = pl.DataFrame({
     "label": ["Espresso", "Tea", "Pastry", "Lunch", "Espresso", "Tea", "Pastry", "Lunch"],
     "lower": [2.0, 2.0, 3.0, 8.0, 2.2, 1.8, 3.4, 7.5],
@@ -3145,7 +3145,7 @@ chart = vi.Boxes(data=boxes_lab, label="label", lower="lower", q1="q1", median="
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 boxes_lab <- data.table(label=c("Espresso","Tea","Pastry","Lunch","Espresso","Tea","Pastry","Lunch"), lower=c(2,2,3,8,2.2,1.8,3.4,7.5), q1=c(3.5,3,4,11,3.8,2.8,4.4,10.5), median=c(4.5,3.5,5.5,13,4.8,3.6,5.8,12.4), q3=c(6,4.5,7,16,6.4,4.6,7.4,15.2), upper=c(9,7,11,22,9.2,6.8,11.5,21), lab=c("Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening"))
@@ -3182,7 +3182,7 @@ Capability `forest`. API: `Forest`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 forest = pl.DataFrame({
     "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022", "Ford 2023"],
     "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
@@ -3201,7 +3201,7 @@ chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 forest <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5), lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1), upper=c(2.2,1.5,1.0,0.5,1.8,1.1))
@@ -3227,7 +3227,7 @@ Capability `forest`. API: `Forest`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 forest = pl.DataFrame({
     "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022", "Ford 2023"],
     "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
@@ -3246,7 +3246,7 @@ chart = vi.Forest(data=forest, label="label", estimate="estimate", lower="lower"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 forest <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5), lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1), upper=c(2.2,1.5,1.0,0.5,1.8,1.1))
@@ -3274,7 +3274,7 @@ Capability `forest`. API: `Forest`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 forest_study = pl.DataFrame({
     "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021"],
     "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4],
@@ -3294,7 +3294,7 @@ chart = vi.Forest(data=forest_study, label="label", estimate="estimate", lower="
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 forest_study <- data.table(label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Adams 2019","Berg 2020","Chen 2021","Diaz 2021"), estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5,0.2,-0.4), lower=c(0.6,0.1,-0.4,-0.9,0.3,-0.1,-0.5,-1.1), upper=c(2.2,1.5,1.0,0.5,1.9,1.1,0.9,0.3), set=c("One","One","One","One","Two","Two","Two","Two"))
@@ -3329,7 +3329,7 @@ Capability `diagnostics`. API: `Diagnostics`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 diag = pl.DataFrame({
     "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
     "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
@@ -3346,7 +3346,7 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
@@ -3372,7 +3372,7 @@ Capability `diagnostics`. API: `Diagnostics`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 diag = pl.DataFrame({
     "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
     "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
@@ -3389,7 +3389,7 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", kind="residuals", ti
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
@@ -3415,7 +3415,7 @@ Capability `diagnostics`. API: `Diagnostics`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 diag = pl.DataFrame({
     "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
     "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
@@ -3432,7 +3432,7 @@ chart = vi.Diagnostics(data=diag, x="fitted", y="residual", title="Residuals", n
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 diag <- data.table(fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78), residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6))
@@ -3477,7 +3477,7 @@ Capability `heatmap`. API: `Heatmap`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 heat = pl.DataFrame({
     "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
@@ -3495,7 +3495,7 @@ chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
@@ -3521,7 +3521,7 @@ Capability `heatmap`. API: `Heatmap`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 heat = pl.DataFrame({
     "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
     "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
@@ -3539,7 +3539,7 @@ chart = vi.Heatmap(data=heat, x="x", y="y", value="value", title="Grid").customi
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 heat <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"), y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"), value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22))
@@ -3567,7 +3567,7 @@ Capability `heatmap`. API: `Heatmap`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 heat_block = pl.DataFrame({
     "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri"],
     "y": ["Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday"],
@@ -3586,7 +3586,7 @@ chart = vi.Heatmap(data=heat_block, x="x", y="y", value="value", title="Grid", g
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 heat_block <- data.table(x=c("Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri"), y=c("Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday"), value=c(22,24,26,25,28,41,44,48,46,52,14,16,18,17,30,28,31,33,36,44), block=c("Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio"))
@@ -3623,7 +3623,7 @@ Capability `parallel`. API: `Parallel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 par = pl.DataFrame({
     "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
     "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
@@ -3643,7 +3643,7 @@ chart = vi.Parallel(data=par, variables=["ticket", "wait", "remake", "score"], i
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 par <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16))
@@ -3669,7 +3669,7 @@ Capability `parallel`. API: `Parallel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 par_group = pl.DataFrame({
     "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
     "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
@@ -3690,7 +3690,7 @@ chart = vi.Parallel(data=par_group, variables=["ticket", "wait", "remake", "scor
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
@@ -3718,7 +3718,7 @@ Capability `parallel`. API: `Parallel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 par_dense = pl.DataFrame({
     "id": ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24"],
     "density": [14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23, 18, 33, 29, 16, 25, 22, 30, 19],
@@ -3740,7 +3740,7 @@ chart = vi.Parallel(data=par_dense, variables=["density", "roast", "crema", "aci
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 par_dense <- data.table(id=c("r01","r02","r03","r04","r05","r06","r07","r08","r09","r10","r11","r12","r13","r14","r15","r16","r17","r18","r19","r20","r21","r22","r23","r24"), density=c(14,18,22,28,16,24,31,19,26,21,35,17,15,20,27,23,18,33,29,16,25,22,30,19), roast=c(11,9,13,16,10,12,15,8,14,11,17,10,12,10,14,15,9,16,13,8,11,12,15,10), crema=c(4,6,3,7,5,8,2,6,4,5,9,3,5,4,7,6,3,8,5,2,6,4,7,3), acidity=c(6,4,7,3,5,8,2,6,4,5,3,7,5,6,3,4,8,2,6,7,4,5,3,6), soluble=c(19,21,18,22,20,23,17,21,19,24,16,22,20,18,23,21,19,22,0.004,24,18,21,14000,20), cohort=c(rep("Weekday",12), rep("Weekend",12)))
@@ -3768,7 +3768,7 @@ Capability `parallel`. API: `Parallel`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 par_group = pl.DataFrame({
     "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
     "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
@@ -3789,7 +3789,7 @@ chart = vi.Parallel(data=par_group, variables=["ticket", "wait", "remake", "scor
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 par_group <- data.table(id=c("r1","r2","r3","r4","r5","r6","r7","r8"), ticket=c(12,28,18,36,22,40,16,30), wait=c(48,22,36,18,44,26,40,20), remake=c(8,16,24,14,30,12,22,28), score=c(30,42,18,36,14,38,26,16), cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend"))
@@ -3824,7 +3824,7 @@ Capability `candles`. API: `Candles`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 candles = pl.DataFrame({
     "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
     "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
@@ -3844,7 +3844,7 @@ chart = vi.Candles(data=candles, x="day", title="Sessions")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
@@ -3870,7 +3870,7 @@ Capability `candles`. API: `Candles`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 candles = pl.DataFrame({
     "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
     "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
@@ -3890,7 +3890,7 @@ chart = vi.Candles(data=candles, x="day", title="Sessions").customize(y_label="P
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 candles <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6))
@@ -3918,7 +3918,7 @@ Capability `candles`. API: `Candles`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 candles_book = pl.DataFrame({
     "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12", "d13", "d14", "d15", "d16"],
     "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6],
@@ -3939,7 +3939,7 @@ chart = vi.Candles(data=candles_book, x="day", title="Sessions", group="book", d
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 candles_book <- data.table(day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12","d13","d14","d15","d16"), open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6), close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6,15.4), low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14,14.1,14.4,14.2,14.3), high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6,15.2,15.8,15.6,16), book=c("House","House","House","House","House","House","House","House","Guest","Guest","Guest","Guest","Guest","Guest","Guest","Guest"))
@@ -3974,7 +3974,7 @@ Capability `radar`. API: `Radar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
 print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles")
@@ -3988,7 +3988,7 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
@@ -4014,7 +4014,7 @@ Capability `radar`. API: `Radar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
 print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", theme="editorial")
@@ -4028,7 +4028,7 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
@@ -4056,7 +4056,7 @@ Capability `radar`. API: `Radar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
 print(radar)
 chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "speed"], bounds={"clarity": [0, 10], "coverage": [0, 10], "stability": [0, 10], "speed": [0, 10]}, label="profile", title="Profiles", native={"radar": {"radius": "68%"}})
@@ -4070,7 +4070,7 @@ chart = vi.Radar(data=radar, variables=["clarity", "coverage", "stability", "spe
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 radar <- data.table(profile=c("Harbor","Market"), clarity=c(8,6), coverage=c(7,9), stability=c(6,7), speed=c(9,5))
@@ -4107,7 +4107,7 @@ Capability `ternary`. API: `Ternary`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
 print(tern)
 chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Cup compositions")
@@ -4121,7 +4121,7 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", title="Cup compositions")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
@@ -4147,7 +4147,7 @@ Capability `ternary`. API: `Ternary`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
 print(tern)
 chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Compositions")
@@ -4161,7 +4161,7 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", id="name", title="Composition
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
@@ -4189,7 +4189,7 @@ Capability `ternary`. API: `Ternary`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
 print(tern)
 chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Milk"], title="Compositions", theme="editorial")
@@ -4203,7 +4203,7 @@ chart = vi.Ternary(data=tern, a="a", b="b", c="c", labels=["Roast", "Water", "Mi
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tern <- data.table(a=c(0.2,0.5,0.1,0.4,0.3,0.15), b=c(0.3,0.2,0.6,0.4,0.1,0.25), c=c(0.5,0.3,0.3,0.2,0.6,0.6), name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino"))
@@ -4238,7 +4238,7 @@ Capability `vectors`. API: `Vectors`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
 print(plane)
 chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors")
@@ -4252,7 +4252,7 @@ chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Ve
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
@@ -4280,7 +4280,7 @@ Capability `vectors`. API: `Vectors`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
 print(plane)
 chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), x="x", y="y", xend="xend", yend="yend", id="id", title="Vectors")
@@ -4294,7 +4294,7 @@ chart = vi.Vectors(data=plane.with_columns(id=pl.Series(["a", "b", "c", "d"])), 
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
@@ -4322,7 +4322,7 @@ Capability `vectors`. API: `Vectors`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
 print(plane)
 chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Vectors", theme="editorial")
@@ -4336,7 +4336,7 @@ chart = vi.Vectors(data=plane, x="x", y="y", xend="xend", yend="yend", title="Ve
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 plane <- data.table(x=c(0,0,1,1), y=c(0,1,0,1), xend=c(1.4,0.8,2.2,1.6), yend=c(0.6,2,0.4,1.8))
@@ -4373,7 +4373,7 @@ Capability `surface3d`. API: `Surface3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 surf = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
     "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
@@ -4391,7 +4391,7 @@ chart = vi.Surface3D(data=surf, x="x", y="y", z="z", title="Brew temperature")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
@@ -4419,7 +4419,7 @@ Capability `points3d`. API: `Points3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 surf = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
     "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
@@ -4437,7 +4437,7 @@ chart = vi.Points3D(data=surf, x="x", y="y", z="z", title="Points")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
@@ -4465,7 +4465,7 @@ Capability `path3d`. API: `Path3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 path_course = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], "y": [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], "z": [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], "path": ["east", "east", "east", "east", "west", "west", "west"], "step": [3, 1, 2, 4, 2, 1, 3]})
 print(path_course)
 chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="step", title="Paths")
@@ -4479,7 +4479,7 @@ chart = vi.Path3D(data=path_course, x="x", y="y", z="z", path="path", order="ste
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 path_course <- data.table(x=c(0,1,2,3,0,1,2), y=c(0,1,1,0,2,2,3), z=c(0,2,1,0.5,1,2.5,1.5), path=c("east","east","east","east","west","west","west"), step=c(3,1,2,4,2,1,3))
@@ -4507,7 +4507,7 @@ Capability `vectors3d`. API: `Vectors3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 vecs = pl.DataFrame({"x": [0.0, 0.0, 0.0], "y": [0.0, 0.0, 0.0], "z": [0.0, 0.0, 0.0], "xend": [2.0, 1.0, 1.2], "yend": [1.0, 2.0, 0.4], "zend": [0.4, 0.2, 1.5]})
 print(vecs)
 chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", zend="zend", title="Vectors")
@@ -4521,7 +4521,7 @@ chart = vi.Vectors3D(data=vecs, x="x", y="y", z="z", xend="xend", yend="yend", z
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 vecs <- data.table(x=c(0,0,0), y=c(0,0,0), z=c(0,0,0), xend=c(2,1,1.2), yend=c(1,2,0.4), zend=c(0.4,0.2,1.5))
@@ -4549,7 +4549,7 @@ Capability `surface-views`. API: `SurfaceViews`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 surf = pl.DataFrame({
     "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
     "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
@@ -4567,7 +4567,7 @@ chart = vi.SurfaceViews(data=surf, x="x", y="y", z="z")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 surf <- data.table(x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3), y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3), z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0))
@@ -4602,7 +4602,7 @@ Capability `bar3d`. API: `Bar3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
 print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")
@@ -4616,7 +4616,7 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
@@ -4642,7 +4642,7 @@ Capability `bar3d`. API: `Bar3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
 print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")
@@ -4656,7 +4656,7 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", id="name", title="Heights")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
@@ -4684,7 +4684,7 @@ Capability `bar3d`. API: `Bar3D`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
 print(bars3d)
 chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="editorial")
@@ -4698,7 +4698,7 @@ chart = vi.Bar3D(data=bars3d, x="x", y="y", z="z", title="Heights", theme="edito
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
@@ -4745,7 +4745,7 @@ Capability `network`. API: `Network`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -4761,7 +4761,7 @@ chart = vi.Network(nodes, links, title="Cafe routes")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -4789,7 +4789,7 @@ Capability `network`. API: `Network`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -4805,7 +4805,7 @@ chart = vi.Network(nodes, links, value="value", layout="circular", title="Links"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -4835,7 +4835,7 @@ Capability `sankey`. API: `Sankey`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(links)
 chart = vi.Sankey(data=links, source="source", target="target", value="value", title="Crate flow")
@@ -4849,7 +4849,7 @@ chart = vi.Sankey(data=links, source="source", target="target", value="value", t
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 links <- data.table(source=c("dock","storage","storage","storage","roaster","kitchen","bar"), target=c("storage","roaster","kitchen","retail","bar","bar","counter"), value=c(12,8,6,3,7,5,9))
@@ -4886,7 +4886,7 @@ Capability `chord`. API: `Chord`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -4902,7 +4902,7 @@ chart = vi.Chord(nodes, links, title="Route mass")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -4932,7 +4932,7 @@ Capability `chord`. API: `Chord`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 chord_nodes = pl.DataFrame({"id": ["Harbor", "Market", "Garden"], "label": ["Harbor", "Market", "Garden"]})
 chord_edges = pl.DataFrame({"edge": ["hm-a", "hm-b", "mg", "gh"], "source": ["Harbor", "Harbor", "Market", "Garden"], "target": ["Market", "Market", "Garden", "Harbor"], "value": [12.0, 4.0, 9.0, 7.0]})
 print(chord_nodes)
@@ -4948,7 +4948,7 @@ chart = vi.Chord(chord_nodes, chord_edges, relationship_id="edge", title="Exchan
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 chord_nodes <- data.table(id=c("Harbor","Market","Garden"), label=c("Harbor","Market","Garden"))
@@ -4978,7 +4978,7 @@ Capability `chord`. API: `Chord`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -4994,7 +4994,7 @@ chart = vi.Chord(nodes, links, title="Exchanges", theme="editorial")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -5033,7 +5033,7 @@ Capability `treemap`. API: `Treemap`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tree = pl.DataFrame({
     "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
@@ -5052,7 +5052,7 @@ chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Shelf area")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
@@ -5078,7 +5078,7 @@ Capability `sunburst`. API: `Sunburst`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tree = pl.DataFrame({
     "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
@@ -5097,7 +5097,7 @@ chart = vi.Sunburst(data=tree, roots=["root"], label="label", title="Rings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
@@ -5123,7 +5123,7 @@ Capability `treemap`. API: `Treemap`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 tree = pl.DataFrame({
     "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
@@ -5142,7 +5142,7 @@ chart = vi.Treemap(data=tree, roots=["root"], label="label", title="Tree", nativ
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 tree <- data.table(id=c("root","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"root","root","drinks","drinks","food","food"), value=c(240,90,80,40,28,32,36), label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch"))
@@ -5179,7 +5179,7 @@ Capability `tree`. API: `Tree`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 org = pl.DataFrame({
     "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
@@ -5198,7 +5198,7 @@ chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
@@ -5224,7 +5224,7 @@ Capability `tree`. API: `Tree`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 org = pl.DataFrame({
     "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
@@ -5243,7 +5243,7 @@ chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
@@ -5271,7 +5271,7 @@ Capability `tree`. API: `Tree`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 org = pl.DataFrame({
     "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
     "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
@@ -5290,7 +5290,7 @@ chart = vi.Tree(data=org, id="id", parent="parent", label="label", value="value"
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 org <- data.table(id=c("owner","drinks","food","espresso","tea","pastry","lunch"), parent=c(NA,"owner","owner","drinks","drinks","food","food"), label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"), value=c(1,1,1,4,2,3,5))
@@ -5327,7 +5327,7 @@ Capability `scene`. API: `Scene`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -5343,7 +5343,7 @@ chart = vi.Scene(nodes, links, layout="layered", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -5371,7 +5371,7 @@ Capability `scene`. API: `Scene`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -5387,7 +5387,7 @@ chart = vi.Scene(nodes, links, value="value", layout="circular", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -5417,7 +5417,7 @@ Capability `scene`. API: `Scene`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(nodes)
@@ -5433,7 +5433,7 @@ chart = vi.Scene(nodes, links, value="value", layout="force", title="Scene")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"))
@@ -5463,7 +5463,7 @@ Capability `scene`. API: `Scene`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 scene_nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"], "x": [0.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0], "y": [0.0, 0.0, 1.0, -1.0, 1.0, -1.0, 0.0]})
 links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
 print(scene_nodes)
@@ -5479,7 +5479,7 @@ chart = vi.Scene(scene_nodes, links, x="x", y="y", layout="supplied", title="Sce
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 scene_nodes <- data.table(id=c("dock","storage","roaster","kitchen","bar","counter","retail"), label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"), x=c(0,1,2,2,3,4,4), y=c(0,0,1,-1,1,-1,0))
@@ -5526,7 +5526,7 @@ Capability `calendar`. API: `Calendar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
 print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")
@@ -5540,7 +5540,7 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
@@ -5568,7 +5568,7 @@ Capability `calendar`. API: `Calendar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
 print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026-01-01", "2026-01-31"], title="January", theme="editorial")
@@ -5582,7 +5582,7 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", date_range=["2026
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
@@ -5608,7 +5608,7 @@ Capability `calendar`. API: `Calendar`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
 print(calendar_days)
 chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", native={"calendar": {"cellSize": [18, 18]}})
@@ -5622,7 +5622,7 @@ chart = vi.Calendar(data=calendar_days, date="day", value="n", title="January", 
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 calendar_days <- data.table(day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"), n=c(12,18,9,22,15,11))
@@ -5659,7 +5659,7 @@ Capability `transitions`. API: `Transitions`, `TransitionGraph`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
 trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
 print(states)
@@ -5675,7 +5675,7 @@ chart = vi.Transitions(states, trans, value="value", title="States")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
@@ -5705,7 +5705,7 @@ Capability `transitions`. API: `TransitionBoard`, `Transitions`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
 trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
 print(states)
@@ -5721,7 +5721,7 @@ chart = vi.Transitions(states, trans, value="value", display="board", title="Sta
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
@@ -5751,7 +5751,7 @@ Capability `transitions`. API: `Transitions`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
 trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
 print(states)
@@ -5767,7 +5767,7 @@ chart = vi.Transitions(states, trans, value="value", focus="a", title="States")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
@@ -5797,7 +5797,7 @@ Capability `transitions`. API: `Transitions`, `open_chart`, `vi_open`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
 trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
 print(states)
@@ -5818,7 +5818,7 @@ chart = vi.open_chart(folder / "states.vi")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 states <- data.table(id=c("a","b","c","d"), label=c("Arrive","Queue","Serve","Leave"))
@@ -5862,7 +5862,7 @@ Capability `evolution`. API: `Evolution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 evo = pl.DataFrame({
     "t": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
     "id": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -5881,7 +5881,7 @@ chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", title="Counter
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 evo <- data.table(t=c(0,0,0,1,1,1,2,2,2,3,3,3), id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6), y=c(12,18,9,20,16,14,28,22,18,24,30,21))
@@ -5907,7 +5907,7 @@ Capability `evolution`. API: `Evolution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 evo = pl.DataFrame({
     "t": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
     "id": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -5926,7 +5926,7 @@ chart = vi.Evolution(data=evo, x="x", y="y", time="t", keys="id", type="bar", in
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 evo <- data.table(t=c(0,0,0,1,1,1,2,2,2,3,3,3), id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6), y=c(12,18,9,20,16,14,28,22,18,24,30,21))
@@ -5954,7 +5954,7 @@ Capability `evolution`. API: `Evolution`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 panel = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -5974,7 +5974,7 @@ chart = vi.Evolution(data=panel, x="region", y="amount", time="month", keys="reg
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
@@ -6011,7 +6011,7 @@ Capability `world`. API: `World`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 panel = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -6032,7 +6032,7 @@ chart = vi.World(base, vi.Lines(data=base, x="region", y="amount", title="Taking
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
@@ -6059,7 +6059,7 @@ Capability `world`. API: `World`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 panel = pl.DataFrame({
     "month": ["Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun"],
     "region": ["Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden"],
@@ -6079,7 +6079,7 @@ chart = vi.World(panel, vi.Lines(data=panel, x="region", y="amount", title="Taki
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 panel <- data.table(month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"), region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"), amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26), plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27), scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt"))
@@ -6107,7 +6107,7 @@ Capability `world`. API: `World`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 guide_frame = pl.DataFrame({
     "t": [1, 2, 3],
     "id": ["a", "a", "a"],
@@ -6135,7 +6135,7 @@ chart = vi.World(guide_frame, vi.Points(data=guide_frame, x="x", y="y", title="P
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 guide_frame <- data.table(t=c(1,2,3), id=c("a","a","a"), x=c(0,1,2), y=c(3,5,4), heading=c("Open","Next","Later"), note=c("Start","Middle","Close"), xmin=c(0,0,0), xmax=c(3,3,3), ymin=c(0,0,0), ymax=c(8,8,8), px=c(0,1,2), py=c(3,5,4), plabel=c("A","A","A"))
@@ -6178,7 +6178,7 @@ Capability `display`. API: `Display`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6196,7 +6196,7 @@ chart = vi.Display(vi.Lines(data=sales, x="month", y="amount", title="Takings"),
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6222,7 +6222,7 @@ Capability `display`. API: `Display`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6240,7 +6240,7 @@ chart = vi.Display(main=vi.Lines(data=sales, x="month", y="amount", title="Takin
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6268,7 +6268,7 @@ Capability `display`. API: `Display`, `relayout`, `vi_relayout`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6287,7 +6287,7 @@ chart = board.relayout(layout=["main", "side"], widths=None)
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6316,7 +6316,7 @@ Capability `display`. API: `Tabs`, `Sections`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6335,7 +6335,7 @@ chart = chart.edit_view("Takings", y_label="Takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6383,7 +6383,7 @@ Capability `lifecycle`. API: `Lines`, `customize`, `navigate`, `selection_keys`,
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6412,7 +6412,7 @@ chart.export(folder / "amounts.html")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6448,7 +6448,7 @@ Capability `discovery`. API: `discover`, `capabilities`, `vi_discover`, `vi_capa
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 guide = vi.discover()
 cards = vi.discover("compare amounts across regions", limit=3)
 print(cards)
@@ -6461,7 +6461,7 @@ catalog = vi.capabilities("line")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 guide <- vi_discover()
@@ -6488,7 +6488,7 @@ Capability `config`. API: `config_parameters`, `config_parameter`, `config_diagn
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6508,7 +6508,7 @@ diagnosis = vi.config_diagnose(chart.option)
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6537,7 +6537,7 @@ Capability `theme`. API: `theme`, `designs`, `Lines`, `vi_theme`, `vi_designs`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6556,7 +6556,7 @@ chart = vi.Lines(data=sales, x="month", y="amount", title="Counter takings", the
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6585,7 +6585,7 @@ Capability `update`. API: `update`, `vi_update`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
@@ -6605,7 +6605,7 @@ chart = chart.update(revised, title="Revised takings")
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
@@ -6634,7 +6634,7 @@ Capability `data_only`. API: `data_only_option`.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 forest = pl.DataFrame({
     "label": ["Adams 2019", "Berg 2020"],
     "estimate": [1.4, 0.8],
@@ -6651,7 +6651,7 @@ option = vi.data_only_option(forest, kind="interval", label="label", estimate="e
 <summary>R / data.table</summary>
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 invisible(vi_config(trust=TRUE))
 forest <- data.table(label=c("Adams 2019","Berg 2020"), estimate=c(1.4,0.8), lower=c(0.6,0.1), upper=c(2.2,1.5))
@@ -7050,7 +7050,7 @@ Python selection tokens come from `chart.selection_keys()` after you pass `keys=
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar"],
     "amount": [42.0, 39.0, 48.0],
@@ -7127,7 +7127,7 @@ Radar, Tree, Calendar, Bar3D, and Chord are public constructors in both language
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 forest = pl.DataFrame({
     "label": ["Adams 2019", "Berg 2020"],
     "estimate": [1.4, 0.8],
@@ -7380,7 +7380,7 @@ A reusable immutable value backed by VI's existing portable design contract.
 
 `DesignRegistry(entries: 'dict | None' = None)`
 
-The existing visualizationintelligence.designs 1.0 portable contract.
+The existing plotengine.designs 1.0 portable contract.
 
 `LiveSession(chart: 'Chart', *, port: 'int' = 0, host: 'str' = '127.0.0.1')`
 
@@ -7403,7 +7403,7 @@ A reusable immutable value backed by VI's existing portable design contract.
 
 `DesignRegistry(entries: 'dict | None' = None)`
 
-The existing visualizationintelligence.designs 1.0 portable contract.
+The existing plotengine.designs 1.0 portable contract.
 
 `designs() -> 'DesignRegistry'`
 
@@ -7817,7 +7817,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `vi_select` function (proxy, entities = character(), kind = c("node", "relationship", "group"), selected = TRUE, replace = FALSE) NULL
 
-`vi_export` function (x, path, title = "VisualizationIntelligence display") NULL
+`vi_export` function (x, path, title = "PlotEngine display") NULL
 
 `vi_open` function (file) NULL
 
@@ -7935,7 +7935,7 @@ Play supplied states; omitted cadence/loop retain registered settings.
 
 `vi_render` function (chart, payload = NULL, width = NULL, height = NULL, elementId = NULL) NULL
 
-`visualizationintelligenceOutput` function (outputId, width = "100%", height = "400px") NULL
+`plotengineOutput` function (outputId, width = "100%", height = "400px") NULL
 
 `renderVisualizationintelligence` function (expr, env = parent.frame(), quoted = FALSE) NULL
 

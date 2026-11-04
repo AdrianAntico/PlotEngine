@@ -4,7 +4,7 @@ test_that("queued feedback cannot conceal an intermediate applied model", {
  c<-Bars(data.frame(x=1:3,y=1:3),"x","y");p<-vi_proxy("plot",s,c)
  vi_update(p,data=data.frame(x=1:3,y=20:22))
  vi_update(p,data=data.frame(x=1:3,y=30:32))
- ack<-function(status,sequence,revision)VisualizationIntelligence:::.vi_accept_ack(p,list(status=status,revision=revision,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=sequence)))
+ ack<-function(status,sequence,revision)PlotEngine:::.vi_accept_ack(p,list(status=status,revision=revision,chart_id="one",metadata_status="current",request=list(token=p$token,sequence=sequence)))
  ack("queued",2L,0L)
  expect_identical(p$ack$status,"queued");expect_identical(p$ack_sequence,0L)
  ack("applied",1L,1L)
@@ -56,7 +56,7 @@ test_that("readiness and late queue receipts follow actual model application", {
  accept<-function(status,seq,rev,token=p$token,id="one"){
   value<-list(status=status,revision=rev,chart_id=id,metadata_status="current",request=list(token=token,sequence=seq))
   s$input[[p$input_id]]<-jsonlite::toJSON(value,auto_unbox=TRUE,null="null")
-  VisualizationIntelligence:::.vi_accept_ack(p,value)
+  PlotEngine:::.vi_accept_ack(p,value)
  }
  vi_update(p,chart=c);vi_update(p,chart=c)
  accept("refused",2L,0L)

@@ -1,4 +1,4 @@
-.libPaths(c('.qualification/v4/r',.libPaths()));library(VisualizationIntelligence);library(data.table)
+.libPaths(c('.qualification/v4/r',.libPaths()));library(PlotEngine);library(data.table)
 root<-'.qualification/v4/browser/extra-checked/r';dir.create(root,recursive=TRUE,showWarnings=FALSE)
 nodes<-data.table(id=c('root','north','south','east','west'),label=c('Supplied regional network','Northern operations','Southern operations','Eastern observations','Western observations'),parent=c(NA,'root','root','north','south'))
 edges<-data.table(source=c('root','root','north','south'),target=c('north','south','east','west'),value=c(12,9,7,6))

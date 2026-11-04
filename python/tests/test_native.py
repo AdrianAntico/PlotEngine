@@ -3,8 +3,8 @@ from decimal import Decimal
 from datetime import datetime,timezone
 import polars as pl
 import pytest
-import visualization_intelligence as vi
-from visualization_intelligence._data import identity
+import plotengine as vi
+from plotengine._data import identity
 
 @pytest.fixture
 def df():return pl.DataFrame({'quarter':['Q1','Q2','Q3'],'actual':[1.,1.+2**-52,-0.0],'planned':[2.,3.,None],'id':['a','b','c']})
@@ -163,7 +163,7 @@ def test_composition_edit_save_reopen_export(df,tmp_path):
 
 
 def test_design_uses_shared_canvas_tokens(df):
-    from visualization_intelligence.design import design_option
+    from plotengine.design import design_option
     dark=design_option(vi.design(mode='dark',style='scientific'))
     assert dark['backgroundColor']=='#0f172a'
     assert dark['textStyle']['color']=='#f1f5f9'
@@ -198,7 +198,7 @@ def test_asset_provenance_and_discovery():
     import hashlib
     from importlib.resources import files
     m=vi.shared_assets();assert m['source_sha']=='3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a'
-    for n,v in m['files'].items():assert hashlib.sha256(files('visualization_intelligence').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
+    for n,v in m['files'].items():assert hashlib.sha256(files('plotengine').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
     rows=vi.capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
 
 
@@ -240,7 +240,7 @@ def test_selection_modes_scope_and_reserved_column():
 
 
 def test_shared_design_contract_defaults_and_theme(df,tmp_path):
-    payload={'contract':'visualizationintelligence.designs','version':'1.0','entries':{'shared':{'name':'shared','kind':'theme','version':'1.0','settings':{'mode':'dark','fill':'gradient','labels':'all','interaction':'quiet','font_family':'Georgia'},'native':{'color':['#38bdf8']}}}}
+    payload={'contract':'plotengine.designs','version':'1.0','entries':{'shared':{'name':'shared','kind':'theme','version':'1.0','settings':{'mode':'dark','fill':'gradient','labels':'all','interaction':'quiet','font_family':'Georgia'},'native':{'color':['#38bdf8']}}}}
     r=vi.DesignRegistry(payload);r.export(tmp_path/'shared.json');assert json.loads((tmp_path/'shared.json').read_text())==payload
     c=vi.Bars(df,'quarter','actual',design='shared',registry=r)
     assert c.option['tooltip']['show'] is False and c.option['series'][0]['label']['show'] is True
@@ -251,7 +251,7 @@ def test_shared_design_contract_defaults_and_theme(df,tmp_path):
 
 
 def test_callback_paths_are_explicit_and_dataset_names_are_unrestricted():
-    from visualization_intelligence.display import chart_payload
+    from plotengine.display import chart_payload
     raw={'dataset':{'source':[{'javascript':'window.shouldNotExecute=true'}]},'series':[]}
     assert chart_payload(vi.Chart(raw))['evals']==[]
     with vi.configure(trust=True):
@@ -267,7 +267,7 @@ def test_native_unknown_metadata_and_public_iframe():
 
 
 def test_frame_time_types_and_live_composition_refusal(df):
-    from visualization_intelligence.display import chart_payload
+    from plotengine.display import chart_payload
     c=vi.Evolution(pl.DataFrame({'t':[0,11],'id':['a','a'],'y':[1.,2.]}),'id','y',time='t',keys='id',type='bar')
     assert c._frames['frames'][1]['metadata']['frame']['key']['t']==11
     with pytest.raises(vi.VIError,match='individual chart'):chart_payload(vi.Display(vi.Bars(df,'quarter','actual')))
@@ -333,7 +333,7 @@ def test_factor_identity_matches_existing_r_type():
 
 
 def test_live_style_patch_does_not_include_observations(df):
-    from visualization_intelligence.core import presentation_patch,dumps
+    from plotengine.core import presentation_patch,dumps
     c=vi.Bars(df,'quarter','actual');changed=c.customize(font_size=18,labels=True)
     patch=presentation_patch(c._option,changed._option)
     assert 'dataset' not in patch
@@ -377,7 +377,7 @@ def test_explicit_clear_survives_shared_spec_and_editable_reopen(df,tmp_path):
 
 def test_python_host_uses_direct_shared_mount_without_htmlwidgets():
     from importlib.resources import files
-    host=files('visualization_intelligence').joinpath('assets/python-mount.js').read_text(encoding='utf-8')
+    host=files('plotengine').joinpath('assets/python-mount.js').read_text(encoding='utf-8')
     assert 'vi.mount(el,x)' in host and 'root.HTMLWidgets=' not in host and 'compileAuthorized' in host and 'Function(' not in host
 
 

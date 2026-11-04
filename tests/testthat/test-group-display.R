@@ -162,8 +162,8 @@ test_that("the other Cartesian families and the legacy facet partition use the s
   values <- lapply(grid$panels, function(p) p$chart$prepared$data$Revenue)
   expect_true(any(vapply(values, function(v) identical(v, c(10, 20, 30)), logical(1))))
   expect_equal(sum(lengths(values)), 6)
-  expect_false("Facet" %in% getNamespaceExports("VisualizationIntelligence"))
-  expect_false("vi_facet" %in% getNamespaceExports("VisualizationIntelligence"))
+  expect_false("Facet" %in% getNamespaceExports("PlotEngine"))
+  expect_false("vi_facet" %in% getNamespaceExports("PlotEngine"))
   expect_match(vi_discover()$layout, "display='grid'", fixed = TRUE)
 })
 

@@ -6,7 +6,7 @@ Create, customize, save, and reopen through the installed public R package. Thes
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/parallel-atlas/atlas.R output-r inst/examples/parallel-atlas

@@ -1,6 +1,6 @@
 import math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 def test_interval_domain_uses_valid_segments_without_an_estimate_and_is_straight():
  for lower,estimate,upper in [(1.,2.,3.),(1.,None,3.),(-1e300,None,1e300),(1.,4.,3.),(3.,None,1.),(-0.,0.,1.)]:
   data=pl.DataFrame({'row':['A'],'lower':[lower],'estimate':pl.Series([estimate],dtype=pl.Float64),'upper':[upper]});before=data.clone()

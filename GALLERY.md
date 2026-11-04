@@ -529,7 +529,7 @@ One six-row table. One bar series and one Plan line. The same title, axis meanin
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 sales = pl.DataFrame({
     "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
@@ -559,7 +559,7 @@ for name in vi.designs().inspect():
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 sales <- data.table(
   month=c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
@@ -912,7 +912,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -931,7 +931,7 @@ chart.save("bars.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -961,7 +961,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 xy = pl.DataFrame({'x': [-2.0, -1.0, 0.0, 1.0, 2.0], 'y': [-1.1, -0.3, 0.5, 1.8, 2.1], 'density': [0.05, 0.2, 0.4, 0.2, 0.05], 'cdf': [0.01, 0.12, 0.5, 0.88, 0.99], 'residual': [0.2, -0.1, 0.0, 0.3, -0.2]})
 
@@ -980,7 +980,7 @@ chart.save("lines.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1010,7 +1010,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -1028,7 +1028,7 @@ chart.save("areas.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1057,7 +1057,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 xy = pl.DataFrame({'x': [-2.0, -1.0, 0.0, 1.0, 2.0], 'y': [-1.1, -0.3, 0.5, 1.8, 2.1], 'density': [0.05, 0.2, 0.4, 0.2, 0.05], 'cdf': [0.01, 0.12, 0.5, 0.88, 0.99], 'residual': [0.2, -0.1, 0.0, 0.3, -0.2]})
 
@@ -1076,7 +1076,7 @@ chart.save("points.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1106,7 +1106,7 @@ API route: **composition**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -1127,7 +1127,7 @@ chart.save("mixed.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1159,7 +1159,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -1178,7 +1178,7 @@ chart.save("grouped.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1208,7 +1208,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -1227,7 +1227,7 @@ chart.save("stacked.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1257,7 +1257,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 heat = pl.DataFrame({'row': ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'C'], 'column': ['I', 'II', 'III', 'I', 'II', 'III', 'I', 'II', 'III'], 'value': [1.0, 4.0, 2.0, 3.0, 5.0, 1.0, 2.0, 3.0, 6.0]})
 
@@ -1276,7 +1276,7 @@ chart.save("heatmap.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1306,7 +1306,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 ohlc = pl.DataFrame({'day': ['Mon', 'Tue', 'Wed', 'Thu'], 'open': [10.0, 11.0, 10.5, 12.0], 'close': [11.0, 10.5, 12.0, 12.5], 'low': [9.5, 10.0, 10.0, 11.5], 'high': [11.5, 12.0, 12.5, 13.0]})
 
@@ -1323,7 +1323,7 @@ chart.save("candles.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1351,7 +1351,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 orders = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'revenue': [42, 48, 45, 61, 58, 72], 'plan': [40, 50, 50, 60, 65, 70], 'visits': [320, 340, 300, 410, 390, 460]})
 
@@ -1369,7 +1369,7 @@ chart.save("pie.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1398,7 +1398,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 flows = pl.DataFrame({'source': ['Prepare', 'Prepare', 'Explore'], 'target': ['Explore', 'Report', 'Report'], 'value': [8.0, 2.0, 6.0]})
 
@@ -1417,7 +1417,7 @@ chart.save("sankey.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1447,7 +1447,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 nodes = pl.DataFrame({'id': ['a', 'b', 'c'], 'label': ['Prepare', 'Explore', 'Report'], 'x': [0.0, 100.0, 200.0], 'y': [0.0, 60.0, 0.0]})
 edges = pl.DataFrame({'id': ['ab', 'bc'], 'source': ['a', 'b'], 'target': ['b', 'c'], 'value': [1.0, 1.0]})
@@ -1467,7 +1467,7 @@ chart.save("network.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1498,7 +1498,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 nodes = pl.DataFrame({'id': ['a', 'b', 'c'], 'label': ['Prepare', 'Explore', 'Report'], 'x': [0.0, 100.0, 200.0], 'y': [0.0, 60.0, 0.0]})
 edges = pl.DataFrame({'id': ['ab', 'bc'], 'source': ['a', 'b'], 'target': ['b', 'c'], 'value': [1.0, 1.0]})
@@ -1518,7 +1518,7 @@ chart.save("scene.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1547,7 +1547,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 intervals = pl.DataFrame({'label': ['Alpha', 'Beta', 'Gamma'], 'estimate': [-0.2, 0.4, 0.9], 'lower': [-0.5, 0.1, 0.6], 'upper': [0.1, 0.7, 1.2]})
 
@@ -1568,7 +1568,7 @@ chart.save("forest.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1600,7 +1600,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 xy = pl.DataFrame({'x': [-2.0, -1.0, 0.0, 1.0, 2.0], 'y': [-1.1, -0.3, 0.5, 1.8, 2.1], 'density': [0.05, 0.2, 0.4, 0.2, 0.05], 'cdf': [0.01, 0.12, 0.5, 0.88, 0.99], 'residual': [0.2, -0.1, 0.0, 0.3, -0.2]})
 
@@ -1618,7 +1618,7 @@ chart.save("density.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1647,7 +1647,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 xy = pl.DataFrame({'x': [-2.0, -1.0, 0.0, 1.0, 2.0], 'y': [-1.1, -0.3, 0.5, 1.8, 2.1], 'density': [0.05, 0.2, 0.4, 0.2, 0.05], 'cdf': [0.01, 0.12, 0.5, 0.88, 0.99], 'residual': [0.2, -0.1, 0.0, 0.3, -0.2]})
 
@@ -1665,7 +1665,7 @@ chart.save("cdf.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1694,7 +1694,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 boxes = pl.DataFrame({'label': ['A', 'B', 'C'], 'lower': [1.0, 2.0, 0.5], 'q1': [2.0, 3.0, 1.5], 'median': [3.0, 4.0, 2.5], 'q3': [4.0, 6.0, 4.5], 'upper': [6.0, 7.0, 6.0]})
 
@@ -1716,7 +1716,7 @@ chart.save("boxes.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1749,7 +1749,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 xy = pl.DataFrame({'x': [-2.0, -1.0, 0.0, 1.0, 2.0], 'y': [-1.1, -0.3, 0.5, 1.8, 2.1], 'density': [0.05, 0.2, 0.4, 0.2, 0.05], 'cdf': [0.01, 0.12, 0.5, 0.88, 0.99], 'residual': [0.2, -0.1, 0.0, 0.3, -0.2]})
 
@@ -1767,7 +1767,7 @@ chart.save("diagnostics.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1796,7 +1796,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 surface = pl.DataFrame({'x': [-1.0, 0.0, 1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0], 'y': [-1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [0.0, 1.0, 0.0, 1.0, 2.0, 1.0, 0.0, 1.0, 0.0]})
 
@@ -1815,7 +1815,7 @@ chart.save("surface3d.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1845,7 +1845,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 surface = pl.DataFrame({'x': [-1.0, 0.0, 1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0], 'y': [-1.0, -1.0, -1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [0.0, 1.0, 0.0, 1.0, 2.0, 1.0, 0.0, 1.0, 0.0]})
 
@@ -1865,7 +1865,7 @@ chart.save("points3d.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1896,7 +1896,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 path = pl.DataFrame({'x': [0.0, 1.0, 1.0, 0.0, 0.0], 'y': [0.0, 0.0, 1.0, 1.0, 0.0], 'z': [0.0, 0.5, 1.0, 1.5, 2.0], 'path_id': ['path', 'path', 'path', 'path', 'path']})
 
@@ -1915,7 +1915,7 @@ chart.save("path3d.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -1946,7 +1946,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 vectors = pl.DataFrame({'id': ['u', 'v'], 'x': [0.0, 0.0], 'y': [0.0, 0.0], 'z': [0.0, 0.0], 'xend': [1.0, -0.5], 'yend': [0.5, 1.0], 'zend': [1.0, 0.5]})
 
@@ -1969,7 +1969,7 @@ chart.save("vectors3d.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2005,7 +2005,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2020,7 +2020,7 @@ chart.save("treemap.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2046,7 +2046,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2061,7 +2061,7 @@ chart.save("sunburst.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2087,7 +2087,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2102,7 +2102,7 @@ chart.save("funnel.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2128,7 +2128,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2143,7 +2143,7 @@ chart.save("gauge.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2169,7 +2169,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2184,7 +2184,7 @@ chart.save("radar.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2210,7 +2210,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2225,7 +2225,7 @@ chart.save("tree.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2251,7 +2251,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2266,7 +2266,7 @@ chart.save("calendar.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2292,7 +2292,7 @@ API route: **native**. Change the title, labels, palette and design through name
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 native = {'treemap': {'series': [{'type': 'treemap', 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'sunburst': {'series': [{'type': 'sunburst', 'radius': [0, '85%'], 'data': [{'name': 'Research', 'value': 6, 'children': [{'name': 'Methods', 'value': 4}, {'name': 'Data', 'value': 2}]}, {'name': 'Delivery', 'value': 4}]}]}, 'funnel': {'series': [{'type': 'funnel', 'left': '20%', 'width': '60%', 'data': [{'name': 'Inputs', 'value': 100}, {'name': 'Prepared', 'value': 80}, {'name': 'Published', 'value': 55}]}]}, 'gauge': {'series': [{'type': 'gauge', 'min': 0, 'max': 100, 'detail': {'formatter': '{value}%'}, 'data': [{'value': 72, 'name': 'Supplied progress'}]}]}, 'radar': {'radar': {'indicator': [{'name': 'Clarity', 'max': 10}, {'name': 'Fidelity', 'max': 10}, {'name': 'Reach', 'max': 10}, {'name': 'Speed', 'max': 10}, {'name': 'Control', 'max': 10}]}, 'series': [{'type': 'radar', 'data': [{'name': 'Supplied profile', 'value': [8, 9, 7, 6, 9]}], 'areaStyle': {'opacity': 0.18}}]}, 'tree': {'series': [{'type': 'tree', 'data': [{'name': 'Question', 'children': [{'name': 'Evidence', 'children': [{'name': 'Supplied data'}]}, {'name': 'Delivery'}]}], 'left': '12%', 'right': '15%', 'label': {'position': 'left'}, 'leaves': {'label': {'position': 'right'}}}]}, 'calendar': {'visualMap': {'min': 0, 'max': 8, 'orient': 'horizontal', 'left': 'center', 'bottom': 5}, 'calendar': {'range': '2026-01', 'top': 65, 'cellSize': ['auto', 24]}, 'series': [{'type': 'heatmap', 'coordinateSystem': 'calendar', 'data': [['2026-01-02', 2], ['2026-01-05', 7], ['2026-01-10', 4], ['2026-01-19', 8]]}]}, 'parallel': {'parallelAxis': [{'dim': 0, 'name': 'Cost'}, {'dim': 1, 'name': 'Benefit'}, {'dim': 2, 'name': 'Risk'}], 'series': [{'type': 'parallel', 'lineStyle': {'width': 3}, 'data': [[2, 8, 3], [4, 9, 2], [1, 5, 6]]}]}}
 
@@ -2307,7 +2307,7 @@ chart.save("parallel.vi")
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2333,7 +2333,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2363,7 +2363,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2394,7 +2394,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"
@@ -2426,7 +2426,7 @@ API route: **constructor**. Change the title, labels, palette and design through
 
 ```r
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 # Run from the repository root; prepared fixtures are shipped with VI.
 here <- "inst/examples/product-gallery"

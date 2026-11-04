@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_calendar_paint_preserves_sparse_mapping_and_authored_layout(tmp_path):
  d=pl.DataFrame({'day':['2026-01-02','2026-02-03'],'v':[1.,None]})

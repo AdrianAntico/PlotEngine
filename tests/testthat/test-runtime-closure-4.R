@@ -1,16 +1,16 @@
 test_that("event changes retain option resolution but never cache callback admission", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
+ prior<-PlotEngine:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
  d<-data.table::data.table(x=c("a","b"),y=c(-0,1+.Machine$double.eps))
  c<-Bars(d,"x","y");before<-vi_plot_option(c)
  changed<-vi_customize(c,on_click=htmlwidgets::JS("function(p){return p.name;}"))
- expect_identical(VisualizationIntelligence:::.vi_option_stamp(c),VisualizationIntelligence:::.vi_option_stamp(changed))
+ expect_identical(PlotEngine:::.vi_option_stamp(c),PlotEngine:::.vi_option_stamp(changed))
  expect_identical(vi_plot_option(changed),before)
  expect_identical(vi_plot_option(vi_customize(changed,on_click=NULL)),before)
  vi_config(trust=FALSE)
  expect_s3_class(vi_render(changed),"htmlwidget")
  expect_error(vi_customize(changed,on_click=htmlwidgets::JS("function(p){return 9;}")),"VI_CALLBACK")
  moved<-changed;moved$prepared$data$y[2]<-9
- expect_false(identical(VisualizationIntelligence:::.vi_option_stamp(changed),VisualizationIntelligence:::.vi_option_stamp(moved)))
+ expect_false(identical(PlotEngine:::.vi_option_stamp(changed),PlotEngine:::.vi_option_stamp(moved)))
  expect_identical(changed$prepared$data$y,d$y)
 })
 test_that("OHLC non-finite values refuse while ordinary NA remains an explicit gap", {
@@ -26,18 +26,18 @@ test_that("OHLC non-finite values refuse while ordinary NA remains an explicit g
 })
 
 test_that("native widget transformations retain only admitted callback bytes", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=FALSE)
+ prior<-PlotEngine:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=FALSE)
  d<-data.table::data.table(x=c(0,1,0,1),y=c(0,0,1,1),z=c(-0,1+.Machine$double.eps,2,3))
  b<-SurfaceViews(d,"x","y","z")
  expect_s3_class(vi_customize(b,theme="nocturne"),"vi_board")
- c<-vi_chart(list(series=list(list(type="scatter",data=list(list(1,2)))),tooltip=list(formatter=VisualizationIntelligence:::.vi_js("function(p){return p.name;}"))))
+ c<-vi_chart(list(series=list(list(type="scatter",data=list(list(1,2)))),tooltip=list(formatter=PlotEngine:::.vi_js("function(p){return p.name;}"))))
  w<-vi_render(c);expect_length(attr(w,"vi_message_callbacks"),1)
  changed<-w;changed$x$option$tooltip$formatter<-htmlwidgets::JS("function(p){return 'changed';}")
  expect_error(vi_customize(changed,title="No escalation"),"VI_CALLBACK")
 })
 
 test_that("constructor reuse equals full resolution for changed supplied observations", {
- env<-get(".vi_cfg_env",asNamespace("VisualizationIntelligence"));old<-env$force_resolve;on.exit(env$force_resolve<-old,add=TRUE)
+ env<-get(".vi_cfg_env",asNamespace("PlotEngine"));old<-env$force_resolve;on.exit(env$force_resolve<-old,add=TRUE)
  for(fn in list(Bars,Lines,Areas,Points)) {
   env$force_resolve<-FALSE
   first<-fn(data.table::data.table(x=c("a","b","c"),y=c(1001,1001.5,1001+1/3)),"x","y",title="first")
@@ -55,7 +55,7 @@ test_that("constructor reuse equals full resolution for changed supplied observa
 
 test_that("compatible constructor continuation actually avoids full recompilation", {
  Bars(data.frame(x=c("a","b","c"),y=c(1001,1001.5,1001+1/3)),"x","y",title="rev 1001")
- testthat::local_mocked_bindings(.vi_plot_option_compute=function(x)stop("unexpected full resolution"),.package="VisualizationIntelligence")
+ testthat::local_mocked_bindings(.vi_plot_option_compute=function(x)stop("unexpected full resolution"),.package="PlotEngine")
  d<-data.frame(x=c("a","b","c"),y=c(1002,1002.5,1002+1/3))
  next_chart<-Bars(d,"x","y",title="rev 1002")
  expect_identical(vi_plot_option(next_chart)$title$text,"rev 1002")
@@ -77,18 +77,18 @@ test_that("time instants render in UTC unless native intent overrides", {
 })
 
 test_that("direct live payload and fused wire retain the existing serialized protocol", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
+ prior<-PlotEngine:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
  d<-data.table::data.table(id=c("A","B","C"),x=c("a","b","c"),y=c(-0,1+.Machine$double.eps,NA_real_))
  charts<-list(Bars(d,"x","y",on_click=htmlwidgets::JS("function(p){return p.name;}")),vi_selection(Lines(d,"x","y"),"id"))
- old_wire<-function(x){x<-VisualizationIntelligence:::.vi_publish_javascript(VisualizationIntelligence:::.vi_admit_javascript(x));VisualizationIntelligence:::vi_reject_nonfinite(x);attr(x,"TOJSON_ARGS")<-VisualizationIntelligence:::vi_json_args();as.character(htmlwidgets:::toJSON(list(x=x,evals=htmlwidgets::JSEvals(x))))}
+ old_wire<-function(x){x<-PlotEngine:::.vi_publish_javascript(PlotEngine:::.vi_admit_javascript(x));PlotEngine:::vi_reject_nonfinite(x);attr(x,"TOJSON_ARGS")<-PlotEngine:::vi_json_args();as.character(htmlwidgets:::toJSON(list(x=x,evals=htmlwidgets::JSEvals(x))))}
  for(c in charts)for(transport in c("auto","rows","columns")) {
-  legacy<-VisualizationIntelligence:::.vi_message_widget(vi_widget(c,transport=transport),c)
-  direct<-VisualizationIntelligence:::.vi_chart_message_payload(c,transport=transport)
-  expect_identical(VisualizationIntelligence:::.vi_live_wire(direct),old_wire(legacy))
+  legacy<-PlotEngine:::.vi_message_widget(vi_widget(c,transport=transport),c)
+  direct<-PlotEngine:::.vi_chart_message_payload(c,transport=transport)
+  expect_identical(PlotEngine:::.vi_live_wire(direct),old_wire(legacy))
  }
  vi_config(trust=FALSE)
- expect_error(VisualizationIntelligence:::.vi_live_wire(list(nested=list(handler=htmlwidgets::JS("function(){return 1;}")))),"VI_CALLBACK")
- expect_error(VisualizationIntelligence:::.vi_live_wire(list(nested=c(1,Inf))),"cannot be JSON")
+ expect_error(PlotEngine:::.vi_live_wire(list(nested=list(handler=htmlwidgets::JS("function(){return 1;}")))),"VI_CALLBACK")
+ expect_error(PlotEngine:::.vi_live_wire(list(nested=c(1,Inf))),"cannot be JSON")
 })
 
 
@@ -101,7 +101,7 @@ test_that("partial retained native series styling preserves untouched scientific
   expect_length(after$series,2L)
   expect_identical(after$series[[1L]]$lineStyle$width,4)
   expect_identical(after$series[[2L]],before$series[[2L]])
-  expect_identical(VisualizationIntelligence:::.vi_config_projection(after),VisualizationIntelligence:::.vi_config_projection(before))
+  expect_identical(PlotEngine:::.vi_config_projection(after),PlotEngine:::.vi_config_projection(before))
   expect_identical(next_chart$prepared$data,d)
  }
  for(patch in list(list(series=list(list(encode=list(y="volume")))),list(series=list(list(type="bar"))),list(series=list(list(data=list(999))))))

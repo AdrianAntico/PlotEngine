@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def example():
  d=pl.DataFrame(dict(t=[0,0,1,1],id=['A','B']*2,x=[-0.,1.0000000000000002]*2,y=[1.,2.,3.,4.]))

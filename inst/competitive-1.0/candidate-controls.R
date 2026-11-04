@@ -1,7 +1,7 @@
 args<-commandArgs(TRUE);root<-normalizePath(args[1],winslash="/");out<-normalizePath(args[2],winslash="/")
-.libPaths(c(file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex/check-317515b/VisualizationIntelligence.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
+.libPaths(c(file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-0.3.0-Codex/check-317515b/PlotEngine.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
 extra_libraries<-Sys.getenv(c("VI_BACKEND_LIBRARY","VI_COMPETITOR_CURRENT_LIBRARY","VI_COMPETITOR_LIBRARY","VI_DEPENDENCY_LIBRARY"));.libPaths(c(extra_libraries[nzchar(extra_libraries)],.libPaths()))
-library(VisualizationIntelligence);source(file.path(root,"candidates.R"));source(file.path(root,"generated-appearance.R"))
+library(PlotEngine);source(file.path(root,"candidates.R"));source(file.path(root,"generated-appearance.R"))
 d<-data.table::data.table(x=1:3,a=c(2,4,6));d2<-data.table::data.table(x=c(1,3,5),a=c(10,20,30));meta<-list(units=list(list(ref=vi_ref("a"),unit="count")))
 a<-vi_api_candidates();results<-list();check<-function(id,expr){v<-tryCatch(isTRUE(force(expr)),error=function(e){cat("ERROR",conditionMessage(e),"\n");FALSE});results[[id]]<<-v;cat(id,v,"\n")};refuses<-function(expr)inherits(tryCatch(force(expr),error=identity),"error")
 first<-function(z)if(is.null(names(z)))z[[1L]] else z

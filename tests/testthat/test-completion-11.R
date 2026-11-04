@@ -12,7 +12,7 @@ test_that("self, feedback, empty and selectable groups share the scene renderer"
  expect_error(vi_scene(n,e[1,,drop=FALSE],selection="bogus"),"arg")
 })
 test_that("selection keys are typed, unambiguous and independent of row order", {
- key<-VisualizationIntelligence:::.vi_entity_keys
+ key<-PlotEngine:::.vi_entity_keys
  a<-data.frame(id=c("same","other"));expect_identical(key(a,"id","node"),rev(key(a[2:1,,drop=FALSE],"id","node")))
  expect_false(identical(key(data.frame(id=1L),"id","node"),key(data.frame(id=1),"id","node")))
  expect_false(identical(key(data.frame(a="a:b",b="c"),c("a","b"),"node"),key(data.frame(a="a",b="b:c"),c("a","b"),"node")))

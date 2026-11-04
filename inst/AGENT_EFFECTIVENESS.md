@@ -3,7 +3,7 @@
 Start with `vi_discover()` for a short structured guide, then ask for an explicit supplied analytical intent with `compact=TRUE, executable=TRUE`. No column-name guessing or scientific estimation occurs.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 vi_discover()
 card <- vi_discover("compare actual planned amounts", compact=TRUE,
   executable=TRUE, input_kind="table", limit=1)[[1]]
@@ -48,7 +48,7 @@ Adverse attempts remain visible in [the evidence directory](agent-effectiveness-
 After installing VI, run each command in a fresh R session. Use a new output directory each time:
 
 ```r
-script <- system.file("examples/agent-effectiveness/ordinary.R", package="VisualizationIntelligence", mustWork=TRUE)
+script <- system.file("examples/agent-effectiveness/ordinary.R", package="PlotEngine", mustWork=TRUE)
 system2(file.path(R.home("bin"), "Rscript"), c(shQuote(script), shQuote("ordinary-output")))
 # Substitute scientific.R or ecosystem.R for the other workflows.
 ```
@@ -77,7 +77,7 @@ Use the maintained public [live Shiny witness](examples/product-experience-3-liv
 
 ```r
 shiny::runApp(system.file("examples/product-experience-3-live-app.R",
-  package="VisualizationIntelligence", mustWork=TRUE))
+  package="PlotEngine", mustWork=TRUE))
 ```
 
 `vi_ready(proxy)` acknowledges current model/collection application; it is not a universal completed-paint guarantee. Requiring `render_finished` for every initial/no-op/linked operation timed out in the harness; those diagnostics remain preserved. Relevant contrast assertions wait for actual bar finished paint and inspect ZRender text fills. Original17 checks and six-agent outcomes remain tied to their own sources, not inherited by these successors.

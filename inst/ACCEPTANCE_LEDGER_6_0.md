@@ -39,7 +39,7 @@ This is the current acceptance register. It is organized by underlying issue. Le
 
 This documentation is a child of `d35d7fd`. It is not inside that commit. No release candidate is qualified below.
 
-Host: Windows, Rscript `C:\Program Files\R\R-4.5.2\bin\Rscript.exe`, Python `C:\Python312\python.exe`. Installed from this worktree at `d35d7fd`: R package VisualizationIntelligence 0.3.0 into `C:/Users/Bizon/AppData/Local/Temp/vi-qualification6-lib`, with dependencies from `vi-dist-lib`; Python visualization-intelligence 0.1.0 with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-qualification6-py`. ReportIntelligence was imported from `C:/Users/Bizon/Documents/GitHub/ReportIntelligence-architecture/python` at `01cca6cd1d68fccd6d47f5c3654b1247edb3b134` (tree `56253dff2fec4f7a3e3b96661ab98b9b2df05fcc`). That checkout was not modified.
+Host: Windows, Rscript `C:\Program Files\R\R-4.5.2\bin\Rscript.exe`, Python `C:\Python312\python.exe`. Installed from this worktree at `d35d7fd`: R package PlotEngine 0.3.0 into `C:/Users/Bizon/AppData/Local/Temp/vi-qualification6-lib`, with dependencies from `vi-dist-lib`; Python plotengine 0.1.0 with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-qualification6-py`. ReportIntelligence was imported from `C:/Users/Bizon/Documents/GitHub/ReportIntelligence-architecture/python` at `01cca6cd1d68fccd6d47f5c3654b1247edb3b134` (tree `56253dff2fec4f7a3e3b96661ab98b9b2df05fcc`). That checkout was not modified.
 
 Statuses:
 
@@ -80,11 +80,11 @@ Statuses:
 - Owner: asset manifest. This lane did not run `python/tools/sync_assets.py` and did not edit the catalogs or the schema.
 - Current result: the two capability copies match. The packaged schema matches the inst schema after one carriage return is normalized. The provenance test passed.
 - Evidence, measured on this tree:
-  - `inst/catalog/visualization-capabilities-0.3.0.json` and `python/src/visualization_intelligence/assets/capabilities.json`: 1,276,334 bytes, sha256 `156e01cf10c2e52bd7f68f75a6fc5635b8c294e80095f81e46e24bbba21dc4d7`.
-  - `python/src/visualization_intelligence/assets/echarts-option-6.1.0.json`: 659,697 bytes, sha256 `59d8ba4969af727a672306c27ec3d3f0a47523fa95c42fa706935388131aea46`.
+  - `inst/catalog/visualization-capabilities-0.3.0.json` and `python/src/plotengine/assets/capabilities.json`: 1,276,334 bytes, sha256 `156e01cf10c2e52bd7f68f75a6fc5635b8c294e80095f81e46e24bbba21dc4d7`.
+  - `python/src/plotengine/assets/echarts-option-6.1.0.json`: 659,697 bytes, sha256 `59d8ba4969af727a672306c27ec3d3f0a47523fa95c42fa706935388131aea46`.
   - `inst/schema/echarts-option-6.1.0.json`: 659,698 bytes, sha256 `ef13b3d70c63958d3190eff580a0d8874f72ebd7336270964ae017acf15f1bed`.
   - `inst/htmlwidgets/lib/vi-live/vi-player.js`: 22,405 bytes, sha256 `022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081`.
-  - `python/src/visualization_intelligence/assets/shared-assets.json`: 2,625 bytes, sha256 `fc5a03fe80f2d292f388005a5c48d85b61119113071933b4794ded849781d716`, `source_sha` `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`.
+  - `python/src/plotengine/assets/shared-assets.json`: 2,625 bytes, sha256 `fc5a03fe80f2d292f388005a5c48d85b61119113071933b4794ded849781d716`, `source_sha` `3cd89c247c3f77c32bafdc58a84e7ddf6c82b06a`.
 - Closure disposition: Verified closed for these bytes and for the one provenance test. The rest of `test_native.py` was not run.
 - Remaining limitation: the inst schema was not rewritten to drop the extra carriage return.
 
@@ -146,7 +146,7 @@ Statuses:
 ## ReportIntelligence import
 
 - Original tested revision: ledger 3.0 at ReportIntelligence `24a009cec3eb57debeb70dee425b35084938e012`, then the export column at `b0009ab` against `01cca6cd`.
-- Current tested revision: VisualizationIntelligence `d35d7fd` with ReportIntelligence `01cca6cd`. Python sources are unchanged between `b0009ab` and `d35d7fd`.
+- Current tested revision: PlotEngine `d35d7fd` with ReportIntelligence `01cca6cd`. Python sources are unchanged between `b0009ab` and `d35d7fd`.
 - Reproduction: construct the charts below from the installed package and call `assert_data_only`, `chart_points`, `read_chart`, and `chart_from_visualization`. `assert_data_only` is `reportintelligence.trust`. `chart_points` is `reportintelligence.spec`. The other two are `reportintelligence.vi_ingest`. HTML was not rendered. Office files were not written. This lane did not edit ReportIntelligence.
 - Owner: Codex for the VI export. ReportIntelligence owns what it accepts. The security check stays `assert_data_only` / `ARBITRARY_SCRIPT`.
 - Current result, one fixture each:
@@ -172,7 +172,7 @@ Statuses:
 
 - Original tested revision: `ca2188f26ea4653f7a604a0b4a8b919818389ca1` (parent `b0009ab`).
 - Current tested revision: not on `origin/main`. The published combined commit is `efa54e6` on `origin/dots/visual-regression-v4`.
-- Reproduction: `git diff --stat d35d7fd efa54e6`. Product files in that diff are `R/design_native.R`, `python/src/visualization_intelligence/remaining.py`, `python/src/visualization_intelligence/theme_application.py`, `python/tests/test_tree_label_reading.py`, and `tests/testthat/test-tree-label-reading.R`, plus `tools/visual_regression_v4/`.
+- Reproduction: `git diff --stat d35d7fd efa54e6`. Product files in that diff are `R/design_native.R`, `python/src/plotengine/remaining.py`, `python/src/plotengine/theme_application.py`, `python/tests/test_tree_label_reading.py`, and `tests/testthat/test-tree-label-reading.R`, plus `tools/visual_regression_v4/`.
 - Owner: Dots.
 - Current result: `d35d7fd` does not contain those label and caption edits. `efa54e6` does. This lane did not install `efa54e6`.
 - Evidence: the diff stat is 33 files, +5970/−5, and the merge parents are `d35d7fd` and `ca2188f`. `tools/visual_regression_v4/INTEGRATION.md` on that commit reports 333 focused R expectations, 36 Python tests, and eight targeted browser views. The commit message says the same focused totals.
@@ -182,8 +182,8 @@ Statuses:
 ## Long provenance caption
 
 - Original tested revision: Dots recorded the 390px clip while integrating visual regression, against the runtime that became `d35d7fd`.
-- Current tested revision: `d35d7fd`, and the same JavaScript file is unchanged in `efa54e6` (the merge diff does not include `inst/htmlwidgets/visualizationintelligence.js`).
-- Reproduction: `fitCaption` in `inst/htmlwidgets/visualizationintelligence.js`. It returns immediately when a media branch has a title, a grid top, a legend top, or a toolbox, unless that branch is recognized as generated. Recognition requires a title `textStyle.width` of 620 or 268, or a dataZoom id prefixed `vi-adaptive-`.
+- Current tested revision: `d35d7fd`, and the same JavaScript file is unchanged in `efa54e6` (the merge diff does not include `inst/htmlwidgets/plotengine.js`).
+- Reproduction: `fitCaption` in `inst/htmlwidgets/plotengine.js`. It returns immediately when a media branch has a title, a grid top, a legend top, or a toolbox, unless that branch is recognized as generated. Recognition requires a title `textStyle.width` of 620 or 268, or a dataZoom id prefixed `vi-adaptive-`.
 - Owner: Codex. Dots' commit message leaves this reproduction with the runtime owner. This lane did not edit the function.
 - Current result: the early return is present on `d35d7fd`.
 - Evidence: the function text on this tree, at the media scan that sets `custom` and returns. This lane did not open a browser at 390px.

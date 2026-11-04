@@ -8,7 +8,7 @@ Horizontal navigation uses the shared `dataZoom` rule with candle spacing 18. Th
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/candles-atlas/atlas.R output-r

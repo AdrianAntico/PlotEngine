@@ -1,13 +1,13 @@
-# Run with shiny::runApp(system.file("examples/scenario-evolution-app.R", package="VisualizationIntelligence"))
-library(VisualizationIntelligence)
+# Run with shiny::runApp(system.file("examples/scenario-evolution-app.R", package="PlotEngine"))
+library(PlotEngine)
 library(shiny)
-source(system.file("examples/scenario-evolution.R",package="VisualizationIntelligence"),local=TRUE)
+source(system.file("examples/scenario-evolution.R",package="PlotEngine"),local=TRUE)
 ui<-fluidPage(titlePanel("Navigate supplied scenarios"),
  actionButton("stress","Stress at quarter time"),actionButton("last","Last supplied time"),
  actionButton("empty","Baseline empty state"),actionButton("invalid","Unavailable exact time"),
  actionButton("customize","Customize current state"),textOutput("notice"),
- fluidRow(column(6,visualizationintelligenceOutput("process",height="500px")),
-          column(6,visualizationintelligenceOutput("values",height="500px"))),
+ fluidRow(column(6,plotengineOutput("process",height="500px")),
+          column(6,plotengineOutput("values",height="500px"))),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  output$process<-renderVisualizationintelligence(vi_evolution(scene,process,playback_group="live-scenarios"))

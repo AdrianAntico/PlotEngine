@@ -2,7 +2,7 @@
 
 Polars supplies the stage table. Pandas supplies the quiet-forecast
 readings. The page loads the vendored ECharts scripts and calls
-VisualizationIntelligence.mount. It is a demonstration of that renderer,
+PlotEngine.mount. It is a demonstration of that renderer,
 not a Python package.
 """
 
@@ -65,7 +65,7 @@ def page(stages, reading, spatial):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VisualizationIntelligence shared renderer</title>
+<title>PlotEngine shared renderer</title>
 <style>
   body {{ margin: 0; background: #0f172a; color: #f1f5f9; font-family: Georgia, serif; }}
   h1 {{ font-size: 22px; margin: 16px 16px 0; }}
@@ -93,7 +93,7 @@ def page(stages, reading, spatial):
 <script src="../../htmlwidgets/lib/vi-live/vi-selection.js"></script>
 <script src="../../htmlwidgets/lib/vi-live/vi-live.js"></script>
 <script src="../../htmlwidgets/lib/vi-live/vi-player.js"></script>
-<script src="../../htmlwidgets/visualizationintelligence.js"></script>
+<script src="../../htmlwidgets/plotengine.js"></script>
 <script>
 (function () {{
   var supplied = {data};
@@ -104,7 +104,7 @@ def page(stages, reading, spatial):
     window.__viProbe = text;
   }}
   try {{
-  var VI = window.VisualizationIntelligence;
+  var VI = window.PlotEngine;
   function barOption(title) {{
     return {{
       title: {{ text: title, subtext: "Supplied stage totals" }},

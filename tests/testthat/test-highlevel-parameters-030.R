@@ -29,10 +29,10 @@ test_that("saved nested mutations cannot evade parameter validation", {
 
 test_that("misnamed rendered style targets refuse with available names", {
   cfg<-vi_config(series=list(actaul=vi_series_style(color="#1763b1")))
-  expect_error(VisualizationIntelligence:::.vi_config_targets(cfg,c("actual","planned")),
+  expect_error(PlotEngine:::.vi_config_targets(cfg,c("actual","planned")),
     "unknown target actaul.*Available rendered targets: actual, planned",class="vi_parameter_error")
   good<-vi_config(series=list(actual=vi_series_style(color="#1763b1")))
-  expect_identical(VisualizationIntelligence:::.vi_config_targets(good,c("actual","planned")),good)
+  expect_identical(PlotEngine:::.vi_config_targets(good,c("actual","planned")),good)
 })
 
 test_that("configuration has explicit independent axes and bounded display controls", {
@@ -70,7 +70,7 @@ test_that("presentation resolution cannot silently replace analytical mappings",
   data<-vi_prepare_data(data.table::data.table(x=c("A","B"),value=c(2,3)),
     metadata=list(source=list(id="literal-admission-witness")))
   before<-vi_plot_option(vi_plot(data,"x","value",type="bar"))
-  guard<-VisualizationIntelligence:::.vi_config_mapping_check
+  guard<-PlotEngine:::.vi_config_mapping_check
   styled<-before;styled$series[[1]]$itemStyle<-list(color="#1763b1")
   styled$xAxis[[1]]$axisLabel<-list(rotate=30)
   styled$title$text<-"Custom title"

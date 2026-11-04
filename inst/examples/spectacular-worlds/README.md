@@ -1,6 +1,6 @@
 # Living mathematical explanations
 
-Use installed VisualizationIntelligence. Python: `python worlds.py NEW_OUTPUT`.
+Use installed PlotEngine. Python: `python worlds.py NEW_OUTPUT`.
 R: `Rscript worlds.R THIS_EXAMPLE_DIRECTORY NEW_OUTPUT`.
 Both save, reopen, edit one nested view and export an offline HTML display. Python includes linked coefficient views, a separate supplied-signal view and a central distribution-mass interval. R uses the same supplied coefficients and probability rows. Player controls navigate only supplied states.
 

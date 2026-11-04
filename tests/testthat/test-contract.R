@@ -1,7 +1,7 @@
 test_that("constructors identify the contract and refuse foreign widgets", {
   payload <- vi_payload(data.frame(x = 1), id = "meas", roles = list(x = "measure"))
   expect_s3_class(payload, "vi_payload")
-  expect_identical(payload$contract, "visualizationintelligence.payload")
+  expect_identical(payload$contract, "plotengine.payload")
   expect_identical(payload$version, "0.1.1")
   expect_identical(payload$roles$x, "measure")
 
@@ -17,7 +17,7 @@ test_that("constructors identify the contract and refuse foreign widgets", {
   expect_s3_class(controls$on[[1]]$handler, "JS_EVAL")
 
   chart <- vi_chart(list(series = list(list(type = "bar"))), controls)
-  expect_identical(chart$contract, "visualizationintelligence.chart")
+  expect_identical(chart$contract, "plotengine.chart")
   expect_identical(chart$option$series[[1]]$type, "bar")
 
   foreign <- structure(list(), class = "echarts4r")
@@ -122,7 +122,7 @@ test_that("length-one data arrays stay lists and indexes stay scalars", {
 })
 
 test_that("the foundation imports htmlwidgets and not the refused packages", {
-  description <- utils::packageDescription("VisualizationIntelligence")
+  description <- utils::packageDescription("PlotEngine")
   imports <- description[["Imports"]]
   suggests <- description[["Suggests"]]
   expect_match(imports, "htmlwidgets")
@@ -138,19 +138,19 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
 
 test_that("the installed contract and the pinned ECharts build are present", {
   contract <- readLines(
-    system.file("CONTRACT.md", package = "VisualizationIntelligence"),
+    system.file("CONTRACT.md", package = "PlotEngine"),
     warn = FALSE
   )
-  expect_true(any(grepl("visualizationintelligence.chart", contract, fixed = TRUE)))
+  expect_true(any(grepl("plotengine.chart", contract, fixed = TRUE)))
   script <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "setOption", fixed = TRUE)
   expect_no_match(script, "evalFun", fixed = TRUE)
   expect_no_match(script, "eval(", fixed = TRUE)
   yaml <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.yaml", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.yaml", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(yaml, "6.1.0", fixed = TRUE)
@@ -158,7 +158,7 @@ test_that("the installed contract and the pinned ECharts build are present", {
 
   library_path <- system.file(
     "htmlwidgets/lib/echarts-6.1.0/echarts.min.js",
-    package = "VisualizationIntelligence"
+    package = "PlotEngine"
   )
   info <- file.info(library_path)
   raw <- readChar(library_path, as.integer(info$size), useBytes = TRUE)
@@ -168,11 +168,11 @@ test_that("the installed contract and the pinned ECharts build are present", {
   expect_true(hits[[1]] > 0L)
   expect_true(file.exists(system.file(
     "htmlwidgets/lib/echarts-6.1.0/LICENSE",
-    package = "VisualizationIntelligence"
+    package = "PlotEngine"
   )))
   expect_true(file.exists(system.file(
     "htmlwidgets/lib/echarts-6.1.0/NOTICE",
-    package = "VisualizationIntelligence"
+    package = "PlotEngine"
   )))
   expect_true(requireNamespace("digest", quietly = TRUE))
   bytes <- readBin(library_path, "raw", as.integer(info$size))
@@ -276,7 +276,7 @@ test_that("an empty event query is stored as NULL", {
 })
 
 test_that("Shiny output helpers exist without importing shiny", {
-  output <- visualizationintelligenceOutput("plot")
+  output <- plotengineOutput("plot")
   expect_s3_class(output, "shiny.tag.list")
   expect_true(is.function(renderVisualizationintelligence))
 })

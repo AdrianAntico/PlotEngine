@@ -1,11 +1,11 @@
-# Four-hour VisualizationIntelligence product sprint
+# Four-hour PlotEngine product sprint
 
 Historical sprint record, bound to `7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296`. It is not current product guidance. Later composition uses `group` and `display`, and `Display`, tabs, and sections. The `vi_facet` call below belongs to this record. Current chart calls are in the README. No release promotion or blanket competitive-superiority score is asserted.
 
 ## Ordinary charts and composition
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d <- data.table(month=c("Jan","Feb","Mar"), revenue=c(12,18,15), rate=c(.2,.3,.25))
 p <- vi_bar(d, "month", "revenue", labels=FALSE,
@@ -45,7 +45,7 @@ vi_update(proxy, label_by=NULL)  # Explicit removal
 
 ## Runnable installed examples
 
-Run `source(system.file("examples/NAME.R",package="VisualizationIntelligence"))` for portable displays. Owner app scripts such as phase-explorer, operating-points, supplied-forest, response-surface, supplied-density, supplied-compositions, joint-posterior, transport-3d, staged-flows and hierarchy-intervals start their own Shiny server: run their installed path with Rscript (and optional port), as shown in their corresponding README. The direct-evolution, dynamic-outputs, live-aesthetics, entity-evolution and scenario-evolution app scripts return a Shiny app object and support `shiny::runApp(system.file("examples/NAME-app.R",package="VisualizationIntelligence"))`. Do not wrap a self-running owner script in another runApp call.
+Run `source(system.file("examples/NAME.R",package="PlotEngine"))` for portable displays. Owner app scripts such as phase-explorer, operating-points, supplied-forest, response-surface, supplied-density, supplied-compositions, joint-posterior, transport-3d, staged-flows and hierarchy-intervals start their own Shiny server: run their installed path with Rscript (and optional port), as shown in their corresponding README. The direct-evolution, dynamic-outputs, live-aesthetics, entity-evolution and scenario-evolution app scripts return a Shiny app object and support `shiny::runApp(system.file("examples/NAME-app.R",package="PlotEngine"))`. Do not wrap a self-running owner script in another runApp call.
 
 | Experience | Runnable entry/app | Evidence and actual images |
 | --- | --- | --- |

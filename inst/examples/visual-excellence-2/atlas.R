@@ -1,5 +1,5 @@
-# Run with installed VisualizationIntelligence. CSVs are illustrative display fixtures.
-library(VisualizationIntelligence)
+# Run with installed PlotEngine. CSVs are illustrative display fixtures.
+library(PlotEngine)
 args<-commandArgs(trailingOnly=TRUE);out<-args[[1]];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 here<-args[[2]];d<-data.table::fread(file.path(here,"area.csv"));m<-data.table::fread(file.path(here,"heatmap.csv"))
 plots<-list(

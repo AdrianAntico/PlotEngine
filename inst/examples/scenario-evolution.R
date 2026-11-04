@@ -1,5 +1,5 @@
 # Runnable installed-package example. Optional argument: NEW export directory.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 registry <- data.table(scenario=c(rep("Baseline",4),rep("Stress",3)),
                        time=c(0,.25,2,7.5,0,.25,7.5))

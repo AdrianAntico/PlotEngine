@@ -15,7 +15,7 @@ notes under `inst/` are historical records.
 | `DESCRIPTION`, `NAMESPACE`, `R/`, `man/`, `tests/` | R package metadata, implementation, help and tests |
 | `python/pyproject.toml`, `python/setup.py`, `python/src/`, `python/tests/` | Python packaging, implementation and tests |
 | `inst/htmlwidgets/` | Canonical R widget and shared native runtime assets |
-| `python/src/visualization_intelligence/assets/` | Packaged Python runtime assets and source-bound manifest |
+| `python/src/plotengine/assets/` | Packaged Python runtime assets and source-bound manifest |
 | `inst/config/`, `inst/schema/`, `inst/catalog/` | Configuration resources, schema and versioned capability catalog |
 | `inst/designs/` | Theme/design resources |
 | [Executable examples](inst/examples/), [Python examples](python/examples/) | Supplied-data demonstrations; README examples have an execution [manifest](inst/examples/readme/MANIFEST.json) |
@@ -45,9 +45,9 @@ from the repository root, with the existing dependencies available:
 
 ```sh
 R CMD build .
-R CMD INSTALL --library=/absolute/path/to/test-library VisualizationIntelligence_0.3.0.tar.gz
+R CMD INSTALL --library=/absolute/path/to/test-library PlotEngine_0.3.0.tar.gz
 python -m pip wheel --no-deps --no-build-isolation ./python --wheel-dir /absolute/path/to/wheels
-python -m pip install --no-deps --target /absolute/path/to/test-site /absolute/path/to/wheels/visualization_intelligence-0.1.0-py3-none-any.whl
+python -m pip install --no-deps --target /absolute/path/to/test-site /absolute/path/to/wheels/plotengine-0.1.0-py3-none-any.whl
 ```
 
 Read package versions from `DESCRIPTION` and `python/pyproject.toml` when naming

@@ -3,7 +3,7 @@ import math
 import polars as pl
 import pytest
 
-from visualization_intelligence import (
+from plotengine import (
     Lines, VIError, config_diagnose, config_inspect, config_parameter, config_parameters,
 )
 
@@ -37,7 +37,7 @@ def test_diagnose_matches_the_chart_contract():
     assert source.filter(pl.col("reason") != "").height == 0
     zoom = config_diagnose({"dataZoom": [{"xAxisIndex": [0, math.inf]}]})
     assert zoom.filter(pl.col("path") == "dataZoom[0].xAxisIndex").get_column("reason").to_list() == ["non-finite numbers are refused"]
-    from visualization_intelligence import config_parameter
+    from plotengine import config_parameter
     assert "representation boundary" in config_parameter("common:series.data")["diagnostic"]
     kept = config_diagnose({"customFutureOption": 1}, allow_unknown=True)
     row = kept.filter(pl.col("path") == "customFutureOption")
@@ -146,7 +146,7 @@ def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     assert chart.option["title"]["text"] == before["title"]["text"]
     path = tmp_path / "chart.vi"
     chart.save(path)
-    from visualization_intelligence import open_chart
+    from plotengine import open_chart
     restored = open_chart(path)
     assert restored.option["customFutureOption"]["enabled"] is True
     assert restored.option["title"]["textStyle"]["futureFlag"] == 1

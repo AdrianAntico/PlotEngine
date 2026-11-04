@@ -1,6 +1,6 @@
 # Complete installed-package examples. All quantities are literal illustrative inputs,
 # not fitted models, scientific evidence or simulated estimators.
-library(VisualizationIntelligence)
+library(PlotEngine)
 meta <- function(id,units=NULL) list(source=list(id=id),currentness="unknown",units=units,limitations="Literal illustrative inputs; scientific authority not asserted")
 u <- function(columns,unit)lapply(columns,function(n)list(ref=vi_ref(n),unit=unit))
 report <- vi_theme("report")

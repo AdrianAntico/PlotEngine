@@ -1,6 +1,6 @@
 # Prepared process review
 
-Run `shiny::runApp(system.file("examples", "process-review", package="VisualizationIntelligence"))`.
+Run `shiny::runApp(system.file("examples", "process-review", package="PlotEngine"))`.
 
 The supplied workflow contains nested source/model groups, directed input/review/approval relationships, a self retry and feedback to input. Two scenes deliberately use different row/entity-index orders and repeated readable labels. The bar chart opts into the same supplied identities with `vi_selection`.
 

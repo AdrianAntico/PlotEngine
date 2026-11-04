@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]]
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 variables<-c('Quality','Reliability','Delivery','Capacity')
 charts<-list(
@@ -12,4 +12,4 @@ for(nm in names(charts))for(design in c('nocturne','journal')) {
  htmlwidgets::saveWidget(vi_render(chart),file.path(out,paste0(nm,'-',design,'.html')),selfcontained=FALSE)
  jsonlite::write_json(chart$option,file.path(out,paste0(nm,'-',design,'.json')),auto_unbox=TRUE,null='null')
 }
-cat('Installed R fixtures:',find.package('VisualizationIntelligence'),'\n')
+cat('Installed R fixtures:',find.package('PlotEngine'),'\n')

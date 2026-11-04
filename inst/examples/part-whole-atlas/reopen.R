@@ -1,5 +1,5 @@
 # Fresh process: reopen a saved donut, edit the theme, keep the slices and the funnel.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[[1]]
 out <- args[[2]]

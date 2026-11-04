@@ -1,4 +1,4 @@
-# VisualizationIntelligence R-to-JavaScript performance 1.0
+# PlotEngine R-to-JavaScript performance 1.0
 
 Measured on 2026-10-24 from configuration commit `a5dfc1b552cd0550983d9ebe75fd6f3bb3948156`. No renderer or data-layer code changed. A trial rewrite of the renderer's non-finite walk was slower than the current walk and was not installed.
 
@@ -10,7 +10,7 @@ Equivalent line charts, columns `x` and `y`, both numeric, `n` in {1,000, 10,000
 
 | Path | Package | Data shape that reached JSON |
 | --- | --- | --- |
-| VI payload | VisualizationIntelligence 0.3.0, ECharts `6.1.0` file SHA-256 `126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57` | `vi_payload` turns the frame into a list of row objects `{x, y}` |
+| VI payload | PlotEngine 0.3.0, ECharts `6.1.0` file SHA-256 `126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57` | `vi_payload` turns the frame into a list of row objects `{x, y}` |
 | VI columns | same renderer, option passed straight to `vi_render` | `dataset.source` is `{x: number[], y: number[]}` |
 | echarts4r 0.5.0 | vendored ECharts 6.0.0 | `series.data` is a list of `{value: [x, y]}` |
 | echarty 1.7.3 | same 6.0.0 bytes as echarts4r | `dataset.source` is a list of row arrays `[x, y]` |

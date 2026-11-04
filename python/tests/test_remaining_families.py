@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
-from visualization_intelligence.core import dumps
+import plotengine as vi
+from plotengine.core import dumps
 
 
 def test_funnel_keeps_supplied_order_and_hides_a_share():

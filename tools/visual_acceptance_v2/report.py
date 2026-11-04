@@ -18,7 +18,7 @@ body=''.join('<section><h2>'+title+'</h2><div class="figures">'+''.join(figure(*
 tests=json.loads((root/'results/tests.json').read_text())
 def download(path,label,mime):
  b=path.read_bytes();return '<a download="'+path.name+'" href="data:'+mime+';base64,'+base64.b64encode(b).decode()+'">'+label+'</a>'
-commit=publication['commit'];repo='https://github.com/AdrianAntico/VisualizationIntelligence/blob/'+commit+'/'
+commit=publication['commit'];repo='https://github.com/AdrianAntico/PlotEngine/blob/'+commit+'/'
 sources=''.join('<li><a href="https://github.com/AdrianAntico/AutoPlots/blob/fd94ec27898eaadb01b1351044cb1fab1591bae3/R/'+p+'">AutoPlots '+p+'</a></li>' for p in ['PlotFunctions_NEW.R','theme_helpers.R','revised_echarts4r_functions.R'])
 repro=''.join('<details><summary>'+p.name+'</summary><pre>'+html.escape(p.read_text(encoding='utf-8'))+'</pre></details>' for p in sorted(root.glob('*')) if p.suffix in ['.R','.py','.js'] and p.name not in ['report.py','summarize.py'])
 doc='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VI Visual Acceptance 2.0 — installed evidence</title><style>

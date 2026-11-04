@@ -1,5 +1,5 @@
 # Fresh process: reopen a saved network, change its theme, keep the supplied links.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[[1]]
 out <- args[[2]]

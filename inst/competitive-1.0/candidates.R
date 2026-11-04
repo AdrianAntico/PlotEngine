@@ -73,7 +73,7 @@
   # Scope the prototype to value x; categories need an explicit union/order contract.
   opts<-lapply(charts,function(z)vi_widget(z)$x$option)
   if(any(!vapply(opts,function(o)identical(if(!is.null(o$xAxis$type))o$xAxis$type else o$xAxis[[1L]]$type,"value"),TRUE)))stop("Independent-dataset overlay currently needs numeric value x; category union is not implicit")
-  units<-unlist(lapply(charts,function(z)lapply(z$specification$y,function(y)getFromNamespace(".vi_plot_unit","VisualizationIntelligence")(z$prepared,y))),recursive=FALSE)
+  units<-unlist(lapply(charts,function(z)lapply(z$specification$y,function(y)getFromNamespace(".vi_plot_unit","PlotEngine")(z$prepared,y))),recursive=FALSE)
   needed<-sum(vapply(charts,function(z)length(z$specification$y),0L))
   if(length(units)!=needed||any(vapply(units,is.null,TRUE))||length(unique(unlist(units)))!=1L)stop("Independent overlay needs explicit identical units for every mapped measure")
   roots<-lapply(opts,function(o){o[c("dataset","series","title","legend")]<-NULL;o})

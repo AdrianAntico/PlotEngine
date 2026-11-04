@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timedelta
 import json,time,sys,hashlib
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def build(directory,fixture_root):
  out=Path(directory);out.mkdir(parents=True,exist_ok=True)

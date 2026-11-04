@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_heat_readings_preserve_values_overrides_and_archive(tmp_path):
     d=pl.DataFrame({'x':['a','b','c'],'y':['one']*3,'v':[1/3,1e12,None]})

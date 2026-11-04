@@ -6,7 +6,7 @@ Create, customize, save, and reopen through the installed public packages. These
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/geometry-atlas/atlas.R output-r inst/examples/geometry-atlas
@@ -32,7 +32,7 @@ custom <- Vectors(obs, "x", "y", "xend", "yend", id = "name", title = "Named vec
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 intervals = pl.read_csv("inst/examples/geometry-atlas/forest-sparse.csv")
 minimal = vi.Forest(intervals, "label", "estimate", "lower", "upper")

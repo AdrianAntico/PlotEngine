@@ -1,7 +1,7 @@
 # Structural path from StructuralIntelligence 0.1.0.
 # The indicator tables are supplied. Loadings and beta are the fit.
 # A weak indicator block is refused. Factor scores are not returned.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(StructuralIntelligence)
 library(data.table)
 

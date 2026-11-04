@@ -7,7 +7,7 @@ This is a new coordinated end-user workflow over existing VI heatmap, graph, lin
 - Static: `Rscript transition-system.R OUTPUT_DIRECTORY`.
 - Interactive: `Rscript transition-system-app.R 28841`, then visit `http://127.0.0.1:28841`.
 
-Both scripts are installed under `system.file("examples", package="VisualizationIntelligence")`; they read bundled CSVs through system.file and use only public VI APIs. Shiny is required for the interactive example. No source() or Workstation changes are needed.
+Both scripts are installed under `system.file("examples", package="PlotEngine")`; they read bundled CSVs through system.file and use only public VI APIs. Shiny is required for the interactive example. No source() or Workstation changes are needed.
 
 `vi_transition_views(states, transitions, holding, populations, focus=...)` returns a named list of ordinary vi_chart values. Compose with vi_board or replace coordinated live outputs with vi_update_many. Existing vi_customize can customize individual returned views.
 

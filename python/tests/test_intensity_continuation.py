@@ -1,6 +1,6 @@
 import copy,math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def fixture():return pl.DataFrame({'x':['a','b'],'y':['u','v'],'z':[-0.,1.0000000000000002]})
 

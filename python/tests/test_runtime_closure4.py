@@ -1,7 +1,7 @@
 import math
 import pytest
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 @pytest.mark.parametrize("lower,estimate,upper",[(None,2.,4.),(1.,2.,None)])
 def test_forest_incomplete_bounds_refuse_without_mutating_source(lower,estimate,upper):

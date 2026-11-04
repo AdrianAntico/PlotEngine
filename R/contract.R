@@ -3,7 +3,7 @@
 vi_reject_foreign <- function(x) {
   if (inherits(x, "echarts4r") || inherits(x, "echarty")) {
     stop(
-      "VisualizationIntelligence accepts a native ECharts option list. echarts4r and echarty objects are refused.",
+      "PlotEngine accepts a native ECharts option list. echarts4r and echarty objects are refused.",
       call. = FALSE
     )
   }
@@ -110,7 +110,7 @@ vi_payload <- function(dataset = NULL, id = NULL, roles = NULL) {
   }
   structure(
     list(
-      contract = "visualizationintelligence.payload",
+      contract = "plotengine.payload",
       version = .vi_contract_version,
       dataset = dataset,
       id = id,
@@ -288,7 +288,7 @@ vi_controls <- function(renderer = c("canvas", "svg"),
   register_series <- vi_register_series(register_series)
   structure(
     list(
-      contract = "visualizationintelligence.controls",
+      contract = "plotengine.controls",
       version = .vi_contract_version,
       renderer = renderer,
       theme = theme,
@@ -387,7 +387,7 @@ vi_as_controls <- function(controls) {
     return(vi_controls())
   }
   if (!inherits(controls, "vi_controls") &&
-      !identical(controls[["contract"]], "visualizationintelligence.controls")) {
+      !identical(controls[["contract"]], "plotengine.controls")) {
     stop("`controls` must be the result of vi_controls().", call. = FALSE)
   }
   controls
@@ -407,7 +407,7 @@ vi_as_controls <- function(controls) {
 vi_chart <- function(option, controls = NULL, metadata = NULL) {
   out<-structure(
     list(
-      contract = "visualizationintelligence.chart",
+      contract = "plotengine.chart",
       version = .vi_contract_version,
       option = .vi_admit_javascript(vi_as_option(option)),
       controls = .vi_admit_javascript(vi_as_controls(controls))
@@ -427,7 +427,7 @@ vi_chart <- function(option, controls = NULL, metadata = NULL) {
 #' @param ... Ignored.
 #' @export
 print.vi_payload <- function(x, ...) {
-  cat("visualizationintelligence.payload ", x[["version"]], "\n", sep = "")
+  cat("plotengine.payload ", x[["version"]], "\n", sep = "")
   invisible(x)
 }
 
@@ -437,7 +437,7 @@ print.vi_payload <- function(x, ...) {
 #' @param ... Ignored.
 #' @export
 print.vi_controls <- function(x, ...) {
-  cat("visualizationintelligence.controls ", x[["version"]], "\n", sep = "")
+  cat("plotengine.controls ", x[["version"]], "\n", sep = "")
   invisible(x)
 }
 
@@ -447,6 +447,6 @@ print.vi_controls <- function(x, ...) {
 #' @param ... Ignored.
 #' @export
 print.vi_chart <- function(x, ...) {
-  cat("visualizationintelligence.chart ", x[["version"]], "\n", sep = "")
+  cat("plotengine.chart ", x[["version"]], "\n", sep = "")
   invisible(x)
 }

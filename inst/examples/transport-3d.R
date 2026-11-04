@@ -1,5 +1,5 @@
-library(VisualizationIntelligence)
-source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","transport-3d","workflow.R",package="PlotEngine"))
 f<-transport_fixture();i<-vi_frame_index(f$frames$vectors,data.frame(scenario="Observed",time=4))
 views<-lapply(names(f$builders),function(n)vi_evolution(f$builders[[n]],f$frames[[n]],index=i,show_controls=n=="vectors",playback_group="supplied-transport",elementId=paste0("transport-",n)))
 board<-vi_board(views,columns=2)

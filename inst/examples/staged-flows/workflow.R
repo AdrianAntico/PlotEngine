@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 library(data.table)
-flow_fixture<-function(name)fread(system.file("examples","staged-flows",paste0(name,".csv"),package="VisualizationIntelligence"))
+flow_fixture<-function(name)fread(system.file("examples","staged-flows",paste0(name,".csv"),package="PlotEngine"))
 staged_flow_views<-function(scenario="Reference",stage="Outcome") {
  selected<-scenario;chosen<-stage;n<-flow_fixture("nodes");l<-flow_fixture("flows")[scenario==selected]
  m<-list(source=list(id="illustrative upstream staged cohort-flow export"),scenario=scenario,

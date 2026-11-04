@@ -1,14 +1,14 @@
-# Headless Edge qualification for VisualizationIntelligence configuration 0.3.0.
+# Headless Edge qualification for PlotEngine configuration 0.3.0.
 # Run with the package already on .libPaths.
 
-suppressPackageStartupMessages(library(VisualizationIntelligence))
+suppressPackageStartupMessages(library(PlotEngine))
 suppressPackageStartupMessages(library(htmlwidgets))
 suppressPackageStartupMessages(library(jsonlite))
 
 args <- commandArgs(trailingOnly = TRUE)
 out_root <- if (length(args) >= 1L) args[[1]] else file.path(tempdir(), "vi-0.3.0-config")
 dir.create(out_root, recursive = TRUE, showWarnings = FALSE)
-source(system.file("examples", "configuration-0.3.0.R", package = "VisualizationIntelligence"), local = TRUE)
+source(system.file("examples", "configuration-0.3.0.R", package = "PlotEngine"), local = TRUE)
 examples <- vi_configuration_examples()
 
 browsers <- c(

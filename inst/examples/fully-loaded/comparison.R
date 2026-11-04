@@ -1,5 +1,5 @@
 # Runnable VI-only experiments, not a new experience-profile API.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args<-commandArgs(TRUE);out<-args[[1]];fixtures<-args[[2]]
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 read<-function(name)jsonlite::fromJSON(file.path(fixtures,paste0(name,'.json')))

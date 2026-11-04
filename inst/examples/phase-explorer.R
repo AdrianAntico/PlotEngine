@@ -1,6 +1,6 @@
 # Installed example: Rscript phase-explorer.R [NEW_EXPORT_DIRECTORY]
-library(VisualizationIntelligence)
-source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","phase-explorer","workflow.R",package="PlotEngine"))
 fixture <- phase_fixture()
 widgets <- lapply(names(fixture$builders),function(name) vi_panel(
  vi_evolution(fixture$builders[[name]],fixture$frames,playback_group="supplied-phase",

@@ -1,5 +1,5 @@
 import pytest, polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 def d():return pl.DataFrame(dict(x=['A','B','A','B'],y=['P','P','Q','Q'],v=[-0.,1.0000000000000002,None,-1.]))
 def area():return vi.Areas(pl.DataFrame(dict(x=[0,1,2],a=[-0.,1.0000000000000002,3.],b=[2.,None,4.])),'x',['a','b'],theme='nocturne')
 def test_heatmap_aliases_domain_missing_and_reopen(tmp_path):
@@ -45,7 +45,7 @@ def test_fill_choice_survives_theme_change():
  assert c.option['series'][0]['areaStyle']['opacity']==.4 and isinstance(c.option['series'][0]['areaStyle']['color'],str)
 
 def test_fill_edit_is_immutable_and_produces_real_live_patch():
- from visualization_intelligence.core import presentation_patch
+ from plotengine.core import presentation_patch
  c=area();before=c.option;q=c.customize(series='b',fill_opacity=.85,area_gradient=False)
  assert c.option==before
  patch=presentation_patch(c._option,q._option)

@@ -52,7 +52,7 @@ test_that("transport refuses unsupported numbers while the chart API avoids scie
   z<-vi_line(d,"x","a")
   expect_error(vi_widget(z),"cannot be JSON numbers")
   d$a<-c(2,4)
-  testthat::local_mocked_bindings(vi_validate_data=function(...)stop("analytical validation should not be called"),.package="VisualizationIntelligence")
+  testthat::local_mocked_bindings(vi_validate_data=function(...)stop("analytical validation should not be called"),.package="PlotEngine")
   z<-vi_create(d,"x","a")
   expect_s3_class(vi_widget(z),"htmlwidget")
   bad<-z;bad$specification$x<-"absent"

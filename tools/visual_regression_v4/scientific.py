@@ -3,7 +3,7 @@ The prior cross-family matrix remains baseline evidence, not a new execution.
 """
 from pathlib import Path
 import json,polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path('.qualification/v4/browser/scientific/python');root.mkdir(parents=True,exist_ok=True)
 cases={
  'ternary':vi.Ternary(pl.DataFrame({'a':[.7,.2,.1],'b':[.2,.5,.3],'c':[.1,.3,.6]}),'a','b','c'),

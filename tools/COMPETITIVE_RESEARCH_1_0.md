@@ -1,10 +1,10 @@
-# VisualizationIntelligence competitive research 1.0
+# PlotEngine competitive research 1.0
 
-Historical research record, measured on 2026-10-24. It is not current product guidance. Later constructors include Radar, Tree, Calendar, Bar3D, Ternary, Vectors, and SurfaceViews in both languages. Current calls and restrictions are in the README. FacetRows below is an AutoPlots argument, not a VisualizationIntelligence function.
+Historical research record, measured on 2026-10-24. It is not current product guidance. Later constructors include Radar, Tree, Calendar, Bar3D, Ternary, Vectors, and SurfaceViews in both languages. Current calls and restrictions are in the README. FacetRows below is an AutoPlots argument, not a PlotEngine function.
 
 This file is the Grok research record for competitive capability, human usability, ECharts 6.1.0 discovery, and the high-level API. It is source-controlled and excluded from the installed package by `.Rbuildignore` (`^tools`).
 
-The configuration candidate that this research sits beside is the dataset round-trip on `grok/configuration-0.3.0`. The parent of the commit that adds this file is `eddffbc0e6185534d66cb65c06b9629bbdd3d6f9`. Pull request https://github.com/AdrianAntico/VisualizationIntelligence/pull/12 stays open until a maintainer authorizes a merge. Codex owns chart constructors. Dots owns data preparation and scientific acceptance. This campaign does not implement the API recommendations below and does not modify those owners' branches.
+The configuration candidate that this research sits beside is the dataset round-trip on `grok/configuration-0.3.0`. The parent of the commit that adds this file is `eddffbc0e6185534d66cb65c06b9629bbdd3d6f9`. Pull request https://github.com/AdrianAntico/PlotEngine/pull/12 stays open until a maintainer authorizes a merge. Codex owns chart constructors. Dots owns data preparation and scientific acceptance. This campaign does not implement the API recommendations below and does not modify those owners' branches.
 
 ## How this was measured
 
@@ -12,7 +12,7 @@ The comparison uses installed packages and the official ECharts 6.1.0 release, r
 
 | Package | Identity | Runtime |
 | --- | --- | --- |
-| VisualizationIntelligence | 0.3.0 candidate, repair library `C:\Users\Bizon\AppData\Local\Temp\vi-config-repair-lib` | Vendored `inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js`, 1,121,928 bytes, SHA-256 `126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57`. The file contains the version string `6.1.0`. Widget default renderer is `canvas` (`inst/htmlwidgets/visualizationintelligence.js`). |
+| PlotEngine | 0.3.0 candidate, repair library `C:\Users\Bizon\AppData\Local\Temp\vi-config-repair-lib` | Vendored `inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js`, 1,121,928 bytes, SHA-256 `126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57`. The file contains the version string `6.1.0`. Widget default renderer is `canvas` (`inst/htmlwidgets/plotengine.js`). |
 | AutoPlots | 1.5.2, dated 2026-10-18, user library `C:\Users\Bizon\AppData\Local\R\win-library\4.5`. License AGPL (>= 3). Imports echarts4r. | Same runtime as the installed echarts4r. |
 | echarts4r | 0.5.0, same user library. License Apache (>= 2.0). | `htmlwidgets/lib/echarts-6.0.0/echarts.min.js`, 1,117,984 bytes, SHA-256 `5b05a8b44559f756b2c40f1ef3d67095562d28cb4f5d24891b3a919cc65109da`. Version string `6.0.0`. |
 | echarty | 1.7.3, dated 2026-08-10, installed for this campaign at `C:\Users\Bizon\AppData\Local\Temp\echarty-lib` with data.tree 1.2.0. License Apache (>= 2.0). | `js/echarts.min.js`, same size and SHA-256 as echarts4r's 6.0.0 file. |
@@ -31,7 +31,7 @@ The 6.1.0 package exports these chart modules under `./lib/chart/`:
 
 `bar`, `boxplot`, `candlestick`, `chord`, `custom`, `effectScatter`, `funnel`, `gauge`, `graph`, `heatmap`, `line`, `lines`, `map`, `parallel`, `pictorialBar`, `pie`, `radar`, `sankey`, `scatter`, `sunburst`, `themeRiver`, `tree`, `treemap`.
 
-That is 23 series. The generated VisualizationIntelligence schema (`echarts` field `6.1.0`, 433 nodes) has a `SeriesOption` node for each of those 23 plus the shared `SeriesOption` and `BaseBarSeriesOption` nodes. `ChordSeriesOption` is present. Root option keys include `matrix`, `calendar`, `thumbnail`, `dataset`, `geo`, `grid`, `polar`, `radar`, `parallel`, `singleAxis`, `dataZoom`, `visualMap`, `timeline`, `graphic`, `brush`, `aria`, `toolbox`, `tooltip`, `legend`, and `title`.
+That is 23 series. The generated PlotEngine schema (`echarts` field `6.1.0`, 433 nodes) has a `SeriesOption` node for each of those 23 plus the shared `SeriesOption` and `BaseBarSeriesOption` nodes. `ChordSeriesOption` is present. Root option keys include `matrix`, `calendar`, `thumbnail`, `dataset`, `geo`, `grid`, `polar`, `radar`, `parallel`, `singleAxis`, `dataZoom`, `visualMap`, `timeline`, `graphic`, `brush`, `aria`, `toolbox`, `tooltip`, `legend`, and `title`.
 
 Coordinate systems shipped as components: Cartesian `grid`, `polar`, `geo`, `calendar`, `matrix`, `parallel`, `radar`, and `singleAxis`. Pie, gauge, funnel, sankey, graph, treemap, sunburst, tree, chord, and themeRiver are series that carry their own layout. Since 6.0.0, the release notes say series and components can be laid out in cells of the matrix and calendar coordinate systems.
 
@@ -56,7 +56,7 @@ Dataset, from the current handbook page `https://echarts.apache.org/handbook/en/
 - The same page says `series.data` remains required for non-tabular series. It names treemap, graph, and lines. It also says `appendData` for very large data is outside `dataset`.
 - The same page's dataset-capable list is `line`, `bar`, `pie`, `scatter`, `effectScatter`, `parallel`, `candlestick`, `map`, `funnel`, and `custom`. This campaign did not re-audit the 6.1.0 series source to see whether later series grew dataset support. The handbook text is the citation, and it still omits chord, heatmap, boxplot, radar, gauge, sankey, sunburst, tree, treemap, graph, themeRiver, pictorialBar, and lines.
 
-Data transform, from `https://echarts.apache.org/handbook/en/concepts/data-transform/`: built-in `filter` and `sort` live on `dataset.transform`, including piped arrays and `fromTransformResult` for multi-output transforms such as `boxplot`. External transforms register with `echarts.registerTransform`. The handbook's regression, clustering, aggregation, and histogram examples go through echarts-stat (`ecStat:regression` and related names). A minimal bundle must import `TransformComponent`. The full `echarts.min.js` used by VisualizationIntelligence is the full build.
+Data transform, from `https://echarts.apache.org/handbook/en/concepts/data-transform/`: built-in `filter` and `sort` live on `dataset.transform`, including piped arrays and `fromTransformResult` for multi-output transforms such as `boxplot`. External transforms register with `echarts.registerTransform`. The handbook's regression, clustering, aggregation, and histogram examples go through echarts-stat (`ecStat:regression` and related names). A minimal bundle must import `TransformComponent`. The full `echarts.min.js` used by PlotEngine is the full build.
 
 Style, from `https://echarts.apache.org/handbook/en/concepts/style/`: `echarts.init(dom, themeName)`, `echarts.registerTheme`, a `color` palette, `itemStyle` / `lineStyle` / `areaStyle` / `label`, emphasis and blur states, and `visualMap`. Built-in theme name used in the handbook is `dark`. Other themes are separate files. Callbacks such as `symbolSize` and `label.formatter` are ordinary JavaScript functions.
 
@@ -82,7 +82,7 @@ This campaign did not install or execute those extension builds against the pinn
 
 "Core" means the behavior is in ECharts 6.1.0. "Exposed" means this campaign found a public function or a vendored file that reaches it. "Pass-through" means the wrapper can carry a native option without a dedicated constructor.
 
-| Capability | ECharts 6.1.0 | AutoPlots 1.5.2 | echarts4r 0.5.0 | echarty 1.7.3 | pyecharts 2.0.4 | VisualizationIntelligence 0.3.0 |
+| Capability | ECharts 6.1.0 | AutoPlots 1.5.2 | echarts4r 0.5.0 | echarty 1.7.3 | pyecharts 2.0.4 | PlotEngine 0.3.0 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Pinned runtime | 6.1.0 release | Inherits echarts4r 6.0.0 | Vendored 6.0.0, hash above | Same 6.0.0 bytes as echarts4r | Remote v5 asset host | Vendored 6.1.0, hash above |
 | First bar from a three-row frame | Native option | `Plot.Bar(dt, XVar, YVar, PreAgg=TRUE)` returned one bar series | `e_charts \|> e_bar \|> e_title` returned one bar series | `ec.init(ctype="bar")` and `series.param=list(type="bar")` returned a bar | `Bar().add_xaxis().add_yaxis()` returned one bar series | `vi_prepare_data` then `vi_bars` returned one bar series named `amount` |
@@ -224,7 +224,7 @@ Result: class `Bar`.
 
 The caller sees axis and series methods, and `add_yaxis` exposes stack, label, mark point, mark line, item style, encode, and dataset index. There is no data.frame. A wrong length is stored. Overlap changes the line's data shape. The page that this object renders asks the browser for the v5 asset host.
 
-### VisualizationIntelligence
+### PlotEngine
 
 `vi_bars` formals: `data`, `x`, `y`, `stack`, `title`, `options`, `controls`.
 
@@ -284,9 +284,9 @@ Moving from a simple chart to a richer one is `vi_series` plus `vi_compose`, or 
 
 AutoPlots is the benchmark because a caller can type `Plot.Bar(` and see the data, the columns, the facet, the aggregate, the theme, and the text styling as named arguments. The chart name is the chart the analyst asked for.
 
-VisualizationIntelligence's `vi_bars(` is the same shape after the data exists: `x`, `y`, `stack`, `title`. The gap is the step before that. `vi_prepare_data` is required, and its role metadata is not a formal of `vi_bars`. A caller who starts from AutoPlots muscle memory passes the frame and gets a class error. That error is recoverable because it names `vi_prepared_data 0.1.0`. It is still a second concept to learn before any rectangle is drawn.
+PlotEngine's `vi_bars(` is the same shape after the data exists: `x`, `y`, `stack`, `title`. The gap is the step before that. `vi_prepare_data` is required, and its role metadata is not a formal of `vi_bars`. A caller who starts from AutoPlots muscle memory passes the frame and gets a class error. That error is recoverable because it names `vi_prepared_data 0.1.0`. It is still a second concept to learn before any rectangle is drawn.
 
-`vi_series` is less discoverable than `Plot.Line(..., DualYVar=)`. The dual-axis argument on AutoPlots is a name. On VisualizationIntelligence the second axis is a positional integer that currently occupies the slot a person will fill with a series title.
+`vi_series` is less discoverable than `Plot.Line(..., DualYVar=)`. The dual-axis argument on AutoPlots is a name. On PlotEngine the second axis is a positional integer that currently occupies the slot a person will fill with a series title.
 
 echarts4r is discoverable as a pipe of short verbs and then undiscoverable: the advanced work disappears into `...` and into plugin functions whose ECharts version is 6.0.0. echarty is discoverable as one function and then requires the ECharts option handbook, because `ctype` and `series.param` are the customization surface. pyecharts is discoverable as methods on a class, and its failure mode is a chart that renders the wrong data rather than an error the caller can read.
 
@@ -302,7 +302,7 @@ Classes: (1) native ECharts option, (2) custom series or registered transform, (
 | 2 | Name the missing column and reject a positional series title | 1 | Small. Message text and formal order | None | Package code | A wrong column is an identity error, and the message should carry the name | Executed `missing` and `"Amount"` failures |
 | 3 | Supplied five-number boxplot as series type `boxplot` | 1 | Small constructor over a native series | Native boxplot is cheaper than a custom painter | Core Apache-2.0 | Display owner-supplied hinges. Do not compute them in the chart | `vi_uncertainty` already draws whiskers with a custom `renderItem`. Native boxplot keeps tooltip, brush, and dataZoom |
 | 4 | Keep owner-supplied histogram bins | 2, already implemented | Maintenance is the render function and its tests | Custom series is appropriate for analytical bin counts | Package JS strings | Bin edges and counts arrive from the data owner. The chart must not re-bin | `vi_distribution(kind="histogram")` |
-| 5 | Matrix small-multiples and a chord for a supplied relation | 1 | Medium. New constructors, examples, and a browser page | Native layout | Core | Display a supplied matrix or link table. Do not compute a correlation or a clustering inside the constructor | Core since 6.0. echarts4r already has `e_matrix` and `e_chord` on 6.0.0. VisualizationIntelligence's schema has the nodes and no constructor |
+| 5 | Matrix small-multiples and a chord for a supplied relation | 1 | Medium. New constructors, examples, and a browser page | Native layout | Core | Display a supplied matrix or link table. Do not compute a correlation or a clustering inside the constructor | Core since 6.0. echarts4r already has `e_matrix` and `e_chord` on 6.0.0. PlotEngine's schema has the nodes and no constructor |
 | 6 | `containShape`, `dataMin` / `dataMax`, and `visualMap.seriesTargets` as named axis and scale arguments | 1 | Small. The runtime is already 6.1.0 | Native scale | Core | Axis limits stay honest about non-positive logs and about bars that used to overflow | 6.1.0 behavior the high-level axis helper does not name |
 | 7 | Violin or contour from a supplied density grid | 3, Apache `echarts-custom-series`, pinned to a release | Medium. One audited script, a registration hook, visual tests on 6.1.0 | Custom series, fine for analytical grids, poor for millions of cells | Apache-2.0 | The density is an input. Estimating it in JavaScript would move science into the widget | echarty's CSV points at `@main`, which is the wrong pin. The old wordcloud and liquidfill peers are ECharts 5 |
 | 8 | Show a regression, cluster, or LOESS only as a supplied series | 1 for the line. Class 3 only if a future owner chooses `registerTransform(ecStat)` | The line is cheap. Bundling echarts-stat is a permanent dependency | A transform runs in the browser on every update | echarts-stat is BSD | The fit belongs to the statistical owner. A chart that silently fits will disagree with the owner's model | AutoPlots and echarts4r expose `e_lm` / `e_loess`. That is convenient and it is a second implementation of the statistic |
@@ -330,7 +330,7 @@ Codex integrates constructors. Dots accepts the scientific boundary. The verific
 ### 3. Errors that name the column
 
 - Current limitation: the missing-column failure says mappings must be distinct existing columns and does not contain `missing`.
-- Strongest existing alternative: none of the four competitors name the column. AutoPlots and echarts4r say `undefined columns selected`. VisualizationIntelligence at least uses its own error class.
+- Strongest existing alternative: none of the four competitors name the column. AutoPlots and echarts4r say `undefined columns selected`. PlotEngine at least uses its own error class.
 - Desired advantage: the message contains the argument and the column, for example the field `y` and the name `missing`.
 - Verification: the probe input `y="missing"` produces a `vi_chart_error` whose text contains `missing`.
 
@@ -350,7 +350,7 @@ Codex integrates constructors. Dots accepts the scientific boundary. The verific
 
 ### 6. Let a high-level chart emit a dataset the resolver can read back
 
-- Current limitation: before this candidate, a VisualizationIntelligence dataset option with dimension names and row-oriented `source` was refused. The high-level builders still emit per-series encode data rather than one shared `dataset`.
+- Current limitation: before this candidate, a PlotEngine dataset option with dimension names and row-oriented `source` was refused. The high-level builders still emit per-series encode data rather than one shared `dataset`.
 - Strongest existing alternative: the ECharts handbook dataset example, and echarty's `ec.init(frame)`, which placed the frame in `dataset` (default series type scatter).
 - Desired advantage: one prepared table can feed several series through `dataset.source`, `dimensions`, and `series.encode`, and `vi_resolve_config` accepts that option, including an option the package itself produced.
 - Verification: the dataset contract tests in `tests/testthat/test-config-schema-repair.R` stay green, and a high-level combo's resolved option round-trips through `vi_resolve_config` with the same values, types, order, and column names.
@@ -377,7 +377,7 @@ The resolver work is the configuration completion this research depends on. It i
 
 - `dataset.dimensions` as names (`"amount"`), objects (`name`, `displayName`, `type`), and a mixture. `DimensionDefinitionLoose` keeps those object keys and also has primitive `string`.
 - `dataset.source` as row objects, row arrays, a named list of column arrays, a numeric array, or an original item array. `OptionSourceData` is closed and not `any`. Its alternatives, in order, are `original`, `objectRows`, `arrayRows`, `keyedColumns`, and `typedArray`.
-- The same shapes when VisualizationIntelligence produced the option.
+- The same shapes when PlotEngine produced the option.
 
 Preserved: values, R types that the transport already maps, array-versus-scalar structure, order, names, integer values, and `NA` as missing. `vi_null()` stays class `vi_null`. A length-1 character or numeric vector is not a JSON array, because htmlwidgets unboxes it, so a bare string is not a source. `c("product","amount")` is a dimension-name array and is accepted. Empty `list()` is an empty array. Keyed columns may hold a length-1 atomic. An object inside an object-row cell is refused. `Inf`, `-Inf`, and `NaN` are refused in source cells. Factors, data.frames, matrices, and integer64 stay hostile.
 

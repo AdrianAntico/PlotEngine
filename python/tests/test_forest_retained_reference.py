@@ -1,7 +1,7 @@
 from pathlib import Path
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 @pytest.mark.parametrize('reference',[None,0.0,-2.5])
 def test_forest_reference_survives_public_spec_save_and_data_update(tmp_path,reference):

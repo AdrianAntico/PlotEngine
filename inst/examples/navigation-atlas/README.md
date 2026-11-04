@@ -24,7 +24,7 @@ Narrow frames keep at least 56 pixels beside a shown vertical slider and 96 pixe
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/navigation-atlas/atlas.R output-r

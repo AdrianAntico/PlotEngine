@@ -32,7 +32,7 @@ refuse; known scalar fontSize fields accept named objects. No bypass or owner
 source edit was used. Main remains the qualified 0.2 rollback; publisher not run.
 
 Evidence root:
-C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex
+C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-0.3.0-Codex
 
 Final source/readiness publication must bind exact combined qualified source and
 receipts, preserving this historical candidate observation.
@@ -50,7 +50,7 @@ the two known owner defects, including public zoom. No validator bypass is used.
 
 Read-only Guide preflight at7c067e1:canonical registry schema/retained-receipt
 validation passes. The separate readiness-quality suite has8 passing tests and
-2 existing failures:356-line VisualizationIntelligence page exceeds240, and the
+2 existing failures:356-line PlotEngine page exceeds240, and the
 historical concurrent-preservation test expects an old registry blob. Dashboard/
 workbook consistency and historical CSV bytes pass. No governance or historical
 record was rewritten to suppress these observations. Final readiness validation

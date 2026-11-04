@@ -8,4 +8,4 @@ print(vi_spec_validate(s,data=inputs));initial<-vi_spec_render(s,data=inputs,des
 print(vi_export(initial,'initial',title='Simulated supplied states - initial'))
 saveRDS(list(spec=s,registry=registry), 'initial.rds');writeLines(jsonlite::toJSON(s,auto_unbox=TRUE,pretty=TRUE,null='null'),'initial-spec.json')
 print(identical(inputs,original_inputs));stopifnot(identical(inputs,original_inputs))
-cat('FRAME PUBLIC EXPORTS\n'); print(grep('frame|seek|proxy',getNamespaceExports('VisualizationIntelligence'),value=TRUE))
+cat('FRAME PUBLIC EXPORTS\n'); print(grep('frame|seek|proxy',getNamespaceExports('PlotEngine'),value=TRUE))

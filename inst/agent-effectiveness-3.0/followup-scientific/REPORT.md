@@ -1,6 +1,6 @@
 # Scientific follow-up construction report
 
-Completed using installed public VisualizationIntelligence R APIs, canonical inputs$states data.table, and bootstrap.R first in every R script. No supplied table was rebuilt, replaced or modified. No implementation source or other attempt/report folders were read.
+Completed using installed public PlotEngine R APIs, canonical inputs$states data.table, and bootstrap.R first in every R script. No supplied table was rebuilt, replaced or modified. No implementation source or other attempt/report folders were read.
 
 ## Outcome
 

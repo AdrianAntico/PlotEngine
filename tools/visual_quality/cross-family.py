@@ -1,7 +1,7 @@
 import sys,json
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 d=pl.DataFrame(json.loads(Path('tools/visual_quality/cross-family-data.json').read_text()))
 for name,part,kw in [('parallel',d,{}),('parallel_sparse',d.head(8),{}),('parallel_group',d,{'group':'cohort'}),('parallel_long',d.head(8),{'labels':['Supplied station '+str(i) for i in range(1,7)]})]:

@@ -1,7 +1,7 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
-from visualization_intelligence.experience import Composition
+import plotengine as vi
+from plotengine.experience import Composition
 
 
 def ledger():

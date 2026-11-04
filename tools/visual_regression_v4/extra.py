@@ -1,6 +1,6 @@
 from pathlib import Path
 import polars as pl,json
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path('.qualification/v4/browser/extra-checked/python');root.mkdir(parents=True,exist_ok=True)
 nodes=pl.DataFrame(dict(id=['root','north','south','east','west'],label=['Supplied regional network','Northern operations','Southern operations','Eastern observations','Western observations'],parent=[None,'root','root','north','south']))
 edges=pl.DataFrame(dict(source=['root','root','north','south'],target=['north','south','east','west'],value=[12,9,7,6]))

@@ -2,7 +2,7 @@
 # The sample, weights, strata, and PSUs are supplied.
 # Totals and standard errors are returned. No interval is constructed here.
 # Installed GREG takes no auxiliary regressor.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(SurveyIntelligence)
 library(data.table)
 

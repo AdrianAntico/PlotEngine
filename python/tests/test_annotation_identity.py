@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def supplied():return pl.DataFrame({'t':[0,1,2],'id':['a']*3,'x':[-0.,.25,.5],'y':[1.0000000000000002,.2,.4],'note':['Exact {c}',None,'Return'],'nx':[-0.,None,.5],'ny':[1.0000000000000002,None,.4]})
 

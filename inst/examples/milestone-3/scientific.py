@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 mesh=pl.DataFrame({'x':[-1.,-1.,-1.,0.,0.,0.,1.,1.,1.],
                   'y':[-1.,0.,1.,-1.,0.,1.,-1.,0.,1.],

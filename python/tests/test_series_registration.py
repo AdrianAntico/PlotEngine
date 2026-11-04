@@ -16,7 +16,7 @@ import pytest
 def test_registered_models_survive_filtering_without_admitting_missing_types(requested,registered,visible,expected,code):
  node=shutil.which('node')
  if not node:pytest.skip('Node is needed for the shipped native registration guard')
- source=files('visualization_intelligence').joinpath('assets/visualizationintelligence.js').read_text(encoding='utf-8')
+ source=files('plotengine').joinpath('assets/plotengine.js').read_text(encoding='utf-8')
  start=source.index('var VI_GL_SERIES=');end=source.index('function viMarkPaint(',start)
  script=source[start:end]+"\nconst input="+json.dumps(dict(requested=requested,registered=registered,visible=visible))+""";
  const model=input.registered===null?{}:{

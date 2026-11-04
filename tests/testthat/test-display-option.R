@@ -2,7 +2,7 @@ test_that("replace rendering omits an unread dataset and leaves the option in pl
   node <- Sys.which("node")
   expect_true(nzchar(node), "Node is required for the display-option check")
   script <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true})", fixed = TRUE)
@@ -17,7 +17,7 @@ test_that("replace rendering omits an unread dataset and leaves the option in pl
   expect_true(end > start)
   body <- substring(script, start + nchar(start_mark), end - 1L)
   contract <- paste(readLines(
-    system.file("CONTRACT.md", package = "VisualizationIntelligence"),
+    system.file("CONTRACT.md", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(contract, "shallow copy that omits `dataset`", fixed = TRUE)

@@ -1,7 +1,7 @@
 axis_of <- function(z) if (is.null(names(z))) z[[1L]] else z
 
 test_that("readings use the visible gap and keep stored values exact", {
-  digits <- VisualizationIntelligence:::.vi_reading_digits
+  digits <- PlotEngine:::.vi_reading_digits
   expect_identical(digits(c(0.01207444, 0.01207502)), 6L)
   expect_identical(digits(c(1.0005, 1.0015)), 5L)
   expect_identical(digits(c(0.6994252916263269, 1.001)), 4L)
@@ -9,7 +9,7 @@ test_that("readings use the visible gap and keep stored values exact", {
   beyond <- digits(c(1.234567891, 1.234567899))
   expect_gt(beyond, 8L)
   expect_lte(beyond, 12L)
-  kind <- VisualizationIntelligence:::.vi_reading_kind
+  kind <- PlotEngine:::.vi_reading_kind
   expect_identical(kind(NULL, c(0.2, 0.4)), "number")
   expect_identical(kind("%", c(12, 40)), "percent")
   expect_identical(kind("USD", c(1, 2)), "currency")
@@ -88,7 +88,7 @@ test_that("ordinary lines keep column transport and quiet axes gain precision", 
   ))
   expect_match(as.character(axis_of(quiet_option$yAxis)$axisLabel$formatter), "digits=", fixed = TRUE)
   expect_null(axis_of(quiet_option$yAxis)$boundaryGap)
-  timed <- system.time(VisualizationIntelligence:::.vi_reading_policy(seq(0, 1, length.out = 20000)))
+  timed <- system.time(PlotEngine:::.vi_reading_policy(seq(0, 1, length.out = 20000)))
   expect_lt(timed[["elapsed"]], 1)
 })
 
@@ -235,8 +235,8 @@ test_that("narrow frames keep long names, quiet surfaces, and exact hover readin
   expect_true(isTRUE(net$series[[1]]$labelLayout$hideOverlap))
   expect_null(net$series[[1]]$labelLayout$moveOverlap)
   script <- paste(readLines(system.file(
-    "htmlwidgets/visualizationintelligence.js",
-    package = "VisualizationIntelligence"
+    "htmlwidgets/plotengine.js",
+    package = "PlotEngine"
   )), collapse = "\n")
   expect_match(script, "viQuietMotion", fixed = TRUE)
   expect_match(script, "restoreAuthoredRectangle", fixed = TRUE)

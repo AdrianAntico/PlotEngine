@@ -3,7 +3,7 @@ import socket
 import time
 from urllib.parse import urlsplit
 
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_early_size_refusal_allows_upload_to_finish_without_socket_reset():

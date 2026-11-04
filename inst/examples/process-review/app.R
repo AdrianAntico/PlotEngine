@@ -1,5 +1,5 @@
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 n<-data.frame(t=c(rep(1,3),rep(2,3)),id=c("ingest","fit","review","review","ingest","publish"),label=c("Prepare","Prepare","Review","Review","Prepare","Publish"),member=c("source","model","root","root","source","root"),x=c(10,45,80,80,10,115),y=20,value=c(1.0000000000000002,2,3,4,5,6))
 e<-data.frame(t=c(1,1,1,1,2,2),id=c("input","output","retry","feedback","approved","retry"),from=c("ingest","fit","fit","review","review","ingest"),to=c("fit","review","fit","ingest","publish","ingest"),kind=c("Input","Review","Retry","Feedback","Approve","Retry"))
 process<-vi_process_structure(vi_prepare_relationship_frames(vi_prepare_frames(n,"t","id"),vi_prepare_frames(e,"t","id"),"from","to"),node_label="label",relationship_type="kind",group="member",groups=data.frame(id=c("root","source","model"),parent=c(NA,"root","root"),label=c("Workflow","Sources","Modeling")))

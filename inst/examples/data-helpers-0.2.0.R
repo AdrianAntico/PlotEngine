@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 raw <- data.table(group=c("B","A","B","A"), value=c(2,NA,4,8))
 summary <- vi_group_statistics(raw,"group",

@@ -7,7 +7,7 @@
 .vi_basis_version <- "1.0.0"
 
 .vi_basis_root <- function() {
-  path <- system.file("config", "basis", .vi_basis_version, package = "VisualizationIntelligence")
+  path <- system.file("config", "basis", .vi_basis_version, package = "PlotEngine")
   if (!nzchar(path)) {
     dev <- Sys.getenv("VI_SOURCE_ROOT", unset = "")
     if (nzchar(dev)) path <- file.path(dev, "inst", "config", "basis", .vi_basis_version)
@@ -83,7 +83,7 @@
 #' @return A data frame with topic, layer, language, and policy.
 #' @export
 vi_representation_policy <- function() {
-  path <- system.file("config", "basis", "1.0.0", "representation.csv", package = "VisualizationIntelligence")
+  path <- system.file("config", "basis", "1.0.0", "representation.csv", package = "PlotEngine")
   if (!nzchar(path)) stop("CONFIG_BASIS: the representation policy is not installed.", call. = FALSE)
   data.table::setDF(data.table::fread(path, colClasses = "character"))
 }
@@ -95,7 +95,7 @@ vi_representation_policy <- function() {
 #' @return A data frame with check_id, class, action, where, and note.
 #' @export
 vi_data_checks <- function() {
-  path <- system.file("config", "basis", "1.0.0", "data_checks.csv", package = "VisualizationIntelligence")
+  path <- system.file("config", "basis", "1.0.0", "data_checks.csv", package = "PlotEngine")
   if (!nzchar(path)) stop("CONFIG_BASIS: the data-check table is not installed.", call. = FALSE)
   data.table::setDF(data.table::fread(path, colClasses = "character"))
 }
@@ -958,7 +958,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     winners = winners
   ), class = c("vi_config_report", "list"))
   structure(list(
-    contract = "visualizationintelligence.config",
+    contract = "plotengine.config",
     version = "0.3.0",
     option = option,
     report = report

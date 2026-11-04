@@ -2,7 +2,7 @@ import inspect
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 @pytest.fixture

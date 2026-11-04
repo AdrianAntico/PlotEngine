@@ -1,12 +1,12 @@
-# Run with an installed VisualizationIntelligence package:
+# Run with an installed PlotEngine package:
 # Rscript scientific-geometry.R output-directory
 # Fixtures are illustrative supplied exports, not estimates computed by VI.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 a <- commandArgs(trailingOnly=TRUE)
 out <- if(length(a))a[1] else "scientific-geometry-output"
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
-fixtures <- system.file("examples","scientific-geometry",package="VisualizationIntelligence")
+fixtures <- system.file("examples","scientific-geometry",package="PlotEngine")
 field <- fread(file.path(fixtures,"field.csv"))
 trajectories <- fread(file.path(fixtures,"trajectories.csv"))
 contours <- fread(file.path(fixtures,"contours.csv"))

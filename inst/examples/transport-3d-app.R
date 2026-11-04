@@ -1,11 +1,11 @@
 library(shiny)
-library(VisualizationIntelligence)
-source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","transport-3d","workflow.R",package="PlotEngine"))
 f<-transport_fixture();i<-vi_frame_index(f$frames$vectors,data.frame(scenario="Observed",time=4))
 ui<-fluidPage(h2("Explore supplied 3D transport snapshots"),p("Vectors are supplied endpoint pairs; paths are supplied ordered vertices; points are exact current particle states. They share exact irregular scenario/time keys, not inferred dynamics. Endpoint dots mark vector ends; no analytical arrow or velocity calculation is implied."),
  actionButton("observed","Observed at time 4"),actionButton("intervention","Intervention at time 4"),actionButton("empty","Registered empty time 7"),
- fluidRow(column(6,visualizationintelligenceOutput("vectors",height="540px")),column(6,visualizationintelligenceOutput("paths",height="540px"))),
- visualizationintelligenceOutput("particles",height="540px"),h3("Exact supplied particle records at the selected state"),tableOutput("records"))
+ fluidRow(column(6,plotengineOutput("vectors",height="540px")),column(6,plotengineOutput("paths",height="540px"))),
+ plotengineOutput("particles",height="540px"),h3("Exact supplied particle records at the selected state"),tableOutput("records"))
 server<-function(input,output,session){
  proxies<-lapply(names(f$builders),function(n)vi_proxy(n,session,chart=f$builders[[n]],frames=f$frames[[n]]));names(proxies)<-names(f$builders)
  for(n in names(f$builders))local({name<-n;

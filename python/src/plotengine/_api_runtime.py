@@ -1,0 +1,210 @@
+"""PlotEngine construction/update compiler over the retained native engine."""
+from __future__ import annotations
+from dataclasses import dataclass
+from copy import deepcopy, copy
+from ._configuration import UNSET,Configuration,SCHEMA,_native
+from .design import merge, native_overlay
+
+@dataclass(frozen=True)
+class _Layer:
+    family:str
+    y:str
+    axis:int
+    id:str|None
+    name:str|None
+    option:dict
+
+def _items(value,name):
+    if isinstance(value,Configuration):return [value]
+    if isinstance(value,(list,tuple)) and all(isinstance(x,Configuration) for x in value):return list(value)
+    raise TypeError(name+' requires a typed '+name+' value or ordered collection')
+
+def _present(values):return {k:v for k,v in values.items() if v is not UNSET}
+
+def _layer(family,values):
+    values=_present(values);y=values.pop('y',None);axis=values.pop('axis',0);identity=values.pop('id',None);name=values.pop('name',None)
+    if not isinstance(y,str) or not y:raise ValueError(family+'.y requires one supplied column')
+    if type(axis) is not int or axis<0:raise ValueError('Layer axis uses a native zero-based nonnegative integer')
+    if identity is not None and not isinstance(identity,str):raise TypeError('Layer id must be a stable string')
+    rec=SCHEMA['public_api']['charts'][family];option={}
+    for k,v in values.items():
+        if k in rec['components']:
+            if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
+            option[rec['components'][k]]=None if v is None else v.native()
+        else:option[k]=_native(v)
+    return _Layer(family,y,axis,identity,name,option)
+
+def _series(option):
+    value=option.get('series',[])
+    return value if isinstance(value,list) else [value]
+
+def _patch(option,values,components):
+    values=_present(values);root={};common={};axes=[];targeted=[]
+    for k,v in values.items():
+        if k in ('data','x','y','y_axis','group','keys','selection_group','layers','theme','width','height','chart','view','timeout'):continue
+        if k=='AxisStyle':
+            if v is None:raise ValueError('Clear an axis property using AxisStyle(axis=...,index=...,name=None), not an unspecified axis')
+            axes.extend(_items(v,'AxisStyle'));continue
+        if k=='SeriesStyle':targeted.extend(_items(v,'SeriesStyle'));continue
+        if k in SCHEMA['public_api']['root_components']:
+            if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
+            root[SCHEMA['public_api']['root_components'][k]]=None if v is None else v.native();continue
+        if k in components:
+            if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
+            common[components[k]]=None if v is None else v.native()
+        elif k in SCHEMA['nodes']['EChartsOption']['keys']:root[k]=_native(v)
+        else:common[k]=_native(v)
+    entries={}
+    for i,s in enumerate(_series(option)):
+        native=SCHEMA['series_types'].get(s.get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
+        selected={k:v for k,v in common.items() if k in allowed}
+        if selected:entries[i]=dict(id=s['id'],**selected) if s.get('id') else selected
+    for config in targeted:
+        if config._name!='SeriesStyle':raise TypeError('SeriesStyle requires SeriesStyle(...)')
+        name=config._values['series'];series=_series(option)
+        hits=[i for i,s in enumerate(series) if s.get('id')==name]
+        if not hits:hits=[i for i,s in enumerate(series) if s.get('name')==name]
+        if len(hits)!=1:raise ValueError('SeriesStyle target is absent or ambiguous; use an exact stable id')
+        i=hits[0];native=SCHEMA['series_types'].get(series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
+        patch=config.native();bad=set(patch)-set(allowed)
+        if bad:raise ValueError('SeriesStyle properties not applicable to '+str(series[i].get('type'))+': '+','.join(sorted(bad)))
+        entries[i]=merge(entries.get(i,dict(id=series[i]['id']) if series[i].get('id') else {}),patch)
+    if entries:
+        # Address by stable id. No data/encode arrays are copied into a presentation patch.
+        root['series']=[entries.get(i,{}) for i in range(max(entries)+1)]
+    for config in axes:
+        if config._name!='AxisStyle':raise TypeError('AxisStyle requires AxisStyle(...)')
+        axis=config._values.get('axis','y');index=config._values.get('index',0)
+        key={'x':'xAxis','y':'yAxis','radius':'radiusAxis','angle':'angleAxis','single':'singleAxis','parallel':'parallelAxis'}.get(axis)
+        if key is None:raise ValueError('AxisStyle.axis is x, y, radius, angle, single or parallel')
+        original=option.get(key,[]);original=original if isinstance(original,list) else [original]
+        if index>=len(original):raise ValueError('AxisStyle index does not exist in supplied chart')
+        result=root.setdefault(key,[{} for _ in original]);result[index]=merge(result[index],dict(id=original[index]['id']) if original[index].get('id') else {})
+        result[index]=merge(result[index],config.native())
+    return root
+
+def _updated_chart(chart,patch):
+    from .basis import refuse as _refuse_native
+    _refuse_native(patch)
+    result=copy(chart)
+    result._option=native_overlay(chart._option,patch,copy_on_write=True)
+    if chart._recipe is not None:
+        result._recipe=dict(chart._recipe)
+        result._recipe['native']=native_overlay(chart._recipe.get('native',{}),patch,copy_on_write=True)
+    if chart._frames:
+        structural={'data','encode','datasetIndex','datasetId','id','type','nodes','links','edges','dimensions'}
+        if 'dataset' in patch or any(set(x)-{'id'} & structural for x in patch.get('series',[])):
+            raise ValueError('Structural frame changes require supplied-frame replacement, not a presentation update')
+        # Existing frame_style operations and stable identity admission are retained.
+        operations=[]
+        def delta(a,b,path):
+            if a is b:return
+            if path and path[0]=='dataset':return
+            if len(path)>2 and path[0]=='series' and path[2] in structural:return
+            if isinstance(a,dict) and isinstance(b,dict):
+                for key in set(a)|set(b):
+                    if key not in b:operations.append(dict(path=path+[key],remove=True))
+                    else:delta(a.get(key),b[key],path+[key])
+            elif isinstance(a,list) and isinstance(b,list) and len(a)==len(b):
+                for i,(x,y) in enumerate(zip(a,b)):delta(x,y,path+[str(i)])
+            elif a!=b:operations.append(dict(path=path,value=b,remove=False))
+        delta(chart._option,result._option,[])
+        prior=list(chart._frame_ops)
+        for op in operations:
+            prior=[old for old in prior if old['path'][:len(op['path'])]!=op['path']];prior.append(op)
+        signatures={tuple((x.get('id'),x.get('type')) for x in f['widget']['option'].get('series',[])) for f in chart._frames['frames']}
+        if len(signatures)>1 and any(op['path'][0]=='series' for op in operations):raise ValueError('Frame series identities vary; author the style in the supplied collection')
+        result._frame_ops=prior
+    return result
+
+def _construct(family,values):
+    from .core import Chart
+    from .charts import _cartesian
+    values=_present(values);data=values.get('data');x=values.get('x');y=values.get('y',UNSET)
+    if isinstance(data,Chart):raise TypeError(family+' constructs from supplied observations; use Update for an existing chart')
+    if not isinstance(x,str) or not x:raise ValueError('x requires one supplied column')
+    ys=[y] if isinstance(y,str) else list(y) if y is not UNSET else []
+    if not ys or len(set(ys))!=len(ys):raise ValueError('y requires distinct supplied column names')
+    axes=values.get('y_axis',0);axes=[axes]*len(ys) if type(axes) is int else list(axes)
+    if len(axes)!=len(ys) or any(type(i) is not int or i<0 for i in axes):raise ValueError('y_axis requires one native zero-based index per y column')
+    layers=values.get('layers',());layers=[] if layers is None else list(layers)
+    if not all(isinstance(x,_Layer) for x in layers):raise TypeError('layers requires typed LineLayer/BarLayer/AreaLayer/ScatterLayer values')
+    ids=[l.id for l in layers if l.id is not None]
+    if len(ids)!=len(set(ids)):raise ValueError('Layer ids must be unique')
+    kind={'Lines':'line','Bars':'bar','Areas':'area','Points':'scatter'}[family]
+    encoded=[dict(y=l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter'}[l.family],axis=0,name=l.name or l.y,native=merge(l.option,{'id':l.id} if l.id is not None else {})) for l in layers]
+    chart=_cartesian(data,x,ys,kind=kind,layers=encoded,group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
+    axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
+    # Native zero-based axes; scientific data is untouched and no new values are estimated.
+    native_axes=[merge(deepcopy(base),dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64)) for i in range(count)]
+    patch={'yAxis':native_axes,'series':[]};span=len(axes)
+    for i,s in enumerate(_series(chart._option)):
+        j=i%span;entry={'id':s['id'],'yAxisIndex':axes[j]}
+        if j>=len(ys) and layers[j-len(ys)].id is not None:entry['id']=s['id'] # Existing stable engine identity stays authoritative.
+        if j>=len(ys) and layers[j-len(ys)].family=='EffectScatterLayer':entry['type']='effectScatter'
+        patch['series'].append(entry)
+    chart._option['yAxis']=native_axes
+    for s,entry in zip(_series(chart._option),patch['series']):s.update(entry)
+    if chart._recipe is not None:chart._recipe['native']=merge(chart._recipe.get('native',{}),patch)
+    from .theme_application import apply_theme_appearance
+    if chart._recipe and chart._recipe.get('design'):
+        theme_record=chart._designs.inspect(chart._recipe['design'])
+        chart._option=apply_theme_appearance(chart._option,theme_record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
+    config=_patch(chart._option,values,SCHEMA['public_api']['charts'][family]['components'])
+    if config:chart=_updated_chart(chart,config)
+    return chart
+
+def _update(chart,values):
+    from .core import Chart
+    from .live import LiveSession
+    components={}
+    for rec in SCHEMA['public_api']['charts'].values():components.update(rec['components'])
+    if isinstance(chart,LiveSession):
+        index=0 if values.get('view') is None else chart._view_index(values['view'],0);template=chart._templates.get(index)
+        if template is None:raise ValueError('Update requires acknowledged retained live context')
+        patch=_patch(template._option,values,components)
+        edited=_updated_chart(template,patch)
+        if template._frames:return chart._send('frame_style',index=index,timeout=values.get('timeout',10.0),ops=edited._frame_ops,_retain={index:edited},_expected={index:template})
+        return chart._send('style',index=index,timeout=values.get('timeout',10.0),option=patch,metadata=edited._metadata,_retain={index:edited},_expected={index:template})
+    from .experience import Composition
+    if isinstance(chart,Composition):
+        selector=values.get('view')
+        if selector is None:raise ValueError('Update of a composition requires an explicit view selector')
+        at,tail=chart._view_child(selector)
+        child_values=dict(values,view=tail if tail else None)
+        charts=list(chart.charts);charts[at]=_update(charts[at],child_values)
+        return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
+    if not isinstance(chart,Chart):raise TypeError('Update requires an existing chart or mounted live handle')
+    if values.get('view') is not None:raise ValueError('view targets a mounted composition; use an explicit chart leaf here')
+    patch=_patch(chart._option,values,components)
+    return _updated_chart(chart,patch) if patch else chart
+
+
+def _construct_family(family,values):
+    """Use the retained family's supplied-data engine, then apply canonical configuration."""
+    from importlib import import_module
+    from inspect import signature
+    from .core import Chart
+    modules={'Network':'advanced','Scene':'advanced','Chord':'relationships','Transitions':'advanced','SurfaceViews':'scientific','Heatmap':'advanced','Candles':'advanced','Pie':'advanced','Sankey':'advanced','Boxes':'advanced','Diagnostics':'advanced','Distribution':'advanced','Forest':'advanced','Surface3D':'advanced','Points3D':'advanced','Path3D':'advanced','Vectors3D':'advanced','Tree':'native_families','Radar':'native_families','Calendar':'native_families','Bar3D':'native_families','Treemap':'remaining','Sunburst':'remaining','Parallel':'remaining','Funnel':'remaining','Gauge':'remaining','Histogram':'remaining','Vectors':'scientific','Ternary':'scientific'}
+    values=_present(values);data=values.get('data')
+    if isinstance(data,Chart):raise TypeError(family+' creates a chart; use Update for retained charts')
+    engine=getattr(import_module('.'+modules[family],__package__),family)
+    accepted=signature(engine).parameters;roles=SCHEMA['public_api']['family_roles'][family]
+    args={k:values[k] for k in roles if values.get(k) is not None}
+    if family=='Candles':args={dict(open='Open',close='Close',low='Low',high='High').get(k,k):v for k,v in args.items()}
+    if family=='Boxes':args={dict(q1='q1',q3='q3').get(k,k):v for k,v in args.items()}
+    for k in ('group','keys','selection_group','theme','width','height'):
+        if k in accepted and values.get(k) is not None:args[k]=values[k]
+    if family in ('Network','Scene','Chord'):args['nodes']=data
+    elif family=='Transitions':args['states']=data
+    elif family in ('Treemap','Sunburst'):args['dt']=data
+    else:args['data']=data
+    chart=engine(**args)
+    if chart._recipe and chart._recipe.get('design'):
+        from .theme_application import apply_theme_appearance
+        record=chart._designs.inspect(chart._recipe['design'])
+        chart._option=apply_theme_appearance(chart._option,record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
+    config_values={k:v for k,v in values.items() if k not in roles}
+    patch=_patch(chart._option,config_values,SCHEMA['public_api']['charts'][family]['components'])
+    if patch:chart=_updated_chart(chart,patch)
+    return chart

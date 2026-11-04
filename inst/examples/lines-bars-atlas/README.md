@@ -12,7 +12,7 @@ Earlier generated references, also concepts: [lines-concept.jpg](../../../man/fi
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 python inst/examples/lines-bars-atlas/atlas.py output-python

@@ -2,7 +2,7 @@
 # Every grid cell is one fi_bs return. The payoff path is fi_claim_mc.
 # Risk measures are fi_risk on those returned payoffs.
 # A closed-form value is not permission to trade.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(FinancialIntelligence)
 library(data.table)
 

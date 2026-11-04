@@ -2,13 +2,13 @@
   "schema_version": "1.0.0",
   "catalog_version": "0.3.0",
   "package_version_target": "0.3.0",
-  "title": "VisualizationIntelligence visualization-capability catalog",
+  "title": "PlotEngine visualization-capability catalog",
   "scope": "Versioned package documentation/discovery artifact; not scientific authority or runtime admission registry.",
   "captured_utc": "2026-10-25T19:41:36.304722+00:00",
   "sources": [
     {
       "id": "dots-ecosystem-experiences-3.0",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "gallery_commit": "bf917661610aeabab2adcc0c17c2811aceee3458",
       "status": "Eleven installed analytical experiences appended to catalog 0.3.0. Each record points at the gallery example that called the installed package."
     },
@@ -31,13 +31,13 @@
       "path": "inst/CONTRACT.md",
       "sha256": "bf1e5f9dbe603246cc6b98634103fda09f074f357248205f17714ec276391d2c",
       "status": "Canonical published rendering contract authenticated read-only.",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "4595610c524d8bd354f89d92f2e9b795e3403941",
       "tree": "edd2c01272123cfd43e3bc18c3a94debf57ceaac"
     },
     {
       "id": "dots-data-contract",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "64d1af0578827e29d75e318b6ef179f59446bdcd",
       "path": "inst/DATA_CONTRACT.md",
       "sha256": "8a3ee06d6eacbaa14c57b9329b909f143d7609c6215e1cfdff0807b087833537",
@@ -50,7 +50,7 @@
     },
     {
       "id": "renderer-correction-0.1.1",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "1d0ee4b1af62a60de05e04d4b1449b8af2e79683",
       "path": "inst/CONTRACT.md",
       "sha256": "dbe6bba05623dc3f3b216e314403d92239071e4b3a892113890368a5d3684787",
@@ -58,34 +58,34 @@
     },
     {
       "id": "codex-capabilities-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "272523a4f50a832f37ed437a17b10550b08dfeeb",
       "status": "Implemented candidate; complete integrated 0.2.0 release qualification pending.",
       "rollback": "12acc158d7438e8b44752fded1aac3d43d4b7e0c"
     },
     {
       "id": "dots-helpers-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "80e0461e48584e59449b647d5de9aadce1f01be3",
       "path": "inst/DATA_HELPERS_0_2_0.md",
       "status": "Qualified owner lane merged without implementation edits; combined gates remain separate."
     },
     {
       "id": "grok-rendering-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "e2632c2d63ce36b5c9071a58ac9ad9a211398fe7",
       "path": "inst/CONTRACT.md",
       "status": "Owner-qualified source merged without implementation edits; contract0.1.1/native17digits preserved. Combined installed18page replay passed."
     },
     {
       "id": "combined-implementation-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "a341bdf0038630f736f5ed2d326a248bf4607cf2",
       "status": "Exact merged implementation;92installedtests699assertions andowner18pagebrowserreplay passed. Formal publication qualification retained separately in Guide."
     },
     {
       "id": "codex-api-030",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "b1c7fa5cfe28c7628191f09609914edc053b63d3",
       "status": "Public hybrid implementation integrated in draft;140 installed tests1157 assertions and16 consumer controls pass; native dataset acceptance pending",
       "dots_commit": "0857b1f868752a689f4238b24f9cec38c972befa",
@@ -213,7 +213,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -338,7 +338,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "data": "supplied",
@@ -652,7 +652,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "data": "supplied",
@@ -1067,7 +1067,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scatter",
               "data": "supplied",
@@ -1371,7 +1371,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1752,7 +1752,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1819,7 +1819,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -1910,7 +1910,7 @@
             "required_args": [],
             "input_structure": "Supplied x/y cells and values; no grid estimation or aggregation.",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "Heatmap",
               "data": "supplied",
@@ -2043,7 +2043,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -2147,7 +2147,7 @@
             "required_args": [],
             "input_structure": "vi_prepare_network output: supplied nodes and links",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_network",
               "data": "supplied",
@@ -2484,7 +2484,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -2569,7 +2569,7 @@
             "required_args": [],
             "input_structure": "vi_prepare_hierarchy output with explicitly supplied additive values",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_treemap",
               "data": "supplied",
@@ -2720,7 +2720,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -2932,7 +2932,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_parallel",
               "data": "supplied",
@@ -3092,7 +3092,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -3178,7 +3178,7 @@
             "required_args": [],
             "input_structure": "vi_prepare_network output: supplied nodes and links",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_sankey",
               "data": "supplied",
@@ -3326,7 +3326,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -3463,7 +3463,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -4224,7 +4224,7 @@
             "required_args": [],
             "input_structure": "vi_prepare_process or selected relationship frame with supplied process metadata",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_process_scene",
               "data": "supplied",
@@ -5029,7 +5029,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_points_3d",
               "data": "supplied",
@@ -5263,7 +5263,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_surface_3d",
               "data": "supplied",
@@ -5676,7 +5676,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_path_3d",
               "data": "supplied",
@@ -6274,7 +6274,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -6341,7 +6341,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -6767,7 +6767,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -6823,7 +6823,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -6952,7 +6952,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -7016,7 +7016,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -8141,7 +8141,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8206,7 +8206,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -8310,7 +8310,7 @@
             ],
             "input_structure": "table plus supplied uncertainty references",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_interval_fan",
               "data": "supplied",
@@ -8487,7 +8487,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8552,7 +8552,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -8772,7 +8772,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8849,7 +8849,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -9478,7 +9478,7 @@
             "required_args": [],
             "input_structure": "initial fractional composition table plus explicit supplied scenario/time state table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_ternary",
               "data": "initial",
@@ -11870,7 +11870,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -12613,7 +12613,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -12845,7 +12845,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -13012,7 +13012,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -13143,7 +13143,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -13740,7 +13740,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -13796,7 +13796,7 @@
             },
             {
               "kind": "R-CMD-check",
-              "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+              "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
               "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
             },
             {
@@ -14716,7 +14716,7 @@
             ],
             "input_structure": "vi_prepare_distribution output with density x/y",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_distribution",
               "data": "supplied",
@@ -14928,7 +14928,7 @@
             ],
             "input_structure": "vi_prepare_distribution output with supplied theoretical/observed quantiles",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_distribution",
               "data": "supplied",
@@ -15115,7 +15115,7 @@
             "required_args": [],
             "input_structure": "Supplied bin bounds and counts; closure explicitly supplied or unspecified. No binning, density normalization or counting.",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "Histogram",
               "data": "supplied",
@@ -15834,7 +15834,7 @@
             ],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_diagnostic",
               "data": "supplied",
@@ -16637,7 +16637,7 @@
             ],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_diagnostic",
               "data": "supplied",
@@ -18907,7 +18907,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_ternary",
               "data": "supplied",
@@ -19142,7 +19142,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_forest",
               "data": "supplied",
@@ -19374,7 +19374,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_event_time_views",
               "data": "supplied",
@@ -19621,7 +19621,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_vector_field",
               "data": "supplied",
@@ -19899,7 +19899,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_contour_geometry",
               "data": "supplied",
@@ -19949,7 +19949,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_rectangle_regions",
               "data": "supplied",
@@ -20195,7 +20195,7 @@
             "required_args": [],
             "input_structure": "supplied table",
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_surface_views",
               "data": "supplied",
@@ -20495,7 +20495,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -20504,7 +20504,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -20532,7 +20532,7 @@
                   "data": "comparison"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -20551,7 +20551,7 @@
                   "data": "comparison"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_heatmap",
                   "mapping": {
@@ -20570,7 +20570,7 @@
                   "data": "pairs"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -20595,7 +20595,7 @@
                   "data": "settings"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_forest",
                   "mapping": {
@@ -20650,7 +20650,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -20710,7 +20710,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_heatmap",
               "mapping": {
@@ -20764,7 +20764,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_forest",
               "mapping": {
@@ -21085,7 +21085,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -21094,7 +21094,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21113,7 +21113,7 @@
                   "data": "reliability"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21132,7 +21132,7 @@
                   "data": "shares"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21151,7 +21151,7 @@
                   "data": "items"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_scatter",
                   "mapping": {
@@ -21205,7 +21205,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -21256,7 +21256,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scatter",
               "mapping": {
@@ -21524,7 +21524,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -21533,7 +21533,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21558,7 +21558,7 @@
                   "data": "loadings"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21610,7 +21610,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -21661,7 +21661,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -21911,7 +21911,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -21920,7 +21920,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -21944,7 +21944,7 @@
                   "data": "estimates"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -22004,7 +22004,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -22309,7 +22309,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -22318,7 +22318,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -22337,7 +22337,7 @@
                   "data": "paths"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_heatmap",
                   "mapping": {
@@ -22356,7 +22356,7 @@
                   "data": "grid"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -22375,7 +22375,7 @@
                   "data": "prices"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -22400,7 +22400,7 @@
                   "data": "greeks"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -22455,7 +22455,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -22504,7 +22504,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -22762,7 +22762,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -22771,7 +22771,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -22791,7 +22791,7 @@
                   "data": "curves"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -22811,7 +22811,7 @@
                   "data": "curves"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -22866,7 +22866,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -22919,7 +22919,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -23196,7 +23196,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -23205,7 +23205,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -23225,7 +23225,7 @@
                   "data": "states"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -23245,7 +23245,7 @@
                   "data": "series"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_scatter",
                   "mapping": {
@@ -23266,7 +23266,7 @@
                   "data": "spectrum"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -23319,7 +23319,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -23372,7 +23372,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scatter",
               "mapping": {
@@ -23637,7 +23637,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -23646,7 +23646,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -23664,7 +23664,7 @@
                   "data": "states"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -23682,7 +23682,7 @@
                   "data": "states"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_scatter",
                   "mapping": {
@@ -23736,7 +23736,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -23786,7 +23786,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scatter",
               "mapping": {
@@ -24064,7 +24064,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -24073,7 +24073,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -24093,7 +24093,7 @@
                   "data": "counts"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -24113,7 +24113,7 @@
                   "data": "reach"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -24164,7 +24164,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -24217,7 +24217,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scene",
               "mapping": {},
@@ -24485,7 +24485,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -24494,7 +24494,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -24514,7 +24514,7 @@
                   "data": "series"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_line",
                   "mapping": {
@@ -24570,7 +24570,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_line",
               "mapping": {
@@ -24837,7 +24837,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "board",
               "mapping": {},
@@ -24846,7 +24846,7 @@
               },
               "children": [
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -24868,7 +24868,7 @@
                   "data": "outcomes"
                 },
                 {
-                  "contract": "visualizationintelligence.spec",
+                  "contract": "plotengine.spec",
                   "version": "1.0",
                   "family": "vi_bar",
                   "mapping": {
@@ -24923,7 +24923,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_bar",
               "mapping": {
@@ -24981,7 +24981,7 @@
               }
             ],
             "minimal_spec": {
-              "contract": "visualizationintelligence.spec",
+              "contract": "plotengine.spec",
               "version": "1.0",
               "family": "vi_scene",
               "mapping": {},
@@ -33643,7 +33643,7 @@
       "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
       "readable_overview": "inst/LIVE_UPDATE_1_0.md",
       "status": "BUILDER_OBSERVED_INDEPENDENT_PENDING",
-      "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
+      "retained_contract": "plotengine.payload0.1.1; plotengine.update1.0.0"
     },
     "product_completion": {
       "runtime_source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
@@ -33747,7 +33747,7 @@
         "source_sha": "6e361bcbace7af97a51572ffc8cf60e6ad12cd75",
         "readable_overview": "inst/LIVE_UPDATE_1_0.md",
         "status": "BUILDER_OBSERVED_INDEPENDENT_PENDING",
-        "retained_contract": "visualizationintelligence.payload0.1.1; visualizationintelligence.update1.0.0"
+        "retained_contract": "plotengine.payload0.1.1; plotengine.update1.0.0"
       },
       "product_completion": {
         "runtime_source_sha": "5157ee3f05af2c37e153f61d62a8b7d32fa7969d",
@@ -33807,7 +33807,7 @@
     "version": "1.0.0",
     "source": "This catalog JSON is authoritative; RDS is a checksum-bound derived cache.",
     "matching": "Deterministic declared intent phrases and tokens; no column-name or scientific inference.",
-    "spec_contract": "visualizationintelligence.spec",
+    "spec_contract": "plotengine.spec",
     "spec_version": "1.0",
     "limitations": [
       "A template names example columns: explicitly bind or modify mappings for your supplied data.",

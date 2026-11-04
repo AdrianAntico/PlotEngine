@@ -1,6 +1,6 @@
 # Execute the documented R cards using the installed public package.
 # Rscript --vanilla run.R NEW_OUTPUT [case_id ...]
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 args<-commandArgs(TRUE);out<-args[[1]];selected<-args[-1]
 if(dir.exists(out))stop("Use a fresh output directory")

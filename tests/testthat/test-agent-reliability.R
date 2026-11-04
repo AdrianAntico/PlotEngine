@@ -1,7 +1,7 @@
 test_that("external template references filter without column inference", {
   full <- vi_discover("ranking package returns", compact=TRUE, executable=TRUE, limit=20)
   one <- Filter(function(x)x$id=="experience.ranking",full)[[1]]
-  refs <- VisualizationIntelligence:::.vi_discovery_references(one$constructors[[1]]$minimal_spec)
+  refs <- PlotEngine:::.vi_discovery_references(one$constructors[[1]]$minimal_spec)
   matching <- vi_discover("ranking package returns",compact=TRUE,executable=TRUE,data_refs=refs,limit=20)
   expect_true("experience.ranking"%in%vapply(matching,`[[`,"","id"))
   missing <- vi_discover("ranking package returns",compact=TRUE,executable=TRUE,data_refs="not_a_dataset",limit=20)
@@ -24,13 +24,13 @@ test_that("compact bindings distinguish numeric coordinates from supplied catego
 })
 
 test_that("reference inspection covers shared nested objects but leaves native data untouched", {
-  s<-list(contract="visualizationintelligence.spec",family="board",children=list(
-    list(contract="visualizationintelligence.spec",family="vi_contour_geometry",data="contours",
+  s<-list(contract="plotengine.spec",family="board",children=list(
+    list(contract="plotengine.spec",family="vi_contour_geometry",data="contours",
       mapping=list(x="x",y="y"),args=list(points=list(data_ref="draws")),
       frames=list(data_ref="states",time="t",keys="id"),
       native=list(custom=list(data_ref="literal_native_value")))))
-  expect_setequal(VisualizationIntelligence:::.vi_discovery_references(s),c("contours","draws","states"))
-  b<-VisualizationIntelligence:::.vi_discovery_bindings(s,list())
+  expect_setequal(PlotEngine:::.vi_discovery_references(s),c("contours","draws","states"))
+  b<-PlotEngine:::.vi_discovery_bindings(s,list())
   expect_true(any(vapply(b,function(x)identical(x$data_ref,"draws"),logical(1))))
   expect_false(any(vapply(b,function(x)identical(x$data_ref,"literal_native_value"),logical(1))))
 })
@@ -38,6 +38,6 @@ test_that("reference inspection covers shared nested objects but leaves native d
 test_that("inspection keeps authored specs and native values caller-owned", {
   spec<-vi_spec("vi_scatter",data="supplied",mapping=list(x="a",y="b"))
   original<-spec
-  VisualizationIntelligence:::.vi_discovery_bindings(spec,list())
+  PlotEngine:::.vi_discovery_bindings(spec,list())
   expect_identical(spec,original)
 })

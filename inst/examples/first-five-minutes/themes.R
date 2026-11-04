@@ -1,6 +1,6 @@
 # Rscript --vanilla themes.R NEW_OUTPUT
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 output <- commandArgs(TRUE)[[1]]
 if (dir.exists(output)) stop("Choose a new output directory")

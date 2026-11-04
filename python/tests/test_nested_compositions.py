@@ -4,7 +4,7 @@ from zipfile import ZipFile
 import json,math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 class Markup(HTMLParser):
     def __init__(self):super().__init__();self.nodes=[];self.payload=[];self.in_payload=False

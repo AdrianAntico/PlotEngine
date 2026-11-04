@@ -1,6 +1,6 @@
 # Comparable supplied-data panels
 
-Run `source(system.file("examples/supplied-facets.R",package="VisualizationIntelligence"))` or `Rscript supplied-facets.R NEW_DIRECTORY` for a portable offline board.
+Run `source(system.file("examples/supplied-facets.R",package="PlotEngine"))` or `Rscript supplied-facets.R NEW_DIRECTORY` for a portable offline board.
 
 The script partitions the supplied regional table with `vi_partition_series()` and composes one ordinary stacked bar per observed region with `Display()`. Panel ids are the region names. Each chart keeps its own scale, selection, and the signed values in its rows. A group column inside a panel, here `channel`, stays a series on that chart.
 

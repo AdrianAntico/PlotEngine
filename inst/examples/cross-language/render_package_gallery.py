@@ -1,7 +1,7 @@
 """Build the Python-package gallery page.
 
 Polars supplies the stage frames and the tetrahedron. Pandas supplies the
-quiet-forecast readings. The charts are visualization_intelligence objects.
+quiet-forecast readings. The charts are plotengine objects.
 The page loads the shared ECharts scripts and Codex's python-mount host.
 """
 
@@ -20,21 +20,21 @@ def _ensure_package():
     candidates.append(here.parents[3] / "python" / "src")
     candidates.append(Path.cwd() / "python" / "src")
     for path in candidates:
-        if (path / "visualization_intelligence" / "__init__.py").exists():
+        if (path / "plotengine" / "__init__.py").exists():
             location = str(path)
             if location not in sys.path:
                 sys.path.insert(0, location)
             return
-    raise SystemExit("visualization_intelligence is not on PYTHONPATH or VI_PYTHON_SRC")
+    raise SystemExit("plotengine is not on PYTHONPATH or VI_PYTHON_SRC")
 
 
 _ensure_package()
 
 import pandas as pd
 import polars as pl
-import visualization_intelligence as vi
-from visualization_intelligence.core import dumps
-from visualization_intelligence.display import chart_payload
+import plotengine as vi
+from plotengine.core import dumps
+from plotengine.display import chart_payload
 from importlib.resources import files
 
 
@@ -56,7 +56,7 @@ STAGE_NATIVE = {
     "yAxis": {"nameLocation": "middle", "nameGap": 56},
 }
 READING_JS = (
-    "function(value){return window.VisualizationIntelligence.formatSupplied("
+    "function(value){return window.PlotEngine.formatSupplied("
     "Number(value),{digits:15,kind:'number',notation:'decimal'});}"
 )
 
@@ -163,13 +163,13 @@ def page_html():
         records.append({"id": ident, "value": chart_payload(chart)})
         sections.append(
             '<section class="panel" id="%s-panel"><h2>%s</h2>'
-            '<div class="visualizationintelligence" id="%s" '
+            '<div class="plotengine" id="%s" '
             'style="width:100%%;height:520px;min-width:0" role="img" aria-label="%s"></div></section>'
             % (ident, title, ident, label)
         )
     payload = dumps({"charts": records, "live": None}, host_trust=True)
     mount = (
-        files("visualization_intelligence")
+        files("plotengine")
         .joinpath("assets/python-mount.js")
         .read_text(encoding="utf-8")
         .replace("</script", "<\\/script")
@@ -182,14 +182,14 @@ def page_html():
             '<script src="../../../htmlwidgets/lib/vi-live/vi-selection.js"></script>',
             '<script src="../../../htmlwidgets/lib/vi-live/vi-live.js"></script>',
             '<script src="../../../htmlwidgets/lib/vi-live/vi-player.js"></script>',
-            '<script src="../../../htmlwidgets/visualizationintelligence.js"></script>',
+            '<script src="../../../htmlwidgets/plotengine.js"></script>',
         ]
     )
     return (
         "<!doctype html>\n<html lang=\"en\">\n<head>\n"
         "<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
-        "<title>VisualizationIntelligence Python package</title>\n"
+        "<title>PlotEngine Python package</title>\n"
         "<style>\n"
         "body{margin:0;background:#0f172a;color:#f1f5f9;font:13px/1.45 Georgia,serif}\n"
         "h1,h2,p{margin:0}h1{padding:20px 16px 0;font-size:22px}p.note{padding:8px 16px 0;max-width:70ch;color:#e2e8f0}\n"
@@ -200,7 +200,7 @@ def page_html():
         "<h1>Python package</h1>\n"
         "<p class=\"note\">Polars supplies the stage frames and the tetrahedron. "
         "Pandas supplies the quiet-forecast readings. "
-        "visualization_intelligence.Bars, Lines, and Points3D build the charts. "
+        "plotengine.Bars, Lines, and Points3D build the charts. "
         "This page loads the shared renderer and does not start R.</p>\n"
         + "\n".join(sections)
         + '\n<pre id="vi-probe"></pre>\n'
@@ -242,7 +242,7 @@ PROBE = r"""
   setTimeout(function () {
     var report = { htmlwidgets: typeof window.HTMLWidgets !== "undefined", protocol: location.protocol };
     try {
-      var VI = window.VisualizationIntelligence;
+      var VI = window.PlotEngine;
       var stage = document.getElementById("vi-python-0");
       var stageChart = VI.instance(stage).getChart();
       var stageOption = stageChart.getOption();

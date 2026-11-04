@@ -1,6 +1,6 @@
 # Eight executable public API tasks; uses the installed package only.
 # Set VI_API_EXAMPLE_OUTPUT to retain the local HTML/RDS gallery outside tempdir().
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 products<-data.table::data.table(product=factor(c("Cedar","Pine","Maple","Birch"),levels=c("Cedar","Pine","Maple","Birch")),revenue=c(12450,10820,15200,9650))
 weekly<-data.table::data.table(week=as.Date("2026-08-03")+rep(c(0,7,14),each=4),region=rep(c("North","North","South","South"),3),orders=c(32,28,24,31,34,31,30,32,38,36,33,35))

@@ -6,7 +6,7 @@ R `Transitions` returns a board. The matrix keeps every supplied cell, including
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/transitions-atlas/atlas.R output-r inst/examples/transitions-atlas
@@ -30,7 +30,7 @@ vi_save(board, "states.rds")
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 states = pl.read_csv("inst/examples/transitions-atlas/states.csv")
 transitions = pl.read_csv("inst/examples/transitions-atlas/transitions.csv").rename({"from": "source", "to": "target"})

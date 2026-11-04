@@ -1,4 +1,4 @@
 source('bootstrap.R')
 print(vi_discover())
-for(n in c('vi_spec','vi_spec_render','vi_spec_modify','vi_spec_inspect')) {cat('\nHELP',n,'\n'); print(utils:::.getHelpFile(help(n,package='VisualizationIntelligence')))}
+for(n in c('vi_spec','vi_spec_render','vi_spec_modify','vi_spec_inspect')) {cat('\nHELP',n,'\n'); print(utils:::.getHelpFile(help(n,package='PlotEngine')))}
 for(id in c('survey','financial','probability')) {cat('\nINPUT',id,'\n');str(load_inputs(id));cat(readLines(paste0('../inputs-successor/',id,'-manifest.json')),sep='\n')}

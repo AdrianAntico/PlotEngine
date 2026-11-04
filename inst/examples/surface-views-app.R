@@ -1,8 +1,8 @@
 # Rscript surface-views-app.R [PORT]
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-cells<-fread(system.file("examples","surface-views","cells.csv",package="VisualizationIntelligence"))
+cells<-fread(system.file("examples","surface-views","cells.csv",package="PlotEngine"))
 xs<-c(.1,.2,.3,.4,.5);ys<-c(-2,-1,0,1,2)
 make_views<-function(result="density",at_x=.3,at_y=0) {
  selected_result<-result;d<-cells[cells$result==selected_result]
@@ -20,8 +20,8 @@ ui<-fluidPage(h2("Inspect supplied analytical fields"),
  column(3,selectInput("x","Rate cross-section",xs,selected=.3,selectize=FALSE)),
  column(3,selectInput("y","Shift cross-section",ys,selected=0,selectize=FALSE)),
  column(3,actionButton("apply","Inspect supplied cross-sections"))),
- visualizationintelligenceOutput("surface",height="430px"),
- fluidRow(column(6,visualizationintelligenceOutput("x_section",height="330px")),column(6,visualizationintelligenceOutput("y_section",height="330px"))))
+ plotengineOutput("surface",height="430px"),
+ fluidRow(column(6,plotengineOutput("x_section",height="330px")),column(6,plotengineOutput("y_section",height="330px"))))
 server<-function(input,output,session) {
  initial<-make_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
  for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(vi_render(chart))})

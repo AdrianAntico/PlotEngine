@@ -29,7 +29,7 @@ test_that("a supplied scene clips edges, pads groups, and keeps ids", {
   expect_identical(nodes, snapshot)
   expect_s3_class(scene, "vi_chart")
   expect_identical(scene$version, "0.1.1")
-  expect_identical(scene$contract, "visualizationintelligence.chart")
+  expect_identical(scene$contract, "plotengine.chart")
   expect_identical(scene$controls$update, "reset")
   expect_identical(scene$controls$version, "0.1.1")
   expect_true(scene$option$animation)
@@ -204,12 +204,12 @@ test_that("scene input refuses broken geometry and the contract names the scene"
     expect_identical(source_copy, installed_source)
   }
   contract <- paste(readLines(
-    system.file("CONTRACT.md", package = "VisualizationIntelligence"),
+    system.file("CONTRACT.md", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(contract, "vi_scene(", fixed = TRUE)
   expect_match(contract, "vi.scene.node", fixed = TRUE)
-  expect_match(contract, "visualizationintelligence.tabs", fixed = TRUE)
+  expect_match(contract, "plotengine.tabs", fixed = TRUE)
   expect_match(contract, "The package does not load D3", fixed = TRUE)
   expect_match(contract, "It does not load", fixed = TRUE)
   expect_match(contract, "selectedMode", fixed = TRUE)
@@ -304,7 +304,7 @@ test_that("layered placement, nested groups, and orthogonal routes keep identiti
 
   root <- normalizePath(testthat::test_path("..", ".."), winslash = "/")
   widget <- paste(readLines(
-    system.file("htmlwidgets", "visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets", "plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(widget, "vi-share-selection", fixed = TRUE)

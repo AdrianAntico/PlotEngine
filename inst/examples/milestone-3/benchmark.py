@@ -2,7 +2,7 @@
 import json,sys,time,statistics
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 d=pl.DataFrame({'x':['A','B','C','D'],'y':[1.,2.,3.,4.]})
 leaf=vi.Bars(data=d,x='x',y='y',theme='nocturne')
 records=[]

@@ -2,8 +2,8 @@
 // The browser harness supplies its own fixture and opens the public export.
 async function headerFitContract(page) {
   const result=await page.evaluate(()=>{
-    const el=document.querySelector('.visualizationintelligence');
-    const chart=VisualizationIntelligence.getChart(el.id);
+    const el=document.querySelector('.plotengine');
+    const chart=PlotEngine.getChart(el.id);
     if(!chart.getZr().animation.isFinished())throw Error('Native geometry animation still pending');
     function rect(node){
       if(node.getComputedTransform)node.getComputedTransform();
@@ -15,7 +15,7 @@ async function headerFitContract(page) {
     const texts=[];title.group.traverse(node=>{if(node.type==='text' && node.style.text)texts.push({text:node.style.text,rect:rect(node)});});
     const tools=toolbox?toolbox.group.children().filter(node=>node.__title).map(rect):[];
     const axisLabels=[];chart.getViewOfComponentModel(chart.getModel().getComponent('yAxis')).group.traverse(node=>{if(node.type==='text')axisLabels.push(rect(node));});
-    return {width:chart.getWidth(),engine:chart.id,stage:VisualizationIntelligence.state(el.id).stage,texts,tools,axisLabels,grid:chart.getModel().getComponent('grid').coordinateSystem.getRect()};
+    return {width:chart.getWidth(),engine:chart.id,stage:PlotEngine.state(el.id).stage,texts,tools,axisLabels,grid:chart.getModel().getComponent('grid').coordinateSystem.getRect()};
   });
   if(result.stage!=='render_finished')throw Error('Header has no genuine native finish');
   function intersects(a,b){return a.x<b.x+b.w-.5&&a.x+a.w>b.x+.5&&a.y<b.y+b.h-.5&&a.y+a.h>b.y+.5;}

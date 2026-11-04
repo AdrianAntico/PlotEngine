@@ -1,6 +1,6 @@
 # Fresh process: reopen the Studio interval chart and apply Aurora.
 # The saved chart contains the package tooltip. A later theme change authorizes that JavaScript.
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[[1]]

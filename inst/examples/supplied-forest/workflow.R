@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 forest_chart<-function(scenario="Reference"){
- all<-fread(system.file("examples","supplied-forest","effects.csv",package="VisualizationIntelligence"))
+ all<-fread(system.file("examples","supplied-forest","effects.csv",package="PlotEngine"))
  selected<-scenario;d<-all[all$scenario==selected]
  vi_forest(d,"label","estimate","lower","upper",id="id",kind="supplied confidence interval",level=.95,
   reference=0,xlim=c(-1.1,2.5),title=paste(scenario,"supplied effects"),x_label="Supplied parameter change",

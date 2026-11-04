@@ -2,12 +2,12 @@
 (function(root){'use strict';
  const busy=new WeakSet();
  async function apply(message){
-  const board=document.getElementById(message.id),vi=root.VisualizationIntelligence;
+  const board=document.getElementById(message.id),vi=root.PlotEngine;
   if(!board||!board.matches('.vi-layout,.vi-layout-grid'))throw Error('VI_LAYOUT_TARGET: mounted board unavailable');
   if(busy.has(board))throw Error('VI_LAYOUT_PENDING: board resize is still pending');
   const panels=[...board.children].filter(e=>e.hasAttribute('data-vi-panel')).map(e=>e.getAttribute('data-vi-panel'));
   if(JSON.stringify(panels)!==JSON.stringify(message.panels))throw Error('VI_LAYOUT_CONTEXT: panel identities changed');
-  const nodes=[...board.querySelectorAll('.visualizationintelligence')];
+  const nodes=[...board.querySelectorAll('.plotengine')];
   const before=nodes.map(el=>{const r=el.getBoundingClientRect();return {el,chart:vi.getChart(el.id),width:r.width,height:r.height};});
   if(before.some(x=>!x.chart||x.chart.isDisposed()))throw Error('VI_LAYOUT_CONTEXT: chart instance unavailable');
   busy.add(board);

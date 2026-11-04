@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 d<-data.frame(t=rep(c(0,5,9),each=4),id=rep(LETTERS[1:4],3),x=rep(c(0,1,0,1),3),y=rep(c(0,0,1,1),3),z=rep(c(1+2^-52,-1/Inf,3,4),3))
 f<-vi_prepare_frames(d,"t","id")
 build<-function(frame){

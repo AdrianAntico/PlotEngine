@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 # Empty time2 is explicitly supplied, never inferred or filled with observations.
 d <- data.frame(time=c(1L,1L,3L,3L),id=c("A","B","A","C"),value=c(2,4,6,8))
 f <- vi_prepare_frames(d,"time","id",frame_registry=data.frame(time=1:3))

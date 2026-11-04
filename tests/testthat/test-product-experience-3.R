@@ -1,4 +1,4 @@
-player_packet<-function(w)VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[which(vapply(w$jsHooks$render,function(h)!is.null(h$data$wire),logical(1)))[1L]]]$data$wire)
+player_packet<-function(w)PlotEngine:::.vi_wire_read(w$jsHooks$render[[which(vapply(w$jsHooks$render,function(h)!is.null(h$data$wire),logical(1)))[1L]]]$data$wire)
 
 test_that("automatic feedback placement is bounded deterministic and preserves source",{
  d<-data.frame(id=c("a","b","c","d"),label=c("Prepared inputs","Model output","Analytical result","Next stage"))
@@ -7,7 +7,7 @@ test_that("automatic feedback placement is bounded deterministic and preserves s
  chart<-Scene(d,edges)
  nodes<-chart$option$series[[which(vapply(chart$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))]]$data
  x<-vapply(nodes,function(r)r$value[[1]],numeric(1));expect_lt(max(x),500)
- layers<-VisualizationIntelligence:::.vi_scene_assign_layers
+ layers<-PlotEngine:::.vi_scene_assign_layers
  rows<-lapply(seq_len(nrow(edges)),function(i)as.list(edges[i,]))
  expect_identical(layers(d$id,rows),layers(d$id,rev(rows)))
  expect_equal(unname(layers(c("a","b"),list(list(source="a",target="b"),list(source="b",target="a")))),c(0,1))
@@ -58,7 +58,7 @@ test_that("editable save and spec JSON reopen through the same lifecycle",{
 test_that("common named formatting respects physical axes and native overrides",{
  d<-data.frame(x=c("A","B"),y=c(1,2))
  a<-vi_plot_option(Bars(d,"x","y",orientation="horizontal",x_formatter="{value} kg",labels=TRUE,label_overlap=TRUE,label_width=70))
- axes<-VisualizationIntelligence:::.vi_config_components
+ axes<-PlotEngine:::.vi_config_components
  expect_identical(axes(a$xAxis)[[1]]$axisLabel$formatter,"{value} kg")
  expect_true(a$series[[1]]$labelLayout$hideOverlap);expect_equal(a$series[[1]]$label$width,70)
  b<-vi_customize(Bars(d,"x","y"),y_formatter="{value}%",native=list(yAxis=list(axisLabel=list(formatter="explicit"))))
@@ -76,13 +76,13 @@ test_that("bound live collection customization updates every future frame",{
  session<-new.env();session$input<-list();session$ns<-identity;session$wire<-NULL;session$sendCustomMessage<-function(type,message)session$wire<-message
  proxy<-vi_proxy("plot",session,chart);vi_bind_frames(proxy,f,interval=230,loop=TRUE)
  vi_customize(proxy,title="All future states",y_formatter="{value}%",font_family="Georgia")
- packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ packet<-PlotEngine:::.vi_wire_read(session$wire)
  expect_identical(packet$op,"frames");expect_equal(packet$spec$interval,230);expect_true(packet$spec$loop)
  for(m in packet$spec$frames)expect_identical(m$widget$option$title$text,"All future states")
  vi_design_apply(proxy,vi_design(mode="dark",colors="#38bdf8"))
- packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ packet<-PlotEngine:::.vi_wire_read(session$wire)
  expect_identical(packet$spec$frames[[2]]$widget$option$backgroundColor,"#0f172a")
- expect_identical(packet$spec$keys,as.list(VisualizationIntelligence:::.vi_frame_keys(f)))
+ expect_identical(packet$spec$keys,as.list(PlotEngine:::.vi_frame_keys(f)))
 })
 test_that("validator accepts the same explicit design registry as rendering",{
  r<-vi_design_register(vi_design_registry(),"team",list(mode="dark"))
@@ -111,7 +111,7 @@ test_that("scientific frame specs compile only the selected supplied grid",{
 test_that("mixed primary and secondary formatters stay separate",{
  d<-data.frame(x=c("A","B"),y=c(10,20),rate=c(.1,.2))
  a<-vi_plot_option(Bars(d,"x","y",layers=list(vi_layer("rate",type="line",axis="right")),y_formatter="{value} orders",secondary_formatter="{value} ratio"))
- axes<-VisualizationIntelligence:::.vi_config_components(a$yAxis)
+ axes<-PlotEngine:::.vi_config_components(a$yAxis)
  expect_identical(axes[[1]]$axisLabel$formatter,"{value} orders")
  expect_identical(axes[[2]]$axisLabel$formatter,"{value} ratio")
 })
@@ -130,7 +130,7 @@ test_that("shared specs update an existing live frame collection through public 
  proxy<-vi_proxy("plot",session,Bars(d[1:2,],"id","y"))
  s<-vi_spec("Bars","d",mapping=list(XVar="id",YVar="y"),args=list(title="Spec states"),frames=list(data_ref="d",time="t",keys="id",interval=230))
  vi_spec_update(proxy,s,list(d=d))
- packet<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ packet<-PlotEngine:::.vi_wire_read(session$wire)
  expect_identical(packet$op,"frames");expect_equal(packet$spec$interval,230)
  expect_identical(packet$spec$frames[[2]]$widget$option$title$text,"Spec states")
  expect_equal(unlist(packet$spec$frames[[2]]$widget$option$dataset$source$y),c(3,4))
@@ -142,12 +142,12 @@ test_that("combined font and formatter edits persist across process frame identi
  d<-data.frame(t=rep(c(0,3),each=2),id=rep(c("A","B"),2),x=rep(c(0,100),2),y=20,value=1:4)
  f<-vi_prepare_frames(d,"t","id")
  scene<-vi_customize(Scene(f),labels=FALSE,font_family="Georgia")
- rebuilt<-VisualizationIntelligence:::.vi_frame_chart(scene,f,2)
+ rebuilt<-PlotEngine:::.vi_frame_chart(scene,f,2)
  i<-which(vapply(rebuilt$option$series,function(s)s$id=="vi-scene-nodes",logical(1)))
- expect_identical(rebuilt$option$series[[i]]$data[[1]]$viKey,VisualizationIntelligence:::.vi_entity_keys(d[1,,drop=FALSE],"id","node")[[1]])
+ expect_identical(rebuilt$option$series[[i]]$data[[1]]$viKey,PlotEngine:::.vi_entity_keys(d[1,,drop=FALSE],"id","node")[[1]])
  expect_false(is.null(rebuilt$metadata));expect_false(rebuilt$scene$native_data_override)
  chart<-vi_customize(Bars(d[1:2,],"id","value"),font_family="Georgia",y_formatter="{value} units")
- axes<-VisualizationIntelligence:::.vi_config_components(vi_plot_option(chart)$yAxis)
+ axes<-PlotEngine:::.vi_config_components(vi_plot_option(chart)$yAxis)
  expect_identical(axes[[1]]$axisLabel$formatter,"{value} units")
  expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
 })
@@ -158,7 +158,7 @@ test_that("sparse GL formatting does not freeze semantic colors or lose bounds",
  b<-vi_design_apply(a,vi_design(mode="dark"))
  b<-vi_customize(b,z_label="Supplied",font_family="Georgia")
  c<-vi_design_apply(b,vi_design(mode="light"))
- axis<-VisualizationIntelligence:::.vi_config_components
+ axis<-PlotEngine:::.vi_config_components
  expect_identical(axis(b$option$zAxis3D)[[1]]$nameTextStyle$color,"#f1f5f9")
  expect_identical(axis(c$option$zAxis3D)[[1]]$nameTextStyle$color,"#14253d")
  expect_equal(axis(c$option$zAxis3D)[[1]]$min,-1);expect_equal(axis(c$option$zAxis3D)[[1]]$max,3)
@@ -199,7 +199,7 @@ test_that("shared frame updates preserve callback row contracts when events are 
  proxy<-vi_proxy("plot",session,b)
  spec<-vi_spec("Bars","d",mapping=list(XVar="id",YVar="y"),frames=list(data_ref="d",time="t",keys="id"))
  vi_spec_update(proxy,spec,list(d=d))
- message<-VisualizationIntelligence:::.vi_wire_read(session$wire)
+ message<-PlotEngine:::.vi_wire_read(session$wire)
  expect_equal(message$spec$frames[[2]]$widget$option$dataset$source[[1]]$extra,7)
  controls<-if(is.null(message$spec$frames[[2]]$widget$controls))message$spec$controls else message$spec$frames[[2]]$widget$controls
  expect_length(controls$on,1)
@@ -211,7 +211,7 @@ test_that("repeated semantic restyling preserves axis contrast and explicit typo
  for(mode in c("dark","dark","light","dark")) {
   chart<-vi_design_apply(chart,vi_design(mode=mode,colors="#38bdf8"))
   chart<-vi_customize(chart,font_family="Georgia",y_formatter="{value} units",label_overlap=TRUE)
-  o<-vi_plot_option(chart);axes<-VisualizationIntelligence:::.vi_config_components(o$yAxis)
+  o<-vi_plot_option(chart);axes<-PlotEngine:::.vi_config_components(o$yAxis)
   expect_identical(axes[[1]]$axisLabel$color,if(mode=="dark")"#f1f5f9" else "#14253d")
   expect_identical(axes[[1]]$nameTextStyle$color,if(mode=="dark")"#f1f5f9" else "#14253d")
   expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
@@ -223,7 +223,7 @@ test_that("one-call named typography and native precedence match later customiza
  d<-data.frame(x=c("A","B"),y=c(1,2))
  for(fn in list(Bars,Lines,Areas,Points)) {
   o<-vi_plot_option(fn(d,"x","y",font_family="Georgia",design=vi_design(mode="dark"),y_formatter="{value} units",native=list(yAxis=list(axisLabel=list(formatter="native")))))
-  axes<-VisualizationIntelligence:::.vi_config_components(o$yAxis)
+  axes<-PlotEngine:::.vi_config_components(o$yAxis)
   expect_identical(axes[[1]]$axisLabel$fontFamily,"Georgia")
   expect_identical(axes[[1]]$nameTextStyle$fontFamily,"Georgia")
   expect_identical(axes[[1]]$axisLabel$formatter,"native")

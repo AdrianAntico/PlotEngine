@@ -1,11 +1,11 @@
-# shiny::runApp(system.file("examples","product-completion-4-live-app.R",package="VisualizationIntelligence"))
+# shiny::runApp(system.file("examples","product-completion-4-live-app.R",package="PlotEngine"))
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d<-CJ(scenario=c("Base","Stress"),time=c(0,3,11),id=c("North","Central","South"))
 d[,value:=seq_len(.N)];d$value[1]<-1+.Machine$double.eps
 f<-vi_prepare_frames(d,"time","id",scenario="scenario")
-ui<-fluidPage(h2("Supplied states, reusable presentation"),actionButton("style","Restyle without replacing frames"),actionButton("design","Apply reusable dark design"),actionButton("seek","Seek Stress at11"),actionButton("reject","Try invalid label width"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="520px")),column(6,visualizationintelligenceOutput("lines",height="520px"))))
+ui<-fluidPage(h2("Supplied states, reusable presentation"),actionButton("style","Restyle without replacing frames"),actionButton("design","Apply reusable dark design"),actionButton("seek","Seek Stress at11"),actionButton("reject","Try invalid label width"),verbatimTextOutput("status"),fluidRow(column(6,plotengineOutput("bars",height="520px")),column(6,plotengineOutput("lines",height="520px"))))
 server<-function(input,output,session){
  vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",description="Supplied regional values",controls=vi_controls(group="completion4-linked"),on_click=htmlwidgets::JS("function(p){window.viCompletionClicks=(window.viCompletionClicks||0)+1;}")),"id",scope="entity")

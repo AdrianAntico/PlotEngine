@@ -29,7 +29,7 @@ test_that("reset and replaceMerge extend controls without a new contract version
   expect_error(vi_controls(replace_merge = 1), "replace_merge")
 
   script <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "mode === \"reset\"", fixed = TRUE)
@@ -42,7 +42,7 @@ test_that("reset and replaceMerge extend controls without a new contract version
   expect_no_match(script, "echarts-gl", fixed = TRUE)
 
   contract <- paste(readLines(
-    system.file("CONTRACT.md", package = "VisualizationIntelligence"),
+    system.file("CONTRACT.md", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(contract, "does not fill absent entities", fixed = TRUE)

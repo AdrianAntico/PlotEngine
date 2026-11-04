@@ -1,5 +1,5 @@
 # Configuration 0.3.0 examples. Quantities are literal illustrative inputs.
-# Source this file after library(VisualizationIntelligence), then call
+# Source this file after library(PlotEngine), then call
 # vi_configuration_examples(). Chart constructors are not required.
 
 vi_configuration_examples <- function() {

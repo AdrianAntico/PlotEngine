@@ -1,5 +1,5 @@
 {
-  "schema": "visualizationintelligence.api-increment",
+  "schema": "plotengine.api-increment",
   "version": "0.3.0",
   "status": "IMPLEMENTED_BUILDER_CHECKS_PASS",
   "api_selection": "HYBRID_LEADING_NOT_FINAL",
@@ -24,7 +24,7 @@
   "snapshot_owner_source": "ad1b8fac9cc9b95289933b24a79b28862d2eceae",
   "transport": "auto column arrays, compatible object-row callback fallback, explicit columns/rows",
   "permanent_roadmap": [
-    "VI-UPDATE-1.0: https://github.com/AdrianAntico/VisualizationIntelligence/issues/13"
+    "VI-UPDATE-1.0: https://github.com/AdrianAntico/PlotEngine/issues/13"
   ],
   "evidence_scope": "Focused engineering tests and benchmarks; no new comparative campaign or claimed8+ maturity",
   "checked_source_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",

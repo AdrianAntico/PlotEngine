@@ -1,6 +1,6 @@
 # Existing native charts in the supplied-state player
 
-Run `source(system.file("examples/frame-builders.R",package="VisualizationIntelligence"))`, or `Rscript frame-builders.R NEW_DIRECTORY` to export it offline. The R function receives one existing selected frame and returns an ordinary native `vi_chart`. The same interface accepts existing scientific adapter calls; no new rendering or analytical data model is required.
+Run `source(system.file("examples/frame-builders.R",package="PlotEngine"))`, or `Rscript frame-builders.R NEW_DIRECTORY` to export it offline. The R function receives one existing selected frame and returns an ordinary native `vi_chart`. The same interface accepts existing scientific adapter calls; no new rendering or analytical data model is required.
 
 The example includes an explicit empty state, nextafter/negative-zero values, native tooltip callback and actual same-instance playback. R/Shiny proxies accept the same function with supplied frames; `vi_bind_frames`, `vi_update_frame` and multi-output frame batches retain registered event handlers and current supplied metadata. Functions are evaluated in R, not transmitted to the browser. Keep their captured settings stable; rebind after changing them. Missing native metadata stays unknown.
 

@@ -1,5 +1,5 @@
 test_that("supplied 3D transport keeps distinct geometry, exact states and changing identities", {
- source(system.file("examples","transport-3d","workflow.R",package="VisualizationIntelligence"),local=TRUE)
+ source(system.file("examples","transport-3d","workflow.R",package="PlotEngine"),local=TRUE)
  f<-transport_fixture();expect_named(f$builders,c("vectors","paths","particles"))
  i<-vi_frame_index(f$frames$particles,data.frame(scenario="Intervention",time=4))
  p<-vi_frame_data(f$frames$particles,i);expect_identical(p$data$id,c(101L,303L,404L))

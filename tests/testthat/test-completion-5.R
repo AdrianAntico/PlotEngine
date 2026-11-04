@@ -5,7 +5,7 @@ test_that("named font removal reaches retained native and restored presentations
   out<-vi_customize(styled,font_family=NULL)
   option<-if(inherits(out,"vi_chart"))out$option else vi_plot_option(out)
   expect_true(is.null(option$textStyle$fontFamily)||inherits(option$textStyle$fontFamily,"vi_null"))
-  for(key in c("xAxis","yAxis"))for(a in VisualizationIntelligence:::.vi_config_components(option[[key]])) {
+  for(key in c("xAxis","yAxis"))for(a in PlotEngine:::.vi_config_components(option[[key]])) {
    expect_true(is.null(a$axisLabel$fontFamily)||inherits(a$axisLabel$fontFamily,"vi_null"))
    expect_true(is.null(a$nameTextStyle$fontFamily)||inherits(a$nameTextStyle$fontFamily,"vi_null"))
   }
@@ -33,8 +33,8 @@ test_that("font removal keeps future player frames on compact overlays", {
  out<-vi_customize(styled,font_family=NULL)
  expect_identical(out$jsHooks$render[[2]]$data$wire,w$jsHooks$render[[2]]$data$wire)
  ops<-attr(out$jsHooks$render[[3]],"vi_style_ops")
- for(f in VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[2]]$data$wire)$spec$frames) {
-  expect_warning(p<-VisualizationIntelligence:::.vi_style_apply_r(f$widget$option,ops),NA)
+ for(f in PlotEngine:::.vi_wire_read(w$jsHooks$render[[2]]$data$wire)$spec$frames) {
+  expect_warning(p<-PlotEngine:::.vi_style_apply_r(f$widget$option,ops),NA)
   expect_false(identical(p$textStyle$fontFamily,"Georgia"))
   expect_identical(p$dataset,f$widget$option$dataset)
  }
@@ -43,7 +43,7 @@ test_that("font removal keeps future player frames on compact overlays", {
 test_that("style materialization can add object paths absent in a future frame", {
  f<-list(series=list(list(type="line",data=c(1,2))))
  ops<-list(list(path=as.list(c("textStyle","fontFamily")),value="Georgia",remove=FALSE))
- expect_warning(out<-VisualizationIntelligence:::.vi_style_apply_r(f,ops),NA)
+ expect_warning(out<-PlotEngine:::.vi_style_apply_r(f,ops),NA)
  expect_identical(out$textStyle$fontFamily,"Georgia")
  expect_identical(out$series,f$series)
 })
@@ -55,7 +55,7 @@ test_that("native 2D and 3D named typography and paint support explicit removal"
   out<-vi_customize(styled,font_size=NULL,background=NULL,foreground=NULL)
   p<-out$option
   for(v in list(p$textStyle$fontSize,p$textStyle$color,p$backgroundColor))expect_true(is.null(v)||inherits(v,"vi_null"))
-  for(k in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(p)))for(a in VisualizationIntelligence:::.vi_config_components(p[[k]])) {
+  for(k in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(p)))for(a in PlotEngine:::.vi_config_components(p[[k]])) {
    expect_true(is.null(a$axisLabel$fontSize)||inherits(a$axisLabel$fontSize,"vi_null"))
    expect_true(is.null(a$axisLabel$color)||inherits(a$axisLabel$color,"vi_null"))
   }

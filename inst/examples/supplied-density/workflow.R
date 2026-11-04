@@ -1,8 +1,8 @@
 # Supplied profiles; no estimation or normalization.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 density_input<-function(scenario="reference") {
- all<-fread(system.file("examples","supplied-density","ordinates.csv",package="VisualizationIntelligence"))
+ all<-fread(system.file("examples","supplied-density","ordinates.csv",package="PlotEngine"))
  selected<-scenario;d<-if(is.null(selected))all else all[all$scenario==selected]
  list(data=d,metadata=list(source=list(id="illustrative upstream density profiles"),
   scenario=if(is.null(scenario))"all supplied scenarios" else scenario,

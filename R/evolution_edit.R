@@ -11,7 +11,7 @@
                  state_kind=f$state_kind),settings=settings)
 }
 .vi_evolution_hook <- function(widget) {
- which(vapply(widget$jsHooks$render,function(h)identical(h$code,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}"),logical(1)))
+ which(vapply(widget$jsHooks$render,function(h)identical(h$code,"function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}"),logical(1)))
 }
 .vi_evolution_edit <- function(x,frames,provided,values) {
  count<-0L
@@ -19,7 +19,7 @@
   if(inherits(node,"vi_tabs")){node$widgets<-lapply(node$widgets,visit);return(node)}
   if(inherits(node,c("vi_board","vi_sections")))return(.vi_display_map(node,visit))
   if(inherits(node,"vi_chart_layout")){node$plots<-lapply(node$plots,visit);return(node)}
-  if(!inherits(node,"visualizationintelligence"))return(node)
+  if(!inherits(node,"plotengine"))return(node)
   hook<-.vi_evolution_hook(node)
   if(!length(hook))return(node)
   if(length(hook)!=1L)stop("VI_EVOLUTION_EDIT: ambiguous frame binding",call.=FALSE)
@@ -80,7 +80,7 @@
     spec$frames[[at]]$widget<-NULL
     attr(node,"vi_message_callbacks")<-.vi_message_callbacks(node$x)
     # Revise the existing live attachment in place, before frame registration.
-    for(j in seq_along(node$jsHooks$render))if(identical(node$jsHooks$render[[j]]$code,"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}"))
+    for(j in seq_along(node$jsHooks$render))if(identical(node$jsHooks$render[[j]]$code,"function(el,x,data){PlotEngine.attach(el,x.controls,data);}"))
      node$jsHooks$render[[j]]$data<-spec$frames[[at]]$metadata
    }
   }

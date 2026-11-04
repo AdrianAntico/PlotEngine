@@ -6,7 +6,7 @@ media_at <- function(option, width) {
 test_that("dark canvases lift shared ink and keep explicit colors and encodings", {
   rows <- data.frame(region = c("North", "South"), orders = c(42, 68))
   nocturne <- vi_design_inspect(vi_designs(),"nocturne")$native
-  contrast <- function(ink,paper){a<-VisualizationIntelligence:::.vi_hex_luminance(ink);b<-VisualizationIntelligence:::.vi_hex_luminance(paper);(max(a,b)+.05)/(min(a,b)+.05)}
+  contrast <- function(ink,paper){a<-PlotEngine:::.vi_hex_luminance(ink);b<-PlotEngine:::.vi_hex_luminance(paper);(max(a,b)+.05)/(min(a,b)+.05)}
   dark <- vi_plot_option(Bars(rows, "region", "orders", title = "Orders", y_label = "orders", background = "#0f172a"))
   expect_identical(axis_of(dark$yAxis)$axisLabel$color, nocturne$yAxis$axisLabel$color)
   expect_identical(axis_of(dark$yAxis)$nameTextStyle$color, nocturne$yAxis$nameTextStyle$color)
@@ -55,49 +55,49 @@ test_that("background-only restyle lifts ink through presentation ops", {
   rows <- data.frame(id = c("a", "b"), y = c(1, 2))
   before <- vi_plot_option(Bars(rows, "id", "y"))
   after <- vi_plot_option(Bars(rows, "id", "y", background = "#0f172a"))
-  ops <- VisualizationIntelligence:::.vi_style_delta(before, after)
+  ops <- PlotEngine:::.vi_style_delta(before, after)
   expect_false(is.null(ops))
-  painted <- VisualizationIntelligence:::.vi_style_apply_r(before, ops)
+  painted <- PlotEngine:::.vi_style_apply_r(before, ops)
   expect_identical(axis_of(painted$yAxis)$axisLabel$color, axis_of(after$yAxis)$axisLabel$color)
   expect_identical(painted$series[[1]]$data, before$series[[1]]$data)
   expect_identical(painted$color, before$color)
 })
 
 test_that("scientific readings separate close values and keep units exact", {
-  digits <- VisualizationIntelligence:::.vi_reading_digits
+  digits <- PlotEngine:::.vi_reading_digits
   close <- c(1, 1 + 3e-14)
   expect_identical(digits(close), 15L)
-  labels <- vapply(close, function(v) VisualizationIntelligence:::.vi_reading_label(v, VisualizationIntelligence:::.vi_reading_policy(close)), "")
+  labels <- vapply(close, function(v) PlotEngine:::.vi_reading_label(v, PlotEngine:::.vi_reading_policy(close)), "")
   expect_false(identical(labels[[1L]], labels[[2L]]))
-  ends <- VisualizationIntelligence:::.vi_endpoint_text(1, 1 + .Machine$double.eps)
+  ends <- PlotEngine:::.vi_endpoint_text(1, 1 + .Machine$double.eps)
   expect_false(identical(ends[[1L]], ends[[2L]]))
 
   neg <- 1 / -Inf
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(neg, VisualizationIntelligence:::.vi_reading_policy(c(neg, 1))), "-0")
-  expect_identical(VisualizationIntelligence:::.vi_reading_notation(c(1.2e-6, 2.4e-6)), "scientific")
-  expect_identical(VisualizationIntelligence:::.vi_reading_notation(c(1, 2, 1e7)), "mixed")
+  expect_identical(PlotEngine:::.vi_reading_label(neg, PlotEngine:::.vi_reading_policy(c(neg, 1))), "-0")
+  expect_identical(PlotEngine:::.vi_reading_notation(c(1.2e-6, 2.4e-6)), "scientific")
+  expect_identical(PlotEngine:::.vi_reading_notation(c(1, 2, 1e7)), "mixed")
 
-  money <- VisualizationIntelligence:::.vi_reading_policy(c(10.45058, 5.573526), "USD")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(10.45058, money), "$10.45058")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(-5.573526, money), "-$5.573526")
-  expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(money)), "USD", fixed = TRUE)
-  expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(money)), "sym='$'", fixed = TRUE)
-  expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(money)), "minimumFractionDigits:2", fixed = TRUE)
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(12, money), "$12.00")
-  tiny <- VisualizationIntelligence:::.vi_reading_policy(c(4e-7, 8e-7), "USD")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(4e-7, tiny), "$4.0e-7")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(-4e-7, tiny), "-$4.0e-7")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(8e-7, tiny), "$0.000001")
-  expect_match(as.character(VisualizationIntelligence:::.vi_reading_formatter(tiny)), "toExponential(1)", fixed = TRUE)
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(0.004, VisualizationIntelligence:::.vi_reading_policy(0.004, "USD")), "$0.004")
+  money <- PlotEngine:::.vi_reading_policy(c(10.45058, 5.573526), "USD")
+  expect_identical(PlotEngine:::.vi_reading_label(10.45058, money), "$10.45058")
+  expect_identical(PlotEngine:::.vi_reading_label(-5.573526, money), "-$5.573526")
+  expect_match(as.character(PlotEngine:::.vi_reading_formatter(money)), "USD", fixed = TRUE)
+  expect_match(as.character(PlotEngine:::.vi_reading_formatter(money)), "sym='$'", fixed = TRUE)
+  expect_match(as.character(PlotEngine:::.vi_reading_formatter(money)), "minimumFractionDigits:2", fixed = TRUE)
+  expect_identical(PlotEngine:::.vi_reading_label(12, money), "$12.00")
+  tiny <- PlotEngine:::.vi_reading_policy(c(4e-7, 8e-7), "USD")
+  expect_identical(PlotEngine:::.vi_reading_label(4e-7, tiny), "$4.0e-7")
+  expect_identical(PlotEngine:::.vi_reading_label(-4e-7, tiny), "-$4.0e-7")
+  expect_identical(PlotEngine:::.vi_reading_label(8e-7, tiny), "$0.000001")
+  expect_match(as.character(PlotEngine:::.vi_reading_formatter(tiny)), "toExponential(1)", fixed = TRUE)
+  expect_identical(PlotEngine:::.vi_reading_label(0.004, PlotEngine:::.vi_reading_policy(0.004, "USD")), "$0.004")
 
-  percent <- VisualizationIntelligence:::.vi_reading_policy(c(12.5, 40), "%")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(12.5, percent), "12.5%")
-  src <- as.character(VisualizationIntelligence:::.vi_reading_formatter(percent))
+  percent <- PlotEngine:::.vi_reading_policy(c(12.5, 40), "%")
+  expect_identical(PlotEngine:::.vi_reading_label(12.5, percent), "12.5%")
+  src <- as.character(PlotEngine:::.vi_reading_formatter(percent))
   expect_true(regexpr("toFixed", src, fixed = TRUE) < regexpr("toPrecision", src, fixed = TRUE))
 
-  chance <- VisualizationIntelligence:::.vi_reading_policy(c(0.1659, 0.2326, 0.6015), "probability")
-  expect_identical(VisualizationIntelligence:::.vi_reading_label(0.1659, chance), "0.1659")
+  chance <- PlotEngine:::.vi_reading_policy(c(0.1659, 0.2326, 0.6015), "probability")
+  expect_identical(PlotEngine:::.vi_reading_label(0.1659, chance), "0.1659")
 
   hover <- vi_plot_option(vi_bar(data.frame(item = c("a", "b"), value = c(0.01207444, 0.01207502)), "item", "value"))
   expect_match(as.character(hover$tooltip$valueFormatter), "Object.is(v,-0)", fixed = TRUE)
@@ -105,11 +105,11 @@ test_that("scientific readings separate close values and keep units exact", {
 })
 
 test_that("narrow color bars, dark boards, and focus targets reflow without shrinking the hit area", {
-  scale <- VisualizationIntelligence:::.vi_responsive_media(color_bar = TRUE)
+  scale <- PlotEngine:::.vi_responsive_media(color_bar = TRUE)
   phone <- media_at(list(media = scale), 420)
   expect_identical(phone$option$visualMap$orient, "horizontal")
   expect_gte(phone$option$grid$bottom, 44)
-  expect_null(media_at(list(media = VisualizationIntelligence:::.vi_responsive_media()), 420)$option$visualMap)
+  expect_null(media_at(list(media = PlotEngine:::.vi_responsive_media()), 420)$option$visualMap)
 
   rows <- data.frame(region = c("North", "South"), orders = c(42, 68))
   dark_board <- vi_board_html(vi_board(list(vi_panel(Bars(rows, "region", "orders", background = "#0f172a")))))
@@ -126,11 +126,11 @@ test_that("narrow color bars, dark boards, and focus targets reflow without shri
   light_tabs <- paste(as.character(vi_tabs_html(vi_tabs(list(Bars(rows, "region", "orders",theme="studio"))))), collapse = " ")
   expect_false(grepl("vi-composition-dark", light_tabs, fixed = TRUE))
 
-  js <- paste(readLines(system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence")), collapse = "\n")
+  js <- paste(readLines(system.file("htmlwidgets/plotengine.js", package = "PlotEngine")), collapse = "\n")
   expect_match(js, "WEBGL_lose_context", fixed = TRUE)
   expect_match(js, "/*viReducedGlide*/", fixed = TRUE)
   expect_match(js, "/*viFocusHalo*/", fixed = TRUE)
-  player <- paste(readLines(system.file("htmlwidgets/lib/vi-live/vi-player.js", package = "VisualizationIntelligence")), collapse = "\n")
+  player <- paste(readLines(system.file("htmlwidgets/lib/vi-live/vi-player.js", package = "PlotEngine")), collapse = "\n")
   expect_match(player, "/*viPaintChrome*/", fixed = TRUE)
   expect_match(player, "min-height:40px", fixed = TRUE)
 

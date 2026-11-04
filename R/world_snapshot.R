@@ -3,17 +3,17 @@
  at<-spec$index;payload<-spec$frames[[at]]$widget
  controls<-payload$controls;if(is.null(controls))controls<-spec$controls
  widget<-vi_render(vi_chart(payload$option,controls=.vi_controls_from_widget(controls)))
- if(inherits(prior,"visualizationintelligence"))for(n in c("width","height","sizingPolicy"))widget[n]<-prior[n]
+ if(inherits(prior,"plotengine"))for(n in c("width","height","sizingPolicy"))widget[n]<-prior[n]
  widget<-vi_live(widget,spec$frames[[at]]$metadata)
- wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
- widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+ wire<-.vi_live_wire(list(contract="plotengine.update",version="1.0.0",op="frames",spec=spec))
+ widget<-htmlwidgets::onRender(widget,"function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}",data=list(wire=wire))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)identical(.vi_style_shape(m$widget$option),.vi_style_shape(payload$option)),logical(1)))
  settings<-spec[c("index","labels","interval","loop","autoplay","show_controls")];settings$playback_group<-spec$group;settings$guide<-spec$guide
  attr(widget,"vi_evolution_recipe")<-.vi_evolution_recipe(.vi_frame_chart(chart,frames,at),chart,frames,settings)
  attr(widget,"vi_message_callbacks")<-.vi_message_callbacks(payload)
  widget
 }
-.vi_snapshot_selection_hook <- "function(el,x,data){VisualizationIntelligence.select(el,data.keys,{replace:true});}"
+.vi_snapshot_selection_hook <- "function(el,x,data){PlotEngine.select(el,data.keys,{replace:true});}"
 .vi_snapshot_proxy <- function(proxy) {
  .vi_proxy_check(proxy);ack<-vi_state(proxy);if(is.null(ack))ack<-proxy$ack
  p<-ack$playback;widget<-proxy$frame_widget

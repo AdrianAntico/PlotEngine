@@ -11,7 +11,7 @@ if(provider=='autoplots') {
  charts$areas_chatgpt<-Area(trend,XVar='day',YVar='value',PreAgg=FALSE,Theme='chatgpt')
  charts$areas_royal<-Area(trend,XVar='day',YVar='value',PreAgg=FALSE,Theme='royal')
 } else {
- library(VisualizationIntelligence)
+ library(PlotEngine)
  charts<-list(lines=Lines(trend,'day','value'),bars=Bars(bars,'region','value'),areas=Areas(trend,'day','value'),points=Points(points,'x','y'),pie=Pie(pie,'region','value'))
  for(theme in intersect(c('nocturne','journal','aurora','blueprint','contrast-light'),names(vi_design_inspect(vi_designs()))))charts[[paste0('areas_',theme)]]<-Areas(trend,'day','value',theme=theme)
 }

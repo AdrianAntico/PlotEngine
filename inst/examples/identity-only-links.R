@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 d<-data.frame(id=c("A","B","C"),x=1:3,y=c(1,3,2))
 build<-function(data,title)vi_selection(vi_scatter(data,"x","y",label_by="id",title=title),"id")
 a<-build(d,"Original supplied order")

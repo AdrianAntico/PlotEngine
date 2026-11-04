@@ -1,11 +1,11 @@
 # Intent, discovery, supplied package returns, a rendered board, then a presentation change.
 # The Intelligence calls live in the package examples. This script does not recompute them.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 
 agent_example_env <- function(file) {
-  path <- system.file("examples", file, package = "VisualizationIntelligence")
-  if (!nzchar(path)) stop("Install VisualizationIntelligence before running this example.", call. = FALSE)
+  path <- system.file("examples", file, package = "PlotEngine")
+  if (!nzchar(path)) stop("Install PlotEngine before running this example.", call. = FALSE)
   env <- new.env(parent = globalenv())
   sys.source(path, env)
   env

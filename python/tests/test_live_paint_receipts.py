@@ -1,5 +1,5 @@
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 from test_live_ordering import chart
 
 

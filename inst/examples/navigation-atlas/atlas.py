@@ -7,7 +7,7 @@ import math
 import sys
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 out.mkdir(parents=True, exist_ok=True)

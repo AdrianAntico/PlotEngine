@@ -1,7 +1,7 @@
 # Rscript uncertainty-fan.R [OUTPUT_DIRECTORY]
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures<-system.file("examples","uncertainty-fan",package="VisualizationIntelligence")
+fixtures<-system.file("examples","uncertainty-fan",package="PlotEngine")
 summary<-fread(file.path(fixtures,"summary.csv"));paths<-fread(file.path(fixtures,"paths.csv"))
 make_views<-function(scenario="baseline",show="both") {
  selected_scenario<-scenario

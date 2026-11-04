@@ -1,5 +1,5 @@
 # Public linked views on supplied display fixtures; no fitted relationship.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)
 out <- args[[1]]
 here <- args[[2]]

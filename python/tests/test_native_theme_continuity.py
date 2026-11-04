@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def native():
  return {'title':{'text':'Supplied'},'xAxis':{'type':'category','data':['A','B']},'yAxis':{'type':'value'},'series':[{'id':'supplied','type':'bar','data':[-0.,1.0000000000000002]}]}

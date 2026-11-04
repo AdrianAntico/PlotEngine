@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys,math,datetime,json
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 trend=pl.DataFrame({'day':[datetime.date(2026,1,1)+datetime.timedelta(days=i) for i in range(36)],'value':[round(100+1.6*i+14*math.sin(i/4),1) for i in range(36)]})
 bars=pl.DataFrame({'region':['North','East','Central','South','West'],'value':[72,93,61,84,106]})

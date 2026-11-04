@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 inputs <- list(heatmap=data.table::data.table(x=c("A","B"),y=c("row","row"),value=c(0,7)),
  histogram=data.table::data.table(lower=c(0,1),upper=c(1,3),count=c(2,5)))
 before <- data.table::copy(inputs)

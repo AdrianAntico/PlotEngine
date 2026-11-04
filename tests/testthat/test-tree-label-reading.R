@@ -16,7 +16,7 @@ test_that('horizontal tree label reading preserves topology and native overrides
 
 test_that('dense Parallel caption fits a 320px host without dropping axes', {
  axes<-lapply(seq_len(10),function(i)list(name=paste('Dimension',i)))
- media<-VisualizationIntelligence:::.vi_parallel_dense_media(axes,TRUE)
+ media<-PlotEngine:::.vi_parallel_dense_media(axes,TRUE)
  expect_equal(media[[1]]$option$title$subtextStyle$width,256)
  expect_length(media[[1]]$option$parallelAxis,10)
 })

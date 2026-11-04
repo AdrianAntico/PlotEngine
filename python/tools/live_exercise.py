@@ -3,7 +3,7 @@ import sys,json,time,threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 vi.configure(trust=True)
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 d=pl.DataFrame({'x':['a','b'],'id':['a','b'],'y':[1.,1.+2**-52],'z':[3.,4.]})
@@ -38,7 +38,7 @@ with chart.serve(port=8000,host='0.0.0.0') as live:
     live.update(restyled,index=2);live.seek(2,index=2)
     sent=[];original_send=live._send
     def spy(op,**fields):
-        from visualization_intelligence.core import dumps
+        from plotengine.core import dumps
         wire={k:v for k,v in fields.items() if not k.startswith('_')}
         sent.append({'op':op,'bytes':len(dumps(wire).encode('utf-8')),'has_chart':('chart' in wire)})
         return original_send(op,**fields)

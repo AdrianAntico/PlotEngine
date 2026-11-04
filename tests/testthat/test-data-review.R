@@ -1,6 +1,6 @@
 library(testthat)
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 test_that("reviewed adversarial names and owner metadata cannot silently disappear",{
  d <- data.table(A=c(1,2),B=c(3,4))
  expect_identical(names(vi_pivot_longer(d,character(),c("A","B"),names_to=".vi_row")),c(".vi_row","value"))

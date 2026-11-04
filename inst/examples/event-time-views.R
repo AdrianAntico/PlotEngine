@@ -1,5 +1,5 @@
-library(VisualizationIntelligence)
-source(system.file("examples","event-time-views","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","event-time-views","workflow.R",package="PlotEngine"))
 views<-make_event_views()
 a<-commandArgs(trailingOnly=TRUE);out<-if(length(a))a[1] else tempdir()
 dir.create(out,recursive=TRUE,showWarnings=FALSE)

@@ -22,7 +22,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_network(nodes,links); vi_sankey(network, weight=\"flow\", label=\"label\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -51,7 +51,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_network(nodes,links); vi_network(network, label=\"label\", weight=\"flow\", layout=\"none\", x=\"x\", y=\"y\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -80,7 +80,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_hierarchy(..., roots=\"root\", additive=TRUE); vi_sunburst(hierarchy, label=\"label\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -109,7 +109,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_data with four supplied roles and units; vi_candlestick(prices, \"day\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -138,7 +138,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_data with unique labels and nonnegative values; vi_funnel(stages,\"stage\",\"volume\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -167,7 +167,7 @@
         "rendering_correctness": "Not applicable as a maintained constructor comparison.",
         "limitations": "Absence of a maintained convenience is not evidence of engine impossibility."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_prepare_data with one supplied indicator; vi_gauge(indicator,\"temperature\",min=-40,max=60,label=\"label\")",
         "supported_customization": "Reusable vi_theme/vi_style plus native series_options/options excluding structural remapping.",
         "visual_quality": "Actual saved candidate9 screenshot inspected; bounded desktop fixture, no independent human preference/accessibility rating.",
@@ -196,7 +196,7 @@
         "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
         "limitations": "VI demands supplied parent masses/additivity and refuses child mass expansion; AutoPlots constructs parent totals from supplied leaves. These are different explicit preparation responsibilities."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_treemap(vi_prepare_hierarchy(...,roots=\"root\",additive=TRUE),label=\"label\")",
         "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
         "visual_quality": "Both preserve supplied leaf amounts25/15/35/25 and group masses40/60. AutoPlots default shows parents with drilldown; VI default shows nested cells with explicit retained Budget root and child order. Neither is universally visually better.",
@@ -225,7 +225,7 @@
         "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
         "limitations": "VI refuses duplicate cells and uncovered color domains; no implicit aggregation/binning/zero fill. AutoPlots supports additional preprocessing/binning options not replaced by this bounded constructor."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_heatmap(cells,\"week\",\"region\",\"difference\",domain=c(-3,4),colors=c(...))",
         "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
         "visual_quality": "Both render six finite cells with supplied values -2,1,3,0,-1,4; one NA and one absent cell remain gaps. VI provides explicit cell labels/domain/palette and retained factor order; AutoPlots default has zoom/toolbox conveniences.",
@@ -254,7 +254,7 @@
         "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
         "limitations": "VI requires explicit group roles and refuses silent extra-group joins; numeric/time stacking requires identical ordered domains. No grouped intervals yet."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_grouped(vi_prepare_series(...),\"week\",\"value\")",
         "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
         "visual_quality": "Both produce distinct North[7,NA,9] and South[6,7,10] series. AutoPlots default hides isolated symbols (North appears empty around gap); ShowSymbol=TRUE is available. VI default displays supplied endpoints and preserves gaps.",
@@ -283,7 +283,7 @@
         "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
         "limitations": "Both support multiple axes. VI components protect mappings and unit compatibility; axis relationships can still mislead and require analyst judgment."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_compose(wide,\"quarter\",list(vi_series(\"actual\",\"bar\"),vi_series(\"planned\",\"line\"),vi_series(\"margin\",\"area\",axis=1L)))",
         "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
         "visual_quality": "Actual AutoPlots call preserves all three measures on two axes as three lines. VI preserves the same values and supplies bar/line/area roles through reusable components. Native/external series patches could extend AutoPlots; they are additional configuration.",
@@ -312,7 +312,7 @@
         "rendering_correctness": "Actual browser processed supplied values retained in AUTOPLOTS_BROWSER_RESULT and per-task receipts.",
         "limitations": "VI does not estimate uncertainty, require estimate containment or replace scientific forecast APIs. Plot.Forecast is maintained useful functionality, not absent."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "vi_compose(forecast,\"step\",list(vi_series(\"estimate\"),vi_series(\"observed\",\"scatter\")),intervals=list(vi_interval(\"estimate\",\"prediction\",connect=TRUE)),x_type=\"value\")",
         "supported_customization": "Reusable components, retained themes/palettes/axes/legends/tooltips/labels, native presentation options; raw vi_chart escape hatch.",
         "visual_quality": "AutoPlots emits estimate/observation/lower/upper lines and drops missing rows before drawing bounds. VI draws supplied endpoint glyphs and optional adjacent-row band, retaining the missing interval at step3 as a band gap and labeling kind/level.",
@@ -341,7 +341,7 @@
         "rendering_correctness": "Common-task fixtures render; no full-theme certification.",
         "limitations": "One earlier duplicate .ap_infer_theme_from_plots definition in display_plots.R differs from the installed effective later definition. Benchmark call paths match; no whole-package binary identity claim."
       },
-      "visualizationintelligence": {
+      "plotengine": {
         "required_configuration": "theme<-vi_theme(\"midnight\",...); vi_style(chart,theme); vi_reference(chart,100,series=\"actual\"); vi_annotation(chart,\"Q3\",128,\"Supplied peak\",series=\"actual\")",
         "supported_customization": "Four reusable presets and object-based native presentation patches; mandatory source/currentness and mappings protected.",
         "visual_quality": "Actual contrasting presets, repaired dark gauge labels and hierarchy label halos inspected; exhaustive contrast/accessibility not qualified.",

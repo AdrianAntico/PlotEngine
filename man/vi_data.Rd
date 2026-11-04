@@ -52,7 +52,7 @@ vi_prepare_pareto(data, score, top_n, denominator, metadata = list())
 }
 \details{Prepared objects contain schema_version, data, metadata and optional tables. All references use vi_ref(column, table). Uncertainty target and endpoints must have compatible declared units and meanings. Unknown metadata is not scientific qualification. Returned data.tables are mutable; vi_validate_data rechecks references and supplied shape invariants before consumption. Raw reshaping and summaries refuse prepared envelopes rather than silently stripping scientific metadata. Select/order preserve and revalidate metadata. Numeric sums use R double arithmetic; no correctly-rounded cancellation guarantee is made.
 
-The renderer receives only an admitted table plus opaque roles. Its widget does not retain the full scientific envelope. Keep the prepared object alongside the widget; HTML alone is not the scientific result. The normative preparation contract is available with system.file("DATA_CONTRACT.md", package="VisualizationIntelligence").}
+The renderer receives only an admitted table plus opaque roles. Its widget does not retain the full scientific envelope. Keep the prepared object alongside the widget; HTML alone is not the scientific result. The normative preparation contract is available with system.file("DATA_CONTRACT.md", package="PlotEngine").}
 \value{vi_ref returns a table-qualified reference. Preparation returns a vi_prepared_data envelope; validation returns it invisibly or raises a vi_data_error with code, field and reason. vi_data_payload returns the existing renderer vi_payload. Raw transformations return data.table; select/order preserve envelope form when given an envelope.}
 \examples{
 library(data.table)

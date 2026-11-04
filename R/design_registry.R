@@ -16,10 +16,10 @@
   stop(path,": use finite plain JSON values; explicit NULL is supported",call.=FALSE)
  invisible(TRUE)
 }
-vi_design_registry <- function() list(contract="visualizationintelligence.designs",version="1.0",entries=list())
+vi_design_registry <- function() list(contract="plotengine.designs",version="1.0",entries=list())
 .vi_registry_check <- function(registry) {
  .vi_portable(registry)
- if(!identical(registry$contract,"visualizationintelligence.designs")||!identical(registry$version,"1.0")||!is.list(registry$entries))stop("Unsupported design registry",call.=FALSE)
+ if(!identical(registry$contract,"plotengine.designs")||!identical(registry$version,"1.0")||!is.list(registry$entries))stop("Unsupported design registry",call.=FALSE)
  for(n in names(registry$entries)) {
   z<-registry$entries[[n]]
   if(!identical(z$name,n)||!z$kind%in%c("theme","style","preset","project","user")||is.null(z$version)||!is.list(z$settings)||!is.list(z$native))stop("Malformed design entry: ",n,call.=FALSE)
@@ -119,7 +119,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   chart$widgets<-lapply(chart$widgets,vi_design_apply,design=reference,registry=registry,native=native);return(chart)
  }
  if(inherits(chart,c("vi_board","vi_sections")))return(.vi_display_map(chart,function(w)vi_design_apply(w,reference,registry,native=native)))
- if(inherits(chart,"visualizationintelligence"))return(.vi_widget_transform(chart,function(x)vi_design_apply(x,reference,registry,native=native)))
+ if(inherits(chart,"plotengine"))return(.vi_widget_transform(chart,function(x)vi_design_apply(x,reference,registry,native=native)))
 
  option<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!is.list(option))stop("Use a retained or native VI chart",call.=FALSE)
@@ -642,7 +642,7 @@ vi_design_combine <- function(registry,names) {
 
 # Built-in values use the existing portable design contract and native theme registration.
 vi_designs <- function() {
- path<-system.file("designs","curated.json",package="VisualizationIntelligence")
+ path<-system.file("designs","curated.json",package="PlotEngine")
  if(!nzchar(path))stop("VI_DESIGN: curated designs are not installed",call.=FALSE)
  vi_design_import(path=path)
 }

@@ -86,7 +86,7 @@
     "AutoPlots"
   ],
   "canonical_release_promoted": false,
-  "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-product-completion-1.0-Codex",
+  "local_evidence": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-product-completion-1.0-Codex",
   "metadata_rule": "Native scene series/dataset overrides conservatively invalidate supplied-source metadata; complete known-scene recovery restores it on the same browser instance.",
   "grok_layout_source_sha": "075582960076831d1fb436a30775d4793b38d300"
 }

@@ -1,6 +1,6 @@
 import datetime
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_date_readings_keep_domain_values_and_explicit_formatters(tmp_path):

@@ -6,7 +6,7 @@ test_that("saved mapped players edit supplied data with current styling and iden
  styled<-vi_customize(opened,title="Revised",palette=c("#123456","#abcdef"))
  changed<-d;changed$y[6]<-6.9
  edited<-vi_evolution(styled,changed,interval=250)
- read<-function(x){h<-getFromNamespace(".vi_evolution_hook","VisualizationIntelligence")(x);getFromNamespace(".vi_wire_read","VisualizationIntelligence")(x$jsHooks$render[[h]]$data$wire)$spec}
+ read<-function(x){h<-getFromNamespace(".vi_evolution_hook","PlotEngine")(x);getFromNamespace(".vi_wire_read","PlotEngine")(x$jsHooks$render[[h]]$data$wire)$spec}
  spec<-read(edited)
  expect_identical(spec$interval,250L);expect_true(spec$loop)
  expect_identical(spec$frames[[3]]$metadata$frame$entity_index,list(0L,1L))
@@ -20,15 +20,15 @@ test_that("timing and authored position edits preserve the existing frame wire",
  d<-data.frame(t=1:3,id="A",x=1,y=1:3)
  p<-vi_evolution(Points(d[1,],"x","y"),d,time="t",keys="id")
  edited<-vi_evolution(p,interval=200,show_controls=FALSE,index=3)
- hook<-getFromNamespace(".vi_evolution_hook","VisualizationIntelligence")(edited)
- spec<-getFromNamespace(".vi_wire_read","VisualizationIntelligence")(edited$jsHooks$render[[hook]]$data$wire)$spec
+ hook<-getFromNamespace(".vi_evolution_hook","PlotEngine")(edited)
+ spec<-getFromNamespace(".vi_wire_read","PlotEngine")(edited$jsHooks$render[[hook]]$data$wire)$spec
  expect_identical(spec$interval,200L);expect_false(spec$show_controls);expect_equal(spec$index,3)
  expect_true(!is.null(edited$x$controls));expect_null(spec$frames[[3]]$widget)
  expect_true(!is.null(spec$frames[[1]]$widget))
- attach<-Filter(function(h)identical(h$code,"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}"),edited$jsHooks$render)[[1]]
+ attach<-Filter(function(h)identical(h$code,"function(el,x,data){PlotEngine.attach(el,x.controls,data);}"),edited$jsHooks$render)[[1]]
  expect_identical(attach$data,spec$frames[[3]]$metadata)
  legacy<-p;attr(legacy,"vi_evolution_recipe")<-NULL
- expect_s3_class(vi_evolution(legacy,interval=500),"visualizationintelligence")
+ expect_s3_class(vi_evolution(legacy,interval=500),"plotengine")
  expect_error(vi_evolution(legacy,d),"VI_EVOLUTION_EDIT")
  expect_error(vi_evolution(p,interval=0),"interval")
  expect_error(vi_evolution(p,time="new"),"replacement frames")
@@ -49,7 +49,7 @@ test_that("compositions edit only players without copying a full collection", {
 })
 
 test_that("saved process players reuse supplied relationship structures and current styling", {
- old_trust<-VisualizationIntelligence:::.vi_trust_enabled();vi_config(trust=FALSE);on.exit(vi_config(trust=old_trust))
+ old_trust<-PlotEngine:::.vi_trust_enabled();vi_config(trust=FALSE);on.exit(vi_config(trust=old_trust))
  nodes<-data.frame(t=rep(1:2,each=2),id=rep(c("A","B"),2),x=c(0,1,0,2),y=c(0,0,0,1),origin="simulated")
  links<-data.frame(t=1:2,id="edge",from="A",to="B")
  supplied<-function(n)vi_prepare_relationship_frames(vi_prepare_frames(n,"t","id",state_kind="origin"),vi_prepare_frames(links,"t","id"),"from","to")
@@ -72,7 +72,7 @@ test_that("saved process players reuse supplied relationship structures and curr
  replace<-function(x,path){if(!length(path))return(htmlwidgets::JS("function(){return 'changed';}"));x[[path[[1L]]]]<-replace(x[[path[[1L]]]],path[-1L]);x}
  bad<-player;bad$x<-replace(bad$x,inventory[[1]]$path)
  expect_error(vi_customize(bad,title="Unsafe"),"VI_CALLBACK")
- expect_false(VisualizationIntelligence:::.vi_trust_enabled())
+ expect_false(PlotEngine:::.vi_trust_enabled())
 })
 
 test_that("experience guidance is shared catalog data with no analytical inference", {

@@ -1,6 +1,6 @@
 test_that("the pinned schema keeps selector arrays on the alias and series indexes scalar", {
   schema <- jsonlite::fromJSON(
-    system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence"),
+    system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine"),
     simplifyVector = FALSE
   )
   expect_true(isTRUE(schema$nodes$ModelFinderIndexQuery$array))
@@ -450,7 +450,7 @@ test_that("resolved index arrays survive the 17-digit widget payload", {
 
 test_that("dimension names and dataset sources keep their declared shapes", {
   schema <- jsonlite::fromJSON(
-    system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence"),
+    system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine"),
     simplifyVector = FALSE
   )
   loose <- schema$nodes$DimensionDefinitionLoose
@@ -645,7 +645,7 @@ test_that("tooltip position lists stay numeric when a sibling alternative is an 
 
 test_that("toolbox icon unions admit native strings and refuse numbers and objects", {
   schema <- jsonlite::fromJSON(
-    system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence"),
+    system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine"),
     simplifyVector = FALSE
   )
   for (name in c("IconType", "IconType$1", "IconType$2")) {

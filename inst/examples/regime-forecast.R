@@ -1,6 +1,6 @@
 # Regime path and variance forecast from ForecastIntelligence 0.5.1.
 # The two series are inputs. The regime path, transition, and sigma path are returned.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(ForecastIntelligence)
 library(data.table)
 

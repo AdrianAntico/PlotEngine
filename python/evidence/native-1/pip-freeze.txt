@@ -12,4 +12,4 @@ pytest==9.1.1
 python-dateutil==3.0.0
 six==1.17.0
 tzdata==2026.5
-visualization-intelligence @ file:///tmp/wheels/visualization_intelligence-0.1.0-py3-none-any.whl#sha256=f81cb959126b836c70c40711b70e4579a015e1b985d87f4c1b7741f034717911
+plotengine @ file:///tmp/wheels/plotengine-0.1.0-py3-none-any.whl#sha256=f81cb959126b836c70c40711b70e4579a015e1b985d87f4c1b7741f034717911

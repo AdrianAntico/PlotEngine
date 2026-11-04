@@ -1,4 +1,4 @@
-args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(VisualizationIntelligence)
+args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(PlotEngine)
 d<-data.table::data.table(x=c('a','b'),y='one',v=c(1/3,0.1+0.2))
 c<-Heatmap(d,'x','y','v');c<-vi_customize(c,theme='editorial')
 before<-vi_plot_option(c)$series[[1]]$data

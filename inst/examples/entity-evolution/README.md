@@ -1,6 +1,6 @@
 # Follow one supplied entity across many marks
 
-Run `source(system.file("examples/entity-evolution.R",package="VisualizationIntelligence"))` for the linked process/stacked-observation/scatter board. Run `shiny::runApp(system.file("examples/entity-evolution-app.R",package="VisualizationIntelligence"))` for named R selection, registered absent identities and callback integration. `Rscript entity-evolution.R NEW_DIRECTORY` saves the offline board.
+Run `source(system.file("examples/entity-evolution.R",package="PlotEngine"))` for the linked process/stacked-observation/scatter board. Run `shiny::runApp(system.file("examples/entity-evolution-app.R",package="PlotEngine"))` for named R selection, registered absent identities and callback integration. `Rscript entity-evolution.R NEW_DIRECTORY` saves the offline board.
 
 `vi_selection(chart,"entity",scope="entity")` explicitly permits repeated supplied identities. Selecting one process entity selects all its ordinary and grouped marks. Default `scope="row"` continues to require unique row identities. Display labels and typed identities are independent; caller names and tooltip mappings survive. Connection bands are not assigned an artificial single entity.
 

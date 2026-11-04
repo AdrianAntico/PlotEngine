@@ -1,162 +1,324 @@
-* using log directory 'C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-maturity-6.0/qualification/VisualizationIntelligence.Rcheck'
-* using R version 4.5.2 (2025-10-31 ucrt)
-* using platform: x86_64-w64-mingw32
-* R was compiled by
-    gcc.exe (GCC) 14.3.0
-    GNU Fortran (GCC) 14.3.0
-* running under: Windows 10 x64 (build 19045)
-* using session charset: ASCII
-* using options '--no-manual --no-vignettes'
-* checking for file 'VisualizationIntelligence/DESCRIPTION' ... OK
-* checking extension type ... Package
-* this is package 'VisualizationIntelligence' version '0.3.0'
-* package encoding: UTF-8
-* checking package namespace information ... OK
-* checking package dependencies ... OK
-* checking if this is a source package ... OK
-* checking if there is a namespace ... OK
-* checking for executable files ... OK
-* checking for hidden files and directories ... OK
-* checking for portable file names ... NOTE
-Found the following non-portable file paths:
-  VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-2358fcd/browser-finished-timeout.log
-  VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-2358fcd/browser-repeated-finished-timeout.log
-  VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-5fa755f/browser-original-syntax.log
-
-Tarballs are only required to store paths of up to 100 bytes and cannot
-store those of more than 256 bytes, with restrictions including to 100
-bytes for the final component.
-See section 'Package structure' in the 'Writing R Extensions' manual.
-* checking whether package 'VisualizationIntelligence' can be installed ... OK
-* checking installed package size ... INFO
-  installed size is 33.7Mb
-  sub-directories of 1Mb or more:
-    R                         1.2Mb
-    agent-effectiveness-3.0   3.0Mb
-    ar4                       5.7Mb
-    catalog                   4.0Mb
-    examples                  5.2Mb
-    help                     10.7Mb
-    htmlwidgets               1.8Mb
-* checking package directory ... OK
-* checking DESCRIPTION meta-information ... OK
-* checking top-level files ... OK
-* checking for left-over files ... OK
-* checking index information ... OK
-* checking package subdirectories ... OK
-* checking code files for non-ASCII characters ... OK
-* checking R files for syntax errors ... OK
-* checking whether the package can be loaded ... OK
-* checking whether the package can be loaded with stated dependencies ... OK
-* checking whether the package can be unloaded cleanly ... OK
-* checking whether the namespace can be loaded with stated dependencies ... OK
-* checking whether the namespace can be unloaded cleanly ... OK
-* checking loading without being on the library search path ... OK
-* checking whether startup messages can be suppressed ... OK
-* checking dependencies in R code ... NOTE
-Unexported object imported by a ':::' call: 'htmlwidgets:::toJSON'
-  See the note in ?`:::` about the use of this operator.
-* checking S3 generic/method consistency ... OK
-* checking replacement functions ... OK
-* checking foreign function calls ... OK
-* checking R code for possible problems ... NOTE
-.vi_experience_decision: no visible binding for global variable
-  'resource'
-.vi_experience_decision: no visible binding for global variable
-  'outcome'
-.vi_experience_decision: no visible binding for global variable
-  'marginal'
-.vi_experience_decision: no visible binding for global variable
-  'choice'
-.vi_experience_financial: no visible binding for global variable
-  'value'
-.vi_experience_forecast : <anonymous>: no visible binding for global
-  variable 'scenario'
-.vi_experience_forecast : <anonymous>: no visible binding for global
-  variable 'probability'
-.vi_experience_measurement: no visible global function definition for
-  '.'
-.vi_experience_measurement: no visible binding for global variable
-  'respondent'
-.vi_experience_network: no visible global function definition for '.'
-.vi_experience_network: no visible binding for global variable
-  'scenario'
-.vi_experience_network: no visible binding for global variable 'time'
-.vi_experience_network: no visible binding for global variable 'state'
-.vi_experience_network: no visible binding for global variable 'series'
-.vi_experience_network: no visible binding for global variable 'group'
-.vi_experience_network: no visible binding for global variable 'fill'
-.vi_experience_probability: no visible global function definition for
-  '.'
-.vi_experience_probability: no visible binding for global variable 'x'
-.vi_experience_probability: no visible binding for global variable
-  'density'
-.vi_experience_probability: no visible binding for global variable
-  'cdf'
-.vi_experience_probability: no visible binding for global variable
-  'survival'
-.vi_experience_probability: no visible binding for global variable
-  'law'
-.vi_experience_probability: no visible binding for global variable 'p'
-.vi_experience_probability: no visible binding for global variable
-  'quantile'
-.vi_experience_ranking: no visible binding for global variable
-  'probability'
-.vi_experience_structural: no visible binding for global variable
-  'index'
-.vi_experience_structural: no visible binding for global variable
-  'value'
-.vi_experience_structural: no visible binding for global variable
-  'series'
-vi_surface_3d: no visible binding for global variable 'i'
-Undefined global functions or variables:
-  . cdf choice density fill group i index law marginal outcome p
-  probability quantile resource respondent scenario series state
-  survival time value x
-Consider adding
-  importFrom("stats", "density", "quantile", "time")
-to your NAMESPACE file.
-* checking Rd files ... OK
-* checking Rd metadata ... OK
-* checking Rd cross-references ... OK
-* checking for missing documentation entries ... OK
-* checking for code/documentation mismatches ... OK
-* checking Rd \usage sections ... OK
-* checking Rd contents ... OK
-* checking for unstated dependencies in examples ... OK
-* checking examples ... OK
-* checking for unstated dependencies in 'tests' ... OK
-* checking tests ...
-R.exe :   Running 'testthat.R'
-At line:2 char:846
-+ ... ).FullName; & 'C:/Program Files/R/R-4.5.2/bin/x64/R.exe' CMD check -- ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (  Running 'testthat.R':String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
- ERROR
-Running the tests in 'tests/testthat.R' failed.
-Last 13 lines of output:
-  Saving _problems/test-contract-136.R
-  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 4338 ]
-  
-  == Failed tests ================================================================
-  -- Failure ('test-contract.R:136:3'): the foundation imports htmlwidgets and not the refused packages --
-  Expected `description[["License"]]` to be identical to "AGPL (>= 3)".
-  Differences:
-  `actual`:   "AGPL (>= 3) + file LICENSE"
-  `expected`: "AGPL (>= 3)"               
-  
-  
-  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 4338 ]
-  Error:
-  ! Test failures.
-  Execution halted
-* DONE
-
-Status: 1 ERROR, 3 NOTEs
-See
-  'C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-maturity-6.0/qualification/VisualizationIntelligen
-ce.Rcheck/00check.log'
-for details.
-
+* using log directory 'C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-maturity-6.0/qualification/PlotEngine.Rcheck'
+
+* using R version 4.5.2 (2025-10-31 ucrt)
+
+* using platform: x86_64-w64-mingw32
+
+* R was compiled by
+
+    gcc.exe (GCC) 14.3.0
+
+    GNU Fortran (GCC) 14.3.0
+
+* running under: Windows 10 x64 (build 19045)
+
+* using session charset: ASCII
+
+* using options '--no-manual --no-vignettes'
+
+* checking for file 'PlotEngine/DESCRIPTION' ... OK
+
+* checking extension type ... Package
+
+* this is package 'PlotEngine' version '0.3.0'
+
+* package encoding: UTF-8
+
+* checking package namespace information ... OK
+
+* checking package dependencies ... OK
+
+* checking if this is a source package ... OK
+
+* checking if there is a namespace ... OK
+
+* checking for executable files ... OK
+
+* checking for hidden files and directories ... OK
+
+* checking for portable file names ... NOTE
+
+Found the following non-portable file paths:
+
+  PlotEngine/inst/agent-effectiveness-3.0/integration-2358fcd/browser-finished-timeout.log
+
+  PlotEngine/inst/agent-effectiveness-3.0/integration-2358fcd/browser-repeated-finished-timeout.log
+
+  PlotEngine/inst/agent-effectiveness-3.0/integration-5fa755f/browser-original-syntax.log
+
+
+
+Tarballs are only required to store paths of up to 100 bytes and cannot
+
+store those of more than 256 bytes, with restrictions including to 100
+
+bytes for the final component.
+
+See section 'Package structure' in the 'Writing R Extensions' manual.
+
+* checking whether package 'PlotEngine' can be installed ... OK
+
+* checking installed package size ... INFO
+
+  installed size is 33.7Mb
+
+  sub-directories of 1Mb or more:
+
+    R                         1.2Mb
+
+    agent-effectiveness-3.0   3.0Mb
+
+    ar4                       5.7Mb
+
+    catalog                   4.0Mb
+
+    examples                  5.2Mb
+
+    help                     10.7Mb
+
+    htmlwidgets               1.8Mb
+
+* checking package directory ... OK
+
+* checking DESCRIPTION meta-information ... OK
+
+* checking top-level files ... OK
+
+* checking for left-over files ... OK
+
+* checking index information ... OK
+
+* checking package subdirectories ... OK
+
+* checking code files for non-ASCII characters ... OK
+
+* checking R files for syntax errors ... OK
+
+* checking whether the package can be loaded ... OK
+
+* checking whether the package can be loaded with stated dependencies ... OK
+
+* checking whether the package can be unloaded cleanly ... OK
+
+* checking whether the namespace can be loaded with stated dependencies ... OK
+
+* checking whether the namespace can be unloaded cleanly ... OK
+
+* checking loading without being on the library search path ... OK
+
+* checking whether startup messages can be suppressed ... OK
+
+* checking dependencies in R code ... NOTE
+
+Unexported object imported by a ':::' call: 'htmlwidgets:::toJSON'
+
+  See the note in ?`:::` about the use of this operator.
+
+* checking S3 generic/method consistency ... OK
+
+* checking replacement functions ... OK
+
+* checking foreign function calls ... OK
+
+* checking R code for possible problems ... NOTE
+
+.vi_experience_decision: no visible binding for global variable
+
+  'resource'
+
+.vi_experience_decision: no visible binding for global variable
+
+  'outcome'
+
+.vi_experience_decision: no visible binding for global variable
+
+  'marginal'
+
+.vi_experience_decision: no visible binding for global variable
+
+  'choice'
+
+.vi_experience_financial: no visible binding for global variable
+
+  'value'
+
+.vi_experience_forecast : <anonymous>: no visible binding for global
+
+  variable 'scenario'
+
+.vi_experience_forecast : <anonymous>: no visible binding for global
+
+  variable 'probability'
+
+.vi_experience_measurement: no visible global function definition for
+
+  '.'
+
+.vi_experience_measurement: no visible binding for global variable
+
+  'respondent'
+
+.vi_experience_network: no visible global function definition for '.'
+
+.vi_experience_network: no visible binding for global variable
+
+  'scenario'
+
+.vi_experience_network: no visible binding for global variable 'time'
+
+.vi_experience_network: no visible binding for global variable 'state'
+
+.vi_experience_network: no visible binding for global variable 'series'
+
+.vi_experience_network: no visible binding for global variable 'group'
+
+.vi_experience_network: no visible binding for global variable 'fill'
+
+.vi_experience_probability: no visible global function definition for
+
+  '.'
+
+.vi_experience_probability: no visible binding for global variable 'x'
+
+.vi_experience_probability: no visible binding for global variable
+
+  'density'
+
+.vi_experience_probability: no visible binding for global variable
+
+  'cdf'
+
+.vi_experience_probability: no visible binding for global variable
+
+  'survival'
+
+.vi_experience_probability: no visible binding for global variable
+
+  'law'
+
+.vi_experience_probability: no visible binding for global variable 'p'
+
+.vi_experience_probability: no visible binding for global variable
+
+  'quantile'
+
+.vi_experience_ranking: no visible binding for global variable
+
+  'probability'
+
+.vi_experience_structural: no visible binding for global variable
+
+  'index'
+
+.vi_experience_structural: no visible binding for global variable
+
+  'value'
+
+.vi_experience_structural: no visible binding for global variable
+
+  'series'
+
+vi_surface_3d: no visible binding for global variable 'i'
+
+Undefined global functions or variables:
+
+  . cdf choice density fill group i index law marginal outcome p
+
+  probability quantile resource respondent scenario series state
+
+  survival time value x
+
+Consider adding
+
+  importFrom("stats", "density", "quantile", "time")
+
+to your NAMESPACE file.
+
+* checking Rd files ... OK
+
+* checking Rd metadata ... OK
+
+* checking Rd cross-references ... OK
+
+* checking for missing documentation entries ... OK
+
+* checking for code/documentation mismatches ... OK
+
+* checking Rd \usage sections ... OK
+
+* checking Rd contents ... OK
+
+* checking for unstated dependencies in examples ... OK
+
+* checking examples ... OK
+
+* checking for unstated dependencies in 'tests' ... OK
+
+* checking tests ...
+
+R.exe :   Running 'testthat.R'
+
+At line:2 char:846
+
++ ... ).FullName; & 'C:/Program Files/R/R-4.5.2/bin/x64/R.exe' CMD check -- ...
+
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (  Running 'testthat.R':String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+ ERROR
+
+Running the tests in 'tests/testthat.R' failed.
+
+Last 13 lines of output:
+
+  Saving _problems/test-contract-136.R
+
+  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 4338 ]
+
+  
+
+  == Failed tests ================================================================
+
+  -- Failure ('test-contract.R:136:3'): the foundation imports htmlwidgets and not the refused packages --
+
+  Expected `description[["License"]]` to be identical to "AGPL (>= 3)".
+
+  Differences:
+
+  `actual`:   "AGPL (>= 3) + file LICENSE"
+
+  `expected`: "AGPL (>= 3)"               
+
+  
+
+  
+
+  [ FAIL 1 | WARN 0 | SKIP 0 | PASS 4338 ]
+
+  Error:
+
+  ! Test failures.
+
+  Execution halted
+
+* DONE
+
+
+
+Status: 1 ERROR, 3 NOTEs
+
+See
+
+  'C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-maturity-6.0/qualification/VisualizationIntelligen
+
+ce.Rcheck/00check.log'
+
+for details.
+
+
+

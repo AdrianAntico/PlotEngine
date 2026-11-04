@@ -1,6 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 from test_live_ordering import chart,command,ack
 
 @pytest.mark.parametrize('settings', [dict(notMerge=True),dict(notMerge=[]),dict(notMerge={}),dict(replaceMerge='series'),dict(replaceMerge=['dataset']),dict(replaceMerge=['xAxis','series'])])

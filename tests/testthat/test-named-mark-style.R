@@ -15,8 +15,8 @@ test_that("paused supplied frames retain presentation across navigation and arch
  o<-vi_customize(c,symbol_size=19)
  expect_equal(o$x$option$series[[1]]$symbolSize,19)
  n<-vi_evolution(o,index=1)
- overlay<-Filter(function(h)identical(h$code,VisualizationIntelligence:::.vi_style_hook),n$jsHooks$render)[[1]]
- applied<-VisualizationIntelligence:::.vi_style_apply_r(n$x$option,attr(overlay,"vi_style_ops"))
+ overlay<-Filter(function(h)identical(h$code,PlotEngine:::.vi_style_hook),n$jsHooks$render)[[1]]
+ applied<-PlotEngine:::.vi_style_apply_r(n$x$option,attr(overlay,"vi_style_ops"))
  expect_equal(applied$series[[1]]$symbolSize,19)
  expect_equal(vi_evolution(o,frames=d)$x$option$series[[1]]$symbolSize,19)
  expect_equal(o$x$frames$index,c$x$frames$index)

@@ -1,4 +1,4 @@
-# Maintained AutoPlots task benchmark / VisualizationIntelligence0.2.0 candidate
+# Maintained AutoPlots task benchmark / PlotEngine0.2.0 candidate
 
 No overall replacement, full-family parity, independent human preference, performance or canonical0.2 release claim. Maintained analytical conveniences not demonstrated here remain roadmap.
 

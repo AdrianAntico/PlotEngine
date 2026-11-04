@@ -3,7 +3,7 @@
 # Headless Chrome must keep the GPU.
 local({
   suppressPackageStartupMessages({
-    library(VisualizationIntelligence)
+    library(PlotEngine)
     library(htmltools)
     library(chromote)
     library(jsonlite)

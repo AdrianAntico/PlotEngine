@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 @pytest.mark.parametrize('horizontal',[False,True])
 def test_automatic_labels_follow_native_bar_endpoints_and_keep_tables(horizontal,tmp_path):

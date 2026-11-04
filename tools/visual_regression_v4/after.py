@@ -1,6 +1,6 @@
 from pathlib import Path
 import polars as pl,json
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path('.qualification/v4/browser/after/python');root.mkdir(parents=True,exist_ok=True)
 d=pl.DataFrame(dict(id=['root','north','south','east','west'],label=['Supplied regional network','Northern operations','Southern operations','Eastern observations','Western observations'],parent=[None,'root','root','north','south']))
 for theme in ['nocturne','studio','editorial','journal']:

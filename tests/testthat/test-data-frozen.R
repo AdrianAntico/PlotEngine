@@ -1,6 +1,6 @@
 library(testthat)
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 ref <- vi_ref
 err <- function(expr, code) { e <- tryCatch(force(expr),vi_data_error=function(e)e); expect_s3_class(e,"vi_data_error"); expect_identical(e$code,code) }
 test_that("prepared inputs and table-qualified metadata preserve source identity", {

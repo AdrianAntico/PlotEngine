@@ -1,5 +1,5 @@
 {
-  "schema": "visualizationintelligence.engineering-increment",
+  "schema": "plotengine.engineering-increment",
   "version": "0.3.0",
   "source_sha": "64c445c444e36ca223ddfa6c46a358f0b090faa4",
   "status": "BUILDER_CHECKS_PASS_PRODUCT_8_PLUS_NOT_DECLARED",
@@ -214,7 +214,7 @@
     "baseline": {
       "label": "baseline",
       "R": "R version 4.5.2 (2025-10-31 ucrt)",
-      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-competitive-1.0-Codex/check-284bee4/VisualizationIntelligence.Rcheck/VisualizationIntelligence",
+      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-competitive-1.0-Codex/check-284bee4/PlotEngine.Rcheck/PlotEngine",
       "version": "0.3.0",
       "scope": "One focused warm sample per size; no general performance qualification or browser latency claim",
       "results": {
@@ -251,7 +251,7 @@
     "trusted": {
       "label": "trusted",
       "R": "R version 4.5.2 (2025-10-31 ucrt)",
-      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-trusted-input-0.3.0-Codex/check-265efba/VisualizationIntelligence.Rcheck/VisualizationIntelligence",
+      "package_path": "C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-trusted-input-0.3.0-Codex/check-265efba/PlotEngine.Rcheck/PlotEngine",
       "version": "0.3.0",
       "scope": "One focused warm sample per size; no general performance qualification or browser latency claim",
       "results": {
@@ -323,7 +323,7 @@
     "R/contract.R": true,
     "R/config_schema.R": true,
     "R/config_resolve.R": true,
-    "inst/htmlwidgets/visualizationintelligence.js": true
+    "inst/htmlwidgets/plotengine.js": true
   },
   "independent_source_review": "Bounded read-only review confirmed callback-only fields and specialized storage/identity/cycle guards on265efba; final64c445c changes tests only. No source-level blocker remains; owner release acceptance and broad8+ evidence remain separate.",
   "remaining_gaps": [

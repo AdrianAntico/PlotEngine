@@ -36,7 +36,7 @@ s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
 vi_spec_render(s,data=list(quarters=quarters))
 ```
 
-Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+Contract `plotengine.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
 
 `children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Declarative native ECharts options stay available, including extension settings. Installed extension availability is unchanged.
 
@@ -45,7 +45,7 @@ Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `sc
 `vi_config(trust = TRUE)` permits executable JavaScript callbacks and custom executable renderers for the active session. Use it only when the developer trusts the code source. The default is refusal. A `{javascript:}` node, including one that carries `"trust": true` or `"trust": "host"`, raises `SPEC_CALLBACK` until that session opts in. `htmlwidgets::JS()`, `vi_on()`, and `vi_customize(on_click=)` are the same gate. One session does not change another. Inside Shiny, call `vi_config(trust = TRUE)` in the server function so the setting stays on that request. A script with no session uses one script value. Saved configuration and saved specifications do not store the setting. A chart admitted while the session is trusted still renders after the session returns to `FALSE`.
 
 ```r
-VisualizationIntelligence::vi_config(trust = TRUE)
+PlotEngine::vi_config(trust = TRUE)
 native <- vi_chart(
   list(tooltip = list(formatter = htmlwidgets::JS("function(p){return p.value;}"))),
   vi_controls(on = list(vi_on("click", "function(p){window.viHit = p.name;}")))

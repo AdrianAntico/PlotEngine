@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def ohlc(n=6, thin=False):

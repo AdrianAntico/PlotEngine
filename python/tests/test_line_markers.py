@@ -1,7 +1,7 @@
 import struct
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 @pytest.mark.parametrize('theme',['studio','nocturne','editorial','aurora','copper','ink'])
 @pytest.mark.parametrize('count,expected',[(8,False),(48,False),(49,False),(120,False)])

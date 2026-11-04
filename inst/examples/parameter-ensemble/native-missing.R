@@ -1,5 +1,5 @@
 .libPaths(c("C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/transition-views/library-final",.libPaths()))
-library(VisualizationIntelligence)
+library(PlotEngine)
 w<-vi_render(vi_chart(list(animation=FALSE,dataset=list(dimensions=list("a","b","c","d"),
  source=list(a=c(1,2),b=c(NA_real_,3),c=c(5,4),d=c(6,5))),
  parallel=list(left=80,right=80,top=80,bottom=50),parallelAxis=lapply(0:3,function(i)list(dim=i,name=letters[i+1])),

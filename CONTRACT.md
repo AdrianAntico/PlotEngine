@@ -3,7 +3,7 @@
 This additive policy supersedes the earlier private-target/readback restriction
 below for the supported opt-in matched-vertex motion path. Default 3D motion stays
 off. Payload 0.1.1, update 1.0.0, configuration 0.3.0, ECharts 6.1.0 and GL 2.1.0 remain.
-`VisualizationIntelligence.state(id)` reports `visual_state` (supplied,
+`PlotEngine.state(id)` reports `visual_state` (supplied,
 interpolating or unavailable); during interpolation native model coordinates are
 visual paint, while upstream frame metadata names the supplied target. Explicit
 `state(id, true)` additionally returns `supplied_option` during interpolation,
@@ -42,7 +42,7 @@ Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled 
 
 Installed asset assertions require the exact local GL version. The supplied dimensional-evolution example actually paints WebGL and switches 2D/3D through one chart instance; 24 changes retain bounded DOM canvases (one 2D canvas plus the retained GL layer). This is scoped lifecycle evidence, not a sustained heap/GPU-memory plateau or all GL-family qualification. Ordinary exports pay the GL bundle size/parse cost. Conditional or lazy loading remains renderer-owned performance work and must retain explicit live-update behavior and offline export assets.
 
-# VisualizationIntelligence rendering contract
+# PlotEngine rendering contract
 
 Payload, controls, and chart objects remain version 0.1.1. Package 0.2.0
 adds `connect`, `update`, element resize, and a placement board on that
@@ -52,7 +52,7 @@ other owners' work. They call this contract. They do not need the echarts4r
 or echarty R packages to render.
 
 Normative source: `inst/CONTRACT.md` in the installed package
-(`system.file("CONTRACT.md", package = "VisualizationIntelligence")`).
+(`system.file("CONTRACT.md", package = "PlotEngine")`).
 
 ## Owners
 
@@ -113,7 +113,7 @@ vi_scene(
   x_range = NULL, y_range = NULL, style = NULL, title = NULL,
   transition = TRUE
 )
-visualizationintelligenceOutput(outputId, width = "100%", height = "400px")
+plotengineOutput(outputId, width = "100%", height = "400px")
 renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 ```
 
@@ -128,7 +128,7 @@ Payload:
 
 ```r
 list(
-  contract = "visualizationintelligence.payload",
+  contract = "plotengine.payload",
   version = "0.1.1",
   dataset = NULL,
   id = NULL,
@@ -140,7 +140,7 @@ Controls:
 
 ```r
 list(
-  contract = "visualizationintelligence.controls",
+  contract = "plotengine.controls",
   version = "0.1.1",
   renderer = "canvas",
   theme = NULL,
@@ -161,7 +161,7 @@ Chart:
 
 ```r
 list(
-  contract = "visualizationintelligence.chart",
+  contract = "plotengine.chart",
   version = "0.1.1",
   option = list(),
   controls = vi_controls()
@@ -264,7 +264,7 @@ is the only place a character handler is wrapped in `htmlwidgets::JS()`.
 
 ## Widget data
 
-`vi_render()` returns an htmlwidget named `visualizationintelligence`.
+`vi_render()` returns an htmlwidget named `plotengine`.
 
 ```r
 widget$x$option
@@ -412,7 +412,7 @@ system.
 CSS layout. `row` and `col` are 1-based grid positions. ECharts indexes
 inside each option stay the caller's 0-based values.
 
-A board accepts a visualizationintelligence htmlwidget, a `vi_chart`, a
+A board accepts a plotengine htmlwidget, a `vi_chart`, a
 `vi_visualization`, or a named ECharts option list. A data frame is refused.
 Every panel flows, or every panel has `row` and `col`. Mixed placement is
 refused. Placed cells that cover the same grid position are refused.
@@ -435,7 +435,7 @@ the grid. A bare board list is not spliced into the page.
 
 ## Shiny
 
-`visualizationintelligenceOutput()` and `renderVisualizationintelligence()`
+`plotengineOutput()` and `renderVisualizationintelligence()`
 are the output names. They use htmlwidgets' Shiny helpers. This package
 does not import shiny. A Shiny application that already has shiny can host
 the widget.
@@ -610,8 +610,8 @@ reads the layout and dispatches the same resize. `collapsible = FALSE`
 renders a `section` and an `h2`. Each section is one `vi_board()`, so the
 720px container query still stacks that section. `link` follows the board:
 the copy receives `group` and `connect = TRUE`, and the caller's chart stays
-as supplied. These objects use `visualizationintelligence.tabs` and
-`visualizationintelligence.sections`, version `0.3.0`. The chart contract
+as supplied. These objects use `plotengine.tabs` and
+`plotengine.sections`, version `0.3.0`. The chart contract
 stays `0.1.1`. `vi_layout()` stays the prepared-chart layout.
 
 `vi_scene()` accepts supplied nodes, relationships, groups, and annotations

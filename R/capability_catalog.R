@@ -8,14 +8,14 @@
 vi_capability_catalog <- function(version=c("0.3.0","0.2.0","0.1.1","0.1.0")) {
   version <- match.arg(version)
   path <- system.file("catalog", paste0("visualization-capabilities-",version,".rds"),
-                      package = "VisualizationIntelligence")
+                      package = "PlotEngine")
   if (!nzchar(path)) stop("Installed capability catalog is missing.", call. = FALSE)
   result <- readRDS(path)
   if (!identical(result$catalog_version, version) ||
       !identical(result$schema_version, "1.0.0") || !is.list(result$capabilities))
     stop("Unsupported or malformed installed capability catalog.", call. = FALSE)
   json <- system.file("catalog", paste0("visualization-capabilities-",version,".json"),
-                      package = "VisualizationIntelligence")
+                      package = "PlotEngine")
   if (!nzchar(json) || !identical(result$generated_cache$source_md5,
                                  unname(tools::md5sum(json))))
     stop("Capability catalog cache differs from packaged JSON; rebuild the cache.", call. = FALSE)
@@ -66,7 +66,7 @@ vi_capabilities <- function(kind = NULL, family = NULL, status = NULL,
 print.vi_capability_records <- function(x, n = 20L, ...) {
   if (!is.numeric(n) || length(n) != 1L || is.na(n) || !is.finite(n) || n < 0 || n != floor(n))
     stop("n must be a nonnegative integer.", call. = FALSE)
-  cat("VisualizationIntelligence catalog ", attr(x, "catalog_version"), ": ",
+  cat("PlotEngine catalog ", attr(x, "catalog_version"), ": ",
       length(x), " matching capabilities\n", sep = "")
   for (r in unclass(x)[seq_len(min(length(x), n))])
     cat(r$id, " | ", r$priority$band, " | ", r$implementation$status,

@@ -24,7 +24,7 @@ Exact installed6e361bcbace7af97a51572ffc8cf60e6ad12cd75 implements the selected 
 
 The earlier parameter-management snapshot below remains historical context, not the current blocker list.
 
-# VisualizationIntelligence parameter management 0.3.0
+# PlotEngine parameter management 0.3.0
 
 The selected hybrid public API is implemented and integrated in the draft package.
 All146 capability IDs and historical catalogs remain preserved; a shared parameter

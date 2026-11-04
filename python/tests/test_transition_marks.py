@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_transitions_keep_supplied_weights_self_loops_and_zero():

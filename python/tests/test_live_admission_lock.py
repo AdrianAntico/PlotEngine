@@ -1,7 +1,7 @@
 import threading
 from concurrent.futures import ThreadPoolExecutor
 import pytest
-import visualization_intelligence.live as module
+import plotengine.live as module
 from test_live_ordering import chart,command,ack
 
 

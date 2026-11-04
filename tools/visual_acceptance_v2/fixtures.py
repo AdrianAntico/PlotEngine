@@ -1,7 +1,7 @@
 import json,sys
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path('.qualification/v2/browser/python');out.mkdir(exist_ok=True)
 d=pl.DataFrame({'id':list(range(1,13)),'x':list(range(1,13)),'temperature':[12,14,16,13,15,18,17,20,18,16,15,19],'volume':[1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500]})
 for theme in ['nocturne','journal','blueprint']:

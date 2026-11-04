@@ -7,9 +7,9 @@ Run against an installed package:
 ```r
 Rscript <- file.path(R.home("bin"), "Rscript")
 # Static saved board and semantic RDS readback:
-system2(Rscript, c(shQuote(system.file("examples", "parameter-ensemble.R", package="VisualizationIntelligence")), "ensemble-output"))
+system2(Rscript, c(shQuote(system.file("examples", "parameter-ensemble.R", package="PlotEngine")), "ensemble-output"))
 # Interactive Shiny workflow (then visit localhost:28861):
-system2(Rscript, shQuote(system.file("examples", "parameter-ensemble-app.R", package="VisualizationIntelligence")))
+system2(Rscript, shQuote(system.file("examples", "parameter-ensemble-app.R", package="PlotEngine")))
 ```
 
 Contract: one supplied observation per row; selected numeric variables in axis order; optional typed ID and cohort; source metadata retained. `domains.csv` supplies fixed display ranges. Column-oriented native datasets project only mapped columns and share that snapshot through native cohort filters. There is no normalization, estimation, correlation, density calculation, or new graph/spec model.

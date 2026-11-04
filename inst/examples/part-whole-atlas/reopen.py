@@ -1,7 +1,7 @@
 """Fresh process: reopen a saved donut, edit the theme, keep the slices."""
 from pathlib import Path
 import sys
-import visualization_intelligence as vi
+import plotengine as vi
 
 src = Path(sys.argv[1])
 out = Path(sys.argv[2])

@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.designs",
+  "contract": "plotengine.designs",
   "version": "1.0",
   "entries": {
     "shared": {

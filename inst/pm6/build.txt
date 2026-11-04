@@ -1,22 +1,44 @@
-* checking for file 'source/DESCRIPTION' ... OK
-* preparing 'VisualizationIntelligence':
-* checking DESCRIPTION meta-information ... OK
-* checking for LF line-endings in source and make files and shell scripts
-* checking for empty or unneeded directories
-* building 'VisualizationIntelligence_0.3.0.tar.gz'
-R.exe : Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
-At line:2 char:609
-+ ... ralPath $q; & 'C:/Program Files/R/R-4.5.2/bin/x64/R.exe' CMD build -- ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (Warning in util..._level = 9L,  ::String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-  storing paths of more than 100 bytes is not portable:
-  'VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-2358fcd/browser-finished-timeout.log'
-Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
-  storing paths of more than 100 bytes is not portable:
-  'VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-2358fcd/browser-repeated-finished-timeout.log'
-Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
-  storing paths of more than 100 bytes is not portable:
-  'VisualizationIntelligence/inst/agent-effectiveness-3.0/integration-5fa755f/browser-original-syntax.log'
-
+* checking for file 'source/DESCRIPTION' ... OK
+
+* preparing 'PlotEngine':
+
+* checking DESCRIPTION meta-information ... OK
+
+* checking for LF line-endings in source and make files and shell scripts
+
+* checking for empty or unneeded directories
+
+* building 'PlotEngine_0.3.0.tar.gz'
+
+R.exe : Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
+
+At line:2 char:609
+
++ ... ralPath $q; & 'C:/Program Files/R/R-4.5.2/bin/x64/R.exe' CMD build -- ...
+
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    + CategoryInfo          : NotSpecified: (Warning in util..._level = 9L,  ::String) [], RemoteException
+
+    + FullyQualifiedErrorId : NativeCommandError
+
+ 
+
+  storing paths of more than 100 bytes is not portable:
+
+  'PlotEngine/inst/agent-effectiveness-3.0/integration-2358fcd/browser-finished-timeout.log'
+
+Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
+
+  storing paths of more than 100 bytes is not portable:
+
+  'PlotEngine/inst/agent-effectiveness-3.0/integration-2358fcd/browser-repeated-finished-timeout.log'
+
+Warning in utils::tar(filepath, pkgname, compression = compression, compression_level = 9L,  :
+
+  storing paths of more than 100 bytes is not portable:
+
+  'PlotEngine/inst/agent-effectiveness-3.0/integration-5fa755f/browser-original-syntax.log'
+
+
+

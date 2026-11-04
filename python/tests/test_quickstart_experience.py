@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def small():return pl.DataFrame({'month':['Jan','Feb','Mar'],'value':[4.,7.,6.],'other':[3.,5.,4.]})
 def dense():return pl.DataFrame({'x':list(range(300)),'value':list(range(300))})

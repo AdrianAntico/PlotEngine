@@ -1,9 +1,9 @@
 import struct
 import polars as pl
 import pytest
-import visualization_intelligence as vi
-from visualization_intelligence._layout import diagram
-from visualization_intelligence.live import _retained_display,_flatten_charts,_layout_signature
+import plotengine as vi
+from plotengine._layout import diagram
+from plotengine.live import _retained_display,_flatten_charts,_layout_signature
 
 def charts():
  d=pl.DataFrame({'id':['a','b','c','d'],'x':[-0.,1.+2**-52,2.,3.],'y':[2.,None,4.,3.],'facet':['A','A','B','B']})
@@ -124,7 +124,7 @@ def test_live_relayout_late_receipt_retains_and_failed_receipt_refuses_capture()
   with pytest.raises(vi.VIError,match='VI_LAYOUT_CONTEXT'):live.snapshot()
 
 def test_captured_selection_restore_keeps_complete_layout(tmp_path):
- from visualization_intelligence.core import _restore_archive_view_state
+ from plotengine.core import _restore_archive_view_state
  _,a,b=charts();a._selection_keys=('supplied-unit',)
  w=vi.Display(main=a,support=vi.Display(first=a,second=b,columns=1),
               layout=['main main support'],row_height=180,breakpoints={900:['main support']})

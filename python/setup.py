@@ -10,7 +10,7 @@ def _basis_source() -> Path | None:
     root = Path(__file__).resolve().parents[1] / "inst" / "config" / "basis" / "1.0.0"
     if (root / "representation.csv").is_file():
         return root
-    packaged = Path(__file__).resolve().parent / "src" / "visualization_intelligence" / "basis" / "1.0.0"
+    packaged = Path(__file__).resolve().parent / "src" / "plotengine" / "basis" / "1.0.0"
     if (packaged / "representation.csv").is_file():
         return packaged
     return None
@@ -22,7 +22,7 @@ class BuildPy(build_py):
         source = _basis_source()
         if source is None:
             return
-        dest = Path(self.build_lib) / "visualization_intelligence" / "basis" / "1.0.0"
+        dest = Path(self.build_lib) / "plotengine" / "basis" / "1.0.0"
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(source, dest)

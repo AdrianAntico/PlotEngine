@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 transport_fixture<-function() {
- root<-system.file("examples","transport-3d",package="VisualizationIntelligence")
+ root<-system.file("examples","transport-3d",package="PlotEngine")
  registry<-fread(file.path(root,"frames.csv"))
  prepare<-function(name,keys)vi_prepare_frames(fread(file.path(root,paste0(name,".csv"))),frame="time",keys=keys,scenario="scenario",state_kind="state_kind",frame_registry=registry,
   metadata=list(source=list(id=paste("illustrative supplied",name,"snapshots")),units=lapply(if(name=="vectors")c("x","y","z","xe","ye","ze") else c("x","y","z"),function(n)list(ref=vi_ref(n),unit="supplied spatial unit")),

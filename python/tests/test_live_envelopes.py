@@ -4,7 +4,7 @@ from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def post(live,kind,payload):

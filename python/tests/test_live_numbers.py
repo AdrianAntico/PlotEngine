@@ -9,15 +9,15 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def encoded(payload):
     node = shutil.which("node")
     if not node:
         pytest.skip("Node is required for the exact host JSON serializer test")
-    shared = files("visualization_intelligence").joinpath("assets/vi-live.js").read_text(encoding="utf-8")
-    program = "const vm=require('node:vm');const input=JSON.parse(require('node:fs').readFileSync(0,'utf8'));const context={window:{},document:{addEventListener(){}},WeakMap,JSON,Object};vm.runInNewContext(input.shared,context);process.stdout.write(context.window.VisualizationIntelligence.serializeState(input.payload));"
+    shared = files("plotengine").joinpath("assets/vi-live.js").read_text(encoding="utf-8")
+    program = "const vm=require('node:vm');const input=JSON.parse(require('node:fs').readFileSync(0,'utf8'));const context={window:{},document:{addEventListener(){}},WeakMap,JSON,Object};vm.runInNewContext(input.shared,context);process.stdout.write(context.window.PlotEngine.serializeState(input.payload));"
     return subprocess.check_output([node, "-e", program], input=json.dumps({"shared": shared, "payload": payload}).encode())
 
 

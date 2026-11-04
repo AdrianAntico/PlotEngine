@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_horizontal_tree_label_reading_preserves_topology_and_overrides():
     d=pl.DataFrame(dict(id=['root','leaf'],parent=[None,'root'],label=['Supplied regional network','Eastern observations']))
@@ -16,7 +16,7 @@ def test_horizontal_tree_label_reading_preserves_topology_and_overrides():
     assert c.option['series'][0]['label']['align']=='center'
 
 def test_dense_parallel_caption_fits_320px_without_dropping_axes():
-    from visualization_intelligence.remaining import _parallel_dense_media
+    from plotengine.remaining import _parallel_dense_media
     media=_parallel_dense_media([f'Dimension {i}' for i in range(10)],True,None)
     assert media[0]['option']['title']['subtextStyle']['width']==256
     assert len(media[0]['option']['parallelAxis'])==10

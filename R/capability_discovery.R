@@ -137,7 +137,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
   visit <- function(x, key=NULL) {
     if(!is.list(x)) return(invisible(NULL))
     if(identical(names(x),"data_ref")&&is.character(x$data_ref)) refs <<- c(refs,x$data_ref)
-    if(identical(x$contract,"visualizationintelligence.spec")&&is.character(x$data)) refs <<- c(refs,x$data)
+    if(identical(x$contract,"plotengine.spec")&&is.character(x$data)) refs <<- c(refs,x$data)
     if(identical(key,"frames")&&is.character(x$data_ref)) refs <<- c(refs,x$data_ref)
     for(i in seq_along(x)) {
       child_key <- if(length(names(x)))names(x)[i] else NULL
@@ -153,7 +153,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
   out <- list()
   visit <- function(x,path="spec") {
     if(!is.list(x)) return(invisible(NULL))
-    if(identical(x$contract,"visualizationintelligence.spec")) {
+    if(identical(x$contract,"plotengine.spec")) {
       route <- Filter(function(r)identical(r$name,x$family),routes)
       kinds <- if(length(route))route[[1L]]$mapping_contract else NULL
       if(is.character(x$data)) out[[length(out)+1L]] <<- list(path=path,
@@ -184,8 +184,8 @@ print.vi_discovery <- function(x,...) {
 
 # Read callable signatures, rather than maintaining a second argument registry.
 .vi_discovery_arguments <- function(name) {
-  if(!is.character(name)||length(name)!=1L||!name%in%getNamespaceExports("VisualizationIntelligence"))return(list())
-  fun<-getExportedValue("VisualizationIntelligence",name)
+  if(!is.character(name)||length(name)!=1L||!name%in%getNamespaceExports("PlotEngine"))return(list())
+  fun<-getExportedValue("PlotEngine",name)
   if(!is.function(fun))return(list())
   as.list(setdiff(names(formals(fun)),"..."))
 }
@@ -202,7 +202,7 @@ print.vi_discovery <- function(x,...) {
     "echarts.bar3D"="Bar3D","echarts.chord"="Chord","compose.radial_tree"="Tree",
     "compose.mixed_axes"="Bars","interaction.linked"="Display"
   )[[id]]
-  if(is.null(name)||!name%in%getNamespaceExports("VisualizationIntelligence")) return(NULL)
+  if(is.null(name)||!name%in%getNamespaceExports("PlotEngine")) return(NULL)
   call <- list(
     "echarts.pie"="Pie(data, label, value)","echarts.funnel"="Funnel(data, label, value)",
     "echarts.gauge"="Gauge(data, value, min, max)","echarts.candlestick"="Candles(data, x)",

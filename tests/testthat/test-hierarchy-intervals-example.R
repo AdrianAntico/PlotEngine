@@ -1,5 +1,5 @@
 test_that("separate supplied hierarchy and interval exports retain meaning and identity", {
- source(system.file("examples","hierarchy-intervals","workflow.R",package="VisualizationIntelligence"),local=TRUE)
+ source(system.file("examples","hierarchy-intervals","workflow.R",package="PlotEngine"),local=TRUE)
  original<-hierarchy_fixture("points");before<-data.table::copy(original)
  v<-hierarchy_interval_views();o<-vi_plot_option(v$hierarchy);root<-o$series[[1]]$data[[1]]
  expect_identical(root$id,"portfolio");expect_identical(root$value,100L)

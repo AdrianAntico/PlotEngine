@@ -1,4 +1,4 @@
-from visualization_intelligence.examples.complete_workflow import build
+from plotengine.examples.complete_workflow import build
 
 if __name__=="__main__":
     import sys

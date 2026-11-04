@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]]
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 d<-as.data.table(jsonlite::fromJSON('tools/visual_quality/cross-family-data.json'))
 for(nm in c('parallel','parallel_sparse','parallel_group','parallel_long'))for(design in c('default','journal','aurora')) {

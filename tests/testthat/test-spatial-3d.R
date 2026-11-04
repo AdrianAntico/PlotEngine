@@ -114,7 +114,7 @@ test_that("spatial frames play supplied states, including an explicit empty grid
  frames <- vi_prepare_frames(d,"time","id",scenario="scenario",frame_registry=registry)
  build <- function(frame) vi_surface_3d(frame,"x","y","z",title="Supplied surface")
  w <- vi_evolution(build,frames,labels=c("Baseline","Empty","Alternative"),interval=400)
- expect_s3_class(w,"visualizationintelligence")
+ expect_s3_class(w,"plotengine")
  wire <- jsonlite::fromJSON(w$jsHooks$render[[2]]$data$wire,simplifyVector=FALSE)
  expect_identical(wire$x$spec$compilation,"per-frame")
  expect_length(wire$x$spec$frames,3)

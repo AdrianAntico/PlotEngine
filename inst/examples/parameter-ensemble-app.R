@@ -1,8 +1,8 @@
 # Rscript parameter-ensemble-app.R [PORT]
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures<-system.file("examples","parameter-ensemble",package="VisualizationIntelligence")
+fixtures<-system.file("examples","parameter-ensemble",package="PlotEngine")
 draws<-fread(file.path(fixtures,"draws.csv"));domains<-fread(file.path(fixtures,"domains.csv"))
 variables<-domains$variable;cohorts<-unique(draws$cohort);palette<-c("#2563eb","#d97706")
 make_views<-function(cohort="All",x="rate",y="loss") {
@@ -26,7 +26,7 @@ ui<-fluidPage(h2("Explore supplied parameter ensembles"),
  column(3,selectInput("x","Horizontal parameter",choices=variables,selected="rate",selectize=FALSE)),
  column(3,selectInput("y","Vertical parameter",choices=variables,selected="loss",selectize=FALSE)),
  column(3,actionButton("apply","Inspect supplied parameters"))),
- visualizationintelligenceOutput("ensemble",height="390px"),visualizationintelligenceOutput("pair",height="400px"))
+ plotengineOutput("ensemble",height="390px"),plotengineOutput("pair",height="400px"))
 server<-function(input,output,session) {
  initial<-make_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
  for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(if(inherits(chart,"vi_visualization"))vi_widget(chart) else vi_render(chart))})

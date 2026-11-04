@@ -1,6 +1,6 @@
 """Visual defaults must improve reading without changing supplied observations."""
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_builtin_value_label_contrast():

@@ -14,7 +14,7 @@ Ordinary settings have real R formals for autocomplete. `tooltip_formatter` acce
 
 ```r
 # In ui:
-visualizationintelligenceOutput("plot")
+plotengineOutput("plot")
 # In server(input, output, session):
 p <- vi_proxy("plot", session, chart=chart)
 output$plot <- renderVisualizationintelligence(vi_widget(chart))
@@ -42,7 +42,7 @@ Metadata/readback preserve signed zero with JSON `-0.0`, preventing both JavaScr
 
 Complete chart updates use Grok's in-place model reset: the chart instance survives, old series/callback fields cannot linger, and VI renderer events are rebound through the owner. Compatible percentage zoom and surviving legend-name selections are restored unless `reset=TRUE` or `preserve=FALSE`. Explicit supplied legend selection wins. Incompatible axis types reset zoom. Per-point selections reset on full model replacement and this policy is reported; native patches/actions preserve native state semantics. Initialization renderer/theme/init changes refuse explicitly; an explicit ordinary widget remount is the existing supported route. Preset themes use option styling and update in place.
 
-Advanced R routes are `vi_patch`, `vi_action` and `vi_append`; public JavaScript routes are `VisualizationIntelligence.update`, `append`, `action`, `apply` and `state`. `setOption` patches can add/remove native components using `replaceMerge`; `appendData` supports inline scatter/lines only, as constrained by ECharts. Dataset-backed append refuses; ordinary tables use `vi_update(data=...)`. Data-changing native patches/append without supplied metadata mark metadata unknown. External listeners remain consumer-owned; VI only removes its own registered event handlers. JavaScript callbacks remain explicit functions; arbitrary option strings are not evaluated.
+Advanced R routes are `vi_patch`, `vi_action` and `vi_append`; public JavaScript routes are `PlotEngine.update`, `append`, `action`, `apply` and `state`. `setOption` patches can add/remove native components using `replaceMerge`; `appendData` supports inline scatter/lines only, as constrained by ECharts. Dataset-backed append refuses; ordinary tables use `vi_update(data=...)`. Data-changing native patches/append without supplied metadata mark metadata unknown. External listeners remain consumer-owned; VI only removes its own registered event handlers. JavaScript callbacks remain explicit functions; arbitrary option strings are not evaluated.
 
 The bridge queues requests briefly if the output has not mounted, refuses duplicate/out-of-order requests for a proxy token and reports target timeouts. Native engine errors remain visible. The htmlwidgets serializer entry point is internal (`htmlwidgets:::toJSON`), so supported-runtime tests and a check NOTE disclose that coupling. No serializer is replaced globally.
 

@@ -87,7 +87,7 @@ test_that("a named custom series is registered without a new contract version", 
   )
 
   script <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "echarts.registerCustomSeries", fixed = TRUE)
@@ -102,7 +102,7 @@ test_that("a named custom series is registered without a new contract version", 
   expect_no_match(script, "echarts-gl", fixed = TRUE)
 
   contract <- paste(readLines(
-    system.file("CONTRACT.md", package = "VisualizationIntelligence"),
+    system.file("CONTRACT.md", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(contract, "echarts.registerCustomSeries(name, render)", fixed = TRUE)

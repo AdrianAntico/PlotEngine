@@ -1,5 +1,5 @@
 {
-  "schema": "visualizationintelligence.integration-qualification",
+  "schema": "plotengine.integration-qualification",
   "version": "1.0.0",
   "source_sha": "284bee4e09c8ee578f9cc85e2b4639e8864a4dcc",
   "disposition": "PARTIAL",
@@ -548,7 +548,7 @@
         "errors": []
       }
     ],
-    "owner_pr": "https://github.com/AdrianAntico/VisualizationIntelligence/pull/12"
+    "owner_pr": "https://github.com/AdrianAntico/PlotEngine/pull/12"
   },
   "owner_blobs_unchanged": {
     "7a9d35b6dfe0f9c2426479ee5c81c582d823df42": {

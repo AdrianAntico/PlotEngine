@@ -1,7 +1,7 @@
 import json,tempfile
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_intent_discovery_is_compact_actionable_and_caller_isolated():
     queries=["How should I visualize an evolving nonlinear optimization frontier?","How can I represent supplied uncertainty across competing scenarios?","How do I show changes in a relationship network over time?","How can I compare state transitions and holding times?","How can I create linked views of a scientific system?","How do I save reopen and modify the resulting experience?"]
@@ -133,7 +133,7 @@ def test_nested_discovery_results_cannot_rewrite_supported_interactions():
     else:raise AssertionError('Caller altered the cached capability contract')
 
 def test_executable_cards_do_not_accept_r_only_composition_children():
-    from visualization_intelligence.discovery import _spec_arguments_fit
+    from plotengine.discovery import _spec_arguments_fit
     invalid={'name':'vi_board','minimal_spec':vi.spec('board',children=[vi.spec('vi_contour_geometry','contours')])}
     assert not _spec_arguments_fit(invalid,vi.Display)
     valid={'name':'vi_board','minimal_spec':vi.spec('board',children=[vi.spec('Points','points',mapping={'XVar':'x','YVar':'y'})])}
@@ -154,12 +154,12 @@ def test_live_public_methods_are_discoverable_without_fake_constructors():
 
 
 def test_existing_timeline_discovery_exposes_callable_navigation_and_capture():
-    from visualization_intelligence.discovery import _direct_exports
+    from plotengine.discovery import _direct_exports
     exports=_direct_exports()
     for name in ['vi_step','vi_rewind','vi_snapshot','LiveSession.snapshot']:
         assert callable(exports[name])
     from importlib.resources import files
-    catalog=json.loads(files('visualization_intelligence').joinpath('assets/capabilities.json').read_text())
+    catalog=json.loads(files('plotengine').joinpath('assets/capabilities.json').read_text())
     for row in catalog['capabilities']:
         if row['id'] in ['compose.timeline','interaction.frame_controls']:
             assert {'vi_step','vi_rewind','vi_snapshot'} <= set(row['api']['candidate_exports'])

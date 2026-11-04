@@ -194,7 +194,7 @@ testthat::test_that("current catalog discovers real implementations and retains 
  for(id in c("echarts.sankey","echarts.sunburst","echarts.treemap","echarts.graph","echarts.candlestick","echarts.funnel","echarts.gauge","echarts.heatmap","compose.grouped","compose.mixed_axes","config.theme")) {
   r<-Filter(function(z)identical(z$id,id),c$capabilities)[[1]]
   testthat::expect_identical(r$implementation$status,"IMPLEMENTED_SCOPED_ENGINEERING_OBSERVED")
-  testthat::expect_true(all(vapply(r$api$candidate_exports,exists,logical(1),envir=asNamespace("VisualizationIntelligence"),inherits=FALSE)))
+  testthat::expect_true(all(vapply(r$api$candidate_exports,exists,logical(1),envir=asNamespace("PlotEngine"),inherits=FALSE)))
  }
  testthat::expect_identical(c$gallery_crosswalk,vi_capability_catalog("0.1.1")$gallery_crosswalk)
  testthat::expect_identical(c$autoplots_crosswalk,vi_capability_catalog("0.1.1")$autoplots_crosswalk)

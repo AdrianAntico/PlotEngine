@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 d=pl.read_csv(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
 mapping=dict(keys='id',selection_group='supplied-entities')
 def evolve(chart):return chart.evolve(d,time='time',keys='id',scenario='scenario',playback_group='supplied-states',interval=700)

@@ -6,7 +6,7 @@ test_that("named bento spans and responsive placement preserve scientific childr
  w<-Display(main=a,support=inner,detail=b,layout=c("main main support","main main detail"),
   widths=c(1,1,1),breakpoints=list("900"=c("main support","main detail")))
  expect_identical(vi_layout_inspect(w)$layout$ids,c("main","support","detail"))
- positions<-VisualizationIntelligence:::.vi_layout_diagram(w$layout_options$layout,w$layout_options$ids)$positions
+ positions<-PlotEngine:::.vi_layout_diagram(w$layout_options$layout,w$layout_options$ids)$positions
  expect_equal(unname(positions$main),c(1,1,2,2))
  r<-vi_relayout(w,layout="main support detail",widths=NULL)
  expect_identical(r$panels[[1]]$chart,w$panels[[1]]$chart)

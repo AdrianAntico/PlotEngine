@@ -1,5 +1,5 @@
 # Rscript supplied-facets.R NEW_EXPORT_DIRECTORY
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 d<-data.table(region=c("North","North","South","South","South","West","West"),
  month=c("Jan","Feb","Feb","Mar","Mar","Jan","Mar"),channel=c("Direct","Partner","Direct","Direct","Partner","Partner","Direct"),
  entity=c("A","B","A","C","D","B","C"),value=c(1+2^-52,4,8,3,-2,-0,7))

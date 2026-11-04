@@ -7,8 +7,8 @@ test_that("tabs reuse composed boards and report sections without copying data o
  before<-serialize(list(b,sections),NULL)
  t<-vi_tabs(list(Overview=b,Detail=sections),link="entities",link_mode="selection")
  expect_identical(t$height,"auto");expect_s3_class(t$widgets[[1]],"vi_board");expect_s3_class(t$widgets[[2]],"vi_sections")
- leaves<-VisualizationIntelligence:::.vi_display_widgets(t$widgets[[1]])
- leaves<-c(leaves,VisualizationIntelligence:::.vi_display_widgets(t$widgets[[2]]))
+ leaves<-PlotEngine:::.vi_display_widgets(t$widgets[[1]])
+ leaves<-c(leaves,PlotEngine:::.vi_display_widgets(t$widgets[[2]]))
  for(w in leaves){expect_identical(w$x$controls$group,"entities");expect_false(w$x$controls$connect)}
  expect_null(leaves[[1]]$elementId);expect_null(leaves[[3]]$elementId)
  expect_identical(serialize(list(b,sections),NULL),before)

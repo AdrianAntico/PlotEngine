@@ -80,7 +80,7 @@ console.log('player-ok');
 def test_player_uses_supplied_holdings_until_an_explicit_interval(tmp_path: Path):
     probe = tmp_path / "probe.js"
     probe.write_text(PROBE, encoding="utf-8")
-    player = Path(__file__).resolve().parents[1] / "src" / "visualization_intelligence" / "assets" / "vi-player.js"
+    player = Path(__file__).resolve().parents[1] / "src" / "plotengine" / "assets" / "vi-player.js"
     completed = subprocess.run(["node", str(probe), str(player)], capture_output=True, text=True, check=False)
     assert completed.returncode == 0, completed.stderr
     assert "player-ok" in completed.stdout

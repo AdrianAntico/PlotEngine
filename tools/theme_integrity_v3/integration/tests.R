@@ -1,4 +1,4 @@
-.libPaths(c('.qualification/integration3/r',.libPaths()));library(VisualizationIntelligence)
+.libPaths(c('.qualification/integration3/r',.libPaths()));library(PlotEngine)
 for(f in c('test-theme-integrity-v3.R','test-config-schema-repair.R','test-intent-benchmark.R','test-agent-discovery.R','test-capability-discovery.R','test-intent-discovery.R','test-integrated-acceptance-3.R','test-theme-secondary-axes.R'))testthat::test_file(file.path('tests/testthat',f),reporter='summary')
 d<-data.table::data.table(day=as.Date('2026-01-01')+c(0,2,5),value=c(1,NA,3))
 a<-Calendar(d,'day','value',native=list(calendar=list(top=150,yearLabel=list(margin=61))))

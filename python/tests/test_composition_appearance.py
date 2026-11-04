@@ -1,7 +1,7 @@
 import copy
 import polars as pl
-import visualization_intelligence as vi
-from visualization_intelligence.display import _page_style,html_document
+import plotengine as vi
+from plotengine.display import _page_style,html_document
 
 def test_all_curated_compositions_follow_native_theme_without_changing_charts(tmp_path):
  d=pl.DataFrame({'x':[0.,1.,2.],'y':[-0.,1.0000000000000002,3.]})

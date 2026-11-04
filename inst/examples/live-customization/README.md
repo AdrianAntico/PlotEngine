@@ -3,8 +3,8 @@
 Implementation: `a5a3048` (integrated main `e87531a611293b9e7ecd2550adcca5ed841add80`).
 
 ```r
-shiny::runApp(system.file("examples/live-aesthetics-app.R", package="VisualizationIntelligence"))
-source(system.file("examples/identity-only-links.R", package="VisualizationIntelligence"))
+shiny::runApp(system.file("examples/live-aesthetics-app.R", package="PlotEngine"))
+source(system.file("examples/identity-only-links.R", package="PlotEngine"))
 ```
 
 `vi_update(proxy, color_by="region", size_by="mass", label_by="id", size_range=c(10,36))`

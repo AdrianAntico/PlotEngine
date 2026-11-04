@@ -1,7 +1,7 @@
 """Short public names match the original constructors and survive save/open."""
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_part_and_interval_names_match_and_reopen(tmp_path):

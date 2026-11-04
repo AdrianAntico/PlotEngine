@@ -1036,7 +1036,7 @@ vi_resolve_config <- function(user = list(),
   }
   finished <- .vi_cfg_finish(report, option, on_conflict, on_invalid)
   structure(list(
-    contract = "visualizationintelligence.config",
+    contract = "plotengine.config",
     version = "0.3.0",
     option = finished$option,
     report = finished$report

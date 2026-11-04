@@ -1,8 +1,8 @@
-# VisualizationIntelligence for Python
+# PlotEngine for Python
 
 [Editable supplied scientific worlds](../inst/examples/living-worlds/README.md): reopen players and linked displays, revise supplied states or timing, retain mappings, and compare owner-produced constraint branches. Scientific and renderer limitations are explicit.
 
-Native Polars visualization with the shared VisualizationIntelligence ECharts
+Native Polars visualization with the shared PlotEngine ECharts
 6.1.0 / ECharts-GL 2.1.0 renderer. No R, Rscript, rpy2, Shiny, R service, or
 installed R package is needed. Python compiles data, specifications, designs,
 frames and public APIs natively. The small browser host adapter calls the shared `mount()` API and existing
@@ -21,14 +21,14 @@ python -m pip install ./python
 # Optional Pandas boundary support:
 python -m pip install "./python[pandas]"
 # Or install the Python subdirectory directly from Git:
-python -m pip install "git+https://github.com/AdrianAntico/VisualizationIntelligence.git#subdirectory=python"
+python -m pip install "git+https://github.com/AdrianAntico/PlotEngine.git#subdirectory=python"
 ```
 
 A wheel is built with `python -m build python`. No PyPI publication is claimed.
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 df = pl.DataFrame({"quarter": ["Q1", "Q2", "Q3"],
                    "actual": [42, 53, 68], "planned": [40, 55, 65]})
@@ -84,7 +84,7 @@ registry.export("designs.json")
 registry = vi.DesignRegistry.open("designs.json")
 ```
 
-Designs use the existing `visualizationintelligence.designs` 1.0 contract.
+Designs use the existing `plotengine.designs` 1.0 contract.
 Kinds `theme`, `style`, `preset`, `project` and `user`, versions and native settings
 are preserved on import/export. Replacing a name requires `replace=True`.
 Modes, preferred/monochromatic/analogous/complementary/contrasting colors,
@@ -209,7 +209,7 @@ chart = vi.from_spec(vi.read_spec("chart.json"), {"sales": df})
 vi.capabilities("uncertainty")
 ```
 
-This is the authoritative `visualizationintelligence.spec` 1.0 contract, not a
+This is the authoritative `plotengine.spec` 1.0 contract, not a
 Python-only agent compiler grammar. External `data_ref`, mappings, layers, child
 compositions, registered designs, frames, selection, marked callbacks and native
 extensions flow through the same constructors as human-authored charts.
@@ -271,8 +271,8 @@ use matching explicit types for cross-language linking.
 ## Installed examples and qualification
 
 ```sh
-python -m visualization_intelligence.examples.complete_workflow my-analysis
-python -m visualization_intelligence.examples.gallery gallery
+python -m plotengine.examples.complete_workflow my-analysis
+python -m plotengine.examples.gallery gallery
 ```
 
 These installed examples cover every public visualization family, mixed layers,

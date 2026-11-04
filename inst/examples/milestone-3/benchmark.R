@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 args<-commandArgs(TRUE)
 d<-data.table::data.table(x=LETTERS[1:4],y=as.numeric(1:4))
 leaf<-Bars(data=d,x="x",y="y",theme="nocturne")

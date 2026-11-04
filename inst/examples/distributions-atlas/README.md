@@ -8,7 +8,7 @@ The picture labeled **concept** is a design reference. The pictures labeled **in
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 python inst/examples/distributions-atlas/atlas.py output-python

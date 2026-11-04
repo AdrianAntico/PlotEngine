@@ -7,7 +7,7 @@ Every ordinate is a literal fixture value. VI does not fit, normalize, compute a
 Run after installing the matching checkout:
 
 ```r
-source(system.file("examples", "supplied-density", "workflow.R", package="VisualizationIntelligence"))
+source(system.file("examples", "supplied-density", "workflow.R", package="PlotEngine"))
 density_board(NULL)                 # all six scenario/profile panels
 density_board("alternative")      # three profiles in one supplied scenario
 ```

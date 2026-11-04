@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 source=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
 supplied=json.loads(source.read_text());states=[];units=[]
 for branch in supplied['branches']:

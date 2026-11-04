@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_source_contract_and_y_value_channel(tmp_path):

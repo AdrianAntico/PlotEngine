@@ -1,6 +1,6 @@
 # Rscript <installed-package>/examples/agent-usability.R NEW_OUTPUT_DIRECTORY
-library(VisualizationIntelligence)
-source(system.file("examples","agent-usability","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","agent-usability","workflow.R",package="PlotEngine"))
 inputs<-agent_fixture();inputs$initial<-inputs$states[scenario=="baseline"&time==0]
 before<-data.table::copy(inputs);recipes<-agent_specs()
 charts<-lapply(recipes$specs,vi_spec_render,data=inputs,render=FALSE)

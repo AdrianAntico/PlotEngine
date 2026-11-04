@@ -1,8 +1,8 @@
 # Supplied scientific states only. This file defines builders; it starts no app.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 phase_fixture<-function(){
- dir<-system.file("examples","phase-explorer",package="VisualizationIntelligence")
+ dir<-system.file("examples","phase-explorer",package="PlotEngine")
  states<-fread(file.path(dir,"states.csv"));registry<-fread(file.path(dir,"frames.csv"));field<-fread(file.path(dir,"field.csv"))
  frames<-vi_prepare_frames(states,"time","path",state_kind="state_kind",frame_registry=registry,
   metadata=list(source=list(id="illustrative supplied phase trajectories"),limitations="No integration, prediction or intermediate analytical states computed by VI"))

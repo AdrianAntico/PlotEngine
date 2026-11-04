@@ -1,9 +1,9 @@
 {
-  "schema": "visualizationintelligence.product-requirement",
+  "schema": "plotengine.product-requirement",
   "version": "1.0.1",
   "id": "VI-UPDATE-1.0",
   "permanent": true,
-  "issue": "https://github.com/AdrianAntico/VisualizationIntelligence/issues/13",
+  "issue": "https://github.com/AdrianAntico/PlotEngine/issues/13",
   "engineering_owner": "Codex",
   "independent_acceptance_owner": "Dots",
   "status": "RECORDED_SCHEDULED_NOT_QUALIFIED",
@@ -11,7 +11,7 @@
   "inspected_candidate_sha": "746e82e126e169dea2fbcd3507632894bb3405ac",
   "canonical_main_sha": "56708228bae0d43310344dc62cda74df78a2f642",
   "required_consumer_boundary": {
-    "VisualizationIntelligence": "Update mechanisms, browser lifecycle, serialization and public interfaces",
+    "PlotEngine": "Update mechanisms, browser lifecycle, serialization and public interfaces",
     "Plot Studio": "UI, application state and orchestration; no compensation for missing VI rendering features"
   },
   "current_api": {

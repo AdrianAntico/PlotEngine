@@ -1,7 +1,7 @@
 # A declarative compiler over VI's public API, never a second rendering model.
 vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  style=list(),native=list(),children=list(),interactions=list(),frames=NULL,design=NULL) {
- x<-list(contract="visualizationintelligence.spec",version="1.0",family=family,data=data,
+ x<-list(contract="plotengine.spec",version="1.0",family=family,data=data,
  mapping=mapping,args=args,layers=layers,style=style,native=native,children=children,
  interactions=interactions,frames=frames,design=design)
  vi_spec_validate(x);x
@@ -14,12 +14,12 @@ vi_spec <- function(family,data=NULL,mapping=list(),args=list(),layers=list(),
  "vi_vector_field","vi_contour_geometry","vi_surface_views","vi_interval_fan","vi_event_time_views",
  "vi_rectangle_regions","vi_distribution","vi_diagnostic","vi_parallel","vi_transition_views","vi_process_scene","vi_scene","vi_sankey",
  "vi_network","vi_treemap","vi_sunburst","vi_candlestick","vi_funnel","vi_gauge","vi_heatmap")
- if(family%in%allowed)return(get(family,envir=asNamespace("VisualizationIntelligence")))
+ if(family%in%allowed)return(get(family,envir=asNamespace("PlotEngine")))
  records<-vi_capabilities();r<-Filter(function(x)identical(x$id,family),records)
  if(length(r)==1L) {
   names<-unique(vapply(r[[1L]]$discovery$constructors,function(x)x$name,""))
   names<-intersect(names,allowed)
-  if(length(names)==1L)return(get(names,envir=asNamespace("VisualizationIntelligence")))
+  if(length(names)==1L)return(get(names,envir=asNamespace("PlotEngine")))
  }
  stop("SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor",call.=FALSE)
 }
@@ -58,7 +58,7 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
  .vi_hl_named(spec,"spec")
  allowed<-c("contract","version","family","data","mapping","args","layers","style","native","children","interactions","frames","design")
  if(length(setdiff(names(spec),allowed)))stop("SPEC_FIELD: unknown specification field",call.=FALSE)
- if(!identical(spec$contract,"visualizationintelligence.spec")||!identical(spec$version,"1.0"))stop("SPEC_VERSION: unsupported contract/version",call.=FALSE)
+ if(!identical(spec$contract,"plotengine.spec")||!identical(spec$version,"1.0"))stop("SPEC_VERSION: unsupported contract/version",call.=FALSE)
  .vi_hl_text(spec$family,"family",FALSE)
  for(n in c("mapping","args","style","native","interactions"))if(!is.null(spec[[n]])) .vi_hl_named(spec[[n]],n)
  for(n in c("layers","children"))if(!is.null(spec[[n]])&&(!is.list(spec[[n]])||is.data.frame(spec[[n]])))stop("SPEC_STRUCTURE: ",n," requires an array",call.=FALSE)

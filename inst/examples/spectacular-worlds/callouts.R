@@ -1,5 +1,5 @@
 # Use installed public APIs; owner-produced FFT rows remain unchanged.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 args<-commandArgs(TRUE);source<-args[[1]];out<-args[[2]];dir.create(out,recursive=TRUE)
 d<-fread(file.path(source,"phase.csv"),colClasses=c(frequency="character"))

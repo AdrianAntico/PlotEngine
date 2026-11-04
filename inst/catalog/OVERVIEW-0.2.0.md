@@ -1,4 +1,4 @@
-# VisualizationIntelligence capabilities 0.2.0
+# PlotEngine capabilities 0.2.0
 
 This version adds working prepared-data constructors and reusable composition to the owned ECharts binding. It retains the complete gallery/maintained AutoPlots capability roadmap from 0.1.1; a gallery example is not a separate constructor requirement. JSON is authoritative and the RDS cache is checksum-bound. Historical 0.1.0/0.1.1 artifacts remain unchanged.
 

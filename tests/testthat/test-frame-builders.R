@@ -5,7 +5,7 @@ test_that("ordinary R builders compile each supplied state once into the common 
  f<-builder_frames();before<-serialize(f,NULL);calls<-0L
  build<-function(frame){calls<<-calls+1L;builder_native(frame)}
  w<-vi_evolution(build,f,index=2)
- expect_identical(calls,3L);expect_s3_class(w,"visualizationintelligence")
+ expect_identical(calls,3L);expect_s3_class(w,"plotengine")
  spec<-jsonlite::fromJSON(w$jsHooks$render[[2]]$data$wire,simplifyVector=FALSE)$x$spec
  expect_identical(spec$compilation,"per-frame");expect_length(spec$frames,3)
  expect_identical(spec$frames[[1]]$metadata$frame$index,0L)
@@ -37,7 +37,7 @@ test_that("builder proxies retain callbacks across native frame and multi-output
 test_that("acknowledged native builder frames synchronize the current R customization template", {
  f<-builder_frames();s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("a",s,builder_native,frames=f)
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="frames",key=VisualizationIntelligence:::.vi_frame_keys(f)[3],index=3L)))
+ PlotEngine:::.vi_accept_ack(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="frames",key=PlotEngine:::.vi_frame_keys(f)[3],index=3L)))
  vi_update(p,title="Current supplied native state")
  x<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)$x
  expect_identical(x$op,"frames");expect_identical(x$spec$index,3L)

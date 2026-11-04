@@ -1,7 +1,7 @@
 """First-call Cartesian 3D presentation. Supplied coordinates stay put."""
 import math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 THEMES = ("studio", "nocturne", "editorial", "aurora", "copper", "ink")
 

@@ -1,7 +1,7 @@
 # Probability geometry from ProbabilityEngine 2.5.3.
 # Every ordinate is pe_pdf, pe_cdf, pe_sf, pe_hazard, or pe_quantile.
 # The density curve glides between supplied scale frames. That paint is visual.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(ProbabilityEngine)
 library(data.table)
 

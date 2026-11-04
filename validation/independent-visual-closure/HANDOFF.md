@@ -16,7 +16,7 @@ Final boundary correction: the delivery also adds a finite-double guard to both 
 - Both retained R charts and native R theme painting use the same compact reading. Python uses the existing theme application interface. Caller native formatters, visibility and persisted customization win. Dense-cell visibility/overlap policies remain unchanged.
 - Narrow R Vectors and Ternary plots gain header clearance at the existing 700/420 breakpoints. Vectors use a 280px square at the smallest breakpoint to retain left tick text; Ternary keeps its existing 300px width. Domains, supplied endpoints, barycentric coordinates and aspect ratios are unchanged. Explicit native media remains authoritative. Python's current manifest examples already have sufficient header clearance and were not modified.
 
-Changed product files: `R/design_native.R`, `R/design_registry.R`, `R/theme_readings.R`, `python/src/visualization_intelligence/theme_application.py`, `python/src/visualization_intelligence/theme_readings.py`. Two focused test files accompany them. No constructors, runtime, Group/Display architecture, README or product gallery files changed.
+Changed product files: `R/design_native.R`, `R/design_registry.R`, `R/theme_readings.R`, `python/src/plotengine/theme_application.py`, `python/src/plotengine/theme_readings.py`. Two focused test files accompany them. No constructors, runtime, Group/Display architecture, README or product gallery files changed.
 
 ## Witness provenance and browser acceptance
 

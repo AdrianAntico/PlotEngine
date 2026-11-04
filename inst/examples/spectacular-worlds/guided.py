@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 GUIDE=dict(heading='chapter',text='explanation')
 MOTION=dict(animation=True,animationDurationUpdate=420,animationEasingUpdate='cubicInOut')

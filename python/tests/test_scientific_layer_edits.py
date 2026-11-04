@@ -2,7 +2,7 @@ from concurrent.futures import ThreadPoolExecutor
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 from test_live_ordering import command,ack
 
 def world():

@@ -1,9 +1,9 @@
 # Supported ECharts/htmlwidgets extension-point demonstrations, not a new renderer.
 # Identity projection proves lifecycle/registration only; it is not a new analytic.
 args<-commandArgs(TRUE);root<-normalizePath(args[1],winslash="/");out<-normalizePath(args[2],winslash="/")
-.libPaths(c(file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex/check-317515b/VisualizationIntelligence.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
+.libPaths(c(file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-0.3.0-Codex/check-317515b/PlotEngine.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
 extra_libraries<-Sys.getenv(c("VI_BACKEND_LIBRARY","VI_COMPETITOR_CURRENT_LIBRARY","VI_COMPETITOR_LIBRARY","VI_DEPENDENCY_LIBRARY"));.libPaths(c(extra_libraries[nzchar(extra_libraries)],.libPaths()))
-library(VisualizationIntelligence)
+library(PlotEngine)
 dir.create(file.path(out,"gallery"),showWarnings=FALSE);bundle<-file.path(out,"bundle");dir.create(bundle,showWarnings=FALSE)
 js<-"(function(e){if(window.__vi_trial_extension)return;e.registerTransform({type:'viTrial:identity',transform:function(p){return {data:p.upstream.cloneRawData()};}});window.__vi_trial_extension={version:'1.0.0',transform:'viTrial:identity'};})(echarts);"
 writeLines(js,file.path(bundle,"vi-trial-extension.js"))

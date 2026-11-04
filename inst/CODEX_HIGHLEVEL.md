@@ -5,7 +5,7 @@ It uses the published renderer contract. No data preparation or scientific
 calculation is performed by these helpers. Native option fields remain available.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 rain <- vi_series_spec("bar", c(10, -3, 15), "Rain")
 temp <- vi_series_spec("line", c(1.25, 2.5, 1.75), "Temperature", y_axis = 1L,
   options = vi_mark_line_options(2, labels = "Supplied reference"))
@@ -46,7 +46,7 @@ and mixed-series compositions. `vi_plot_option()` and `vi_widget()` revalidate
 metadata and mutable mappings at each use. Rendered values alone are not a
 retained scientific result or an authority receipt.
 
-Historical0.1.0 rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/VisualizationIntelligence/issues/1).
+Historical0.1.0 rendering integration blocker: [wire precision issue 1](https://github.com/AdrianAntico/PlotEngine/issues/1).
 On rendering base4595610, some finite double values change during default
 htmlwidgets serialization, including a maximum-double overflow. Common supplied
 values in representative browser checks are narrower evidence; full numerical

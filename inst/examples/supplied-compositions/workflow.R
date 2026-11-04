@@ -1,6 +1,6 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-composition_fixture<-function()fread(system.file("examples","supplied-compositions","compositions.csv",package="VisualizationIntelligence"))
+composition_fixture<-function()fread(system.file("examples","supplied-compositions","compositions.csv",package="PlotEngine"))
 composition_chart<-function(scenario="Reference") {
  selected<-scenario;d<-composition_fixture()[scenario==selected]
  vi_ternary(d,"a","b","c",id="id",labels=c("Component A","Component B","Component C"),

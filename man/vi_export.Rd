@@ -1,7 +1,7 @@
 \name{vi_export}
 \alias{vi_export}
 \title{Export a VI display with local assets and integrity receipts}
-\usage{vi_export(x, path, title = "VisualizationIntelligence display")}
+\usage{vi_export(x, path, title = "PlotEngine display")}
 \arguments{
 \item{x}{A VI chart, widget, retained layout, board, tabs or sections.}
 \item{path}{A new directory. Missing parent directories are created; existing output paths refuse.}

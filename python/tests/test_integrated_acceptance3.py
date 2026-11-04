@@ -1,8 +1,8 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
-from visualization_intelligence.core import presentation_patch
+import plotengine as vi
+from plotengine.core import presentation_patch
 
 @pytest.mark.parametrize('constructor',[vi.Points,vi.Lines,vi.Areas,vi.Bars])
 def test_theme_only_edits_keep_scientific_refs_and_small_native_patches(constructor,tmp_path):

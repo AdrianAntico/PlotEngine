@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def charts():
  return [vi.Radar(pl.DataFrame({'a':[1.0000000000000002],'b':[2.],'c':[-0.]}),['a','b','c'],dict(a=[0,3],b=[0,3],c=[-1,1])),vi.Calendar(pl.DataFrame({'day':['2026-01-01','2026-01-03'],'v':[1.0000000000000002,None]}),'day','v'),vi.Tree(pl.DataFrame({'id':['root','a','b'],'parent':[None,'root','root'],'value':[1.,-2.,None]}),value='value'),vi.Bar3D(pl.DataFrame({'x':[-0.,1.],'y':[0.,1.],'z':[-2.,1.0000000000000002]}),'x','y','z')]

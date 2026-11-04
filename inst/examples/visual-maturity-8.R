@@ -1,7 +1,7 @@
 # Visual maturity 8.0. Shared dark ink, scientific readings, narrow composition,
 # and a dark 3D theme. The numbers below are supplied demonstration values.
 # They are not new estimates from the Intelligence packages.
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 ready_orders_data <- data.frame(
   region = c("North", "Central", "South"),

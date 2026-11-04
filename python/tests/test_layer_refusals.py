@@ -1,7 +1,7 @@
 import copy, math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 BAD=[{}, {'type':'line'}, {'y':'z'}, 1, {'y':'z','type':'line','axis':True}, {'y':'z','type':'line','axis':.5}, {'y':'z','type':'line','native':'bad'}, {'y':'z','type':'line','options':[]}, {'y':'z','type':'line','options':{},'native':{}}, {'y':['z'],'type':'line'}, {'y':'','type':'line'}]
 
@@ -23,12 +23,12 @@ def test_public_layer_helper_refuses_malformed_envelope(kwargs):
     with pytest.raises(vi.VIError,match='VI_LAYER'):vi.layer(**kwargs)
 
 def test_bad_layer_refuses_before_materializing_supplied_data(monkeypatch):
-    import visualization_intelligence._data as data
+    import plotengine._data as data
     c=chart()
     def forbidden(*a,**kw):raise AssertionError('must not materialize observations')
     monkeypatch.setattr(data,'frame',forbidden)
     with pytest.raises(vi.VIError,match='VI_LAYER'):c.update(object(),layers=[{}])
-    import visualization_intelligence.charts as charts
+    import plotengine.charts as charts
     monkeypatch.setattr(charts,'frame',forbidden)
     with pytest.raises(vi.VIError,match='VI_LAYER'):vi.Lines(object(),'x','y',layers=[{}])
 

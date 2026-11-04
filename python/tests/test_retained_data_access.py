@@ -1,7 +1,7 @@
 from pathlib import Path
 import tempfile,math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_reopened_player_exposes_exact_native_data_with_caller_ownership():
  d=pl.DataFrame({'t':[0,0,7,7],'id':['A','B']*2,'x':[-0.,1.+2**-52]*2,'y':[1.,2.,3.,4.]})

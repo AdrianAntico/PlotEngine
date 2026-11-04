@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.spec",
+  "contract": "plotengine.spec",
   "version": "1.0",
   "family": "vi_scene",
   "mapping": {},

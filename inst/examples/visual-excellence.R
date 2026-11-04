@@ -2,7 +2,7 @@
 # These series are supplied display fixtures, not fitted results.
 # The digit pair differs past eight significant digits. The surface
 # range is a quiet supplied height. The title is long on purpose.
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 excellence_digits <- data.frame(
   item = c("A", "B"),

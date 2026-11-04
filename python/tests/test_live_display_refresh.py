@@ -4,7 +4,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 import pytest
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 from test_live_ordering import command
 
 def point(y):return vi.Lines(pl.DataFrame({'x':[1.],'y':[y]}),'x','y',native={'animation':False})

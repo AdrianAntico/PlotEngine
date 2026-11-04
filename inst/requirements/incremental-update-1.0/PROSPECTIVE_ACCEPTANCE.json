@@ -1,5 +1,5 @@
 {
-  "schema": "visualizationintelligence.prospective-acceptance",
+  "schema": "plotengine.prospective-acceptance",
   "version": "1.0.1",
   "requirement_id": "VI-UPDATE-1.0",
   "independent_owner": "Dots",

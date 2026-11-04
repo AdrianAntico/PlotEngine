@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def chart():
     d=pl.DataFrame({'t':[0.,1.,2.,3.],'id':['A']*4,'x':[-0.,1.+2**-52,2.,3.],'y':[4.,5.,6.,7.]})

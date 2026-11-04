@@ -1,3 +1,3 @@
  .libPaths(c("C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/candidate-dab3e220/library","C:/Users/Bizon/AppData/Local/R/win-library/4.5"))
-library(VisualizationIntelligence)
+library(PlotEngine)
 x<-readRDS("C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/baseline-scientific/final.rds");view<-vi_spec_render(x$spec,data=x$inputs,designs=x$registry);vi_export(view,"C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/color-replay-dab3e220/final");stopifnot(identical(x$inputs,readRDS("C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/agent-effectiveness-3.0/baseline-scientific/final.rds")$inputs))

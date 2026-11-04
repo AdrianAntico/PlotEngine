@@ -3,7 +3,7 @@
 `vi_discover()` reads the existing authoritative 0.3.0 capability catalog. It returns compact declared matches, explicit input roles, public-constructor specifications, runnable workflows and limitations. No language model, column-name guessing, scientific estimation, extra registry or MCP server is involved.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 hits <- vi_discover("compare supplied effect intervals")
 spec <- hits[[1]]$constructors[[1]]$minimal_spec
 # Replace example column names explicitly if your table uses different names.
@@ -13,7 +13,7 @@ modified <- vi_spec_modify(spec, args=list(title="Supplied treatment effects"))
 vi_spec_render(modified, data=list(supplied=effects))
 ```
 
-The catalog remains `catalog/visualization-capabilities-0.3.0.json`; its RDS is a checksum-bound derived cache. Existing capability IDs, historical evidence and statuses remain intact. `discovery` version 1.0.0 appends controlled intent phrases, typed role descriptions, dimensions/geometry, constructor-specific `visualizationintelligence.spec` version 1.0 templates, workflow paths, customization/composition/state routes and source-backed ecosystem mappings. Stable IDs with one executable constructor resolve through Codex's compiler; ambiguous IDs require the exact returned constructor. No executable R expression is stored in discovery templates.
+The catalog remains `catalog/visualization-capabilities-0.3.0.json`; its RDS is a checksum-bound derived cache. Existing capability IDs, historical evidence and statuses remain intact. `discovery` version 1.0.0 appends controlled intent phrases, typed role descriptions, dimensions/geometry, constructor-specific `plotengine.spec` version 1.0 templates, workflow paths, customization/composition/state routes and source-backed ecosystem mappings. Stable IDs with one executable constructor resolve through Codex's compiler; ambiguous IDs require the exact returned constructor. No executable R expression is stored in discovery templates.
 
 ## Runnable installed demonstrations
 

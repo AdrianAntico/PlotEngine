@@ -4,7 +4,7 @@ Create, customize, save, and reopen through the installed public R and Python pa
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 python inst/examples/part-whole-atlas/atlas.py output-python

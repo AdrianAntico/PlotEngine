@@ -1,8 +1,8 @@
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 d<-data.table::data.table(x=c("A","B"),y=c(1,1+.Machine$double.eps))
 s<-vi_spec("Bars","d",list(XVar="x",YVar="y"),args=list(title="Live specification"))
-ui<-fluidPage(actionButton("update","Apply spec"),visualizationintelligenceOutput("plot"),verbatimTextOutput("receipt"))
+ui<-fluidPage(actionButton("update","Apply spec"),plotengineOutput("plot"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  chart<-vi_spec_render(s,list(d=d),render=FALSE)
  output$plot<-renderVisualizationintelligence(vi_render(chart))

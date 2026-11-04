@@ -1,6 +1,6 @@
 # Explicit geometric/display fixtures, no inferred estimates or coverage.
 args<-commandArgs(TRUE);out<-args[1];dir.create(out,recursive=TRUE,showWarnings=FALSE)
-library(VisualizationIntelligence)
+library(PlotEngine)
 mesh<-data.table::data.table(x=c(-1,-1,-1,0,0,0,1,1,1),y=c(-1,0,1,-1,0,1,-1,0,1),z=c(0,1,0,1,2,1,0,1,0))
 supplied<-data.table::data.table(label=LETTERS[1:12],
  estimate=c(-.5,.1,.4,-.2,.3,.5,0,-.4,.2,.6,-.1,.4),

@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import sys
-import visualization_intelligence as vi
+import plotengine as vi
 
 child=vi.theme('report-team',extends='journal',background='#F4F6FA',foreground='#18263B',
                grid_type='dotted',grid_color='#CED4DF',font_size=15,title_size=23,

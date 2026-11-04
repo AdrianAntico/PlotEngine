@@ -1,5 +1,5 @@
 {
-  "schema": "visualizationintelligence.competitive-comparison",
+  "schema": "plotengine.competitive-comparison",
   "version": "1.0.0",
   "disposition": "PARTIAL",
   "api_selection": "OPEN; hybrid is an engineering recommendation for further validation, not a permanent selection",

@@ -10,7 +10,7 @@ vi_tabs(charts, titles = NULL, selected = 1L, height = "400px", link = NULL,
 \arguments{
 \item{label}{Accessible tab-strip name. Arrow keys, Home and End activate tabs without reinitializing charts.}
 \item{link_mode}{all shares native positional actions and supplied-identity selection. selection shares only identities, suitable for differently ordered or differently coordinated tables.}
-\item{charts}{A nonempty list of existing vi_board/vi_sections displays, visualizationintelligence widgets,
+\item{charts}{A nonempty list of existing vi_board/vi_sections displays, plotengine widgets,
 \code{vi_chart} values, \code{vi_visualization} values, or named
 ECharts option lists.}
 

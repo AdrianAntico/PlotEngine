@@ -146,7 +146,7 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
 .vi_trust_enabled <- function() {
   session <- .vi_trust_active()
   if (!is.null(session)) {
-    return(is.environment(session$userData) && isTRUE(session$userData$visualizationintelligence_trust))
+    return(is.environment(session$userData) && isTRUE(session$userData$plotengine_trust))
   }
   isTRUE(.vi_trust_state$script)
 }
@@ -156,7 +156,7 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
   if (!is.null(session)) {
     if (!is.environment(session)) .vi_parameter_error("session", "requires a session environment", "Pass the application session or omit it")
     if (!is.environment(session$userData)) session$userData <- new.env(parent = emptyenv())
-    session$userData$visualizationintelligence_trust <- isTRUE(value)
+    session$userData$plotengine_trust <- isTRUE(value)
     return(invisible(value))
   }
   .vi_trust_state$script <- isTRUE(value)

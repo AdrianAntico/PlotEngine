@@ -1,7 +1,7 @@
 from copy import deepcopy
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def world():
@@ -89,7 +89,7 @@ def test_context_changed_after_pause_refuses_before_seek_admission(monkeypatch):
 
 
 def test_context_changed_during_encoding_has_no_sequence_or_pending_ownership(monkeypatch):
- import visualization_intelligence.live as module
+ import plotengine.live as module
  with world().serve() as live:
   context=live._navigation_context(0);original=module.dumps
   def encode(value,**kwargs):

@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 import pytest
 
 @pytest.mark.parametrize('rows',[120,480])

@@ -1,6 +1,6 @@
 # Installed public VI. The tables are illustrative relationship fixtures.
 # Endpoints, labels, coordinates, and weights are the supplied columns.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1]]
 here <- args[[2]]

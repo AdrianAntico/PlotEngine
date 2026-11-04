@@ -4,11 +4,11 @@ from decimal import Decimal
 import polars as pl
 import pytest
 
-from visualization_intelligence import (
+from plotengine import (
     Lines, VIError, data_checks, data_only_option, representation_policy,
 )
-from visualization_intelligence._data import scalar
-from visualization_intelligence.core import dumps
+from plotengine._data import scalar
+from plotengine.core import dumps
 
 
 def test_policy_tables_name_the_three_layers_and_the_removed_checks():

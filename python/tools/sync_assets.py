@@ -1,14 +1,14 @@
 """Copy canonical language-independent assets, without invoking R."""
 from pathlib import Path
 import hashlib,json,shutil,subprocess
-root=Path(__file__).resolve().parents[2];dest=root/'python/src/visualization_intelligence/assets'
+root=Path(__file__).resolve().parents[2];dest=root/'python/src/plotengine/assets'
 files={
  'echarts.min.js':'inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js',
  'echarts-gl.min.js':'inst/htmlwidgets/lib/echarts-gl-2.1.0/echarts-gl.min.js',
  'vi-selection.js':'inst/htmlwidgets/lib/vi-live/vi-selection.js',
  'vi-live.js':'inst/htmlwidgets/lib/vi-live/vi-live.js',
  'vi-player.js':'inst/htmlwidgets/lib/vi-live/vi-player.js',
- 'visualizationintelligence.js':'inst/htmlwidgets/visualizationintelligence.js',
+ 'plotengine.js':'inst/htmlwidgets/plotengine.js',
  'capabilities.json':'inst/catalog/visualization-capabilities-0.3.0.json',
  'spec.schema.json':'inst/schema/visualization-spec-1.0.json',
  'CONTRACT.md':'CONTRACT.md','LICENSE':'LICENSE',

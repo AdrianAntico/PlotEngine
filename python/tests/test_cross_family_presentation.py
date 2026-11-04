@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_parallel_scaffold_and_explicit_override():
     d=pl.DataFrame({'a':[1.,2.],'b':[3.,4.]})

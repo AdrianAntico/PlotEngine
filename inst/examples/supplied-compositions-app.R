@@ -1,10 +1,10 @@
 library(shiny)
-library(VisualizationIntelligence)
-source(system.file("examples","supplied-compositions","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","supplied-compositions","workflow.R",package="PlotEngine"))
 ui<-fluidPage(h2("Explore supplied three-component compositions"),p("Fractional coordinates are supplied upstream. Original component values are retained; VI does not normalize or fit mixtures. Choose an exact supplied identity to inspect its components."),
  selectInput("scenario","Supplied scenario",c("Reference","Alternative"),selectize=FALSE),
  selectInput("identity","Supplied identity",c(11,12,13,21,22,23,24),selected=21,selectize=FALSE),
- actionButton("apply","Show supplied composition"),fluidRow(column(8,visualizationintelligenceOutput("ternary",height="560px")),column(4,visualizationintelligenceOutput("components",height="560px"))))
+ actionButton("apply","Show supplied composition"),fluidRow(column(8,plotengineOutput("ternary",height="560px")),column(4,plotengineOutput("components",height="560px"))))
 server<-function(input,output,session){a<-composition_chart();b<-composition_values()
  output$ternary<-renderVisualizationintelligence(vi_render(a));output$components<-renderVisualizationintelligence(vi_widget(b))
  proxies<-list(vi_proxy("ternary",session,a),vi_proxy("components",session,b))

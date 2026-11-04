@@ -1,6 +1,6 @@
 # Installed public VI. The tables are illustrative 3D fixtures.
 # Surfaces, points, paths, and vectors are supplied. Nothing is estimated.
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1]]

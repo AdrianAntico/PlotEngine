@@ -16,7 +16,7 @@ use the existing full path. No global result cache or new browser lifecycle is
 introduced. Explicit native datasets/series data also retain full compilation.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 d <- data.frame(x = 1:32, y = (1:32) / 10)
 chart <- Lines(d, "x", "y")
 # Inside the consumer's existing Shiny server:

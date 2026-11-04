@@ -1,11 +1,11 @@
-library(VisualizationIntelligence);library(shiny)
-source(system.file("examples/entity-evolution.R",package="VisualizationIntelligence"),local=TRUE)
+library(PlotEngine);library(shiny)
+source(system.file("examples/entity-evolution.R",package="PlotEngine"),local=TRUE)
 points<-vi_customize(points,tooltip_formatter="function(p){return p.value.entity+' / '+p.value.observation+': '+String(p.value.value);}")
 ui<-fluidPage(titlePanel("Follow supplied entities"),actionButton("empty","Empty supplied state"),
  actionButton("select","Select registered Model"),actionButton("return","Returning supplied state"),
  actionButton("callback","Install selection callback"),actionButton("first","Initial supplied state"),
- visualizationintelligenceOutput("process",height="360px"),
- fluidRow(column(6,visualizationintelligenceOutput("grouped",height="400px")),column(6,visualizationintelligenceOutput("points",height="400px"))),
+ plotengineOutput("process",height="360px"),
+ fluidRow(column(6,plotengineOutput("grouped",height="400px")),column(6,plotengineOutput("points",height="400px"))),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  output$process<-renderVisualizationintelligence(vi_evolution(scene,pf,playback_group="observed-live"))

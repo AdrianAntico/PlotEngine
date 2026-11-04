@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 make_event_views<-function(cohort="standard",function_name="survival"){
- all<-fread(system.file("examples","event-time-views","results.csv",package="VisualizationIntelligence"))
+ all<-fread(system.file("examples","event-time-views","results.csv",package="PlotEngine"))
  selected_cohort<-cohort;selected_function<-function_name
  d<-all[all$cohort==selected_cohort & all[["function"]]==selected_function]
  m<-list(source=list(id="illustrative supplied competing-event results"),cohort=cohort,function_name=function_name,

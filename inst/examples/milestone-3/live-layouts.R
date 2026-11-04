@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);e<-args[1];dir.create(e,recursive=TRUE,showWarnings=FALSE)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(id=paste0("u",0:3),x=c(-0,1+2^-52,2,3),y=c(2,3,4,5),other=c(3,4,3,2),cohort=c("A","A","B","B"))
 a<-vi_selection(Lines(data=d,x="x",y=c("y","other"),theme="nocturne",title="Supplied grouped signal",height=320),keys="id",mode="multiple")

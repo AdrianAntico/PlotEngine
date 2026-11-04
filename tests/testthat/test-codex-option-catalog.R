@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 testthat::test_that("mixed native composition preserves values, references and unknown options", {
   original <- list(categories = c("1+2", "true", "<b>literal</b>"), values = c(10, -3, 15))
@@ -74,7 +74,7 @@ testthat::test_that("catalog covers gallery and maintained analytical obligation
   testthat::expect_true(all(vapply(c$autoplots_crosswalk, function(r) r$capability_id %in% ids, logical(1))))
   testthat::expect_true(all(vapply(c$capabilities, function(r) all(c("echarts","renderer","api","data","presentation","implementation","priority") %in% names(r)), logical(1))))
   implemented <- Filter(function(r) length(r$api$candidate_exports) > 0, c$capabilities)
-  testthat::expect_true(all(vapply(implemented, function(r) all(vapply(r$api$candidate_exports, exists, logical(1), envir = asNamespace("VisualizationIntelligence"), inherits = FALSE)), logical(1))))
+  testthat::expect_true(all(vapply(implemented, function(r) all(vapply(r$api$candidate_exports, exists, logical(1), envir = asNamespace("PlotEngine"), inherits = FALSE)), logical(1))))
   extensions <- vi_capabilities(status = "EXTENSION_DEFERRED")
   testthat::expect_true(all(c("echarts.globe","echarts.map3D","echarts.flowGL") %in% vapply(extensions, `[[`, "", "id")))
   testthat::expect_true(any(vapply(vi_capabilities(search = "Forecast"), function(r) r$kind == "analytical_adapter", logical(1))))
@@ -100,7 +100,7 @@ testthat::test_that("array identities and dimensional shape cannot silently chan
   testthat::expect_null(geo$xAxisIndex)
   testthat::expect_error(vi_cartesian_option(geo), "coordinateSystem")
   cat <- vi_capability_catalog("0.1.0")
-  json <- system.file("catalog", "visualization-capabilities-0.1.0.json", package = "VisualizationIntelligence")
+  json <- system.file("catalog", "visualization-capabilities-0.1.0.json", package = "PlotEngine")
   testthat::expect_identical(cat$generated_cache$source_md5, unname(tools::md5sum(json)))
 })
 

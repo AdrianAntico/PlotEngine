@@ -1,5 +1,5 @@
 # Fresh process: reopen a saved points archive, edit presentation, keep the table.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)
 src <- args[[1]]
 out <- args[[2]]

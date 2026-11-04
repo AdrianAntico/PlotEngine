@@ -1,6 +1,6 @@
-# shiny::runApp(system.file("examples","product-experience-3-live-app.R",package="VisualizationIntelligence"))
+# shiny::runApp(system.file("examples","product-experience-3-live-app.R",package="PlotEngine"))
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d<-CJ(scenario=c("Base","Stress"),time=c(0,3,9),id=c("A","B","C"))
 d[,value:=c(1,1+.Machine$double.eps,3,4,5,6,7,8,9,2,3,4,5,6,7,8,9,10)]
@@ -8,7 +8,7 @@ d[,`:=`(x=rep(c(0,100,200),6),y=20,label=id)]
 f<-vi_prepare_frames(d,"time","id",scenario="scenario")
 links<-d[,.(id=c("ab","bc","ca"),from=c("A","B","C"),to=c("B","C","A")),by=.(scenario,time)]
 process<-vi_process_structure(vi_prepare_relationship_frames(f,vi_prepare_frames(links,"time","id",scenario="scenario"),"from","to"),node_label="label")
-ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),actionButton("shared","Apply shared spec"),verbatimTextOutput("status"),fluidRow(column(6,visualizationintelligenceOutput("bars",height="500px")),column(6,visualizationintelligenceOutput("scene",height="500px"))))
+ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),actionButton("shared","Apply shared spec"),verbatimTextOutput("status"),fluidRow(column(6,plotengineOutput("bars",height="500px")),column(6,plotengineOutput("scene",height="500px"))))
 server<-function(input,output,session) {
  vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",title="Supplied scenarios"),"id")

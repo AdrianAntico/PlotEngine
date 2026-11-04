@@ -1,5 +1,5 @@
 # Rendering and presentation 0.2.0.
-# library(VisualizationIntelligence)
+# library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 
 rain <- list(

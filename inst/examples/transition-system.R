@@ -1,8 +1,8 @@
 # Rscript transition-system.R OUTPUT_DIRECTORY
 # Illustrative supplied fixture: no scientific calculation occurs in VI.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures <- system.file("examples","transition-system",package="VisualizationIntelligence")
+fixtures <- system.file("examples","transition-system",package="PlotEngine")
 states <- fread(file.path(fixtures,"states.csv"))
 transitions <- fread(file.path(fixtures,"transitions.csv"))
 holding <- fread(file.path(fixtures,"holding.csv"))

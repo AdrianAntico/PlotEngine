@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.spec",
+  "contract": "plotengine.spec",
   "version": "1.0",
   "family": "board",
   "mapping": {},
@@ -8,7 +8,7 @@
   },
   "children": [
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {
@@ -31,7 +31,7 @@
       "design": "review"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_bar",
       "mapping": {
@@ -54,7 +54,7 @@
       "design": "review"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_bar",
       "mapping": {
@@ -75,7 +75,7 @@
       "design": "review"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_scene",
       "mapping": {},
@@ -100,7 +100,7 @@
       "interactions": []
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_line",
       "mapping": {

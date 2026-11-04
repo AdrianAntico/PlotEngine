@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 diagnostic_views<-function(model="A",link="supplied-diagnostics") {
- all<-fread(system.file("examples","supplied-diagnostics","coordinates.csv",package="VisualizationIntelligence"))
+ all<-fread(system.file("examples","supplied-diagnostics","coordinates.csv",package="PlotEngine"))
  selected<-model;input<-all[all$model==selected]
  if(!nrow(input))stop("Select one supplied model",call.=FALSE)
  definitions<-list(residuals=list(title="Supplied residuals",x="Supplied fitted value",y="Supplied residual",bounds=c(8,25,-1.8,1.5)),

@@ -1,6 +1,6 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-posterior_fixture<-function(name)fread(system.file("examples","joint-posterior",paste0(name,".csv"),package="VisualizationIntelligence"))
+posterior_fixture<-function(name)fread(system.file("examples","joint-posterior",paste0(name,".csv"),package="PlotEngine"))
 posterior_views<-function(scenario="Reference") {
  selected<-scenario;b<-posterior_fixture("boundaries")[scenario==selected];p<-posterior_fixture("draws")[scenario==selected]
  m<-list(source=list(id="illustrative upstream joint posterior export"),scenario=scenario,state_kind="supplied simulation",

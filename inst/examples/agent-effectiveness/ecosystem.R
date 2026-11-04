@@ -1,5 +1,5 @@
-library(VisualizationIntelligence)
-source(system.file("examples/agent-effectiveness/fixtures.R",package="VisualizationIntelligence",mustWork=TRUE))
+library(PlotEngine)
+source(system.file("examples/agent-effectiveness/fixtures.R",package="PlotEngine",mustWork=TRUE))
 original_inputs <- data.table::copy(inputs)
 cli <- commandArgs(trailingOnly=TRUE)
 out <- if(length(cli)) cli[[1]] else paste0("agent-effectiveness-ecosystem")

@@ -1,5 +1,5 @@
 # Rscript <installed-package>/examples/product-experience-3.R NEW_DIRECTORY
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 library(data.table)
 regions<-data.table(id=c("A","B","C"),region=c("North","Central","South"),actual=c(42,53,68),rate=c(.12,.17,.23))

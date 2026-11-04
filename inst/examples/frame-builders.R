@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 d<-data.frame(t=c(0,0,5,5),id=c("A","B","A","B"),y=c(1+2^-52,-0,6,8))
 f<-vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=c(0,2,5)))

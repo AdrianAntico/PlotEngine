@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,sys,datetime
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True)
 d=pl.DataFrame(dict(x=[0.,1.,0.,1.],y=[0.,0.,1.,1.],z=[0.,1.,2.,3.],path=['A']*4,xe=[1.,2.,1.,2.],ye=[1.,1.,2.,2.],ze=[1.,2.,3.,4.]))
 cases=dict(surface=vi.Surface3D(d,'x','y','z',zlim=(-1,3),z_formatter='{value} m'),points=vi.Points3D(d,'x','y','z',zlim=(-1,3)),path=vi.Path3D(d,'x','y','z',path='path',zlim=(-1,3)),vectors=vi.Vectors3D(d,'x','y','z','xe','ye','ze',zlim=(-1,4)))

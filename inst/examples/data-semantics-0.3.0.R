@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d <- data.table(week=rep(1:2,each=4), region=rep(c("North","North","South","South"),2), value=c(2,4,10,20,3,5,11,21))
 s <- vi_data_settings("aggregate",by=c("week","region"),statistics=list(total=list(column="value",method="sum")),missing="reject")

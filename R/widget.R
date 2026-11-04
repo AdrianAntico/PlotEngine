@@ -75,7 +75,7 @@ vi_as_chart <- function(chart) {
     stop("`chart` must be a vi_chart() or a native ECharts option list.", call. = FALSE)
   }
   if (inherits(chart, "vi_chart") ||
-      identical(chart[["contract"]], "visualizationintelligence.chart")) {
+      identical(chart[["contract"]], "plotengine.chart")) {
     option <- vi_as_option(chart[["option"]])
     controls <- vi_as_controls(chart[["controls"]])
     return(list(option = option, controls = controls))
@@ -103,7 +103,7 @@ vi_as_chart <- function(chart) {
 #' @param width Widget width passed to htmlwidgets.
 #' @param height Widget height passed to htmlwidgets.
 #' @param elementId Optional DOM id.
-#' @return An htmlwidget of type \code{visualizationintelligence}.
+#' @return An htmlwidget of type \code{plotengine}.
 #'   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
 #'   holds renderer, theme, handlers, group, connect, update, replaceMerge,
 #'   and registerSeries.
@@ -132,11 +132,11 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   attr(data, "TOJSON_ARGS") <- vi_json_args()
   attr(data, "vi_presentation_native") <- chart$presentation_native
   widget <- htmlwidgets::createWidget(
-    name = "visualizationintelligence",
+    name = "plotengine",
     x = data,
     width = width,
     height = height,
-    package = "VisualizationIntelligence",
+    package = "PlotEngine",
     elementId = elementId,
     sizingPolicy = htmlwidgets::sizingPolicy(
       defaultWidth = "100%",

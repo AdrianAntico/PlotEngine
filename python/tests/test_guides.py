@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def supplied():
  return pl.DataFrame(dict(t=[0,2],id=['A','A'],x=[.1,.2],y=[1.,2.],heading=['First','Then'],text=['Observe the state.','Reverse to compare.'],lo=[-1.,-2.],hi=[1.,2.]))
@@ -41,7 +41,7 @@ def test_world_evolve_data_reuses_existing_update_and_preserves_position(tmp_pat
 
 
 def test_world_dimensions_survive_archive_data_refs_and_live_layout(tmp_path):
- from visualization_intelligence.live import _layout_signature
+ from plotengine.live import _layout_signature
  d=supplied();w=vi.World(d,vi.Points(d,'x','y'),vi.Lines(d,'x','y'),time='t',keys='id',guide={'text':'text'},height=700)
  p=tmp_path/'sized.vi';w.save(p);o=vi.open_chart(p)
  assert [c.height for c in o.charts]==[700,700]

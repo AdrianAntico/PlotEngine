@@ -2,7 +2,7 @@ import json, subprocess
 from importlib.resources import files
 
 def test_generated_header_media_and_author_layout_boundaries():
-    source=(files("visualization_intelligence")/"assets"/"visualizationintelligence.js").read_text()
+    source=(files("plotengine")/"assets"/"plotengine.js").read_text()
     start=source.index("var custom=media.some(function(branch){")
     end=source.index("if (custom) return;",start)
     code=source[start:end]

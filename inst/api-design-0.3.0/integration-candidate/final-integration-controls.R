@@ -5,7 +5,7 @@ args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)==3L, !dir.exists(args[[3L]]))
 .libPaths(c(args[[1L]],args[[2L]],.libPaths()))
 dir.create(args[[3L]],recursive=TRUE)
-library(VisualizationIntelligence)
+library(PlotEngine)
 scalar_object <- list(bad=12)
 checks <- list(
  root_numeric=list(input=list(textStyle=list(fontSize=12)),expected="success"),
@@ -63,6 +63,6 @@ record("scientific_readback",{
  list(values=r$prepared$data$v,metadata_same=identical(x$prepared$metadata,r$prepared$metadata),option_same=identical(vi_plot_option(x),vi_plot_option(r)))
 },function(x)!inherits(x,"error")&&identical(x$values,c(3,8))&&x$metadata_same&&x$option_same)
 saveRDS(actual,file.path(args[[3L]],"ACTUAL.rds"))
-jsonlite::write_json(list(scope="Installed selected-API consumer regressions; no release qualification from this script alone",version=as.character(packageVersion("VisualizationIntelligence")),library=normalizePath(find.package("VisualizationIntelligence")),results=results,passed=sum(vapply(results,`[[`,logical(1),"pass")),total=length(results)),file.path(args[[3L]],"RESULTS.json"),pretty=TRUE,auto_unbox=TRUE,null="null")
+jsonlite::write_json(list(scope="Installed selected-API consumer regressions; no release qualification from this script alone",version=as.character(packageVersion("PlotEngine")),library=normalizePath(find.package("PlotEngine")),results=results,passed=sum(vapply(results,`[[`,logical(1),"pass")),total=length(results)),file.path(args[[3L]],"RESULTS.json"),pretty=TRUE,auto_unbox=TRUE,null="null")
 cat(sum(vapply(results,`[[`,logical(1),"pass")),"/",length(results),"controls pass\n")
 if(!all(vapply(results,`[[`,logical(1),"pass")))quit(status=1)

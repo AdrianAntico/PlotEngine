@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
 d=pl.DataFrame({'t':[0,0,2,2,7,7],'id':['A','B']*3,'x':[-0.,1.+2**-52]*3,'y':[1.,2.,3.,4.,5.,6.]})
 player=vi.Points(d.head(2),'x','y',native={'animation':False}).evolve(d,time='t',keys='id',interval=700)

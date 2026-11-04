@@ -26,8 +26,8 @@ test_that("declared intents recover observed natural tasks without data inferenc
 test_that("argument guidance is the actual public signature and caller-owned", {
  c<-vi_capability_catalog()
  for(r in c$capabilities)for(route in r$discovery$constructors){
-  expected<-as.list(setdiff(names(formals(getExportedValue("VisualizationIntelligence",route$name))),"..."))
-  expect_identical(VisualizationIntelligence:::.vi_discovery_arguments(route$name),expected)
+  expected<-as.list(setdiff(names(formals(getExportedValue("PlotEngine",route$name))),"..."))
+  expect_identical(PlotEngine:::.vi_discovery_arguments(route$name),expected)
  }
  a<-vi_discover();a$examples[[1]]<-"changed"
  expect_false(identical(vi_discover()$examples[[1]],"changed"))

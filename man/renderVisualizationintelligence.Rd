@@ -2,7 +2,7 @@
 % Please edit documentation in R/shiny.R
 \name{renderVisualizationintelligence}
 \alias{renderVisualizationintelligence}
-\title{Shiny renderer for a VisualizationIntelligence widget.}
+\title{Shiny renderer for a PlotEngine widget.}
 \usage{
 renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 }
@@ -17,5 +17,5 @@ renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
 A Shiny render function.
 }
 \description{
-Shiny renderer for a VisualizationIntelligence widget.
+Shiny renderer for a PlotEngine widget.
 }

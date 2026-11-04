@@ -1,9 +1,9 @@
 # Only literal supplied validation results; no metric or threshold computation.
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 library(data.table)
 operating_fixture<-function(){
- d<-fread(system.file("examples","operating-points","states.csv",package="VisualizationIntelligence"))
+ d<-fread(system.file("examples","operating-points","states.csv",package="PlotEngine"))
  frames<-vi_prepare_frames(d,"threshold","result_id",scenario="model",state_kind="state_kind",
   metadata=list(source=list(id="illustrative supplied validation results"),units=c(lapply(c("false_positive_rate","true_positive_rate","precision","recall"),function(n)list(ref=vi_ref(n),unit="probability")),lapply(c("true_positive","false_negative","false_positive","true_negative"),function(n)list(ref=vi_ref(n),unit="count"))),
    limitations="No rates, precision, recall, totals, AUC, threshold choice or model ranking computed by VI"))

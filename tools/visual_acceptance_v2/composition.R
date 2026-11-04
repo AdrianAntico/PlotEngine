@@ -1,4 +1,4 @@
-args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(VisualizationIntelligence);library(data.table)
+args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(PlotEngine);library(data.table)
 root<-'.qualification/v2/browser/composition/r';dir.create(root,recursive=TRUE,showWarnings=FALSE)
 d<-data.table(x=c(1,2,3,1,2,3),y=c(2,5,3,4,2,6),z=c(200,500,300,400,200,600),cohort=rep(c('North','South'),each=3))
 charts<-setNames(lapply(c('grid','tabs','sections'),function(mode)Lines(d,'x','y',group='cohort',display=mode,layers=list(vi_layer('z','bar',axis='right',name='Volume')),secondary_label='Volume (L)',theme='journal')),c('grid','tabs','sections'))

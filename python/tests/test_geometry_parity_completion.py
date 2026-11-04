@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_supplied_outliers_keep_typed_join_order_and_replay(tmp_path):

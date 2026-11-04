@@ -5,7 +5,7 @@ live_position_fixture <- function() {
  s<-new.env();s$input<-list();s$ns<-identity;s$messages<-list()
  s$sendCustomMessage<-function(type,message)s$messages[[length(s$messages)+1L]]<-message
  p<-vi_proxy("plot",s,chart=w,frames=f)
- spec<-VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[VisualizationIntelligence:::.vi_evolution_hook(w)]]$data$wire)$spec
+ spec<-PlotEngine:::.vi_wire_read(w$jsHooks$render[[PlotEngine:::.vi_evolution_hook(w)]]$data$wire)$spec
  ack<-list(chart_id="engine",revision=0L,status="applied",stage="render_finished",metadata_status="current",selection=list(keys=list()),playback=list(id=spec$id,key=spec$keys[[3]],index=3L,playing=FALSE,in_sync=TRUE,interval=1000,loop=FALSE))
  publish<-function(a=ack)s$input$plot_vi_state<-as.character(jsonlite::toJSON(a,auto_unbox=TRUE,null="null",digits=NA))
  publish();list(p=p,s=s,d=d,f=f,ack=ack,publish=publish)
@@ -14,11 +14,11 @@ test_that("opt-in live binding follows observed typed state through reordered re
  z<-live_position_fixture();before<-serialize(z$f,NULL)
  g<-vi_prepare_frames(z$d[-1,],"t","id",scenario="policy")
  vi_bind_frames(z$p,g,index=NULL)
- m<-VisualizationIntelligence:::.vi_wire_read(z$s$messages[[1]])
+ m<-PlotEngine:::.vi_wire_read(z$s$messages[[1]])
  expect_equal(m$spec$index,2);expect_equal(m$spec$frames[[2]]$metadata$frame$key$t,list(.5))
  expect_identical(serialize(z$f,NULL),before);expect_length(z$s$messages,1)
  z<-live_position_fixture();g<-vi_prepare_frames(z$d,"t","id",scenario="policy",frame_registry=z$d[4:1,c("policy","t")])
- vi_bind_frames(z$p,g,index=NULL);m<-VisualizationIntelligence:::.vi_wire_read(z$s$messages[[1]])
+ vi_bind_frames(z$p,g,index=NULL);m<-PlotEngine:::.vi_wire_read(z$s$messages[[1]])
  expect_equal(m$spec$index,2)
 })
 test_that("missing or differently typed live state refuses before admission",{
@@ -46,9 +46,9 @@ test_that("position preservation requires paused painted settled observation",{
 })
 test_that("default first state and explicit empty registry states retain their contracts",{
  z<-live_position_fixture();vi_bind_frames(z$p,z$f)
- expect_equal(VisualizationIntelligence:::.vi_wire_read(z$s$messages[[1]])$spec$index,1)
+ expect_equal(PlotEngine:::.vi_wire_read(z$s$messages[[1]])$spec$index,1)
  z<-live_position_fixture();g<-vi_prepare_frames(z$d[z$d$t!=.5,],"t","id",scenario="policy",frame_registry=z$d[,c("policy","t")])
  vi_bind_frames(z$p,g,index=NULL)
- m<-VisualizationIntelligence:::.vi_wire_read(z$s$messages[[1]])
+ m<-PlotEngine:::.vi_wire_read(z$s$messages[[1]])
  expect_equal(m$spec$index,3);expect_named(m$spec$frames[[3]]$widget$option$dataset$source,c("x","y"));expect_length(m$spec$frames[[3]]$widget$option$dataset$source$x,0);expect_length(m$spec$frames[[3]]$widget$option$dataset$source$y,0)
 })

@@ -1,12 +1,12 @@
 # Frozen, actual NetworkIntelligence output snapshot; see its source manifest.
 # This example performs no new analytical estimation or upstream package calls.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 args <- commandArgs(trailingOnly=TRUE)
 if(!length(args))stop('Run Rscript agent-reliability.R NEW_OUTPUT_DIRECTORY')
 out <- args[[1L]]
 if(dir.exists(out))stop('Choose a new output directory')
-path <- system.file('ar4','inputs','network.rds',package='VisualizationIntelligence',mustWork=TRUE)
+path <- system.file('ar4','inputs','network.rds',package='PlotEngine',mustWork=TRUE)
 tables <- readRDS(path)
 before <- lapply(tables,function(x)lapply(x,identity))
 

@@ -1,6 +1,6 @@
 # Data and analytical helpers 0.2.0
 
-Six additive helpers consume native data.table/data.frame and preserve the prepared schema0.1.0. They do not change rendering or analytical ownership. Installed examples: examples/data-helpers-0.2.0.R. Package use is library(VisualizationIntelligence), never sourcing implementation files.
+Six additive helpers consume native data.table/data.frame and preserve the prepared schema0.1.0. They do not change rendering or analytical ownership. Installed examples: examples/data-helpers-0.2.0.R. Package use is library(PlotEngine), never sourcing implementation files.
 
 - vi_group_statistics computes explicitly named unweighted descriptive outputs in one grouped traversal. Sum/mean/min/max and observed/missing counts have explicit policies and per-output units. First-seen groups, including NA, remain distinct. All-missing numerical summaries are NA. Empty input yields zero rows. Counts denote source observations, never precision or exposure. Prepared analytical envelopes refuse aggregation.
 - vi_order_categories assigns an ordered factor without reordering rows or losing labels. Explicit unused levels remain. Unknown values refuse or append explicitly. NULL levels means observed first-seen labels, not preservation of unused input levels.

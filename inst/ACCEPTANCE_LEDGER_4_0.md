@@ -40,7 +40,7 @@ R `vi_config_diagnose` at the same commit already refused `list(1)` on magicType
 
 Root cause: the shared basis stores `string` and `array` as two accepted types. Python treated any array as valid once `accepts_array` was true, and flatten kept only the first element kind. R compared that first kind only. A heterogeneous R list was coerced by `unlist` inside the scalar-array predicate, so the sampled kind could be the string while a later member was a number. An R atomic vector longer than one was classified as that primitive with length greater than one, so the array-member check never ran. This is the same rule for every flat primitive array, not a magicType exception.
 
-Correction, in `python/src/visualization_intelligence/basis.py` and `R/config_basis.R`: a flat array records every distinct member kind. A known parameter that does not accept `any` is refused with `value does not match the option schema` when any member kind is outside its accepted non-array types. Empty arrays stay valid. Nested arrays such as `[["line"]]` stay one row and are not treated as object members. `series.data` and `dataset.source` stay opaque leaves. Tuple grids stay one row. `.vi_cfg_is_scalar_array` is unchanged.
+Correction, in `python/src/plotengine/basis.py` and `R/config_basis.R`: a flat array records every distinct member kind. A known parameter that does not accept `any` is refused with `value does not match the option schema` when any member kind is outside its accepted non-array types. Empty arrays stay valid. Nested arrays such as `[["line"]]` stay one row and are not treated as object members. `series.data` and `dataset.source` stay opaque leaves. Tuple grids stay one row. `.vi_cfg_is_scalar_array` is unchanged.
 
 Current evidence, verified closed:
 
@@ -131,7 +131,7 @@ The README generator and `README.md` now state the flat-array member rule and po
 
 Installed runtime: `78eb39e6a84faf538aeb03dc46940b317f0caac2` (tree `bb57704d941f31e7857bf61036899f64352c7da5`, parent `6926551f1f1a2c688401b7a58048ec6de02e06db`). Subject: "Close retained runtime and scientific interoperability regressions." That commit is `origin/main` and `origin/codex/vi-runtime-closure-4.0`. This documentation section is a child of that commit. It is not inside `78eb39e`.
 
-Host: Windows, R 4.5.2, Python 3.12. R package 0.3.0 was installed from this worktree into `C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-lib`, with dependencies from `vi-dist-lib`. Python 0.1.0 was installed with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-py`. `basis.py` and `visualization_intelligence` imported from that target.
+Host: Windows, R 4.5.2, Python 3.12. R package 0.3.0 was installed from this worktree into `C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-lib`, with dependencies from `vi-dist-lib`. Python 0.1.0 was installed with `pip install --no-deps --target C:/Users/Bizon/AppData/Local/Temp/vi-consistency5-py`. `basis.py` and `plotengine` imported from that target.
 
 Installed tests, all passing on that pair of libraries:
 
@@ -181,7 +181,7 @@ The contract table has 14 verified-closed rows, 8 deliberately-unsupported rows,
 
 ReportIntelligence was imported from `C:/Users/Bizon/Documents/GitHub/ReportIntelligence-architecture/python`, commit `01cca6cd1d68fccd6d47f5c3654b1247edb3b134` (tree `56253dff2fec4f7a3e3b96661ab98b9b2df05fcc`). That commit is `origin/main`. The local branch is `grok/report-product` at the same commit. This lane did not modify it. `assert_data_only` is `reportintelligence.trust.assert_data_only`. `chart_points` is `reportintelligence.spec.chart_points`. `read_chart` and `chart_from_visualization` are `reportintelligence.vi_ingest`. HTML was not rendered. Office files were not written.
 
-The seven charts use the same shapes as the earlier witness: one revenue bar, two bar series, a bar plus a line layer, one line, `Forest` with `reference=1.0`, `Surface3D`, and `Sankey`. VisualizationIntelligence is the installed 0.1.0 from `78eb39e`.
+The seven charts use the same shapes as the earlier witness: one revenue bar, two bar series, a bar plus a line layer, one line, `Forest` with `reference=1.0`, `Surface3D`, and `Sankey`. PlotEngine is the installed 0.1.0 from `78eb39e`.
 
 | Case | Interactive `assert_data_only` | Interactive `chart_points` | Interactive `read_chart` | Python `data_only_option(chart)` |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 position_spec <- function(x) {
- h<-getFromNamespace(".vi_evolution_hook","VisualizationIntelligence")(x)
- getFromNamespace(".vi_wire_read","VisualizationIntelligence")(x$jsHooks$render[[h]]$data$wire)$spec
+ h<-getFromNamespace(".vi_evolution_hook","PlotEngine")(x)
+ getFromNamespace(".vi_wire_read","PlotEngine")(x$jsHooks$render[[h]]$data$wire)$spec
 }
 position_fixture <- function() {
  d<-data.table::data.table(t=as.numeric(0:3),id="A",x=c(-0,1+2^-52,2,3),y=as.numeric(4:7))
@@ -18,7 +18,7 @@ test_that("replacement frame containers preserve supplied key instead of ordinal
 test_that("missing implicit typed state refuses but an explicit index chooses supplied state",{
  a<-position_fixture();f<-vi_prepare_frames(a$data[t!=2],frame="t",keys="id")
  expect_error(vi_evolution(a$player,f),"VI_UPDATE_POSITION")
- expect_s3_class(vi_evolution(a$player,f,index=1L),"visualizationintelligence")
+ expect_s3_class(vi_evolution(a$player,f,index=1L),"plotengine")
  typed<-data.table::copy(a$data);typed$t<-as.integer(typed$t)
  expect_error(vi_evolution(a$player,vi_prepare_frames(typed,frame="t",keys="id")),"VI_UPDATE_POSITION")
 })

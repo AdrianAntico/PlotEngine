@@ -9,7 +9,7 @@
   if (!is.null(.vi_cfg_env$schema)) {
     return(.vi_cfg_env$schema)
   }
-  path <- system.file("schema", "echarts-option-6.1.0.json", package = "VisualizationIntelligence")
+  path <- system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine")
   if (!nzchar(path)) {
     stop("CONFIG_SCHEMA: the ECharts 6.1.0 option schema is not installed.", call. = FALSE)
   }

@@ -3,7 +3,7 @@
 Start with a prepared envelope from the native data helpers. Constructors retain a copied envelope and revalidate it whenever you inspect, render or save. Scientific packages supply their results; these functions do not fit models or calculate uncertainty.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 p <- vi_prepare_data(
   data.frame(quarter=c("Q1","Q2"),actual=c(80,110),planned=c(90,100),margin=c(.18,.23)),
   metadata=list(source=list(id="supplied-quarterly-results"),units=list(
@@ -31,4 +31,4 @@ Use `vi_network()`/`vi_sankey()` for prepared node/link tables, `vi_treemap()`/`
 
 `vi_series()` and `vi_interval()` are reusable components, not a piping language. `vi_theme()` makes a reusable presentation object; `vi_style()` applies it to the same retained chart. `series_options`/`options` admit distinct native customization without allowing silently remapped data or axes. `vi_chart()` provides direct native ECharts option access when you deliberately need a different mapping or an unwrapped capability.
 
-Inspect `vi_capabilities()` and `vi_capability_catalog()` for implemented subsets, exact source references, limits and the explicit roadmap. Installed working examples: `system.file("examples","capabilities-0.2.0.R",package="VisualizationIntelligence")`. See `catalog/OVERVIEW-0.2.0.md` and `benchmarks/autoplots-maintained-0.2.0.json` for coverage and actual maintained-task comparisons.
+Inspect `vi_capabilities()` and `vi_capability_catalog()` for implemented subsets, exact source references, limits and the explicit roadmap. Installed working examples: `system.file("examples","capabilities-0.2.0.R",package="PlotEngine")`. See `catalog/OVERVIEW-0.2.0.md` and `benchmarks/autoplots-maintained-0.2.0.json` for coverage and actual maintained-task comparisons.

@@ -378,7 +378,7 @@ Python `theme="silence"`. R `theme="silence"` on a short constructor that takes 
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 output = Path(sys.argv[1])
 output.mkdir(parents=True, exist_ok=False)
@@ -432,7 +432,7 @@ print(vi.option_keys("tooltip"))
 ```r
 # Rscript --vanilla themes.R NEW_OUTPUT
 library(data.table)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 output <- commandArgs(TRUE)[[1]]
 if (dir.exists(output)) stop("Choose a new output directory")

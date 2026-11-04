@@ -1,6 +1,6 @@
 # Installed public VI. These tables are supplied fixtures, not estimates.
 # The chart does not fill a skipped day, add a candle, or compute a return.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- if (length(args)) args[[1]] else tempfile("vi-candles-")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)

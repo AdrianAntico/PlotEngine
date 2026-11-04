@@ -77,7 +77,7 @@
   do.call(htmltools::tags$section,c(attrs,list(body)))
  })
  widgets<-lapply(x$panels,function(p)p$widget)
- dependency<-htmltools::htmlDependency("vi-layout","1.0.0",src=c(file=system.file("htmlwidgets/lib/vi-live",package="VisualizationIntelligence")),script="vi-layout.js")
+ dependency<-htmltools::htmlDependency("vi-layout","1.0.0",src=c(file=system.file("htmlwidgets/lib/vi-live",package="PlotEngine")),script="vi-layout.js")
  htmltools::browsable(htmltools::attachDependencies(htmltools::tagList(htmltools::tags$style(htmltools::HTML(css)),
   htmltools::tags$div(class="vi-layout-frame",style=paste0("container-name:",container,";",.vi_composition_style(widgets)),
   htmltools::tags$div(id=key,class="vi-layout-grid",cells))),dependency))

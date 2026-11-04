@@ -3,7 +3,7 @@
 The supported direction is familiar named constructors plus composable layers over one retained representation. This is an engineering selection based on the existing 13-task/91-cell competitive study and working implementations, not a claim that human first-use superiority has been measured. Historical study results and scores remain unchanged.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 d <- data.frame(month=c("Jan","Feb","Mar"), sales=c(12,18,16), rate=c(.2,.3,.25))
 vi_bar(d, "month", "sales", labels=TRUE, legend="bottom")
 vi_area(d, "month", "sales", smooth=TRUE, opacity=.35)
@@ -27,10 +27,10 @@ VI assumes values, estimates and analytical preparation are valid upstream. Only
 
 ## Incremental browser stage (VI-UPDATE-1.0)
 
-The installed browser dependency exposes `window.VisualizationIntelligence`. External JavaScript consumers target an existing VI widget DOM id or element:
+The installed browser dependency exposes `window.PlotEngine`. External JavaScript consumers target an existing VI widget DOM id or element:
 
 ```js
-const VI = window.VisualizationIntelligence;
+const VI = window.PlotEngine;
 const c = VI.getChart('plot-id');
 VI.update('plot-id', {series: [{id:'sales',type:'bar',data:[12,20,17]}]});
 // Explicit native replacement removes absent series; ordinary updates merge.

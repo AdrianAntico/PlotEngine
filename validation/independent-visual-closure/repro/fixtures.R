@@ -1,4 +1,4 @@
-args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(VisualizationIntelligence);library(data.table)
+args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(PlotEngine);library(data.table)
 root<-args[[2]];dir.create(root,recursive=TRUE,showWarnings=FALSE)
 sales <- data.table(month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"), amount=c(42,39,48,55,61,68,74,71,63,58,52,70), plan=c(44,44,50,54,60,66,70,70,64,58,54,66))
 pie <- data.table(name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"), n=c(86,54,41,63,22,14))

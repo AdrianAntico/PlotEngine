@@ -5,7 +5,7 @@ import json,time
 from pathlib import Path
 import polars as pl
 import sys
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True);d=pl.DataFrame({'x':list(range(1,13)),'y':[2,4,7,3,8,5,9,4,8,12,7,10]});chart=vi.Lines(d,'x','y',height=560)
 session=vi.LiveSession(chart,port=8878);(root/'python-live-url.txt').write_text(session.url)
 last=0

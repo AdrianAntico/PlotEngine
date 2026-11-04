@@ -1,5 +1,5 @@
 # Fresh process: reopen a saved histogram, edit the theme, keep the bins.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)
 src <- args[[1]]
 out <- args[[2]]

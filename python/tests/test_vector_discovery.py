@@ -1,7 +1,7 @@
 """Public discovery must expose complete implemented routes of an existing capability."""
 import math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_vectors_are_found_by_public_name_and_existing_family(tmp_path):

@@ -19,7 +19,7 @@ test_that("defaults fill absent paths and user values win", {
     ),
     family = "cartesian"
   )
-  expect_identical(resolved$contract, "visualizationintelligence.config")
+  expect_identical(resolved$contract, "plotengine.config")
   expect_identical(resolved$version, "0.3.0")
   expect_identical(resolved$option$backgroundColor, "#f4f1ea")
   expect_identical(resolved$option$title$text, "Supplied quarters")

@@ -2,7 +2,7 @@
 
 Two installed public capabilities: `vi_vector_field()` and `vi_contour_geometry()`.
 
-Run `Rscript scientific-geometry.R OUTPUT_DIRECTORY` after installing this checkout. The script is installed at `system.file("examples", "scientific-geometry.R", package="VisualizationIntelligence")`. It reads only bundled CSV fixtures, creates native VI charts, renders/saves HTML and RDS, and verifies semantic RDS readback. Open flow.html and joint.html from the output directory; local HTML dependencies are saved beside them.
+Run `Rscript scientific-geometry.R OUTPUT_DIRECTORY` after installing this checkout. The script is installed at `system.file("examples", "scientific-geometry.R", package="PlotEngine")`. It reads only bundled CSV fixtures, creates native VI charts, renders/saves HTML and RDS, and verifies semantic RDS readback. Open flow.html and joint.html from the output directory; local HTML dependencies are saved beside them.
 
 ## Flow field and phase trajectories
 

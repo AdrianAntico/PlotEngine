@@ -1,7 +1,7 @@
 # Rscript surface-views.R [OUTPUT_DIRECTORY]
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-cells<-fread(system.file("examples","surface-views","cells.csv",package="VisualizationIntelligence"))
+cells<-fread(system.file("examples","surface-views","cells.csv",package="PlotEngine"))
 xs<-c(.1,.2,.3,.4,.5);ys<-c(-2,-1,0,1,2)
 make_views<-function(result="density",at_x=.3,at_y=0) {
  selected_result<-result;d<-cells[cells$result==selected_result]

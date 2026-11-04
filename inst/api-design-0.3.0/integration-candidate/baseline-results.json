@@ -1,7 +1,7 @@
 {
   "scope": "Installed selected-API consumer regressions; no release qualification from this script alone",
   "version": "0.3.0",
-  "library": "C:\\Users\\Bizon\\Documents\\AnalyticsWorkstation-evidence\\VisualizationIntelligence-0.3.0-Codex\\frontend-integration-sandbox-1\\R_LIB_6\\VisualizationIntelligence",
+  "library": "C:\\Users\\Bizon\\Documents\\AnalyticsWorkstation-evidence\\PlotEngine-0.3.0-Codex\\frontend-integration-sandbox-1\\R_LIB_6\\PlotEngine",
   "results": {
     "root_numeric": {
       "pass": true,

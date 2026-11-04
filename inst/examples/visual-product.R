@@ -1,6 +1,6 @@
 # Visual product checks from a minimal specification.
 # The series are supplied fixtures. Designs come from vi_design().
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 product_names <- data.frame(
   stage = c(

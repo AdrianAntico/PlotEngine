@@ -7,9 +7,9 @@ Status: **PARTIAL; Product-Ready 8+ is not demonstrated.**
 ## Run the installed workflow
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 source(system.file("examples", "product-completion-5.R",
-                   package = "VisualizationIntelligence"))
+                   package = "PlotEngine"))
 views <- product_completion_5("my-analysis")
 views$report
 ```

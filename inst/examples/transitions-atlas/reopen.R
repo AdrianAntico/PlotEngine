@@ -1,7 +1,7 @@
 # Fresh process: reopen a saved transition board, change its theme, keep the supplied weights.
 # The saved board contains the package's label and tooltip formatters. A later
 # theme change authorizes that existing JavaScript; it does not rebuild the states.
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[[1]]

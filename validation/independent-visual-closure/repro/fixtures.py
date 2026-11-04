@@ -1,6 +1,6 @@
 import sys,json
 from pathlib import Path
-import visualization_intelligence as vi
+import plotengine as vi
 import polars as pl
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True)
 import polars as pl

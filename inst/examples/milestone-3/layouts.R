@@ -1,6 +1,6 @@
 # Installed public APIs; supplied display fixtures only.
 args<-commandArgs(TRUE);out<-args[[1]];dir.create(out,recursive=TRUE,showWarnings=FALSE)
-library(VisualizationIntelligence)
+library(PlotEngine)
 data<-data.table::data.table(id=paste0("u",0:11),x=c(-0,1+2^-52,2:11),
  observed=c(3,4,NA,5,4,7,6,8,7,9,8,10),context=as.numeric((0:11)%%4+2),cohort=rep(c("A","B"),each=6))
 data.table::fwrite(data,file.path(out,"supplied.csv"))

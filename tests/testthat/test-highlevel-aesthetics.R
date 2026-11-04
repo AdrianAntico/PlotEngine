@@ -14,7 +14,7 @@ test_that("aesthetic scales refresh with frames and explicit native settings win
  o<-vi_plot_option(c);expect_equal(o$visualMap[[1]]$max,100);expect_equal(o$visualMap[[2]]$max,200)
  z<-vi_customize(c,label_by=NULL,tooltip_fields=c("z"));expect_null(vi_plot_option(z)$series[[1]]$encode$label);expect_identical(vi_plot_option(z)$series[[1]]$encode$tooltip,list("z"))
  native<-vi_scatter(d,"x","y",color_by="z",native=list(visualMap=list(id="vi-color",min=-50,max=500)))
- expect_equal(VisualizationIntelligence:::.vi_config_components(vi_plot_option(native)$visualMap)[[1]]$max,500)
+ expect_equal(PlotEngine:::.vi_config_components(vi_plot_option(native)$visualMap)[[1]]$max,500)
  expect_error(vi_scatter(d,"x","y",size_by="missing"),"missing")
  expect_error(vi_scatter(d,"x","y",size_by="id"),"numeric")
  expect_error(vi_scatter(d,"x","y",size_by="z",size_range=c(10,2)),"size_range")
@@ -34,7 +34,7 @@ test_that("native scientific chart metadata follows the common widget and update
  metadata<-list(source=list(id="supplied"),values=c(1+2^-52,-0));before<-serialize(metadata,NULL)
  c<-vi_chart(list(series=list(list(type="scatter",data=list(list(1,2))))),metadata=metadata)
  w<-vi_render(c);expect_identical(w$jsHooks$render[[1]]$data$values,metadata$values)
- message<-VisualizationIntelligence:::.vi_chart_message(c,FALSE,TRUE,"auto")
+ message<-PlotEngine:::.vi_chart_message(c,FALSE,TRUE,"auto")
  expect_true(message$metadata_known);expect_identical(message$metadata$source$id,"supplied");expect_identical(serialize(metadata,NULL),before)
 })
 

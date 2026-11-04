@@ -1,6 +1,6 @@
 import math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def _interval(chart):

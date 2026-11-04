@@ -1,6 +1,6 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)
-base <- system.file("examples/spectacular-defaults",package="VisualizationIntelligence")
+base <- system.file("examples/spectacular-defaults",package="PlotEngine")
 out <- if(length(args))args[[1L]] else "spectacular-r-output"
 dir.create(out,showWarnings=FALSE)
 sales <- data.table::fread(file.path(base,"sales.csv"))

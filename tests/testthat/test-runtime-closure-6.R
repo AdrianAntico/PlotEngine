@@ -1,23 +1,23 @@
 test_that("full live payload remains authoritative without duplicate admission", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled()
+ prior<-PlotEngine:::.vi_trust_enabled()
  on.exit(vi_config(trust=prior),add=TRUE);vi_config(trust=TRUE)
  old<-function(x,transport) {
-  option<-VisualizationIntelligence:::.vi_selection_option(vi_plot_option(x),x)
-  payload<-VisualizationIntelligence:::.vi_chart_payload(x,option,transport)
+  option<-PlotEngine:::.vi_selection_option(vi_plot_option(x),x)
+  payload<-PlotEngine:::.vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
   admitted<-vi_chart(option,x$specification$controls)
   option<-admitted$option
-  if(!is.null(payload))option<-VisualizationIntelligence:::vi_attach_payload(option,payload)
-  option<-VisualizationIntelligence:::.vi_selection_dataset(option,selection)
-  option<-VisualizationIntelligence:::.vi_aesthetic_dataset(option,x)
-  list(option=option,controls=VisualizationIntelligence:::vi_controls_for_widget(admitted$controls))
+  if(!is.null(payload))option<-PlotEngine:::vi_attach_payload(option,payload)
+  option<-PlotEngine:::.vi_selection_dataset(option,selection)
+  option<-PlotEngine:::.vi_aesthetic_dataset(option,x)
+  list(option=option,controls=PlotEngine:::vi_controls_for_widget(admitted$controls))
  }
  for(n in 1:3) {
   d<-data.frame(id=c("A","B","C"),x=c("a","b","c"),y=c(-0,1+.Machine$double.eps,n/3))
   c<-vi_selection(Bars(d,"x","y",on_click=htmlwidgets::JS("function(p){return p.value;}")),"id")
   for(t in c("auto","rows","columns")) {
-   now<-VisualizationIntelligence:::.vi_chart_message_payload(c,transport=t)
-   expect_identical(VisualizationIntelligence:::.vi_live_wire(list(widget=now)),VisualizationIntelligence:::.vi_live_wire(list(widget=old(c,t))))
+   now<-PlotEngine:::.vi_chart_message_payload(c,transport=t)
+   expect_identical(PlotEngine:::.vi_live_wire(list(widget=now)),PlotEngine:::.vi_live_wire(list(widget=old(c,t))))
   }
  }
  vi_config(trust=FALSE)
@@ -34,11 +34,11 @@ test_that("full live payload remains authoritative without duplicate admission",
 
 
 test_that("literal registered-theme reuse cannot confer callback admission", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled()
+ prior<-PlotEngine:::.vi_trust_enabled()
  on.exit(vi_config(trust=prior),add=TRUE)
  vi_config(trust=TRUE)
  theme<-list(name="closure6-pure",theme=list(backgroundColor="#123456",textStyle=list(fontSize=12)))
- wire<-function(t)VisualizationIntelligence:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
+ wire<-function(t)PlotEngine:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
  original<-wire(theme);expect_identical(wire(theme),original)
  changed<-theme;changed$theme$textStyle$fontSize<-14
  expect_false(identical(wire(changed),original))
@@ -57,10 +57,10 @@ test_that("literal registered-theme reuse cannot confer callback admission", {
 
 
 test_that("literal theme snapshots are isolated from by-reference attribute edits", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE)
+ prior<-PlotEngine:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE)
  vi_config(trust=FALSE)
  theme<-list(name="closure6-byref",theme=list(tooltip=list(formatter="function(){return 847;}")))
- wire<-function(t)VisualizationIntelligence:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
+ wire<-function(t)PlotEngine:::.vi_live_wire(list(widget=list(controls=list(registerTheme=t))))
  original<-wire(theme)
  data.table::setattr(theme$theme$tooltip$formatter,"class","JS_EVAL")
  expect_error(wire(theme),"VI_CALLBACK")

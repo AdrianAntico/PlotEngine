@@ -18,7 +18,7 @@ vi_render(chart, payload = NULL, width = NULL, height = NULL, elementId = NULL)
 \item{elementId}{Optional DOM id.}
 }
 \value{
-An htmlwidget of type \code{visualizationintelligence}.
+An htmlwidget of type \code{plotengine}.
   \code{widget$x$option} is the ECharts option. \code{widget$x$controls}
   holds renderer, theme, handlers, group, connect, update, replaceMerge,
   and registerSeries.

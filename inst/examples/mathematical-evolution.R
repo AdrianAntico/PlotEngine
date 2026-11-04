@@ -4,7 +4,7 @@
 # During a glide, native model/callback coordinates may be transient paint,
 # so that mode is not qualified for supplied-value readback. Ordinary charts snap.
 # The frame option remains the supplied coordinates.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 
 registry <- data.table(

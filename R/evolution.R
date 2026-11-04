@@ -171,7 +171,7 @@
 # registry states remain supplied states, not estimated observations.
 vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,playback_group=NULL,transport="auto",width=NULL,height=NULL,elementId=NULL,navigation="auto",frame_order="time",time=NULL,keys=NULL,scenario=NULL,frame_registry=NULL,metadata=list(),guide=NULL,holding=NULL,emphasize=c("none","change")) {
  provided<-names(match.call())
- if(inherits(chart,c("visualizationintelligence","vi_board","vi_tabs","vi_sections","vi_chart_layout")))
+ if(inherits(chart,c("plotengine","vi_board","vi_tabs","vi_sections","vi_chart_layout")))
   return(.vi_evolution_edit(chart,frames,provided,mget(names(formals(vi_evolution)),envir=environment(),inherits=FALSE)))
  frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,provided)
  attr(frames,"vi_guide")<-guide
@@ -192,8 +192,8 @@ vi_evolution <- function(chart,frames=NULL,index=1L,labels=NULL,interval=1000,lo
  if(is.numeric(height)&&length(height)==1L&&is.finite(height)&&height>0)widget$sizingPolicy$defaultHeight<-height
  spec<-.vi_evolution_spec(chart,frames,index,labels,interval,loop,autoplay,show_controls,playback_group,transport,initial_widget=widget,initial_option=option,navigation=navigation,frame_order=frame_order,initial_chart=first)
  if(!is.null(attr(frames,"vi_change"))) widget$x$option<-.vi_option_add_series(widget$x$option,.vi_change_series(first,attr(frames,"vi_change")[[index]],widget$x$option))
- wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",op="frames",spec=spec))
- widget<-htmlwidgets::onRender(widget,"function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}",data=list(wire=wire))
+ wire<-.vi_live_wire(list(contract="plotengine.update",version="1.0.0",op="frames",spec=spec))
+ widget<-htmlwidgets::onRender(widget,"function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}",data=list(wire=wire))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_uniform_shape")<-all(vapply(spec$frames,function(m)is.null(m$widget)||identical(.vi_style_shape(m$widget$option),.vi_style_shape(widget$x$option)),logical(1)))
  attr(widget$jsHooks$render[[length(widget$jsHooks$render)]],"vi_frame_presentation")<-lapply(spec$frames,function(m)attr(m$widget,"vi_presentation_native"))
  settings<-mget(c("index","labels","interval","loop","autoplay","show_controls","playback_group","transport","width","height","elementId","navigation","frame_order","guide","holding","emphasize"),envir=environment(),inherits=FALSE)

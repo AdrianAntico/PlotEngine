@@ -1,7 +1,7 @@
 {
   "assessment": "WORKING_NATIVE_PYTHON_PACKAGE; CROSS_LANGUAGE_PARITY_PARTIAL",
   "source_sha": "ea7cc542b62aea8edf30d6cf88c8c54a1a6369c9",
-  "python_distribution": "visualization-intelligence",
+  "python_distribution": "plotengine",
   "version": "0.1.0",
   "r_reference_source": "9081d39914ee267eff9cb892abac4728f31c699b",
   "shared_renderer_source": "35feb8c49a7c6929cd44b8356c7673f4a0431c5c",

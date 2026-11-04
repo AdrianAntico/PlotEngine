@@ -1,6 +1,6 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]]
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 bins<-data.table(lower=0:4,upper=1:5,count=c(4,12,18,9,3))
 nodes<-data.table(id=c('root','a','b','c'),parent=c(NA,'root','root','root'),value=c(100,45,32,23),label=c('Portfolio','North','Central','South'))
 network<-data.table(id=c('a','b','c','d'),label=c('Intake','Review','Decision','Archive'),x=c(0,1,2,1),y=c(0,1,0,-1))

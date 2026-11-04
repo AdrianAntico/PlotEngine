@@ -72,7 +72,7 @@ test_that("designs apply through display lifecycle and actual registered themes"
  gradient<-vi_plot_option(vi_design_apply(Bars(d,"x","y"),vi_design(fill="gradient",colors="#0077bb")))
  expect_equal(gradient$color[[1]]$type,"linear")
  untrusted<-new.env(parent=emptyenv())
- VisualizationIntelligence:::.vi_with_session(untrusted,{
+ PlotEngine:::.vi_with_session(untrusted,{
   expect_error(vi_spec_render(vi_spec("native",native=list(tooltip=list(formatter=list(javascript="function(p){return p.value;}"))))),"SPEC_CALLBACK")
   expect_error(vi_spec_render(vi_spec("native",native=list(tooltip=list(formatter=list(javascript="function(p){return p.value;}",trust="host"))))),"SPEC_CALLBACK")
   expect_error(vi_spec_render(vi_spec("Bars","d",list(XVar="x",YVar="y"),args=list(on_click="function(p){return p.value;}")),list(d=d)),"SPEC_CALLBACK")

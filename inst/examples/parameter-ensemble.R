@@ -1,7 +1,7 @@
 # Rscript parameter-ensemble.R OUTPUT_DIRECTORY
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures<-system.file("examples","parameter-ensemble",package="VisualizationIntelligence")
+fixtures<-system.file("examples","parameter-ensemble",package="PlotEngine")
 draws<-fread(file.path(fixtures,"draws.csv"));domains<-fread(file.path(fixtures,"domains.csv"))
 variables<-domains$variable;cohorts<-unique(draws$cohort);palette<-c("#2563eb","#d97706")
 make_views<-function(cohort="All",x="rate",y="loss") {

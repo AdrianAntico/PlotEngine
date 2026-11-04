@@ -3,7 +3,7 @@
 Use `vi_discover()` for a compact start guide, or give a specific analytical intent. Familiar constructors accept tables and variables directly. The same `vi_customize()` and `vi_design_apply()` calls work on retained charts, native scientific views, bound players, boards, tabs, sections, and supported Shiny proxies.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d <- data.table(region=c("North","South"), orders=c(42,68), rate=c(.12,.23))
 chart <- Bars(d,"region","orders",
@@ -53,6 +53,6 @@ RDS saves an editable authored R visualization, including its supplied data, fra
 
 ## Runnable installed workflows
 
-Run `Rscript <installed-package>/examples/product-experience-3.R NEW_DIRECTORY` in a clean session for mixed comparisons, linked scenarios, automatic nested feedback diagrams, dense labels, scientific surface playback, tabs/sections, editable reopening and spec/design readback. Run `shiny::runApp(system.file("examples","product-experience-3-live-app.R",package="VisualizationIntelligence"))` for actual coordinated scenario navigation, collection-wide restyling, callback replacement and refusal recovery.
+Run `Rscript <installed-package>/examples/product-experience-3.R NEW_DIRECTORY` in a clean session for mixed comparisons, linked scenarios, automatic nested feedback diagrams, dense labels, scientific surface playback, tabs/sections, editable reopening and spec/design readback. Run `shiny::runApp(system.file("examples","product-experience-3-live-app.R",package="PlotEngine"))` for actual coordinated scenario navigation, collection-wide restyling, callback replacement and refusal recovery.
 
 Native overlap avoidance is family-dependent; it is not a promise of collision-free arbitrary diagrams or 3D labels. Rebuilding large preloaded collections still serializes their supplied frames. RDS is an R-native editable format; portable external-data specification JSON remains separate. General accessibility, production concurrency and sustained GPU/heap qualification remain open. No scientific estimates or intermediate analytical states are calculated by VI.

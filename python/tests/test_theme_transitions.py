@@ -1,6 +1,6 @@
 import copy,math
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def data():return pl.DataFrame({'x':[1.,2.],'y':[-0.,1.0000000000000002]})
 

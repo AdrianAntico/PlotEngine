@@ -5,9 +5,9 @@ This increment improves the existing catalog and shared specification workflow. 
 ## Discover, bind, render and modify
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-root <- system.file("ar4", package="VisualizationIntelligence", mustWork=TRUE)
+root <- system.file("ar4", package="PlotEngine", mustWork=TRUE)
 tables <- readRDS(file.path(root,"inputs","network.rds"))
 hits <- vi_discover("returned network diffusion summaries", compact=TRUE,
                    executable=TRUE, data_refs=names(tables))
@@ -29,7 +29,7 @@ Run the installed portable demonstration with a new output directory:
 
 ```r
 example <- system.file("examples","agent-reliability.R",
-                       package="VisualizationIntelligence",mustWork=TRUE)
+                       package="PlotEngine",mustWork=TRUE)
 system2(file.path(R.home("bin"),"Rscript"),
         c(shQuote(example),shQuote("network-review")))
 ```

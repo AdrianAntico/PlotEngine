@@ -3,8 +3,8 @@
 Run from an installed package:
 
 ```r
-source(system.file("examples", "uncertainty-fan.R", package="VisualizationIntelligence"))
-shiny::runApp(system.file("examples", "uncertainty-fan-app.R", package="VisualizationIntelligence"))
+source(system.file("examples", "uncertainty-fan.R", package="PlotEngine"))
+shiny::runApp(system.file("examples", "uncertainty-fan-app.R", package="PlotEngine"))
 ```
 
 The literal CSV fixtures describe two supplied simulated scenarios at irregular times. `vi_interval_fan()` draws explicitly named 90% and 50% predictive intervals; it does not estimate quantiles, normalize uncertainty or infer nesting. Supplied trajectories remain a separate coordinated ordinary line chart. The app switches scenario and displayed interval subset through the existing update bridge, retaining chart instances and source metadata.

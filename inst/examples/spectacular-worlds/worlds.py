@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def build(source):
     phase=pl.read_csv(source/'phase.csv',schema_overrides={'frequency':pl.String})

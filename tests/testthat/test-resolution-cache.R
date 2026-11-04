@@ -134,7 +134,7 @@ test_that("a repeated constructor reuses the option without sharing the data tab
 })
 
 test_that("one-branch edits match a full schema resolve", {
-  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   dt <- readings(30L)
   chart <- Candles(dt, "day", zoom = TRUE)
   full <- function(expr) {
@@ -162,7 +162,7 @@ test_that("one-branch edits match a full schema resolve", {
 })
 
 test_that("repeated line, bar, and point charts reuse the option without sharing rows", {
-  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   line_dt <- data.table::data.table(x = 1:8, y = seq(1, 3, length.out = 8))
   bar_dt <- data.table::data.table(x = sprintf("c%02d", 1:6), y = 1:6)
   point_dt <- data.table::data.table(x = 1:8, y = seq(2, 5, length.out = 8))
@@ -192,7 +192,7 @@ test_that("repeated line, bar, and point charts reuse the option without sharing
 })
 
 test_that("a repeated forest reuses the option and does not share that option", {
-  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   dt <- data.table::data.table(
     label = sprintf("e%02d", 1:4),
     estimate = c(1, 2, 3, 4),
@@ -215,7 +215,7 @@ test_that("a repeated forest reuses the option and does not share that option", 
 })
 
 test_that("several distinct charts stay cached together", {
-  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   env$design_slot <- NULL
   env$design_slots <- NULL
   env$force_resolve <- NULL

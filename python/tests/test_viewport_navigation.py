@@ -1,6 +1,6 @@
 import copy
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def supplied(n=120):return pl.DataFrame({'x':list(range(n)),'y':[float(i%17)for i in range(n)],'other':[float(i%13)for i in range(n)]})
 

@@ -1,4 +1,4 @@
-args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(VisualizationIntelligence);library(data.table)
+args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));library(PlotEngine);library(data.table)
 out<-'.qualification/v2/browser/r';dir.create(out,recursive=TRUE,showWarnings=FALSE)
 d<-data.table(id=1:12,x=1:12,temperature=c(12,14,16,13,15,18,17,20,18,16,15,19),volume=c(1200,1400,1300,1700,1800,2100,1900,1600,2200,2400,1900,2500))
 for(theme in c('nocturne','journal','blueprint'))for(mark in c('line','bar','area')) {

@@ -1,7 +1,7 @@
 # Inquiry architecture from ScopingIntelligence 0.2.1 gold graphs.
 # Layered positions are the scene layout of the returned edges.
 # Status, relations, feasibility, cost rank, and the scope terminal are package outputs.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(ScopingIntelligence)
 library(data.table)
 

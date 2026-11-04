@@ -3,7 +3,7 @@
 Supply data and variable names directly:
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 d <- data.frame(period=c("Q1","Q2","Q3"), sales=c(12,18,16), rate=c(.2,.3,.25))
 vi_bar(d,"period","sales",x_label="Quarter",y_label="Sales",labels=TRUE)
 vi_area(d,"period","sales",smooth=TRUE,opacity=.35,legend="bottom")
@@ -34,7 +34,7 @@ The reproduced singleton keyed-column defect is repaired by the smallest generat
 
 This is a practical engineering increment. Historical comparison scores and all previous failed trials remain intact; no new competitive evaluation campaign or8+ score is declared. Focused/installed tests, exact-source browser checks and a small staged build/wire benchmark are published with the implementation receipt. Human usability, production performance, broader grouped/composition convenience and independent owner acceptance remain explicit Product-Ready8+ gaps.
 
-[VI-UPDATE-1.0, issue13](https://github.com/AdrianAntico/VisualizationIntelligence/issues/13) remains a permanent scheduled requirement. These R specification/transport improvements are not a new live-browser Update API and do not qualify incremental updates. Plot Studio is unchanged and must not implement missing VI renderer capabilities.
+[VI-UPDATE-1.0, issue13](https://github.com/AdrianAntico/PlotEngine/issues/13) remains a permanent scheduled requirement. These R specification/transport improvements are not a new live-browser Update API and do not qualify incremental updates. Plot Studio is unchanged and must not implement missing VI renderer capabilities.
 
 ## Exact installed result
 

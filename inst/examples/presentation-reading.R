@@ -6,9 +6,9 @@
 # digits in the tooltip. Each design is applied to its own chart. An explicit
 # chart palette is not set on those panels, so the registered design colors
 # are the ones that paint.
-library(VisualizationIntelligence)
+library(PlotEngine)
 
-structural_path <- system.file("examples", "structural-decomposition.R", package = "VisualizationIntelligence")
+structural_path <- system.file("examples", "structural-decomposition.R", package = "PlotEngine")
 structural_env <- new.env(parent = globalenv())
 sys.source(structural_path, structural_env)
 

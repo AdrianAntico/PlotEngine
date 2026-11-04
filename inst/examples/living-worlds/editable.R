@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 out<-commandArgs(TRUE)[1];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 d<-data.frame(t=rep(c(0,2,7),each=2),id=rep(c("A","B"),3),x=rep(c(-0,1.0000000000000002),3),y=1:6)
 p<-vi_evolution(Points(d[1:2,],"x","y",native=list(animation=FALSE)),d,time="t",keys="id",interval=700)

@@ -1,6 +1,6 @@
 # Configuration basis 1.0.0
 
-Atomic configuration rules for VisualizationIntelligence. R reads these tables with data.table. Python reads the same files with Polars. Regenerate them with `tools/build_config_basis.py` from `inst/schema/echarts-option-6.1.0.json`. Do not hand-edit the generated rows.
+Atomic configuration rules for PlotEngine. R reads these tables with data.table. Python reads the same files with Polars. Regenerate them with `tools/build_config_basis.py` from `inst/schema/echarts-option-6.1.0.json`. Do not hand-edit the generated rows.
 
 Each chart family has its own `parameters.csv`. `common/parameters.csv` holds the ECharts option surface. `vi/parameters.csv` holds shared high-level arguments. A parameter that applies to more than one family is listed once and linked from `applicability.csv`.
 

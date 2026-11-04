@@ -2,7 +2,7 @@
 
 source_example <- function(file) {
   env <- new.env(parent = globalenv())
-  sys.source(system.file("examples", file, package="VisualizationIntelligence", mustWork=TRUE), env)
+  sys.source(system.file("examples", file, package="PlotEngine", mustWork=TRUE), env)
   env
 }
 
@@ -87,8 +87,8 @@ testthat::test_that("ode and eigen outputs are the plotted mathematical states",
 })
 
 testthat::test_that("a glide can name the supplied rows while the paint is visual", {
-  widget_path <- file.path("..", "..", "inst", "htmlwidgets", "visualizationintelligence.js")
-  if (!file.exists(widget_path)) widget_path <- system.file("htmlwidgets", "visualizationintelligence.js", package = "VisualizationIntelligence", mustWork = TRUE)
+  widget_path <- file.path("..", "..", "inst", "htmlwidgets", "plotengine.js")
+  if (!file.exists(widget_path)) widget_path <- system.file("htmlwidgets", "plotengine.js", package = "PlotEngine", mustWork = TRUE)
   widget <- paste(readLines(
     widget_path,
     warn = FALSE

@@ -2,7 +2,7 @@
 import sys,json,math
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 names=['North temperature','Coastal pressure','Archive flow','Response time','Sensor amplitude','Annual volume','East humidity','West voltage','Sample duration','Process energy']
 source={n:[round(20+8*math.sin(i*.17+j*.8)+6*math.cos(i*.07+j),6)*(100000 if j==5 else .0001 if j==4 else 1) for i in range(640)] for j,n in enumerate(names)}

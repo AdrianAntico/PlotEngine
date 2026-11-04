@@ -1,6 +1,6 @@
 # ODE trajectories, eigenpairs, and step sensitivity from MathematicalIntelligence 0.3.0.
 # The derivative and the matrix are inputs. The plotted states and eigenvalues are returned.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(MathematicalIntelligence)
 library(data.table)
 

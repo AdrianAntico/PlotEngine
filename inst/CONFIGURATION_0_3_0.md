@@ -5,7 +5,7 @@ prepare data, or change the renderer. Codex chart constructors stay as they are.
 Call `vi_resolve_config()` and pass `result$option` to `vi_chart()` or `vi_render()`.
 
 The payload contract remains `0.1.1`. This document is configuration contract
-`visualizationintelligence.config` version `0.3.0`.
+`plotengine.config` version `0.3.0`.
 
 ## Precedence
 
@@ -118,4 +118,4 @@ resolved$report$conflicts
 resolved$report$invalid
 ```
 
-Installed examples: `system.file("examples", "configuration-0.3.0.R", package = "VisualizationIntelligence")`.
+Installed examples: `system.file("examples", "configuration-0.3.0.R", package = "PlotEngine")`.

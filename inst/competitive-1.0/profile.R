@@ -1,7 +1,7 @@
 args<-commandArgs(TRUE);root<-args[1];out<-args[2]
-.libPaths(c("C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex/check-317515b/VisualizationIntelligence.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
+.libPaths(c("C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-0.3.0-Codex/check-317515b/PlotEngine.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
 extra_libraries<-Sys.getenv(c("VI_BACKEND_LIBRARY","VI_COMPETITOR_CURRENT_LIBRARY","VI_COMPETITOR_LIBRARY","VI_DEPENDENCY_LIBRARY"));.libPaths(c(extra_libraries[nzchar(extra_libraries)],.libPaths()))
-library(VisualizationIntelligence);source(file.path(root,"candidates.R"));a<-vi_api_candidates();d<-data.table::data.table(x=1:3,a=c(2,4,6));meta<-list(units=list(list(ref=vi_ref("a"),unit="count")))
+library(PlotEngine);source(file.path(root,"candidates.R"));a<-vi_api_candidates();d<-data.table::data.table(x=1:3,a=c(2,4,6));meta<-list(units=list(list(ref=vi_ref("a"),unit="count")))
 a$named$Bar(d,"x","a",metadata=meta)
 Rprof(file.path(out,"CONSTRUCTION_RPROF.txt"),interval=.001)
 for(i in 1:12)a$named$Bar(d,"x","a",metadata=meta)

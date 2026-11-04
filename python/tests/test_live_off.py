@@ -4,7 +4,7 @@ import time
 import weakref
 
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 from test_live_events import post
 
 

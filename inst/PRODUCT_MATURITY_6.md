@@ -12,14 +12,14 @@ Dots' supplied scientific and identity structures remain authoritative.
 ## Run the installed product
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 source(system.file("examples", "product-maturity-6.R",
-                   package = "VisualizationIntelligence"))
+                   package = "PlotEngine"))
 views <- product_maturity_6("my-analysis") # Fresh destination.
 views$layout
 # Actual public R/Shiny delayed-mount, batch, update and removal example:
 shiny::runApp(system.file("examples", "product-maturity-6-live-app.R",
-                         package = "VisualizationIntelligence"))
+                         package = "PlotEngine"))
 ```
 
 The workflow creates mixed charts, irregular supplied-time playback, scientific

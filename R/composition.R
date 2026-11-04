@@ -166,7 +166,7 @@
 #' resize, and each chart uses its own client size. \code{link} follows
 #' \code{vi_board()}: the caller's chart is unchanged.
 #'
-#' @param charts A nonempty list of existing vi_board/vi_sections displays, visualizationintelligence widgets,
+#' @param charts A nonempty list of existing vi_board/vi_sections displays, plotengine widgets,
 #'   \code{vi_chart} values, \code{vi_visualization} values, or named
 #'   ECharts option lists.
 #' @param titles Tab labels. \code{NULL} uses the list names, or
@@ -195,7 +195,7 @@ vi_tabs <- function(charts, titles = NULL, selected = 1L, height = "400px",
   }
   structure(
     list(
-      contract = "visualizationintelligence.tabs",
+      contract = "plotengine.tabs",
       version = "0.3.0",
       widgets = widgets,
       titles = titles,
@@ -364,7 +364,7 @@ vi_sections <- function(sections, titles = NULL, columns = NULL, height = "400px
   })
   structure(
     list(
-      contract = "visualizationintelligence.sections",
+      contract = "plotengine.sections",
       version = "0.3.0",
       boards = boards,
       titles = titles,

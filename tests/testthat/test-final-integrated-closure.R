@@ -1,17 +1,17 @@
 test_that("presentation literal reuse matches ordinary wire and never reuses data or admission", {
- prior<-VisualizationIntelligence:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE)
+ prior<-PlotEngine:::.vi_trust_enabled();on.exit(vi_config(trust=prior),add=TRUE)
  vi_config(trust=TRUE)
  ordinary<-function(x){
   publish<-function(v){
-   if(inherits(v,"JS_EVAL"))return(VisualizationIntelligence:::.vi_publish_javascript(VisualizationIntelligence:::.vi_authorize_handler(v)))
+   if(inherits(v,"JS_EVAL"))return(PlotEngine:::.vi_publish_javascript(PlotEngine:::.vi_authorize_handler(v)))
    if(is.list(v)&&!is.data.frame(v)&&!inherits(v,"POSIXlt")){out<-lapply(v,publish);mostattributes(out)<-attributes(v);return(out)}
-   VisualizationIntelligence:::vi_reject_nonfinite(v);v
+   PlotEngine:::vi_reject_nonfinite(v);v
   }
   x<-publish(x);evals<-htmlwidgets::JSEvals(x);attr(x,"TOJSON_ARGS")<-vi_json_args()
   as.character(htmlwidgets:::toJSON(list(x=x,evals=evals)))
  }
  x<-list(widget=list(option=list(title=list(text="Supplied"),grid=list(left=44),xAxis=list(axisLabel=list(formatter="{value} units")),dataset=list(source=list(x=c(-0,1.0000000000000002))))))
- wire<-VisualizationIntelligence:::.vi_live_wire
+ wire<-PlotEngine:::.vi_live_wire
  expect_identical(wire(x),ordinary(x));expect_identical(wire(x),ordinary(x))
  changed<-x;changed$widget$option$dataset$source$x<-c(4,5)
  expect_identical(wire(changed),ordinary(changed));expect_false(identical(wire(changed),wire(x)))

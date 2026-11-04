@@ -1,4 +1,4 @@
 library(testthat)
-library(VisualizationIntelligence)
+library(PlotEngine)
 
-test_check("VisualizationIntelligence")
+test_check("PlotEngine")

@@ -21,7 +21,7 @@ test_that("world guide maps prepared state text and invalid roles refuse",{
 
 test_that("guided shared-presentation caching equals uncached supplied options",{
  d<-guide_fixture();f<-vi_prepare_frames(d,"t","id");attr(f,"vi_guide")<-list(text="text",xlim=c("lo","hi"))
- chart<-vi_scatter(d,"x","y");build<-VisualizationIntelligence:::.vi_evolution_spec
+ chart<-vi_scatter(d,"x","y");build<-PlotEngine:::.vi_evolution_spec
  args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
  a<-do.call(build,c(args,list(reuse=TRUE)));b<-do.call(build,c(args,list(reuse=FALSE)))
  expect_identical(a$frames,b$frames);expect_equal(a$compilation,"shared-presentation")
@@ -39,7 +39,7 @@ test_that("supplied point annotations rewind, save and retain native notes",{
  p<-tempfile(fileext=".rds");vi_save(v,p);o<-vi_open(p)
  expect_equal(points(vi_evolution(o,index=1)),points(w),tolerance=0)
  f<-vi_prepare_frames(d,"t","id");attr(f,"vi_guide")<-list(point=c("x","y","note"))
- build<-VisualizationIntelligence:::.vi_evolution_spec;args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
+ build<-PlotEngine:::.vi_evolution_spec;args<-list(chart,f,1L,NULL,1000,FALSE,FALSE,TRUE,NULL,"columns")
  expect_identical(do.call(build,c(args,list(reuse=TRUE)))$frames,do.call(build,c(args,list(reuse=FALSE)))$frames)
 })
 test_that("missing point cue leaves scientific observations unchanged",{
@@ -79,7 +79,7 @@ test_that("guided captions fit each panel and retain explicit native measures",{
  expect_null(w$x$option$title$subtextStyle$width)
  expect_true(all(vapply(w$x$option$media,function(m)is.null(m$option$title$subtextStyle$width),logical(1))))
  p<-tempfile(fileext=".rds");vi_save(vi_evolution(w,index=2L),p);o<-vi_open(p)
- expect_identical(attr(o$x,"TOJSON_ARGS"),VisualizationIntelligence:::vi_json_args())
+ expect_identical(attr(o$x,"TOJSON_ARGS"),PlotEngine:::vi_json_args())
  expect_equal(o$x$option,vi_evolution(w,index=2L)$x$option,tolerance=0)
  expect_equal(vi_evolution(o,index=1L)$x$option$title$subtext,w$x$option$title$subtext)
  measured<-vi_evolution(vi_customize(base,native=list(title=list(subtextStyle=list(width=180)))),d,time="t",keys="id",guide=list(text="text"))

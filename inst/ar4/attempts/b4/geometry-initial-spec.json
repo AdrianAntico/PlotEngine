@@ -1,5 +1,5 @@
 {
-  "contract": "visualizationintelligence.spec",
+  "contract": "plotengine.spec",
   "version": "1.0",
   "family": "board",
   "data": null,
@@ -12,7 +12,7 @@
   "native": [],
   "children": [
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_points_3d",
       "data": "points",
@@ -40,7 +40,7 @@
       "design": "scientific"
     },
     {
-      "contract": "visualizationintelligence.spec",
+      "contract": "plotengine.spec",
       "version": "1.0",
       "family": "vi_scatter",
       "data": "points",

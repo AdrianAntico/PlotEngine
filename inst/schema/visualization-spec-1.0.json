@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://visualizationintelligence.org/schema/spec-1.0",
-  "title": "VisualizationIntelligence specification 1.0",
+  "$id": "https://plotengine.org/schema/spec-1.0",
+  "title": "PlotEngine specification 1.0",
   "type": "object",
   "required": [
     "contract",
@@ -11,7 +11,7 @@
   "additionalProperties": false,
   "properties": {
     "contract": {
-      "const": "visualizationintelligence.spec"
+      "const": "plotengine.spec"
     },
     "version": {
       "const": "1.0"

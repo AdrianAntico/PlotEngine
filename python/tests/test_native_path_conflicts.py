@@ -1,5 +1,5 @@
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 @pytest.mark.parametrize("fields",[
  {"xAxis.min":0,"xAxis[0].max":2},

@@ -3,7 +3,7 @@
 Discover from declared intent, supplied roles and representation, then use the existing shared specification. No column-name inference, scientific estimation, second registry or compiler is involved.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 d <- data.table::data.table(term=c("A","B"), effect=c(.8,1.3), lower=c(.6,1.1), upper=c(1,1.6))
 card <- vi_discover("compare supplied effect intervals", limit=1,
   roles=c("label","estimate","lower","upper"), input_kind="table",
@@ -23,7 +23,7 @@ vi_spec_render(changed, data=list(effects=d))
 Run `Rscript` on the installed `examples/agent-usability.R` with a new output directory, using the library containing this package. Locate it with:
 
 ```r
-system.file("examples", "agent-usability.R", package="VisualizationIntelligence", mustWork=TRUE)
+system.file("examples", "agent-usability.R", package="PlotEngine", mustWork=TRUE)
 ```
 
 The script writes four portable exports, specifications, inspection results, byte measurements and an RDS readback fixture:

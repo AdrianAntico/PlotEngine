@@ -1,18 +1,18 @@
 test_that("derived live fragments equal the complete authoritative serializer", {
  old_wire <- function(x) {
-  x <- VisualizationIntelligence:::.vi_publish_javascript(VisualizationIntelligence:::.vi_admit_javascript(x))
-  VisualizationIntelligence:::vi_reject_nonfinite(x)
-  attr(x,"TOJSON_ARGS") <- VisualizationIntelligence:::vi_json_args()
+  x <- PlotEngine:::.vi_publish_javascript(PlotEngine:::.vi_admit_javascript(x))
+  PlotEngine:::vi_reject_nonfinite(x)
+  attr(x,"TOJSON_ARGS") <- PlotEngine:::vi_json_args()
   as.character(htmlwidgets:::toJSON(list(x=x,evals=htmlwidgets::JSEvals(x))))
  }
- prior <- VisualizationIntelligence:::.vi_trust_enabled()
+ prior <- PlotEngine:::.vi_trust_enabled()
  on.exit(vi_config(trust=prior),add=TRUE); vi_config(trust=TRUE)
  for(i in 1:5) {
   d <- data.frame(id=c("A","B","C"),x=c("a","b","c"),y=c(-0,1+.Machine$double.eps,i/3))
   chart <- vi_selection(Bars(d,"x","y",title=paste("revision",i),on_click=htmlwidgets::JS("function(p){return p.name;}")),"id")
   for(transport in c("auto","rows","columns")) {
-   x <- VisualizationIntelligence:::.vi_chart_message(chart,FALSE,TRUE,transport)
-   expect_identical(VisualizationIntelligence:::.vi_live_wire(x),old_wire(x))
+   x <- PlotEngine:::.vi_chart_message(chart,FALSE,TRUE,transport)
+   expect_identical(PlotEngine:::.vi_live_wire(x),old_wire(x))
   }
  }
  # Arbitrary native subtrees, literal escapes, arrays, callbacks, typed leaves,
@@ -24,12 +24,12 @@ test_that("derived live fragments equal the complete authoritative serializer", 
    tooltip=list(formatter=htmlwidgets::JS("function(p){return p.name;}"))),
    controls=list(on=list(click=htmlwidgets::JS("function(p){return p.value;}")))),
    metadata=list(t=as.POSIXct("2026-03-08 06:00:00",tz="UTC"),date=as.Date("2026-03-08"),f=factor(c("b","a"))))
-  expect_identical(VisualizationIntelligence:::.vi_live_wire(x),old_wire(x))
+  expect_identical(PlotEngine:::.vi_live_wire(x),old_wire(x))
  }
  vi_config(trust=FALSE)
- expect_error(VisualizationIntelligence:::.vi_live_wire(list(widget=list(option=list(tooltip=list(formatter=htmlwidgets::JS("function(){return 4;}")))))),"VI_CALLBACK")
+ expect_error(PlotEngine:::.vi_live_wire(list(widget=list(option=list(tooltip=list(formatter=htmlwidgets::JS("function(){return 4;}")))))),"VI_CALLBACK")
  bad <- list(widget=list(option=list(series=list(list(data=c(1,Inf))))))
- expect_error(VisualizationIntelligence:::.vi_live_wire(bad),"cannot be JSON")
+ expect_error(PlotEngine:::.vi_live_wire(bad),"cannot be JSON")
  expect_error(vi_customize(Bars(data.frame(x="a",y=1),"x","y"),padding=c(1,2)),"INVALID_CHART_SPEC")
 })
 

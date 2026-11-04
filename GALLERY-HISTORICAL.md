@@ -1,4 +1,4 @@
-# VisualizationIntelligence gallery
+# PlotEngine gallery
 
 Historical gallery. Not current product guidance. The `vi` and `vi-dark` themes and the family list below describe an earlier page. The current gallery is [GALLERY.md](GALLERY.md). The current first call is [README.md](README.md).
 
@@ -18,9 +18,9 @@ Cartesian 3D is a VI adapter over ECharts-GL 2.1.0, which is vendored beside the
 
 Not demonstrated: geographic maps (no GeoJSON is registered), globe, bar3D, graphGL, and volume rendering. Pictorial bar, theme river, and the Apache data-transform example pages are also absent. Do not read this gallery as a copy of every page at https://echarts.apache.org/examples/en/.
 
-# VisualizationIntelligence
+# PlotEngine
 
-VisualizationIntelligence 0.3.0 draws [Apache ECharts](https://echarts.apache.org/) 6.1.0 charts from R. Pass a `data.table`, or a native ECharts option, and the installed htmlwidget renders it. The figures on this page are screenshots and one animation of that widget.
+PlotEngine 0.3.0 draws [Apache ECharts](https://echarts.apache.org/) 6.1.0 charts from R. Pass a `data.table`, or a native ECharts option, and the installed htmlwidget renders it. The figures on this page are screenshots and one animation of that widget.
 
 An omitted theme uses the built-in theme `vi`. `vi_controls(theme = "vi-dark")` selects the matching dark theme. A field you set replaces that default.
 
@@ -130,7 +130,7 @@ field <- data.table::data.table(
   xend = c(0.35, 1.05, 1.70, 2.45, 0.60, 1.20, 1.85, 2.40, 0.55, 1.20, 1.75, 2.40),
   yend = c(0.55, 0.65, 0.55, 0.25, 1.25, 1.25, 0.85, 0.65, 1.75, 1.45, 1.40, 1.65)
 )
-flow <- VisualizationIntelligence::vi_vector_field(
+flow <- PlotEngine::vi_vector_field(
   field, "x", "y", "xend", "yend", id = "id",
   title = "Supplied flow field and phase trajectories",
   x_label = "State x (m)", y_label = "State y (m)",
@@ -156,7 +156,7 @@ for (name in names(paths)) {
     data = Map(function(x, y) list(x, y), path$x, path$y)
   )
 }
-VisualizationIntelligence::vi_render(flow, width = 960, height = 540)
+PlotEngine::vi_render(flow, width = 960, height = 540)
 ```
 
 </details>
@@ -181,7 +181,7 @@ contours <- data.table::data.table(
         -0.6, -1.1, -0.8, 0, 0.5, 0.3, -0.6,
         0.8, 0.3, 0.4, 1, 1.6, 1.5, 0.8)
 )
-chart <- VisualizationIntelligence::vi_contour_geometry(
+chart <- PlotEngine::vi_contour_geometry(
   contours, "x", "y", "path", "level",
   title = "Supplied joint uncertainty: disconnected modes",
   x_label = "Parameter alpha", y_label = "Parameter beta",
@@ -193,7 +193,7 @@ chart <- VisualizationIntelligence::vi_contour_geometry(
   )
 )
 chart$option$title$subtext <- "Source: illustrative supplied boundary export; currentness: unknown"
-VisualizationIntelligence::vi_render(chart, width = 960, height = 540)
+PlotEngine::vi_render(chart, width = 960, height = 540)
 ```
 
 </details>
@@ -216,20 +216,20 @@ orders <- data.table::data.table(
 meta <- list(
   source = list(id = "orders"), currentness = "unknown",
   units = list(
-    list(ref = VisualizationIntelligence::vi_ref("revenue"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("visits"), unit = "count")
+    list(ref = PlotEngine::vi_ref("revenue"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("visits"), unit = "count")
   ),
   limitations = "Literal illustrative inputs for the README."
 )
-revenue <- VisualizationIntelligence::vi_create(
+revenue <- PlotEngine::vi_create(
   orders, "month", "revenue", type = "bar", title = "Revenue", metadata = meta
 )
-visits <- VisualizationIntelligence::vi_create(
+visits <- PlotEngine::vi_create(
   orders, "month", "visits", type = "line", title = "Visits", metadata = meta
 )
-VisualizationIntelligence::vi_board_html(VisualizationIntelligence::vi_board(list(
-  VisualizationIntelligence::vi_panel(revenue, height = "420px"),
-  VisualizationIntelligence::vi_panel(visits, height = "420px")
+PlotEngine::vi_board_html(PlotEngine::vi_board(list(
+  PlotEngine::vi_panel(revenue, height = "420px"),
+  PlotEngine::vi_panel(visits, height = "420px")
 ), columns = 2, link = "cafe"))
 ```
 
@@ -264,7 +264,7 @@ populations <- data.table::data.table(
   time = rep(c(0, 1, 2.5, 5), 3),
   value = c(100, 70, 52, 36, 0, 30, 34, 28, 0, 0, 14, 36)
 )
-views <- VisualizationIntelligence::vi_transition_views(
+views <- PlotEngine::vi_transition_views(
   states, transitions, holding, populations,
   focus = "active",
   value_label = "Supplied interval probability",
@@ -278,8 +278,8 @@ views <- VisualizationIntelligence::vi_transition_views(
     meaning = "Supplied probabilities, densities, and counts. Absent pairs stay absent."
   )
 )
-VisualizationIntelligence::vi_board_html(
-  VisualizationIntelligence::vi_board(views, columns = 2)
+PlotEngine::vi_board_html(
+  PlotEngine::vi_board(views, columns = 2)
 )
 ```
 
@@ -297,7 +297,7 @@ Two supplied score vectors. The fill is the series color at low opacity.
 <summary>Copy this example</summary>
 
 ```r
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_chart(list(
+PlotEngine::vi_render(PlotEngine::vi_chart(list(
   title = list(text = "Supplied review scores"),
   legend = list(top = 36),
   radar = list(
@@ -328,7 +328,7 @@ Five numbers per batch. The chart does not compute quartiles from raw rows.
 <summary>Copy this example</summary>
 
 ```r
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_chart(list(
+PlotEngine::vi_render(PlotEngine::vi_chart(list(
   title = list(text = "Supplied batch spreads"),
   grid = list(left = 48, right = 24, top = 72, bottom = 40),
   xAxis = list(type = "category", data = list("North", "Central", "South")),
@@ -355,7 +355,7 @@ One count per supplied day. Days you leave out stay blank.
 
 ```r
 days <- as.Date("2026-01-01") + 0:30
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_chart(list(
+PlotEngine::vi_render(PlotEngine::vi_chart(list(
   title = list(text = "Supplied January counts"),
   visualMap = list(
     min = 0, max = 12, calculable = FALSE, orient = "horizontal",
@@ -385,7 +385,7 @@ The root label sits to the left of the node. Leaf labels sit to the right. The h
 <summary>Copy this example</summary>
 
 ```r
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_chart(list(
+PlotEngine::vi_render(PlotEngine::vi_chart(list(
   title = list(text = "Supplied method tree"),
   series = list(list(
     type = "tree", left = 108, right = 120, top = 64, bottom = 28,
@@ -419,7 +419,7 @@ ensemble <- data.table::data.table(
   beta = c(1.1, 0.9, 1.4, 1.2, 0.7, 0.85, 1.05, 0.6),
   gamma = c(3, 4, 3.5, 5, 2.5, 3.2, 4.4, 3.8)
 )
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_parallel(
+PlotEngine::vi_render(PlotEngine::vi_parallel(
   ensemble, c("alpha", "beta", "gamma"), id = "draw", group = "cohort",
   title = "Supplied parameter ensemble",
   labels = c("alpha", "beta", "gamma")
@@ -441,17 +441,17 @@ VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_parallel(
 states <- data.frame(
   time = c(1L, 1L, 3L, 3L), id = c("A", "B", "A", "C"), value = c(2, 4, 6, 8)
 )
-frames <- VisualizationIntelligence::vi_prepare_frames(
+frames <- PlotEngine::vi_prepare_frames(
   states, "time", "id", frame_registry = data.frame(time = 1:3)
 )
-chart <- VisualizationIntelligence::vi_selection(
-  VisualizationIntelligence::vi_bar(
-    VisualizationIntelligence::vi_frame_data(frames, 1),
+chart <- PlotEngine::vi_selection(
+  PlotEngine::vi_bar(
+    PlotEngine::vi_frame_data(frames, 1),
     "id", "value", title = "Supplied states", x_label = "State", y_label = "Value"
   ),
   "id"
 )
-VisualizationIntelligence::vi_evolution(
+PlotEngine::vi_evolution(
   chart, frames,
   labels = c("Initial", "Empty supplied state", "Recovery"),
   interval = 800, width = 720, height = 440
@@ -478,7 +478,7 @@ field <- data.table::data.table(
   value = c(0, 0.02, 0.04, 0.03, 0, NA, 0.15, 0.32, 0.18, 0.04, 0.06, 0.28, 0.36, 0.08,
     0.02, 0.12, 0.27, 0.2, 0.06, 0, 0.01, 0.05, 0.04, 0.01)
 )
-views <- VisualizationIntelligence::vi_surface_views(
+views <- PlotEngine::vi_surface_views(
   field, "rate", "shift", "value",
   x_values = c(0.1, 0.2, 0.3, 0.4, 0.5), y_values = c(-2, -1, 0, 1, 2),
   at_x = 0.3, at_y = 0,
@@ -486,8 +486,8 @@ views <- VisualizationIntelligence::vi_surface_views(
   value_label = "Supplied joint density", domain = c(0, 0.6),
   palette = c("#f1f5f9", "#60a5fa", "#172554")
 )
-VisualizationIntelligence::vi_board_html(
-  VisualizationIntelligence::vi_board(views, columns = 1)
+PlotEngine::vi_board_html(
+  PlotEngine::vi_board(views, columns = 1)
 )
 ```
 
@@ -518,19 +518,19 @@ paths <- data.table::data.table(
 )
 interval <- function(id, lo, hi, level) {
   list(
-    id = id, target = VisualizationIntelligence::vi_ref("estimate"),
-    lower = VisualizationIntelligence::vi_ref(lo), upper = VisualizationIntelligence::vi_ref(hi),
+    id = id, target = PlotEngine::vi_ref("estimate"),
+    lower = PlotEngine::vi_ref(lo), upper = PlotEngine::vi_ref(hi),
     kind = "prediction", level = level
   )
 }
-prepared <- VisualizationIntelligence::vi_prepare_data(summary, list(
+prepared <- PlotEngine::vi_prepare_data(summary, list(
   source = list(id = "illustrative supplied scenario results"),
   uncertainty = list(
     interval("outer", "lower90", "upper90", 0.9),
     interval("central", "lower50", "upper50", 0.5)
   )
 ))
-fan <- VisualizationIntelligence::vi_interval_fan(
+fan <- PlotEngine::vi_interval_fan(
   prepared, "time", "estimate", c("outer", "central"),
   title = "Supplied predictive intervals",
   palette = c("#64748b", "#2563eb"),
@@ -539,14 +539,14 @@ fan <- VisualizationIntelligence::vi_interval_fan(
     yAxis = list(min = 0, max = 45)
   )
 )
-trajectories <- VisualizationIntelligence::vi_line(
+trajectories <- PlotEngine::vi_line(
   paths, "time", "value", group = "draw",
   title = "Supplied simulation trajectories",
   x_label = "Supplied time (days)", y_label = "Supplied value (units)",
   x_min = 0, x_max = 9, y_min = 0, y_max = 45
 )
-VisualizationIntelligence::vi_board_html(
-  VisualizationIntelligence::vi_board(list(fan = fan, trajectories = trajectories), columns = 1)
+PlotEngine::vi_board_html(
+  PlotEngine::vi_board(list(fan = fan, trajectories = trajectories), columns = 1)
 )
 ```
 
@@ -575,7 +575,7 @@ ys <- seq(-3, 3, length.out = 41)
 response <- data.table::CJ(x = xs, y = ys, sorted = FALSE)
 response[, z := exp(-((x - 1)^2 + (y + 0.4)^2) / 0.8) +
   0.65 * exp(-((x + 1.1)^2 + (y - 0.9)^2) / 1.1)]
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_surface_3d(
+PlotEngine::vi_render(PlotEngine::vi_surface_3d(
   response, "x", "y", "z",
   title = "Supplied response",
   x_label = "Parameter 1", y_label = "Parameter 2", z_label = "Response"
@@ -604,7 +604,7 @@ cloud <- data.table::data.table(
 )
 cloud[, density := exp(-((x - 1)^2 + (y + 0.4)^2)) +
   0.7 * exp(-((x + 1.1)^2 + (y - 0.9)^2))]
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_points_3d(
+PlotEngine::vi_render(PlotEngine::vi_points_3d(
   cloud, "x", "y", "z", color = "density", size = "density",
   title = "Supplied sample",
   x_label = "Parameter 1", y_label = "Parameter 2", z_label = "Draw",
@@ -631,7 +631,7 @@ orbits <- data.table::data.table(
   y = c(cos(t), 0.45 * cos(t)),
   z = c(t / (4 * pi), t / (2 * pi))
 )
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_path_3d(
+PlotEngine::vi_render(PlotEngine::vi_path_3d(
   orbits, "x", "y", "z", "path",
   title = "Supplied state paths",
   x_label = "State 1", y_label = "State 2", z_label = "State 3"
@@ -654,7 +654,7 @@ field <- data.table::CJ(
   x = seq(-2, 2, length.out = 6), y = seq(-2, 2, length.out = 6), sorted = FALSE
 )
 field[, `:=`(z = 0, xe = x - 0.45 * y, ye = y + 0.45 * x, ze = 0.35 * sin(x))]
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_vectors_3d(
+PlotEngine::vi_render(PlotEngine::vi_vectors_3d(
   field, "x", "y", "z", "xe", "ye", "ze",
   title = "Supplied dynamical field",
   x_label = "State 1", y_label = "State 2", z_label = "State 3",
@@ -698,12 +698,12 @@ registry <- data.table::data.table(
   scenario = c("baseline", "baseline", "baseline", "alternative"),
   time = c(1L, 2L, 3L, 1L)
 )
-frames <- VisualizationIntelligence::vi_prepare_frames(
+frames <- PlotEngine::vi_prepare_frames(
   frames_dt, "time", "id", scenario = "scenario", frame_registry = registry
 )
-VisualizationIntelligence::vi_evolution(
+PlotEngine::vi_evolution(
   function(frame) {
-    VisualizationIntelligence::vi_surface_3d(
+    PlotEngine::vi_surface_3d(
       frame, "outcome", "horizon", "mass",
       title = "Supplied forecast density",
       x_label = "Outcome", y_label = "Horizon", z_label = "Density"
@@ -743,15 +743,15 @@ links <- data.frame(
   to = c("fit", "report", "report"),
   stringsAsFactors = FALSE
 )
-node_frames <- VisualizationIntelligence::vi_prepare_frames(nodes, "time", "id")
-link_frames <- VisualizationIntelligence::vi_prepare_frames(
+node_frames <- PlotEngine::vi_prepare_frames(nodes, "time", "id")
+link_frames <- PlotEngine::vi_prepare_frames(
   links, "time", "id", frame_registry = data.frame(time = 1:2)
 )
-related <- VisualizationIntelligence::vi_prepare_relationship_frames(
+related <- PlotEngine::vi_prepare_relationship_frames(
   node_frames, link_frames, "from", "to"
 )
-VisualizationIntelligence::vi_evolution(
-  VisualizationIntelligence::vi_process_scene(
+PlotEngine::vi_evolution(
+  PlotEngine::vi_process_scene(
     related, x = "x", y = "y", width = "width", height = "height", label = "label",
     transition = FALSE, title = "Supplied relationships",
     x_range = c(40, 620), y_range = c(40, 280)
@@ -788,7 +788,7 @@ In headless Chrome with the GPU left on, Next returned in 78.5 ms while the dens
 # From the package root. The script builds every table with data.table,
 # then prints the board when you run the file itself.
 source("inst/examples/mathematical-evolution.R")
-VisualizationIntelligence::vi_board_html(motion_board)
+PlotEngine::vi_board_html(motion_board)
 ```
 
 </details>
@@ -819,7 +819,7 @@ The runnable script is `inst/examples/presentation-reading.R`.
 ```r
 source("inst/examples/presentation-reading.R")
 presentation_loadings
-VisualizationIntelligence::vi_board_html(presentation_board)
+PlotEngine::vi_board_html(presentation_board)
 presentation_relations
 ```
 
@@ -944,7 +944,7 @@ excellence_title_chart
 excellence_surface
 excellence_scene
 excellence_scientific
-VisualizationIntelligence::vi_board_html(excellence_board)
+PlotEngine::vi_board_html(excellence_board)
 ```
 
 </details>
@@ -1080,7 +1080,7 @@ ready_reopened
 
 ## Shared rendering
 
-The same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts paint this page for Python and for R. `inst/examples/cross-language/render_gallery.py` builds the page with Polars and Pandas. Opening `inst/examples/cross-language/index.html` from the package tree loads the vendored scripts and calls `VisualizationIntelligence.mount` and `VisualizationIntelligence.designPatch`. Codex owns the Python package API. This page is the shared renderer.
+The same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts paint this page for Python and for R. `inst/examples/cross-language/render_gallery.py` builds the page with Polars and Pandas. Opening `inst/examples/cross-language/index.html` from the package tree loads the vendored scripts and calls `PlotEngine.mount` and `PlotEngine.designPatch`. Codex owns the Python package API. This page is the shared renderer.
 
 Polars supplies the stage totals 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. The dark scientific design uses background `#0f172a`, foreground `#f1f5f9`, and Georgia. A browser reading of the title band peaked at luminance about 244, color `(241, 245, 249)`. The scenario control seeks from Baseline to Reserve case and the six values stay the same. Selecting the identity `Held out sample` returns that key. Resizing the chart from 472px to 280px keeps those labels. At a 390px viewport the six stage names still fit.
 
@@ -1115,7 +1115,7 @@ Open `inst/examples/cross-language/index.html` from the package tree.
 
 ### Python package
 
-`visualization_intelligence` builds this page. Polars supplies two stage frames, Baseline and Reserve case, with the totals 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. Pandas supplies the quiet-forecast readings. `Points3D` supplies the tetrahedron. The page inlines Codex's `python-mount.js` host and loads the same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts. Opening it does not start R.
+`plotengine` builds this page. Polars supplies two stage frames, Baseline and Reserve case, with the totals 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9. Pandas supplies the quiet-forecast readings. `Points3D` supplies the tetrahedron. The page inlines Codex's `python-mount.js` host and loads the same ECharts 6.1.0, ECharts-GL 2.1.0, and VI scripts. Opening it does not start R.
 
 `design(mode="dark", style="scientific")` paints background `#0f172a`, foreground `#f1f5f9`, Georgia, and the registered theme `vi-dark`. A browser reading of the title band peaked at luminance 244.4, color `(241, 245, 249)`. The frame control seeks from Baseline to Reserve case and the six values stay the same. Selecting the package identity `node:19:character:character16:VHeld out sample` highlights Held out sample, and that bar stays 2.8. Resizing the chart from 945px to 280px keeps the labels. At a 390px viewport the six stage names still fit.
 
@@ -1131,7 +1131,7 @@ The tetrahedron camera distance is 180 and the point size is 18. The chart reads
 
 <img src="man/figures/vi-shared-python-spatial.png" width="480" alt="Four supplied tetrahedron vertices in a dark 3D box from the Python package">
 
-`design()` carries contrast, spacing, labels, and quiet interaction, and paints the same canvas as `designPatch`. Color harmony stays in `design()`. A native option still wins. This package page calls `VisualizationIntelligence.mount`. It does not define HTMLWidgets. The shared page above loads the scripts directly.
+`design()` carries contrast, spacing, labels, and quiet interaction, and paints the same canvas as `designPatch`. Color harmony stays in `design()`. A native option still wins. This package page calls `PlotEngine.mount`. It does not define HTMLWidgets. The shared page above loads the scripts directly.
 
 <details>
 <summary>Copy this example</summary>
@@ -1140,7 +1140,7 @@ The tetrahedron camera distance is 180 and the point size is 18. The chart reads
 python inst/examples/cross-language/render_package_gallery.py
 ```
 
-Open `inst/examples/cross-language/package/index.html` from the repository tree. The generator needs `visualization_intelligence` on `PYTHONPATH` or `VI_PYTHON_SRC`.
+Open `inst/examples/cross-language/package/index.html` from the repository tree. The generator needs `plotengine` on `PYTHONPATH` or `VI_PYTHON_SRC`.
 
 </details>
 
@@ -1154,7 +1154,7 @@ An R export of `vi_chart(..., tooltip formatter = htmlwidgets::JS(...), vi_on("c
 
 With the developer setting, a Python page built after `vi.configure(trust=True)` compiled the formatter and returned `VALUE-42`. The click handler set `ran:Q1`, `data-vi-render` was `ready`, and the console was empty. Reapplying that same admitted callback left the formatter returning `VALUE-42` and `ready`. An update that carried `trust: true` was refused with `VI_CALLBACK: untrusted JavaScript was refused`. The chart stayed `ready`, the forged function did not run, and the original formatter still returned `VALUE-42`. The same page with the trust marker removed, with `trust: true`, and with `trust: "forged"` each set `data-vi-render` to `VI_CALLBACK`, set `data-vi-error` to the refusal, and left an uncaught `VI_CALLBACK` error. None of those three reported `ready`. `from_spec` and `vi_spec_render` of a native node `{javascript, trust: true}` both refused with `SPEC_CALLBACK`. An R export built after `vi_config(trust = TRUE)` returned the same `VALUE-42` and `ran:Q1` with `ready`. A copied Python context admitted a callback while the caller stayed refused. Two Shiny sessions in one process did the same: enabling trust on one left the other refusing `vi_on`.
 
-A series type `not-a-real-series` mounted with `data-vi-render="VI_RENDER_SERIES"`, status `failed`, and stage `not_applied`. A later `VisualizationIntelligence.update` to a bar series reported `ready` and status `applied`. A bar series with an empty `data` array stayed `ready` and `mounted`. One `Points3D` chart had two canvases. After `dispose()`, `data-vi-gpu-released` was `1`, the canvas count was `0`, and `data-vi-render` was cleared. That `1` is a WebGL context release, not a measurement of GPU memory.
+A series type `not-a-real-series` mounted with `data-vi-render="VI_RENDER_SERIES"`, status `failed`, and stage `not_applied`. A later `PlotEngine.update` to a bar series reported `ready` and status `applied`. A bar series with an empty `data` array stayed `ready` and `mounted`. One `Points3D` chart had two canvases. After `dispose()`, `data-vi-gpu-released` was `1`, the canvas count was `0`, and `data-vi-render` was cleared. That `1` is a WebGL context release, not a measurement of GPU memory.
 
 The same six stage values, 3.2, 2.8, 2.1, 4.4, 1.6, and 3.9, were read back from an R `Bars` export and from the Python package page. Both used background `#0f172a`, Georgia, and theme `vi-dark`. The Python page also kept the quiet-forecast ends 0.01207444 and 0.01207502, the tetrahedron vertices, camera distance 180, and point size 18. At a 1280px window the stage chart was 1233px wide, then 280px, and the six values stayed put. All three package charts reported `ready`. R's `Bars` constructor draws hatched bars and value labels. Python's `Bars` constructor draws the design fill. The supplied numbers and the shared canvas tokens are the same.
 
@@ -1193,7 +1193,7 @@ On the simpler graph the terminal is `original_achievable`, `o_v1` is feasible, 
 
 ```r
 source("inst/examples/inquiry-scope.R")
-VisualizationIntelligence::vi_board_html(scope_board)
+PlotEngine::vi_board_html(scope_board)
 ```
 
 </details>
@@ -1213,7 +1213,7 @@ The player steps the certain run (`p_transmit = 1`, three steps, seed 1) and the
 
 ```r
 source("inst/examples/network-diffusion.R")
-VisualizationIntelligence::vi_board_html(network_board)
+PlotEngine::vi_board_html(network_board)
 ```
 
 </details>
@@ -1233,7 +1233,7 @@ The path passes `viVisualMotion = "matched-vertices"`. Ordinary 3D charts, inclu
 
 ```r
 source("inst/examples/probability-geometry.R")
-VisualizationIntelligence::vi_board_html(probability_board)
+PlotEngine::vi_board_html(probability_board)
 ```
 
 </details>
@@ -1253,7 +1253,7 @@ The separated series is identified as `REGIME_STRUCTURE_IDENTIFIED`, two regimes
 
 ```r
 source("inst/examples/regime-forecast.R")
-VisualizationIntelligence::vi_board_html(forecast_board)
+PlotEngine::vi_board_html(forecast_board)
 ```
 
 </details>
@@ -1271,7 +1271,7 @@ The phase title prints the returned Euler-versus-RK4 max absolute gap, about 0.0
 
 ```r
 source("inst/examples/mathematical-structure.R")
-VisualizationIntelligence::vi_board_html(math_board)
+PlotEngine::vi_board_html(math_board)
 ```
 
 </details>
@@ -1287,7 +1287,7 @@ VisualizationIntelligence::vi_board_html(math_board)
 
 ```r
 source("inst/examples/decision-frontier.R")
-VisualizationIntelligence::vi_board_html(frontier_board)
+PlotEngine::vi_board_html(frontier_board)
 ```
 
 </details>
@@ -1307,7 +1307,7 @@ The Gaussian correlation is an input, not a fixture output: the off-diagonals ar
 
 ```r
 source("inst/examples/ranking-stability.R")
-VisualizationIntelligence::vi_board_html(ranking_board)
+PlotEngine::vi_board_html(ranking_board)
 ```
 
 </details>
@@ -1327,7 +1327,7 @@ Ten Rasch abilities are non-finite and are omitted. The ability panel is a scatt
 
 ```r
 source("inst/examples/measurement-architecture.R")
-VisualizationIntelligence::vi_board_html(measurement_board)
+PlotEngine::vi_board_html(measurement_board)
 ```
 
 </details>
@@ -1345,7 +1345,7 @@ Strong beta is 0.6994253. Mild beta is 0.2494963. Strong loadings on x are 1, 1.
 
 ```r
 source("inst/examples/structural-decomposition.R")
-VisualizationIntelligence::vi_board_html(structural_board)
+PlotEngine::vi_board_html(structural_board)
 ```
 
 </details>
@@ -1365,7 +1365,7 @@ When every weight is doubled and `n_pop` stays 280, HT returns 7630, Hajek retur
 
 ```r
 source("inst/examples/survey-population.R")
-VisualizationIntelligence::vi_board_html(survey_board)
+PlotEngine::vi_board_html(survey_board)
 ```
 
 </details>
@@ -1385,7 +1385,7 @@ VisualizationIntelligence::vi_board_html(survey_board)
 
 ```r
 source("inst/examples/financial-claim.R")
-VisualizationIntelligence::vi_board_html(financial_board)
+PlotEngine::vi_board_html(financial_board)
 ```
 
 </details>
@@ -1409,18 +1409,18 @@ VisualizationIntelligence::vi_board_html(financial_board)
 - Analytical boards for a returned scoping graph, an associative diffusion, probability geometry, a regime forecast, a linear structure, a direct-spend frontier, a ranking under independence and a supplied copula, a measurement architecture, a structural decomposition, design-based population totals, and a terminal-call claim. Each example calls the installed package that produced the numbers.
 - Renderer updates on a chart that is already open: `merge`, `reset`, and `replace`.
 
-Copy any fenced example into a new R session. Each one calls `VisualizationIntelligence::` and, where the input is a table, builds a `data.table`.
+Copy any fenced example into a new R session. Each one calls `PlotEngine::` and, where the input is a table, builds a `data.table`.
 
 ## Playback from Shiny
 
-The evolution example above is the standalone player. `vi_bind_frames()`, `vi_seek()`, `vi_play()`, and `vi_pause()` drive the same frames on a chart that is already open. The browser object those calls use is `window.VisualizationIntelligence`.
+The evolution example above is the standalone player. `vi_bind_frames()`, `vi_seek()`, `vi_play()`, and `vi_pause()` drive the same frames on a chart that is already open. The browser object those calls use is `window.PlotEngine`.
 
 ## Install
 
 From a local source tree, into a library you choose:
 
 ```r
-install.packages("path/to/VisualizationIntelligence", repos = NULL, type = "source")
+install.packages("path/to/PlotEngine", repos = NULL, type = "source")
 ```
 
 R >= 4.1.0. The package imports htmlwidgets, data.table, htmltools, jsonlite, and tools. ECharts 6.1.0 is pinned inside the package. ECharts-GL 2.1.0 is vendored beside it for cartesian 3D. The shared page in [Shared rendering](#shared-rendering) opens those same files without an R process.
@@ -1440,7 +1440,7 @@ orders <- data.table::data.table(
   revenue = c(42, 48, 45, 61, 58, 72),
   visits = c(320, 340, 300, 410, 390, 460)
 )
-payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+payload <- PlotEngine::vi_payload(orders, id = "orders")
 option <- list(
   title = list(text = "Cafe orders"),
   legend = list(top = 34),
@@ -1459,10 +1459,10 @@ option <- list(
   ),
   animation = FALSE
 )
-VisualizationIntelligence::vi_render(
-  VisualizationIntelligence::vi_chart(
+PlotEngine::vi_render(
+  PlotEngine::vi_chart(
     option,
-    VisualizationIntelligence::vi_controls(on = VisualizationIntelligence::vi_on(
+    PlotEngine::vi_controls(on = PlotEngine::vi_on(
       "click",
       "function(params) { console.log(params.name); }"
     ))
@@ -1490,7 +1490,7 @@ orders <- data.table::data.table(
   revenue = c(42, 48, 45, 61, 58, 72),
   visits = c(320, 340, 300, 410, 390, 460)
 )
-payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+payload <- PlotEngine::vi_payload(orders, id = "orders")
 option <- list(
   title = list(text = "Cafe orders"),
   legend = list(top = 34),
@@ -1509,12 +1509,12 @@ option <- list(
   ),
   animation = FALSE
 )
-VisualizationIntelligence::vi_render(
-  VisualizationIntelligence::vi_chart(
+PlotEngine::vi_render(
+  PlotEngine::vi_chart(
     option,
-    VisualizationIntelligence::vi_controls(
+    PlotEngine::vi_controls(
       theme = "vi-dark",
-      on = VisualizationIntelligence::vi_on(
+      on = PlotEngine::vi_on(
         "click",
         "function(params) { console.log(params.name); }"
       )
@@ -1542,7 +1542,7 @@ slices <- data.table::data.table(
   channel = c("Shop", "Web", "Wholesale"),
   orders = c(46, 32, 18)
 )
-VisualizationIntelligence::vi_render(list(
+PlotEngine::vi_render(list(
   title = list(text = "Orders by channel"),
   tooltip = list(trigger = "item"),
   series = list(list(
@@ -1569,7 +1569,7 @@ VisualizationIntelligence::vi_render(list(
 <summary>Copy this example</summary>
 
 ```r
-quarters <- VisualizationIntelligence::vi_prepare_data(
+quarters <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     quarter = c("Q1", "Q2", "Q3", "Q4"),
     actual = c(80, 110, 128, 105),
@@ -1579,22 +1579,22 @@ quarters <- VisualizationIntelligence::vi_prepare_data(
     source = list(id = "quarters"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("actual"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("planned"), unit = "USD")
+      list(ref = PlotEngine::vi_ref("actual"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("planned"), unit = "USD")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_bars(
+chart <- PlotEngine::vi_bars(
   quarters, "quarter", c("actual", "planned"),
   title = "Actual and planned"
 )
-chart <- VisualizationIntelligence::vi_style(
+chart <- PlotEngine::vi_style(
   chart,
-  VisualizationIntelligence::vi_theme("report"),
+  PlotEngine::vi_theme("report"),
   options = list(animation = FALSE)
 )
-VisualizationIntelligence::vi_widget(chart, width = 960, height = 540)
+PlotEngine::vi_widget(chart, width = 960, height = 540)
 ```
 
 </details>
@@ -1609,7 +1609,7 @@ VisualizationIntelligence::vi_widget(chart, width = 960, height = 540)
 <summary>Copy this example</summary>
 
 ```r
-wide <- VisualizationIntelligence::vi_prepare_data(
+wide <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     quarter = c("Q1", "Q2", "Q3", "Q4"),
     actual = c(80, 110, 128, 105),
@@ -1620,30 +1620,30 @@ wide <- VisualizationIntelligence::vi_prepare_data(
     source = list(id = "mixed"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("actual"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("planned"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("margin"), unit = "ratio")
+      list(ref = PlotEngine::vi_ref("actual"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("planned"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("margin"), unit = "ratio")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_compose(
+chart <- PlotEngine::vi_compose(
   wide, "quarter",
   list(
-    VisualizationIntelligence::vi_series("actual", "bar"),
-    VisualizationIntelligence::vi_series("planned", "line"),
-    VisualizationIntelligence::vi_series("margin", "area", axis = 1L)
+    PlotEngine::vi_series("actual", "bar"),
+    PlotEngine::vi_series("planned", "line"),
+    PlotEngine::vi_series("margin", "area", axis = 1L)
   ),
   title = "Revenue and margin",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-chart <- VisualizationIntelligence::vi_reference(
+chart <- PlotEngine::vi_reference(
   chart, 100, series = "actual", labels = "Target",
   options = list(lineStyle = list(color = "#7654a7", type = "dashed"))
 )
-chart <- VisualizationIntelligence::vi_annotation(chart, "Q3", 128, "Peak", series = "actual")
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+chart <- PlotEngine::vi_annotation(chart, "Q3", 128, "Peak", series = "actual")
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 560
 )
 ```
@@ -1660,7 +1660,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Copy this example</summary>
 
 ```r
-long <- VisualizationIntelligence::vi_prepare_series(
+long <- PlotEngine::vi_prepare_series(
   data.table::data.table(
     week = c("W1", "W2", "W3", "W4", "W5"),
     North = c(7, NA, 9, 11, 10),
@@ -1675,13 +1675,13 @@ long <- VisualizationIntelligence::vi_prepare_series(
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_grouped(
+chart <- PlotEngine::vi_grouped(
   long, "week", "value", type = "line",
   title = "Regional orders",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 540
 )
 ```
@@ -1698,7 +1698,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Copy this example</summary>
 
 ```r
-bins <- VisualizationIntelligence::vi_prepare_distribution(
+bins <- PlotEngine::vi_prepare_distribution(
   data.table::data.table(
     lower = c(0, 10, 20, 30, 40, 50),
     upper = c(10, 20, 30, 40, 50, 60),
@@ -1710,16 +1710,16 @@ bins <- VisualizationIntelligence::vi_prepare_distribution(
     source = list(id = "ticket-bins"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "minutes"),
-      list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "minutes"),
-      list(ref = VisualizationIntelligence::vi_ref("count"), unit = "tickets")
+      list(ref = PlotEngine::vi_ref("lower"), unit = "minutes"),
+      list(ref = PlotEngine::vi_ref("upper"), unit = "minutes"),
+      list(ref = PlotEngine::vi_ref("count"), unit = "tickets")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_distribution(bins, "histogram", title = "Supplied bins")
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+chart <- PlotEngine::vi_distribution(bins, "histogram", title = "Supplied bins")
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 540
 )
 ```
@@ -1732,24 +1732,24 @@ Density and QQ use the same constructor. A box, correlation, or violin table can
 <summary>Density, QQ, and a stored box shape</summary>
 
 ```r
-density <- VisualizationIntelligence::vi_prepare_distribution(
+density <- PlotEngine::vi_prepare_distribution(
   data.table::data.table(x = c(0, 1, 2, 3), y = c(0.1, 0.4, 0.4, 0.1)),
   "density",
   list(
     source = list(id = "density"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("x"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("y"), unit = "1/USD")
+      list(ref = PlotEngine::vi_ref("x"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("y"), unit = "1/USD")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-VisualizationIntelligence::vi_distribution(density, "density", title = "Supplied density")
+PlotEngine::vi_distribution(density, "density", title = "Supplied density")
 ```
 
 ```r
-qq <- VisualizationIntelligence::vi_prepare_distribution(
+qq <- PlotEngine::vi_prepare_distribution(
   data.table::data.table(
     position = c(0.25, 0.5, 0.75),
     theoretical = c(-0.67, 0, 0.67),
@@ -1760,17 +1760,17 @@ qq <- VisualizationIntelligence::vi_prepare_distribution(
     source = list(id = "qq"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("theoretical"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "USD")
+      list(ref = PlotEngine::vi_ref("theoretical"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("observed"), unit = "USD")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-VisualizationIntelligence::vi_distribution(qq, "qq", title = "Supplied quantiles")
+PlotEngine::vi_distribution(qq, "qq", title = "Supplied quantiles")
 ```
 
 ```r
-box <- VisualizationIntelligence::vi_prepare_distribution(
+box <- PlotEngine::vi_prepare_distribution(
   data.table::data.table(
     lower_whisker = 1, q1 = 2, median = 3, q3 = 4, upper_whisker = 6
   ),
@@ -1796,7 +1796,7 @@ box$metadata$shape
 <summary>Copy this example</summary>
 
 ```r
-residuals <- VisualizationIntelligence::vi_prepare_data(
+residuals <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     fitted = c(2, 4, 6, 8, 10, 12, 14, 16),
     residual = c(-1.2, 0.4, 0.8, -0.3, 0.2, -0.6, 0.9, -0.1)
@@ -1805,18 +1805,18 @@ residuals <- VisualizationIntelligence::vi_prepare_data(
     source = list(id = "residuals"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("fitted"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("residual"), unit = "USD")
+      list(ref = PlotEngine::vi_ref("fitted"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("residual"), unit = "USD")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_diagnostic(
+chart <- PlotEngine::vi_diagnostic(
   residuals, "fitted", "residual", kind = "residuals",
   title = "Supplied residuals"
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 540
 )
 ```
@@ -1827,38 +1827,38 @@ VisualizationIntelligence::vi_widget(
 <summary>Calibration and ROC coordinates</summary>
 
 ```r
-rates <- VisualizationIntelligence::vi_prepare_data(
+rates <- PlotEngine::vi_prepare_data(
   data.table::data.table(predicted = c(0.2, 0.5, 0.8), observed = c(0.1, 0.55, 0.7)),
   list(
     source = list(id = "rates"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("predicted"), unit = "rate"),
-      list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "rate")
+      list(ref = PlotEngine::vi_ref("predicted"), unit = "rate"),
+      list(ref = PlotEngine::vi_ref("observed"), unit = "rate")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-VisualizationIntelligence::vi_diagnostic(
+PlotEngine::vi_diagnostic(
   rates, "predicted", "observed", kind = "calibration",
   title = "Supplied calibration"
 )
 ```
 
 ```r
-roc <- VisualizationIntelligence::vi_prepare_data(
+roc <- PlotEngine::vi_prepare_data(
   data.table::data.table(threshold = c(0.1, 0.4, 0.9), detection = c(0.2, 0.6, 0.95)),
   list(
     source = list(id = "roc"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("threshold"), unit = "rate"),
-      list(ref = VisualizationIntelligence::vi_ref("detection"), unit = "rate")
+      list(ref = PlotEngine::vi_ref("threshold"), unit = "rate"),
+      list(ref = PlotEngine::vi_ref("detection"), unit = "rate")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-VisualizationIntelligence::vi_diagnostic(
+PlotEngine::vi_diagnostic(
   roc, "threshold", "detection", kind = "roc",
   title = "Supplied ROC coordinates"
 )
@@ -1880,22 +1880,22 @@ interval_meta <- list(
   source = list(id = "forecast"),
   currentness = "unknown",
   units = list(
-    list(ref = VisualizationIntelligence::vi_ref("estimate"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("observed"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "USD")
+    list(ref = PlotEngine::vi_ref("estimate"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("observed"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("lower"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("upper"), unit = "USD")
   ),
   uncertainty = list(list(
     id = "prediction",
-    target = VisualizationIntelligence::vi_ref("estimate"),
-    lower = VisualizationIntelligence::vi_ref("lower"),
-    upper = VisualizationIntelligence::vi_ref("upper"),
+    target = PlotEngine::vi_ref("estimate"),
+    lower = PlotEngine::vi_ref("lower"),
+    upper = PlotEngine::vi_ref("upper"),
     kind = "prediction",
     level = 0.8
   )),
   limitations = "Literal illustrative inputs for the README."
 )
-forecast <- VisualizationIntelligence::vi_prepare_data(
+forecast <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     step = 1:6,
     estimate = c(10, 12, 13, 16, 15, 18),
@@ -1905,19 +1905,19 @@ forecast <- VisualizationIntelligence::vi_prepare_data(
   ),
   interval_meta
 )
-chart <- VisualizationIntelligence::vi_compose(
+chart <- PlotEngine::vi_compose(
   forecast, "step",
   list(
-    VisualizationIntelligence::vi_series("estimate", "line"),
-    VisualizationIntelligence::vi_series("observed", "scatter")
+    PlotEngine::vi_series("estimate", "line"),
+    PlotEngine::vi_series("observed", "scatter")
   ),
-  intervals = list(VisualizationIntelligence::vi_interval("estimate", "prediction", connect = TRUE)),
+  intervals = list(PlotEngine::vi_interval("estimate", "prediction", connect = TRUE)),
   x_type = "value",
   title = "Supplied prediction interval",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 560
 )
 ```
@@ -1932,21 +1932,21 @@ interval_meta <- list(
   source = list(id = "forecast"),
   currentness = "unknown",
   units = list(
-    list(ref = VisualizationIntelligence::vi_ref("estimate"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("lower"), unit = "USD"),
-    list(ref = VisualizationIntelligence::vi_ref("upper"), unit = "USD")
+    list(ref = PlotEngine::vi_ref("estimate"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("lower"), unit = "USD"),
+    list(ref = PlotEngine::vi_ref("upper"), unit = "USD")
   ),
   uncertainty = list(list(
     id = "prediction",
-    target = VisualizationIntelligence::vi_ref("estimate"),
-    lower = VisualizationIntelligence::vi_ref("lower"),
-    upper = VisualizationIntelligence::vi_ref("upper"),
+    target = PlotEngine::vi_ref("estimate"),
+    lower = PlotEngine::vi_ref("lower"),
+    upper = PlotEngine::vi_ref("upper"),
     kind = "prediction",
     level = 0.8
   )),
   limitations = "Literal illustrative inputs for the README."
 )
-forecast <- VisualizationIntelligence::vi_prepare_data(
+forecast <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     step = 1:6,
     estimate = c(10, 12, 13, 16, 15, 18),
@@ -1955,7 +1955,7 @@ forecast <- VisualizationIntelligence::vi_prepare_data(
   ),
   interval_meta
 )
-VisualizationIntelligence::vi_uncertainty(
+PlotEngine::vi_uncertainty(
   forecast, "step", "estimate", "prediction",
   connect = TRUE, title = "Supplied prediction interval"
 )
@@ -1973,7 +1973,7 @@ VisualizationIntelligence::vi_uncertainty(
 <summary>Copy this example</summary>
 
 ```r
-cells <- VisualizationIntelligence::vi_prepare_data(
+cells <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     week = factor(c("W1", "W2", "W3", "W4", "W1", "W2", "W4"), levels = c("W1", "W2", "W3", "W4")),
     region = factor(c("North", "North", "North", "North", "South", "South", "South"), levels = c("North", "South")),
@@ -1982,19 +1982,19 @@ cells <- VisualizationIntelligence::vi_prepare_data(
   list(
     source = list(id = "cells"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("difference"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("difference"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_heatmap(
+chart <- PlotEngine::vi_heatmap(
   cells, "week", "region", "difference",
   domain = c(-3, 4),
   colors = c("#1d4e89", "#f8fafc", "#e07a2f"),
   title = "Supplied differences",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 540
 )
 ```
@@ -2011,7 +2011,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Copy this example</summary>
 
 ```r
-prices <- VisualizationIntelligence::vi_prepare_data(
+prices <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     day = as.Date(c("2026-01-02", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09")),
     open = c(102, 108, 105, 112, 109, 114),
@@ -2023,25 +2023,25 @@ prices <- VisualizationIntelligence::vi_prepare_data(
     source = list(id = "prices"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("open"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("close"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("low"), unit = "USD"),
-      list(ref = VisualizationIntelligence::vi_ref("high"), unit = "USD")
+      list(ref = PlotEngine::vi_ref("open"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("close"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("low"), unit = "USD"),
+      list(ref = PlotEngine::vi_ref("high"), unit = "USD")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_candlestick(
+chart <- PlotEngine::vi_candlestick(
   prices, "day",
   title = "Supplied prices",
-  theme = VisualizationIntelligence::vi_theme("report"),
+  theme = PlotEngine::vi_theme("report"),
   series_options = list(itemStyle = list(
     color = "#09846f", color0 = "#b33d53",
     borderColor = "#09846f", borderColor0 = "#b33d53"
   ))
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 540
 )
 ```
@@ -2067,7 +2067,7 @@ flow_links <- data.table::data.table(
   target = c("research", "delivery", "out", "out"),
   flow = c(7.25, 4.75, 7.25, 4.75)
 )
-network <- VisualizationIntelligence::vi_prepare_network(
+network <- PlotEngine::vi_prepare_network(
   flow_nodes, flow_links,
   list(
     source = list(id = "flow"),
@@ -2075,13 +2075,13 @@ network <- VisualizationIntelligence::vi_prepare_network(
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_sankey(
+chart <- PlotEngine::vi_sankey(
   network, weight = "flow", label = "label",
   title = "Supplied flows",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 560
 )
 ```
@@ -2109,7 +2109,7 @@ flow_links <- data.table::data.table(
   target = c("research", "delivery", "out", "out"),
   flow = c(7.25, 4.75, 7.25, 4.75)
 )
-placed_net <- VisualizationIntelligence::vi_prepare_network(
+placed_net <- PlotEngine::vi_prepare_network(
   placed, flow_links,
   list(
     source = list(id = "placed-flow"),
@@ -2117,14 +2117,14 @@ placed_net <- VisualizationIntelligence::vi_prepare_network(
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_network(
+chart <- PlotEngine::vi_network(
   placed_net, label = "label", weight = "flow",
   layout = "none", x = "x", y = "y",
   title = "Supplied positions",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 560
 )
 ```
@@ -2143,7 +2143,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Treemap</summary>
 
 ```r
-hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
+hierarchy <- PlotEngine::vi_prepare_hierarchy(
   data.table::data.table(
     id = c("root", "research", "delivery", "lab", "field", "local", "remote"),
     parent = c(NA, "root", "root", "research", "research", "delivery", "delivery"),
@@ -2155,17 +2155,17 @@ hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
   metadata = list(
     source = list(id = "budget"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("value"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("value"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_treemap(
+chart <- PlotEngine::vi_treemap(
   hierarchy, label = "label",
   title = "Supplied allocation",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 960, height = 560
 )
 ```
@@ -2176,7 +2176,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Sunburst</summary>
 
 ```r
-hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
+hierarchy <- PlotEngine::vi_prepare_hierarchy(
   data.table::data.table(
     id = c("root", "research", "delivery", "lab", "field", "local", "remote"),
     parent = c(NA, "root", "root", "research", "research", "delivery", "delivery"),
@@ -2188,17 +2188,17 @@ hierarchy <- VisualizationIntelligence::vi_prepare_hierarchy(
   metadata = list(
     source = list(id = "budget"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("value"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("value"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_sunburst(
+chart <- PlotEngine::vi_sunburst(
   hierarchy, label = "label",
   title = "Supplied allocation",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 720, height = 640
 )
 ```
@@ -2215,7 +2215,7 @@ VisualizationIntelligence::vi_widget(
 <summary>Copy this example</summary>
 
 ```r
-stages <- VisualizationIntelligence::vi_prepare_data(
+stages <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     stage = c("Visit", "Start", "Verify", "Complete"),
     volume = c(1000, 680, 520, 210)
@@ -2223,17 +2223,17 @@ stages <- VisualizationIntelligence::vi_prepare_data(
   list(
     source = list(id = "stages"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("volume"), unit = "count")),
+    units = list(list(ref = PlotEngine::vi_ref("volume"), unit = "count")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_funnel(
+chart <- PlotEngine::vi_funnel(
   stages, "stage", "volume", sort = "none",
   title = "Supplied stages",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, VisualizationIntelligence::vi_theme("report"), options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, PlotEngine::vi_theme("report"), options = list(animation = FALSE)),
   width = 720, height = 560
 )
 ```
@@ -2250,24 +2250,24 @@ VisualizationIntelligence::vi_widget(
 <summary>Copy this example</summary>
 
 ```r
-indicator <- VisualizationIntelligence::vi_prepare_data(
+indicator <- PlotEngine::vi_prepare_data(
   data.table::data.table(label = "Temperature", temperature = -10),
   list(
     source = list(id = "temperature"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("temperature"), unit = "degC")),
+    units = list(list(ref = PlotEngine::vi_ref("temperature"), unit = "degC")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-midnight <- VisualizationIntelligence::vi_theme("midnight")
-chart <- VisualizationIntelligence::vi_gauge(
+midnight <- PlotEngine::vi_theme("midnight")
+chart <- PlotEngine::vi_gauge(
   indicator, "temperature", min = -40, max = 60, label = "label",
   title = "Shop temperature", theme = midnight,
   series_options = list(detail = list(formatter = "{value} degC")),
-  controls = VisualizationIntelligence::vi_controls(theme = "vi-dark")
+  controls = PlotEngine::vi_controls(theme = "vi-dark")
 )
-VisualizationIntelligence::vi_widget(
-  VisualizationIntelligence::vi_style(chart, midnight, options = list(animation = FALSE)),
+PlotEngine::vi_widget(
+  PlotEngine::vi_style(chart, midnight, options = list(animation = FALSE)),
   width = 720, height = 520
 )
 ```
@@ -2316,8 +2316,8 @@ option <- list(
   )),
   animation = FALSE
 )
-VisualizationIntelligence::vi_render(
-  VisualizationIntelligence::vi_chart(option, VisualizationIntelligence::vi_controls(
+PlotEngine::vi_render(
+  PlotEngine::vi_chart(option, PlotEngine::vi_controls(
     update = "reset",
     register_series = list(name = "viRange", render = painter)
   )),
@@ -2343,7 +2343,7 @@ orders <- data.table::data.table(
   revenue = c(42, 48, 45, 61, 58, 72),
   visits = c(320, 340, 300, 410, 390, 460)
 )
-payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+payload <- PlotEngine::vi_payload(orders, id = "orders")
 option <- c(
   list(
     title = list(text = "Revenue, with zoom"),
@@ -2357,10 +2357,10 @@ option <- c(
     )),
     animation = FALSE
   ),
-  VisualizationIntelligence::vi_zoom_options(start = 0, end = 70),
-  VisualizationIntelligence::vi_toolbox_options()
+  PlotEngine::vi_zoom_options(start = 0, end = 70),
+  PlotEngine::vi_toolbox_options()
 )
-VisualizationIntelligence::vi_render(option, payload, width = 960, height = 540)
+PlotEngine::vi_render(option, payload, width = 960, height = 540)
 ```
 
 </details>
@@ -2375,7 +2375,7 @@ VisualizationIntelligence::vi_render(option, payload, width = 960, height = 540)
 <summary>Copy this example</summary>
 
 ```r
-long <- VisualizationIntelligence::vi_prepare_series(
+long <- PlotEngine::vi_prepare_series(
   data.table::data.table(
     week = c("W1", "W2", "W3", "W4", "W5"),
     North = c(7, NA, 9, 11, 10),
@@ -2385,11 +2385,11 @@ long <- VisualizationIntelligence::vi_prepare_series(
   units = c(North = "count", South = "count"),
   metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
 )
-grouped <- VisualizationIntelligence::vi_grouped(
+grouped <- PlotEngine::vi_grouped(
   long, "week", "value", type = "line",
-  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+  title = "Regional orders", theme = PlotEngine::vi_theme("report")
 )
-cells <- VisualizationIntelligence::vi_prepare_data(
+cells <- PlotEngine::vi_prepare_data(
   data.table::data.table(
     week = factor(c("W1", "W2", "W3", "W4", "W1", "W2", "W4"), levels = c("W1", "W2", "W3", "W4")),
     region = factor(c("North", "North", "North", "North", "South", "South", "South"), levels = c("North", "South")),
@@ -2397,33 +2397,33 @@ cells <- VisualizationIntelligence::vi_prepare_data(
   ),
   list(
     source = list(id = "cells"), currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("difference"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("difference"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-heat <- VisualizationIntelligence::vi_heatmap(
+heat <- PlotEngine::vi_heatmap(
   cells, "week", "region", "difference",
   domain = c(-3, 4), colors = c("#1d4e89", "#f8fafc", "#e07a2f"),
-  title = "Supplied differences", theme = VisualizationIntelligence::vi_theme("report")
+  title = "Supplied differences", theme = PlotEngine::vi_theme("report")
 )
-stages <- VisualizationIntelligence::vi_prepare_data(
+stages <- PlotEngine::vi_prepare_data(
   data.table::data.table(stage = c("Visit", "Start", "Verify", "Complete"), volume = c(1000, 680, 520, 210)),
   list(
     source = list(id = "stages"), currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("volume"), unit = "count")),
+    units = list(list(ref = PlotEngine::vi_ref("volume"), unit = "count")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-funnel <- VisualizationIntelligence::vi_funnel(
+funnel <- PlotEngine::vi_funnel(
   stages, "stage", "volume", title = "Supplied stages",
-  theme = VisualizationIntelligence::vi_theme("report")
+  theme = PlotEngine::vi_theme("report")
 )
-board <- VisualizationIntelligence::vi_board(list(
-  VisualizationIntelligence::vi_panel(grouped, height = "400px"),
-  VisualizationIntelligence::vi_panel(heat, height = "400px"),
-  VisualizationIntelligence::vi_panel(funnel, height = "400px")
+board <- PlotEngine::vi_board(list(
+  PlotEngine::vi_panel(grouped, height = "400px"),
+  PlotEngine::vi_panel(heat, height = "400px"),
+  PlotEngine::vi_panel(funnel, height = "400px")
 ), columns = 2)
-VisualizationIntelligence::vi_board_html(board)
+PlotEngine::vi_board_html(board)
 ```
 
 </details>
@@ -2442,7 +2442,7 @@ Printing a board, a set of tabs, a set of sections, or a chart layout opens the 
 <summary>Tabs</summary>
 
 ```r
-long <- VisualizationIntelligence::vi_prepare_series(
+long <- PlotEngine::vi_prepare_series(
   data.table::data.table(
     week = c("W1", "W2", "W3", "W4", "W5"),
     North = c(7, NA, 9, 11, 10),
@@ -2452,11 +2452,11 @@ long <- VisualizationIntelligence::vi_prepare_series(
   units = c(North = "count", South = "count"),
   metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
 )
-grouped <- VisualizationIntelligence::vi_grouped(
+grouped <- PlotEngine::vi_grouped(
   long, "week", "value", type = "line",
-  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+  title = "Regional orders", theme = PlotEngine::vi_theme("report")
 )
-scene <- VisualizationIntelligence::vi_scene(
+scene <- PlotEngine::vi_scene(
   data.table::data.table(
     id = c("orders", "customers", "join", "clean", "score", "dashboard"),
     label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
@@ -2476,7 +2476,7 @@ scene <- VisualizationIntelligence::vi_scene(
   layout = "layered", title = "Scoring pipeline",
   transition = FALSE, style = list(route = "orthogonal")
 )
-VisualizationIntelligence::vi_tabs_html(VisualizationIntelligence::vi_tabs(
+PlotEngine::vi_tabs_html(PlotEngine::vi_tabs(
   list(Regions = grouped, Pipeline = scene),
   height = "460px"
 ))
@@ -2488,7 +2488,7 @@ VisualizationIntelligence::vi_tabs_html(VisualizationIntelligence::vi_tabs(
 <summary>Sections</summary>
 
 ```r
-long <- VisualizationIntelligence::vi_prepare_series(
+long <- PlotEngine::vi_prepare_series(
   data.table::data.table(
     week = c("W1", "W2", "W3", "W4", "W5"),
     North = c(7, NA, 9, 11, 10),
@@ -2498,11 +2498,11 @@ long <- VisualizationIntelligence::vi_prepare_series(
   units = c(North = "count", South = "count"),
   metadata = list(source = list(id = "regions"), currentness = "unknown", limitations = "Literal illustrative inputs for the README.")
 )
-grouped <- VisualizationIntelligence::vi_grouped(
+grouped <- PlotEngine::vi_grouped(
   long, "week", "value", type = "line",
-  title = "Regional orders", theme = VisualizationIntelligence::vi_theme("report")
+  title = "Regional orders", theme = PlotEngine::vi_theme("report")
 )
-scene <- VisualizationIntelligence::vi_scene(
+scene <- PlotEngine::vi_scene(
   data.table::data.table(
     id = c("orders", "customers", "join", "clean", "score", "dashboard"),
     label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
@@ -2522,7 +2522,7 @@ scene <- VisualizationIntelligence::vi_scene(
   layout = "layered", title = "Scoring pipeline",
   transition = FALSE, style = list(route = "orthogonal")
 )
-VisualizationIntelligence::vi_sections_html(VisualizationIntelligence::vi_sections(list(
+PlotEngine::vi_sections_html(PlotEngine::vi_sections(list(
   Regions = list(grouped),
   Pipeline = list(scene)
 ), height = "420px", open = TRUE))
@@ -2560,7 +2560,7 @@ groups <- data.table::data.table(
   id = c("sources", "prepare", "model", "publish"),
   label = c("Sources", "Prepare", "Model", "Publish")
 )
-VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+PlotEngine::vi_render(PlotEngine::vi_scene(
   nodes, edges, groups,
   layout = "layered", title = "Scoring pipeline",
   transition = FALSE, style = list(route = "orthogonal")
@@ -2577,7 +2577,7 @@ groups <- data.table::data.table(
   id = c("sources", "prepare", "model", "publish"),
   label = c("Sources", "Prepare", "Model", "Publish")
 )
-first <- VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+first <- PlotEngine::vi_render(PlotEngine::vi_scene(
   data.table::data.table(
     id = c("orders", "customers", "join", "clean", "score", "dashboard"),
     label = c("Orders", "Customers", "Join", "Clean", "Score", "Dashboard"),
@@ -2593,7 +2593,7 @@ first <- VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scen
   layout = "layered", title = "Scoring pipeline",
   transition = TRUE, style = list(route = "orthogonal")
 ), width = 960, height = 560)
-second <- VisualizationIntelligence::vi_render(VisualizationIntelligence::vi_scene(
+second <- PlotEngine::vi_render(PlotEngine::vi_scene(
   data.table::data.table(
     id = c("orders", "customers", "join", "clean", "score", "review", "dashboard"),
     label = c("Orders", "Customers", "Join", "Clean", "Score", "Review", "Dashboard"),
@@ -2625,14 +2625,14 @@ second
 
 ```r
 orders <- data.table::data.table(month = c("Jan", "Feb", "Mar"), revenue = c(42, 48, 45))
-payload <- VisualizationIntelligence::vi_payload(orders, id = "orders")
+payload <- PlotEngine::vi_payload(orders, id = "orders")
 option <- list(
   xAxis = list(type = "category"),
   yAxis = list(type = "value"),
   series = list(list(type = "bar", encode = list(x = "month", y = "revenue"))),
   animation = FALSE
 )
-controls <- VisualizationIntelligence::vi_controls(
+controls <- PlotEngine::vi_controls(
   renderer = "canvas",
   theme = "paper",
   register_theme = list(name = "paper", theme = list(backgroundColor = "#ffffff")),
@@ -2641,14 +2641,14 @@ controls <- VisualizationIntelligence::vi_controls(
   connect = TRUE,
   update = "merge",
   replace_merge = "series",
-  on = VisualizationIntelligence::vi_on(
+  on = PlotEngine::vi_on(
     "click",
     "function(params) { console.log(params.name); }",
     query = list(seriesType = "bar")
   )
 )
-VisualizationIntelligence::vi_render(
-  VisualizationIntelligence::vi_chart(option, controls),
+PlotEngine::vi_render(
+  PlotEngine::vi_chart(option, controls),
   payload,
   width = 640,
   height = 360
@@ -2671,22 +2671,22 @@ raw <- data.table::data.table(
   orders = c(6, 7, NA_real_),
   returns = c(1, 0, 2)
 )
-info <- VisualizationIntelligence::vi_column_info(raw)
-picked <- VisualizationIntelligence::vi_select_columns(raw, c("region", "day", "orders"))
-ordered <- VisualizationIntelligence::vi_order_rows(picked, "region")
-leveled <- VisualizationIntelligence::vi_order_categories(ordered, "region", levels = c("North", "South"))
-marked <- VisualizationIntelligence::vi_missing_indicators(leveled, "orders")
-weeks <- VisualizationIntelligence::vi_calendar_groups(marked, "day", "week", "week")
-long <- VisualizationIntelligence::vi_pivot_longer(
+info <- PlotEngine::vi_column_info(raw)
+picked <- PlotEngine::vi_select_columns(raw, c("region", "day", "orders"))
+ordered <- PlotEngine::vi_order_rows(picked, "region")
+leveled <- PlotEngine::vi_order_categories(ordered, "region", levels = c("North", "South"))
+marked <- PlotEngine::vi_missing_indicators(leveled, "orders")
+weeks <- PlotEngine::vi_calendar_groups(marked, "day", "week", "week")
+long <- PlotEngine::vi_pivot_longer(
   raw, c("region", "day"), c("orders", "returns"),
   units = c(orders = "count", returns = "count")
 )
-wide <- VisualizationIntelligence::vi_pivot_wider(long, c("region", "day"))
-totals <- VisualizationIntelligence::vi_group_summary(
+wide <- PlotEngine::vi_pivot_wider(long, c("region", "day"))
+totals <- PlotEngine::vi_group_summary(
   data.table::data.table(region = c("North", "North", "South"), orders = c(7, 9, 6)),
   "region", "orders", "sum", "omit"
 )
-stats <- VisualizationIntelligence::vi_group_statistics(
+stats <- PlotEngine::vi_group_statistics(
   data.table::data.table(region = c("North", "North", "South"), orders = c(7, 9, 6)),
   "region",
   list(orders_sum = list(column = "orders", method = "sum")),
@@ -2694,27 +2694,27 @@ stats <- VisualizationIntelligence::vi_group_statistics(
   units = c(orders = "count"),
   source = list(id = "regions")
 )
-prepared <- VisualizationIntelligence::vi_prepare_data(
+prepared <- PlotEngine::vi_prepare_data(
   raw,
   list(
     source = list(id = "orders"),
     currentness = "unknown",
     units = list(
-      list(ref = VisualizationIntelligence::vi_ref("orders"), unit = "count"),
-      list(ref = VisualizationIntelligence::vi_ref("returns"), unit = "count")
+      list(ref = PlotEngine::vi_ref("orders"), unit = "count"),
+      list(ref = PlotEngine::vi_ref("returns"), unit = "count")
     ),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-VisualizationIntelligence::vi_validate_data(prepared)
-payload <- VisualizationIntelligence::vi_data_payload(prepared, id = "orders")
-pareto <- VisualizationIntelligence::vi_prepare_pareto(
+PlotEngine::vi_validate_data(prepared)
+payload <- PlotEngine::vi_data_payload(prepared, id = "orders")
+pareto <- PlotEngine::vi_prepare_pareto(
   data.table::data.table(id = c("A", "B", "C"), score = c(6, 3, 1)),
   "score", 2L, "absolute",
   list(
     source = list(id = "scores"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("score"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("score"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
@@ -2731,21 +2731,21 @@ list(weeks = weeks, wide = wide, totals = totals, stats = stats$data, pareto = p
 <summary>Copy this example</summary>
 
 ```r
-prepared <- VisualizationIntelligence::vi_prepare_data(
+prepared <- PlotEngine::vi_prepare_data(
   data.table::data.table(month = c("Jan", "Feb", "Mar"), revenue = c(42, 48, 45)),
   list(
     source = list(id = "orders"),
     currentness = "unknown",
-    units = list(list(ref = VisualizationIntelligence::vi_ref("revenue"), unit = "USD")),
+    units = list(list(ref = PlotEngine::vi_ref("revenue"), unit = "USD")),
     limitations = "Literal illustrative inputs for the README."
   )
 )
-chart <- VisualizationIntelligence::vi_plot(prepared, "month", "revenue", type = "line", title = "Revenue")
-option <- VisualizationIntelligence::vi_plot_option(chart)
-layout <- VisualizationIntelligence::vi_layout(list(chart, chart), ncol = 2L, height = 420)
-tags <- VisualizationIntelligence::vi_layout_widget(layout)
+chart <- PlotEngine::vi_plot(prepared, "month", "revenue", type = "line", title = "Revenue")
+option <- PlotEngine::vi_plot_option(chart)
+layout <- PlotEngine::vi_layout(list(chart, chart), ncol = 2L, height = 420)
+tags <- PlotEngine::vi_layout_widget(layout)
 file <- tempfile(fileext = ".html")
-VisualizationIntelligence::vi_save(chart, file)
+PlotEngine::vi_save(chart, file)
 list(title = option$title$text, file = file)
 ```
 
@@ -2757,19 +2757,19 @@ list(title = option$title$text, file = file)
 <summary>Copy this example</summary>
 
 ```r
-series <- VisualizationIntelligence::vi_series_spec(
+series <- PlotEngine::vi_series_spec(
   "bar", data = c(42, 48), name = "Revenue"
 )
-option <- VisualizationIntelligence::vi_cartesian_option(
+option <- PlotEngine::vi_cartesian_option(
   series,
-  VisualizationIntelligence::vi_axis_spec("category", "Month", data = c("Jan", "Feb")),
-  VisualizationIntelligence::vi_axis_spec("value", "USD"),
+  PlotEngine::vi_axis_spec("category", "Month", data = c("Jan", "Feb")),
+  PlotEngine::vi_axis_spec("value", "USD"),
   title = "Revenue"
 )
-colors <- VisualizationIntelligence::vi_palette("okabe_ito", 3)
-theme <- VisualizationIntelligence::vi_theme_options("light", palette = colors)
-marks <- VisualizationIntelligence::vi_mark_line_options(100, labels = "Target")
-kept <- VisualizationIntelligence::vi_array(42)
+colors <- PlotEngine::vi_palette("okabe_ito", 3)
+theme <- PlotEngine::vi_theme_options("light", palette = colors)
+marks <- PlotEngine::vi_mark_line_options(100, labels = "Target")
+kept <- PlotEngine::vi_array(42)
 list(title = option$title$text, colors = unname(colors), mark = names(marks), first = kept[[1L]])
 ```
 
@@ -2785,33 +2785,33 @@ list(title = option$title$text, colors = unname(colors), mark = names(marks), fi
 <summary>Copy this example</summary>
 
 ```r
-family <- VisualizationIntelligence::vi_config_family("cartesian")
-reusable <- VisualizationIntelligence::vi_config_reuse("paper", list(backgroundColor = "#ffffff"))
-override <- VisualizationIntelligence::vi_series_override(
+family <- PlotEngine::vi_config_family("cartesian")
+reusable <- PlotEngine::vi_config_reuse("paper", list(backgroundColor = "#ffffff"))
+override <- PlotEngine::vi_series_override(
   "Revenue",
-  list(itemStyle = list(color = VisualizationIntelligence::vi_null()))
+  list(itemStyle = list(color = PlotEngine::vi_null()))
 )
-fresh <- VisualizationIntelligence::vi_replace(list(
+fresh <- PlotEngine::vi_replace(list(
   type = "bar", name = "Revenue",
-  data = VisualizationIntelligence::vi_array(c(42, 48))
+  data = PlotEngine::vi_array(c(42, 48))
 ))
-resolved <- VisualizationIntelligence::vi_resolve_config(
+resolved <- PlotEngine::vi_resolve_config(
   user = list(
     title = list(text = "Revenue"),
-    tooltip = list(trigger = "axis", confine = VisualizationIntelligence::vi_clear()),
+    tooltip = list(trigger = "axis", confine = PlotEngine::vi_clear()),
     series = list(fresh)
   ),
   family = family,
   reusable = list(reusable),
   series = list(override),
-  theme = VisualizationIntelligence::vi_theme("report"),
-  defaults = VisualizationIntelligence::vi_presentation_defaults(),
+  theme = PlotEngine::vi_theme("report"),
+  defaults = PlotEngine::vi_presentation_defaults(),
   clear = "legend"
 )
-checked <- VisualizationIntelligence::vi_config_validate(resolved$option)
-keys <- VisualizationIntelligence::vi_config_keys("tooltip")
-schema <- VisualizationIntelligence::vi_config_schema()
-paper <- VisualizationIntelligence::vi_config_theme(
+checked <- PlotEngine::vi_config_validate(resolved$option)
+keys <- PlotEngine::vi_config_keys("tooltip")
+schema <- PlotEngine::vi_config_schema()
+paper <- PlotEngine::vi_config_theme(
   option = list(backgroundColor = "#ffffff"),
   name = "paper"
 )
@@ -2828,8 +2828,8 @@ The catalog describes chart families and their status. A record is discovery, no
 <summary>Copy this example</summary>
 
 ```r
-catalog <- VisualizationIntelligence::vi_capability_catalog("0.2.0")
-found <- VisualizationIntelligence::vi_capabilities(search = "bar")
+catalog <- PlotEngine::vi_capability_catalog("0.2.0")
+found <- PlotEngine::vi_capabilities(search = "bar")
 list(version = catalog$catalog_version, matches = length(found))
 ```
 
@@ -2841,12 +2841,12 @@ list(version = catalog$catalog_version, matches = length(found))
 <summary>Print the contract line</summary>
 
 ```r
-payload <- VisualizationIntelligence::vi_payload(
+payload <- PlotEngine::vi_payload(
   data.table::data.table(month = "Jan", revenue = 42),
   id = "orders"
 )
-controls <- VisualizationIntelligence::vi_controls(update = "merge", replace_merge = "series")
-chart <- VisualizationIntelligence::vi_chart(list(
+controls <- PlotEngine::vi_controls(update = "merge", replace_merge = "series")
+chart <- PlotEngine::vi_chart(list(
   xAxis = list(type = "category", data = list("Jan")),
   yAxis = list(type = "value"),
   series = list(list(type = "bar", data = c(42)))
@@ -2866,9 +2866,9 @@ The package does not import shiny. The host application supplies it. These two c
 <summary>Copy this example</summary>
 
 ```r
-output_binding <- VisualizationIntelligence::visualizationintelligenceOutput("orders", height = "420px")
-renderer <- VisualizationIntelligence::renderVisualizationintelligence({
-  VisualizationIntelligence::vi_render(list(
+output_binding <- PlotEngine::plotengineOutput("orders", height = "420px")
+renderer <- PlotEngine::renderVisualizationintelligence({
+  PlotEngine::vi_render(list(
     xAxis = list(type = "category", data = list("Jan", "Feb")),
     yAxis = list(type = "value"),
     series = list(list(type = "bar", data = c(42, 48)))
@@ -2881,7 +2881,7 @@ list(output = output_binding, renderer = renderer)
 
 ## Where the rules live
 
-[`CONTRACT.md`](CONTRACT.md) is the rendering contract, also installed at `system.file("CONTRACT.md", package = "VisualizationIntelligence")`. This README shows the calls that work on the public surface. When a call changes, this page changes with it.
+[`CONTRACT.md`](CONTRACT.md) is the rendering contract, also installed at `system.file("CONTRACT.md", package = "PlotEngine")`. This README shows the calls that work on the public surface. When a call changes, this page changes with it.
 
 ## Configuration 0.3.0
 
@@ -2908,5 +2908,5 @@ the pinned ECharts 6.1.0 schema, not from one R argument per property.
 
 ## License
 
-VisualizationIntelligence is AGPL-3.0-or-later. The bundled ECharts 6.1.0 file is Apache-2.0. Its license ships at `inst/htmlwidgets/lib/echarts-6.1.0/LICENSE`.
+PlotEngine is AGPL-3.0-or-later. The bundled ECharts 6.1.0 file is Apache-2.0. Its license ships at `inst/htmlwidgets/lib/echarts-6.1.0/LICENSE`.
 

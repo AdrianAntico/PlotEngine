@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 d<-data.table(id=c(1,1+2^-52),label=c("Same supplied label","Same supplied label"),estimate=c(-0,.5),lower=c(-.1,.3),upper=c(.1,.7))
 number<-vi_forest(d,"label","estimate","lower","upper",id="id",kind="supplied interval",level=.9,xlim=c(-.2,.8),title="Exact numeric identities")

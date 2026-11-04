@@ -1,11 +1,11 @@
 # Rscript supplied-density-app.R [PORT]
 library(shiny)
-library(VisualizationIntelligence)
-source(system.file("examples","supplied-density","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"))
 ui<-fluidPage(h2("Compare supplied density profiles"),
  p("Prior and model-result ordinates are supplied upstream. All panels share the same coordinate scales. VI does not estimate, normalize, rank models or compute a posterior. Lines connect supplied ordinates visually."),
  selectInput("scenario","Supplied scenario",c("Reference"="reference","Alternative"="alternative"),selectize=FALSE),actionButton("apply","Compare supplied profiles"),
- visualizationintelligenceOutput("prior",height="310px"),visualizationintelligenceOutput("model_a",height="310px"),visualizationintelligenceOutput("model_b",height="310px"))
+ plotengineOutput("prior",height="310px"),plotengineOutput("model_a",height="310px"),plotengineOutput("model_b",height="310px"))
 server<-function(input,output,session){
  board<-density_board("reference");panel_ids<-board$facets$ids
  outputs<-c("prior","model_a","model_b")

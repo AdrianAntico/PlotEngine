@@ -27,7 +27,7 @@ test_that("ternary trusts upstream values and preserves native override and empt
  d$a[1]<-NA_real_;expect_identical(tryCatch(vi_ternary(d,"a","b","c"),error=function(e)e$code),"MISSING_GEOMETRY")
 })
 test_that("installed supplied composition workflow preserves exact scenario and identity", {
- source(system.file("examples","supplied-compositions","workflow.R",package="VisualizationIntelligence"),local=TRUE)
+ source(system.file("examples","supplied-compositions","workflow.R",package="PlotEngine"),local=TRUE)
  z<-composition_chart("Alternative");expect_identical(z$metadata$scenario,"Alternative")
  expect_identical(z$metadata$geometry$identities,c(24L,23L,22L,21L,13L,12L,11L))
  expect_identical(z$option$series[[4]]$data[[4]]$value[3:5],list(.45,.35,.2))

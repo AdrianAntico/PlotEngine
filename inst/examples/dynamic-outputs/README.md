@@ -1,6 +1,6 @@
 # Supported updates across dynamically mounted Shiny outputs
 
-Run `shiny::runApp(system.file("examples/dynamic-outputs-app.R",package="VisualizationIntelligence"))`.
+Run `shiny::runApp(system.file("examples/dynamic-outputs-app.R",package="PlotEngine"))`.
 
 A supported `vi_update_many()` batch waits for every output to mount before changing a ready peer. The example mounts its late peer after 500ms using Shiny's existing later dependency. A separate absent output times out with an explicit not-applied R receipt. While it waits, an unrelated mounted output remains usable. The consumer can mount the timed-out output and retry through the same public proxy.
 

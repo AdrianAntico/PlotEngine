@@ -5,7 +5,7 @@ evolution_frames <- function(){
 test_that("evolution keeps registered empty states and the existing native wire", {
  f<-evolution_frames();chart<-vi_selection(vi_bar(vi_frame_data(f,1),"x","y"),"id")
  before<-serialize(f,NULL);w<-vi_evolution(chart,f,labels=c("Initial","Empty","Recovery"))
- expect_s3_class(w,"visualizationintelligence");expect_length(w$jsHooks$render,2)
+ expect_s3_class(w,"plotengine");expect_length(w$jsHooks$render,2)
  wire<-jsonlite::fromJSON(w$jsHooks$render[[2]]$data$wire,simplifyVector=FALSE)
  expect_identical(wire$x$version,"1.0.0");expect_identical(wire$x$op,"frames");expect_length(wire$x$spec$frames,3)
  expect_null(wire$x$spec$frames[[1]]$widget);expect_length(wire$x$spec$frames[[2]]$widget$option$dataset$source$x,0)
@@ -27,20 +27,20 @@ test_that("browser frame acknowledgements lazily synchronize R customization tem
  f<-evolution_frames();c<-vi_selection(vi_bar(vi_frame_data(f,1),"x","y"),"id")
  s<-new.env();s$input<-list();s$ns<-identity;s$wire<-NULL;s$sendCustomMessage<-function(type,message)s$wire<-message
  p<-vi_proxy("plot",s,c,frames=f)
- accept<-VisualizationIntelligence:::.vi_accept_ack
- accept(p,list(status="applied",chart_id="one",revision=4L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[3],index=3L)))
+ accept<-PlotEngine:::.vi_accept_ack
+ accept(p,list(status="applied",chart_id="one",revision=4L,metadata_status="current",playback=list(id="collection",key=PlotEngine:::.vi_frame_keys(f)[3],index=3L)))
  expect_true(p$frame_dirty);vi_update(p,title="Current phase")
  packet<-jsonlite::fromJSON(s$wire,simplifyVector=FALSE)
  expect_identical(packet$x$op,"frames");expect_identical(packet$x$spec$index,3L)
  expect_identical(unlist(packet$x$spec$frames[[3]]$widget$option$dataset$source$y),c(6L,8L));expect_false(p$frame_dirty)
- accept(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="collection",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
+ accept(p,list(status="applied",chart_id="one",revision=2L,metadata_status="current",playback=list(id="collection",key=PlotEngine:::.vi_frame_keys(f)[1],index=1L)))
  expect_null(p$frame_position);expect_false(p$frame_dirty)
 })
 
 
 test_that("shared frame presentation equals uncached compilation without data caching", {
  f<-evolution_frames();c<-vi_selection(vi_line(vi_frame_data(f,1),"x","y",label_by="id",tooltip_fields=c("id","y")),"id")
- build<-VisualizationIntelligence:::.vi_evolution_spec
+ build<-PlotEngine:::.vi_evolution_spec
  args<-list(c,f,1L,NULL,1000,FALSE,FALSE,FALSE,NULL,"columns")
  fast<-do.call(build,c(args,list(reuse=TRUE)));slow<-do.call(build,c(args,list(reuse=FALSE)))
  # An empty registered state changes the source length. Width queries stay on each frame.
@@ -65,7 +65,7 @@ test_that("refused frame rebinding restores the acknowledged supplied collection
  p<-vi_proxy("plot",s,c,frames=f);p$frame_collection<-"original"
  short<-vi_prepare_frames(data.frame(t=3L,id="A",x=1,y=6),"t","id")
  vi_bind_frames(p,short)
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="original",key=VisualizationIntelligence:::.vi_frame_keys(f)[1],index=1L)))
+ PlotEngine:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="original",key=PlotEngine:::.vi_frame_keys(f)[1],index=1L)))
  expect_identical(p$frame_source,f);expect_identical(p$frame_collection,"original");expect_null(p$frame_pending_sequence)
  vi_seek(p,frame_key=data.frame(t=2L));expect_identical(p$sequence,2L)
 })
@@ -76,7 +76,7 @@ test_that("overlapping rebind refusal does not invent an unacknowledged R source
  s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)NULL
  p<-vi_proxy("plot",s,c,frames=f);p$frame_collection<-"original"
  vi_bind_frames(p,f);vi_bind_frames(p,f)
- VisualizationIntelligence:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="unretained-intermediate",key="other",index=1L)))
+ PlotEngine:::.vi_accept_ack(p,list(status="refused",metadata_status="current",request=list(token=p$token,sequence=p$sequence),playback=list(id="unretained-intermediate",key="other",index=1L)))
  expect_null(p$frame_source);expect_null(p$frame_collection);expect_null(p$frame_pending_sequence)
 })
 
@@ -84,16 +84,16 @@ test_that("overlapping rebind refusal does not invent an unacknowledged R source
 test_that("scenario navigation orders only supplied registry keys and preserves typed time", {
  d<-data.frame(policy=c("base","base","alt","alt"),t=c(10,0,0,4.5),id="A",x=1,y=1:4)
  f<-vi_prepare_frames(d,"t","id",scenario="policy");before<-serialize(f,NULL)
- nav<-VisualizationIntelligence:::.vi_frame_navigation(f)
+ nav<-PlotEngine:::.vi_frame_navigation(f)
  expect_identical(unlist(nav$positions[[1]]),c(2L,1L));expect_identical(unlist(nav$positions[[2]]),c(3L,4L))
  expect_identical(unlist(nav$time_labels),c("10","0","0","4.5"))
  expect_identical(nav$time_keys[[2]],nav$time_keys[[3]])
  expect_identical(serialize(f,NULL),before)
- expect_identical(unlist(VisualizationIntelligence:::.vi_frame_navigation(f,frame_order="supplied")$positions[[1]]),1:2)
- expect_null(VisualizationIntelligence:::.vi_frame_navigation(f,"frames"))
+ expect_identical(unlist(PlotEngine:::.vi_frame_navigation(f,frame_order="supplied")$positions[[1]]),1:2)
+ expect_null(PlotEngine:::.vi_frame_navigation(f,"frames"))
  expect_error(vi_evolution(vi_line(vi_frame_data(f,1),"x","y"),f,navigation="guess"),"arg")
  f$frame_keys$t<-as.POSIXct("2026-10-25",tz="UTC")+f$frame_keys$t
- expect_match(VisualizationIntelligence:::.vi_frame_navigation(f)$time_labels[[1]],"2026-10-25")
+ expect_match(PlotEngine:::.vi_frame_navigation(f)$time_labels[[1]],"2026-10-25")
 })
 
 

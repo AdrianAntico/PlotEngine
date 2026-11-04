@@ -13,7 +13,7 @@ test_that("existing native appearance styles complete compositions without mutat
 })
 test_that("appearance token projection rejects CSS injection and leaves native choices intact", {
  widget<-structure(list(x=list(option=list(backgroundColor="red;display:none",textStyle=list(fontFamily="x}</style>")))),class="htmlwidget")
- style<-VisualizationIntelligence:::.vi_composition_style(list(widget))
+ style<-PlotEngine:::.vi_composition_style(list(widget))
  expect_false(grepl("display:none|</style>",style))
  d<-data.frame(x=1:3,y=c(2,4,3));c<-Lines(data=d,x="x",y="y",theme="nocturne")
  # Nocturne places the toolbox at 74. This chart also publishes a one-line
@@ -42,7 +42,7 @@ test_that("generated responsive branches retain curated grid appearance and nati
  d<-data.frame(x=1:3,y=c(2,4,3))
  c<-Lines(data=d,x="x",y="y",theme="nocturne")
  for(m in vi_plot_option(c)$media)if(!is.null(m$option$yAxis)) {
-  axes<-VisualizationIntelligence:::.vi_config_components(m$option$yAxis)
+  axes<-PlotEngine:::.vi_config_components(m$option$yAxis)
   for(a in axes)expect_identical(a$splitLine$lineStyle$type,"solid")
  }
  native<-list(media=list(list(query=list(maxWidth=700),option=list(yAxis=list(splitLine=list(lineStyle=list(color="#ff5500",type="dotted")))))))

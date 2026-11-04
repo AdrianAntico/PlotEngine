@@ -1,8 +1,8 @@
 args<-commandArgs(TRUE);stopifnot(length(args)==2L)
 root<-normalizePath(args[1],winslash="/");out<-normalizePath(args[2],winslash="/",mustWork=TRUE)
-.libPaths(c(file.path(dirname(out),"R_LIB_CURRENT"),file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VisualizationIntelligence-0.3.0-Codex/check-317515b/VisualizationIntelligence.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
+.libPaths(c(file.path(dirname(out),"R_LIB_CURRENT"),file.path(dirname(out),"R_LIB"),"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/PlotEngine-0.3.0-Codex/check-317515b/PlotEngine.Rcheck","C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/Weekly-Product-Release-4/runtime-candidate/library",.libPaths()))
 extra_libraries<-Sys.getenv(c("VI_BACKEND_LIBRARY","VI_COMPETITOR_CURRENT_LIBRARY","VI_COMPETITOR_LIBRARY","VI_DEPENDENCY_LIBRARY"));.libPaths(c(extra_libraries[nzchar(extra_libraries)],.libPaths()))
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 source(file.path(root,"candidates.R"));source(file.path(root,"generated-appearance.R"))
 d<-data.table(x=c(1,2,3),a=c(2,4,6),b=c(3,5,7),rate=c(.1,.2,.3),lower=c(1,2,3),upper=c(3,6,9))
 d2<-data.table(x=c(1,3,5),a=c(10,20,30))
@@ -148,5 +148,5 @@ for(file in setdiff(list.files(aproot,full.names=TRUE),file.path(aproot,"PlotFun
   }
 }
 jsonlite::write_json(inventory,file.path(out,"AUTOPLOTS_MAINTAINED_SIGNATURES.json"),auto_unbox=TRUE,pretty=TRUE,null="null")
-session<-list(r=R.version.string,platform=R.version$platform,libPaths=.libPaths(),versions=lapply(c("VisualizationIntelligence","AutoPlots","echarts4r","echarty","data.table","htmlwidgets","data.tree"),function(p)list(package=p,version=as.character(packageVersion(p)),path=find.package(p))))
+session<-list(r=R.version.string,platform=R.version$platform,libPaths=.libPaths(),versions=lapply(c("PlotEngine","AutoPlots","echarts4r","echarty","data.table","htmlwidgets","data.tree"),function(p)list(package=p,version=as.character(packageVersion(p)),path=find.package(p))))
 jsonlite::write_json(session,file.path(out,"R_RUNTIME.json"),auto_unbox=TRUE,pretty=TRUE)

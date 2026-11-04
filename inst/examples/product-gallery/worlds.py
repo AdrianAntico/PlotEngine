@@ -1,7 +1,7 @@
 """Build all three source-bound scientific worlds using installed VI."""
 from pathlib import Path
 import importlib.util,sys,json
-import visualization_intelligence as vi
+import plotengine as vi
 def load(name,path):
  s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 def build():

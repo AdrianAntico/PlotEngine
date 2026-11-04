@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 raw <- data.table(group=c("A","B","A"),value=c(3,2,5))
 summary <- vi_group_summary(raw,by="group",measure="value",method="sum",missing="reject")

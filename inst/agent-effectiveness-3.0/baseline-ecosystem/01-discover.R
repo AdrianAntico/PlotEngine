@@ -2,5 +2,5 @@ source('bootstrap.R')
 print(vi_discover())
 print(str(inputs))
 for (topic in c('vi_discover','vi_spec','vi_experience_tables','vi_design_registry','vi_spec_modify','vi_export')) {
- cat('\nHELP:',topic,'\n'); h<-help(topic,package='VisualizationIntelligence'); if(length(h))cat(tools::Rd2txt(utils:::.getHelpFile(h)))
+ cat('\nHELP:',topic,'\n'); h<-help(topic,package='PlotEngine'); if(length(h))cat(tools::Rd2txt(utils:::.getHelpFile(h)))
 }

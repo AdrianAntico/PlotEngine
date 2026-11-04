@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 response_input<-function(scenario="baseline") {
- all<-fread(system.file("examples","response-surface","cells.csv",package="VisualizationIntelligence"))
+ all<-fread(system.file("examples","response-surface","cells.csv",package="PlotEngine"))
  selected<-scenario;d<-all[all$scenario==selected]
  if(!nrow(d))stop("Select one supplied scenario",call.=FALSE)
  list(data=d,metadata=list(source=list(id="illustrative supplied intervention results"),scenario=scenario,

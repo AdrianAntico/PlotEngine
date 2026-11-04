@@ -1,8 +1,8 @@
 # Supplied event-time results
 
 ```r
-source(system.file("examples", "event-time-views.R", package="VisualizationIntelligence"))
-shiny::runApp(system.file("examples", "event-time-views-app.R", package="VisualizationIntelligence"))
+source(system.file("examples", "event-time-views.R", package="PlotEngine"))
+shiny::runApp(system.file("examples", "event-time-views-app.R", package="PlotEngine"))
 ```
 
 The literal synthetic fixtures supply survival and two cumulative-incidence functions for two cohorts. VI computes no estimator, hazard, risk set or competing-event allocation. `vi_event_time_views()` accepts an ordinary table plus metadata, or a retained prepared object, and returns ordinary `curve` and optional `risk` charts.

@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_editable_discovery_calls_existing_runtime_lifecycle():
     row=next(r for r in vi.capabilities("save chart as editable file and reopen") if r["id"]=="workflow.editable_archive")

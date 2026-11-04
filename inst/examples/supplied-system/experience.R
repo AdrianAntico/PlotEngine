@@ -1,9 +1,9 @@
 # Rscript experience.R NEW_OUTPUT_DIRECTORY [SUPPLIED_CSV]
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 args<-commandArgs(TRUE);out<-args[1]
 if(dir.exists(out))stop('Choose a new output directory')
-file<-if(length(args)>1)args[2] else system.file('examples/supplied-system/states.csv',package='VisualizationIntelligence',mustWork=TRUE)
+file<-if(length(args)>1)args[2] else system.file('examples/supplied-system/states.csv',package='PlotEngine',mustWork=TRUE)
 d<-fread(file);original<-copy(d)
 invisible(vi_config(trust=FALSE))
 make<-function(x)vi_evolution(function(z)vi_selection(Points(z,x,'outcome',group='id',symbol_size=16,

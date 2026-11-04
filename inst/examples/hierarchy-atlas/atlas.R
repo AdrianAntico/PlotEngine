@@ -1,6 +1,6 @@
 # Installed public VI. The tables are illustrative hierarchy fixtures.
 # Parent links, node ids, labels, and values are the supplied columns.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1]]
 here <- args[[2]]

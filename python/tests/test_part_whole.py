@@ -4,7 +4,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
-import visualization_intelligence as vi
+import plotengine as vi
 
 THEMES = ['studio', 'nocturne', 'editorial', 'aurora', 'copper', 'ink']
 

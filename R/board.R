@@ -55,10 +55,10 @@
     stop("A panel holds one chart.", call. = FALSE)
   }
   if (inherits(chart, "htmlwidget")) {
-    if (!inherits(chart, "visualizationintelligence") ||
+    if (!inherits(chart, "plotengine") ||
         !is.list(chart[["x"]][["option"]]) ||
         !is.list(chart[["x"]][["controls"]])) {
-      stop("A panel widget must be a visualizationintelligence htmlwidget.", call. = FALSE)
+      stop("A panel widget must be a plotengine htmlwidget.", call. = FALSE)
     }
     return(.vi_board_copy_widget(chart))
   }
@@ -69,7 +69,7 @@
     return(.vi_board_copy_widget(vi_render(chart, width = "100%", height = "100%")))
   }
   stop(
-    "A panel accepts a visualizationintelligence widget, a vi_chart, a vi_visualization, or a named ECharts option list.",
+    "A panel accepts a plotengine widget, a vi_chart, a vi_visualization, or a named ECharts option list.",
     call. = FALSE
   )
 }
@@ -109,7 +109,7 @@
 #' ECharts axis, grid, or series indexes. Leave both \code{NULL} to flow the
 #' panel in order. A flowing panel uses \code{rowspan} 1 and \code{colspan} 1.
 #'
-#' @param chart A visualizationintelligence htmlwidget, a \code{vi_chart},
+#' @param chart A plotengine htmlwidget, a \code{vi_chart},
 #'   a \code{vi_visualization}, or a named ECharts option list.
 #' @param row,col 1-based grid position. Supply both, or neither.
 #' @param rowspan,colspan Positive span in grid cells.
@@ -247,7 +247,7 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
   }
   structure(
     list(
-      contract = "visualizationintelligence.board",
+      contract = "plotengine.board",
       version = "0.2.0",
       panels = resolved,
       columns = columns,

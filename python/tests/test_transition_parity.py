@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def tables():
  return pl.DataFrame({'id':['A','B'],'label':['First','Second']}),pl.DataFrame({'source':['A','A','B'],'target':['A','B','A'],'value':[0.,1.0000000000000002,-0.]})

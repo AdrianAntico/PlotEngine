@@ -1,4 +1,4 @@
-list(contract = "visualizationintelligence.spec", version = "1.0", 
+list(contract = "plotengine.spec", version = "1.0", 
     family = "vi_scene", mapping = structure(list(), names = character(0)), 
     args = list(nodes = list(data_ref = "scene_nodes"), edges = list(
         data_ref = "scene_edges"), layout = "layered", transition = FALSE, 

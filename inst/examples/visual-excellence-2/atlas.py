@@ -1,7 +1,7 @@
 """Run with the installed public VI package. CSVs are explicit display fixtures."""
 from pathlib import Path
 import json,sys,polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 HERE=Path(__file__).parent
 OUT=Path(sys.argv[1]);OUT.mkdir(parents=True,exist_ok=True)
 baseline='--baseline'in sys.argv

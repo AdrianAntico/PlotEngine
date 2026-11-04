@@ -3,7 +3,7 @@
   "R_path": null,
   "Rscript_path": null,
   "rpy2": false,
-  "installed_package": "/usr/local/lib/python3.12/site-packages/visualization_intelligence/__init__.py",
+  "installed_package": "/usr/local/lib/python3.12/site-packages/plotengine/__init__.py",
   "python": "3.12.15 (main, Oct 21 2026, 01:08:20) [GCC 14.2.0]",
   "platform": "Linux-5.10.16.3-microsoft-standard-WSL2-x86_64-with-glibc2.41",
   "polars": "1.44.2",
@@ -35,8 +35,8 @@
         "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
         "sha256": "c6bdf8eb5a5e2596236c44d5811730a815db6607f5894ac4639719fabc80a148"
       },
-      "visualizationintelligence.js": {
-        "source": "inst/htmlwidgets/visualizationintelligence.js",
+      "plotengine.js": {
+        "source": "inst/htmlwidgets/plotengine.js",
         "sha256": "0a093f173c04f895b0a80d56cb48173e59c0dcbd4aad2706ccca5b43244e1798"
       },
       "capabilities.json": {

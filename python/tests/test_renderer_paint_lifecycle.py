@@ -16,7 +16,7 @@ for(let i=0;i<2;i++){
 }
 const root={VIPlayer:{state:()=>({playing:false}),pause(){},play(){},has:()=>false},VISelection:{read:()=>({keys:[],active:[],latent:[]}),targets:()=>charts,select(){charts.forEach((c,i)=>{if(input.mode==='failure'&&i===1)throw Error('native action failed');if(input.mode==='delayed')pending.push(c);else c.finish();});}},setTimeout(){},clearTimeout(){}};
 const context={window:root,document:{getElementById:id=>els.find(e=>e.id===id),addEventListener(){}},WeakMap,Map,Set,JSON,Object,Array,Number,Error};
-vm.runInNewContext(input.source,context);const vi=root.VisualizationIntelligence;
+vm.runInNewContext(input.source,context);const vi=root.PlotEngine;
 els.forEach(el=>vi.attach(el,{},{}));
 let result={initial:els.map(el=>vi.state(el))};
 if(input.mode==='pending'){
@@ -34,7 +34,7 @@ process.stdout.write(JSON.stringify(result));
 def probe(mode):
     node=shutil.which('node')
     if not node:pytest.skip('Node required for native-event attribution unit checks')
-    source=files('visualization_intelligence').joinpath('assets/vi-live.js').read_text()
+    source=files('plotengine').joinpath('assets/vi-live.js').read_text()
     return json.loads(subprocess.check_output([node,'-e',PROGRAM],input=json.dumps(dict(mode=mode,source=source)).encode()))
 
 

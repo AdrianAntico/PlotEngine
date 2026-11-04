@@ -9,7 +9,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def readings(n: int) -> pl.DataFrame:

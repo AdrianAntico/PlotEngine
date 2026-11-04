@@ -1,4 +1,4 @@
-Package: VisualizationIntelligence
+Package: PlotEngine
 Type: Package
 Title: Native ECharts Visualization and Capability Discovery
 Version: 0.3.0
@@ -15,8 +15,8 @@ Description: Authors native Apache ECharts options, composes prepared analytical
     reusable fragments, chart-family settings, series overrides, and explicit
     user values, and checks them against the pinned ECharts 6.1.0 option schema.
 License: AGPL (>= 3) + file LICENSE
-URL: https://github.com/AdrianAntico/VisualizationIntelligence
-BugReports: https://github.com/AdrianAntico/VisualizationIntelligence/issues
+URL: https://github.com/AdrianAntico/PlotEngine
+BugReports: https://github.com/AdrianAntico/PlotEngine/issues
 Depends: R (>= 4.1.0)
 Imports: htmlwidgets (>= 1.5.0), data.table (>= 1.14.0), tools, htmltools,
     jsonlite (>= 1.8.0)

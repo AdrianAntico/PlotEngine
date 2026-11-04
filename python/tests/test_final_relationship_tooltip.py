@@ -1,7 +1,7 @@
 import json
 import subprocess
 from pathlib import Path
-import visualization_intelligence as vi
+import plotengine as vi
 
 
 def test_shared_relationship_tooltip_preserves_direction_values_and_literal_text():

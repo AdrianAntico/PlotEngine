@@ -1,5 +1,5 @@
 source('bootstrap.R')
 print(vi_discover('ranking package returns',compact=TRUE,executable=TRUE))
-cat(readLines(system.file('HUMAN_AGENT_EXPERIENCE.md',package='VisualizationIntelligence')),sep='\n')
-cat(readLines(system.file('examples/human-agent-experience.R',package='VisualizationIntelligence')),sep='\n')
+cat(readLines(system.file('HUMAN_AGENT_EXPERIENCE.md',package='PlotEngine')),sep='\n')
+cat(readLines(system.file('examples/human-agent-experience.R',package='PlotEngine')),sep='\n')
 print(inputs$ranking)

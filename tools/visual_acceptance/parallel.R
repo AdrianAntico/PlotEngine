@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]]
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 d<-as.data.table(jsonlite::fromJSON('tools/visual_acceptance/parallel-data.json'));fields<-names(d)[1:10]
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 for(n in c(6,10))for(grouped in c(FALSE,TRUE)) {
@@ -14,4 +14,4 @@ for(mode in c('grid','tabs','sections')) {
  c<-Parallel(d,fields[1:6],group='cohort',display=mode,height=500)
  htmltools::save_html(c,file.path(out,paste0(mode,'.html')))
 }
-cat(find.package('VisualizationIntelligence'),'\n')
+cat(find.package('PlotEngine'),'\n')

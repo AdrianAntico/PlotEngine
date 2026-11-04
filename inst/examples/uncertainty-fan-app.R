@@ -1,8 +1,8 @@
 # Rscript uncertainty-fan-app.R [PORT]
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures<-system.file("examples","uncertainty-fan",package="VisualizationIntelligence")
+fixtures<-system.file("examples","uncertainty-fan",package="PlotEngine")
 summary<-fread(file.path(fixtures,"summary.csv"));paths<-fread(file.path(fixtures,"paths.csv"))
 make_views<-function(scenario="baseline",show="both") {
  selected_scenario<-scenario
@@ -25,7 +25,7 @@ ui<-fluidPage(h2("Inspect supplied uncertainty and simulation paths"),
  fluidRow(column(4,selectInput("scenario","Supplied scenario",c("baseline","intervention"),selectize=FALSE)),
  column(4,selectInput("intervals","Displayed intervals",c("90% and 50%"="both","50% only"="central"),selectize=FALSE)),
  column(4,actionButton("apply","Inspect supplied results"))),
- visualizationintelligenceOutput("fan",height="430px"),visualizationintelligenceOutput("trajectories",height="360px"))
+ plotengineOutput("fan",height="430px"),plotengineOutput("trajectories",height="360px"))
 server<-function(input,output,session){
  initial<-make_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
  for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(vi_widget(chart))})

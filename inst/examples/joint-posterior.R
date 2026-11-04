@@ -1,5 +1,5 @@
-library(VisualizationIntelligence)
-source(system.file("examples","joint-posterior","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","joint-posterior","workflow.R",package="PlotEngine"))
 v<-posterior_views();board<-vi_board(v,columns=2)
 a<-commandArgs(trailingOnly=TRUE)
 if(length(a))vi_export(board,a[[1]],title="Supplied joint posterior and marginals") else vi_board_html(board)

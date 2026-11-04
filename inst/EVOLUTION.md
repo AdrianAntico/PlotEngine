@@ -6,7 +6,7 @@ The player preloads existing native chart/frame options and metadata. It selects
 
 Presentation is a registration snapshot. Rebind a changed template to change all frame presentations. Live event handlers persist across frames. Manual full-chart updates pause playback and synchronize the current supplied key when known; otherwise controls report an out-of-sync chart until an explicit seek/play restores a registered state. Groups have one clock; it stops at the last frame unless loop is requested. Autoplay is off by default. Detached widgets release their player/frame references and timers.
 
-JavaScript consumers use VisualizationIntelligence.registerFrames, seek, play, pause and frameState over the existing update1.0.0 contract. Readback includes playback id/key/index/label/count/playing/in_sync and the same scientific metadata. R-object construction is not a live update. Saved widgets restart from their authored initial supplied state; they do not capture a later browser state implicitly.
+JavaScript consumers use PlotEngine.registerFrames, seek, play, pause and frameState over the existing update1.0.0 contract. Readback includes playback id/key/index/label/count/playing/in_sync and the same scientific metadata. R-object construction is not a live update. Saved widgets restart from their authored initial supplied state; they do not capture a later browser state implicitly.
 
 This is bounded preloaded playback, not an unbounded streaming store or cross-session transaction. Use existing server-driven updates for very large or continuously arriving frame sets. Full native ECharts options and explicit JavaScript callbacks remain supported.
 

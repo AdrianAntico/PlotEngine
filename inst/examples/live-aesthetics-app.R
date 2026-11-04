@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(id=c("A","B","C"),x=1:3,y=c(1+2^-52,-1/Inf,4),mass=c(1,4,9),region=c("East","West","East"))
 chart<-vi_scatter(d,"x","y",title="Supplied observations",zoom=TRUE)
@@ -6,7 +6,7 @@ ui<-fluidPage(titlePanel("Customize the live chart through named arguments"),
  actionButton("map","Map supplied color, size and labels"),actionButton("refresh","Replace observations"),
  actionButton("clear","Clear mappings"),actionButton("invalid","Try an unavailable column"),
  actionButton("describe","Use an authored accessible description"),actionButton("auto_description","Restore native description"),
- visualizationintelligenceOutput("plot",height="500px"),textOutput("error"),verbatimTextOutput("receipt"))
+ plotengineOutput("plot",height="500px"),textOutput("error"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  output$plot<-renderVisualizationintelligence(vi_widget(chart))
  p<-vi_proxy("plot",session,chart);error<-reactiveVal("")

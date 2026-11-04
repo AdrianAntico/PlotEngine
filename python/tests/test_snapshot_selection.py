@@ -3,7 +3,7 @@ import json
 from zipfile import ZipFile,ZIP_DEFLATED
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 KEY='node:19:character:character2:VA'
 def world():
@@ -18,7 +18,7 @@ def test_selected_identities_save_reopen_and_edit_without_dataset_reconstruction
   monkeypatch.setattr(live,'state',lambda *,index,timeout:receipt(w.charts[index]))
   snap=live.snapshot(capture_position=True)
  path=snap.save(tmp_path/'selected.vi');restored=vi.open_chart(path)
- from visualization_intelligence.display import chart_payload
+ from plotengine.display import chart_payload
  assert all(chart_payload(c)['view_state']['selection']==[KEY] for c in restored.charts)
  assert all(c._frames['index']==2 for c in restored.charts)
  edited=restored.edit_view(0,title='Edited').evolve(interval=125)
@@ -69,7 +69,7 @@ def test_composed_data_reference_edit_preserves_selected_identity_state(monkeypa
  opened=vi.open_chart(captured.save(tmp_path/'base.vi'))
  name=opened.data_refs[0];changed=opened.data(name).with_columns((pl.col('y')+1).alias('y'))
  revised=opened.update(data_refs={name:changed})
- from visualization_intelligence.display import chart_payload
+ from plotengine.display import chart_payload
  assert all(chart_payload(c)['view_state']['selection']==[KEY] for c in revised.charts)
  assert opened.data(name)['y'].to_list()==[1.,2.,3.,4.]
  assert revised.data(name)['y'].to_list()==[2.,3.,4.,5.]

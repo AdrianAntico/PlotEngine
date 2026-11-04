@@ -1,6 +1,6 @@
 # Installed public VI. The tables are illustrative geometry fixtures.
 # Vectors, intervals, compositions, and grid values are supplied. Nothing is estimated.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1]]
 here <- args[[2]]

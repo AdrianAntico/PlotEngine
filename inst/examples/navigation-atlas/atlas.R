@@ -1,6 +1,6 @@
 # Installed public VI. These tables are display fixtures, not estimates.
 # Navigation changes the visible window. It does not drop or recompute rows.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- if (length(args)) args[[1]] else tempfile("vi-nav-")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)

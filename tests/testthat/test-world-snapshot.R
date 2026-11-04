@@ -5,24 +5,24 @@ capture_fixture <- function(family="line") {
  w<-vi_evolution(c,f,playback_group="capture-linked",interval=400,height=540)
  s<-new.env();s$input<-list();s$ns<-identity;s$messages<-list();s$sendCustomMessage<-function(type,message)s$messages[[length(s$messages)+1L]]<-message
  p<-vi_proxy("plot",s,chart=w,frames=f)
- spec<-VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[VisualizationIntelligence:::.vi_evolution_hook(w)]]$data$wire)$spec
+ spec<-PlotEngine:::.vi_wire_read(w$jsHooks$render[[PlotEngine:::.vi_evolution_hook(w)]]$data$wire)$spec
  ack<-list(chart_id="native-engine",revision=3L,status="applied",stage="render_finished",metadata_status="current",selection=list(keys=list("node:19:character:character2:VA")),
    playback=list(id=spec$id,key=spec$keys[[4L]],index=4L,playing=FALSE,in_sync=TRUE,interval=400,loop=FALSE))
  publish<-function(a=ack){s$input$plot_vi_state<-as.character(jsonlite::toJSON(a,auto_unbox=TRUE,null="null",digits=NA));invisible(a)}
  publish();list(p=p,w=w,f=f,s=s,ack=ack,publish=publish)
 }
-capture_spec <- function(w)VisualizationIntelligence:::.vi_wire_read(w$jsHooks$render[[VisualizationIntelligence:::.vi_evolution_hook(w)]]$data$wire)$spec
-capture_values <- function(w){s<-capture_spec(w);lapply(s$frames,function(m){o<-if(is.null(m$widget))VisualizationIntelligence:::.vi_message_widget(w,NULL)$option else m$widget$option;VisualizationIntelligence:::.vi_wire_read(VisualizationIntelligence:::.vi_live_wire(list(option=o)))$option})}
-capture_display <- function(w){o<-w$x$option;for(h in w$jsHooks$render)if(identical(h$code,VisualizationIntelligence:::.vi_style_hook))o<-VisualizationIntelligence:::.vi_style_apply_r(o,attr(h,"vi_style_ops"));o}
+capture_spec <- function(w)PlotEngine:::.vi_wire_read(w$jsHooks$render[[PlotEngine:::.vi_evolution_hook(w)]]$data$wire)$spec
+capture_values <- function(w){s<-capture_spec(w);lapply(s$frames,function(m){o<-if(is.null(m$widget))PlotEngine:::.vi_message_widget(w,NULL)$option else m$widget$option;PlotEngine:::.vi_wire_read(PlotEngine:::.vi_live_wire(list(option=o)))$option})}
+capture_display <- function(w){o<-w$x$option;for(h in w$jsHooks$render)if(identical(h$code,PlotEngine:::.vi_style_hook))o<-PlotEngine:::.vi_style_apply_r(o,attr(h,"vi_style_ops"));o}
 
 test_that("R captures paused supplied position and selection without rebuilding observations",{
- z<-capture_fixture();before<-serialize(z$w,NULL);wire<-z$w$jsHooks$render[[VisualizationIntelligence:::.vi_evolution_hook(z$w)]]$data$wire
+ z<-capture_fixture();before<-serialize(z$w,NULL);wire<-z$w$jsHooks$render[[PlotEngine:::.vi_evolution_hook(z$w)]]$data$wire
  out<-vi_snapshot(z$p);s<-capture_spec(out)
  expect_equal(s$index,4);expect_false(s$autoplay);expect_equal(s$interval,400)
  expect_equal(capture_values(out),capture_values(z$w),tolerance=0)
  expect_identical(serialize(z$w,NULL),before)
  expect_identical(attr(out,"vi_capture_state")$selection,z$ack$selection$keys)
- hook<-Filter(function(h)identical(h$code,VisualizationIntelligence:::.vi_snapshot_selection_hook),out$jsHooks$render)
+ hook<-Filter(function(h)identical(h$code,PlotEngine:::.vi_snapshot_selection_hook),out$jsHooks$render)
  expect_length(hook,1);expect_identical(hook[[1]]$data$keys,z$ack$selection$keys)
  path<-tempfile(fileext=".rds");vi_save(z$p,path);opened<-vi_open(path)
  expect_equal(capture_spec(opened)$index,4);expect_equal(capture_values(opened),capture_values(out),tolerance=0)
@@ -76,9 +76,9 @@ test_that("rebinding preserves authored group and panel dimensions for restorati
 
 
 test_that("generated bar formatters survive capture but changed scripts stay refused",{
- old_trust<-VisualizationIntelligence:::.vi_trust_enabled();vi_config(trust=FALSE)
+ old_trust<-PlotEngine:::.vi_trust_enabled();vi_config(trust=FALSE)
  on.exit(vi_config(trust=old_trust),add=TRUE)
- expect_false(VisualizationIntelligence:::.vi_trust_enabled())
+ expect_false(PlotEngine:::.vi_trust_enabled())
  z<-capture_fixture("bar");out<-vi_snapshot(z$p)
  expect_equal(capture_spec(out)$index,4);expect_equal(capture_values(out),capture_values(z$w),tolerance=0)
  z<-capture_fixture("bar")
@@ -91,7 +91,7 @@ test_that("capture preserves an existing selection group instead of replacing it
  a<-capture_fixture();b<-capture_fixture()
  a$p$frame_widget$x$controls$group<-"existing-selection";b$p$frame_widget$x$controls$group<-"existing-selection"
  # Controls are restored from the supplied target frame during capture.
- for(z in list(a,b)){hook<-VisualizationIntelligence:::.vi_evolution_hook(z$p$frame_widget);m<-VisualizationIntelligence:::.vi_wire_read(z$p$frame_widget$jsHooks$render[[hook]]$data$wire);m$spec$controls$group<-"existing-selection";z$p$frame_widget$jsHooks$render[[hook]]$data$wire<-VisualizationIntelligence:::.vi_live_wire(m)}
+ for(z in list(a,b)){hook<-PlotEngine:::.vi_evolution_hook(z$p$frame_widget);m<-PlotEngine:::.vi_wire_read(z$p$frame_widget$jsHooks$render[[hook]]$data$wire);m$spec$controls$group<-"existing-selection";z$p$frame_widget$jsHooks$render[[hook]]$data$wire<-PlotEngine:::.vi_live_wire(m)}
  out<-vi_snapshot(list(a$p,b$p));expect_identical(out$link,"existing-selection")
 })
 

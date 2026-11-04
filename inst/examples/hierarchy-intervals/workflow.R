@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 library(data.table)
-hierarchy_fixture<-function(name)fread(system.file("examples","hierarchy-intervals",paste0(name,".csv"),package="VisualizationIntelligence"),na.strings="")
+hierarchy_fixture<-function(name)fread(system.file("examples","hierarchy-intervals",paste0(name,".csv"),package="PlotEngine"),na.strings="")
 hierarchy_interval_views<-function(scenario="Reference",branch="Operations") {
  selected<-scenario;chosen<-branch
  points<-hierarchy_fixture("points")[scenario==selected]

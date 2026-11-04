@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
 data=pl.read_csv(Path(__file__).with_name('calendar-allocation.csv'),try_parse_dates=True)
 first=data.head(5)

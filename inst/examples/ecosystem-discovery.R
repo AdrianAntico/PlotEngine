@@ -1,5 +1,5 @@
 # Optional real-owner example. No owner package is a new VI dependency.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 if(!requireNamespace("ProbabilityEngine",quietly=TRUE)||!requireNamespace("MathematicalIntelligence",quietly=TRUE))
  stop("Install the two upstream packages explicitly; VI does not substitute their calculations")

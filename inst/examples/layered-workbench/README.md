@@ -1,6 +1,6 @@
 # Ordinary mixed analytical layers
 
-Run `source(system.file("examples/layered-workbench.R",package="VisualizationIntelligence"))` to view the board, or `Rscript layered-workbench.R NEW_EXPORT_DIRECTORY` to save a portable offline copy.
+Run `source(system.file("examples/layered-workbench.R",package="PlotEngine"))` to view the board, or `Rscript layered-workbench.R NEW_EXPORT_DIRECTORY` to save a portable offline copy.
 
 The first chart combines directly supplied observed bars, a forecast line, a conversion line on a second axis, an explicitly supplied prediction interval and a reference target. The other charts demonstrate `vi_bar(...,group="channel",stack=TRUE)` and an ordinary constructor with one extra layer. Colors, dashes, widths, labels, axis bounds, typography, tooltip precision and supplied intervals are named arguments. Native options and JavaScript callbacks remain available.
 

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "catalog_version": "0.2.0",
   "package_version_target": "0.2.0",
-  "title": "VisualizationIntelligence visualization-capability catalog",
+  "title": "PlotEngine visualization-capability catalog",
   "scope": "Versioned package documentation/discovery artifact; not scientific authority or runtime admission registry.",
   "captured_utc": "2026-10-23T23:33:27.007533+00:00",
   "sources": [
@@ -25,13 +25,13 @@
       "path": "inst/CONTRACT.md",
       "sha256": "bf1e5f9dbe603246cc6b98634103fda09f074f357248205f17714ec276391d2c",
       "status": "Canonical published rendering contract authenticated read-only.",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "4595610c524d8bd354f89d92f2e9b795e3403941",
       "tree": "edd2c01272123cfd43e3bc18c3a94debf57ceaac"
     },
     {
       "id": "dots-data-contract",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "64d1af0578827e29d75e318b6ef179f59446bdcd",
       "path": "inst/DATA_CONTRACT.md",
       "sha256": "8a3ee06d6eacbaa14c57b9329b909f143d7609c6215e1cfdff0807b087833537",
@@ -44,7 +44,7 @@
     },
     {
       "id": "renderer-correction-0.1.1",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "1d0ee4b1af62a60de05e04d4b1449b8af2e79683",
       "path": "inst/CONTRACT.md",
       "sha256": "dbe6bba05623dc3f3b216e314403d92239071e4b3a892113890368a5d3684787",
@@ -52,28 +52,28 @@
     },
     {
       "id": "codex-capabilities-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "272523a4f50a832f37ed437a17b10550b08dfeeb",
       "status": "Implemented candidate; complete integrated 0.2.0 release qualification pending.",
       "rollback": "12acc158d7438e8b44752fded1aac3d43d4b7e0c"
     },
     {
       "id": "dots-helpers-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "80e0461e48584e59449b647d5de9aadce1f01be3",
       "path": "inst/DATA_HELPERS_0_2_0.md",
       "status": "Qualified owner lane merged without implementation edits; combined gates remain separate."
     },
     {
       "id": "grok-rendering-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "e2632c2d63ce36b5c9071a58ac9ad9a211398fe7",
       "path": "inst/CONTRACT.md",
       "status": "Owner-qualified source merged without implementation edits; contract0.1.1/native17digits preserved. Combined installed18page replay passed."
     },
     {
       "id": "combined-implementation-020",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "a341bdf0038630f736f5ed2d326a248bf4607cf2",
       "status": "Exact merged implementation;92installedtests699assertions andowner18pagebrowserreplay passed. Formal publication qualification retained separately in Guide."
     }
@@ -196,7 +196,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -851,7 +851,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1171,7 +1171,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1320,7 +1320,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1603,7 +1603,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1737,7 +1737,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -1945,7 +1945,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -2073,7 +2073,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -2198,7 +2198,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -4054,7 +4054,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -4427,7 +4427,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -4539,7 +4539,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -5489,7 +5489,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -5609,7 +5609,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -5800,7 +5800,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -7576,7 +7576,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8080,7 +8080,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8278,7 +8278,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8397,7 +8397,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8511,7 +8511,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {
@@ -8972,7 +8972,7 @@
           },
           {
             "kind": "R-CMD-check",
-            "retained_path": "candidate-9/check/VisualizationIntelligence.Rcheck/00check.log",
+            "retained_path": "candidate-9/check/PlotEngine.Rcheck/00check.log",
             "scope": "Zeroerrors,zerowarnings,oneinheritedLICENSE NOTE."
           },
           {

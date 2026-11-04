@@ -1,6 +1,6 @@
 # Installed public VI. The tables are illustrative state and process fixtures.
 # Identities, directions, and weights are the supplied columns.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)
 out <- args[[1]]
 here <- args[[2]]

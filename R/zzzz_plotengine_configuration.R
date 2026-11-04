@@ -1,0 +1,67 @@
+.pe_missing <- new.env(parent=emptyenv())
+.pe_api_state <- new.env(parent=emptyenv())
+.pe_authority <- function() {
+ if(is.null(.pe_api_state$schema)) .pe_api_state$schema <- jsonlite::fromJSON(system.file('schema','echarts-option-6.1.0.json',package='PlotEngine'),simplifyVector=FALSE)
+ .pe_api_state$schema
+}
+.pe_configuration <- function(name,values) {
+ rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
+ for(k in names(values)) {
+  v<-values[[k]];if(identical(v,.pe_missing))next
+  if(k%in%unlist(rec$targets)) {
+   if(k%in%c('series','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
+   if(k=='index'&&(!is.numeric(v)||length(v)!=1L||!is.finite(v)||v<0||v!=as.integer(v)))stop('AxisStyle.index is a zero-based integer',call.=FALSE)
+  } else if(k%in%names(rec$components)) {
+   if(!inherits(v,'pe_configuration'))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
+  } else {
+   spec<-rec$properties[[k]];if(is.null(spec))stop('Unknown ',name,' property ',k,call.=FALSE)
+   kinds<-unlist(spec$kinds)
+   for(ref in unlist(spec$refs)) {
+    n<-.pe_authority()$nodes[[ref]];kinds<-union(kinds,unlist(n$primitives))
+    if(length(n$keys))kinds<-union(kinds,'object')
+    if(isTRUE(n$array)||isTRUE(n$nested))kinds<-union(kinds,'array')
+   }
+   if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
+   if(!is.null(spec$node))kinds<-union(kinds,'object')
+   if(!is.null(v)) {
+    actual<-if(inherits(v,'pe_configuration'))'object' else if(is.function(v)||inherits(v,'JS_EVAL'))'function' else if(is.logical(v)&&length(v)==1L)'boolean' else if(is.numeric(v)&&length(v)==1L)'number' else if(is.character(v)&&length(v)==1L)'string' else if(is.list(v)||is.atomic(v))'array' else 'other'
+    if(is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v))) {
+     if(!all(vapply(v,inherits,logical(1),'pe_configuration')))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)
+     actual<-'object'
+    }
+    if(!isTRUE(spec$any)&&length(kinds)&&!actual%in%kinds)stop(name,'.',k,' expects ',paste(kinds,collapse=', '),call.=FALSE)
+    if(actual=='number'&&!is.finite(v))stop(name,'.',k,' must be finite',call.=FALSE)
+    if(k=='opacity'&&actual=='number'&&(v<0||v>1))stop(name,'.opacity must be in [0,1]',call.=FALSE)
+   }
+  }
+  out[k]<-list(v)
+ }
+ if(name=='SeriesStyle'&&is.null(out$series))stop('SeriesStyle requires an exact id or unambiguous name',call.=FALSE)
+ structure(out,class=c('pe_configuration','list'),pe_constructor=name)
+}
+.pe_native <- function(value) {
+ if(inherits(value,'pe_configuration')) {
+  rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-list()
+  for(k in names(value)) {
+   if(k%in%unlist(rec$targets))next
+   path<-rec$mappings[[k]];if(is.null(path))path<-rec$components[[k]];if(is.null(path))path<-k
+   parts<-strsplit(path,'.',fixed=TRUE)[[1L]];v<-.pe_native(value[[k]])
+   if(length(parts)==1L)out[parts[[1L]]]<-list(v) else {
+    if(is.null(out[[parts[[1L]]]]))out[[parts[[1L]]]]<-list()
+    if(!parts[[2L]]%in%names(out[[parts[[1L]]]]))out[[parts[[1L]]]][parts[[2L]]]<-list(v)
+   }
+  }
+  return(out)
+ }
+ if(is.list(value))return(lapply(value,.pe_native))
+ value
+}
+
+# Private handles preserve existing supplied-family construction, not its old public interface.
+.pe_family_engines <- mget(c("Heatmap","Candles","Pie","Sankey","Tree","Treemap","Sunburst","Parallel","Funnel","Gauge","Histogram","Boxes","Diagnostics","Distribution","Calendar","Radar","Forest","Vectors","Ternary","Surface3D","Bar3D"),inherits=TRUE)
+
+.pe_family_engines$Points3D<-vi_points_3d
+.pe_family_engines$Path3D<-vi_path_3d
+.pe_family_engines$Vectors3D<-vi_vectors_3d
+
+.pe_family_engines<-c(.pe_family_engines,mget(c("Network","Scene","Chord","Transitions","SurfaceViews"),inherits=TRUE))

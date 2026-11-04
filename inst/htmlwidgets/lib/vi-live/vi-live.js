@@ -185,7 +185,7 @@
     var envelope=typeof wire==='string' ? JSON.parse(wire) : wire;
     object(envelope,'VI_UPDATE_PACKET');
     var x=envelope.x || envelope;
-    if(x.contract!=='visualizationintelligence.update' || x.version!=='1.0.0')throw new Error('VI_UPDATE_CONTRACT: unsupported packet');
+    if(x.contract!=='plotengine.update' || x.version!=='1.0.0')throw new Error('VI_UPDATE_CONTRACT: unsupported packet');
     // Marked paths become functions. The htmlwidgets runtime keeps its own reader.
     // Unmarked option strings stay strings.
     try {
@@ -250,7 +250,7 @@
       if(x.op==='readback')return emit(t,true);
       if(s.needsRecovery && !['chart','frames','playback'].includes(x.op))throw new Error('VI_UPDATE_RECOVERY: supply a complete chart after engine failure');
       if(x.op==='frames') {
-        root.VIPlayer.attach(t.el,x.spec,x.initial,{update:root.VisualizationIntelligence.updateMany,state:root.VisualizationIntelligence.state,emit:function(el){return emit(target(el),false);}});
+        root.VIPlayer.attach(t.el,x.spec,x.initial,{update:root.PlotEngine.updateMany,state:root.PlotEngine.state,emit:function(el){return emit(target(el),false);}});
         t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
       } else if(x.op==='frame_style') {
         root.VIPlayer.restyle(t.el,x.ops,x.collection,x.controls);t=target(t.el);s=state(t);s.request={token:x.token||null,sequence:x.request||null};
@@ -319,8 +319,8 @@
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
         complete=watch(t,s);t.chart.setOption(x.option,x.settings || {});
         if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);});
-        if(root.VisualizationIntelligence.assessPaint && x.option){
-          var paint=root.VisualizationIntelligence.assessPaint(t.chart,x.option);
+        if(root.PlotEngine.assessPaint && x.option){
+          var paint=root.PlotEngine.assessPaint(t.chart,x.option);
           if(!paint.ok || !paint.empty){
             t.el.__viPaint=paint;t.el.setAttribute('data-vi-render',paint.ok?'ready':paint.code);
             if(!paint.ok)throw new Error(paint.code+': '+(paint.missing||[]).join(','));
@@ -458,11 +458,11 @@
     append:function(value,params){var t=target(value);run({id:t.el.id,op:'append',params:params});return t.chart;},
     action:function(value,action,options){var t=target(value);object(action,'VI_ACTION');run({id:t.el.id,op:'action',action:action,options:options});return t.chart;}
   };
-  var viPrior=root.VisualizationIntelligence||{};
+  var viPrior=root.PlotEngine||{};
   Object.keys(viPrior).forEach(function(key){
     if(!Object.prototype.hasOwnProperty.call(viLiveApi,key))viLiveApi[key]=viPrior[key];
   });
-  root.VisualizationIntelligence=viLiveApi;
+  root.PlotEngine=viLiveApi;
   register();
   if(root.jQuery)root.jQuery(document).on('shiny:connected.viLive',register);
   document.addEventListener('DOMContentLoaded',register);

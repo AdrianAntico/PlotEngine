@@ -11,14 +11,14 @@ Exact installed/rendered source: `022b273987541048a8bcfa205cfa053e7bf18368`. 19 
 ## Run the installed workflow
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 rscript <- file.path(R.home("bin"), "Rscript")
 # Portable saved board:
 system2(rscript, c(shQuote(system.file("examples", "hierarchy-intervals.R",
-  package="VisualizationIntelligence")), "hierarchy-intervals-output"))
+  package="PlotEngine")), "hierarchy-intervals-output"))
 # Standalone Shiny script; stop it with Ctrl+C in the launching terminal:
 system2(rscript, c(shQuote(system.file("examples", "hierarchy-intervals-app.R",
-  package="VisualizationIntelligence")), "29159"))
+  package="PlotEngine")), "29159"))
 ```
 
 Open `http://127.0.0.1:29159/` for the app. Choose another free port if needed. The script starts its own Shiny app; do not wrap it in a second `shiny::runApp()` call. Static export writes into the chosen output directory. Shiny is a suggested dependency for the interactive example.

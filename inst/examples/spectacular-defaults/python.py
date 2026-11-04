@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "spectacular-output")
 out.mkdir(exist_ok=False)

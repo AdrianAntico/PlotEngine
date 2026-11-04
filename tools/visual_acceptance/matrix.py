@@ -1,7 +1,7 @@
 """Build source-bound fixtures; never execute or edit the product gallery builder."""
 import sys,runpy,json
 from pathlib import Path
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 m=runpy.run_path('tools/build_readme_m6.py',run_name='reference_only');ns={'vi':vi};exec(m['PY_FIXTURES'],ns)
 entries=[]
@@ -34,7 +34,7 @@ for fi,entry in enumerate(entries):
   except Exception as error:row['constructor']='failed';row['error']=str(error)
   results.append(row)
 (out/'constructor-matrix.json').write_text(json.dumps(results,indent=2));(out/'plan.json').write_text(json.dumps(plan,indent=2))
-r="args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]];dir.create(out,recursive=TRUE,showWarnings=FALSE)\nlibrary(VisualizationIntelligence);library(data.table)\n"+m['R_FIXTURES']+'\ncharts<-list()\n'
+r="args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]];dir.create(out,recursive=TRUE,showWarnings=FALSE)\nlibrary(PlotEngine);library(data.table)\n"+m['R_FIXTURES']+'\ncharts<-list()\n'
 for e in entries:
  if 'r' in e:r+="tryCatch({\n"+e['r']+"\ncharts[['"+e['family']+"']]<-chart\n},error=function(e)cat('CONSTRUCTOR ERROR:',conditionMessage(e),'\\n'))\n"
 r+=Path('tools/visual_quality/native-four.R').read_text().split('variables<-')[1].split('for(nm in names(charts))')[0].replace("c('Quality'","variables<-c('Quality'",1).replace('charts<-list(','native_charts<-list(',1)

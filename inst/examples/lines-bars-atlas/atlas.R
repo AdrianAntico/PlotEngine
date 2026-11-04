@@ -1,5 +1,5 @@
 # Installed public VI. CSVs are illustrative display fixtures, not estimates.
-library(VisualizationIntelligence)
+library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)
 out <- args[[1]]
 here <- args[[2]]

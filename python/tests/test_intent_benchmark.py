@@ -1,6 +1,6 @@
 """Original 15-intent first-choice benchmark from the 130d3d3 discovery CSV."""
 
-import visualization_intelligence as vi
+import plotengine as vi
 
 PROMPTS = (
     ("bar chart of revenue by month", "echarts.bar"),

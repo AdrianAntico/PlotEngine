@@ -1,4 +1,4 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(t=as.Date(rep(c("2026-01-01","2026-01-05"),each=3,times=2)),
  model=rep(c("Baseline","Candidate"),each=6),id=rep(c("A","B","C"),4),x=rep(1:3,4),
@@ -7,7 +7,7 @@ registry<-data.table::CJ(model=c("Baseline","Candidate"),t=as.Date(c("2026-01-01
 build<-function(frame)vi_selection(vi_scatter(frame,"x","value",label_by="id",y_min=0,y_max=10,title="Direct supplied-table evolution"),"id")
 ui<-fluidPage(titlePanel("Supply a table and its roles directly"),actionButton("candidate","Candidate at exact supplied date"),
  actionButton("title","Customize the current live frame"),actionButton("rebind","Rebind the raw supplied table"),
- visualizationintelligenceOutput("plot",height="500px"),verbatimTextOutput("receipt"))
+ plotengineOutput("plot",height="500px"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  output$plot<-renderVisualizationintelligence(vi_evolution(build,d,time="t",keys="id",scenario="model",frame_registry=registry,metadata=list(source=list(id="direct-table"))))
  p<-vi_proxy("plot",session,build,frames=d,time="t",keys="id",scenario="model",frame_registry=registry,metadata=list(source=list(id="direct-table")))

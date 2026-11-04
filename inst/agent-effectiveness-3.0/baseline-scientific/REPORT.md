@@ -1,6 +1,6 @@
 # Scientific supplied-state task report
 
-Completed through the frozen installed VisualizationIntelligence package selected by bootstrap.R. All R executions sourced bootstrap.R first and ran through run.py. No package implementation, other attempts, protected repositories, or fixture source was inspected or modified.
+Completed through the frozen installed PlotEngine package selected by bootstrap.R. All R executions sourced bootstrap.R first and ran through run.py. No package implementation, other attempts, protected repositories, or fixture source was inspected or modified.
 
 ## Deliverables
 

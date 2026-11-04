@@ -38,7 +38,7 @@
     w<-widget
   } else {
     w<-if(!is.null(widget))widget else if(inherits(chart,"htmlwidget"))chart else vi_render(chart)
-    if(!inherits(w,"visualizationintelligence"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
+    if(!inherits(w,"plotengine"))stop("VI_UPDATE: requires a VI chart/widget",call.=FALSE)
     metadata<-chart$metadata;known<-!is.null(metadata)
   }
   list(widget=.vi_message_widget(w,chart),metadata=metadata,metadata_known=known,reset=reset,preserve=preserve)
@@ -105,7 +105,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   }
   if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: a Shiny session is required",call.=FALSE)
   player<-NULL
-  if(inherits(chart,"visualizationintelligence")) {
+  if(inherits(chart,"plotengine")) {
     player<-chart;retained<-attr(player,"vi_evolution_recipe")
     if(is.null(retained$chart)||length(.vi_evolution_hook(player))!=1L)
       stop("VI_PROXY: a supplied-frame widget requires its retained mapped recipe",call.=FALSE)
@@ -280,7 +280,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
 .vi_send <- function(proxy,op,...) {
   .vi_proxy_check(proxy)
   request<-proxy$sequence+1L
-  wire<-.vi_live_wire(c(list(contract="visualizationintelligence.update",version="1.0.0",id=proxy$id,
+  wire<-.vi_live_wire(c(list(contract="plotengine.update",version="1.0.0",id=proxy$id,
     token=proxy$token,request=request,op=op),list(...)))
   proxy$session$sendCustomMessage("vi-live-1.0",wire)
   proxy$sequence<-request
@@ -309,8 +309,8 @@ vi_readback <- function(proxy) .vi_send(proxy,"readback")
 #' @return Widget with an onRender registration hook; no duplicate dataset is retained.
 #' @export
 vi_live <- function(widget,metadata=NULL) {
-  if(!inherits(widget,"htmlwidget")||!inherits(widget,"visualizationintelligence"))stop("VI_LIVE: requires a VI widget",call.=FALSE)
-  hook<-"function(el,x,data){VisualizationIntelligence.attach(el,x.controls,data);}"
+  if(!inherits(widget,"htmlwidget")||!inherits(widget,"plotengine"))stop("VI_LIVE: requires a VI widget",call.=FALSE)
+  hook<-"function(el,x,data){PlotEngine.attach(el,x.controls,data);}"
   # Replace our own registration, preserving all caller hooks. Every native,
   # retained, composed and Shiny widget has exactly one live attachment.
   if(length(widget$jsHooks$render))widget$jsHooks$render<-Filter(function(h)!identical(h$code,hook),widget$jsHooks$render)
@@ -549,7 +549,7 @@ vi_update_many <- function(proxies,charts=NULL,frames=NULL,index=1L,preserve=TRU
   batch<-basename(tempfile("vi-batch-"))
   messages<-lapply(seq_along(proxies),function(i)c(list(id=proxies[[i]]$id,token=proxies[[i]]$token,request=proxies[[i]]$sequence+1L,op="chart"),.vi_chart_message(charts[[i]],reset,preserve,transport)))
   # Serialization and chart construction complete before any send or template change.
-  wire<-.vi_live_wire(list(contract="visualizationintelligence.update",version="1.0.0",id=ids[1],op="batch",batch_id=batch,updates=messages))
+  wire<-.vi_live_wire(list(contract="plotengine.update",version="1.0.0",id=ids[1],op="batch",batch_id=batch,updates=messages))
   proxies[[1]]$session$sendCustomMessage("vi-live-1.0",wire)
   for(i in seq_along(proxies)){p<-proxies[[i]];p$sequence<-p$sequence+1L;p$chart<-charts[[i]];.vi_record_template(p)}
   invisible(proxies)

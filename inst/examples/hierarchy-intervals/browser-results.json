@@ -23,7 +23,7 @@
     "missing_interval": true,
     "explicit_area_meaning": true
   },
-  "runtime": "R 4.5.2 / VisualizationIntelligence 0.3.0 / ECharts 6.1.0 / actual Edge; isolated install",
+  "runtime": "R 4.5.2 / PlotEngine 0.3.0 / ECharts 6.1.0 / actual Edge; isolated install",
   "limits": [
     "Distinct upstream point-hierarchy and interval tables only; no removal of uncertainty from a prepared envelope.",
     "Area is supplied point value only. Existing hierarchy representation safeguards unchanged. No additivity calculation or estimation in this workflow.",

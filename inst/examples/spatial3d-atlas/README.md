@@ -6,7 +6,7 @@ R draws `Surface3D`, `vi_points_3d`, `vi_path_3d`, and `vi_vectors_3d`. Python d
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/spatial3d-atlas/atlas.R output-r
@@ -17,7 +17,7 @@ python inst/examples/spatial3d-atlas/reopen.py output-py output-py
 
 `atlas.R` builds the fixtures with data.table, draws each family, applies one of the six designs, saves an `.rds` archive, reopens it, checks the supplied coordinates, and exports HTML. The saved charts contain the package tooltip, so the scripts call `vi_config(trust = TRUE)`. `atlas.py` builds the same numbers with Polars. A fresh process then reopens the Studio surface, applies Nocturne, and checks that an unrelated bars chart is unchanged.
 
-Desktop captures use a 1440×980 viewport and save the widget rather than the page. An omitted stage is 720 pixels tall. The custom surface in this atlas still passes height 640. Narrow captures use a 390×900 viewport. Both use device scale 1. The pointer rests in the corner before the default shot. Every page waited for a `div.visualizationintelligence` canvas wider and taller than 80 pixels. Compact records are in `browser-notes.json` beside the screenshots. Paths in that file are relative to the repository. These PNGs are captured rendered views. They are not a native scientific image export.
+Desktop captures use a 1440×980 viewport and save the widget rather than the page. An omitted stage is 720 pixels tall. The custom surface in this atlas still passes height 640. Narrow captures use a 390×900 viewport. Both use device scale 1. The pointer rests in the corner before the default shot. Every page waited for a `div.plotengine` canvas wider and taller than 80 pixels. Compact records are in `browser-notes.json` beside the screenshots. Paths in that file are relative to the repository. These PNGs are captured rendered views. They are not a native scientific image export.
 
 The headless Chromium in this run reported SwiftShader (`ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)`). The scenes rendered. That renderer is software GL, so the page times below include browser and GL startup on SwiftShader. They are not a discrete-GPU frame time.
 
@@ -45,7 +45,7 @@ custom <- Surface3D(
 ```
 
 ```python
-import visualization_intelligence as vi
+import plotengine as vi
 
 minimal = vi.Surface3D(surface, "x", "y", "z")
 studio = vi.Surface3D(surface, "x", "y", "z", theme="studio")

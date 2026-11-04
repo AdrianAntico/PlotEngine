@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json,time,statistics
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 data=pl.DataFrame({'id':['u'+str(i) for i in range(12)],'x':[-0.,1.+2**-52]+[float(i) for i in range(2,12)],

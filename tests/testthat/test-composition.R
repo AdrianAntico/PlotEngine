@@ -20,7 +20,7 @@ test_that("tabs keep one panel visible, link a copy, and leave the caller unchan
     link = NULL
   )
   expect_s3_class(tabs, "vi_tabs")
-  expect_identical(tabs$contract, "visualizationintelligence.tabs")
+  expect_identical(tabs$contract, "plotengine.tabs")
   expect_identical(tabs$version, "0.3.0")
   expect_identical(tabs$titles, c("Intake", "Report", "Owned"))
   expect_identical(tabs$selected, 2L)
@@ -101,7 +101,7 @@ test_that("sections nest boards, open the requested details, and share a link", 
     height = "280px"
   )
   expect_s3_class(sections, "vi_sections")
-  expect_identical(sections$contract, "visualizationintelligence.sections")
+  expect_identical(sections$contract, "plotengine.sections")
   expect_identical(sections$version, "0.3.0")
   expect_identical(sections$titles, c("Flow", "Detail"))
   expect_length(sections$boards, 2L)

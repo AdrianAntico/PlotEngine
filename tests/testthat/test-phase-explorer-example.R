@@ -1,5 +1,5 @@
 test_that("phase example builders mark only exact supplied states", {
- source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"),local=TRUE)
+ source(system.file("examples","phase-explorer","workflow.R",package="PlotEngine"),local=TRUE)
  f<-phase_fixture();a<-vi_frame_data(f$frames,vi_frame_index(f$frames,data.table::data.table(time=.5)))
  z<-f$builders$phase(a)
  expect_length(z$option$series[[4]]$data,1);expect_length(z$option$series[[5]]$data,0)

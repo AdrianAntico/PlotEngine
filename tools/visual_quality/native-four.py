@@ -2,7 +2,7 @@
 import sys,json
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 charts={
  'radar':vi.Radar(pl.DataFrame({'Quality':[82.,65.],'Reliability':[71.,92.],'Delivery':[94.,68.],'Capacity':[60.,85.],'label':['North','South']}),['Quality','Reliability','Delivery','Capacity'],{v:[0,100] for v in ['Quality','Reliability','Delivery','Capacity']},label='label'),

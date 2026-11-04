@@ -1,7 +1,7 @@
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 lineage_fixture<-function(){
- path<-system.file("examples","analytical-lineage",package="VisualizationIntelligence")
+ path<-system.file("examples","analytical-lineage",package="PlotEngine")
  nodes<-fread(file.path(path,"nodes.csv"));links<-fread(file.path(path,"links.csv"));registry<-fread(file.path(path,"frames.csv"))
  metadata<-list(source=list(id="illustrative supplied analytical pipeline snapshots"),limitations="Supplied lineage, stage measurements and scenario states. No source-code inference, estimation, forecast, aggregation or invented intermediate states.",
  units=list(list(ref=vi_ref("duration_seconds"),unit="seconds"),list(ref=vi_ref("memory_mb"),unit="MB")))

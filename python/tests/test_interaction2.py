@@ -1,6 +1,6 @@
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_relationship_roles_replay_and_distinct_keys(tmp_path):
  n=pl.DataFrame({'id':['A','B'],'label':['A','B'],'x':[-0.,1.0000000000000002],'y':[0.,1.]});e=pl.DataFrame({'edge':['aa1','aa2','ab1','ab2'],'source':['A','A','A','A'],'target':['A','A','B','B'],'value':[2.,3.,-2.,-0.]})

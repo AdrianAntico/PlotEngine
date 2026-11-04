@@ -2,7 +2,7 @@
 # upright sunburst names, a drawn gauge domain, and a centered funnel.
 evolution_wire <- function(widget) {
   hook <- which(vapply(widget$jsHooks$render, function(h) {
-    identical(h$code, "function(el,x,data){VisualizationIntelligence.registerFrames(el,data.wire,x);}")
+    identical(h$code, "function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}")
   }, logical(1)))
   jsonlite::fromJSON(widget$jsHooks$render[[hook]]$data$wire, simplifyVector = FALSE)
 }

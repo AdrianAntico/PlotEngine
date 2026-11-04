@@ -1,5 +1,5 @@
 # Rscript <installed-package>/examples/human-experience-2.R NEW_OUTPUT_DIRECTORY
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 quarters<-data.table(id=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
 r<-vi_design_register(vi_design_registry(),"project",list(mode="dark",colors="#38bdf8",harmony="analogous"),kind="project")

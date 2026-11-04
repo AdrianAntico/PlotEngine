@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def player():
     d=pl.DataFrame({'branch':['base','base','changed','changed'],'t':[-0.,1.+2**-52,-0.,1.+2**-52],'id':['A']*4,'x':[1.,2.,3.,4.],'y':[.1,.2,.3,.4]})
@@ -33,7 +33,7 @@ def test_inspection_does_not_scan_or_materialize_observations(monkeypatch):
     c=player()
     def forbidden(*a,**k):raise AssertionError('observation scan')
     monkeypatch.setattr(pl.DataFrame,'to_dicts',forbidden);monkeypatch.setattr(pl.DataFrame,'clone',forbidden)
-    import visualization_intelligence._data as data
+    import plotengine._data as data
     monkeypatch.setattr(data,'frame',forbidden)
     assert c.inspect()['position']['index']==4
 

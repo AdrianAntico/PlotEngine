@@ -1,6 +1,6 @@
 test_that("ordinary frame builders keep native 2D and 3D options on one player contract", {
- e<-new.env(parent=globalenv());sys.source(system.file("examples/dimensional-evolution.R",package="VisualizationIntelligence"),envir=e)
- expect_s3_class(e$w,"visualizationintelligence")
+ e<-new.env(parent=globalenv());sys.source(system.file("examples/dimensional-evolution.R",package="PlotEngine"),envir=e)
+ expect_s3_class(e$w,"plotengine")
  spec<-jsonlite::fromJSON(e$w$jsHooks$render[[2]]$data$wire,simplifyVector=FALSE)$x$spec
  spec$frames[[1]]$widget<-e$w$x
  expect_identical(vapply(spec$frames,function(f)f$widget$option$series[[1]]$type,""),c("scatter","scatter3D","scatter"))

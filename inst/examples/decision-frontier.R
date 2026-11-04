@@ -1,7 +1,7 @@
 # Feasible frontier from DecisionIntelligence 0.1.5 and the direct-spend fixture.
 # Resource, outcome, and marginal are the returned states.
 # A selected state is not permission to act.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(DecisionIntelligence)
 library(data.table)
 

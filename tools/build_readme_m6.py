@@ -1,4 +1,4 @@
-"""Generate the VisualizationIntelligence README from calls that actually run.
+"""Generate the PlotEngine README from calls that actually run.
 
 The example strings in this file are the source. The builder executes them
 against the installed package, writes the screenshots, the manifest, and README.md.
@@ -1029,8 +1029,8 @@ def standalone_python(code):
     header = []
     if "import polars" not in code:
         header.append("import polars as pl")
-    if "import visualization_intelligence" not in code:
-        header.append("import visualization_intelligence as vi")
+    if "import plotengine" not in code:
+        header.append("import plotengine as vi")
     if re.search(r"\btempfile\b", code) and "import tempfile" not in code:
         header.append("import tempfile")
     if "Path(" in code and "from pathlib import Path" not in code:
@@ -1047,7 +1047,7 @@ def standalone_python(code):
 def standalone_r(code):
     code = code.strip()
     header = [
-        "library(VisualizationIntelligence)",
+        "library(PlotEngine)",
         "library(data.table)",
         "invisible(vi_config(trust=TRUE))",
     ]
@@ -1138,9 +1138,9 @@ def emit_family(a, fam, anchor=True):
 def render_readme(families, themes, api_md, theme_md="", matrix_md=""):
     lines = []
     a = lines.append
-    a("# VisualizationIntelligence")
+    a("# PlotEngine")
     a("")
-    a("VisualizationIntelligence draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.")
+    a("PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.")
     a("")
     a("Ordinary chart wrappers often choose the statistic, the aggregation, or the theme for you. This library does not estimate, bin, smooth, or roll a hierarchy up. A forest interval, a histogram count, a survival curve, and a node annotation are columns in the table. The chart preserves them. The work of computing those values stays with you, or with the analytical package that produced the table.")
     a("")
@@ -1278,7 +1278,7 @@ def render_readme(families, themes, api_md, theme_md="", matrix_md=""):
     a("")
     a(fence("python", "\n".join([
         "import polars as pl",
-        "import visualization_intelligence as vi",
+        "import plotengine as vi",
         "sales = pl.DataFrame({",
         '    "month": ["Jan", "Feb", "Mar"],',
         '    "amount": [42.0, 39.0, 48.0],',
@@ -1385,7 +1385,7 @@ def render_readme(families, themes, api_md, theme_md="", matrix_md=""):
 
 
 def python_api():
-    import visualization_intelligence as vi
+    import plotengine as vi
     chunks = ["### Python"]
     names = list(vi.__all__)
     groups = {
@@ -1416,7 +1416,7 @@ def python_api():
             continue
         chunks.append(signature_block(f"Chart.{name}", obj))
     chunks.append("\n</details>\n")
-    from visualization_intelligence.experience import Composition
+    from plotengine.experience import Composition
     chunks.append("\n<details>\n<summary>Display, tabs, sections, and world methods</summary>\n")
     chunks.append("These methods are on the object those constructors return.\n")
     for name, obj in own_methods(Composition):
@@ -1464,9 +1464,9 @@ def r_api():
     program.write_text(
         "lib_dir <- " + json.dumps(RLIB) + "\n"
         ".libPaths(c(lib_dir, .libPaths()))\n"
-        "library(VisualizationIntelligence)\n"
+        "library(PlotEngine)\n"
         f"names <- c({names})\n"
-        "ns <- asNamespace('VisualizationIntelligence')\n"
+        "ns <- asNamespace('PlotEngine')\n"
         "con <- stdout()\n"
         "for (n in names) {\n"
         "  f <- get(n, envir=ns)\n"
@@ -1510,7 +1510,7 @@ def r_api():
 
 
 def capability_matrix():
-    import visualization_intelligence as vi
+    import plotengine as vi
     exports = []
     for line in (ROOT / "NAMESPACE").read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -1576,7 +1576,7 @@ def capability_matrix():
         if r_name not in export_set:
             missing.append("R " + r_name)
         if py_name.startswith("Chart.") or py_name.startswith("Composition."):
-            cls = vi.Chart if py_name.startswith("Chart.") else __import__("visualization_intelligence.experience", fromlist=["Composition"]).Composition
+            cls = vi.Chart if py_name.startswith("Chart.") else __import__("plotengine.experience", fromlist=["Composition"]).Composition
             method = py_name.split(".", 1)[1]
             if not hasattr(cls, method):
                 missing.append("Python " + py_name)
@@ -1596,7 +1596,7 @@ def capability_matrix():
 
 def theme_catalog():
     import polars as pl
-    import visualization_intelligence as vi
+    import plotengine as vi
     records = vi.designs().inspect()
     sales = pl.DataFrame({
         "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -1712,7 +1712,7 @@ def run_r(examples):
     script.write_text(textwrap.dedent(f'''
         lib_dir <- {json.dumps(RLIB)}
         .libPaths(c(lib_dir, .libPaths()))
-        library(VisualizationIntelligence)
+        library(PlotEngine)
         library(data.table)
         library(jsonlite)
         job <- jsonlite::fromJSON({json.dumps(str(work / "job.json"))}, simplifyVector=FALSE)
@@ -1763,7 +1763,7 @@ def screenshots(py_html, r_html, extra=None):
     jobs += [(path, FIG / f"{id_}-r.png") for id_, path in r_html.items()]
     jobs += list(extra or [])
     measure = """() => {
-      const nodes = [...document.querySelectorAll('.visualizationintelligence, canvas, svg, .vi-frame-controls')];
+      const nodes = [...document.querySelectorAll('.plotengine, canvas, svg, .vi-frame-controls')];
       const rects = nodes.map((node) => node.getBoundingClientRect()).filter((rect) => rect.width > 2 && rect.height > 2);
       if (!rects.length) return 640;
       return Math.ceil(Math.max(...rects.map((rect) => rect.bottom)) + 16);
@@ -1775,7 +1775,7 @@ def screenshots(py_html, r_html, extra=None):
             page.set_viewport_size({"width": 1280, "height": 800})
             page.goto(html.resolve().as_uri(), wait_until="load", timeout=30000)
             try:
-                page.wait_for_selector("canvas, .visualizationintelligence, svg", timeout=8000)
+                page.wait_for_selector("canvas, .plotengine, svg", timeout=8000)
             except Exception:
                 pass
             slow = any(token in html.name for token in ("surface", "points3d", "path3d", "vectors", "network", "scene", "ternary", "sankey", "world", "evolution", "radar", "calendar", "bar3d", "tree", "chord"))
@@ -1863,7 +1863,7 @@ def main():
     theme_pages, theme_md = theme_catalog()
     if not args.skip_shots:
         screenshots(py_html, r_html, theme_pages)
-    import visualization_intelligence as vi
+    import plotengine as vi
     themes = list(vi.designs().inspect())
     api = python_api() + "\n" + r_api()
     matrix = capability_matrix()

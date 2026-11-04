@@ -4,7 +4,7 @@ Run a clean R session with the installed package:
 
 ```r
 source(system.file("examples", "product-completion-4.R",
-                   package = "VisualizationIntelligence"))
+                   package = "PlotEngine"))
 views <- product_completion_4("my-analysis")
 ```
 
@@ -58,7 +58,7 @@ portable construction descriptions.
 
 ```r
 shiny::runApp(system.file("examples", "product-completion-4-live-app.R",
-                         package = "VisualizationIntelligence"))
+                         package = "PlotEngine"))
 ```
 
 The example applies named edits to two live players without changing chart or

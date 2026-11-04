@@ -1,5 +1,5 @@
-library(VisualizationIntelligence)
-source(system.file("examples","operating-points","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","operating-points","workflow.R",package="PlotEngine"))
 fixture<-operating_fixture()
 widgets<-lapply(names(fixture$builders),function(n)vi_panel(vi_evolution(fixture$builders[[n]],fixture$frames,
  playback_group="operating-points",elementId=paste0("operating-",n)),height="490px"))

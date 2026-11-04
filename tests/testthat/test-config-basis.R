@@ -11,7 +11,7 @@ test_that("basis cells are atomic and parameter ids are unique", {
     expect_false(any(startsWith(values, "{") | startsWith(values, "[")), label = column)
   }
   release <- data.table::fread(
-    system.file("config", "basis", "1.0.0", "release.csv", package = "VisualizationIntelligence"),
+    system.file("config", "basis", "1.0.0", "release.csv", package = "PlotEngine"),
     colClasses = "character"
   )
   expect_identical(release$basis_version[[1L]], "1.0.0")
@@ -169,7 +169,7 @@ test_that("inspection reports resolved fields without copying observations", {
 })
 
 test_that("ordinary charts match the schema resolver and clear a heatmap label sentinel", {
-  env <- getFromNamespace(".vi_cfg_env", "VisualizationIntelligence")
+  env <- getFromNamespace(".vi_cfg_env", "PlotEngine")
   env$basis_oracle <- TRUE
   env$basis_oracle_stop <- TRUE
   on.exit({

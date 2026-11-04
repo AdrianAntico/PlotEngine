@@ -5,7 +5,7 @@ import json,time
 from pathlib import Path
 import polars as pl
 import sys
-import visualization_intelligence as vi
+import plotengine as vi
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True);d=pl.DataFrame(json.loads(Path('tools/visual_acceptance/parallel-data.json').read_text()));chart=vi.Parallel(d,d.columns[:6],height=600)
 session=vi.LiveSession(chart,port=8878);(root/'python-live-url.txt').write_text(session.url)
 last=0

@@ -9,14 +9,14 @@ Run installed `staged-flows.R NEW_DIRECTORY` or `staged-flows-app.R 29145`. Veri
 ## Run the installed workflow
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 rscript <- file.path(R.home("bin"), "Rscript")
 # Portable saved board:
 system2(rscript, c(shQuote(system.file("examples", "staged-flows.R",
-  package="VisualizationIntelligence")), "staged-flows-output"))
+  package="PlotEngine")), "staged-flows-output"))
 # Standalone Shiny script; stop it with Ctrl+C in the launching terminal:
 system2(rscript, c(shQuote(system.file("examples", "staged-flows-app.R",
-  package="VisualizationIntelligence")), "29153"))
+  package="PlotEngine")), "29153"))
 ```
 
 Open `http://127.0.0.1:29153/` for the app. Choose another free port if needed. The script starts its own Shiny app; do not wrap it in a second `shiny::runApp()` call. Static export writes into the chosen output directory. Shiny is a suggested dependency for the interactive example.

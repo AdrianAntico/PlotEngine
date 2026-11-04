@@ -2,7 +2,7 @@
 import sys
 from pathlib import Path
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 bins=pl.DataFrame({'lower':[0.,1.,2.,3.,4.],'upper':[1.,2.,3.,4.,5.],'count':[4,12,18,9,3]})

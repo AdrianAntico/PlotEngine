@@ -1,5 +1,5 @@
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def test_area_theme_gradient_restyle_archive_and_native_precedence(tmp_path):
  d=pl.DataFrame({'x':[0.,1.,2.],'y':[-0.,1.0000000000000002,3.],'other':[2.,3.,4.]})

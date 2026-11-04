@@ -1,0 +1,53 @@
+\name{BrushStyle}
+\alias{BrushStyle}
+\title{BrushStyle native ECharts configuration}
+\description{Typed configuration for BrushOption. Omission inherits existing values; explicit NULL clears a value.}
+\usage{BrushStyle(`bmapId` = .pe_missing, `bmapIndex` = .pe_missing, `bmapName` = .pe_missing, `brushLink` = .pe_missing, `brushMode` = .pe_missing, `brushStyle` = .pe_missing, `brushType` = .pe_missing, `coord` = .pe_missing, `coordinateSystem` = .pe_missing, `coordinateSystemUsage` = .pe_missing, `dataIndex` = .pe_missing, `dataIndexInside` = .pe_missing, `defaultOutOfBrushColor` = .pe_missing, `geoId` = .pe_missing, `geoIndex` = .pe_missing, `geoName` = .pe_missing, `gridId` = .pe_missing, `gridIndex` = .pe_missing, `gridName` = .pe_missing, `id` = .pe_missing, `inBrush` = .pe_missing, `mainType` = .pe_missing, `matrixId` = .pe_missing, `matrixIndex` = .pe_missing, `matrixName` = .pe_missing, `name` = .pe_missing, `outOfBrush` = .pe_missing, `removeOnClick` = .pe_missing, `seriesId` = .pe_missing, `seriesIndex` = .pe_missing, `seriesName` = .pe_missing, `throttleDelay` = .pe_missing, `throttleType` = .pe_missing, `toolbox` = .pe_missing, `transformable` = .pe_missing, `type` = .pe_missing, `xAxisId` = .pe_missing, `xAxisIndex` = .pe_missing, `xAxisName` = .pe_missing, `yAxisId` = .pe_missing, `yAxisIndex` = .pe_missing, `yAxisName` = .pe_missing, `z` = .pe_missing, `zlevel` = .pe_missing)}
+\arguments{
+\item{bmapId}{Native bmapId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{bmapIndex}{Native bmapIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{bmapName}{Native bmapName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{brushLink}{Native brushLink. Schema types: \code{number,string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{brushMode}{Native brushMode. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{brushStyle}{Native brushStyle. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{brushType}{Native brushType. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{coord}{Native coord. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{coordinateSystem}{Native coordinateSystem. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{coordinateSystemUsage}{Native coordinateSystemUsage. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{dataIndex}{Native dataIndex. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{dataIndexInside}{Native dataIndexInside. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{defaultOutOfBrushColor}{Native defaultOutOfBrushColor. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{geoId}{Native geoId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{geoIndex}{Native geoIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{geoName}{Native geoName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{gridId}{Native gridId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{gridIndex}{Native gridIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{gridName}{Native gridName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{id}{Native id. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{inBrush}{Native inBrush. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{mainType}{Native mainType. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{matrixId}{Native matrixId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{matrixIndex}{Native matrixIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{matrixName}{Native matrixName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{name}{Native name. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{outOfBrush}{Native outOfBrush. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{removeOnClick}{Native removeOnClick. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{seriesId}{Native seriesId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{seriesIndex}{Native seriesIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{seriesName}{Native seriesName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{throttleDelay}{Native throttleDelay. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{throttleType}{Native throttleType. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{toolbox}{Native toolbox. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{transformable}{Native transformable. Schema types: \code{boolean}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{type}{Native type. Schema types: \code{string}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{xAxisId}{Native xAxisId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{xAxisIndex}{Native xAxisIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{xAxisName}{Native xAxisName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{yAxisId}{Native yAxisId. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{yAxisIndex}{Native yAxisIndex. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{yAxisName}{Native yAxisName. Schema types: \code{}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{z}{Native z. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+\item{zlevel}{Native zlevel. Schema types: \code{number}. Nested objects use the corresponding typed Style constructor. Inherits the engine/theme value when omitted. Invalid properties/types are refused.}
+}
+\value{An immutable typed PlotEngine configuration value.}
+\seealso{\code{Update}, \code{Lines}}

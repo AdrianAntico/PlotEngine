@@ -1,6 +1,6 @@
 args<-commandArgs(TRUE)
 .libPaths(c(args[[1L]],.libPaths()))
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 entries<-vi_design_inspect(vi_designs())
 stopifnot(length(entries)>=30)

@@ -2,7 +2,7 @@
 
 Historical requirement record. The installed product now has `chart.update` and `vi_update` for replacing a retained table, including through a live session. This file's "naming candidate, not implemented" sentence describes the inspected commit below, not the current README lifecycle. The broader requirement in this document is not restated as complete.
 
-**VI-UPDATE-1.0: recorded and scheduled; not complete or qualified.** [Engineering issue #13](https://github.com/AdrianAntico/VisualizationIntelligence/issues/13). Engineering owner: Codex. Independent acceptance owner: Dots.
+**VI-UPDATE-1.0: recorded and scheduled; not complete or qualified.** [Engineering issue #13](https://github.com/AdrianAntico/PlotEngine/issues/13). Engineering owner: Codex. Independent acceptance owner: Dots.
 
 External consumers, including AnalyticsWorkstation Plot Studio, must update existing live VI visualizations without unnecessary chart reinitialization. This is a permanent product-readiness requirement. VI owns update/rendering mechanisms and public interfaces. Plot Studio owns its UI, application state and orchestration; it must not implement missing VI rendering capabilities.
 

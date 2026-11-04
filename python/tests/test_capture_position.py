@@ -1,7 +1,7 @@
 from copy import deepcopy
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def make():
  d=pl.DataFrame(dict(t=[0,0,7,7],id=['A','B']*2,x=[1.,2.,1.,2.],y=[1.,2.,3.,4.]))

@@ -91,7 +91,10 @@
   for(key in intersect(c("id","type","name"),names(s)))paint[[key]]<-s[[key]]
   own<-config$native_series
   if(i<=length(parts))own<-.vi_object_merge(own,parts[[i]]$options)
-  for(key in intersect(names(own),names(paint)))paint[[key]]<-.vi_object_merge(paint[[key]],own[[key]])
+  for(key in intersect(names(own),names(paint))) {
+   base<-paint[[key]];value<-own[[key]]
+   paint[key]<-list(if(is.list(base)&&is.list(value)) .vi_object_merge(base,value) else value)
+  }
   paint
  })
  patch

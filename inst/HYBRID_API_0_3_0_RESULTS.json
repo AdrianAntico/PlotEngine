@@ -95,7 +95,7 @@
     "R/data_frames.R": "16381de05816b23d6edf8cc8864a67d9324fb05d",
     "R/data_geometry.R": "34d83f0b8720757cdde975ee79f6deb5cd2b056f",
     "R/payload.R": "262540e0812c6f29fe0517662c8add7234f45bda",
-    "inst/htmlwidgets/visualizationintelligence.js": "ab360cb47f26b27112551a2a13061bc1f8ad8ba8"
+    "inst/htmlwidgets/plotengine.js": "ab360cb47f26b27112551a2a13061bc1f8ad8ba8"
   },
   "resolver_change": "vectorize peer/drop-winner descendant matching; preserve scalar authority and all precedence",
   "prepared_data_trust": true,

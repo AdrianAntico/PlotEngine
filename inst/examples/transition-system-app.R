@@ -1,9 +1,9 @@
 # Rscript transition-system-app.R [PORT]
 # Uses an installed VI package and its public Shiny/live interfaces.
 library(shiny)
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
-fixtures <- system.file("examples","transition-system",package="VisualizationIntelligence")
+fixtures <- system.file("examples","transition-system",package="PlotEngine")
 states <- fread(file.path(fixtures,"states.csv"))
 transitions <- fread(file.path(fixtures,"transitions.csv"))
 holding <- fread(file.path(fixtures,"holding.csv"))
@@ -19,8 +19,8 @@ ui<-fluidPage(h2("Explore supplied state transitions"),
  fluidRow(column(4,selectInput("state","State",choices=setNames(seq_len(nrow(states)),states$label),selectize=FALSE)),
  column(4,selectInput("scenario","Scenario",choices=c("baseline","intervention"),selectize=FALSE)),
  column(4,actionButton("apply","Apply supplied state/scenario"))),
- fluidRow(column(6,visualizationintelligenceOutput("matrix",height="380px")),column(6,visualizationintelligenceOutput("network",height="380px"))),
- fluidRow(column(6,visualizationintelligenceOutput("holding",height="380px")),column(6,visualizationintelligenceOutput("population",height="380px"))))
+ fluidRow(column(6,plotengineOutput("matrix",height="380px")),column(6,plotengineOutput("network",height="380px"))),
+ fluidRow(column(6,plotengineOutput("holding",height="380px")),column(6,plotengineOutput("population",height="380px"))))
 server<-function(input,output,session) {
  initial<-make_views(states$id[1],"baseline")
  proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)

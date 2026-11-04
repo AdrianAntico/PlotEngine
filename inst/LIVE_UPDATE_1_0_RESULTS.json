@@ -24,7 +24,7 @@
   "owner_files_unchanged": {
     "R/contract.R": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
     "R/widget.R": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
-    "inst/htmlwidgets/visualizationintelligence.js": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
+    "inst/htmlwidgets/plotengine.js": "04a3071b60275c4c7ae6a8b4c3475bdf7a0da5d2",
     "R/payload.R": "262540e0812c6f29fe0517662c8add7234f45bda",
     "R/data_frames.R": "16381de05816b23d6edf8cc8864a67d9324fb05d",
     "R/data_relationship_frames.R": "aaa52d27b9cac3722ac8b5bd52bf1e2b10819e5c",

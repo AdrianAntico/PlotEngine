@@ -1,11 +1,11 @@
-# Headless Edge qualification for VisualizationIntelligence rendering 0.2.0.
-# Run with VisualizationIntelligence already on .libPaths.
+# Headless Edge qualification for PlotEngine rendering 0.2.0.
+# Run with PlotEngine already on .libPaths.
 
 local({
   message("library")
 })
 
-suppressPackageStartupMessages(library(VisualizationIntelligence))
+suppressPackageStartupMessages(library(PlotEngine))
 suppressPackageStartupMessages(library(htmlwidgets))
 suppressPackageStartupMessages(library(jsonlite))
 
@@ -848,7 +848,7 @@ if (!is.null(link_off)) {
 }
 
 receipt <- list(
-  package = as.character(utils::packageVersion("VisualizationIntelligence")),
+  package = as.character(utils::packageVersion("PlotEngine")),
   echarts_sha256 = "126BA5A6CF814A91BB1C93274EF7AEEF4A0889F74D4BF423FEB6204EC2EFBD57",
   browser = browser,
   failures = failures,

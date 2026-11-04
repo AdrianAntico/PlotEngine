@@ -1,7 +1,7 @@
 import math
 import polars as pl
 import pytest
-import visualization_intelligence as vi
+import plotengine as vi
 
 def data():return pl.DataFrame({'month':['Jan','Feb','Mar'],'revenue':[-0.,58.,84.00000000000001],'plan':[48.,54.,78.]})
 def chart(theme='nocturne',**kw):return vi.Bars(data=data(),x='month',y='revenue',theme=theme,layers=[vi.layer('plan',name='Plan',line_width=6,line_type='dashed',symbol_size=10)],**kw)

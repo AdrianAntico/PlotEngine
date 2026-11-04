@@ -1,6 +1,6 @@
 # Rscript <installed>/examples/intent-discovery.R NEW_OUTPUT_DIRECTORY
 # Discovery supplies specifications; the shared compiler supplies every chart.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 select_spec <- function(intent,constructor) {
   found <- vi_discover(intent,limit=20)

@@ -2,7 +2,7 @@
 # meas_example tables are the installed fictional demonstrations.
 # Alpha, split-half, ICC, eigenvalues, item correlations, and abilities are returned.
 # Alpha is not validity. Non-finite Rasch abilities are omitted, not filled.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(MeasurementIntelligence)
 library(data.table)
 

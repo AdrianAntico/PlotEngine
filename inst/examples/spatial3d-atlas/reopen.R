@@ -1,6 +1,6 @@
 # Fresh process. Authored camera and supplied coordinates survive reopen.
 # A later theme change authorizes the package tooltip JavaScript.
-library(VisualizationIntelligence)
+library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 args <- commandArgs(trailingOnly = TRUE)
 src <- args[[1]]

@@ -3,7 +3,7 @@
 # chromote's default --disable-gpu flag drops WebGL.
 local({
   suppressPackageStartupMessages({
-    library(VisualizationIntelligence)
+    library(PlotEngine)
     library(htmlwidgets)
     library(data.table)
     library(chromote)
@@ -179,7 +179,7 @@ local({
       if (is.numeric(hits) && hits >= 8) break
     }
     errs <- page_errors()
-    selector <- if (grepl("evolution|network", name)) c(".vi-frame-controls", ".visualizationintelligence") else ".visualizationintelligence"
+    selector <- if (grepl("evolution|network", name)) c(".vi-frame-controls", ".plotengine") else ".plotengine"
     b$screenshot(file, selector = selector)
     if (!file.exists(file) || file.info(file)$size < 8000) stop(sprintf("%s screenshot is empty", name), call. = FALSE)
     message(name, " ", file.info(file)$size, " bytes, samples ", hits, " errors ", errs)
@@ -197,7 +197,7 @@ local({
   shoot("vi-evolution-3d", pages[["evolution-3d"]], file.path(fig, "vi-evolution-3d.png"))
   b$Runtime$evaluate("document.querySelector('.vi-frame-controls button[aria-label=\"Next supplied frame\"]').click()")
   Sys.sleep(1.2)
-  b$screenshot(file.path(fig, "vi-evolution-3d-next.png"), selector = c(".vi-frame-controls", ".visualizationintelligence"))
+  b$screenshot(file.path(fig, "vi-evolution-3d-next.png"), selector = c(".vi-frame-controls", ".plotengine"))
   held <- b$Runtime$evaluate("
     var el = document.getElementById('density');
     var chart = HTMLWidgets.getInstance(el).getChart();
@@ -269,7 +269,7 @@ local({
     }
     if (is.null(result)) stop(paste(name, "timed out"), call. = FALSE)
     b$Runtime$evaluate("
-      var chart = HTMLWidgets.getInstance(document.querySelector('.visualizationintelligence')).getChart();
+      var chart = HTMLWidgets.getInstance(document.querySelector('.plotengine')).getChart();
       window.__turn = {};
       var mark = performance.now();
       chart.on('finished', function(){ window.__turn.finished = performance.now() - mark; });

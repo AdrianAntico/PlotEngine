@@ -1,6 +1,6 @@
 # Public installed0.1.1 examples. All numbers below are supplied demonstration
 # quantities, not estimates or qualified scientific findings. No random generator.
-library(VisualizationIntelligence)
+library(PlotEngine)
 unit_records <- function(columns,unit) lapply(columns,function(n)list(ref=vi_ref(n),unit=unit))
 style <- c(vi_theme_options("light",vi_palette("okabe_ito")),vi_toolbox_options(),list(animation=FALSE))
 controls <- vi_controls(renderer="svg")

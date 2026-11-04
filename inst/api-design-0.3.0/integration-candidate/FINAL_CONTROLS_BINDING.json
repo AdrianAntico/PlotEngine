@@ -1,6 +1,6 @@
 {
   "script_sha256": "e6986614264bb49d8005a48a37b03b39a7f2584dc8d35e355e7a24a030440259",
-  "script_path": "C:\\Users\\Bizon\\.codex\\workspaces\\visualizationintelligence\\api-0.3.0\\inst\\api-design-0.3.0\\integration-candidate\\final-integration-controls.R",
+  "script_path": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\api-0.3.0\\inst\\api-design-0.3.0\\integration-candidate\\final-integration-controls.R",
   "installed_manifest_sha256": "31dd12cfb0b22fcc79937e6d578cae79f0c042c55248d55e67fe1a774f217b29",
   "scope": "Baseline consumer-regression harness check only; not repaired-owner or final-source qualification",
   "execution_exit_code": 1

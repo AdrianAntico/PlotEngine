@@ -1,6 +1,6 @@
 # Visual maturity checks from a minimal specification.
 # The series are supplied fixtures. Designs come from vi_design().
-library(VisualizationIntelligence)
+library(PlotEngine)
 
 maturity_stages <- data.frame(
   stage = c(

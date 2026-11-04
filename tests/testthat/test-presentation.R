@@ -37,7 +37,7 @@ test_that("connect and update extend controls without a new contract version", {
 
 test_that("the widget script resizes, links, and merges without evaluating option strings", {
   script <- paste(readLines(
-    system.file("htmlwidgets/visualizationintelligence.js", package = "VisualizationIntelligence"),
+    system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
   expect_match(script, "ResizeObserver", fixed = TRUE)
@@ -65,7 +65,7 @@ test_that("a placed board links copies and leaves the caller widget unchanged", 
   )
   expect_s3_class(board, "vi_board")
   expect_identical(board$version, "0.2.0")
-  expect_identical(board$contract, "visualizationintelligence.board")
+  expect_identical(board$contract, "plotengine.board")
   expect_identical(board$mode, "placed")
   expect_identical(board$columns, 2L)
   expect_identical(board$link, "board-link")
@@ -139,7 +139,7 @@ test_that("board HTML uses a container query and keeps each option", {
   expect_match(html, "grid-column:1 / span 2;", fixed = TRUE)
   expect_match(html, "data-vi-board=\"0.2.0\"", fixed = TRUE)
   expect_match(html, "data-vi-board-mode=\"placed\"", fixed = TRUE)
-  expect_match(html, "visualizationintelligence.js", fixed = TRUE)
+  expect_match(html, "plotengine.js", fixed = TRUE)
   expect_match(html, "echarts.min.js", fixed = TRUE)
   expect_false(grepl("https?://", html))
   expect_identical(board$panels[[2]]$widget$x$controls$renderer, "svg")
@@ -173,7 +173,7 @@ test_that("board spacing stays on the element and as.tags renders the grid", {
   expect_false(grepl("\\.vi-board\\{[^}]*4px", html))
   expect_false(grepl("\\.vi-board\\{[^}]*32px", html))
   expect_match(html, "vi-board-frame", fixed = TRUE)
-  expect_no_match(html, "visualizationintelligence.board", fixed = TRUE)
+  expect_no_match(html, "plotengine.board", fixed = TRUE)
   tags <- htmltools::as.tags(tight)
   expect_s3_class(tags, "shiny.tag.list")
   expect_match(as.character(tags), "vi-board-frame", fixed = TRUE)

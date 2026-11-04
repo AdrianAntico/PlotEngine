@@ -6,7 +6,7 @@ Create, customize, save, and reopen through the installed public packages. These
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/relations-atlas/atlas.R output-r inst/examples/relations-atlas
@@ -31,7 +31,7 @@ vi_save(chart, "network.rds")
 
 ```python
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 nodes = pl.read_csv("inst/examples/relations-atlas/network-nodes.csv")
 links = pl.read_csv("inst/examples/relations-atlas/network-links.csv")

@@ -1,5 +1,5 @@
 args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()))
-library(VisualizationIntelligence);library(data.table)
+library(PlotEngine);library(data.table)
 root<-'.qualification/v2/browser/scientific/r';dir.create(root,recursive=TRUE,showWarnings=FALSE)
 cases<-list(
  ternary=Ternary(data.table(a=c(.7,.2,.1),b=c(.2,.5,.3),c=c(.1,.3,.6)),'a','b','c'),

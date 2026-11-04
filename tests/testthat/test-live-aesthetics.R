@@ -13,7 +13,7 @@ test_that("live named mappings reuse the retained compiler and explicit clearing
  vi_update(p,label_by=NULL,size_by=NULL,color_by=NULL,tooltip_fields=NULL)
  o<-aesthetic_packet(s)$widget$option;expect_null(o$visualMap);expect_null(o$series[[1]]$encode$label)
  expect_identical(serialize(d,NULL),before)
- expect_true(all(c("native",VisualizationIntelligence:::.vi_aesthetic_names)%in%names(formals(vi_update))))
+ expect_true(all(c("native",PlotEngine:::.vi_aesthetic_names)%in%names(formals(vi_update))))
 })
 
 test_that("new mappings compile replacement data and refuse before sending on structural errors", {

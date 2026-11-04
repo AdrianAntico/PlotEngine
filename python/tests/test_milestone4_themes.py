@@ -2,7 +2,7 @@
 import json
 import pytest
 import polars as pl
-import visualization_intelligence as vi
+import plotengine as vi
 
 def contrast(a,b):
     def lum(s):

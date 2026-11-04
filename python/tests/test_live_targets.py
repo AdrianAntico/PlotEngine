@@ -11,12 +11,12 @@ def test_many_receipt_uses_requested_output_not_unrelated_failed_default(indices
     node = shutil.which("node")
     if not node:
         pytest.skip("Node required for actual Python host adapter execution")
-    source = files("visualization_intelligence").joinpath("assets/python-mount.js").read_text(encoding="utf-8")
+    source = files("plotengine").joinpath("assets/python-mount.js").read_text(encoding="utf-8")
     program = r"""
 const vm=require('node:vm'),fs=require('node:fs');
 const elements=[{id:'left'},{id:'right'}],updates=[];
 const states={left:{chart_id:'engine-left',status:'failed',recovery_required:true},right:{chart_id:'engine-right',status:'mounted',revision:0}};
-const context={WeakMap,document:{addEventListener(){},querySelectorAll(){return elements;},getElementById(id){return elements.find(e=>e.id===id);}},window:{VisualizationIntelligence:{updateMany(items){updates.push(...items);items.forEach(u=>states[u.id]={chart_id:'engine-'+u.id,status:'applied',revision:1});},state(id){return {...states[id]};}}}};
+const context={WeakMap,document:{addEventListener(){},querySelectorAll(){return elements;},getElementById(id){return elements.find(e=>e.id===id);}},window:{PlotEngine:{updateMany(items){updates.push(...items);items.forEach(u=>states[u.id]={chart_id:'engine-'+u.id,status:'applied',revision:1});},state(id){return {...states[id]};}}}};
 vm.runInNewContext(fs.readFileSync(0,'utf8'),context);
 const receipt=context.window.VIPython.apply({op:'many',index:0,charts:JSON.parse(process.argv[1]).map(index=>({index,chart:{option:{series:[]},controls:{}}}))});
 process.stdout.write(JSON.stringify({receipt,updates}));
@@ -33,11 +33,11 @@ process.stdout.write(JSON.stringify({receipt,updates}));
 def test_single_host_state_includes_nonzero_target():
     node=shutil.which("node")
     if not node:pytest.skip("Node required for host adapter execution")
-    source=files("visualization_intelligence").joinpath("assets/python-mount.js").read_text(encoding="utf-8")
+    source=files("plotengine").joinpath("assets/python-mount.js").read_text(encoding="utf-8")
     program=r"""
 const vm=require('node:vm'),fs=require('node:fs');
 const raw={chart_id:'right-engine',revision:7};
-const context={WeakMap,document:{addEventListener(){},querySelectorAll(){return [{id:'left'},{id:'right'}];}},window:{VisualizationIntelligence:{state(id){if(id!=='right')throw Error('wrong target');return raw;}}}};
+const context={WeakMap,document:{addEventListener(){},querySelectorAll(){return [{id:'left'},{id:'right'}];}},window:{PlotEngine:{state(id){if(id!=='right')throw Error('wrong target');return raw;}}}};
 vm.runInNewContext(fs.readFileSync(0,'utf8'),context);
 const receipt=context.window.VIPython.apply({op:'state',index:1});
 process.stdout.write(JSON.stringify({receipt,raw}));

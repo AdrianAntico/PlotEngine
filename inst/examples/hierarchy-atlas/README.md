@@ -6,7 +6,7 @@ This atlas captures the lower-level R constructors `vi_treemap` and `vi_sunburst
 
 ## Reproduce
 
-From the repository root, with VisualizationIntelligence installed:
+From the repository root, with PlotEngine installed:
 
 ```sh
 Rscript inst/examples/hierarchy-atlas/atlas.R output-r inst/examples/hierarchy-atlas

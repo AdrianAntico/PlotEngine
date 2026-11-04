@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "catalog_version": "0.1.1",
   "package_version_target": "0.1.1",
-  "title": "VisualizationIntelligence visualization-capability catalog",
+  "title": "PlotEngine visualization-capability catalog",
   "scope": "Versioned package documentation/discovery artifact; not scientific authority or runtime admission registry.",
   "captured_utc": "2026-10-23T20:52:13.942677+00:00",
   "sources": [
@@ -25,13 +25,13 @@
       "path": "inst/CONTRACT.md",
       "sha256": "bf1e5f9dbe603246cc6b98634103fda09f074f357248205f17714ec276391d2c",
       "status": "Canonical published rendering contract authenticated read-only.",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "4595610c524d8bd354f89d92f2e9b795e3403941",
       "tree": "edd2c01272123cfd43e3bc18c3a94debf57ceaac"
     },
     {
       "id": "dots-data-contract",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "64d1af0578827e29d75e318b6ef179f59446bdcd",
       "path": "inst/DATA_CONTRACT.md",
       "sha256": "8a3ee06d6eacbaa14c57b9329b909f143d7609c6215e1cfdff0807b087833537",
@@ -44,7 +44,7 @@
     },
     {
       "id": "renderer-correction-0.1.1",
-      "repository": "AdrianAntico/VisualizationIntelligence",
+      "repository": "AdrianAntico/PlotEngine",
       "commit": "1d0ee4b1af62a60de05e04d4b1449b8af2e79683",
       "path": "inst/CONTRACT.md",
       "sha256": "dbe6bba05623dc3f3b216e314403d92239071e4b3a892113890368a5d3684787",
@@ -19826,7 +19826,7 @@
       "id": "renderer-double-wire-precision",
       "owner": "Grok rendering",
       "source": "4595610c524d8bd354f89d92f2e9b795e3403941",
-      "issue": "https://github.com/AdrianAntico/VisualizationIntelligence/issues/1",
+      "issue": "https://github.com/AdrianAntico/PlotEngine/issues/1",
       "status": "OPEN",
       "scope": "Some finite double values do not survive default htmlwidgets numeric serialization; maximum finite double overflows on readback. Common-value browser subset remains narrower evidence."
     }

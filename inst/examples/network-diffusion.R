@@ -1,7 +1,7 @@
 # Assumed discrete SIR on an explicit seven-node graph.
 # NetworkIntelligence 0.3.0 returns the trajectory, centrality, components, and reach.
 # The edge list is the input. Diffusion does not use edge weight as a probability.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(NetworkIntelligence)
 library(data.table)
 

@@ -1,5 +1,5 @@
 # Run from a clean R session with the installed package.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 product_completion_4 <- function(directory) {
  dir.create(directory,recursive=TRUE,showWarnings=FALSE)

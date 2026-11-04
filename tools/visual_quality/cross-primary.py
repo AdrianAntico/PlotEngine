@@ -1,7 +1,7 @@
 """Read existing example definitions without executing the README builder."""
 import sys,runpy,json
 from pathlib import Path
-import visualization_intelligence as vi
+import plotengine as vi
 m=runpy.run_path('tools/build_readme_m6.py',run_name='reference_only')
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
 ns={'vi':vi};exec(m['PY_FIXTURES'],ns)
@@ -22,7 +22,7 @@ for ex in selected:
   results.append({'id':ex['id'],'family':ex['family'],'status':'rendered','python':ex['python'],'r':ex['r']})
  except Exception as error:results.append({'id':ex['id'],'status':'failed','error':str(error)})
 (out/'manifest.json').write_text(json.dumps(results,indent=2))
-r='library(VisualizationIntelligence);library(data.table)\n'+m['R_FIXTURES']+'\n'
+r='library(PlotEngine);library(data.table)\n'+m['R_FIXTURES']+'\n'
 for ex in selected:
  r+='tryCatch({\n'+ex['r']+'\nhtmlwidgets::saveWidget(vi_render(chart),file.path(out,"'+ex['id']+'.html"),selfcontained=FALSE)\n},error=function(e)cat("FAILED '+ex['id']+':",conditionMessage(e),"\\n"))\n'
 (out/'render-r.R').write_text('args<-commandArgs(TRUE);.libPaths(c(args[[1]],.libPaths()));out<-args[[2]];dir.create(out,recursive=TRUE,showWarnings=FALSE)\n'+r)
