@@ -1,5 +1,5 @@
 {
-  "source_sha": "3204f60f026be019a8c010805bda3204e6cd8a0c",
+  "source_sha": "91dc422892c28952ee1217d844b00a7db6b7e3d5",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -18,6 +18,10 @@
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
       "sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c"
+    },
+    "vi-layout.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-layout.js",
+      "sha256": "c485dfc4051e2f45b7a06f89e7f03171e8eb3c3fa300153bc6219af5bf516aa3"
     },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
