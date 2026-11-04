@@ -116,10 +116,19 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         native=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
         host=s.get('args') or {}
         c=Chart(native,designs=designs,width=host.get('width','100%'),height=host.get('height',460))
-        if s.get('style') or s.get('design'):
-            resolved=merge(designs.get(s['design']) if s.get('design') else {},s.get('style') or {})
-            # The same presentation editor, then explicit native intent wins.
-            c=c._customize(design=resolved)._customize(native=native)
+        if s.get('design'):
+            from .design import design_option,native_overlay
+            from .theme_application import apply_theme_appearance
+            definition=designs.inspect(s['design'])
+            settings=merge(definition.get('settings') or definition,s.get('style') or {})
+            base=design_option(settings)
+            for key in ('xAxis','yAxis'):
+                if key not in native:base.pop(key,None)
+            final=native_overlay(base,native,copy_on_write=True)
+            final=apply_theme_appearance(final,definition.get('native') or {},{},dict(native=native))
+            c=Chart(final,designs=designs,width=host.get('width','100%'),height=host.get('height',460))
+        elif s.get('style'):
+            c=c._customize(design=s['style'])._customize(native=native)
     else:
         constructors=_constructors()
         if family not in constructors:

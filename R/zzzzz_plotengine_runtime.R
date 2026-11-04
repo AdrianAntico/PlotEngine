@@ -131,6 +131,10 @@
  }
  structure(list(family=family,y=y,axis=as.integer(axis),id=values$id,name=values$name,option=option),class='pe_layer')
 }
+.pe_supports_native_property <- function(type,key,value) {
+ spec<-.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys[[key]]
+ !is.null(spec)&&(is.null(value)||!length(spec$accepted_shapes)||.pe_shape_matches(value,spec$accepted_shapes,missing=key%in%c('data','coord')))
+}
 .pe_patch <- function(option,values,components) {
  root<-common<-list();axes<-targeted<-list();ss<-.vi_config_components(option$series)
  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
@@ -143,14 +147,16 @@
    if(k=='AxisStyle')axes<-c(axes,items) else targeted<-c(targeted,items)
   } else if(k%in%names(.pe_authority()$public_api$root_components)) {
    native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
+   roots<-.pe_authority()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
+   if(native%in%names(root))stop('Multiple configurations target ',native,'; use one ordered typed component collection',call.=FALSE)
    if(is.null(v))root[native]<-list(NULL) else if(inherits(v,'pe_configuration')) {
-    if(!identical(attr(v,'pe_constructor'),k))stop(k,' requires ',k,'(...)',call.=FALSE)
+    if(!attr(v,'pe_constructor')%in%aliases)stop(k,' requires a typed native ',native,' component',call.=FALSE)
     value<-.pe_native(v)
     if(identical(names(spec$value_domains),'array'))value<-list(value)
     root[native]<-list(value)
    } else {
     multiple<-isTRUE(spec$array)||isTRUE(spec$component_array)
-    if(!multiple||!is.list(v)||!all(vapply(v,function(c)inherits(c,'pe_configuration')&&identical(attr(c,'pe_constructor'),k),logical(1))))stop(k,' requires ',k,'(...) or a supported ordered typed collection',call.=FALSE)
+    if(!multiple||!is.list(v)||!all(vapply(v,function(c)inherits(c,'pe_configuration')&&attr(c,'pe_constructor')%in%aliases,logical(1))))stop(k,' requires ',k,'(...) or a supported ordered typed collection',call.=FALSE)
     root[native]<-list(unname(lapply(v,.pe_native)))
    }
   } else if(k%in%names(components)) {
@@ -168,10 +174,14 @@
  allowed_common<-unique(unlist(lapply(applicable,function(type)names(.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys)),use.names=FALSE))
  bad<-setdiff(names(common),allowed_common)
  if(length(bad))stop('Configuration properties not applicable to existing series: ',paste(bad,collapse=', '),call.=FALSE)
+ incompatible<-names(Filter(function(key)!any(vapply(applicable,function(type).pe_supports_native_property(type,key,common[[key]]),logical(1))),setNames(as.list(names(common)),names(common))))
+ if(length(incompatible))stop('Nested configuration not applicable to existing series: ',paste(incompatible,collapse=', '),call.=FALSE)
  entries<-lapply(ss,function(s)list(type=s$type));changed<-logical(length(ss))
  for(i in seq_along(ss)) {
   n<-.pe_authority()$series_types[[ss[[i]]$type]];allowed<-names(.pe_authority()$nodes[[n]]$keys)
-  patch<-common[intersect(names(common),allowed)]
+  selected<-intersect(names(common),allowed)
+  selected<-selected[vapply(selected,function(key).pe_supports_native_property(ss[[i]]$type,key,common[[key]]),logical(1))]
+  patch<-common[selected]
   if(length(patch)){entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE}
  }
  for(config in targeted) {
@@ -181,6 +191,8 @@
   if(length(hits)!=1L)stop('SeriesStyle target is absent or ambiguous; use an exact id',call.=FALSE)
   i<-hits[[1L]];patch<-.pe_native(config);n<-.pe_authority()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.pe_authority()$nodes[[n]]$keys))
   if(length(bad))stop('SeriesStyle properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
+  incompatible<-names(patch)[!vapply(names(patch),function(key).pe_supports_native_property(ss[[i]]$type,key,patch[[key]]),logical(1))]
+  if(length(incompatible))stop('SeriesStyle nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
   entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE
  }
  if(any(changed)) {
@@ -523,6 +535,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  option<-.vi_presentation_merge(option,.pe_patch(option,configs,components))
  chart<-vi_chart(option,metadata=values$metadata)
  chart$display<-list(width=values$width,height=values$height,renderer=values$renderer)
+ chart$presentation_native<-option
  vi_design_apply(chart,values$theme)
 }
 

@@ -11,7 +11,7 @@
 \item{selected}{Controls the native selected setting of GraphEdgeItemObject. Native path: selected. Native declaration: boolean. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{source}{Name or index of source node. Native path: source. Native declaration: (string) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 \item{target}{Name or index of target node. Native path: target. Native declaration: (string) | (number). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{value}{Controls the native value setting of GraphEdgeItemObject. Native path: value. Native declaration: (((VAL))[]) | (VAL). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{value}{Controls the native value setting of GraphEdgeItemObject. Native path: value. Native declaration: (((OptionDataValue))[]) | (OptionDataValue). Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

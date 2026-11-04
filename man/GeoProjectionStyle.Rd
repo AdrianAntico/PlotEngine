@@ -2,10 +2,11 @@
 \alias{GeoProjectionStyle}
 \title{GeoProjectionStyle native ECharts configuration}
 \description{Typed configuration for GeoProjection. Omission inherits existing values; explicit NULL clears a value.}
-\usage{GeoProjectionStyle(`outStream` = .pe_missing, `point` = .pe_missing)}
+\usage{GeoProjectionStyle(`project` = .pe_missing, `stream` = .pe_missing, `unproject` = .pe_missing)}
 \arguments{
-\item{outStream}{Controls the native out stream setting of GeoProjection. Native path: outStream. Native declaration: ProjectionStream): ProjectionStream. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{point}{Controls the native point setting of GeoProjection. Native path: point. Native declaration: number[]): number[]. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{project}{Controls the native project setting of GeoProjection. Native path: project. Native declaration: (point: number[]) => number[]. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{stream}{Controls the native stream setting of GeoProjection. Native path: stream. Native declaration: (outStream: ProjectionStream) => ProjectionStream. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{unproject}{Controls the native unproject setting of GeoProjection. Native path: unproject. Native declaration: (point: number[]) => number[]. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

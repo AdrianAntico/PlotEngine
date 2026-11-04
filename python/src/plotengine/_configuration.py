@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from importlib.resources import files
 import json,math,keyword
+from datetime import date,datetime
+from typing import TypeAlias,Sequence,Union
 class _Unset:
     def __repr__(self):return 'UNSET'
 UNSET=_Unset()
@@ -28,7 +30,21 @@ class Configuration:
             else:dest[path[-1]]=_native(v)
         return out
 
+NativeValue: TypeAlias = Union[str,float,bool,None,date,datetime,Configuration,'JS',Sequence['NativeValue'],Mapping[str,'NativeValue']]
+
+def _portable_native_value(value,depth=0):
+    from .core import JS
+    if depth>40:return False
+    if isinstance(value,JS):return True
+    if value is None or isinstance(value,(str,bool,date,datetime)):return True
+    if type(value) in (int,float):return math.isfinite(value)
+    if isinstance(value,Configuration):return _portable_native_value(value.native(),depth+1)
+    if isinstance(value,(list,tuple)):return all(_portable_native_value(v,depth+1) for v in value)
+    if isinstance(value,Mapping):return all(isinstance(k,str) and _portable_native_value(v,depth+1) for k,v in value.items())
+    return False
+
 def _native(value):
+    if isinstance(value,(date,datetime)):return value.isoformat()
     if isinstance(value,Configuration):return value.native()
     if isinstance(value,(list,tuple)):return [_native(x) for x in value]
     if isinstance(value,Mapping):return {k:_native(v) for k,v in value.items()}
@@ -37,7 +53,10 @@ def _native(value):
 def _kinds(spec):
     kinds=set(spec.get('kinds',[]))
     for shape in spec.get('accepted_shapes',[]):
-        if shape.get('kind') in ('number','string','boolean','function'):kinds.add(shape['kind'])
+        for group in shape.get('intersection',[]):kinds.update(_kinds({'accepted_shapes':group}))
+        if shape.get('kind') in ('number','string','boolean','function','date'):kinds.add(shape['kind'])
+        if shape.get('kind')=='host_object':kinds.add('function')
+        if shape.get('kind')=='native_value':kinds.update(('number','string','boolean','object','array','date','function'))
         if 'literal' in shape:kinds.add('boolean' if type(shape['literal']) is bool else 'string' if isinstance(shape['literal'],str) else 'number')
         if 'array' in shape or 'tuple' in shape:kinds.add('array')
         if 'node' in shape or 'record' in shape:kinds.add('object')
@@ -72,16 +91,22 @@ def _shape_matches(value,shapes,*,missing=False,depth=0):
     if depth>40:return False
     def match(shape):
         if 'unresolved' in shape:return True
+        if shape.get('never'):return False
+        if 'intersection' in shape:return all(_shape_matches(value,group,missing=missing,depth=depth+1) for group in shape['intersection'])
+        if shape.get('kind')=='native_value':return _portable_native_value(value)
         if value is None:return missing or shape.get('kind')=='null'
         if 'literal' in shape:
             literal=shape['literal']
             return type(value) is type(literal) and value==literal or type(value) in (int,float) and type(literal) in (int,float) and value==literal
         kind=shape.get('kind')
+        if kind=='host_object':return isinstance(value,JS)
+        if kind=='integer':return type(value) in (int,float) and math.isfinite(value) and value==int(value) and value>=shape.get('minimum',-math.inf)
+        if kind=='date':return isinstance(value,(date,datetime))
         if kind=='number':return type(value) in (int,float) and math.isfinite(value)
         if kind=='boolean':return type(value) is bool
         if kind=='string':return isinstance(value,str)
         if kind=='function':return isinstance(value,JS)
-        if 'record' in shape:return isinstance(value,Mapping) and all(isinstance(k,str) and _shape_matches(v,shape['record'],missing=missing,depth=depth+1) for k,v in value.items())
+        if 'record' in shape:return isinstance(value,Mapping) and ('keys' not in shape or set(value)<=set(shape['keys'])) and all(isinstance(k,str) and _shape_matches(v,shape['record'],missing=missing,depth=depth+1) for k,v in value.items())
         if 'array' in shape:
             return isinstance(value,(list,tuple)) and all(_shape_matches(v,shape['array'],missing=missing,depth=depth+1) for v in value)
         if 'tuple' in shape:
@@ -125,9 +150,9 @@ def _configuration(name,values):
                 nested=value.values() if isinstance(value,Mapping) else value if isinstance(value,(list,tuple)) else [value]
                 nested_spec=dict(spec,refs=[spec['object_values_ref']]) if spec.get('object_values_ref') and isinstance(value,Mapping) else spec
                 if any(not _nested_compatible(v,nested_spec,element=isinstance(value,(list,tuple))) for v in nested):raise TypeError(name+'.'+key+' requires a structurally compatible native configuration')
-                actual='boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if isinstance(value,JS) else 'other'
+                actual='date' if isinstance(value,(date,datetime)) else 'boolean' if type(value) is bool else 'number' if isinstance(value,(int,float)) else 'string' if isinstance(value,str) else 'object' if isinstance(value,Configuration) else 'array' if isinstance(value,(list,tuple)) else 'function' if isinstance(value,JS) else 'other'
                 if isinstance(value,Mapping):
-                    if not any('record' in x for x in spec.get('accepted_shapes',[])) and not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')
+                    if not any('record' in x or x.get('kind')=='native_value' and key in ('data','source','value') for x in spec.get('accepted_shapes',[])) and not all(isinstance(v,Configuration) for v in value.values()):raise TypeError(name+'.'+key+' requires typed nested values, not an opaque dictionary')
                     actual='object'
                 domains=spec.get('value_domains',{})
                 if domains and not spec.get('any') and actual not in domains:raise TypeError(name+'.'+key+' native declared types: '+', '.join(sorted(domains)))

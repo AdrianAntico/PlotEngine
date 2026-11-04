@@ -14,6 +14,17 @@ for native,sp in root.items():
 # Ambiguous flattening retains canonical property names and typed nested values.
 for native,constructor in root_candidates.items():
  if list(root_candidates.values()).count(constructor)==1:root_components[constructor]=native
+# Named concrete component variants are usable directly, not hidden behind
+# an untyped or union-wrapper-only root argument.
+for native,base in root_candidates.items():
+ for member in nodes[pub[base]['node']].get('native_union_members',[]):
+  if member in by_node:root_components[by_node[member]]=native
+ domains=set(pub[base]['properties'].get('type',{}).get('value_domains',{}).get('string') or [])
+ if len(domains)<2:continue
+ allowed=set(pub[base]['properties'])
+ for name,record in pub.items():
+  actual=set(record['properties'].get('type',{}).get('value_domains',{}).get('string') or [])
+  if len(actual)==1 and actual<=domains and set(record['properties'])<=allowed:root_components[name]=native
 root_components.update({'TitleStyle':'title','LegendStyle':'legend','TooltipStyle':'tooltip','ToolboxStyle':'toolbox','DataZoomStyle':'dataZoom','TextStyle':'textStyle'})
 core={'Lines':'line','Bars':'bar','Areas':'line','Points':'scatter'}
 # Supplied mathematical role contracts are separate from canonical native properties.
@@ -77,7 +88,7 @@ s['public_api']['family_roles']={k:v[1] for k,v in families.items()};s['public_a
 p.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n');(ROOT/'python/src/plotengine/assets'/p.name).write_bytes(p.read_bytes())
 inventory=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
 coverage=json.loads(inventory.read_text(encoding='utf-8'));coverage['source_schema_sha256']=hashlib.sha256(p.read_bytes()).hexdigest();inventory.write_text(json.dumps(coverage,indent=2),encoding='utf-8',newline='\n')
-py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','from .styles import *','from .core import JS','from ._configuration import UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update, _native_chart, _theme','']
+py=['"""Generated explicit PlotEngine chart, layer and Update signatures."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence, Never','from datetime import date, datetime','from .styles import *','from .core import JS','from ._configuration import NativeValue, UNSET','from ._api_runtime import _construct, _construct_family, _layer, _update, _native_chart, _theme','']
 r=['# Generated public chart, layer and update signatures.']
 r_formals={}
 exports=[];all_components={'AxisStyle':'axis','SeriesStyle':'series'};all_props={}
@@ -86,7 +97,9 @@ def annotation(sp):return python_annotation(sp,nodes,by_node)
 def component_annotation(name):
  native=root_components.get(name)
  multiple=name in ('AxisStyle','SeriesStyle') or (native is not None and (root[native].get('array') or root[native].get('component_array')))
- return name+(' | Sequence['+name+']' if multiple else '')+' | None'
+ variants=[other for other,path in root_components.items() if native is not None and path==native]
+ choices=' | '.join(variants) if variants else name
+ return choices+(' | Sequence['+choices+']' if multiple else '')+' | None'
 
 for family,rec in surfaces.items():
  layer=family.endswith('Layer');components=rec['components'];props=rec['properties']

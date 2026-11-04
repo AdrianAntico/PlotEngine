@@ -211,3 +211,18 @@ def test_update_uses_same_typed_theme_vocabulary_without_data_replacement(tmp_pa
     assert all('data' not in s and 'encode' not in s for s in patch.get('series',[]))
     pe.Save(b,tmp_path/'theme-update.json')
     assert pe.PlotOption(pe.Open(tmp_path/'theme-update.json'))==pe.PlotOption(b)
+
+
+def test_nested_series_applicability_does_not_silently_ignore_foreign_states():
+    import pytest
+    c=pe.Lines(supplied(),x='Month',y='Revenue',layers=[pe.BarLayer(y='Volume',id='volume')])
+    before=pe.PlotOption(c)
+    state=pe.LineSeriesVariant1EmphasisStyle(lineStyle=pe.LineSeriesVariant1EmphasisLineStyle(width=5))
+    with pytest.raises(ValueError,match='nested properties not applicable'):
+        pe.Update(c,SeriesStyle=pe.SeriesStyle(series='volume',emphasis=state))
+    updated=pe.Update(c,SeriesStyle=pe.SeriesStyle(series='Revenue',emphasis=state))
+    after=pe.PlotOption(updated)
+    assert after['series'][0]['emphasis']['lineStyle']['width']==5
+    assert after['series'][1]==before['series'][1]
+    assert after['dataset']==before['dataset']
+    assert pe.PlotOption(c)==before

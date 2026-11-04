@@ -42,6 +42,13 @@
   `XAxis3DStyle`=.pe_missing,
   `YAxis3DStyle`=.pe_missing,
   `ZAxis3DStyle`=.pe_missing,
+  `SliderDataZoomStyle`=.pe_missing,
+  `InsideDataZoomStyle`=.pe_missing,
+  `LegendOptionStyle`=.pe_missing,
+  `ScrollableLegendStyle`=.pe_missing,
+  `TextCommonStyle`=.pe_missing,
+  `ContinuousVisualMapStyle`=.pe_missing,
+  `PiecewiseVisualMapStyle`=.pe_missing,
   `LineSeriesVariant1AreaStyle`=.pe_missing,
   `LineSeriesVariant1BlurStyle`=.pe_missing,
   `LineSeriesVariant1EmphasisStyle`=.pe_missing,
@@ -138,11 +145,13 @@
   `RadarSeriesVariant1EmphasisStyle`=.pe_missing,
   `RadarSeriesVariant1SelectStyle`=.pe_missing,
   `ComponentShadingMixinOptionColorMaterialStyle`=.pe_missing,
+  `SeriesOptionEmphasisStyle`=.pe_missing,
   `SurfaceSeriesOptionEquationStyle`=.pe_missing,
   `ComponentShadingMixinOptionHatchingMaterialStyle`=.pe_missing,
   `LambertMaterialStyle`=.pe_missing,
   `SurfaceSeriesOptionParametricEquationStyle`=.pe_missing,
   `RealisticMaterialStyle`=.pe_missing,
+  `SeriesOptionSelectStyle`=.pe_missing,
   `SurfaceSeriesOptionWireframeStyle`=.pe_missing,
   `Scatter3DSeriesOptionEmphasisStyle`=.pe_missing,
   `Scatter3DSeriesOptionLabelStyle`=.pe_missing,
@@ -318,10 +327,8 @@
   `radarId`=.pe_missing,
   `radarIndex`=.pe_missing,
   `dataShape`=.pe_missing,
-  `emphasis`=.pe_missing,
   `grid3DIndex`=.pe_missing,
   `parametric`=.pe_missing,
-  `select`=.pe_missing,
   `shading`=.pe_missing,
   `geo3DIndex`=.pe_missing,
   `globeIndex`=.pe_missing,
@@ -374,6 +381,13 @@
 \item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SliderDataZoomStyle}{Typed SliderDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{InsideDataZoomStyle}{Typed InsideDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LegendOptionStyle}{Typed LegendOptionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ScrollableLegendStyle}{Typed ScrollableLegendStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TextCommonStyle}{Typed TextCommonStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ContinuousVisualMapStyle}{Typed ContinuousVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{PiecewiseVisualMapStyle}{Typed PiecewiseVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineSeriesVariant1AreaStyle}{Typed LineSeriesVariant1AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineSeriesVariant1BlurStyle}{Typed LineSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LineSeriesVariant1EmphasisStyle}{Typed LineSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -470,11 +484,13 @@
 \item{RadarSeriesVariant1EmphasisStyle}{Typed RadarSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{RadarSeriesVariant1SelectStyle}{Typed RadarSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ComponentShadingMixinOptionColorMaterialStyle}{Typed ComponentShadingMixinOptionColorMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SeriesOptionEmphasisStyle}{Typed SeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SurfaceSeriesOptionEquationStyle}{Typed SurfaceSeriesOptionEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ComponentShadingMixinOptionHatchingMaterialStyle}{Typed ComponentShadingMixinOptionHatchingMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LambertMaterialStyle}{Typed LambertMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SurfaceSeriesOptionParametricEquationStyle}{Typed SurfaceSeriesOptionParametricEquationStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{RealisticMaterialStyle}{Typed RealisticMaterialStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SeriesOptionSelectStyle}{Typed SeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SurfaceSeriesOptionWireframeStyle}{Typed SurfaceSeriesOptionWireframeStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionEmphasisStyle}{Typed Scatter3DSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionLabelStyle}{Typed Scatter3DSeriesOptionLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -650,10 +666,8 @@
 \item{radarId}{Canonical native radarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{radarIndex}{Canonical native radarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{dataShape}{Canonical native dataShape property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{emphasis}{Canonical native emphasis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{grid3DIndex}{Canonical native grid3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{parametric}{Canonical native parametric property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{shading}{Canonical native shading property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{geo3DIndex}{Canonical native geo3DIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{globeIndex}{Canonical native globeIndex property; accepted declaration and applicability come from the pinned ECharts authority.}

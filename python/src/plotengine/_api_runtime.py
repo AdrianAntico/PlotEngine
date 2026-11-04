@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
 import re, math
-from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration
+from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration,_shape_matches
 from .design import merge, native_overlay
 
 @dataclass(frozen=True)
@@ -43,6 +43,10 @@ def _series(option):
     value=option.get('series',[])
     return value if isinstance(value,list) else [value]
 
+def _supports_native_property(kind,key,value):
+    spec=SCHEMA['nodes'].get(SCHEMA['series_types'].get(kind),{}).get('keys',{}).get(key)
+    return spec is not None and (value is None or not spec.get('accepted_shapes') or _shape_matches(value,spec['accepted_shapes'],missing=key in ('data','coord')))
+
 def _patch(option,values,components):
     values=_present(values);root={};common={};axes=[];targeted=[]
     for k,v in values.items():
@@ -53,12 +57,14 @@ def _patch(option,values,components):
         if k=='SeriesStyle':targeted.extend(_items(v,'SeriesStyle'));continue
         if k in SCHEMA['public_api']['root_components']:
             native=SCHEMA['public_api']['root_components'][k];spec=SCHEMA['nodes']['EChartsOption']['keys'][native]
+            aliases={name for name,path in SCHEMA['public_api']['root_components'].items() if path==native}
+            if native in root:raise ValueError('Multiple configurations target '+native+'; use one ordered typed component collection')
             if v is None:root[native]=None;continue
             if isinstance(v,Configuration):
-                if v._name!=k:raise TypeError(k+' requires '+k+'(...)')
+                if v._name not in aliases:raise TypeError(k+' requires a typed native '+native+' component')
                 root[native]=[v.native()] if set(spec.get('value_domains',{}))=={'array'} else v.native()
             elif isinstance(v,(list,tuple)) and (spec.get('array') or spec.get('component_array')):
-                if not all(isinstance(c,Configuration) and c._name==k for c in v):raise TypeError(k+' requires an ordered collection of '+k+'(...)')
+                if not all(isinstance(c,Configuration) and c._name in aliases for c in v):raise TypeError(k+' requires an ordered collection of '+k+'(...)')
                 root[native]=[c.native() for c in v]
             else:raise TypeError(k+' requires '+k+'(...)'+(' or an ordered typed collection' if spec.get('array') else ''))
             continue
@@ -72,10 +78,12 @@ def _patch(option,values,components):
     allowed_common=set().union(*(set(SCHEMA['nodes'].get(SCHEMA['series_types'].get(t),{}).get('keys',{})) for t in applicable))
     bad=set(common)-allowed_common
     if bad:raise ValueError('Configuration properties not applicable to existing series: '+','.join(sorted(bad)))
+    incompatible=[k for k,v in common.items() if not any(_supports_native_property(kind,k,v) for kind in applicable)]
+    if incompatible:raise ValueError('Nested configuration not applicable to existing series: '+','.join(incompatible))
     entries={}
     for i,s in enumerate(_series(option)):
         native=SCHEMA['series_types'].get(s.get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
-        selected={k:v for k,v in common.items() if k in allowed}
+        selected={k:v for k,v in common.items() if k in allowed and _supports_native_property(s.get('type'),k,v)}
         if selected:entries[i]=dict(id=s['id'],**selected) if s.get('id') else selected
     for config in targeted:
         if config._name!='SeriesStyle':raise TypeError('SeriesStyle requires SeriesStyle(...)')
@@ -86,6 +94,8 @@ def _patch(option,values,components):
         i=hits[0];native=SCHEMA['series_types'].get(series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
         patch=config.native();bad=set(patch)-set(allowed)
         if bad:raise ValueError('SeriesStyle properties not applicable to '+str(series[i].get('type'))+': '+','.join(sorted(bad)))
+        incompatible=[k for k,v in patch.items() if not _supports_native_property(series[i].get('type'),k,v)]
+        if incompatible:raise ValueError('SeriesStyle nested properties not applicable to '+str(series[i].get('type'))+': '+','.join(incompatible))
         entries[i]=merge(entries.get(i,dict(id=series[i]['id']) if series[i].get('id') else {}),patch)
     if entries:
         # Address by stable id. No data/encode arrays are copied into a presentation patch.
@@ -461,9 +471,9 @@ def _native_chart(values):
         option['dataset']=values['DatasetStyle'].native();configs.pop('DatasetStyle',None)
     patch=_patch(option,configs,components);option=native_overlay(option,patch,copy_on_write=True)
     design,registry=_theme_design(values.get('theme','nocturne'))
-    selected=registry.inspect(design);base=design_option(selected.get('settings') or selected)
-    for key in ('xAxis','yAxis'):
-        if key not in option:base.pop(key,None)
-    final=native_overlay(base,option,copy_on_write=True)
-    final=apply_theme_appearance(final,selected.get('native') or {},{},dict(native=option))
-    return Chart(final,controls={'renderer':values.get('renderer','canvas')},metadata=values.get('metadata'),width=values.get('width','100%'),height=values.get('height',460),designs=registry)
+    from .spec import spec,from_spec
+    from .core import trust_enabled
+    recipe=spec('native',native=option,args={'width':values.get('width','100%'),'height':values.get('height',460)},design=design,interactions={'renderer':values.get('renderer','canvas')})
+    chart=from_spec(recipe,designs=registry,trust_javascript=trust_enabled())
+    chart._metadata=values.get('metadata')
+    return chart

@@ -9,10 +9,25 @@
  actual<-names(.pe_native(value))
  any(vapply(candidates,function(n)isTRUE(n$open)||!is.null(n$native_index_signature)||all(actual%in%names(n$keys)),logical(1)))
 }
+.pe_portable_native_value <- function(value,depth=0L) {
+ if(depth>40L)return(FALSE)
+ if(is.null(value))return(TRUE)
+ if(inherits(value,'JS_EVAL'))return(TRUE)
+ if(is.environment(value)||is.function(value))return(FALSE)
+ if(inherits(value,'pe_configuration'))return(.pe_portable_native_value(.pe_native(value),depth+1L))
+ if(inherits(value,c('Date','POSIXt')))return(all(!is.na(value)))
+ if(is.atomic(value)&&is.numeric(value))return(all(is.finite(value)|(is.na(value)&!is.nan(value))))
+ if(is.atomic(value)&&is.character(value)||is.logical(value))return(TRUE)
+ if(is.list(value))return(all(vapply(value,.pe_portable_native_value,logical(1),depth=depth+1L)))
+ FALSE
+}
 .pe_shape_matches <- function(value,shapes,missing=FALSE,depth=0L) {
  if(depth>40L)return(FALSE)
  matches<-function(shape) {
   if(!is.null(shape$unresolved))return(TRUE)
+  if(isTRUE(shape$never))return(FALSE)
+  if(!is.null(shape$intersection))return(all(vapply(shape$intersection,function(g).pe_shape_matches(value,g,missing,depth+1L),logical(1))))
+  if(identical(shape$kind,'native_value'))return(.pe_portable_native_value(value))
   if(is.null(value))return(missing||identical(shape$kind,'null'))
   if(missing&&is.atomic(value)&&length(value)==1L&&is.na(value)&&!is.nan(value))return(TRUE)
   if('literal'%in%names(shape)) {
@@ -21,12 +36,15 @@
    return(identical(value,literal))
   }
   kind<-shape$kind
+  if(identical(kind,'host_object'))return(inherits(value,'JS_EVAL'))
+  if(identical(kind,'integer'))return(is.numeric(value)&&length(value)==1L&&!is.na(value)&&is.finite(value)&&value==floor(value)&&(is.null(shape$minimum)||value>=shape$minimum))
+  if(identical(kind,'date'))return(inherits(value,c('Date','POSIXt'))&&length(value)==1L&&!is.na(value))
   if(identical(kind,'number'))return(is.numeric(value)&&length(value)==1L&&!is.na(value)&&is.finite(value))
   if(identical(kind,'boolean'))return(is.logical(value)&&length(value)==1L&&!is.na(value))
   if(identical(kind,'string'))return(is.character(value)&&length(value)==1L&&!is.na(value)&&!inherits(value,'JS_EVAL'))
-  if(identical(kind,'function'))return(is.function(value)||inherits(value,'JS_EVAL'))
+  if(identical(kind,'function'))return(inherits(value,'JS_EVAL'))
   array<-is.list(value)&&!inherits(value,'pe_configuration')&&is.null(names(value))||is.atomic(value)&&length(value)!=1L
-  if('record'%in%names(shape))return(is.list(value)&&!is.null(names(value))&&all(vapply(value,.pe_shape_matches,logical(1),shapes=shape$record,missing=missing,depth=depth+1L)))
+  if('record'%in%names(shape))return(is.list(value)&&!is.null(names(value))&&(is.null(shape$keys)||all(names(value)%in%unlist(shape$keys)))&&all(vapply(value,.pe_shape_matches,logical(1),shapes=shape$record,missing=missing,depth=depth+1L)))
   if('array'%in%names(shape))return(array&&all(vapply(as.list(value),.pe_shape_matches,logical(1),shapes=shape$array,missing=missing,depth=depth+1L)))
   if('tuple'%in%names(shape)) {
    if(!array)return(FALSE)
@@ -55,6 +73,11 @@
  }
  any(vapply(shapes,matches,logical(1)))
 }
+.pe_intersection_shapes <- function(shapes) {
+ out<-shapes
+ for(shape in shapes)for(group in shape$intersection)out<-c(out,.pe_intersection_shapes(group))
+ out
+}
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
  for(k in names(values)) {
@@ -67,7 +90,7 @@
   } else {
    spec<-rec$properties[[k]];if(is.null(spec))stop('Unknown ',name,' property ',k,call.=FALSE)
    kinds<-unlist(spec$kinds)
-   for(shape in spec$accepted_shapes){if(!is.null(shape$kind)&&shape$kind%in%c('number','string','boolean','function'))kinds<-union(kinds,shape$kind);if('literal'%in%names(shape))kinds<-union(kinds,if(is.logical(shape$literal))'boolean' else if(is.character(shape$literal))'string' else 'number');if('array'%in%names(shape)||'tuple'%in%names(shape))kinds<-union(kinds,'array');if('node'%in%names(shape)||'record'%in%names(shape))kinds<-union(kinds,'object')}
+   for(shape in .pe_intersection_shapes(spec$accepted_shapes)){if(!is.null(shape$kind)&&shape$kind%in%c('number','string','boolean','function','date'))kinds<-union(kinds,shape$kind);if(identical(shape$kind,'host_object'))kinds<-union(kinds,'function');if(identical(shape$kind,'native_value'))kinds<-union(kinds,c('number','string','boolean','object','array','date','function'));if('literal'%in%names(shape))kinds<-union(kinds,if(is.logical(shape$literal))'boolean' else if(is.character(shape$literal))'string' else 'number');if('array'%in%names(shape)||'tuple'%in%names(shape))kinds<-union(kinds,'array');if('node'%in%names(shape)||'record'%in%names(shape))kinds<-union(kinds,'object')}
    for(ref in unlist(spec$refs)) {
     n<-.pe_authority()$nodes[[ref]];kinds<-union(kinds,unlist(n$primitives))
     if(length(n$keys))kinds<-union(kinds,'object')
@@ -80,15 +103,15 @@
     record_only<-length(shapes)>0L&&all(vapply(shapes,function(x)'record'%in%names(x),logical(1)))
     if(record_only&&is.list(v)&&!length(v))names(v)<-character()
     array_only<-length(shapes)>0L&&all(vapply(shapes,function(x)'array'%in%names(x)||'tuple'%in%names(x),logical(1)))
-    if(array_only&&is.atomic(v)&&!inherits(v,'JS_EVAL'))v<-as.list(v)
+    if(array_only&&is.atomic(v)&&!inherits(v,'JS_EVAL')&&(length(v)==1L||!k%in%c('data','source')))v<-as.list(v)
     elements<-if(inherits(v,'pe_configuration'))list(v) else if(is.list(v))v else list(v)
     nested_spec<-spec
     if(!is.null(spec$object_values_ref)&&is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v)))nested_spec$refs<-list(spec$object_values_ref)
     element<-is.list(v)&&!inherits(v,'pe_configuration')&&is.null(names(v))
     if(any(!vapply(elements,.pe_nested_compatible,logical(1),spec=nested_spec,element=element)))stop(name,'.',k,' requires a structurally compatible native configuration',call.=FALSE)
-    actual<-if(inherits(v,'pe_configuration'))'object' else if(is.function(v)||inherits(v,'JS_EVAL'))'function' else if(is.logical(v)&&length(v)==1L)'boolean' else if(is.numeric(v)&&length(v)==1L)'number' else if(is.character(v)&&length(v)==1L)'string' else if(is.list(v)||is.atomic(v))'array' else 'other'
+    actual<-if(inherits(v,c('Date','POSIXt')))'date' else if(inherits(v,'pe_configuration'))'object' else if(is.function(v)||inherits(v,'JS_EVAL'))'function' else if(is.logical(v)&&length(v)==1L)'boolean' else if(is.numeric(v)&&length(v)==1L)'number' else if(is.character(v)&&length(v)==1L)'string' else if(is.list(v)||is.atomic(v))'array' else 'other'
     if(is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v))) {
-     if(!any(vapply(spec$accepted_shapes,function(s)'record'%in%names(s),logical(1)))&&!all(vapply(v,inherits,logical(1),'pe_configuration')))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)
+     if(!any(vapply(spec$accepted_shapes,function(s)'record'%in%names(s)||identical(s$kind,'native_value')&&k%in%c('data','source','value'),logical(1)))&&!all(vapply(v,inherits,logical(1),'pe_configuration')))stop(name,'.',k,' requires typed nested constructors',call.=FALSE)
      actual<-'object'
     }
     if(length(spec$value_domains)&&!isTRUE(spec$any)&&!actual%in%names(spec$value_domains))stop(name,'.',k,' native declared types: ',paste(names(spec$value_domains),collapse=', '),call.=FALSE)
@@ -96,8 +119,8 @@
     if(!isTRUE(spec$any)&&length(kinds)&&!actual%in%kinds)stop(name,'.',k,' expects ',paste(kinds,collapse=', '),call.=FALSE)
     domain<-spec$value_domains[[actual]]
     if(!is.null(domain)&&!v%in%unlist(domain,use.names=FALSE))stop(name,'.',k,' native accepted values: ',paste(unlist(domain),collapse=', '),call.=FALSE)
-    if(length(shapes)&&!.pe_shape_matches(v,shapes,missing=k%in%c('data','source','coord')))stop(name,'.',k,' violates native union/array/tuple element types',call.=FALSE)
-    if(actual=='number'&&!is.finite(v))stop(name,'.',k,' must be finite',call.=FALSE)
+    if(length(shapes)&&!.pe_shape_matches(v,shapes,missing=k%in%c('data','source','coord','value')))stop(name,'.',k,' violates native union/array/tuple element types',call.=FALSE)
+    if(actual=='number'&&!is.finite(v)&&!(k%in%c('data','source','coord','value')&&is.na(v)&&!is.nan(v)))stop(name,'.',k,' must be finite',call.=FALSE)
     if(k=='opacity'&&actual=='number'&&(v<0||v>1))stop(name,'.opacity must be in [0,1]',call.=FALSE)
    }
   }
@@ -107,6 +130,8 @@
  structure(out,class=c('pe_configuration','list'),pe_constructor=name)
 }
 .pe_native <- function(value) {
+ if(inherits(value,'Date'))return(as.character(value))
+ if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)
  if(inherits(value,'pe_configuration')) {
   rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-list()
   for(k in names(value)) {

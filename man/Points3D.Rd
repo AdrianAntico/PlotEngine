@@ -44,10 +44,18 @@
   `XAxis3DStyle`=.pe_missing,
   `YAxis3DStyle`=.pe_missing,
   `ZAxis3DStyle`=.pe_missing,
+  `SliderDataZoomStyle`=.pe_missing,
+  `InsideDataZoomStyle`=.pe_missing,
+  `LegendOptionStyle`=.pe_missing,
+  `ScrollableLegendStyle`=.pe_missing,
+  `TextCommonStyle`=.pe_missing,
+  `ContinuousVisualMapStyle`=.pe_missing,
+  `PiecewiseVisualMapStyle`=.pe_missing,
   `Scatter3DSeriesOptionEmphasisStyle`=.pe_missing,
   `ItemStyle`=.pe_missing,
   `Scatter3DSeriesOptionLabelStyle`=.pe_missing,
   `LabelLineStyle`=.pe_missing,
+  `SeriesOptionSelectStyle`=.pe_missing,
   `UniversalTransitionStyle`=.pe_missing,
   `AxisStyle`=.pe_missing,
   `SeriesStyle`=.pe_missing,
@@ -79,7 +87,6 @@
   `progressive`=.pe_missing,
   `progressiveChunkMode`=.pe_missing,
   `progressiveThreshold`=.pe_missing,
-  `select`=.pe_missing,
   `selectedMap`=.pe_missing,
   `selectedMode`=.pe_missing,
   `seriesLayoutBy`=.pe_missing,
@@ -137,10 +144,18 @@
 \item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SliderDataZoomStyle}{Typed SliderDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{InsideDataZoomStyle}{Typed InsideDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{LegendOptionStyle}{Typed LegendOptionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ScrollableLegendStyle}{Typed ScrollableLegendStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{TextCommonStyle}{Typed TextCommonStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{ContinuousVisualMapStyle}{Typed ContinuousVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{PiecewiseVisualMapStyle}{Typed PiecewiseVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionEmphasisStyle}{Typed Scatter3DSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{Scatter3DSeriesOptionLabelStyle}{Typed Scatter3DSeriesOptionLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{SeriesOptionSelectStyle}{Typed SeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{SeriesStyle}{Typed SeriesStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
@@ -172,7 +187,6 @@
 \item{progressive}{Canonical native progressive property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveChunkMode}{Canonical native progressiveChunkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{progressiveThreshold}{Canonical native progressiveThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{select}{Canonical native select property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}

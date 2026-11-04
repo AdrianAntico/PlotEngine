@@ -376,7 +376,7 @@ def unique_node(nodes, owner):
 
 
 def parse_object_body(body, anon_nodes, owner):
-    signatures = [part.strip() for part in body.split(";") if part.strip()]
+    signatures = [part.strip() for part in split_top(body,";") if part.strip()]
     if signatures and all(part.startswith("(") for part in signatures):
         return {
             "open": False,
@@ -386,7 +386,22 @@ def parse_object_body(body, anon_nodes, owner):
             "alias": None,
             "alias_spec": {"kinds": ["function"], "refs": [], "array": False, "any": False, "node": None},
         }
-    node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None}
+    method_parameters = {}
+    normalized = []
+    for statement in split_top(body,";"):
+        match = re.match(r"\s*(?:readonly\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\s*(\?)?\s*(\()",statement)
+        if match:
+            reader = Parser(statement);reader.pos=match.start(3)
+            parameters=reader.read_balanced("(",")");reader.skip_ws()
+            if reader.peek()==":":
+                result=statement[reader.pos+1:].strip()
+                names=[m.group(1) for part in split_top(parameters[1:-1],",") if (m:=re.match(r"\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\??\s*:",part))]
+                method_parameters.setdefault(match.group(1),[]).extend(names)
+                normalized.append(match.group(1)+(match.group(2) or "")+": "+parameters+" => "+result)
+                continue
+        normalized.append(statement)
+    body=";".join(normalized)+";"
+    node = {"open": False, "keys": {}, "extends": [], "union": [], "alias": None,"method_parameters":method_parameters}
     i = 0
     n = len(body)
     while i < n:
@@ -1019,6 +1034,8 @@ def reachable(nodes, roots):
             stack.append(node["alias"])
         for spec in node.get("keys", {}).values():
             for ref in spec.get("refs") or []:
+                stack.append(ref)
+            for ref in spec.get("array_refs") or []:
                 stack.append(ref)
             for ref in spec.get("nested_refs") or []:
                 stack.append(ref)

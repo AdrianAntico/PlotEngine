@@ -40,7 +40,7 @@ def build(body,name,source):
   elif v.startswith('['):spec['array']=True
   elif v.startswith(("'",'"')):spec['kinds']=['string']
   elif v in ('true','false'):spec['kinds']=['boolean']
-  elif re.fullmatch(r'-?[0-9]+(?:\.[0-9]+)?',v):spec['kinds']=['number']
+  elif re.fullmatch(r'-?[0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?',v):spec['kinds']=['number']
   elif v.startswith('function'):spec['kinds']=['function']
   keys[k]=spec
  nodes[name]={'keys':keys,'open':True,'extension_source':source}

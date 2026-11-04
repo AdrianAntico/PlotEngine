@@ -1,4 +1,4 @@
-﻿"""Enrich the existing GL authority with hash-bound official native option declarations.
+"""Enrich the existing GL authority with hash-bound official native option declarations.
 Docs extend model defaults; no calculations, renderer or separate configuration registry.
 The unversioned manual is recorded as documentation evidence, not substituted for pinned runtime source.
 """
@@ -107,6 +107,71 @@ with tarfile.open(evidence/'echarts-gl-2.1.0.tgz') as archive:
      keys[key]['accepted_shapes']=[number,pair];keys[key]['any']=False
      keys[key]['semantic_source']=material_source
      keys[key]['type_status']='pinned graphicGL scalar-or-vector consumer; native execution tracked separately'
+# Bind the manual's open Array leaves to their native roles. This is a
+# portable-value/shape contract, not proof of every GL rendering effect.
+with tarfile.open(evidence/'echarts-gl-2.1.0.tgz') as archive:
+ surface_path='package/src/chart/surface/SurfaceView.js';surface_bytes=archive.extractfile(surface_path).read()
+ assert b"seriesModel.get('dataShape')" in surface_bytes and b'dataShape[0]' in surface_bytes and b'dataShape[1]' in surface_bytes
+ shape_source={'path':surface_path,'sha256':hashlib.sha256(surface_bytes).hexdigest()}
+ positive={'kind':'integer','minimum':1}
+ data_shape={'tuple':[{'shapes':[positive],'optional':False,'rest':False} for _ in range(2)]}
+ for name,node in nodes.items():
+  for key,spec in node.get('keys',{}).items():
+   if key=='dataShape' and spec.get('source')=='package/src/chart/surface/SurfaceSeries.js':
+    spec['accepted_shapes']=[data_shape];spec['any']=False;spec['semantic_source']=shape_source;spec['native_type']='[number, number] (positive integer rows, columns)'
+    spec['type_status']='pinned SurfaceView row/column geometry contract; native effect qualification separate'
+   if 'GL manual array element declaration' not in str(spec.get('accepted_shapes',[])):continue
+   child=spec.get('node')
+   if child in nodes and nodes[child].get('keys'):
+    replacement=[{'node':child}]
+    if key in ('data','value','nodes'):replacement.append({'kind':'native_value','declaration':'native supplied data'})
+   elif key in ('edgeWeight','nodeWeight','symbolSize'):replacement=[number]
+   elif key=='color':replacement=[{'kind':'string'}]
+   elif key in ('coords',):replacement=[{'array':[{'kind':'native_value','declaration':'native supplied coordinates'}]}]
+   elif key in ('data','value','nodes','edges','links'):replacement=[{'kind':'native_value','declaration':'native supplied data'}]
+   else:continue
+   spec['accepted_shapes']=[{'array':replacement} if 'array' in shape and 'GL manual array element declaration' in str(shape) else shape for shape in spec['accepted_shapes']]
+   spec['type_status']='native manual array role with finite portable values/typed elements; native effect qualification separate'
+ for name,node in nodes.items():
+  for key in ('targetCoord','gravityCenter'):
+   spec=node.get('keys',{}).get(key)
+   if spec and 'GL manual array element declaration' in str(spec.get('accepted_shapes',[])):
+    spec['accepted_shapes']=[pair];spec['any']=False
+  if name=='Mapbox3DOption' and 'center' in node['keys']:
+   node['keys']['center']['accepted_shapes']=[pair];node['keys']['center']['any']=False
+# Source-consumer repair for fields without an upstream declaration.
+with tarfile.open(evidence/'echarts-gl-2.1.0.tgz') as archive:
+ material=archive.extractfile('package/src/util/graphicGL.js').read()
+ assert all(("shading === '"+kind+"'").encode() in material for kind in ('realistic','lambert','color','hatching'))
+ texture=archive.extractfile('package/src/chart/flowGL/VectorFieldParticleSurface.js').read()
+ assert b"setTextureImage('colorTexture', colorTextureImg" in texture
+ for name,node in nodes.items():
+  for key,spec in node.get('keys',{}).items():
+   path=spec.get('source')
+   if key in ('progressive','progressiveThreshold') and path:
+    body=archive.extractfile(path).read()
+    if re.search(rb'\b'+key.encode()+rb'\s*:\s*[0-9]+e[0-9]+',body):
+     spec.update(accepted_shapes=[{'kind':'number'}],any=False,native_type='number',semantic_source={'path':path,'sha256':hashlib.sha256(body).hexdigest()})
+   if key=='shading' and path=='package/src/component/common/componentShadingMixin.js':
+    spec.update(accepted_shapes=[{'literal':kind} for kind in ('color','lambert','realistic','hatching')],any=False,native_type="'color' | 'lambert' | 'realistic' | 'hatching'",semantic_source={'path':'package/src/util/graphicGL.js','sha256':hashlib.sha256(material).hexdigest()})
+   if key=='colorTexture' and path=='package/src/chart/flowGL/FlowGLSeries.js':
+    spec.update(accepted_shapes=[{'kind':'string'},{'kind':'host_object','native_type':'HTMLImageElement','transport':'explicit trusted JS expression'},{'kind':'host_object','native_type':'HTMLCanvasElement','transport':'explicit trusted JS expression'}],any=False,native_type='string | HTMLImageElement | HTMLCanvasElement',semantic_source={'path':'package/src/chart/flowGL/VectorFieldParticleSurface.js','sha256':hashlib.sha256(texture).hexdigest()})
+   if name=='Maptalks3DOption' and key=='center':
+    spec.update(accepted_shapes=[pair],any=False,native_type='[number, number]',type_status='native model [0,0] and setCenter consumer; browser geometry qualification separate')
+
+# These two upstream defaults have no source consumer. They are not working
+# public configuration capabilities and must not survive as misleading knobs.
+with tarfile.open(evidence/'echarts-gl-2.1.0.tgz') as archive:
+ gl_sources={member.name:archive.extractfile(member).read().decode('utf-8') for member in archive.getmembers() if member.name.startswith('package/src/') and member.name.endswith('.js')}
+ for node_name,key in [('GraphGLSeriesOption','center'),('GraphGLSeriesOption.forceAtlas2','initLayout')]:
+  node=nodes[node_name]
+  source_path='package/src/chart/graphGL/GraphGLSeries.js'
+  declarations=[path for path,body in gl_sources.items() if re.search(r'\b'+key+r'\s*:\s*null',body) and '/graphGL/' in path]
+  readers=[path for path,body in gl_sources.items() if '/graphGL/' in path and re.search(r"(?:get|getModel|option)\s*(?:\(\s*['\"](?:forceAtlas2\.)?"+key+r"['\"]|\.\s*"+key+r"\b|\[\s*['\"]"+key+r"['\"]\s*\])",body)]
+  assert declarations==[source_path] and not readers,(key,declarations,readers)
+  if key in node.get('keys',{}):node['keys'].pop(key)
+  node.setdefault('native_inert_defaults',{})[key]={'source':source_path,'sha256':hashlib.sha256(gl_sources[source_path].encode()).hexdigest(),'consumer_search':'all pinned package/src/chart/graphGL JS files; get/getModel/option access','consumers':readers,'public_disposition':'removed nonfunctional upstream default; not a public configuration capability'}
+
 s['extensions']['echarts-gl']['manual_enrichment']={'sources':read,'property_declarations':count,'axis_source':{'path':axis_source,'sha256':axis_hash},'limitations':['Official manual is not a pinned 2.1.0 declaration file; source defaults remain pinned.','Open/default-only properties are not falsely marked exhaustively typed.','Native-path execution and chart-specific qualification remain separately tracked.']}
 schema.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n')
 print('Official GL declarations',count,'documents',len(read))

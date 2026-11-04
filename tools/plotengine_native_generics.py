@@ -4,12 +4,33 @@ import extract_echarts_option_schema as parser
 
 class NativeGenerics:
     def __init__(self,declarations):self.declarations=declarations;self.cache={}
+    def bindings(self,expr):
+        generic=re.fullmatch(r'([A-Za-z_$][A-Za-z0-9_$]*)\s*<(.*)>',expr,re.S)
+        name=generic.group(1) if generic else expr
+        args=parser.split_top(generic.group(2),',') if generic else []
+        out={}
+        for i,param in enumerate(self.declarations.get(name,{}).get('type_parameters',[])):
+            key=re.match(r'[A-Za-z_$][A-Za-z0-9_$]*',param).group(0);parts=parser.split_top(param,'=')
+            bound=re.split(r'\bextends\s+',parts[0],maxsplit=1)
+            out[key]=args[i].strip() if i<len(args) else parts[-1].strip() if len(parts)>1 else bound[-1].strip() if len(bound)>1 else key
+        return out
+    def alias(self,expr):
+        if not re.fullmatch(r'[A-Za-z_$][A-Za-z0-9_$]*(?:\s*<.*>)?',expr,re.S):return expr
+        name=parser.base_name(expr);decl=self.declarations.get(name,{})
+        rhs=decl.get('rhs')
+        if not rhs or rhs.lstrip().startswith('{'):return expr
+        return self.substitute(rhs,self.bindings(expr))
     def substitute(self,text,bindings):
         for key,value in bindings.items():text=re.sub(r'\b'+re.escape(key)+r'\b','('+value+')',text)
         return text
     def expand(self,text,seen=()):
         text=parser.unwrap_parens(text.strip())
         if text in seen:return text
+        bottom=re.fullmatch(r'(.+?)\s+extends\s+never\s*\?\s*never\s*:\s*(.+)',text,re.S)
+        if bottom:
+            subject=parser.unwrap_parens(bottom.group(1).strip())
+            if subject=='never':return 'never'
+            if subject in self.declarations or subject in ('number','string','boolean'):return self.expand(bottom.group(2),seen+(text,))
         conditional=re.fullmatch(r"['\"]([^'\"]+)['\"]\s+extends\s+keyof\s+(.+?)\s*\?\s*(.+)\s*:\s*(.+)",text,re.S)
         if conditional:
             key,target,yes,no=conditional.groups();props=self.properties(target,seen+(text,))
@@ -52,6 +73,9 @@ class NativeGenerics:
         if name in ('Omit','Pick') and len(arguments)==2:
             props=self.properties(arguments[0],seen+(text,));keys=re.findall(r"['\"]([^'\"]+)['\"]",arguments[1])
             return {k:v for k,v in props.items() if (k in keys)==(name=='Pick')}
+        if name=='ExtendPropertyType' and len(arguments)==3:
+            base=self.properties(arguments[0],seen+(text,));special=self.properties(arguments[2],seen+(text,))
+            return {key:'('+value+') | ('+arguments[1]+')'+(' | ('+special[key]+')' if key in special else '') for key,value in base.items()}
         if name in ('Partial','Required','Readonly') and len(arguments)==1:return self.properties(arguments[0],seen+(text,))
         declaration=self.declarations.get(name)
         if not declaration:return {}
@@ -59,7 +83,8 @@ class NativeGenerics:
         for i,param in enumerate(declaration.get('type_parameters',[])):
             key=re.match(r'[A-Za-z_$][A-Za-z0-9_$]*',param).group(0)
             default=parser.split_top(param,'=')
-            bindings[key]=arguments[i].strip() if i<len(arguments) else default[-1].strip() if len(default)>1 else key
+            bound=re.split(r'\bextends\s+',default[0],maxsplit=1)
+            bindings[key]=arguments[i].strip() if i<len(arguments) else default[-1].strip() if len(default)>1 else bound[-1].strip() if len(bound)>1 else key
         own={k:self.expand(self.substitute(v['native_type'],bindings),seen+(text,)) for k,v in declaration.get('keys',{}).items() if v.get('native_type')}
         parents=declaration.get('extends_expressions') or declaration.get('extends',[])
         groups=[self.properties(self.substitute(p,bindings),seen+(text,)) for p in parents]

@@ -4,10 +4,16 @@ def shape_annotation(shapes,names,depth=0):
     types=[];literals=[]
     for shape in shapes:
         if 'literal' in shape:literals.append(shape['literal']);continue
+        if shape.get('never'):types.append('Never');continue
+        if 'intersection' in shape:
+            types.extend(shape_annotation(group,names,depth+1) for group in shape['intersection']);continue
         kind=shape.get('kind')
-        if kind in ('number','string','boolean','function','null'):
-            types.append({'number':'float','string':'str','boolean':'bool','function':'JS','null':'None'}[kind])
-        elif 'record' in shape:types.append('Mapping[str, '+shape_annotation(shape['record'],names,depth+1)+']')
+        if kind=='host_object':types.append('JS');continue
+        if kind=='integer':types.append('int');continue
+        if kind=='native_value':types.append('NativeValue');continue
+        if kind in ('number','string','boolean','function','null','date'):
+            types.append({'number':'float','string':'str','boolean':'bool','function':'JS','null':'None','date':'date | datetime'}[kind])
+        elif 'record' in shape:types.append('Mapping['+('Literal['+', '.join(repr(k) for k in shape['keys'])+']' if shape.get('keys') else 'str')+', '+shape_annotation(shape['record'],names,depth+1)+']')
         elif 'array' in shape:types.append('Sequence['+shape_annotation(shape['array'],names,depth+1)+']')
         elif 'tuple' in shape:
             fields=shape['tuple'];elements=[shape_annotation(f['shapes'],names,depth+1) for f in fields]
