@@ -4,9 +4,9 @@
 
 Create a chart, discover its styling in your IDE, and keep the same vocabulary when it becomes an application. R uses data.table; Python uses Polars. PlotEngine owns representation and interaction. Your analytical package owns the calculations.
 
-![Maintained Nocturne theme reference](man/figures/readme-m6/theme-nocturne.png)
+![PlotEngine supplied-series example, rendered by the installed Python package](man/figures/plotengine/areas-python.png)
 
-*Maintained native-engine theme reference from the qualified predecessor's visual lineage. This reference image is not new API acceptance evidence.*
+*Actual installed PlotEngine output. Nocturne is the first-call default; observations are explicitly illustrative. [R and Python programs](#visual-gallery) reproduce the image through the public API.*
 
 This branch is the full public-API migration in progress, not a released or fully qualified candidate. See [migration status](PLOTENGINE-MIGRATION.md). The predecessor repository remains unchanged.
 
@@ -708,6 +708,505 @@ with TemporaryDirectory() as directory:
 
 </details>
 
+## Visual gallery
+
+Inputs are supplied explicitly and printed. Appearance comes from PlotEngine and its existing ECharts engine. Static images do not establish interaction lifecycle acceptance.
+
+### Supplied series
+
+| Python | R |
+|---|---|
+| ![Python Supplied series](man/figures/plotengine/areas-python.png) | ![R Supplied series](man/figures/plotengine/areas-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  Month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+  Observed = c(24.0, 32.0, 29.0, 45.0, 48.0, 58.0, 54.0, 72.0, 68.0, 83.0, 91.0, 104.0),
+  Comparison = c(27.0, 29.0, 36.0, 39.0, 47.0, 52.0, 61.0, 64.0, 76.0, 79.0, 94.0, 98.0)
+)
+print(data)
+
+chart <- Areas(
+  data,
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = "nocturne",
+  TitleStyle = TitleStyle(
+    text = "Supplied series"
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0, 54.0, 72.0, 68.0, 83.0, 91.0, 104.0],
+    'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0, 61.0, 64.0, 76.0, 79.0, 94.0, 98.0]
+})
+print(data)
+
+chart = pe.Areas(
+    data,
+    x='Month',
+    y=['Observed', 'Comparison'],
+    theme='nocturne',
+    TitleStyle=pe.TitleStyle(
+        text='Supplied series',
+        subtext='Illustrative supplied observations; no analytical result asserted',
+    ),
+)
+chart
+```
+
+</details>
+
+### Compare supplied categories
+
+| Python | R |
+|---|---|
+| ![Python Compare supplied categories](man/figures/plotengine/bars-python.png) | ![R Compare supplied categories](man/figures/plotengine/bars-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  Category = c("North", "East", "West", "South"),
+  Value = c(34.0, 58.0, 47.0, 71.0)
+)
+print(data)
+
+chart <- Bars(
+  data,
+  x = "Category",
+  y = "Value",
+  theme = "studio",
+  TitleStyle = TitleStyle(
+    text = "Compare supplied categories"
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'Category': ['North', 'East', 'West', 'South'],
+    'Value': [34.0, 58.0, 47.0, 71.0]
+})
+print(data)
+
+chart = pe.Bars(
+    data,
+    x='Category',
+    y='Value',
+    theme='studio',
+    TitleStyle=pe.TitleStyle(
+        text='Compare supplied categories',
+        subtext='Illustrative supplied observations; no analytical result asserted',
+    ),
+)
+chart
+```
+
+</details>
+
+### Read every supplied cell
+
+| Python | R |
+|---|---|
+| ![Python Read every supplied cell](man/figures/plotengine/heatmap-python.png) | ![R Read every supplied cell](man/figures/plotengine/heatmap-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  x = c("A", "B", "C", "D", "A", "B", "C", "D", "A", "B", "C", "D"),
+  y = c("P1", "P1", "P1", "P1", "P2", "P2", "P2", "P2", "P3", "P3", "P3", "P3"),
+  value = c(-0.0, 1.0000000000000002, 4.0, 2.0, 3.0, 7.0, 5.0, 1.0, 6.0, 2.0, 8.0, 4.0)
+)
+print(data)
+
+chart <- Heatmap(
+  data,
+  x = "x",
+  y = "y",
+  value = "value",
+  domain = c(-1.0, 9.0),
+  theme = "aurora",
+  TitleStyle = TitleStyle(
+    text = "Read every supplied cell"
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'x': ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D'],
+    'y': ['P1', 'P1', 'P1', 'P1', 'P2', 'P2', 'P2', 'P2', 'P3', 'P3', 'P3', 'P3'],
+    'value': [-0.0, 1.0000000000000002, 4.0, 2.0, 3.0, 7.0, 5.0, 1.0, 6.0, 2.0, 8.0, 4.0]
+})
+print(data)
+
+chart = pe.Heatmap(
+    data,
+    x='x',
+    y='y',
+    value='value',
+    domain=[-1.0, 9.0],
+    theme='aurora',
+    TitleStyle=pe.TitleStyle(
+        text='Read every supplied cell',
+        subtext='Illustrative supplied observations; no analytical result asserted',
+    ),
+)
+chart
+```
+
+</details>
+
+### Supplied estimates and bounds
+
+| Python | R |
+|---|---|
+| ![Python Supplied estimates and bounds](man/figures/plotengine/forest-python.png) | ![R Supplied estimates and bounds](man/figures/plotengine/forest-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  Term = c("Input A", "Input B", "Input C", "Input D"),
+  Estimate = c(1.2, 0.75, 1.6, 0.95),
+  Lower = c(0.8, 0.4, 1.1, 0.65),
+  Upper = c(1.7, 1.2, 2.0, 1.3)
+)
+print(data)
+
+chart <- Forest(
+  data,
+  label = "Term",
+  estimate = "Estimate",
+  lower = "Lower",
+  upper = "Upper",
+  reference = 1.0,
+  theme = "editorial",
+  TitleStyle = TitleStyle(
+    text = "Supplied estimates and bounds"
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'Term': ['Input A', 'Input B', 'Input C', 'Input D'],
+    'Estimate': [1.2, 0.75, 1.6, 0.95],
+    'Lower': [0.8, 0.4, 1.1, 0.65],
+    'Upper': [1.7, 1.2, 2.0, 1.3]
+})
+print(data)
+
+chart = pe.Forest(
+    data,
+    label='Term',
+    estimate='Estimate',
+    lower='Lower',
+    upper='Upper',
+    reference=1.0,
+    theme='editorial',
+    TitleStyle=pe.TitleStyle(
+        text='Supplied estimates and bounds',
+        subtext='Illustrative supplied bounds; no confidence or coverage claim',
+    ),
+)
+chart
+```
+
+</details>
+
+### Supplied compositions
+
+| Python | R |
+|---|---|
+| ![Python Supplied compositions](man/figures/plotengine/ternary-python.png) | ![R Supplied compositions](man/figures/plotengine/ternary-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  id = c("a", "b", "c", "d", "e"),
+  a = c(0.2, 0.4, 0.6, 0.15, 0.25),
+  b = c(0.3, 0.2, 0.1, 0.6, 0.5),
+  c = c(0.5, 0.4, 0.3, 0.25, 0.25)
+)
+print(data)
+
+chart <- Ternary(
+  data,
+  a = "a",
+  b = "b",
+  c = "c",
+  id = "id",
+  labels = c("Alpha", "Beta", "Gamma"),
+  theme = "copper",
+  TitleStyle = TitleStyle(
+    text = "Supplied compositions"
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'id': ['a', 'b', 'c', 'd', 'e'],
+    'a': [0.2, 0.4, 0.6, 0.15, 0.25],
+    'b': [0.3, 0.2, 0.1, 0.6, 0.5],
+    'c': [0.5, 0.4, 0.3, 0.25, 0.25]
+})
+print(data)
+
+chart = pe.Ternary(
+    data,
+    a='a',
+    b='b',
+    c='c',
+    id='id',
+    labels=['Alpha', 'Beta', 'Gamma'],
+    theme='copper',
+    TitleStyle=pe.TitleStyle(
+        text='Supplied compositions',
+        subtext='Supplied components; geometry is not stretched to fill the panel',
+    ),
+)
+chart
+```
+
+</details>
+
+### Explore a supplied surface
+
+| Python | R |
+|---|---|
+| ![Python Explore a supplied surface](man/figures/plotengine/surface3d-python.png) | ![R Explore a supplied surface](man/figures/plotengine/surface3d-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  x = c(0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0),
+  y = c(0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0),
+  z = c(-0.0, 1.0000000000000002, 2.0, 1.0, 1.0, 3.0, 4.0, 2.0, 2.0, 4.0, 6.0, 3.0, 1.0, 2.0, 3.0, 2.0)
+)
+print(data)
+
+chart <- Surface3D(
+  data,
+  x = "x",
+  y = "y",
+  z = "z",
+  shading = "realistic",
+  theme = "nocturne",
+  TitleStyle = TitleStyle(
+    text = "Explore a supplied surface"
+  ),
+  Grid3DStyle = Grid3DStyle(
+    viewControl = ViewControlStyle(
+      alpha = 30,
+      beta = 35,
+      distance = 180,
+      autoRotate = FALSE
+    )
+  ),
+  RealisticMaterialStyle = RealisticMaterialStyle(
+    roughness = 0.45,
+    metalness = 0.15
+  )
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    'z': [-0.0, 1.0000000000000002, 2.0, 1.0, 1.0, 3.0, 4.0, 2.0, 2.0, 4.0, 6.0, 3.0, 1.0, 2.0, 3.0, 2.0]
+})
+print(data)
+
+chart = pe.Surface3D(
+    data,
+    x='x',
+    y='y',
+    z='z',
+    shading='realistic',
+    theme='nocturne',
+    TitleStyle=pe.TitleStyle(
+        text='Explore a supplied surface',
+        subtext='Sixteen supplied grid values; no fitted model or estimator',
+    ),
+    Grid3DStyle=pe.Grid3DStyle(
+        viewControl=pe.ViewControlStyle(
+            alpha=30,
+            beta=35,
+            distance=180,
+            autoRotate=False,
+        ),
+    ),
+    RealisticMaterialStyle=pe.RealisticMaterialStyle(
+        roughness=0.45,
+        metalness=0.15,
+    ),
+)
+chart
+```
+
+</details>
+
+### Asymmetric, responsive composition
+
+| Python | R |
+|---|---|
+| ![Python Asymmetric, responsive composition](man/figures/plotengine/composition-python.png) | ![R Asymmetric, responsive composition](man/figures/plotengine/composition-r.png) |
+
+<details><summary>R — self-contained program</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+  Month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+  Observed = c(24.0, 32.0, 29.0, 45.0, 48.0, 58.0, 54.0, 72.0, 68.0, 83.0, 91.0, 104.0),
+  Comparison = c(27.0, 29.0, 36.0, 39.0, 47.0, 52.0, 61.0, 64.0, 76.0, 79.0, 94.0, 98.0)
+)
+print(data)
+
+chart <- Areas(
+  data,
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = "nocturne",
+  TitleStyle = TitleStyle(
+    text = "Supplied series"
+  )
+)
+support <- Bars(
+  data,
+  x = "Month",
+  y = "Observed"
+)
+chart <- Display(
+  list(main = chart, support = support),
+  layout = "main main support",
+  breakpoints = list("700" = c("main", "support")),
+  row_height = 340
+)
+chart
+```
+
+</details>
+
+<details><summary>Python — self-contained program</summary>
+
+```python
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0, 54.0, 72.0, 68.0, 83.0, 91.0, 104.0],
+    'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0, 61.0, 64.0, 76.0, 79.0, 94.0, 98.0]
+})
+print(data)
+
+chart = pe.Areas(
+    data,
+    x='Month',
+    y=['Observed', 'Comparison'],
+    theme='nocturne',
+    TitleStyle=pe.TitleStyle(
+        text='Supplied series',
+        subtext='Illustrative supplied observations; no analytical result asserted',
+    ),
+)
+support = pe.Bars(
+    data,
+    x="Month",
+    y="Observed",
+)
+chart = pe.Display(
+    {"main": chart, "support": support},
+    layout=["main main support"],
+    breakpoints={700: ["main", "support"]},
+    row_height=340,
+)
+chart
+```
+
+</details>
+
 ## Themes, scientific worlds and native coverage
 
 Nocturne is the first-call default. Thirty-two maintained themes remain available. [Theme examples](THEMES.md) teach typed inheritance and reuse. `Theme()` derives an immutable portable value using the same Style vocabulary; explicit chart configuration has higher priority.
@@ -718,4 +1217,4 @@ The existing statistical, scientific, relationship, geographic and 3D engines re
 
 ## Reproduce these examples
 
-Run `python tools/build_plotengine_readme.py`. Twenty self-contained programs are in `inst/examples/plotengine`; `MANIFEST.json` distinguishes interactive applications. The fixed ten workflows govern this README.
+Run `python tools/build_plotengine_readme.py`. The ten bilingual workflows and fourteen visual programs are in `inst/examples/plotengine`; `MANIFEST.json` distinguishes interactive applications. The fixed ten workflows teach the API; visual programs exercise representative families.

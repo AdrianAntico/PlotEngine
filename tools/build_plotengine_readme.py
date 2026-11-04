@@ -224,9 +224,9 @@ parts=['''# PlotEngine
 
 Create a chart, discover its styling in your IDE, and keep the same vocabulary when it becomes an application. R uses data.table; Python uses Polars. PlotEngine owns representation and interaction. Your analytical package owns the calculations.
 
-![Maintained Nocturne theme reference](man/figures/readme-m6/theme-nocturne.png)
+![PlotEngine supplied-series example, rendered by the installed Python package](man/figures/plotengine/areas-python.png)
 
-*Maintained native-engine theme reference from the qualified predecessor's visual lineage. This reference image is not new API acceptance evidence.*
+*Actual installed PlotEngine output. Nocturne is the first-call default; observations are explicitly illustrative. [R and Python programs](#visual-gallery) reproduce the image through the public API.*
 
 This branch is the full public-API migration in progress, not a released or fully qualified candidate. See [migration status](PLOTENGINE-MIGRATION.md). The predecessor repository remains unchanged.
 
@@ -237,6 +237,40 @@ for i,item in enumerate(items,1):
  parts+=['## '+str(i)+'. '+item['title']+'\n',item['note']+'\n','<details open><summary>R</summary>\n\n```r\n'+item['r']+'```\n\n</details>\n','<details><summary>Python</summary>\n\n```python\n'+item['python']+'```\n\n</details>\n']
  for lang,ext in [('r','R'),('python','py')]:
   filename=f'{i:02d}.{ext}';(OUT/filename).write_text(item[lang],encoding='utf-8',newline='\n');manifest.append(dict(workflow=i,title=item['title'],language=lang,path=filename,interactive=item['interactive'],verification='pending current installed replay'))
+# Documentation examples only; the installed public API owns all rendering.
+gallery=[]
+def literal_r(value):
+ if value is None:return 'NULL'
+ if value is True:return 'TRUE'
+ if value is False:return 'FALSE'
+ if isinstance(value,str):return json.dumps(value,ensure_ascii=False)
+ if isinstance(value,(list,tuple)):return 'c('+', '.join(literal_r(v) for v in value)+')'
+ return repr(value)
+def gallery_add(slug,title,data,roles,theme='nocturne',extra_r='',extra_py=''):
+ r='library(PlotEngine)\nlibrary(data.table)\n\ndata <- data.table(\n'+',\n'.join('  '+k+' = '+literal_r(v) for k,v in data.items())+'\n)\nprint(data)\n\n'
+ py='import plotengine as pe\nimport polars as pl\n\ndata = pl.DataFrame({\n'+',\n'.join('    '+repr(k)+': '+repr(v) for k,v in data.items())+'\n})\nprint(data)\n\n'
+ family=roles.pop('_family');caption=roles.pop('_caption','Illustrative supplied observations; no analytical result asserted')
+ r+='chart <- '+family+'(\n  data,\n'+''.join('  '+k+' = '+literal_r(v)+',\n'for k,v in roles.items())+'  theme = '+literal_r(theme)+',\n  TitleStyle = TitleStyle(\n    text = '+literal_r(title)+'\n  )'+extra_r+'\n)\nchart\n'
+ py+='chart = pe.'+family+'(\n    data,\n'+''.join('    '+k+'='+repr(v)+',\n'for k,v in roles.items())+'    theme='+repr(theme)+',\n    TitleStyle=pe.TitleStyle(\n        text='+repr(title)+',\n        subtext='+repr(caption)+',\n    ),'+extra_py+'\n)\nchart\n'
+ gallery.append(dict(slug=slug,title=title,r=r,python=py))
+signal={'Month':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],'Observed':[24.,32.,29.,45.,48.,58.,54.,72.,68.,83.,91.,104.],'Comparison':[27.,29.,36.,39.,47.,52.,61.,64.,76.,79.,94.,98.]}
+gallery_add('areas','Supplied series',signal,{'_family':'Areas','x':'Month','y':['Observed','Comparison']})
+gallery_add('bars','Compare supplied categories',{'Category':['North','East','West','South'],'Value':[34.,58.,47.,71.]},{'_family':'Bars','x':'Category','y':'Value'},theme='studio')
+gallery_add('heatmap','Read every supplied cell',{'x':['A','B','C','D']*3,'y':['P1']*4+['P2']*4+['P3']*4,'value':[-0.,1.0000000000000002,4.,2.,3.,7.,5.,1.,6.,2.,8.,4.]},{'_family':'Heatmap','x':'x','y':'y','value':'value','domain':[-1.,9.]},theme='aurora')
+gallery_add('forest','Supplied estimates and bounds',{'Term':['Input A','Input B','Input C','Input D'],'Estimate':[1.2,.75,1.6,.95],'Lower':[.8,.4,1.1,.65],'Upper':[1.7,1.2,2.,1.3]},{'_family':'Forest','label':'Term','estimate':'Estimate','lower':'Lower','upper':'Upper','reference':1.,'_caption':'Illustrative supplied bounds; no confidence or coverage claim'},theme='editorial')
+gallery_add('ternary','Supplied compositions',{'id':['a','b','c','d','e'],'a':[.2,.4,.6,.15,.25],'b':[.3,.2,.1,.6,.5],'c':[.5,.4,.3,.25,.25]},{'_family':'Ternary','a':'a','b':'b','c':'c','id':'id','labels':['Alpha','Beta','Gamma'],'_caption':'Supplied components; geometry is not stretched to fill the panel'},theme='copper')
+gallery_add('surface3d','Explore a supplied surface',{'x':[0.,1.,2.,3.]*4,'y':[0.]*4+[1.]*4+[2.]*4+[3.]*4,'z':[-0.,1.0000000000000002,2.,1.,1.,3.,4.,2.,2.,4.,6.,3.,1.,2.,3.,2.]},{'_family':'Surface3D','x':'x','y':'y','z':'z','shading':'realistic','_caption':'Sixteen supplied grid values; no fitted model or estimator'},extra_r=',\n  Grid3DStyle = Grid3DStyle(\n    viewControl = ViewControlStyle(\n      alpha = 30,\n      beta = 35,\n      distance = 180,\n      autoRotate = FALSE\n    )\n  ),\n  RealisticMaterialStyle = RealisticMaterialStyle(\n    roughness = 0.45,\n    metalness = 0.15\n  )',extra_py='\n    Grid3DStyle=pe.Grid3DStyle(\n        viewControl=pe.ViewControlStyle(\n            alpha=30,\n            beta=35,\n            distance=180,\n            autoRotate=False,\n        ),\n    ),\n    RealisticMaterialStyle=pe.RealisticMaterialStyle(\n        roughness=0.45,\n        metalness=0.15,\n    ),')
+r=gallery[0]['r'].rsplit('\nchart\n',1)[0]+'''\nsupport <- Bars(\n  data,\n  x = "Month",\n  y = "Observed"\n)\nchart <- Display(\n  list(main = chart, support = support),\n  layout = "main main support",\n  breakpoints = list("700" = c("main", "support")),\n  row_height = 340\n)\nchart\n'''
+py=gallery[0]['python'].rsplit('\nchart\n',1)[0]+'''\nsupport = pe.Bars(\n    data,\n    x="Month",\n    y="Observed",\n)\nchart = pe.Display(\n    {"main": chart, "support": support},\n    layout=["main main support"],\n    breakpoints={700: ["main", "support"]},\n    row_height=340,\n)\nchart\n'''
+gallery.append(dict(slug='composition',title='Asymmetric, responsive composition',r=r,python=py))
+parts+=['## Visual gallery\n','Inputs are supplied explicitly and printed. Appearance comes from PlotEngine and its existing ECharts engine. Static images do not establish interaction lifecycle acceptance.\n']
+for item in gallery:
+ parts+=['### '+item['title']+'\n','| Python | R |\n|---|---|\n| ![Python '+item['title']+'](man/figures/plotengine/'+item['slug']+'-python.png) | ![R '+item['title']+'](man/figures/plotengine/'+item['slug']+'-r.png) |\n']
+ for lang,ext,label in [('r','R','R'),('python','py','Python')]:
+  filename='gallery/'+item['slug']+'.'+ext;path=OUT/filename;path.parent.mkdir(exist_ok=True);path.write_text(item[lang],encoding='utf-8',newline='\n')
+  parts+=['<details><summary>'+label+' — self-contained program</summary>\n\n```'+('r' if lang=='r' else 'python')+'\n'+item[lang]+'```\n\n</details>\n']
+  manifest.append(dict(gallery=item['slug'],title=item['title'],language=lang,path=filename,interactive=False,artifact='man/figures/plotengine/'+item['slug']+'-'+('r' if lang=='r' else 'python')+'.png',verification='installed program and native render; source-specific receipt retained separately'))
+
 parts.append('''## Themes, scientific worlds and native coverage
 
 Nocturne is the first-call default. Thirty-two maintained themes remain available. [Theme examples](THEMES.md) teach typed inheritance and reuse. `Theme()` derives an immutable portable value using the same Style vocabulary; explicit chart configuration has higher priority.
@@ -247,8 +281,8 @@ The existing statistical, scientific, relationship, geographic and 3D engines re
 
 ## Reproduce these examples
 
-Run `python tools/build_plotengine_readme.py`. Twenty self-contained programs are in `inst/examples/plotengine`; `MANIFEST.json` distinguishes interactive applications. The fixed ten workflows govern this README.
+Run `python tools/build_plotengine_readme.py`. The ten bilingual workflows and fourteen visual programs are in `inst/examples/plotengine`; `MANIFEST.json` distinguishes interactive applications. The fixed ten workflows teach the API; visual programs exercise representative families.
 ''')
 (ROOT/'README.md').write_text('\n'.join(parts),encoding='utf-8',newline='\n')
 (OUT/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
-print('Generated ten bilingual workflows / twenty standalone programs')
+print('Generated ten bilingual workflows and seven bilingual visual examples')

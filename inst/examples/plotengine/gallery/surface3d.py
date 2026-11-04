@@ -1,0 +1,35 @@
+import plotengine as pe
+import polars as pl
+
+data = pl.DataFrame({
+    'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
+    'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
+    'z': [-0.0, 1.0000000000000002, 2.0, 1.0, 1.0, 3.0, 4.0, 2.0, 2.0, 4.0, 6.0, 3.0, 1.0, 2.0, 3.0, 2.0]
+})
+print(data)
+
+chart = pe.Surface3D(
+    data,
+    x='x',
+    y='y',
+    z='z',
+    shading='realistic',
+    theme='nocturne',
+    TitleStyle=pe.TitleStyle(
+        text='Explore a supplied surface',
+        subtext='Sixteen supplied grid values; no fitted model or estimator',
+    ),
+    Grid3DStyle=pe.Grid3DStyle(
+        viewControl=pe.ViewControlStyle(
+            alpha=30,
+            beta=35,
+            distance=180,
+            autoRotate=False,
+        ),
+    ),
+    RealisticMaterialStyle=pe.RealisticMaterialStyle(
+        roughness=0.45,
+        metalness=0.15,
+    ),
+)
+chart

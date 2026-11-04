@@ -36,18 +36,23 @@ def test_selection_keys_belong_to_the_chart_that_owns_the_rows():
     assert _engine_Display(chart, columns=1).selection_keys() == []
 
 
-def test_readme_examples_run_and_match_the_page():
-    manifest = json.loads((ROOT / "inst" / "examples" / "readme" / "MANIFEST.json").read_text(encoding="utf-8"))
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    namespace = {}
-    exec("import plotengine as vi\nimport polars as pl\n" + manifest["python_fixtures"], namespace)
-    ran = 0
-    for example in manifest["examples"]:
-        if example["language"] != "python":
-            continue
-        assert example["code"].strip() in readme
-        if example["artifact"]:
-            assert (ROOT / example["artifact"]).is_file(), example["artifact"]
-        exec(example["code"], dict(namespace))
-        ran += 1
-    assert ran >= 40
+def test_readme_examples_run_and_match_the_page(tmp_path,monkeypatch):
+    import ast
+    manifest=json.loads((ROOT/'inst/examples/plotengine/MANIFEST.json').read_text(encoding='utf-8'))
+    readme=(ROOT/'README.md').read_text(encoding='utf-8')
+    rows=[r for r in manifest if r['language']=='python']
+    assert {r['workflow'] for r in rows if 'workflow' in r}==set(range(1,11))
+    assert {r['gallery'] for r in rows if 'gallery' in r}=={'areas','bars','heatmap','forest','ternary','surface3d','composition'}
+    executed=parsed=0
+    for i,row in enumerate(rows):
+        path=ROOT/'inst/examples/plotengine'/row['path'];code=path.read_text(encoding='utf-8')
+        assert code.strip() in readme
+        ast.parse(code)
+        if row.get('artifact'):assert (ROOT/row['artifact']).is_file()
+        if row['interactive']:
+            parsed+=1
+            continue  # Actual server/browser interaction has its own acceptance driver.
+        work=tmp_path/str(i);work.mkdir();monkeypatch.chdir(work)
+        exec(compile(code,str(path),'exec'),{'__name__':'__main__'})
+        executed+=1
+    assert executed==16 and parsed==1
