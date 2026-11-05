@@ -45,3 +45,9 @@ test_that("scientific viewports have room without overriding authored height", {
  c<-Forest(d,label="term",estimate="estimate",lower="lower",upper="upper",height=520)
  expect_equal(c$display$height,520)
 })
+
+test_that("canonical generated inspector envelopes retain ownership across themes", {
+ generated<-get(".vi_generated_plate",asNamespace("PlotEngine"))
+ expect_true(generated(list(elements=list(list(viGeometryPlate=TRUE)))))
+ expect_false(generated(list(elements=list(list(id="caller-inspector")))))
+})

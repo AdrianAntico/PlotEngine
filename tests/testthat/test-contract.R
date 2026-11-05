@@ -126,7 +126,7 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
   imports <- description[["Imports"]]
   suggests <- description[["Suggests"]]
   expect_match(imports, "htmlwidgets")
-  expect_match(suggests, "digest")
+  expect_match(imports, "\\bdigest\\b")
   refused <- "dplyr|tibble|echarts4r|echarty|\\bshiny\\b|crosstalk|countrycode|data\\.tree"
   expect_no_match(imports, refused)
   # Public live updates use Shiny only as an optional suggested host.

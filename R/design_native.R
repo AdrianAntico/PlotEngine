@@ -316,7 +316,7 @@
 }
 .vi_generated_plate <- function(graphic) {
  if(is.null(graphic)) return(TRUE)
- parts<-.vi_config_components(graphic)
+ parts<-if(is.list(graphic$elements))graphic$elements else .vi_config_components(graphic)
  length(parts)>0L && all(vapply(parts, function(g) is.list(g)&&isTRUE(g$viGeometryPlate), logical(1)))
 }
 .vi_media_width <- function(media, width) {
@@ -1113,7 +1113,7 @@
    compact<-.vi_forest_plate(forest_series, colors, fg, geo_quiet, accent, dark, compact=TRUE)
    compact_height<-compact$children[[1L]]$shape$height
    out$media<-lapply(out$media,function(m) {
-    if(is.list(m$option)&&is.list(m$option$graphic)&&!length(m$option$graphic)) {
+    if(is.list(m$option)&&is.list(m$option$graphic)&&(!length(m$option$graphic)||.vi_generated_plate(m$option$graphic))) {
      m$option$graphic<-list(elements=list(data.table::copy(compact)))
      m$option$grid$bottom<-compact_height+40
     }
@@ -1287,7 +1287,11 @@
  defaults<-which(vapply(option$media,function(m)is.null(m$query)||!length(m$query),logical(1)))
  for(i in seq_along(option$media)) {
   m<-option$media[[i]]
-  if(i%in%defaults) {m$option$title<-root;option$media[[i]]<-m;next}
+  if(i%in%defaults) {
+   m$option$title<-root
+   if(is.null(authored$graphic)&&.vi_generated_plate(option$graphic))m$option$graphic<-list(elements=data.table::copy(.vi_config_components(option$graphic)))
+   option$media[[i]]<-m;next
+  }
   width<-m$query$maxWidth
   if(!is.numeric(width)||length(width)!=1L||width>980)next
   narrow<-width<=420;style<-face
