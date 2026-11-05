@@ -25,6 +25,13 @@ test_that("native named targeted updates preserve values and saved state", {
 test_that("axis union refuses fields belonging to a different native component", {
   expect_error(axis(axis="x",grid3DIndex=0),"not applicable")
   expect_error(axis(axis="x3D",gridIndex=0),"not applicable")
-  expect_equal(PlotEngine:::.pe_native(axis(axis="x3D",grid3DIndex=0,min=-2,max=5)),list(grid3DIndex=0,max=5,min=-2))
-  expect_equal(PlotEngine:::.pe_native(axis(axis="x",gridIndex=0,min=-2,max=5)),list(gridIndex=0,max=5,min=-2))
+  for(selector in c("x3D","x")) {
+    key<-if(selector=="x3D")"grid3DIndex" else "gridIndex"
+    args<-list(axis=selector,min=-2,max=5);args[[key]]<-0
+    native<-PlotEngine:::.pe_native(do.call(axis,args))
+    expect_setequal(names(native),c(key,"max","min"))
+    expect_identical(native[[key]],0)
+    expect_identical(native$min,-2)
+    expect_identical(native$max,5)
+  }
 })
