@@ -111,3 +111,16 @@ testthat::test_that("dense candles navigate and a short series does not gain a s
   testthat::expect_identical(vi_plot_option(changed)$title$text, "Retitled")
   testthat::expect_identical(vi_plot_option(changed)$series[[1]]$data[[1]][[2]], vi_plot_option(other)$series[[1]]$data[[1]][[2]])
 })
+
+
+testthat::test_that("Candles keep the default value heading beside the plot and retain native intent", {
+ d<-ohlc(12)
+ c<-Candles(d,x="day")
+ o<-PlotOption(c);y<-axis_one(o$yAxis)
+ testthat::expect_identical(y$nameLocation,"middle")
+ testthat::expect_equal(y$nameGap,44)
+ own<-Candles(d,x="day",AxisStyle=AxisStyle(axis="y",nameLocation="end",nameGap=18))
+ testthat::expect_identical(axis_one(PlotOption(own)$yAxis)$nameLocation,"end")
+ testthat::expect_equal(axis_one(PlotOption(own)$yAxis)$nameGap,18)
+ testthat::expect_identical(PlotOption(own)$series,o$series)
+})

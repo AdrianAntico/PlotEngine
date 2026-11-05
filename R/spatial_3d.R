@@ -122,7 +122,7 @@
       viewControl=list(
         projection="perspective",autoRotate=FALSE,damping=0.82,
         rotateSensitivity=1,zoomSensitivity=1,panSensitivity=1,
-        alpha=24,beta=40,distance=180,minDistance=40,maxDistance=480,center=look
+        alpha=24,beta=40,distance=260,minDistance=40,maxDistance=480,center=look
       )
     ),
     series=series

@@ -388,6 +388,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(any(vapply(ss, function(s) identical(s$type, "candlestick"), logical(1)))) {
    if(!identical(patch$toolbox$show, FALSE) && is.null(patch$toolbox$feature$restore))
     patch$toolbox$feature$restore <- list(title = "Reset view")
+   # End-positioned numeric names consume header and outer-bound space twice
+   # in native Candles. Keep the default value name beside its axis; authored
+   # native axis properties are merged after this generated patch.
+   paint_candle_value<-function(a).vi_object_merge(a,
+    list(nameLocation="middle",nameGap=44,nameTextStyle=list(align="center",verticalAlign="middle")))
+   if(is.list(patch$yAxis))patch$yAxis<-if(is.null(names(patch$yAxis)))lapply(patch$yAxis,paint_candle_value) else paint_candle_value(patch$yAxis)
    # The shared axis patch writes x nameGap 24. Rotated candle dates need the
    # category name below those labels, and the grid has to keep that room.
    xa<-.vi_config_components(option$xAxis)

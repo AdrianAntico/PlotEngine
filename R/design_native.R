@@ -1004,7 +1004,7 @@
    # Reuse the existing spatial presentation frame; supplied positions and
    # signed heights remain in the owner's series and axes without modification.
    out$grid3D<-.vi_object_merge(list(top=48,bottom=40,left=88,right=56,
-    viewControl=list(alpha=24,beta=40,distance=180,center=list(0,-16,0))),out$grid3D)
+    viewControl=list(alpha=24,beta=40,distance=260,center=list(0,-16,0))),out$grid3D)
    if(is.null(option$media)&&is.null(explicit$media))out$media<-.vi_spatial_media(option$xAxis3D$name,option$yAxis3D$name,ink=fg)
    if(!any(c("left","width","height")%in%names(explicit$grid3D)))out$viSpatialPlate<-TRUE
   }

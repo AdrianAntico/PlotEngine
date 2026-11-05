@@ -30,7 +30,7 @@ def test_points_path_and_vectors_keep_coordinates_across_themes():
     assert minimal.option["toolbox"]["show"] is False
     assert minimal.option["grid3D"]["viewControl"]["projection"] == "perspective"
     assert minimal.option["grid3D"]["viewControl"]["alpha"] == 24
-    assert minimal.option["grid3D"]["viewControl"]["distance"] == 180
+    assert minimal.option["grid3D"]["viewControl"]["distance"] == 260
     assert "not rescaled" in minimal.metadata["display"]["rule"]
     studio = _engine_Points3D(pts, "x", "y", "z", theme="studio")
     assert studio.option["series"][0]["data"] == minimal.option["series"][0]["data"]
@@ -106,7 +106,7 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
     assert held_size.option["grid3D"]["height"] == 480
     assert held_layout.option["series"][0]["data"] == plain.option["series"][0]["data"]
     assert held_size.option["series"][0]["data"] == plain.option["series"][0]["data"]
-    assert plain.option["grid3D"]["viewControl"]["distance"] == 180
+    assert plain.option["grid3D"]["viewControl"]["distance"] == 260
     assert plain.option["animation"] is False
     assert plain.option["toolbox"]["show"] is False
     assert _scale(plain.option)["min"] == 0.0
@@ -116,7 +116,7 @@ def test_surface_theme_camera_and_incomplete_grid_do_not_invent_cells():
         themed = _engine_Surface3D(d, "x", "y", "z", theme=theme)
         assert themed.option["series"][0]["data"] == plain.option["series"][0]["data"]
         assert themed.option["series"][0]["dataShape"] == [2, 2]
-        assert themed.option["grid3D"]["viewControl"]["distance"] == 180
+        assert themed.option["grid3D"]["viewControl"]["distance"] == 260
         assert _scale(themed.option)["min"] == 0.0 and _scale(themed.option)["max"] == 1.0
     saddle = pl.DataFrame({"x": [0.0, 1.0, 0.0, 1.0], "y": [0.0, 0.0, 1.0, 1.0], "z": [-1.0, 0.5, 0.25, 1.0]})
     signed = _engine_Surface3D(saddle, "x", "y", "z")

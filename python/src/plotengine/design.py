@@ -689,7 +689,7 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
             rotateSensitivity=1, zoomSensitivity=1, panSensitivity=1,
             alpha=24, beta=40, minDistance=40, maxDistance=480).items():
         view.setdefault(key, value)
-    view.setdefault('distance', 180)
+    view.setdefault('distance', 260)
     depth = grid.get('boxDepth') or 120
     view.setdefault('center', [0, -round(0.34 * depth), 0])
     grid['viewControl']=view
