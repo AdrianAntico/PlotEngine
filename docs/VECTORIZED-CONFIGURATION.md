@@ -501,6 +501,8 @@ A native `symbolSize=[8,12]` (R `c(8,12)`) remains one two-dimensional size. Use
 
 Omission inherits. Python `width={"Costs": None}` or R `width=perTarget(values=list(Costs=NULL))` explicitly clears Costs alone. R uses a value list here because `c(Costs=NULL)` discards that entry before the constructor can inspect it. Empty or mixed/duplicated names and incorrect lengths refuse. Single-target configurations keep their native meanings; unresolved per-target values require an explicit multiple-target selector.
 
+Ordinary R live charts can use `Snapshot(live)` after `State(live)` reports the latest request genuinely painted and no sends remain pending. Save the captured value with `Save`; frame players additionally require an acknowledged paused collection. Capture restores the retained recipe and observed selected roots, not unretained native edits, camera or zoom.
+
 Targets are exact stable ids or unambiguous names. Two aliases resolving to one series refuse. Positional assignments are resolved once against the declared identities before admission and retained as native patches, never as instructions to reassign after reordering. Duplicate Python dictionary keys cannot be recovered after Python itself has collapsed them; use distinct dictionary keys.
 
 Singleton components and common chart-level styling do not acquire a second vector authority. Use target-aware `series(...)` for per-series settings. Repeated components without a multiple-target selector retain their existing native interface.

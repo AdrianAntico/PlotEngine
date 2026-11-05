@@ -402,7 +402,7 @@
   structural<-any(vapply(values[intersect(names(values),c('data','replacement'))],function(x)!identical(x,.pe_missing),logical(1)))
   if(structural) {
    edited<-.pe_update(chart$chart,modifyList(values,list(view=NULL)))
-   return(vi_update(chart,chart=edited))
+   result<-vi_update(chart,chart=edited);chart$retained_capture_sequence<-chart$sequence;return(result)
   }
   # ECharts OptionManager ignores empty media/timeline-option collections.
   # Keep an explicit full replacement distinct from a lightweight style patch.
@@ -428,7 +428,7 @@
   for(key in plan$keys)plan$patch[key]<-list(PlotOption(edited)[[key]])
   if(!length(plan$patch))plan$patch<-setNames(list(),character())
   .vi_send(chart,'patch',option=plan$patch,settings=list(replaceMerge=as.list(plan$keys)),size=sizes,metadata=metadata,metadata_known=!is.null(metadata))
-  chart$chart<-edited;.vi_record_template(chart)
+  chart$chart<-edited;.vi_record_template(chart);chart$retained_capture_sequence<-chart$sequence
   return(invisible(chart))
  }
  if(!is.null(values$replacement)&&!identical(values$replacement,.pe_missing)) {
@@ -470,7 +470,9 @@ PlotOption <- function(chart) {
  if(inherits(chart,'vi_chart'))return(.vi_resolution_copy(chart$option))
  stop('PlotOption requires a retained chart, widget or composition',call.=FALSE)
 }
-Live <- function(id,session,chart=NULL)vi_proxy(id,session,chart)
+Live <- function(id,session,chart=NULL) {
+ proxy<-vi_proxy(id,session,chart);proxy$retained_capture_sequence<-proxy$sequence;proxy
+}
 State <- function(chart)vi_state(chart)
 Output <- function(id,width='100%',height='400px')plotengineOutput(id,width=width,height=height)
 Render <- function(expr,env=parent.frame(),quoted=FALSE) {

@@ -51,14 +51,19 @@ def _assignment(value,spec,key):
     if isinstance(value,perTarget):return value
     if key in ('data','source','value','coord','dimensions','encode'):return None
     shapes=spec.get('accepted_shapes',[])
-    if not shapes:return None
-    # Named scalars cannot be native arrays. Typed native object/record values
-    # remain untouched, including gradients and rich label dictionaries.
+    scalar=[s for s in shapes if s.get('kind') in ('number','integer','string','boolean','date','function','host_object') or 'literal' in s]
+    arrays=[s for s in shapes if 'array' in s or 'tuple' in s]
+    if not scalar:return None
     if isinstance(value,Mapping):
-        if any('record' in shape for shape in shapes) or all(isinstance(v,Configuration) for v in value.values()):return None
-        return perTarget(value)
-    if isinstance(value,(list,tuple)) and not _shape_matches(value,shapes):return perTarget(value)
-    return None
+        if any('record' in shape for shape in shapes) or not value:return None
+        # If the values also form one valid native array, require explicit
+        # perTarget rather than guessing whether the names are target keys.
+        if arrays and _shape_matches(list(value.values()),arrays):return None
+        candidates=value.values()
+    elif isinstance(value,(list,tuple)) and not arrays:candidates=value
+    else:return None
+    if not all(v is None or _shape_matches(v,scalar) for v in candidates):return None
+    return perTarget(value)
 
 
 def _has_assignments(value):

@@ -84,3 +84,22 @@ test_that('construction mixed layers stacking and 3D share exact target rules', 
  file<-tempfile(fileext='.rds');Save(changed,file)
  expect_equal(PlotOption(Open(file)),PlotOption(changed),tolerance=0)
 })
+
+test_that('ordinary R capture reuses only the acknowledged retained recipe', {
+ d<-data.table::data.table(x=c('A','B'),y=c(-0,1.0000000000000002))
+ c<-Lines(d,x='x',y='y',keys='x')
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(...)NULL
+ p<-Live('ordinary',session,chart=c)
+ ack<-list(chart_id='engine',revision=0L,status='applied',stage='render_finished',metadata_status='current',selection=list(keys=list('node:19:character:character2:VB')))
+ publish<-function(value){session$input$ordinary_vi_state<-as.character(jsonlite::toJSON(value,auto_unbox=TRUE,null='null',digits=NA))}
+ publish(ack);captured<-Snapshot(p)
+ expect_s3_class(captured,'plotengine')
+ expect_identical(attr(captured,'vi_capture_state')$selection,ack$selection$keys)
+ expect_equal(PlotOption(captured)$series,PlotOption(vi_render(c))$series,tolerance=0)
+ file<-tempfile(fileext='.rds');Save(captured,file);expect_equal(PlotOption(Open(file))$series,PlotOption(vi_render(c))$series,tolerance=0)
+ unpainted<-ack;unpainted$stage<-'model_applied';publish(unpainted);expect_error(Snapshot(p),'UNSETTLED')
+ publish(ack);p$sequence<-1L;expect_error(Snapshot(p),'RECIPE')
+ p$sequence<-0L;p$ack_sequence<--1L;expect_error(Snapshot(p),'UNSETTLED')
+ p$ack_sequence<-0L;bad<-ack;bad$selection$keys<-list(42);publish(bad);expect_error(Snapshot(p),'SELECTION')
+ publish(ack);p$retained_capture_sequence<-NULL;expect_error(Snapshot(p),'RECIPE')
+})

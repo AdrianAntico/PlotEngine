@@ -17,6 +17,25 @@
 .vi_snapshot_proxy <- function(proxy) {
  .vi_proxy_check(proxy);ack<-vi_state(proxy);if(is.null(ack))ack<-proxy$ack
  p<-ack$playback;widget<-proxy$frame_widget
+ if(is.null(widget)&&!is.null(proxy$chart)&&is.null(proxy$frame_source)&&is.null(proxy$frame_collection)&&is.null(p)) {
+  # Ordinary charts reuse the same acknowledged recipe and selection hook.
+  # This captures no native camera, zoom, unretained edit, or atomic browser state.
+  if(is.null(proxy$retained_capture_sequence)||!identical(proxy$retained_capture_sequence,proxy$sequence))
+    stop("VI_SNAPSHOT_RECIPE: use the acknowledged public Live/Update recipe; unretained native changes require a fresh binding or explicit replacement",call.=FALSE)
+  if(!identical(ack$status,"applied")||!identical(ack$stage,"render_finished")||isTRUE(ack$recovery_required)||!is.null(ack$error)||
+     proxy$sequence>proxy$ack_sequence||is.null(proxy$applied_chart)||!identical(ack$metadata_status,"current")||!is.null(proxy$frame_pending_sequence)||!is.null(proxy$frame_style_pending_sequence)||identical(ack$visual_state$phase,"interpolating"))
+    stop("VI_SNAPSHOT_UNSETTLED: await genuine paint and all pending acknowledgements",call.=FALSE)
+  selected<-ack$selection$keys
+  if(is.null(ack$selection)||!is.null(ack$selection_error)||!(is.character(selected)||is.list(selected))||
+     any(!vapply(as.list(selected),function(k)is.character(k)&&length(k)==1L&&!is.na(k),logical(1))))
+    stop("VI_SNAPSHOT_SELECTION: acknowledged identity roots unavailable",call.=FALSE)
+  widget<-vi_render(proxy$chart)
+  if(length(.vi_evolution_hook(widget)))stop("VI_SNAPSHOT_RECIPE: bind the supplied frame collection before capture",call.=FALSE)
+  widget<-htmlwidgets::onRender(widget,.vi_snapshot_selection_hook,data=list(keys=as.list(unique(unlist(selected,use.names=FALSE)))))
+  attr(widget,"vi_capture_state")<-list(chart_id=ack$chart_id,revision=ack$revision,selection=selected,
+    scope="Last acknowledged ordinary native paint and retained recipe; not atomic browser/camera/zoom/native-edit capture")
+  return(widget)
+ }
  if(is.null(widget))stop("VI_SNAPSHOT_RECIPE: initialize vi_proxy(chart=player, frames=...) or bind supplied frames; native changes require a fresh binding",call.=FALSE)
  if(!identical(ack$status,"applied")||!identical(ack$stage,"render_finished")||isTRUE(ack$recovery_required)||!is.null(ack$error)||
     !identical(p$playing,FALSE)||!isTRUE(p$in_sync)||!is.null(p$error)||proxy$sequence>proxy$ack_sequence||

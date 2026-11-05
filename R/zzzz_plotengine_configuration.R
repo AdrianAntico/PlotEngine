@@ -5,6 +5,21 @@ perTarget <- function(values) {
  if(!is.null(n)&&(anyNA(n)||any(!nzchar(n))||anyDuplicated(n)))stop('perTarget names must be nonempty distinct exact targets; no mixed naming',call.=FALSE)
  structure(list(values=values),class='pe_per_target')
 }
+.pe_target_assignment <- function(value,spec,key) {
+ if(inherits(value,'pe_per_target'))return(value)
+ if(key%in%c('data','source','value','coord','dimensions','encode')||inherits(value,c('pe_configuration','JS_EVAL')))return(NULL)
+ shapes<-spec$accepted_shapes
+ scalar<-Filter(function(s)identical(s$kind,'number')||identical(s$kind,'integer')||identical(s$kind,'string')||identical(s$kind,'boolean')||identical(s$kind,'date')||identical(s$kind,'function')||identical(s$kind,'host_object')||'literal'%in%names(s),shapes)
+ arrays<-Filter(function(s)'array'%in%names(s)||'tuple'%in%names(s),shapes)
+ if(!length(scalar))return(NULL)
+ named<-!is.null(names(value))
+ if(named&&(is.atomic(value)||is.list(value))) {
+  if(any(vapply(shapes,function(s)'record'%in%names(s),logical(1))))return(NULL)
+  if(length(arrays)&&.pe_shape_matches(unname(as.list(value)),arrays))return(NULL)
+ } else if((is.atomic(value)||is.list(value))&&length(value)!=1L&&!length(arrays)){} else return(NULL)
+ if(!all(vapply(as.list(value),function(v)is.null(v)||.pe_shape_matches(v,scalar),logical(1))))return(NULL)
+ perTarget(value)
+}
 .pe_has_assignments <- function(value) {
  if(inherits(value,'pe_per_target'))return(TRUE)
  inherits(value,'pe_configuration')&&any(vapply(value,.pe_has_assignments,logical(1)))
@@ -170,15 +185,9 @@ perTarget <- function(values) {
    if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
    if(!is.null(spec$node))kinds<-union(kinds,'object')
    if(!is.null(v)) {
-    assignment<-inherits(v,'pe_per_target')
-    if(!assignment&&length(spec$accepted_shapes)&&length(kinds)&&!any(c('array','object')%in%kinds)&&!inherits(v,c('pe_configuration','JS_EVAL'))&&(length(v)!=1L||!is.null(names(v)))) {v<-perTarget(v);assignment<-TRUE}
-    if(!assignment&&is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v))&&length(spec$accepted_shapes)&&!'array'%in%kinds&&!.pe_shape_matches(v,spec$accepted_shapes)) {v<-perTarget(v);assignment<-TRUE}
-    if(!assignment&&is.atomic(v)&&!is.null(names(v))&&!inherits(v,'JS_EVAL')&&length(spec$accepted_shapes)) {
-     array_shapes<-Filter(function(x)'array'%in%names(x)||'tuple'%in%names(x),spec$accepted_shapes)
-     if(!length(array_shapes)||!.pe_shape_matches(v,array_shapes)) {v<-perTarget(v);assignment<-TRUE}
-    }
-    if(!assignment&&!k%in%c('data','source','value','coord','dimensions','encode')&&is.atomic(v)&&length(v)>1L&&length(spec$accepted_shapes)&&!.pe_shape_matches(v,spec$accepted_shapes)) {v<-perTarget(v);assignment<-TRUE}
-    if(assignment) {
+    assignment<-.pe_target_assignment(v,spec,k)
+    if(!is.null(assignment))v<-assignment
+    if(!is.null(assignment)) {
      for(candidate in as.list(v$values)).pe_configuration(name,stats::setNames(list(candidate),k))
      out[k]<-list(v);next
     }
