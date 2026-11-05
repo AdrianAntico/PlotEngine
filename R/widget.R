@@ -11,7 +11,7 @@
       a<-row[[1L]];b<-row[[2L]]
       length(a)==1L&&length(b)==1L&&typeof(a)%in%c("integer","double")&&typeof(b)%in%c("integer","double")&&is.null(attributes(a))&&is.null(attributes(b))
     },logical(1))
-    if(all(plain))option$series[[i]]$data<-matrix(unlist(rows,use.names=FALSE),ncol=2L,byrow=TRUE)
+    if(all(plain))option$series[[i]]$data<-base::matrix(unlist(rows,use.names=FALSE),ncol=2L,byrow=TRUE)
   }
   option
 }

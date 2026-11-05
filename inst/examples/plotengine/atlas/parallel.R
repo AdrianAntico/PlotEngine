@@ -20,9 +20,9 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Service measures",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )

@@ -12,7 +12,7 @@
 }
 .vi_category_levels <- function(v,field) {
   if(!(is.character(v)||is.factor(v))||anyNA(v)||any(!nzchar(as.character(v)))) .vi_chart_stop("CATEGORY_IDENTITY",field,"requires nonmissing character/factor labels; numeric coordinates need an explicit different adapter")
-  if(is.factor(v))levels(v) else unique(v)
+  if(is.factor(v))base::levels(v) else unique(v)
 }
 # Same labels as format(date, "%Y-%m-%d"), without building a POSIXlt per row.
 .vi_candle_dates <- function(x) {

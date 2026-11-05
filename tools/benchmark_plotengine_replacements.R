@@ -12,7 +12,7 @@ make_chart <- function(n) Bars(
   data = data.table(x = c('a', 'b', 'c'), y = c(n, n + 0.5, n + 1/3)),
   x = 'x',
   y = 'y',
-  TitleStyle = TitleStyle(text = paste('rev', n))
+  title = title(text = paste('rev', n))
 )
 ui <- fluidPage(
   actionButton('rapid', 'Rapid'),

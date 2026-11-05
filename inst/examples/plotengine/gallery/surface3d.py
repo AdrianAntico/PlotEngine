@@ -15,19 +15,19 @@ chart = pe.Surface3D(
     z='z',
     shading='realistic',
     theme='nocturne',
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Explore a supplied surface',
         subtext='Sixteen supplied grid values; no fitted model or estimator',
     ),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=30,
             beta=35,
             distance=180,
             autoRotate=False,
         ),
     ),
-    RealisticMaterialStyle=pe.RealisticMaterialStyle(
+    realisticMaterial=pe.realisticMaterial(
         roughness=0.45,
         metalness=0.15,
     ),

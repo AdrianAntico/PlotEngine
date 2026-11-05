@@ -12,7 +12,7 @@ print(data)
 import inspect
 
 print(inspect.signature(pe.Lines))
-print(inspect.signature(pe.LineStyle))
-print(inspect.signature(pe.AxisStyle))
-print(inspect.signature(pe.SeriesStyle))
-# Interactive help: help(pe.LegendStyle)
+print(inspect.signature(pe.lineStyle))
+print(inspect.signature(pe.axis))
+print(inspect.signature(pe.series))
+# Interactive help: help(pe.legend)

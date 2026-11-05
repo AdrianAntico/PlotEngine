@@ -14,7 +14,7 @@ chart <- Lines(
   x = "Month",
   y = c("Revenue", "Volume"),
   y_axis = c(0L, 1L),
-  AxisStyle = AxisStyle(
+  axis = axis(
     axis = "y",
     index = 1L,
     name = "Volume"

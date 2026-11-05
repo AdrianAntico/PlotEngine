@@ -17,15 +17,15 @@ test_that("grouped prepared distributions never join across groups", {
 
 test_that("long grouped lines retain independent layers, axes, overrides and identities", {
  d<-data.table::data.table(id=1:4,g=c("A","A","B","B"),x=c(0,1,0,1),y=c(-0,1.0000000000000002,2,3),limit=c(10,11,12,13))
- z<-Lines(d,x="x",y="y",group="g",layers=list(LineLayer("limit",axis=1L,name="Limit",LineStyle=LineStyle(color="#123456"))),theme="studio",SeriesStyle=list(SeriesStyle(series="A",LineStyle=LineStyle(width=2)),SeriesStyle(series="B",LineStyle=LineStyle(width=2)),SeriesStyle(series="A / Limit",LineStyle=LineStyle(color="#654321")),SeriesStyle(series="B / Limit",LineStyle=LineStyle(color="#123456"))))
+ z<-Lines(d,x="x",y="y",group="g",layers=list(LineLayer("limit",axis=1L,name="Limit",lineStyle=lineStyle(color="#123456"))),theme="studio",series=list(series(target="A",lineStyle=lineStyle(width=2)),series(target="B",lineStyle=lineStyle(width=2)),series(target="A / Limit",lineStyle=lineStyle(color="#654321")),series(target="B / Limit",lineStyle=lineStyle(color="#123456"))))
  o<-vi_plot_option(z)
  expect_identical(vapply(o$series,`[[`,"","name"),c("A","B","A / Limit","B / Limit"))
  expect_identical(o$series[[3]]$yAxisIndex,1L);expect_length(o$yAxis,2L)
  expect_equal(o$series[[3]]$data,list(list(0,10),list(1,11)))
  expect_identical(o$series[[3]]$lineStyle$color,"#654321")
- plain<-Lines(d,x="x",y="y",group="g",layers=list(LineLayer("limit",axis=1L,name="Limit",LineStyle=LineStyle(color="#123456"))),theme="studio")
+ plain<-Lines(d,x="x",y="y",group="g",layers=list(LineLayer("limit",axis=1L,name="Limit",lineStyle=lineStyle(color="#123456"))),theme="studio")
  expect_identical(vi_plot_option(plain)$series[[3]]$lineStyle$color,"#123456")
- edited<-Update(plain,SeriesStyle=SeriesStyle(series="A / Limit",LineStyle=LineStyle(width=7)))
+ edited<-Update(plain,series=series(target="A / Limit",lineStyle=lineStyle(width=7)))
  expect_identical(vi_plot_option(edited)$series[[3]]$lineStyle$width,7)
  p<-tempfile(fileext=".rds");vi_save(z,p);expect_equal(vi_plot_option(vi_open(p))$series,o$series)
  selected<-vi_plot_option(vi_selection(z,"id"))
@@ -40,6 +40,6 @@ test_that("long grouped lines retain independent layers, axes, overrides and ide
 
 test_that("default curated single-axis grouped layers preserve authored options", {
  d<-data.table::data.table(id=1:4,g=c("A","A","B","B"),x=c(0,1,0,1),y=c(1,2,3,4),limit=c(5,6,7,8))
- z<-Lines(d,"x","y",group="g",layers=list(LineLayer("limit",name="Limit",LineStyle=LineStyle(color="#123456"))))
+ z<-Lines(d,"x","y",group="g",layers=list(LineLayer("limit",name="Limit",lineStyle=lineStyle(color="#123456"))))
  o<-vi_plot_option(z);expect_length(o$series,4L);expect_identical(o$series[[3]]$lineStyle$color,"#123456")
 })

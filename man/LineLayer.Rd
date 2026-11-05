@@ -7,21 +7,21 @@
   `axis`=0L,
   `id`=.pe_missing,
   `name`=.pe_missing,
-  `LineSeriesVariant1AreaStyle`=.pe_missing,
-  `LineSeriesVariant1BlurStyle`=.pe_missing,
-  `LineSeriesVariant1EmphasisStyle`=.pe_missing,
-  `LineEndLabelStyle`=.pe_missing,
-  `ItemStyle`=.pe_missing,
-  `SeriesLabelStyle`=.pe_missing,
-  `LabelLineStyle`=.pe_missing,
-  `LineStyle`=.pe_missing,
-  `MarkAreaStyle`=.pe_missing,
-  `MarkLineStyle`=.pe_missing,
-  `MarkPointStyle`=.pe_missing,
-  `LineSeriesVariant1SelectStyle`=.pe_missing,
-  `AnimationVariant1Style`=.pe_missing,
-  `SeriesTooltipStyle`=.pe_missing,
-  `UniversalTransitionStyle`=.pe_missing,
+  `areaStyle`=.pe_missing,
+  `blur`=.pe_missing,
+  `colorLayer`=.pe_missing,
+  `emphasis`=.pe_missing,
+  `endLabel`=.pe_missing,
+  `itemStyle`=.pe_missing,
+  `label`=.pe_missing,
+  `labelLine`=.pe_missing,
+  `lineStyle`=.pe_missing,
+  `markArea`=.pe_missing,
+  `markLine`=.pe_missing,
+  `markPoint`=.pe_missing,
+  `select`=.pe_missing,
+  `stateAnimation`=.pe_missing,
+  `tooltip`=.pe_missing,
   `animation`=.pe_missing,
   `animationDelay`=.pe_missing,
   `animationDelayUpdate`=.pe_missing,
@@ -34,7 +34,6 @@
   `clip`=.pe_missing,
   `color`=.pe_missing,
   `colorBy`=.pe_missing,
-  `colorLayer`=.pe_missing,
   `connectNulls`=.pe_missing,
   `coord`=.pe_missing,
   `coordinateSystem`=.pe_missing,
@@ -71,6 +70,7 @@
   `symbolSize`=.pe_missing,
   `triggerEvent`=.pe_missing,
   `triggerLineEvent`=.pe_missing,
+  `universalTransition`=.pe_missing,
   `xAxisId`=.pe_missing,
   `yAxisId`=.pe_missing,
   `z`=.pe_missing,
@@ -81,21 +81,21 @@
 \item{axis}{Native zero-based value-axis index for this additional series.}
 \item{id}{Optional authored stable component identifier.}
 \item{name}{Literal name or stable target identity according to this constructor.}
-\item{LineSeriesVariant1AreaStyle}{Typed LineSeriesVariant1AreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineSeriesVariant1BlurStyle}{Typed LineSeriesVariant1BlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineSeriesVariant1EmphasisStyle}{Typed LineSeriesVariant1EmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineEndLabelStyle}{Typed LineEndLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineStyle}{Typed LineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineSeriesVariant1SelectStyle}{Typed LineSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{AnimationVariant1Style}{Typed AnimationVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{areaStyle}{Typed areaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{blur}{Typed blur configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{colorLayer}{Typed colorLayer configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{emphasis}{Typed emphasis configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{endLabel}{Typed endLabel configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{itemStyle}{Typed itemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{label}{Typed label configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{labelLine}{Typed labelLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{lineStyle}{Typed lineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markArea}{Typed markArea configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markLine}{Typed markLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markPoint}{Typed markPoint configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{select}{Typed select configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{stateAnimation}{Typed stateAnimation configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{tooltip}{Typed tooltip configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelay}{Canonical native animationDelay property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelayUpdate}{Canonical native animationDelayUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -106,9 +106,8 @@
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{color}{Canonical native color property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{color}{Typed color configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{colorLayer}{Canonical native colorLayer property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{connectNulls}{Canonical native connectNulls property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{coord}{Canonical native coord property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{coordinateSystem}{Canonical native coordinateSystem property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -145,6 +144,7 @@
 \item{symbolSize}{Canonical native symbolSize property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{triggerEvent}{Canonical native triggerEvent property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{triggerLineEvent}{Canonical native triggerLineEvent property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{universalTransition}{Canonical native universalTransition property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{xAxisId}{Canonical native xAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{yAxisId}{Canonical native yAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{z}{Canonical native z property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -152,4 +152,4 @@
 }
 \value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}
 \details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}
-\seealso{\code{TitleStyle}, \code{LineStyle}, \code{AxisStyle}, \code{SeriesStyle}}
+\seealso{\code{title}, \code{lineStyle}, \code{axis}, \code{series}}

@@ -13,7 +13,7 @@ chart = pe.Areas(
     x='Month',
     y=['Observed', 'Comparison'],
     theme='nocturne',
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Supplied series',
         subtext='Illustrative supplied observations; no analytical result asserted',
     ),

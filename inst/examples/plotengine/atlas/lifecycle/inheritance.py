@@ -11,8 +11,8 @@ base = pe.Theme(
 research = pe.Theme(
     'research',
     extends=base,
-    LineStyle=pe.LineStyle(width=4),
-    TitleStyle=pe.TitleStyle(
+    lineStyle=pe.lineStyle(width=4),
+    title=pe.title(
         fontSize=24,
         fontFamily='Georgia, serif',
     ),
@@ -36,9 +36,8 @@ customized = pe.Lines(
 )
 customized = pe.Update(
     customized,
-    SeriesStyle=pe.SeriesStyle(
-        series='Comparison',
-        LineStyle=pe.LineStyle(
+    series=pe.series(target='Comparison',
+        lineStyle=pe.lineStyle(
             type='dashed',
             width=2,
         ),

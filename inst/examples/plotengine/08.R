@@ -28,9 +28,8 @@ server <- function(input, output, session) {
   observeEvent(input$change, {
     Update(
       live,
-      SeriesStyle = SeriesStyle(
-        series = "Forecast",
-        LineStyle = LineStyle(width = 5)
+      series = series(target= "Forecast",
+        lineStyle = lineStyle(width = 5)
       )
     )
   })

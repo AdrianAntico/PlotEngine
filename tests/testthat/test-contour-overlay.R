@@ -31,7 +31,7 @@ test_that("overlay keeps explicit limits, point source metadata and empty data",
  expect_identical(tryCatch(vi_contour_geometry(b,"x","y","path","level",points=data.frame(x=Inf,y=1)),error=function(e)e$code),"GEOMETRY_TYPE")
 })
 test_that("installed joint-posterior workflow preserves literal boundaries, draws and marginals", {
- source(system.file("examples","joint-posterior","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","joint-posterior","workflow.R",package="PlotEngine"),local=TRUE)
  v<-posterior_views("Alternative")
  expect_named(v,c("joint","alpha","beta"));expect_s3_class(v$joint,"vi_chart")
  expect_s3_class(v$alpha,"vi_visualization");expect_s3_class(v$beta,"vi_visualization")

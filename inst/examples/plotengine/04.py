@@ -13,20 +13,20 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text="Supplied observations",
         fontSize=22,
     ),
-    LineStyle=pe.LineStyle(
+    lineStyle=pe.lineStyle(
         width=3,
         type="solid",
         shadowBlur=6,
     ),
-    LegendStyle=pe.LegendStyle(
+    legend=pe.legend(
         orient="horizontal",
         itemGap=28,
     ),
-    TooltipStyle=pe.TooltipStyle(
+    tooltip=pe.tooltip(
         trigger="axis",
         confine=True,
     ),

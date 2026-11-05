@@ -1,5 +1,5 @@
 frame_error <- function(expr,code) {
-  e <- tryCatch(force(expr),vi_data_error=identity)
+  e <- tryCatch(base::force(expr),vi_data_error=identity)
   expect_s3_class(e,'vi_data_error');expect_identical(e$code,code)
 }
 

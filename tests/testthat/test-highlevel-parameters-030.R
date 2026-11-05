@@ -49,20 +49,20 @@ test_that("configuration has explicit independent axes and bounded display contr
 
 
 test_that("display settings reject containers that change serialized shape", {
-  for(bad in list(matrix(14,1,1),structure(14,class="scientific_quantity"))) {
+  for(bad in list(base::matrix(14,1,1),structure(14,class="scientific_quantity"))) {
     expect_error(vi_config(font_size=bad),class="vi_parameter_error")
     cfg<-vi_config();cfg$font_size<-bad
     expect_error(vi_config_update(cfg),class="vi_parameter_error")
   }
-  for(bad in list(c(named="#1763b1"),matrix("#1763b1",1,1),I("#1763b1"))) {
+  for(bad in list(c(named="#1763b1"),base::matrix("#1763b1",1,1),I("#1763b1"))) {
     expect_error(vi_config(palette=bad),class="vi_parameter_error")
     cfg<-vi_config();cfg$palette<-bad
     expect_error(vi_config_update(cfg),class="vi_parameter_error")
   }
   expect_error(vi_config(native=data.frame(animation=FALSE)),class="vi_parameter_error")
   expect_error(vi_config(native_series=data.frame(opacity=.5)),class="vi_parameter_error")
-  expect_error(vi_axis(label=matrix("Week",1,1)),class="vi_parameter_error")
-  expect_error(vi_tooltip(show=matrix(TRUE,1,1)),class="vi_parameter_error")
+  expect_error(vi_axis(label=base::matrix("Week",1,1)),class="vi_parameter_error")
+  expect_error(vi_tooltip(show=base::matrix(TRUE,1,1)),class="vi_parameter_error")
 })
 
 

@@ -15,18 +15,18 @@ chart <- Surface3D(
   z = "z",
   shading = "realistic",
   theme = "nocturne",
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Explore a supplied surface"
   ),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 30,
       beta = 35,
       distance = 180,
       autoRotate = FALSE
     )
   ),
-  RealisticMaterialStyle = RealisticMaterialStyle(
+  realisticMaterial = realisticMaterial(
     roughness = 0.45,
     metalness = 0.15
   )

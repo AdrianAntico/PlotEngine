@@ -2,7 +2,7 @@ interval_fixture <- function() data.table::data.table(
   cohort=c('a|b','a','a|b','a'),site=c('c','b|c','c','b|c'),
   x=c(1,1,2,2),estimate=c(10,20,11,NA_real_),lo=c(1,4,2,NA_real_),hi=c(3,8,4,NA_real_))
 interval_error <- function(expr,code) {
-  e<-tryCatch(force(expr),vi_data_error=identity)
+  e<-tryCatch(base::force(expr),vi_data_error=identity)
   expect_s3_class(e,'vi_data_error');expect_identical(e$code,code)
 }
 test_that('supplied intervals retain noncontained estimates, missingness and provenance', {

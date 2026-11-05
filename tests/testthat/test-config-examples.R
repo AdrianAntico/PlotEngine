@@ -1,7 +1,7 @@
 test_that("representative charts resolve to the intended native options", {
   path <- system.file("examples", "configuration-0.3.0.R", package = "PlotEngine")
   expect_true(nzchar(path))
-  source(path, local = TRUE)
+  base::source(path, local = TRUE)
   ex <- vi_configuration_examples()
   expect_identical(ex$simple$option$series[[1]]$type, "bar")
   expect_identical(ex$simple$option$series[[1]]$data, c(80, 110, 128, 105))

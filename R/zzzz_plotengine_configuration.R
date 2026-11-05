@@ -44,6 +44,7 @@
   if(identical(kind,'string'))return(is.character(value)&&length(value)==1L&&!is.na(value)&&!inherits(value,'JS_EVAL'))
   if(identical(kind,'function'))return(inherits(value,'JS_EVAL'))
   array<-is.list(value)&&!inherits(value,'pe_configuration')&&is.null(names(value))||is.atomic(value)&&length(value)!=1L
+  if('record'%in%names(shape)&&inherits(value,'pe_configuration'))value<-.pe_native(value)
   if('record'%in%names(shape))return(is.list(value)&&!is.null(names(value))&&(is.null(shape$keys)||all(names(value)%in%unlist(shape$keys)))&&all(vapply(value,.pe_shape_matches,logical(1),shapes=shape$record,missing=missing,depth=depth+1L,allow_unknown=allow_unknown)))
   if('array'%in%names(shape)) {
    if(!array)return(FALSE)
@@ -97,8 +98,8 @@
  for(k in names(values)) {
   v<-values[[k]];if(identical(v,.pe_missing))next
   if(k%in%unlist(rec$targets)) {
-   if(k%in%c('series','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
-   if(k=='index'&&(!is.numeric(v)||length(v)!=1L||!is.finite(v)||v<0||v!=as.integer(v)))stop('AxisStyle.index is a zero-based integer',call.=FALSE)
+   if(k%in%c('target','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
+   if(k=='index'&&(!is.numeric(v)||length(v)!=1L||!is.finite(v)||v<0||v!=as.integer(v)))stop('axis.index is a zero-based integer',call.=FALSE)
   } else if(k%in%names(rec$components)) {
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
   } else {
@@ -140,8 +141,12 @@
   }
   out[k]<-list(v)
  }
- if(name=='SeriesStyle'&&is.null(out$series))stop('SeriesStyle requires an exact id or unambiguous name',call.=FALSE)
- structure(out,class=c('pe_configuration','list'),pe_constructor=name)
+ result<-structure(out,class=c('pe_configuration','list'),pe_constructor=name)
+ if(name=='series'&&!is.null(out$type)) {
+  node<-.pe_authority()$series_types[[out$type]]
+  if(is.null(node)||length(setdiff(names(.pe_native(result)),names(.pe_authority()$nodes[[node]]$keys)))||!.pe_shape_matches(.pe_native(result),list(list(node=node))))stop('series type ',out$type,' contains properties or values not applicable to its native schema',call.=FALSE)
+ }
+ result
 }
 .pe_native <- function(value) {
  if(inherits(value,'Date'))return(as.character(value))

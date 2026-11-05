@@ -16,7 +16,7 @@ test_that("lookup preserves Date and literal missing keys and refuses coercion",
   d <- data.frame(t=as.Date(c("2026-01-01",NA)),id="a")
   f <- vi_prepare_frames(d,"t","id")
   expect_identical(vi_frame_index(f,d[2:1,"t",drop=FALSE]),c(2L,1L))
-  code <- function(expr)tryCatch(force(expr),vi_data_error=function(e)e$code)
+  code <- function(expr)tryCatch(base::force(expr),vi_data_error=function(e)e$code)
   expect_identical(code(vi_frame_index(f,data.frame(t=as.numeric(d$t)))),"FRAME_KEY_TYPE")
   expect_identical(code(vi_frame_index(f,data.frame(t=as.Date("2026-01-02")))),"UNKNOWN_FRAME_KEY")
 })

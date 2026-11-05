@@ -17,7 +17,7 @@ chart = pe.Ternary(
     id='id',
     labels=['Alpha', 'Beta', 'Gamma'],
     theme='copper',
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Supplied compositions',
         subtext='Supplied components; geometry is not stretched to fill the panel',
     ),

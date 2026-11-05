@@ -29,6 +29,6 @@ board <- Display(
 board <- Update(
   board,
   view = "support",
-  TitleStyle = TitleStyle(text = "Supplied volume")
+  title = title(text = "Supplied volume")
 )
 board

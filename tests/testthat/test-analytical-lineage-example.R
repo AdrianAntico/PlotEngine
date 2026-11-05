@@ -1,5 +1,5 @@
 test_that("lineage workflow preserves supplied stages, branches and empty keys", {
- source(system.file("examples","analytical-lineage","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","analytical-lineage","workflow.R",package="PlotEngine"),local=TRUE)
  f<-lineage_fixture()
  expect_equal(nrow(f$registry),10L)
  i<-vi_frame_index(f$frames,data.frame(scenario="observed",time=8));j<-vi_frame_index(f$frames,data.frame(scenario="candidate",time=8));empty<-vi_frame_index(f$frames,data.frame(scenario="candidate",time=12))

@@ -89,7 +89,7 @@ testthat::test_that("array identities and dimensional shape cannot silently chan
   }
   testthat::expect_error(vi_theme_options(palette = c(A = "red")), "unnamed positional array")
   testthat::expect_error(vi_zoom_options(axes = c(first = 0L)), "indexes")
-  for (data in list(matrix(1:4, ncol = 2), array(1:8, c(2,2,2)), list(matrix(1:4, ncol = 2))))
+  for (data in list(base::matrix(1:4, ncol = 2), array(1:8, c(2,2,2)), list(base::matrix(1:4, ncol = 2))))
     testthat::expect_error(vi_series_spec("scatter", data), "shape is never flattened")
   point <- list(name = "A", value = list(10, 20))
   s <- vi_series_spec("scatter", list(point))
@@ -114,6 +114,6 @@ testthat::test_that("gallery semantic requirements supplement categories", {
 })
 
 testthat::test_that("presentation arrays also refuse dimensional flattening", {
-  testthat::expect_error(vi_theme_options(palette = matrix(c("red","blue"), nrow=1)), "shape is never flattened")
-  testthat::expect_error(vi_zoom_options(axes = matrix(0L)), "indexes")
+  testthat::expect_error(vi_theme_options(palette = base::matrix(c("red","blue"), nrow=1)), "shape is never flattened")
+  testthat::expect_error(vi_zoom_options(axes = base::matrix(0L)), "indexes")
 })

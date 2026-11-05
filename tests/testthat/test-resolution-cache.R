@@ -141,7 +141,7 @@ test_that("one-branch edits match a full schema resolve", {
   full <- function(expr) {
     env$force_resolve <- TRUE
     on.exit(env$force_resolve <- NULL)
-    force(expr)
+    base::force(expr)
   }
   expect_identical(
     vi_plot_option(vi_customize(chart, title = "Only title")),
@@ -170,7 +170,7 @@ test_that("repeated line, bar, and point charts reuse the option without sharing
   full <- function(expr) {
     env$force_resolve <- TRUE
     on.exit(env$force_resolve <- NULL)
-    force(expr)
+    base::force(expr)
   }
   check <- function(build, column) {
     env$design_slot <- NULL

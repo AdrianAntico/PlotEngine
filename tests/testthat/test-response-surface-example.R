@@ -1,5 +1,5 @@
 test_that("response surface keeps supplied node values and exact cross sections", {
- source(system.file("examples","response-surface","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","response-surface","workflow.R",package="PlotEngine"),local=TRUE)
  a<-response_views();b<-response_views("intervention",2,4)
  expect_identical(names(a),c("spatial","surface","x_section","y_section"))
  expect_true(all(vapply(a,inherits,logical(1),"vi_chart")))

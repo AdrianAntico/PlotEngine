@@ -39,7 +39,7 @@
    m$itemWidth<-12;m$itemHeight<-168;m$calculable<-TRUE
   }
   else if(is.character(v)||is.factor(v)||is.logical(v)){
-   m$type<-"piecewise";m$categories<-as.list(if(is.factor(v))levels(v) else unique(v[!is.na(v)]))
+   m$type<-"piecewise";m$categories<-as.list(if(is.factor(v))base::levels(v) else unique(v[!is.na(v)]))
    if(length(m$categories)<=8L){m$orient<-"horizontal";m$left<-"center";m$right<-"auto";m$top<-"auto";m$bottom<-12}
    else {m$orient<-"vertical";m$right<-8;m$left<-"auto";m$top<-"middle";m$bottom<-"auto"}
   }

@@ -63,7 +63,7 @@ def test_capture_deadline_and_flags_are_structural(monkeypatch):
   with pytest.raises(VIError,match='VI_SNAPSHOT:'):live.snapshot(capture_position=1)
 
 def test_overlaid_position_selection_keeps_styles_and_controls():
- world=vi.Update(make(),TitleStyle=vi.TitleStyle(text='Revised presentation'))
+ world=vi.Update(make(),title=vi.title(text='Revised presentation'))
  changed=world.charts[0]._evolve(index=2)
  assert changed._option['title']['text']=='Revised presentation'
  assert changed._option['dataset'][0]['source']['y']==[3.,4.]

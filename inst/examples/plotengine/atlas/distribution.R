@@ -18,9 +18,9 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Curve",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )

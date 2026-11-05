@@ -1,5 +1,5 @@
 test_that("diagnostic board preserves supplied values, observation identity and absence", {
- source(system.file("examples","supplied-diagnostics","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","supplied-diagnostics","workflow.R",package="PlotEngine"),local=TRUE)
  a<-diagnostic_views();b<-diagnostic_views("B")
  expect_identical(names(a),c("residuals","qq","scale","influence"))
  expect_true(all(vapply(a,inherits,logical(1),"vi_visualization")))

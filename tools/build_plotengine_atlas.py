@@ -64,14 +64,14 @@ def lifecycle_sources():
     data["explanation"]=["Illustrative supplied observations; position is not calendar time."]*18
     py="import plotengine as pe\nimport polars as pl\n\ndata = pl.DataFrame("+__import__('pprint').pformat(data,width=100,sort_dicts=False)+")\nprint(data)\n"
     py+="""first = data.filter((pl.col('scenario') == 'base') & (pl.col('state') == 0))
-line = pe.Lines(first, x='id', y='value', keys='id', selection_group='atlas', ToolboxStyle=pe.ToolboxStyle(show=False))
-bars = pe.Bars(first, x='id', y='comparison', keys='id', selection_group='atlas', ToolboxStyle=pe.ToolboxStyle(show=False))
+line = pe.Lines(first, x='id', y='value', keys='id', selection_group='atlas', toolbox=pe.toolbox(show=False))
+bars = pe.Bars(first, x='id', y='comparison', keys='id', selection_group='atlas', toolbox=pe.toolbox(show=False))
 chart = pe.World(data, views=[line, bars], time='state', keys='id', scenario='scenario', selection_group='atlas', guide={'heading': 'heading', 'text': 'explanation'}, height=640)
 """
     r="library(PlotEngine)\nlibrary(data.table)\n\ndata <- data.table(\n"+",\n".join("  "+k+" = "+rvalue(ast.parse(repr(v)).body[0].value) for k,v in data.items())+"\n)\nprint(data)\n"
     r+="""first <- data[scenario == "base" & state == 0]
-line <- Lines(first, x="id", y="value", keys="id", selection_group="atlas", ToolboxStyle=ToolboxStyle(show=FALSE))
-bars <- Bars(first, x="id", y="comparison", keys="id", selection_group="atlas", ToolboxStyle=ToolboxStyle(show=FALSE))
+line <- Lines(first, x="id", y="value", keys="id", selection_group="atlas", toolbox=toolbox(show=FALSE))
+bars <- Bars(first, x="id", y="comparison", keys="id", selection_group="atlas", toolbox=toolbox(show=FALSE))
 chart <- World(data, views=list(line,bars), time="state", keys="id", scenario="scenario", selection_group="atlas", guide=list(heading="heading",text="explanation"), height=640)
 """
     (folder/"world.py").write_text(format_calls(py,"python"),encoding="utf-8")
@@ -87,8 +87,8 @@ base = pe.Theme('studio')
 research = pe.Theme(
     'research',
     extends=base,
-    LineStyle=pe.LineStyle(width=4),
-    TitleStyle=pe.TitleStyle(
+    lineStyle=pe.lineStyle(width=4),
+    title=pe.title(
         fontSize=24,
         fontFamily='Georgia, serif',
     ),
@@ -102,9 +102,8 @@ chart = pe.Lines(data, x='Month', y=['Observed','Comparison'], theme=base)
 customized = pe.Lines(data, x='Month', y=['Observed','Comparison'], theme=restored)
 customized = pe.Update(
     customized,
-    SeriesStyle=pe.SeriesStyle(
-        series='Comparison',
-        LineStyle=pe.LineStyle(
+    series=pe.series(target='Comparison',
+        lineStyle=pe.lineStyle(
             type='dashed',
             width=2,
         ),
@@ -119,8 +118,8 @@ base <- Theme("studio")
 research <- Theme(
   "research",
   extends=base,
-  LineStyle=LineStyle(width=4),
-  TitleStyle=TitleStyle(
+  lineStyle=lineStyle(width=4),
+  title=title(
     fontSize=24,
     fontFamily="Georgia, serif"
   )
@@ -133,9 +132,8 @@ chart <- Lines(data,x="Month",y=c("Observed","Comparison"),theme=base)
 customized <- Lines(data,x="Month",y=c("Observed","Comparison"),theme=restored)
 customized <- Update(
   customized,
-  SeriesStyle=SeriesStyle(
-    series="Comparison",
-    LineStyle=LineStyle(
+  series=series(target="Comparison",
+    lineStyle=lineStyle(
       type="dashed",
       width=2
     )
@@ -172,15 +170,15 @@ def main():
         if family=="Transitions":r_call=r_call.replace("  value =",'  source = "from",\n  target = "to",\n  value =')
         r=m.standalone_r(r_call).replace('invisible(vi_config(trust=TRUE))\n','')
         # Inspection is ordinary public configuration and IDE signatures.
-        py+="\n\nimport inspect\nprint(inspect.signature(pe."+family+"))\nprint(pe.PlotOption(chart))\n\ncustomized = pe.Update(\n    chart,\n    TitleStyle=pe.TitleStyle(fontSize=24),\n    TooltipStyle=pe.TooltipStyle(confine=True),\n)\n"
-        r+="\n\nprint(formals("+family+"))\nprint(PlotOption(chart))\n\ncustomized <- Update(\n  chart,\n  TitleStyle = TitleStyle(fontSize = 24),\n  TooltipStyle = TooltipStyle(confine = TRUE)\n)\n"
+        py+="\n\nimport inspect\nprint(inspect.signature(pe."+family+"))\nprint(pe.PlotOption(chart))\n\ncustomized = pe.Update(\n    chart,\n    title=pe.title(fontSize=24),\n    tooltip=pe.tooltip(confine=True),\n)\n"
+        r+="\n\nprint(formals("+family+"))\nprint(PlotOption(chart))\n\ncustomized <- Update(\n  chart,\n  title = title(fontSize = 24),\n  tooltip = tooltip(confine = TRUE)\n)\n"
         title=next((k.value.value for k in call.keywords if k.arg=="title" and isinstance(k.value,ast.Constant)),None)
         if title:
-            py=py.replace("pe.TitleStyle(fontSize=24)","pe.TitleStyle(\n        text="+repr(title)+",\n        fontSize=24,\n    )")
-            r=r.replace("TitleStyle(fontSize = 24)","TitleStyle(\n    text = "+json.dumps(title)+",\n    fontSize = 24\n  )")
+            py=py.replace("pe.title(fontSize=24)","pe.title(\n        text="+repr(title)+",\n        fontSize=24,\n    )")
+            r=r.replace("title(fontSize = 24)","title(\n    text = "+json.dumps(title)+",\n    fontSize = 24\n  )")
         if family in ("Surface3D","Points3D","Path3D","Bar3D","Vectors3D"):
-            py=py.rstrip().removesuffix(")")+"    Grid3DStyle=pe.Grid3DStyle(\n        viewControl=pe.ViewControlStyle(\n            alpha=32,\n            beta=35,\n            distance=260,\n            autoRotate=False,\n        ),\n    ),\n)\n"
-            r=r.rstrip().removesuffix(")")+",\n  Grid3DStyle = Grid3DStyle(\n    viewControl = ViewControlStyle(\n      alpha = 32,\n      beta = 35,\n      distance = 260,\n      autoRotate = FALSE\n    )\n  )\n)\n"
+            py=py.rstrip().removesuffix(")")+"    grid3D=pe.grid3D(\n        viewControl=pe.viewControl(\n            alpha=32,\n            beta=35,\n            distance=260,\n            autoRotate=False,\n        ),\n    ),\n)\n"
+            r=r.rstrip().removesuffix(")")+",\n  grid3D = grid3D(\n    viewControl = viewControl(\n      alpha = 32,\n      beta = 35,\n      distance = 260,\n      autoRotate = FALSE\n    )\n  )\n)\n"
         if family in ("Funnel","Sunburst"):
             # Keep the customized title and mandatory source/scope caption clear
             # through ordinary discoverable native series frame properties.
@@ -189,8 +187,8 @@ def main():
             py=py.rstrip().removesuffix(")")+"    "+properties+",\n)\n"
             r=r.rstrip().removesuffix(")")+",\n  "+rproperties+"\n)\n"
         if family=="Forest":
-            py=py.rstrip().removesuffix(")")+"    AxisStyle=pe.AxisStyle(\n        axis='x',\n        index=0,\n        min=-1,\n        max=2.5,\n        scale=True,\n    ),\n)\n"
-            r=r.rstrip().removesuffix(")")+",\n  AxisStyle = AxisStyle(\n    axis = 'x',\n    index = 0,\n    min = -1,\n    max = 2.5,\n    scale = TRUE\n  )\n)\n"
+            py=py.rstrip().removesuffix(")")+"    axis=pe.axis(\n        axis='x',\n        index=0,\n        min=-1,\n        max=2.5,\n        scale=True,\n    ),\n)\n"
+            r=r.rstrip().removesuffix(")")+",\n  axis = axis(\n    axis = 'x',\n    index = 0,\n    min = -1,\n    max = 2.5,\n    scale = TRUE\n  )\n)\n"
         py=format_calls(py,"python");r=format_calls(r.replace("\n,\n",",\n"),"R")
         slug=family.lower()
         for ext,src in [("py",py),("R",r)]:

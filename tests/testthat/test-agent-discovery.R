@@ -26,7 +26,7 @@ test_that("compact results retain exact executable specs and declared requiremen
  expect_true("supplied_frames"%in%unlist(scene$constructors[[1]]$interactions))
 })
 test_that("frozen scientific recipes construct and modify with caller isolation", {
- source(system.file("examples","agent-usability","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","agent-usability","workflow.R",package="PlotEngine"),local=TRUE)
  inputs<-agent_fixture();inputs$initial<-inputs$states[scenario=="baseline"&time==0];before<-data.table::copy(inputs)
  r<-agent_specs()
  expect_identical(vapply(r$cards,function(x)x$constructors[[1]]$name,""),c(effects="vi_forest",posterior="vi_contour_geometry",phase="vi_vector_field"))
@@ -47,6 +47,6 @@ test_that("published convenience routes use existing IDs and exact supplied valu
  expect_identical(h$id,"echarts.heatmap");expect_identical(h$constructors[[1]]$name,"Heatmap")
  b<-vi_discover("supplied histogram bins",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
  expect_identical(b$id,"analytical.histogram");expect_identical(b$constructors[[1]]$name,"Histogram")
- source(system.file("examples","agent-convenience.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","agent-convenience.R",package="PlotEngine"),local=TRUE)
  expect_s3_class(charts$heatmap,"vi_visualization");expect_s3_class(charts$histogram,"vi_chart")
 })

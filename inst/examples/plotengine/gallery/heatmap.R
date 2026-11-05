@@ -15,7 +15,7 @@ chart <- Heatmap(
   value = "value",
   domain = c(-1.0, 9.0),
   theme = "aurora",
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Read every supplied cell"
   )
 )

@@ -7,7 +7,7 @@
  values<-unlist(cells,use.names=FALSE)
  if(any(!values%in%c(ids,"."))) .vi_layout_error("unknown panel name")
  positions<-lapply(ids,function(id){
-  at<-which(matrix(values,nrow=length(cells),byrow=TRUE)==id,arr.ind=TRUE)
+  at<-which(base::matrix(values,nrow=length(cells),byrow=TRUE)==id,arr.ind=TRUE)
   if(!nrow(at)) .vi_layout_error("each panel must occur in every layout")
   a<-min(at[,1]);b<-max(at[,1]);c<-min(at[,2]);d<-max(at[,2])
   if(nrow(at)!=(b-a+1)*(d-c+1)) .vi_layout_error("each panel must occupy a rectangle")

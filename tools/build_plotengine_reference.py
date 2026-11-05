@@ -15,11 +15,11 @@ Each constructor exposes its applicable Style objects as actual named arguments.
 
 ## Typed native configuration
 
-There are {len(s['public_api']['constructors'])} generated configuration constructors. `TitleStyle`, `LineStyle`, `AxisStyle`, `LegendStyle`, `TooltipStyle`, `ItemStyle` and `SeriesStyle` are ordinary callable objects with real formals. Native property spelling remains exact. Python keywords alone gain `_`; `global_` maps exactly to native `global`. R retains `global`.
+There are {len(s['public_api']['constructors'])} generated configuration constructors. `title`, `lineStyle`, `axis`, `legend`, `tooltip`, `itemStyle` and `series` are ordinary callable objects with real formals. Native property spelling remains exact. Python keywords alone gain `_`; `global_` maps exactly to native `global`. R retains `global`.
 
-Use R `names(formals(LineStyle))` / `?LineStyle`, or Python `inspect.signature(pe.LineStyle)` / `help(pe.LineStyle)`. Native declaration types and literal alternatives come from the pinned ECharts source. Nested objects are typed constructors, not arbitrary configuration dictionaries. Omission inherits existing values; explicit NULL/None clears.
+Use R `names(formals(lineStyle))` / `?lineStyle`, or Python `inspect.signature(pe.lineStyle)` / `help(pe.lineStyle)`. Native declaration types and literal alternatives come from the pinned ECharts source. Nested objects are typed constructors, not arbitrary configuration dictionaries. Omission inherits existing values; explicit NULL/None clears.
 
-Axis indexes are native zero-based indexes. `SeriesStyle(series=...)` chooses an exact authored id or unambiguous series name. A chart's direct Y vector constructs multiple independent series without extra layers.
+Axis indexes are native zero-based indexes. `series(target=...)` chooses an exact authored id or unambiguous series name. A chart's direct Y vector constructs multiple independent series without extra layers.
 
 ## Layers and composition
 
@@ -29,13 +29,13 @@ Axis indexes are native zero-based indexes. `SeriesStyle(series=...)` chooses an
 
 ## Retained and application updates
 
-`Update(chart, LineStyle=...)` returns an edited retained chart. `Update(live, ...)` uses existing sparse native transport. Presentation updates preserve scientific datasets and unaffected components. R sends are asynchronous; `State(live)` reports native completion. Python receipts can be passed to the existing live handle's `wait_painted`.
+`Update(chart, lineStyle=...)` returns an edited retained chart. `Update(live, ...)` uses existing sparse native transport. Presentation updates preserve scientific datasets and unaffected components. R sends are asynchronous; `State(live)` reports native completion. Python receipts can be passed to the existing live handle's `wait_painted`.
 
 `Output`, `Render`, `Live` and `State` provide the R Shiny host interface. Python `Live(chart)` serves the current retained chart or composition. Supplied-state `World`, `Play`, `Pause`, `Step`, `Rewind`, `Seek` and `Snapshot` reuse the existing lifecycle. Host-specific indexing and asynchronous boundaries are documented in the installed help; no atomic browser-camera capture is promised.
 
 ## Themes and persistence
 
-`Theme(name, extends=..., LineStyle=..., TitleStyle=...)` creates an immutable portable value through the existing theme registry. Pass it as `theme=`. `Save` and `Open` preserve editable chart/composition archives or portable theme values. R editable chart archives use `.rds`; HTML is a separate exported snapshot. `Export` writes interactive HTML with existing local assets. `DataOnlyOption` retains the callback-free supplied-interval/diagnostic representation.
+`Theme(name, extends=..., lineStyle=..., title=...)` creates an immutable portable value through the existing theme registry. Pass it as `theme=`. `Save` and `Open` preserve editable chart/composition archives or portable theme values. R editable chart archives use `.rds`; HTML is a separate exported snapshot. `Export` writes interactive HTML with existing local assets. `DataOnlyOption` retains the callback-free supplied-interval/diagnostic representation.
 
 ## Native callbacks and security
 
@@ -66,8 +66,8 @@ r=setup_r+'''base <- Theme("nocturne")
 research <- Theme(
   "research",
   extends = base,
-  LineStyle = LineStyle(width = 4),
-  TitleStyle = TitleStyle(fontSize = 22)
+  lineStyle = lineStyle(width = 4),
+  title = title(fontSize = 22)
 )
 chart <- Lines(
   data,
@@ -84,8 +84,8 @@ py=setup_py+'''base = pe.Theme("nocturne")
 research = pe.Theme(
     "research",
     extends=base,
-    LineStyle=pe.LineStyle(width=4),
-    TitleStyle=pe.TitleStyle(fontSize=22),
+    lineStyle=pe.lineStyle(width=4),
+    title=pe.title(fontSize=22),
 )
 chart = pe.Lines(
     data,
@@ -108,7 +108,7 @@ for name in names:
  path=f'man/figures/readme-m6/theme-{name}.png'
  assert (root/path).is_file(),path
  text+=f'| `{name}` | ![{name}]({path}) |\n'
-(root/'THEMES.md').write_text(text,encoding='utf-8',newline='\n')
+(root/'docs/THEME-NATIVE-REFERENCE.md').write_text(text,encoding='utf-8',newline='\n')
 (root/'inst/examples/plotengine/theme.R').write_text(r,encoding='utf-8',newline='\n')
 (root/'inst/examples/plotengine/theme.py').write_text(py,encoding='utf-8',newline='\n')
 print('Synchronized API reference and 32 preserved theme references; generated two standalone typed-theme programs')

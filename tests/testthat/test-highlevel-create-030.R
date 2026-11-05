@@ -51,7 +51,7 @@ test_that("whole axis containers and complete domains validate before extraction
   dt<-data.table::data.table(x=c("A","B"),a=c(1,2),b=c(3,4))
   meta<-list(units=lapply(c("a","b"),function(n)list(ref=vi_ref(n),unit="count")))
   make<-PlotEngine:::.vi_create_chart
-  for(bad in list(matrix(c(0L,1L),1,2),structure(c(0L,1L),class="index_class"),c(a=0L,b=1L)))
+  for(bad in list(base::matrix(c(0L,1L),1,2),structure(c(0L,1L),class="index_class"),c(a=0L,b=1L)))
     expect_error(make(dt,"x",c("a","b"),y_axis=bad,metadata=meta),class="vi_parameter_error")
   for(bad in list(c(0,1.5),c(0,Inf),c(0,-1),c(0,2)))
     expect_error(make(dt,"x",c("a","b"),y_axis=bad,metadata=meta))

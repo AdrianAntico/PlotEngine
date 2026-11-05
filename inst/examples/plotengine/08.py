@@ -23,9 +23,8 @@ with pe.Live(chart) as live:
     live.wait_ready(timeout=120)
     receipt = pe.Update(
         live,
-        SeriesStyle=pe.SeriesStyle(
-            series="Forecast",
-            LineStyle=pe.LineStyle(width=5),
+        series=pe.series(target="Forecast",
+            lineStyle=pe.lineStyle(width=5),
         ),
     )
     live.wait_painted(receipt)

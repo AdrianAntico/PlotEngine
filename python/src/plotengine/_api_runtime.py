@@ -37,6 +37,8 @@ def _layer(family,values):
             if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
             option[rec['components'][k]]=None if v is None else v.native()
         else:option[k]=_native(v)
+    bad=[k for k,v in option.items() if not _supports_native_property(rec['native'],k,v)]
+    if bad:raise ValueError(family+' properties not applicable: '+','.join(bad))
     return _Layer(family,y,axis,identity,name,option)
 
 def _series(option):
@@ -51,10 +53,10 @@ def _patch(option,values,components):
     values=_present(values);root={};common={};axes=[];targeted=[]
     for k,v in values.items():
         if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects'):continue
-        if k=='AxisStyle':
-            if v is None:raise ValueError('Clear an axis property using AxisStyle(axis=...,index=...,name=None), not an unspecified axis')
-            axes.extend(_items(v,'AxisStyle'));continue
-        if k=='SeriesStyle':targeted.extend(_items(v,'SeriesStyle'));continue
+        if k=='axis':
+            if v is None:raise ValueError('Clear an axis property using axis(axis=...,index=...,name=None), not an unspecified axis')
+            axes.extend(_items(v,'axis'));continue
+        if k=='series':targeted.extend(_items(v,'series'));continue
         if k in SCHEMA['public_api']['root_components']:
             native=SCHEMA['public_api']['root_components'][k];spec=SCHEMA['nodes']['EChartsOption']['keys'][native]
             aliases={name for name,path in SCHEMA['public_api']['root_components'].items() if path==native}
@@ -62,17 +64,21 @@ def _patch(option,values,components):
             if v is None:root[native]=None;continue
             if isinstance(v,Configuration):
                 if v._name not in aliases:raise TypeError(k+' requires a typed native '+native+' component')
-                root[native]=[v.native()] if set(spec.get('value_domains',{}))=={'array'} else v.native()
+                actual=v.native()
+                actual=[actual] if set(spec.get('value_domains',{}))=={'array'} else actual
+                if spec.get('accepted_shapes') and not _shape_matches(actual,spec['accepted_shapes']):raise ValueError(k+' properties not applicable to native '+native)
+                root[native]=actual
             elif isinstance(v,(list,tuple)) and (spec.get('array') or spec.get('component_array')):
                 if not all(isinstance(c,Configuration) and c._name in aliases for c in v):raise TypeError(k+' requires an ordered collection of '+k+'(...)')
                 root[native]=[c.native() for c in v]
+                if spec.get('accepted_shapes') and not _shape_matches(root[native],spec['accepted_shapes']):raise ValueError(k+' collection properties not applicable to native '+native)
             else:raise TypeError(k+' requires '+k+'(...)'+(' or an ordered typed collection' if spec.get('array') else ''))
             continue
         if k in components:
             if v is not None and (not isinstance(v,Configuration) or v._name!=k):raise TypeError(k+' requires '+k+'(...)')
             common[components[k]]=None if v is None else v.native()
         elif k in SCHEMA['nodes']['EChartsOption']['keys']:
-            root[k]=_native(_configuration('EChartsStyle',{k:v})[k])
+            root[k]=_native(_configuration('option',{k:v})[k])
         else:common[k]=_native(v)
     applicable=values.get('_applicable_types') or [s.get('type') for s in _series(option)]
     allowed_common=set().union(*(set(SCHEMA['nodes'].get(SCHEMA['series_types'].get(t),{}).get('keys',{})) for t in applicable))
@@ -86,27 +92,27 @@ def _patch(option,values,components):
         selected={k:v for k,v in common.items() if k in allowed and _supports_native_property(s.get('type'),k,v)}
         if selected:entries[i]=dict(id=s['id'],**selected) if s.get('id') else selected
     for config in targeted:
-        if config._name!='SeriesStyle':raise TypeError('SeriesStyle requires SeriesStyle(...)')
-        name=config._values['series'];series=_series(option)
+        if config._name!='series':raise TypeError('series requires series(...)')
+        name=config._values.get('target');series=_series(option)
         hits=[i for i,s in enumerate(series) if s.get('id')==name]
         if not hits:hits=[i for i,s in enumerate(series) if s.get('name')==name]
-        if len(hits)!=1:raise ValueError('SeriesStyle target is absent or ambiguous; use an exact stable id')
+        if len(hits)!=1:raise ValueError('series target is absent or ambiguous; use an exact stable id')
         i=hits[0];native=SCHEMA['series_types'].get(series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
         patch=config.native();bad=set(patch)-set(allowed)
-        if bad:raise ValueError('SeriesStyle properties not applicable to '+str(series[i].get('type'))+': '+','.join(sorted(bad)))
+        if bad:raise ValueError('series properties not applicable to '+str(series[i].get('type'))+': '+','.join(sorted(bad)))
         incompatible=[k for k,v in patch.items() if not _supports_native_property(series[i].get('type'),k,v)]
-        if incompatible:raise ValueError('SeriesStyle nested properties not applicable to '+str(series[i].get('type'))+': '+','.join(incompatible))
+        if incompatible:raise ValueError('series nested properties not applicable to '+str(series[i].get('type'))+': '+','.join(incompatible))
         entries[i]=merge(entries.get(i,dict(id=series[i]['id']) if series[i].get('id') else {}),patch)
     if entries:
         # Address by stable id. No data/encode arrays are copied into a presentation patch.
         root['series']=[entries.get(i,{}) for i in range(max(entries)+1)]
     for config in axes:
-        if config._name!='AxisStyle':raise TypeError('AxisStyle requires AxisStyle(...)')
+        if config._name!='axis':raise TypeError('axis requires axis(...)')
         axis=config._values.get('axis','y');index=config._values.get('index',0)
         key={'x':'xAxis','y':'yAxis','radius':'radiusAxis','angle':'angleAxis','single':'singleAxis','parallel':'parallelAxis','x3D':'xAxis3D','y3D':'yAxis3D','z3D':'zAxis3D'}.get(axis)
-        if key is None:raise ValueError('AxisStyle.axis is x, y, radius, angle, single or parallel')
+        if key is None:raise ValueError('axis.axis is x, y, radius, angle, single or parallel')
         original=option.get(key,[]);original=original if isinstance(original,list) else [original]
-        if index>=len(original):raise ValueError('AxisStyle index does not exist in supplied chart')
+        if index>=len(original):raise ValueError('axis index does not exist in supplied chart')
         result=root.setdefault(key,[{} for _ in original]);result[index]=merge(result[index],dict(id=original[index]['id']) if original[index].get('id') else {})
         result[index]=merge(result[index],config.native())
     return root
@@ -255,13 +261,13 @@ def _construct(family,values):
     if len(ids)!=len(set(ids)):raise ValueError('Layer ids must be unique')
     from .group_display import compose_groups
     def build_group(subset,**settings):
-        from .styles import TitleStyle
+        from .styles import title
         child=dict(values,data=subset,group=None,display=None)
         if 'title' in settings:
-            prior=values.get('TitleStyle');fields=dict(prior._values) if isinstance(prior,Configuration) else {}
+            prior=values.get('title');fields=dict(prior._values) if isinstance(prior,Configuration) else {}
             label=settings.pop('title');base=fields.get('text')
             fields['text']=str(base)+' ? '+str(label) if isinstance(base,str) and base else label
-            child['TitleStyle']=TitleStyle(**fields)
+            child['title']=title(**fields)
         child.update(settings)
         return _construct(family,child)
     composed=compose_groups(build_group,data,values.get('group'),values.get('display'),{},series=True,family=family)
@@ -273,7 +279,7 @@ def _construct(family,values):
         native=merge(l.option,{'id':l.id} if l.id is not None else {})
         if multiple:native=merge(native,dict(type={'CandlestickLayer':'candlestick','BoxplotLayer':'boxplot'}[l.family],encode=dict(x=x,y=list(l.y))))
         encoded.append(dict(y=l.y[0] if multiple else l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter','CandlestickLayer':'scatter','BoxplotLayer':'scatter'}[l.family],axis=0,name=l.name or (' / '.join(l.y) if multiple else l.y),native=native))
-    initial=_patch({'series':[]},dict({k:v for k,v in values.items() if k not in ('AxisStyle','SeriesStyle')},_applicable_types=[SCHEMA['public_api']['charts'][family]['native']]+[SCHEMA['public_api']['charts'][l.family]['native'] for l in layers]),SCHEMA['public_api']['charts'][family]['components'])
+    initial=_patch({'series':[]},dict({k:v for k,v in values.items() if k not in ('axis','series')},_applicable_types=[SCHEMA['public_api']['charts'][family]['native']]+[SCHEMA['public_api']['charts'][l.family]['native'] for l in layers]),SCHEMA['public_api']['charts'][family]['components'])
     def validate_branches(parent):
         for branch in _nested_presentations(parent):
             protected=set(SCHEMA['representation_policy']['scientific_series_fields'])|{'id'}
@@ -484,13 +490,13 @@ def _native_chart(values):
     series=[]
     for config in supplied:
         if not isinstance(config,Configuration):raise TypeError('NativeChart.series requires typed series objects, not dictionaries')
-        node=SCHEMA['public_api']['constructors'][config._name]['node'];kinds=[k for k,n in SCHEMA['series_types'].items() if re.sub(r'\$\d+$','',n)==re.sub(r'\$\d+$','',node)]
+        kinds=list(SCHEMA['series_types']) if config._name=='series' else []
         option=config.native()
         if 'type' not in option and len(kinds)==1:option['type']=kinds[0]
         if not kinds or option.get('type') not in kinds:raise ValueError('Use the typed constructor for an installed native series type')
         series.append(option)
     option={'series':series}
-    for config in _items(values['AxisStyle'],'AxisStyle') if values.get('AxisStyle',UNSET) is not UNSET and values['AxisStyle'] is not None else []:
+    for config in _items(values['axis'],'axis') if values.get('axis',UNSET) is not UNSET and values['axis'] is not None else []:
         key={'x':'xAxis','y':'yAxis','radius':'radiusAxis','angle':'angleAxis','single':'singleAxis','parallel':'parallelAxis','x3D':'xAxis3D','y3D':'yAxis3D','z3D':'zAxis3D'}.get(config._values.get('axis','y'))
         if key is None:raise ValueError('Unknown native axis selector')
         index=config._values.get('index',0);items=option.setdefault(key,[])
@@ -498,8 +504,8 @@ def _native_chart(values):
     configs={k:v for k,v in values.items() if k not in ('series','metadata','renderer')}
     components={}
     for rec in SCHEMA['public_api']['charts'].values():components.update(rec['components'])
-    if values.get('DatasetStyle',UNSET) is not UNSET and values['DatasetStyle'] is not None:
-        option['dataset']=values['DatasetStyle'].native();configs.pop('DatasetStyle',None)
+    if values.get('dataset',UNSET) is not UNSET and values['dataset'] is not None:
+        option['dataset']=values['dataset'].native();configs.pop('dataset',None)
     patch=_patch(option,configs,components);option=native_overlay(option,patch,copy_on_write=True)
     design,registry=_theme_design(values.get('theme','nocturne'))
     from .spec import spec,from_spec

@@ -8,15 +8,15 @@ def source():return pl.DataFrame({'x':['A','B'],'a':[1.,2.],'b':[3.,4.]})
 
 
 def test_typed_root_collections_preserve_native_instances_and_tables(tmp_path):
- c=pe.Lines(source(),x='x',y=['a','b'],TitleStyle=[pe.TitleStyle(id='heading',text='Main'),pe.TitleStyle(id='note',text='Supplied observations',top=32)],LegendStyle=[pe.LegendStyle(id='first',data=['a']),pe.LegendStyle(id='second',data=['b'],bottom=8)])
+ c=pe.Lines(source(),x='x',y=['a','b'],title=[pe.title(id='heading',text='Main'),pe.title(id='note',text='Supplied observations',top=32)],legend=[pe.legend(id='first',data=['a']),pe.legend(id='second',data=['b'],bottom=8)])
  o=pe.PlotOption(c)
  assert [t['id'] for t in o['title']]==['heading','note']
  assert [l['id'] for l in o['legend']]==['first','second']
- changed=pe.Update(c,TitleStyle=[pe.TitleStyle(id='note',text='Revised note')])
+ changed=pe.Update(c,title=[pe.title(id='note',text='Revised note')])
  assert pe.PlotOption(changed)['title'][0]==o['title'][0]
  assert pe.PlotOption(changed)['title'][1]['text']=='Revised note'
  assert pe.PlotOption(changed)['dataset']==o['dataset']
- added=pe.Update(changed,TitleStyle=[pe.TitleStyle(id='third',text='Extra note')])
+ added=pe.Update(changed,title=[pe.title(id='third',text='Extra note')])
  assert [t['id'] for t in pe.PlotOption(added)['title']]==['heading','note','third']
  assert pe.PlotOption(added)['title'][:2]==pe.PlotOption(changed)['title']
  pe.Save(changed,tmp_path/'multiple.json')
@@ -26,8 +26,8 @@ def test_typed_root_collections_preserve_native_instances_and_tables(tmp_path):
 def test_native_hierarchy_stays_canonical_when_constructor_names_collide(tmp_path):
  assert 'baseOption' in inspect.signature(pe.Lines).parameters
  assert 'options' in inspect.signature(pe.Lines).parameters
- assert 'EChartsStyle' not in inspect.signature(pe.Lines).parameters
- c=pe.Lines(source(),x='x',y='a',baseOption=pe.EChartsStyle(animation=False),options=[pe.EChartsStyle(title=pe.TitleStyle(text='First state'))],MediaUnitStyle=pe.MediaUnitStyle(query=pe.MediaQueryStyle(maxWidth=420),option=pe.EChartsStyle(title=pe.TitleStyle(text='Narrow heading'))))
+ assert 'option' not in inspect.signature(pe.Lines).parameters
+ c=pe.Lines(source(),x='x',y='a',baseOption=pe.baseOption(animation=False),options=[pe.options(title=pe.title(text='First state'))],media=pe.media(query=pe.query(maxWidth=420),option=pe.option(title=pe.title(text='Narrow heading'))))
  o=pe.PlotOption(c)
  assert o['baseOption']['animation'] is False
  assert o['options'][0]['title']['text']=='First state'
@@ -38,9 +38,9 @@ def test_native_hierarchy_stays_canonical_when_constructor_names_collide(tmp_pat
 
 
 def test_nested_native_configuration_remains_typed_and_scientifically_bounded():
- with pytest.raises(TypeError,match='typed nested'):
+ with pytest.raises(TypeError,match='requires baseOption|typed nested'):
   pe.Lines(source(),x='x',y='a',baseOption={'title':{'text':'Opaque'}})
- with pytest.raises(TypeError,match='TextStyle'):
-  pe.Lines(source(),x='x',y='a',TextStyle=[pe.TextStyle(fontSize=18)])
+ with pytest.raises(TypeError,match='textStyle'):
+  pe.Lines(source(),x='x',y='a',textStyle=[pe.textStyle(fontSize=18)])
  with pytest.raises(Exception,match='mapping/data changed'):
-  pe.Lines(source(),x='x',y='a',options=[pe.EChartsStyle(series=[pe.LineSeriesStyle(data=[99.,100.])])])
+  pe.Lines(source(),x='x',y='a',options=[pe.options(series=[pe.series(type='line', data=[99.,100.])])])

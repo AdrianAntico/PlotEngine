@@ -13,7 +13,7 @@ chart <- Areas(
   x = "Month",
   y = c("Observed", "Comparison"),
   theme = "nocturne",
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Supplied series"
   )
 )

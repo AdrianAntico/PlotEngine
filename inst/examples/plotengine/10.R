@@ -20,7 +20,7 @@ Save(chart, archive)
 reopened <- Open(archive)
 reopened <- Update(
   reopened,
-  LineStyle = LineStyle(width = 5)
+  lineStyle = lineStyle(width = 5)
 )
 export_directory <- tempfile("plotengine-export-")
 Export(reopened, export_directory)

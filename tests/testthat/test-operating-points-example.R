@@ -1,5 +1,5 @@
 test_that("operating-point example retains supplied metrics and counts", {
- source(system.file("examples","operating-points","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","operating-points","workflow.R",package="PlotEngine"),local=TRUE)
  f<-operating_fixture()
  a<-vi_frame_data(f$frames,vi_frame_index(f$frames,data.table::data.table(model="Model A",threshold=.45)))
  b<-vi_frame_data(f$frames,vi_frame_index(f$frames,data.table::data.table(model="Model B",threshold=.5)))

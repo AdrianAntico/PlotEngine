@@ -6,7 +6,7 @@ import pytest
 def test_targeted_ink_survives_generated_phone_branch_and_archive(theme,tmp_path):
     data=pl.DataFrame({"x":["A","B","C"],"value":[-0.,1.0000000000000002,2.5],"comparison":[1.,2.,3.]})
     chart=pe.Lines(data,x="x",y=["value","comparison"])
-    chart=pe.Update(chart,SeriesStyle=pe.SeriesStyle(series="comparison",LineStyle=pe.LineStyle(width=5)))
+    chart=pe.Update(chart,series=pe.series(target="comparison",lineStyle=pe.lineStyle(width=5)))
     pe.Save(chart,tmp_path/"before-theme.json")
     assert pe.PlotOption(pe.Open(tmp_path/"before-theme.json"))==pe.PlotOption(chart)
     chart=pe.Update(chart,theme=theme)
@@ -24,5 +24,5 @@ def test_targeted_ink_survives_generated_phone_branch_and_archive(theme,tmp_path
 def test_authored_native_media_remains_authoritative():
     data=pl.DataFrame({"x":["A","B"],"value":[1.,2.],"comparison":[2.,3.]})
     chart=pe.Lines(data,x="x",y=["value","comparison"])
-    chart=pe.Update(chart,SeriesStyle=pe.SeriesStyle(series="comparison",LineStyle=pe.LineStyle(width=5)),MediaUnitStyle=[pe.MediaUnitStyle(query=pe.MediaQueryStyle(maxWidth=420),option=pe.EChartsStyle(series=[pe.LineSeriesStyle(id="vi:0:1:comparison",lineStyle=pe.LineStyle(width=9))]))])
+    chart=pe.Update(chart,series=pe.series(target="comparison",lineStyle=pe.lineStyle(width=5)),media=[pe.media(query=pe.query(maxWidth=420),option=pe.option(series=[pe.series(type='line', id="vi:0:1:comparison",lineStyle=pe.lineStyle(width=9))]))])
     assert pe.PlotOption(chart)["media"][0]["option"]["series"][0]["lineStyle"]["width"]==9

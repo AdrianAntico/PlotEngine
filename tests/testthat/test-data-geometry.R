@@ -2,7 +2,7 @@ box_fixture <- function() data.table::data.table(group=c('a|b','a','missing'),
   site=c('c','b|c',NA_character_),lower_whisker=c(1,10,NA_real_),
   q1=c(2,11,NA_real_),median=c(3,12,NA_real_),q3=c(4,13,NA_real_),upper_whisker=c(5,14,NA_real_))
 geometry_error <- function(expr,code) {
-  e<-tryCatch(force(expr),vi_data_error=identity)
+  e<-tryCatch(base::force(expr),vi_data_error=identity)
   expect_s3_class(e,'vi_data_error');expect_identical(e$code,code)
 }
 test_that('box geometry maps supplied outliers by typed tuples and preserves order', {

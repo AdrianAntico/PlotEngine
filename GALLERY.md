@@ -50,11 +50,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Counter takings',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -83,11 +83,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Counter takings",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -136,13 +136,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Heights',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,
@@ -174,13 +174,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Heights",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,
@@ -238,11 +238,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Counter takings',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -271,11 +271,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Counter takings",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -334,11 +334,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Summaries',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -374,11 +374,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Summaries",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -426,11 +426,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='January',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -458,11 +458,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "January",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -515,11 +515,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Sessions',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -549,11 +549,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Sessions",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -602,11 +602,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Route mass',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -639,11 +639,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Route mass",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -694,11 +694,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Residuals',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -726,11 +726,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Residuals",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -779,11 +779,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Curve',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -812,11 +812,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Curve",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -871,12 +871,12 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Supplied effects',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    AxisStyle=pe.AxisStyle(
+    tooltip=pe.tooltip(confine=True),
+    axis=pe.axis(
         axis='x',
         index=0,
         min=-1,
@@ -914,12 +914,12 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Supplied effects",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  AxisStyle = AxisStyle(
+  tooltip = tooltip(confine = TRUE),
+  axis = axis(
     axis = 'x',
     index = 0,
     min = -1,
@@ -973,11 +973,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Visits to commits',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
     top=118,
     bottom=28,
 )
@@ -1007,11 +1007,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Visits to commits",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
+  tooltip = tooltip(confine = TRUE),
   top = 118,
   bottom = 28
 )
@@ -1063,11 +1063,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Roaster',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1097,11 +1097,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Roaster",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1154,11 +1154,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Grid',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1188,11 +1188,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Grid",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1241,11 +1241,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Counts',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1275,11 +1275,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Counts",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1331,11 +1331,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Counter takings',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1364,11 +1364,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Counter takings",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1417,11 +1417,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Cafe routes',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1454,11 +1454,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Cafe routes",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1512,11 +1512,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Service measures',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1547,11 +1547,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Service measures",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1602,13 +1602,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Paths',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,
@@ -1648,13 +1648,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Paths",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,
@@ -1708,11 +1708,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Counter mix',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1740,11 +1740,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Counter mix",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1796,11 +1796,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Tickets and plan',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -1829,11 +1829,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Tickets and plan",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -1886,13 +1886,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Points',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,
@@ -1928,13 +1928,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Points",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,
@@ -1989,11 +1989,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Profiles',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2025,11 +2025,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Profiles",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2078,11 +2078,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Crate flow',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2112,11 +2112,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Crate flow",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2166,11 +2166,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Scene',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2204,11 +2204,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Scene",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2261,11 +2261,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Rings',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
     center=['50%', '60%'],
     radius=['12%', '64%'],
 )
@@ -2297,11 +2297,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Rings",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
+  tooltip = tooltip(confine = TRUE),
   center = c('50%', '60%'),
   radius = c('12%', '64%')
 )
@@ -2356,13 +2356,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Brew temperature',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,
@@ -2398,13 +2398,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Brew temperature",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,
@@ -2463,8 +2463,8 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(fontSize=24),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    title=pe.title(fontSize=24),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2494,8 +2494,8 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(fontSize = 24),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  title = title(fontSize = 24),
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2544,11 +2544,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Cup compositions',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2579,11 +2579,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Cup compositions",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2633,11 +2633,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='States',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2673,11 +2673,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "States",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2732,11 +2732,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Cafe roles',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2768,11 +2768,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Cafe roles",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2825,11 +2825,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Shelf area',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2859,11 +2859,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Shelf area",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -2913,11 +2913,11 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Vectors',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )
 ```
 
@@ -2949,11 +2949,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Vectors",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE)
+  tooltip = tooltip(confine = TRUE)
 )
 ```
 
@@ -3005,13 +3005,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Vectors',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,
@@ -3053,13 +3053,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Vectors",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,

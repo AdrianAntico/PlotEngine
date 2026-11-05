@@ -162,6 +162,8 @@
   key<-rec$components[[k]];if(is.null(key))key<-k
   option[key]<-list(.pe_native(values[[k]]))
  }
+ bad<-names(option)[!vapply(names(option),function(k).pe_supports_native_property(rec$native,k,option[[k]]),logical(1))]
+ if(length(bad))stop(family,' properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
  structure(list(family=family,y=y,axis=as.integer(axis),id=values$id,name=values$name,option=option),class='pe_layer')
 }
 .pe_supports_native_property <- function(type,key,value) {
@@ -173,11 +175,11 @@
  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
  for(k in setdiff(provided,c('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','replacement','replaceMerge','.pe_applicable_types','session','columns','widths','breakpoints','min_column','row_height','aspects'))) {
   v<-values[[k]]
-  if(k%in%c('AxisStyle','SeriesStyle')) {
+  if(k%in%c('axis','series')) {
    if(is.null(v))stop(k,' needs a typed target; clear an explicit leaf instead',call.=FALSE)
    items<-if(inherits(v,'pe_configuration'))list(v) else v
    if(!is.list(items)||!all(vapply(items,inherits,logical(1),'pe_configuration')))stop(k,' needs typed configuration objects',call.=FALSE)
-   if(k=='AxisStyle')axes<-c(axes,items) else targeted<-c(targeted,items)
+   if(k=='axis')axes<-c(axes,items) else targeted<-c(targeted,items)
   } else if(k%in%names(.pe_authority()$public_api$root_components)) {
    native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
    roots<-.pe_authority()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
@@ -186,18 +188,21 @@
     if(!attr(v,'pe_constructor')%in%aliases)stop(k,' requires a typed native ',native,' component',call.=FALSE)
     value<-.pe_native(v)
     if(identical(names(spec$value_domains),'array'))value<-list(value)
+    if(length(spec$accepted_shapes)&&!.pe_shape_matches(value,spec$accepted_shapes))stop(k,' properties not applicable to native ',native,call.=FALSE)
     root[native]<-list(value)
    } else {
     multiple<-isTRUE(spec$array)||isTRUE(spec$component_array)
     if(!multiple||!is.list(v)||!all(vapply(v,function(c)inherits(c,'pe_configuration')&&attr(c,'pe_constructor')%in%aliases,logical(1))))stop(k,' requires ',k,'(...) or a supported ordered typed collection',call.=FALSE)
-    root[native]<-list(unname(lapply(v,.pe_native)))
+    value<-unname(lapply(v,.pe_native))
+    if(length(spec$accepted_shapes)&&!.pe_shape_matches(value,spec$accepted_shapes))stop(k,' collection properties not applicable to native ',native,call.=FALSE)
+    root[native]<-list(value)
    }
   } else if(k%in%names(components)) {
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(k,' requires ',k,'(...)',call.=FALSE)
    common[components[[k]]]<-list(.pe_native(v))
   }
   else if(k%in%names(.pe_authority()$nodes$EChartsOption$keys)) {
-   validated<-.pe_configuration('EChartsStyle',stats::setNames(list(v),k))
+   validated<-.pe_configuration('option',stats::setNames(list(v),k))
    root[k]<-list(.pe_native(validated[[k]]))
   }
   else common[k]<-list(.pe_native(v))
@@ -218,14 +223,14 @@
   if(length(patch)){entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE}
  }
  for(config in targeted) {
-  if(!identical(attr(config,'pe_constructor'),'SeriesStyle'))stop('Use SeriesStyle(...)',call.=FALSE)
-  target<-config$series;hits<-which(vapply(ss,function(x)identical(x$id,target),logical(1)))
+  if(!identical(attr(config,'pe_constructor'),'series'))stop('Use series(...)',call.=FALSE)
+  target<-config$target;hits<-which(vapply(ss,function(x)identical(x$id,target),logical(1)))
   if(!length(hits))hits<-which(vapply(ss,function(x)identical(x$name,target),logical(1)))
-  if(length(hits)!=1L)stop('SeriesStyle target is absent or ambiguous; use an exact id',call.=FALSE)
+  if(length(hits)!=1L)stop('series target is absent or ambiguous; use an exact id',call.=FALSE)
   i<-hits[[1L]];patch<-.pe_native(config);n<-.pe_authority()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.pe_authority()$nodes[[n]]$keys))
-  if(length(bad))stop('SeriesStyle properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
+  if(length(bad))stop('series properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
   incompatible<-names(patch)[!vapply(names(patch),function(key).pe_supports_native_property(ss[[i]]$type,key,patch[[key]]),logical(1))]
-  if(length(incompatible))stop('SeriesStyle nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
+  if(length(incompatible))stop('series nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
   entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE
  }
  if(any(changed)) {
@@ -234,12 +239,12 @@
   root$series<-entries
  }
  for(config in axes) {
-  if(!identical(attr(config,'pe_constructor'),'AxisStyle'))stop('Use AxisStyle(...)',call.=FALSE)
+  if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use axis(...)',call.=FALSE)
   axis<-config$axis;if(is.null(axis))axis<-'y';index<-config$index;if(is.null(index))index<-0L
   key<-switch(axis,x='xAxis',y='yAxis',radius='radiusAxis',angle='angleAxis',single='singleAxis',parallel='parallelAxis',x3D='xAxis3D',y3D='yAxis3D',z3D='zAxis3D',NULL)
   if(is.null(key))stop('Unknown axis target',call.=FALSE)
   original<-.vi_config_components(option[[key]]);i<-as.integer(index)+1L
-  if(i>length(original))stop('AxisStyle index does not exist',call.=FALSE)
+  if(i>length(original))stop('axis index does not exist',call.=FALSE)
   if(is.null(root[[key]]))root[[key]]<-lapply(original,function(a)list(type=a$type))
   if(!is.null(original[[i]]$id))root[[key]][[i]]$id<-original[[i]]$id
   root[[key]][[i]]<-.vi_object_merge(root[[key]][[i]],.pe_native(config))
@@ -253,12 +258,12 @@
     inherits(values$data,"vi_prepared_data")||!is.null(values$group)||
     !is.null(values$display)||length(values$layers)||!is.null(values$keys))return(NULL)
  intent<-values[setdiff(names(values),"data")]
- if(!is.null(intent$TitleStyle)) {
-  if(!inherits(intent$TitleStyle,"pe_configuration"))return(NULL)
-  text<-intent$TitleStyle$text
+ if(!is.null(intent$title)) {
+  if(!inherits(intent$title,"pe_configuration"))return(NULL)
+  text<-intent$title$text
   if(!is.null(text)&&(!is.character(text)||length(text)!=1L||is.na(text)||inherits(text,"JS_EVAL")))return(NULL)
-  intent$TitleStyle<-unclass(intent$TitleStyle)
-  intent$TitleStyle$text<-NULL
+  intent$title<-unclass(intent$title)
+  intent$title$text<-NULL
  }
  list(plotengine_construction=family,intent=intent)
 }
@@ -277,8 +282,8 @@
  if(!is.null(option$dataset)||!length(series)||
     !all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))return(NULL)
  candidate<-.vi_resolution_store(candidate,option=option)
- if(inherits(values$TitleStyle,"pe_configuration")&&"text"%in%names(values$TitleStyle)) {
-  patch<-.pe_native(values$TitleStyle)["text"]
+ if(inherits(values$title,"pe_configuration")&&"text"%in%names(values$title)) {
+  patch<-.pe_native(values$title)["text"]
   candidate<-.pe_retained_patch(candidate,list(title=patch),constructing=TRUE)
  }
  .vi_design_cache_put(key,candidate)
@@ -308,9 +313,9 @@
   builder<-.pe_family_engines[[family]]
   attr(builder,'plotengine_group_builder')<-function(subset,label) {
    child<-values;child$data<-subset;child$group<-NULL;child$display<-NULL
-   fields<-if(inherits(values$TitleStyle,'pe_configuration'))unclass(values$TitleStyle) else list()
+   fields<-if(inherits(values$title,'pe_configuration'))unclass(values$title) else list()
    base<-fields$text;fields$text<-if(is.character(base)&&length(base)==1L&&nzchar(base))paste(base,label,sep=' ? ') else label
-   child$TitleStyle<-do.call(TitleStyle,fields)
+   child$title<-do.call(title,fields)
    .pe_construct(family,child)
   }
   return(do.call(builder,args))
@@ -389,7 +394,7 @@
   }
   # ECharts OptionManager ignores empty media/timeline-option collections.
   # Keep an explicit full replacement distinct from a lightweight style patch.
-  for(key in c('MediaUnitStyle','options'))if(key%in%names(values)&&!identical(values[[key]],.pe_missing)&&!length(values[[key]]))
+  for(key in c('media','options'))if(key%in%names(values)&&!identical(values[[key]],.pe_missing)&&!length(values[[key]]))
    stop('UPDATE_OPTION_COLLECTION: clearing native collections requires explicit Update(replacement=...)',call.=FALSE)
   transform<-function(node) {
    edited<-.pe_update(node,values)
@@ -499,7 +504,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  if(length(remap))for(k in intersect(names(args),names(remap)))names(args)[names(args)==k]<-remap[[k]]
  accepted<-names(formals(engine))
  # These GL engines use width for a line stroke. The public width is the host
- # dimension; .vi_public_finish applies it below. Typed LineStyle owns ink.
+ # dimension; .vi_public_finish applies it below. Typed lineStyle owns ink.
  host_fields<-c('group','display','theme','width','height')
  if(family%in%c('Path3D','Vectors3D'))host_fields<-setdiff(host_fields,'width')
  for(k in intersect(host_fields,accepted))if(!is.null(values[[k]]))args[k]<-list(values[[k]])
@@ -603,15 +608,15 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  authority<-.pe_authority()
  ss<-lapply(supplied,function(config) {
   node<-authority$public_api$constructors[[attr(config,'pe_constructor')]]$node
-  kinds<-names(Filter(function(x)identical(sub('\\$[0-9]+$','',x),sub('\\$[0-9]+$','',node)),authority$series_types))
+  kinds<-if(identical(attr(config,'pe_constructor'),'series'))names(authority$series_types) else character()
   option<-.pe_native(config)
   if(is.null(option$type)&&length(kinds)==1L)option$type<-kinds[[1L]]
   if(is.null(option$type)||!option$type%in%kinds)stop('Use a typed constructor for an installed native series',call.=FALSE)
   option
  })
  option<-list(series=ss)
- if(!is.null(values$AxisStyle)) {
-  axes<-if(inherits(values$AxisStyle,'pe_configuration'))list(values$AxisStyle) else values$AxisStyle
+ if(!is.null(values$axis)) {
+  axes<-if(inherits(values$axis,'pe_configuration'))list(values$axis) else values$axis
   for(axis in axes) {
    key<-switch(if(is.null(axis$axis))'y' else axis$axis,x='xAxis',y='yAxis',radius='radiusAxis',angle='angleAxis',single='singleAxis',parallel='parallelAxis',x3D='xAxis3D',y3D='yAxis3D',z3D='zAxis3D',NULL)
    if(is.null(key))stop('Unknown native axis selector',call.=FALSE)
@@ -620,9 +625,9 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
    while(length(option[[key]])<i)option[[key]][[length(option[[key]])+1L]]<-list(type='value')
   }
  }
- configs<-values[setdiff(names(values),c('series','metadata','renderer','DatasetStyle'))]
+ configs<-values[setdiff(names(values),c('series','metadata','renderer','dataset'))]
  components<-list();for(rec in authority$public_api$charts)components<-modifyList(components,rec$components)
- if(!is.null(values$DatasetStyle))option$dataset<-.pe_native(values$DatasetStyle)
+ if(!is.null(values$dataset))option$dataset<-.pe_native(values$dataset)
  option<-.vi_presentation_merge(option,.pe_patch(option,configs,components))
  chart<-vi_chart(option,metadata=values$metadata)
  chart$display<-list(width=values$width,height=values$height,renderer=values$renderer)
@@ -636,7 +641,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  # every observation/identity/coordinate after removing only native row styles;
  # keep the ordinary guard unchanged for all other update paths.
  authority<-.pe_authority()$public_api$constructors
- style_keys<-list(itemStyle=names(authority$ItemStyle$properties),lineStyle=names(authority$LineStyle$properties))
+ style_keys<-list(itemStyle=names(authority$itemStyle$properties),lineStyle=names(authority$lineStyle$properties))
  scientific_rows<-function(option) {
   ss<-.vi_config_components(option$series)
   for(i in seq_along(ss))if(is.list(ss[[i]]$data)&&!is.data.frame(ss[[i]]$data))

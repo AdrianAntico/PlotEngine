@@ -14,7 +14,7 @@ vi_parallel <- function(data,variables,id=NULL,group=NULL,title=NULL,
   for(n in variables) {
     v<-d[[n]]
     if(anyNA(v)) .vi_data_stop("PARALLEL_MISSING",n,"native parallel lines bridge missing axes; select complete coordinates upstream or use another supplied view")
-    if(is.factor(v)||is.character(v))categories[[n]]<-if(is.factor(v))levels(v) else unique(v)
+    if(is.factor(v)||is.character(v))categories[[n]]<-if(is.factor(v))base::levels(v) else unique(v)
     else if(!.vi_plain_numeric(v)||any(!is.finite(v))) .vi_data_stop("GEOMETRY_TYPE",n,"requires finite numeric or categorical parameter storage")
   }
   if(length(variables)<2L).vi_data_stop("ENSEMBLE_DIMENSIONS","variables","select at least two supplied variables")

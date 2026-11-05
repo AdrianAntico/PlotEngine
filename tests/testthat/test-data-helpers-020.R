@@ -16,10 +16,10 @@ test_that("named grouped descriptive statistics obey frozen missingness referenc
 })
 test_that("category order never turns unknown labels into missing values", {
  d<-data.table::data.table(c=c("B","A",NA,"B"));before<-data.table::copy(d)
- z<-vi_order_categories(d,"c",c("A","B","unused"));expect_identical(as.character(z$c),d$c);expect_identical(levels(z$c),c("A","B","unused"));expect_true(is.ordered(z$c));expect_identical(d,before)
+ z<-vi_order_categories(d,"c",c("A","B","unused"));expect_identical(as.character(z$c),d$c);expect_identical(base::levels(z$c),c("A","B","unused"));expect_true(is.ordered(z$c));expect_identical(d,before)
  expect_error(vi_order_categories(d,"c","A"),class="vi_data_error")
- expect_identical(levels(vi_order_categories(d,"c",c("A","unused"),"append")$c),c("A","unused","B"))
- expect_identical(levels(vi_order_categories(d,"c")$c),c("B","A"))
+ expect_identical(base::levels(vi_order_categories(d,"c",c("A","unused"),"append")$c),c("A","unused","B"))
+ expect_identical(base::levels(vi_order_categories(d,"c")$c),c("B","A"))
  expect_error(vi_order_categories(d,"c",c("A","A")),class="vi_data_error")
  p<-vi_prepare_data(d,list(source=list(id="owner"),limitations="supplied"));z<-vi_order_categories(p,"c");expect_identical(z$metadata$source,p$metadata$source);expect_identical(z$metadata$limitations,"supplied");expect_identical(p$data$c,d$c)
 })

@@ -13,10 +13,9 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  LineStyle = LineStyle(width = 3),
-  SeriesStyle = SeriesStyle(
-    series = "Forecast",
-    LineStyle = LineStyle(
+  lineStyle = lineStyle(width = 3),
+  series = series(target= "Forecast",
+    lineStyle = lineStyle(
       width = 5,
       type = "dashed"
     )

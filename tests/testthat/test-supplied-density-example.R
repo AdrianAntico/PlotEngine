@@ -1,5 +1,5 @@
 test_that("supplied density example preserves literal ordinates and scenario meaning", {
- source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"),local=TRUE)
  ref <- density_chart("reference"); alt <- density_chart("alternative")
  expect_s3_class(ref,"vi_visualization")
  expect_identical(ref$prepared$data$density,c(0,.05,.25,.4,.25,.05,0,0,0,.1,.3,.4,.2,0,0,.25,.2,.1,.2,.25,0))
@@ -13,7 +13,7 @@ test_that("supplied density example preserves literal ordinates and scenario mea
 
 
 test_that("density board keeps exact panels, explicit bounds and source rows", {
- source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"),local=TRUE)
+ base::source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"),local=TRUE)
  b<-density_board(NULL)
  expect_s3_class(b,"vi_board")
  charts<-lapply(b$panels,`[[`,"chart")

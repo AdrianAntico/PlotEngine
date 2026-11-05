@@ -165,7 +165,7 @@ vi_series_style <- function(color=NULL,width=NULL,dash=NULL,symbol=NULL,
   on.exit({
     if (had) .vi_trust_state$bound <- old else if (exists("bound", envir = .vi_trust_state, inherits = FALSE)) rm("bound", envir = .vi_trust_state)
   }, add = TRUE)
-  force(expr)
+  base::force(expr)
 }
 
 #' Reusable ordinary chart configuration

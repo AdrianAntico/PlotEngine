@@ -18,7 +18,7 @@ line <- Lines(
   y="value",
   keys="id",
   selection_group="atlas",
-  ToolboxStyle=ToolboxStyle(show=FALSE)
+  toolbox=toolbox(show=FALSE)
 )
 bars <- Bars(
   first,
@@ -26,7 +26,7 @@ bars <- Bars(
   y="comparison",
   keys="id",
   selection_group="atlas",
-  ToolboxStyle=ToolboxStyle(show=FALSE)
+  toolbox=toolbox(show=FALSE)
 )
 chart <- World(
   data,

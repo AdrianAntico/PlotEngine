@@ -37,7 +37,7 @@ test_that("registries represent wholly empty dated frames without fabricated obs
 
 test_that("frame registry safeguards are structural and explicit", {
   d <- data.frame(t=1,id="a")
-  code <- function(expr)tryCatch(force(expr),vi_data_error=function(e)e$code)
+  code <- function(expr)tryCatch(base::force(expr),vi_data_error=function(e)e$code)
   expect_identical(code(vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=c(1,1)))),"DUPLICATE_FRAME_KEY")
   expect_identical(code(vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=2))),"UNKNOWN_FRAME_KEY")
   expect_identical(code(vi_prepare_frames(d,"t","id",frame_registry=data.frame(t=1L))),"FRAME_KEY_TYPE")

@@ -16,66 +16,59 @@
   `theme`="nocturne",
   `width`="100\%",
   `height`=460,
-  `AriaStyle`=.pe_missing,
-  `AxisPointerStyle`=.pe_missing,
-  `BrushStyle`=.pe_missing,
-  `CalendarStyle`=.pe_missing,
-  `DataZoomStyle`=.pe_missing,
-  `GeoStyle`=.pe_missing,
-  `Geo3DStyle`=.pe_missing,
-  `GlobeStyle`=.pe_missing,
-  `GraphicComponentLooseStyle`=.pe_missing,
-  `GridStyle`=.pe_missing,
-  `Grid3DStyle`=.pe_missing,
-  `LegendStyle`=.pe_missing,
-  `Mapbox3DStyle`=.pe_missing,
-  `Maptalks3DStyle`=.pe_missing,
-  `MatrixStyle`=.pe_missing,
-  `MediaUnitStyle`=.pe_missing,
-  `ParallelCoordinateSystemStyle`=.pe_missing,
-  `PolarStyle`=.pe_missing,
-  `RadarStyle`=.pe_missing,
-  `AnimationVariant1Style`=.pe_missing,
-  `TextStyle`=.pe_missing,
-  `ThumbnailStyle`=.pe_missing,
-  `TimelineStyle`=.pe_missing,
-  `TitleStyle`=.pe_missing,
-  `ToolboxStyle`=.pe_missing,
-  `TooltipStyle`=.pe_missing,
-  `VisualMapComponentStyle`=.pe_missing,
-  `XAxis3DStyle`=.pe_missing,
-  `YAxis3DStyle`=.pe_missing,
-  `ZAxis3DStyle`=.pe_missing,
-  `SliderDataZoomStyle`=.pe_missing,
-  `InsideDataZoomStyle`=.pe_missing,
-  `LegendOptionStyle`=.pe_missing,
-  `ScrollableLegendStyle`=.pe_missing,
-  `TextCommonStyle`=.pe_missing,
-  `ContinuousVisualMapStyle`=.pe_missing,
-  `PiecewiseVisualMapStyle`=.pe_missing,
-  `CustomSeriesOptionEmphasisStyle`=.pe_missing,
-  `ItemStyle`=.pe_missing,
-  `LabelStyle`=.pe_missing,
-  `LabelLineStyle`=.pe_missing,
-  `MarkAreaStyle`=.pe_missing,
-  `MarkLineStyle`=.pe_missing,
-  `MarkPointStyle`=.pe_missing,
-  `CustomSeriesVariant1SelectStyle`=.pe_missing,
-  `SeriesTooltipStyle`=.pe_missing,
-  `UniversalTransitionStyle`=.pe_missing,
-  `GraphSeriesOptionBlurStyle`=.pe_missing,
-  `GraphCategoryItemStyle`=.pe_missing,
-  `GraphSeriesOptionCircularStyle`=.pe_missing,
-  `SeriesLineLabelStyle`=.pe_missing,
-  `GraphEdgeItemStyle`=.pe_missing,
-  `GraphSeriesOptionEmphasisStyle`=.pe_missing,
-  `GraphSeriesOptionForceStyle`=.pe_missing,
-  `SeriesLabelStyle`=.pe_missing,
-  `LineStyle`=.pe_missing,
-  `RoamOptionMixinScaleLimitStyle`=.pe_missing,
-  `GraphSeriesOptionSelectStyle`=.pe_missing,
-  `AxisStyle`=.pe_missing,
-  `SeriesStyle`=.pe_missing,
+  `aria`=.pe_missing,
+  `axisPointer`=.pe_missing,
+  `baseOption`=.pe_missing,
+  `brush`=.pe_missing,
+  `calendar`=.pe_missing,
+  `dataZoom`=.pe_missing,
+  `geo`=.pe_missing,
+  `geo3D`=.pe_missing,
+  `globe`=.pe_missing,
+  `graphic`=.pe_missing,
+  `grid`=.pe_missing,
+  `grid3D`=.pe_missing,
+  `legend`=.pe_missing,
+  `mapbox3D`=.pe_missing,
+  `maptalks3D`=.pe_missing,
+  `matrix`=.pe_missing,
+  `media`=.pe_missing,
+  `options`=.pe_missing,
+  `parallel`=.pe_missing,
+  `polar`=.pe_missing,
+  `radar`=.pe_missing,
+  `stateAnimation`=.pe_missing,
+  `textStyle`=.pe_missing,
+  `thumbnail`=.pe_missing,
+  `timeline`=.pe_missing,
+  `title`=.pe_missing,
+  `toolbox`=.pe_missing,
+  `tooltip`=.pe_missing,
+  `visualMap`=.pe_missing,
+  `xAxis3D`=.pe_missing,
+  `yAxis3D`=.pe_missing,
+  `zAxis3D`=.pe_missing,
+  `colorLayer`=.pe_missing,
+  `emphasis`=.pe_missing,
+  `itemStyle`=.pe_missing,
+  `label`=.pe_missing,
+  `labelLine`=.pe_missing,
+  `markArea`=.pe_missing,
+  `markLine`=.pe_missing,
+  `markPoint`=.pe_missing,
+  `select`=.pe_missing,
+  `blur`=.pe_missing,
+  `categories`=.pe_missing,
+  `circular`=.pe_missing,
+  `edgeLabel`=.pe_missing,
+  `edges`=.pe_missing,
+  `force`=.pe_missing,
+  `lineStyle`=.pe_missing,
+  `links`=.pe_missing,
+  `nodes`=.pe_missing,
+  `scaleLimit`=.pe_missing,
+  `axis`=.pe_missing,
+  `series`=.pe_missing,
   `animation`=.pe_missing,
   `animationDelay`=.pe_missing,
   `animationDelayUpdate`=.pe_missing,
@@ -85,13 +78,11 @@
   `animationEasingUpdate`=.pe_missing,
   `animationThreshold`=.pe_missing,
   `blendMode`=.pe_missing,
-  `blur`=.pe_missing,
   `calendarId`=.pe_missing,
   `calendarIndex`=.pe_missing,
   `clip`=.pe_missing,
   `color`=.pe_missing,
   `colorBy`=.pe_missing,
-  `colorLayer`=.pe_missing,
   `coord`=.pe_missing,
   `coordinateSystem`=.pe_missing,
   `coordinateSystemUsage`=.pe_missing,
@@ -119,16 +110,15 @@
   `singleAxisId`=.pe_missing,
   `singleAxisIndex`=.pe_missing,
   `sourceHeader`=.pe_missing,
+  `universalTransition`=.pe_missing,
   `xAxisId`=.pe_missing,
   `yAxisId`=.pe_missing,
   `z`=.pe_missing,
   `zlevel`=.pe_missing,
   `backgroundColor`=.pe_missing,
-  `baseOption`=.pe_missing,
   `darkMode`=.pe_missing,
   `legacyMinMaxDontInverseAxis`=.pe_missing,
   `legacyViewCoordSysCenterBase`=.pe_missing,
-  `options`=.pe_missing,
   `useUTC`=.pe_missing,
   `autoCurveness`=.pe_missing,
   `bottom`=.pe_missing,
@@ -139,7 +129,6 @@
   `focusNodeAdjacency`=.pe_missing,
   `left`=.pe_missing,
   `nodeScaleRatio`=.pe_missing,
-  `nodes`=.pe_missing,
   `preserveAspect`=.pe_missing,
   `preserveAspectAlign`=.pe_missing,
   `preserveAspectVerticalAlign`=.pe_missing,
@@ -168,66 +157,59 @@
 \item{theme}{Built-in theme name or immutable value from Theme.}
 \item{width}{Existing host width, in pixels or a supported CSS measure.}
 \item{height}{Existing host height, in pixels or a supported CSS measure.}
-\item{AriaStyle}{Typed AriaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{AxisPointerStyle}{Typed AxisPointerStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{BrushStyle}{Typed BrushStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{CalendarStyle}{Typed CalendarStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{DataZoomStyle}{Typed DataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GeoStyle}{Typed GeoStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{Geo3DStyle}{Typed Geo3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GlobeStyle}{Typed GlobeStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphicComponentLooseStyle}{Typed GraphicComponentLooseStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GridStyle}{Typed GridStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{Grid3DStyle}{Typed Grid3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LegendStyle}{Typed LegendStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{Mapbox3DStyle}{Typed Mapbox3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{Maptalks3DStyle}{Typed Maptalks3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MatrixStyle}{Typed MatrixStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MediaUnitStyle}{Typed MediaUnitStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ParallelCoordinateSystemStyle}{Typed ParallelCoordinateSystemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{PolarStyle}{Typed PolarStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{RadarStyle}{Typed RadarStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{AnimationVariant1Style}{Typed AnimationVariant1Style configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{TextStyle}{Typed TextStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ThumbnailStyle}{Typed ThumbnailStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{TimelineStyle}{Typed TimelineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{TitleStyle}{Typed TitleStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ToolboxStyle}{Typed ToolboxStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{TooltipStyle}{Typed TooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{VisualMapComponentStyle}{Typed VisualMapComponentStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{XAxis3DStyle}{Typed XAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{YAxis3DStyle}{Typed YAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ZAxis3DStyle}{Typed ZAxis3DStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SliderDataZoomStyle}{Typed SliderDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{InsideDataZoomStyle}{Typed InsideDataZoomStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LegendOptionStyle}{Typed LegendOptionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ScrollableLegendStyle}{Typed ScrollableLegendStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{TextCommonStyle}{Typed TextCommonStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ContinuousVisualMapStyle}{Typed ContinuousVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{PiecewiseVisualMapStyle}{Typed PiecewiseVisualMapStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{CustomSeriesOptionEmphasisStyle}{Typed CustomSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{ItemStyle}{Typed ItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LabelStyle}{Typed LabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LabelLineStyle}{Typed LabelLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkAreaStyle}{Typed MarkAreaStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkLineStyle}{Typed MarkLineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{MarkPointStyle}{Typed MarkPointStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{CustomSeriesVariant1SelectStyle}{Typed CustomSeriesVariant1SelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesTooltipStyle}{Typed SeriesTooltipStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{UniversalTransitionStyle}{Typed UniversalTransitionStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphSeriesOptionBlurStyle}{Typed GraphSeriesOptionBlurStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphCategoryItemStyle}{Typed GraphCategoryItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphSeriesOptionCircularStyle}{Typed GraphSeriesOptionCircularStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesLineLabelStyle}{Typed SeriesLineLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphEdgeItemStyle}{Typed GraphEdgeItemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphSeriesOptionEmphasisStyle}{Typed GraphSeriesOptionEmphasisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphSeriesOptionForceStyle}{Typed GraphSeriesOptionForceStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesLabelStyle}{Typed SeriesLabelStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{LineStyle}{Typed LineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{RoamOptionMixinScaleLimitStyle}{Typed RoamOptionMixinScaleLimitStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{GraphSeriesOptionSelectStyle}{Typed GraphSeriesOptionSelectStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{AxisStyle}{Typed AxisStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{SeriesStyle}{Typed SeriesStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{aria}{Typed aria configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{axisPointer}{Typed axisPointer configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{baseOption}{Typed baseOption configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{brush}{Typed brush configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{calendar}{Typed calendar configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{dataZoom}{Typed dataZoom configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{geo}{Typed geo configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{geo3D}{Typed geo3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{globe}{Typed globe configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{graphic}{Typed graphic configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{grid}{Typed grid configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{grid3D}{Typed grid3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{legend}{Typed legend configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{mapbox3D}{Typed mapbox3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{maptalks3D}{Typed maptalks3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{matrix}{Typed matrix configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{media}{Typed media configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{options}{Typed options configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{parallel}{Typed parallel configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{polar}{Typed polar configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{radar}{Typed radar configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{stateAnimation}{Typed stateAnimation configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{textStyle}{Typed textStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{thumbnail}{Typed thumbnail configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{timeline}{Typed timeline configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{title}{Typed title configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{toolbox}{Typed toolbox configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{tooltip}{Typed tooltip configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{visualMap}{Typed visualMap configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{xAxis3D}{Typed xAxis3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{yAxis3D}{Typed yAxis3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{zAxis3D}{Typed zAxis3D configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{colorLayer}{Typed colorLayer configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{emphasis}{Typed emphasis configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{itemStyle}{Typed itemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{label}{Typed label configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{labelLine}{Typed labelLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markArea}{Typed markArea configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markLine}{Typed markLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{markPoint}{Typed markPoint configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{select}{Typed select configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{blur}{Typed blur configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{categories}{Typed categories configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{circular}{Typed circular configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{edgeLabel}{Typed edgeLabel configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{edges}{Typed edges configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{force}{Typed force configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{lineStyle}{Typed lineStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{links}{Typed links configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{nodes}{Typed nodes configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{scaleLimit}{Typed scaleLimit configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
+\item{axis}{Native zero-based value-axis index for this additional series.}
+\item{series}{Typed series configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelay}{Canonical native animationDelay property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationDelayUpdate}{Canonical native animationDelayUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -237,13 +219,11 @@
 \item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blur}{Canonical native blur property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarId}{Canonical native calendarId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{calendarIndex}{Canonical native calendarIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{color}{Canonical native color property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{color}{Typed color configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
 \item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{colorLayer}{Canonical native colorLayer property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{coord}{Canonical native coord property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{coordinateSystem}{Canonical native coordinateSystem property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{coordinateSystemUsage}{Canonical native coordinateSystemUsage property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -271,16 +251,15 @@
 \item{singleAxisId}{Canonical native singleAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{singleAxisIndex}{Canonical native singleAxisIndex property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{sourceHeader}{Canonical native sourceHeader property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{universalTransition}{Canonical native universalTransition property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{xAxisId}{Canonical native xAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{yAxisId}{Canonical native yAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{z}{Canonical native z property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{zlevel}{Canonical native zlevel property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{backgroundColor}{Canonical native backgroundColor property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{baseOption}{Canonical native baseOption property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{darkMode}{Canonical native darkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legacyMinMaxDontInverseAxis}{Canonical native legacyMinMaxDontInverseAxis property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{legacyViewCoordSysCenterBase}{Canonical native legacyViewCoordSysCenterBase property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{options}{Canonical native options property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{useUTC}{Canonical native useUTC property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{autoCurveness}{Canonical native autoCurveness property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{bottom}{Canonical native bottom property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -291,7 +270,6 @@
 \item{focusNodeAdjacency}{Canonical native focusNodeAdjacency property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{left}{Canonical native left property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{nodeScaleRatio}{Canonical native nodeScaleRatio property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{nodes}{Canonical native nodes property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{preserveAspect}{Canonical native preserveAspect property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{preserveAspectAlign}{Canonical native preserveAspectAlign property; accepted declaration and applicability come from the pinned ECharts authority.}
 \item{preserveAspectVerticalAlign}{Canonical native preserveAspectVerticalAlign property; accepted declaration and applicability come from the pinned ECharts authority.}
@@ -308,4 +286,4 @@
 }
 \value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}
 \details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}
-\seealso{\code{TitleStyle}, \code{LineStyle}, \code{AxisStyle}, \code{SeriesStyle}}
+\seealso{\code{title}, \code{lineStyle}, \code{axis}, \code{series}}

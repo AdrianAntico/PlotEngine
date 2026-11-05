@@ -17,11 +17,11 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Visits to commits",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
+  tooltip = tooltip(confine = TRUE),
   top = 118,
   bottom = 28
 )

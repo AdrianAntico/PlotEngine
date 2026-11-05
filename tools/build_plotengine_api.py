@@ -22,6 +22,7 @@ def union_properties(node_names):
     a=old.get('value_domains',{}).get(kind);b=spec.get('value_domains',{}).get(kind)
     domains[kind]=None if (kind in old.get('value_domains',{}) and a is None) or (kind in spec.get('value_domains',{}) and b is None) else list(dict.fromkeys((a or [])+(b or [])))
    merged['value_domains']=domains
+   merged['native_type']=' | '.join(dict.fromkeys(v for v in (old.get('native_type'),spec.get('native_type')) if v))
    child_nodes=list(dict.fromkeys([v for v in [old.get('node'),spec.get('node')] if v]))
    merged['refs']=list(dict.fromkeys(merged.get('refs',[])+child_nodes))
    if len([n for n in merged['refs'] if nodes.get(n,{}).get('keys')])>1:merged.pop('node',None)
@@ -62,11 +63,19 @@ nodes['PlotEngineSeriesTarget']={'keys':serieskeys,'open':False,'public_projecti
 public['SeriesStyle']['components']={names[r]:k for k,sp in serieskeys.items() for r in sp.get('refs',[]) if r in names and nodes[r].get('keys') and k not in {'data','encode','dimensions'}}
 # Preserve ordinary required names for common components.
 public['SeriesStyle']['components'].update({'LineStyle':'lineStyle','ItemStyle':'itemStyle'})
-s['public_api']={'version':'1.0.0','generated_by':'tools/build_plotengine_api.py','constructors':public,'python_keyword_rule':'canonical name + underscore only for Python keywords','keyword_conflicts':[{'node':n,'property':k,'python':k+'_','r':k} for n,rec in nodes.items() for k in rec.get('keys',{}) if keyword.iskeyword(k)],'title_flattening':flatten,'extensions_pending':['echarts-gl@2.1.0 full accepted-value/path audit'],'type_authority':'echarts@6.1.0/types/dist/shared.d.ts'}
+from plotengine_native_names import project_native_names
+public,names,naming = project_native_names(s, public, union_properties)
+s['public_api']={'version':'1.0.0','generated_by':'tools/build_plotengine_api.py','constructors':public,'naming':naming,'python_keyword_rule':'canonical name + underscore only for Python keywords','keyword_conflicts':[{'node':n,'property':k,'python':k+'_','r':k} for n,rec in nodes.items() for k in rec.get('keys',{}) if keyword.iskeyword(k)],'title_flattening':flatten,'extensions_pending':['echarts-gl@2.1.0 full accepted-value/path audit'],'type_authority':'echarts@6.1.0/types/dist/shared.d.ts'}
 PATH.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n')
 assets=ROOT/'python/src/plotengine/assets';assets.mkdir(parents=True,exist_ok=True);(assets/PATH.name).write_bytes(PATH.read_bytes())
 from plotengine_codegen import python_annotation
-def ann(sp):return python_annotation(sp,nodes,names)
+def ann(sp,key=None):
+ local=dict(names)
+ if key in public:
+  for ref in naming['property_nodes'].get(key,[]):local[ref]=key
+ result=python_annotation(sp,nodes,local)
+ if key in public and naming['property_nodes'].get(key) and key not in result.replace('[',' ').replace(']',' ').replace('|',' ').split():result=key+' | '+result
+ return result
 py=['"""Generated explicit PlotEngine ECharts configuration constructors."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','try:','    from typing import Never','except ImportError:  # Python 3.10: the same uninhabited type.','    from typing import NoReturn as Never','from datetime import date, datetime','from ._configuration import Configuration, NativeValue, UNSET, _configuration','from .core import JS','']
 r=['# Generated from inst/schema/echarts-option-6.1.0.json. Do not hand-edit.']
 exports=[];audit=[]
@@ -77,13 +86,13 @@ for name,rec in public.items():
  external=any(k.startswith('__') and not k.endswith('__') for k in pnames)
  indent='    ' if external else '        '
  if not external:py.append('class '+name+'(Configuration):')
- py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k]) if k in props else (k if k in components else 'str | int | Configuration | Sequence[Configuration] | None'))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
+ py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k],k) if k in props else (k if k in components else 'str | int | Configuration | Sequence[Configuration] | None'))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
  doc=name+' native '+rec['node']+'. Omitted fields inherit the native/theme value; None explicitly clears.\n\n'
  for k,n in zip(keys,pnames):
   spec=props.get(k,{})
   purpose=spec.get('description') or ('Selects the existing '+k+' target.' if k in targets else 'Controls native '+rec['mappings'].get(k,k)+'.')
   accepted=spec.get('native_type') or ', '.join(spec.get('kinds',[])) or ('Typed '+k+' configuration' if k in components else 'See explicit type annotation')
-  doc+='    '+n+': '+' '.join(purpose.split())+' Accepted: '+' '.join(accepted.split())+'.\n'
+  doc+='    '+n+': '+' '.join(purpose.split())+' Accepted: '+' '.join(accepted.split())+'. Native contexts: '+', '.join(spec.get('applicable_native_nodes',rec.get('applicable_native_nodes',[])))+'.\n'
  py.append(indent+repr(doc))
  py.append(indent+'self._initialize('+repr(name)+', {k:v for k,v in locals().items() if k != \"self\"})\n')
  if external:py.append('class '+name+'(Configuration):\n    __init__ = _init_'+name+'\n')
@@ -112,6 +121,7 @@ for name,rec in public.items():
   domains=spec.get('value_domains',{});closed={kind:values for kind,values in domains.items() if values is not None}
   detail=purpose+' Native path: '+rec['mappings'].get(k,rec.get('components',{}).get(k,k))+'. Native declaration: '+accepted+'.'
   if closed:detail+=' Literal alternatives: '+json.dumps(closed,ensure_ascii=False)+'. Other declared type alternatives remain available.'
+  detail+=' Applicable native nodes: '+', '.join(spec.get('applicable_native_nodes',rec.get('applicable_native_nodes',[])))+'.'
   detail+=' Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.'
   rd.append('\\item{'+rd_escape(k)+'}{'+rd_escape(detail)+'}')
  rd+=['}','\\value{An immutable typed PlotEngine configuration value.}','\\seealso{\\code{Update}, \\code{Lines}}']

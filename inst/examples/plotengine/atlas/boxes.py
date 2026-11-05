@@ -26,9 +26,9 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Summaries',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    tooltip=pe.tooltip(confine=True),
 )

@@ -133,7 +133,7 @@ chart <- Lines(
   x = "Month",
   y = c("Revenue", "Volume"),
   y_axis = c(0L, 1L),
-  AxisStyle = AxisStyle(
+  axis = axis(
     axis = "y",
     index = 1L,
     name = "Volume"
@@ -163,7 +163,7 @@ chart = pe.Lines(
     x="Month",
     y=["Revenue", "Volume"],
     y_axis=[0, 1],
-    AxisStyle=pe.AxisStyle(
+    axis=pe.axis(
         axis="y",
         index=1,
         name="Volume",
@@ -196,20 +196,20 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Supplied observations",
     fontSize = 22
   ),
-  LineStyle = LineStyle(
+  lineStyle = lineStyle(
     width = 3,
     type = "solid",
     shadowBlur = 6
   ),
-  LegendStyle = LegendStyle(
+  legend = legend(
     orient = "horizontal",
     itemGap = 28
   ),
-  TooltipStyle = TooltipStyle(
+  tooltip = tooltip(
     trigger = "axis",
     confine = TRUE
   )
@@ -237,20 +237,20 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text="Supplied observations",
         fontSize=22,
     ),
-    LineStyle=pe.LineStyle(
+    lineStyle=pe.lineStyle(
         width=3,
         type="solid",
         shadowBlur=6,
     ),
-    LegendStyle=pe.LegendStyle(
+    legend=pe.legend(
         orient="horizontal",
         itemGap=28,
     ),
-    TooltipStyle=pe.TooltipStyle(
+    tooltip=pe.tooltip(
         trigger="axis",
         confine=True,
     ),
@@ -282,10 +282,9 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  LineStyle = LineStyle(width = 3),
-  SeriesStyle = SeriesStyle(
-    series = "Forecast",
-    LineStyle = LineStyle(
+  lineStyle = lineStyle(width = 3),
+  series = series(target= "Forecast",
+    lineStyle = lineStyle(
       width = 5,
       type = "dashed"
     )
@@ -314,10 +313,9 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    LineStyle=pe.LineStyle(width=3),
-    SeriesStyle=pe.SeriesStyle(
-        series="Forecast",
-        LineStyle=pe.LineStyle(
+    lineStyle=pe.lineStyle(width=3),
+    series=pe.series(target="Forecast",
+        lineStyle=pe.lineStyle(
             width=5,
             type="dashed",
         ),
@@ -355,7 +353,7 @@ chart <- Lines(
       y = "Volume",
       axis = 1L,
       id = "volume",
-      ItemStyle = ItemStyle(opacity = 0.65)
+      itemStyle = itemStyle(opacity = 0.65)
     )
   )
 )
@@ -387,7 +385,7 @@ chart = pe.Lines(
             y="Volume",
             axis=1,
             id="volume",
-            ItemStyle=pe.ItemStyle(opacity=0.65),
+            itemStyle=pe.itemStyle(opacity=0.65),
         ),
     ],
 )
@@ -415,10 +413,10 @@ data <- data.table(
 print(data)
 
 print(names(formals(Lines)))
-print(names(formals(LineStyle)))
-print(names(formals(AxisStyle)))
-print(names(formals(SeriesStyle)))
-# Interactive help: ?LegendStyle
+print(names(formals(lineStyle)))
+print(names(formals(axis)))
+print(names(formals(series)))
+# Interactive help: ?legend
 ```
 
 </details>
@@ -440,10 +438,10 @@ print(data)
 import inspect
 
 print(inspect.signature(pe.Lines))
-print(inspect.signature(pe.LineStyle))
-print(inspect.signature(pe.AxisStyle))
-print(inspect.signature(pe.SeriesStyle))
-# Interactive help: help(pe.LegendStyle)
+print(inspect.signature(pe.lineStyle))
+print(inspect.signature(pe.axis))
+print(inspect.signature(pe.series))
+# Interactive help: help(pe.legend)
 ```
 
 </details>
@@ -485,9 +483,8 @@ server <- function(input, output, session) {
   observeEvent(input$change, {
     Update(
       live,
-      SeriesStyle = SeriesStyle(
-        series = "Forecast",
-        LineStyle = LineStyle(width = 5)
+      series = series(target= "Forecast",
+        lineStyle = lineStyle(width = 5)
       )
     )
   })
@@ -526,9 +523,8 @@ with pe.Live(chart) as live:
     live.wait_ready(timeout=120)
     receipt = pe.Update(
         live,
-        SeriesStyle=pe.SeriesStyle(
-            series="Forecast",
-            LineStyle=pe.LineStyle(width=5),
+        series=pe.series(target="Forecast",
+            lineStyle=pe.lineStyle(width=5),
         ),
     )
     live.wait_painted(receipt)
@@ -575,7 +571,7 @@ board <- Display(
 board <- Update(
   board,
   view = "support",
-  TitleStyle = TitleStyle(text = "Supplied volume")
+  title = title(text = "Supplied volume")
 )
 board
 ```
@@ -617,7 +613,7 @@ board = pe.Display(
 board = pe.Update(
     board,
     view="support",
-    TitleStyle=pe.TitleStyle(text="Supplied volume"),
+    title=pe.title(text="Supplied volume"),
 )
 board
 ```
@@ -653,7 +649,7 @@ Save(chart, archive)
 reopened <- Open(archive)
 reopened <- Update(
   reopened,
-  LineStyle = LineStyle(width = 5)
+  lineStyle = lineStyle(width = 5)
 )
 export_directory <- tempfile("plotengine-export-")
 Export(reopened, export_directory)
@@ -692,7 +688,7 @@ with TemporaryDirectory() as directory:
     reopened = pe.Open(directory / "chart.json")
     reopened = pe.Update(
         reopened,
-        LineStyle=pe.LineStyle(width=5),
+        lineStyle=pe.lineStyle(width=5),
     )
     html = pe.Export(reopened, directory / "html")
     print(html)

@@ -20,7 +20,7 @@ vi_column_info <- function(data) {
       n=length(v), n_missing=sum(is.na(v)),
       n_nan=if (is.numeric(v)||inherits(v,"Date")||inherits(v,"POSIXct")||inherits(v,"difftime")) sum(is.nan(v)) else 0L,
       n_infinite=if (is.numeric(v)||inherits(v,"Date")||inherits(v,"POSIXct")||inherits(v,"difftime")) sum(is.infinite(v)) else 0L,
-      ordered=is.ordered(v), levels=list(if (is.factor(v)) levels(v) else character()))
+      ordered=is.ordered(v), levels=list(if (is.factor(v)) base::levels(v) else character()))
   }))
 }
 vi_order_categories <- function(x, column, levels=NULL, unknown="reject") {

@@ -111,7 +111,7 @@ vi_spec_validate <- function(spec,data=NULL,designs=NULL) {
    }
    invisible(NULL)
   }
-  roles(body(fun))
+  roles(base::body(fun))
   if(length(absent))stop("SPEC_MAPPING: missing required inputs: ",paste(absent,collapse=", "),call.=FALSE)
   if(is.null(spec$data)&&any(c("data","dt")%in%fields))stop("SPEC_DATA: constructor requires an external data reference",call.=FALSE)
   if(!is.null(data)&&!is.null(spec$data)) {

@@ -12,8 +12,8 @@ base <- Theme(
 research <- Theme(
   "research",
   extends=base,
-  LineStyle=LineStyle(width=4),
-  TitleStyle=TitleStyle(
+  lineStyle=lineStyle(width=4),
+  title=title(
     fontSize=24,
     fontFamily="Georgia, serif"
   )
@@ -38,9 +38,8 @@ customized <- Lines(
 )
 customized <- Update(
   customized,
-  SeriesStyle=SeriesStyle(
-    series="Comparison",
-    LineStyle=LineStyle(
+  series=series(target="Comparison",
+    lineStyle=lineStyle(
       type="dashed",
       width=2
     )

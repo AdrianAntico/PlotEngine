@@ -24,7 +24,7 @@ def test_scene_groups_annotations_retain_exact_values_and_lifecycle(tmp_path):
   for j,k in enumerate(('x','y','width','height')):assert struct.pack('>d',actual[i]['value'][j])==struct.pack('>d',nodes[k][i])
  note=series['vi-scene-notes']['data'][0]
  assert struct.pack('>d',note['value'][1])==struct.pack('>d',-0.)
- changed=pe.Update(chart,TitleStyle=pe.TitleStyle(text='Scene updated'))
+ changed=pe.Update(chart,title=pe.title(text='Scene updated'))
  assert pe.PlotOption(changed)['series']==option['series']
  file=tmp_path/'scene.json';pe.Save(changed,file);opened=pe.Open(file)
  assert pe.PlotOption(opened)==pe.PlotOption(changed)

@@ -99,7 +99,7 @@ chart
 ### Three levels, one vocabulary
 
 1. **Create:** `Lines`, `Forest`, `Surface3D` and the other supplied-data constructors.
-2. **Customize:** explicit typed `TitleStyle`, `LineStyle`, `AxisStyle`, `SeriesStyle` and nested native components. Your IDE exposes their signatures.
+2. **Customize:** explicit typed `title`, `lineStyle`, `axis`, `series` and nested native components. Your IDE exposes their signatures.
 3. **Author native detail:** `NativeChart` and typed ECharts configuration for independently configurable series, axes, materials, lights and cameras.
 
 Use `Update` for an existing chart, targeted composition panel or live handle. Explicit caller configuration outranks generated defaults. Native component retirement uses `replaceMerge`; clearing live media/options requires explicit full replacement.

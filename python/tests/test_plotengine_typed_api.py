@@ -5,18 +5,18 @@ import plotengine as pe
 def supplied():return pl.DataFrame({'Month':['Jan','Feb','Mar'],'Revenue':[-0.0,1.0000000000000002,3.0],'Forecast':[1.,2.,4.],'Volume':[5.,6.,7.]})
 
 def test_signatures_and_keywords():
-    for fn in [pe.Lines,pe.LineStyle,pe.AxisStyle,pe.SeriesStyle,pe.BarLayer,pe.Update]:
+    for fn in [pe.Lines,pe.lineStyle,pe.axis,pe.series,pe.BarLayer,pe.Update]:
         s=inspect.signature(fn)
         assert not any(p.kind in (p.VAR_POSITIONAL,p.VAR_KEYWORD) for p in s.parameters.values())
-    assert 'LineStyle' in inspect.signature(pe.Lines).parameters
-    assert 'axisLabel' in inspect.signature(pe.AxisStyle).parameters
-    assert 'global_' in inspect.signature(pe.LinearGradientObjectStyle).parameters
-    assert pe.LinearGradientObjectStyle(global_=True).native()['global'] is True
+    assert 'lineStyle' in inspect.signature(pe.Lines).parameters
+    assert 'axisLabel' in inspect.signature(pe.axis).parameters
+    assert 'global_' in inspect.signature(pe.backgroundColor).parameters
+    assert pe.backgroundColor(global_=True).native()['global'] is True
     assert not any(n.startswith('vi_') for n in pe.__all__)
 
 def test_multi_y_axes_series_layers_and_update(tmp_path):
     d=supplied()
-    c=pe.Lines(d,x='Month',y=['Revenue','Forecast'],y_axis=[0,1],TitleStyle=pe.TitleStyle(text='Revenue Performance',fontSize=22),LineStyle=pe.LineStyle(width=3),AxisStyle=[pe.AxisStyle(axis='y',index=0,name='Revenue'),pe.AxisStyle(axis='y',index=1,name='Rate')],SeriesStyle=pe.SeriesStyle(series='Forecast',LineStyle=pe.LineStyle(width=2,type='dashed')),layers=[pe.BarLayer(y='Volume',axis=1,id='volume',ItemStyle=pe.ItemStyle(opacity=.65))])
+    c=pe.Lines(d,x='Month',y=['Revenue','Forecast'],y_axis=[0,1],title=pe.title(text='Revenue Performance',fontSize=22),lineStyle=pe.lineStyle(width=3),axis=[pe.axis(axis='y',index=0,name='Revenue'),pe.axis(axis='y',index=1,name='Rate')],series=pe.series(target='Forecast',lineStyle=pe.lineStyle(width=2,type='dashed')),layers=[pe.BarLayer(y='Volume',axis=1,id='volume',itemStyle=pe.itemStyle(opacity=.65))])
     o=pe.PlotOption(c)
     assert [x['yAxisIndex'] for x in o['series']]==[0,1,1]
     assert o['title']['textStyle']['fontSize']==22
@@ -26,7 +26,7 @@ def test_multi_y_axes_series_layers_and_update(tmp_path):
     assert o['series'][2]['id']=='volume'
     assert o['yAxis'][1]['name']=='Rate'
     original=[(s['id'],s.get('encode')) for s in o['series']]
-    changed=pe.Update(c,SeriesStyle=pe.SeriesStyle(series='Forecast',LineStyle=pe.LineStyle(width=5)))
+    changed=pe.Update(c,series=pe.series(target='Forecast',lineStyle=pe.lineStyle(width=5)))
     assert pe.PlotOption(changed)['series'][1]['lineStyle']['width']==5
     assert pe.PlotOption(changed)['series'][0]==o['series'][0]
     assert [(s['id'],s.get('encode')) for s in pe.PlotOption(changed)['series']]==original
@@ -37,11 +37,11 @@ def test_multi_y_axes_series_layers_and_update(tmp_path):
 
 def test_invalid_and_omission():
     import pytest
-    with pytest.raises(TypeError):pe.LineStyle(width='wide')
-    with pytest.raises(ValueError):pe.LineStyle(opacity=2)
-    with pytest.raises(TypeError):pe.AxisStyle(axisLabel={'rotate':30})
-    assert pe.LineStyle().native()=={}
-    assert pe.LineStyle(color=None).native()=={'color':None}
+    with pytest.raises(ValueError,match='native accepted values'):pe.lineStyle(width='wide')
+    with pytest.raises(ValueError):pe.lineStyle(opacity=2)
+    with pytest.raises(TypeError):pe.axis(axisLabel={'rotate':30})
+    assert pe.lineStyle().native()=={}
+    assert pe.lineStyle(color=None).native()=={'color':None}
 
 
 def test_nested_native_configuration_and_explicit_callback_security():
@@ -49,21 +49,21 @@ def test_nested_native_configuration_and_explicit_callback_security():
     import polars as pl
     import pytest
     padding=[1,2,3,4]
-    style=pe.TitleStyle(padding=padding)
+    style=pe.title(padding=padding)
     padding[0]=99
     assert style.native()['padding']==[1,2,3,4]
     native=style.native();native['padding'][0]=7
     assert style.native()['padding'][0]==1
-    assert pe.GradientObjectStyle(global_=True).native()['global'] is True
+    assert pe.color(global_=True).native()['global'] is True
     with pytest.raises(Exception,match='CALLBACK'):
         pe.JS('function(p){return p.name;}')
     with pe.Trust(True):
         callback=pe.JS('function(p){return p.name;}')
-        chart=pe.Lines(pl.DataFrame({'x':[1.,2.],'y':[3.,4.]}),x='x',y='y',TooltipStyle=pe.TooltipStyle(formatter=callback))
+        chart=pe.Lines(pl.DataFrame({'x':[1.,2.],'y':[3.,4.]}),x='x',y='y',tooltip=pe.tooltip(formatter=callback))
         assert pe.PlotOption(chart)['tooltip']['formatter'] == callback
     with pytest.raises(Exception,match='CALLBACK'):
         pe.JS('function(p){return p.name;}')
-    scene=pe.Surface3D(pl.DataFrame({'x':[0.,0.,1.,1.],'y':[0.,1.,0.,1.],'z':[1.,2.,3.,4.]}),x='x',y='y',z='z',Grid3DStyle=pe.Grid3DStyle(viewControl=pe.ViewControlStyle(distance=210,alpha=25)))
+    scene=pe.Surface3D(pl.DataFrame({'x':[0.,0.,1.,1.],'y':[0.,1.,0.,1.],'z':[1.,2.,3.,4.]}),x='x',y='y',z='z',grid3D=pe.grid3D(viewControl=pe.viewControl(distance=210,alpha=25)))
     assert pe.PlotOption(scene)['grid3D']['viewControl']['distance']==210
 
 
@@ -72,11 +72,11 @@ def test_public_group_composition_world_and_targeted_updates(tmp_path):
     import polars as pl
     from plotengine.experience import Composition
     d=pl.DataFrame({'x':['Jan','Feb','Jan','Feb'],'y':[1.,2.,3.,4.],'g':['A','A','B','B']})
-    grid=pe.Lines(d,x='x',y='y',group='g',display='grid',LineStyle=pe.LineStyle(width=4))
+    grid=pe.Lines(d,x='x',y='y',group='g',display='grid',lineStyle=pe.lineStyle(width=4))
     assert isinstance(grid,Composition) and len(grid.charts)==2
     assert all(pe.PlotOption(c)['series'][0]['lineStyle']['width']==4 for c in grid.charts)
     nested=pe.Display({'groups':grid,'single':pe.Bars(d.filter(pl.col('g')=='A'),x='x',y='y')})
-    changed=pe.Update(nested,view=('groups',1),TitleStyle=pe.TitleStyle(text='B only'))
+    changed=pe.Update(nested,view=('groups',1),title=pe.title(text='B only'))
     assert changed.charts[1] is nested.charts[1]
     assert changed.charts[0].charts[0] is nested.charts[0].charts[0]
     assert pe.PlotOption(changed.charts[0].charts[1])['title']['text']=='B only'
@@ -86,7 +86,7 @@ def test_public_group_composition_world_and_targeted_updates(tmp_path):
     supplied=pl.DataFrame({'state':[0,0,1,1],'id':['a','b','a','b'],'x':[1.,2.,1.,2.],'y':[-0.,2.,1.0000000000000002,3.]})
     world=pe.World(supplied,[pe.Lines(supplied,x='x',y='y')],time='state',keys='id')
     assert len(world.charts[0]._frames['frames'])==2
-    styled=pe.Update(world,view=0,LineStyle=pe.LineStyle(width=6))
+    styled=pe.Update(world,view=0,lineStyle=pe.lineStyle(width=6))
     assert styled.charts[0]._frames is world.charts[0]._frames
     assert styled.charts[0]._frame_ops
     pe.Save(styled,tmp_path/'world.json')
@@ -98,12 +98,12 @@ def test_native_literal_contracts_and_portable_typed_theme(tmp_path):
     import polars as pl
     import pytest
     with pytest.raises(ValueError,match='accepted values'):
-        pe.LegendStyle(orient='diagonal')
-    assert pe.LegendStyle(orient='vertical').native()['orient']=='vertical'
-    assert pe.AxisStyle(axis='x',position='top').native()['position']=='top'
-    assert pe.AxisStyle(axis='y',position='left').native()['position']=='left'
+        pe.legend(orient='diagonal')
+    assert pe.legend(orient='vertical').native()['orient']=='vertical'
+    assert pe.axis(axis='x',position='top').native()['position']=='top'
+    assert pe.axis(axis='y',position='left').native()['position']=='left'
     base=pe.Theme('nocturne')
-    custom=pe.Theme('custom',extends=base,LineStyle=pe.LineStyle(width=7),TitleStyle=pe.TitleStyle(fontSize=24))
+    custom=pe.Theme('custom',extends=base,lineStyle=pe.lineStyle(width=7),title=pe.title(fontSize=24))
     pe.Save(custom,tmp_path/'custom-theme.json')
     reopened=pe.Open(tmp_path/'custom-theme.json')
     assert reopened.inspect()==custom.inspect()
@@ -128,20 +128,20 @@ def test_typed_presentation_cannot_override_supplied_science_or_identity():
     import pytest
     chart=pe.Lines(pl.DataFrame({'x':[1.,2.],'a':[3.,4.]}),x='x',y='a')
     before=pe.PlotOption(chart)
-    for config in [pe.SeriesStyle(series='a',data=[99.,100.]),pe.SeriesStyle(series='a',id='replacement')]:
+    for config in [pe.series(target='a',data=[99.,100.]),pe.series(target='a',id='replacement')]:
         with pytest.raises(Exception,match='mapping/data changed'):
-            pe.Update(chart,SeriesStyle=config)
+            pe.Update(chart,series=config)
     assert pe.PlotOption(chart)==before
 
 
 def test_native_typed_series_and_explicit_data_update(tmp_path):
-    c=pe.NativeChart(series=[pe.LineSeriesStyle(data=[1.,2.,3.])],AxisStyle=[pe.AxisStyle(axis='x',type='category',data=['A','B','C']),pe.AxisStyle(axis='y',type='value')])
+    c=pe.NativeChart(series=[pe.series(type='line', data=[1.,2.,3.])],axis=[pe.axis(axis='x',type='category',data=['A','B','C']),pe.axis(axis='y',type='value')])
     assert pe.PlotOption(c)['series'][0]['type']=='line'
     assert pe.PlotOption(c)['series'][0]['data']==[1.,2.,3.]
     pe.Save(c,tmp_path/'native.json')
     assert pe.PlotOption(pe.Open(tmp_path/'native.json'))==pe.PlotOption(c)
     a=pe.Lines(pl.DataFrame({'x':[1.,2.],'y':[3.,4.]}),x='x',y='y')
-    b=pe.Update(a,data=pl.DataFrame({'x':[1.,2.],'y':[5.,6.]}),TitleStyle=pe.TitleStyle(text='Replacement'))
+    b=pe.Update(a,data=pl.DataFrame({'x':[1.,2.],'y':[5.,6.]}),title=pe.title(text='Replacement'))
     assert b.data().get_column('y').to_list()==[5.,6.]
     assert a.data().get_column('y').to_list()==[3.,4.]
     assert pe.PlotOption(b)['title']['text']=='Replacement'
@@ -176,7 +176,7 @@ def test_native_stacking_at_construction_and_3d_axis_configuration(tmp_path):
     pe.Save(c,tmp_path/'stack.json')
     assert pe.PlotOption(pe.Open(tmp_path/'stack.json'))==pe.PlotOption(c)
     d=pl.DataFrame({'x':[0.,0.,1.,1.],'y':[0.,1.,0.,1.],'z':[1.,2.,3.,4.]})
-    c=pe.Surface3D(d,x='x',y='y',z='z',AxisStyle=pe.AxisStyle(axis='z3D',name='Supplied height',nameGap=24),Grid3DStyle=pe.Grid3DStyle(viewControl=pe.ViewControlStyle(distance=210)))
+    c=pe.Surface3D(d,x='x',y='y',z='z',axis=pe.axis(axis='z3D',name='Supplied height',nameGap=24),grid3D=pe.grid3D(viewControl=pe.viewControl(distance=210)))
     z=pe.PlotOption(c)['zAxis3D'];z=z[0] if isinstance(z,list) else z
     assert z['name']=='Supplied height' and z['nameGap']==24
     pe.Save(c,tmp_path/'3d.json')
@@ -186,7 +186,7 @@ def test_native_stacking_at_construction_and_3d_axis_configuration(tmp_path):
 def test_multi_axis_identity_survives_same_caption_recompile_and_reopen(tmp_path):
     d=pl.DataFrame({'x':['A','B'],'a':[1.,2.],'b':[3.,4.],'c':[5.,6.]})
     chart=pe.Lines(d,x='x',y=['a','b'],y_axis=[0,1],layers=[pe.BarLayer(y='c',axis=1)])
-    styled=pe.Update(chart,SeriesStyle=pe.SeriesStyle(series='b',LineStyle=pe.LineStyle(width=5)))
+    styled=pe.Update(chart,series=pe.series(target='b',lineStyle=pe.lineStyle(width=5)))
     changed=pe.Update(styled,data=d.with_columns(pl.Series('b',[7.,8.])))
     for current in [chart,styled,changed]:
         axes=pe.PlotOption(current)['yAxis']
@@ -198,9 +198,9 @@ def test_multi_axis_identity_survives_same_caption_recompile_and_reopen(tmp_path
 
 
 def test_update_uses_same_typed_theme_vocabulary_without_data_replacement(tmp_path):
-    a=pe.Lines(supplied(),x='Month',y=['Revenue','Forecast'],LineStyle=pe.LineStyle(width=4))
-    theme=pe.Theme('publication',extends='studio',TitleStyle=pe.TitleStyle(fontSize=23))
-    b=pe.Update(a,theme=theme,SeriesStyle=pe.SeriesStyle(series='Forecast',LineStyle=pe.LineStyle(width=6)))
+    a=pe.Lines(supplied(),x='Month',y=['Revenue','Forecast'],lineStyle=pe.lineStyle(width=4))
+    theme=pe.Theme('publication',extends='studio',title=pe.title(fontSize=23))
+    b=pe.Update(a,theme=theme,series=pe.series(target='Forecast',lineStyle=pe.lineStyle(width=6)))
     assert b.data().equals(a.data())
     assert pe.PlotOption(a)['backgroundColor']!=pe.PlotOption(b)['backgroundColor']
     assert pe.PlotOption(b)['series'][0]['lineStyle']['width']==4
@@ -217,10 +217,10 @@ def test_nested_series_applicability_does_not_silently_ignore_foreign_states():
     import pytest
     c=pe.Lines(supplied(),x='Month',y='Revenue',layers=[pe.BarLayer(y='Volume',id='volume')])
     before=pe.PlotOption(c)
-    state=pe.LineSeriesVariant1EmphasisStyle(lineStyle=pe.LineSeriesVariant1EmphasisLineStyle(width=5))
+    state=pe.emphasis(lineStyle=pe.lineStyle(width=5))
     with pytest.raises(ValueError,match='nested properties not applicable'):
-        pe.Update(c,SeriesStyle=pe.SeriesStyle(series='volume',emphasis=state))
-    updated=pe.Update(c,SeriesStyle=pe.SeriesStyle(series='Revenue',emphasis=state))
+        pe.Update(c,series=pe.series(target='volume',emphasis=state))
+    updated=pe.Update(c,series=pe.series(target='Revenue',emphasis=state))
     after=pe.PlotOption(updated)
     assert after['series'][0]['emphasis']['lineStyle']['width']==5
     assert after['series'][1]==before['series'][1]

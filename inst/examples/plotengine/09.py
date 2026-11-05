@@ -30,6 +30,6 @@ board = pe.Display(
 board = pe.Update(
     board,
     view="support",
-    TitleStyle=pe.TitleStyle(text="Supplied volume"),
+    title=pe.title(text="Supplied volume"),
 )
 board

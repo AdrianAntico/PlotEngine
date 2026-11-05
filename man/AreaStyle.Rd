@@ -1,15 +1,16 @@
-\name{AreaStyle}
-\alias{AreaStyle}
-\title{AreaStyle native ECharts configuration}
-\description{Typed configuration for AreaStyleOption. Omission inherits existing values; explicit NULL clears a value.}
-\usage{AreaStyle(`color` = .pe_missing, `opacity` = .pe_missing, `shadowBlur` = .pe_missing, `shadowColor` = .pe_missing, `shadowOffsetX` = .pe_missing, `shadowOffsetY` = .pe_missing)}
+\name{areaStyle}
+\alias{areaStyle}
+\title{areaStyle native ECharts configuration}
+\description{Typed configuration for PlotEngineField\_areaStyle. Omission inherits existing values; explicit NULL clears a value.}
+\usage{areaStyle(`color` = .pe_missing, `opacity` = .pe_missing, `shadowBlur` = .pe_missing, `shadowColor` = .pe_missing, `shadowOffsetX` = .pe_missing, `shadowOffsetY` = .pe_missing, `origin` = .pe_missing)}
 \arguments{
-\item{color}{Controls the native color setting of AreaStyleOption. Native path: color. Native declaration: ZRColor. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{opacity}{Controls the native opacity setting of AreaStyleOption. Native path: opacity. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{shadowBlur}{Controls the native shadow blur setting of AreaStyleOption. Native path: shadowBlur. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{shadowColor}{Controls the native shadow color setting of AreaStyleOption. Native path: shadowColor. Native declaration: ColorString. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{shadowOffsetX}{Controls the native shadow offset x setting of AreaStyleOption. Native path: shadowOffsetX. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
-\item{shadowOffsetY}{Controls the native shadow offset y setting of AreaStyleOption. Native path: shadowOffsetY. Native declaration: number. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{color}{Controls the native color setting of PlotEngineField_areaStyle. Native path: color. Native declaration: ZRColor | Array | ZRColor | ZRColor | Array | Array | Array. Applicable native nodes: AreaStyleOption, Grid3DOption.splitArea.areaStyle, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle, XAxis3DOption.splitArea.areaStyle, YAxis3DOption.splitArea.areaStyle, ZAxis3DOption.splitArea.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{opacity}{Controls the native opacity setting of PlotEngineField_areaStyle. Native path: opacity. Native declaration: number. Applicable native nodes: AreaStyleOption, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{shadowBlur}{Controls the native shadow blur setting of PlotEngineField_areaStyle. Native path: shadowBlur. Native declaration: number. Applicable native nodes: AreaStyleOption, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{shadowColor}{Controls the native shadow color setting of PlotEngineField_areaStyle. Native path: shadowColor. Native declaration: ColorString. Applicable native nodes: AreaStyleOption, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{shadowOffsetX}{Controls the native shadow offset x setting of PlotEngineField_areaStyle. Native path: shadowOffsetX. Native declaration: number. Applicable native nodes: AreaStyleOption, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{shadowOffsetY}{Controls the native shadow offset y setting of PlotEngineField_areaStyle. Native path: shadowOffsetY. Native declaration: number. Applicable native nodes: AreaStyleOption, LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{origin}{Controls the native origin setting of PlotEngineField_areaStyle. Native path: origin. Native declaration: ('auto') | ('start') | ('end') | (number). Literal alternatives: \{"string": ["auto", "start", "end"]\}. Other declared type alternatives remain available. Applicable native nodes: LineSeriesOption$1.areaStyle, LineSeriesOption.areaStyle. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
 }
 \value{An immutable typed PlotEngine configuration value.}
 \seealso{\code{Update}, \code{Lines}}

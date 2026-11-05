@@ -21,12 +21,12 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Supplied effects",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  AxisStyle = AxisStyle(
+  tooltip = tooltip(confine = TRUE),
+  axis = axis(
     axis = 'x',
     index = 0,
     min = -1,

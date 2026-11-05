@@ -17,7 +17,7 @@ chart <- Ternary(
   id = "id",
   labels = c("Alpha", "Beta", "Gamma"),
   theme = "copper",
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Supplied compositions"
   )
 )

@@ -1,0 +1,20 @@
+\name{icon}
+\alias{icon}
+\title{icon native ECharts configuration}
+\description{Typed configuration for PlotEngineField\_icon. Omission inherits existing values; explicit NULL clears a value.}
+\usage{icon(`clear` = .pe_missing, `keep` = .pe_missing, `lineX` = .pe_missing, `lineY` = .pe_missing, `polygon` = .pe_missing, `rect` = .pe_missing, `back` = .pe_missing, `zoom` = .pe_missing, `bar` = .pe_missing, `line` = .pe_missing, `stack` = .pe_missing)}
+\arguments{
+\item{clear}{Controls the native clear setting of PlotEngineField_icon. Native path: clear. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{keep}{Controls the native keep setting of PlotEngineField_icon. Native path: keep. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{lineX}{Controls the native line x setting of PlotEngineField_icon. Native path: lineX. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{lineY}{Controls the native line y setting of PlotEngineField_icon. Native path: lineY. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{polygon}{Controls the native polygon setting of PlotEngineField_icon. Native path: polygon. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{rect}{Controls the native rect setting of PlotEngineField_icon. Native path: rect. Native declaration: string. Applicable native nodes: ToolboxBrushFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{back}{Controls the native back setting of PlotEngineField_icon. Native path: back. Native declaration: string. Applicable native nodes: ToolboxDataZoomFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{zoom}{Controls the native zoom setting of PlotEngineField_icon. Native path: zoom. Native declaration: string. Applicable native nodes: ToolboxDataZoomFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{bar}{Controls the native bar setting of PlotEngineField_icon. Native path: bar. Native declaration: string. Applicable native nodes: ToolboxMagicTypeFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{line}{Controls the native line setting of PlotEngineField_icon. Native path: line. Native declaration: string. Applicable native nodes: ToolboxMagicTypeFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+\item{stack}{Controls the native stack setting of PlotEngineField_icon. Native path: stack. Native declaration: string. Applicable native nodes: ToolboxMagicTypeFeatureOption.icon. Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.}
+}
+\value{An immutable typed PlotEngine configuration value.}
+\seealso{\code{Update}, \code{Lines}}

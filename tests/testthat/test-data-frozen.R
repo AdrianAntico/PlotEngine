@@ -2,7 +2,7 @@ library(testthat)
 library(data.table)
 library(PlotEngine)
 ref <- vi_ref
-err <- function(expr, code) { e <- tryCatch(force(expr),vi_data_error=function(e)e); expect_s3_class(e,"vi_data_error"); expect_identical(e$code,code) }
+err <- function(expr, code) { e <- tryCatch(base::force(expr),vi_data_error=function(e)e); expect_s3_class(e,"vi_data_error"); expect_identical(e$code,code) }
 test_that("prepared inputs and table-qualified metadata preserve source identity", {
  d <- data.table(id=1:2,x=c(1+2^-52,-0),lo=c(0,-1),hi=c(2,1)); setkey(d,id); alias <- d
  m <- list(roles=list(y=ref("x")),units=lapply(c("x","lo","hi"),function(n)list(ref=ref(n),unit="USD")),source=list(id="S",currentness="stale"),uncertainty=list(list(id="I",target=ref("x"),lower=ref("lo"),upper=ref("hi"),kind="prediction",level=.8)))

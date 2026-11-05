@@ -53,7 +53,7 @@ test_that("public series and frame updates preserve supplied scientific ownershi
  expect_identical(unlist(packet(s)$x$widget$option$dataset$source$a),c(3L,7L))
  expect_identical(f$prepared$data$a,c(2,4,3,7))
  vi_patch(p,list(series=list()),replace_merge="series");expect_identical(packet(s)$x$settings$replaceMerge,list("series"))
- vi_append(p,matrix(c(1,2,3,4),ncol=2,byrow=TRUE));expect_length(packet(s)$x$params$data,2)
+ vi_append(p,base::matrix(c(1,2,3,4),ncol=2,byrow=TRUE));expect_length(packet(s)$x$params$data,2)
 })
 test_that("invalid structure and serialization fail before sending", {
  s<-live_session();p<-vi_proxy("plot",s,vi_bar(data.frame(x=1,a=2),"x","a"))

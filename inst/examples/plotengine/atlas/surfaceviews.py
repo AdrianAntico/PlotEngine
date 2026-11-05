@@ -20,6 +20,6 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(fontSize=24),
-    TooltipStyle=pe.TooltipStyle(confine=True),
+    title=pe.title(fontSize=24),
+    tooltip=pe.tooltip(confine=True),
 )

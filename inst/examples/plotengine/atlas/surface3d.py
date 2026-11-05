@@ -20,13 +20,13 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    TitleStyle=pe.TitleStyle(
+    title=pe.title(
         text='Brew temperature',
         fontSize=24,
     ),
-    TooltipStyle=pe.TooltipStyle(confine=True),
-    Grid3DStyle=pe.Grid3DStyle(
-        viewControl=pe.ViewControlStyle(
+    tooltip=pe.tooltip(confine=True),
+    grid3D=pe.grid3D(
+        viewControl=pe.viewControl(
             alpha=32,
             beta=35,
             distance=260,

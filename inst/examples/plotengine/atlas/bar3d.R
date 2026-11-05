@@ -15,13 +15,13 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  TitleStyle = TitleStyle(
+  title = title(
     text = "Heights",
     fontSize = 24
   ),
-  TooltipStyle = TooltipStyle(confine = TRUE),
-  Grid3DStyle = Grid3DStyle(
-    viewControl = ViewControlStyle(
+  tooltip = tooltip(confine = TRUE),
+  grid3D = grid3D(
+    viewControl = viewControl(
       alpha = 32,
       beta = 35,
       distance = 260,

@@ -123,7 +123,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   x_unit <- .vi_plot_unit(d,s$x)
   x_label <- if (is.null(x_unit)) s$x else paste0(s$x," (",x_unit,")")
   option <- vi_cartesian_option(series, x_axis=vi_axis_spec(s$x_type, name=x_label,
-    data=if(s$x_type=="category"&&is.factor(d$data[[s$x]]))unname(levels(d$data[[s$x]])) else NULL),
+    data=if(s$x_type=="category"&&is.factor(d$data[[s$x]]))unname(base::levels(d$data[[s$x]])) else NULL),
     y_axis=axes, title=s$title, options=s$options)
   # Required provenance/currentness context remains visible, including unknown.
   if (is.null(option$title)) option$title <- list(text="")

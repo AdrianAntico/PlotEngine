@@ -42,7 +42,7 @@ test_that("category order and dates preserve explicit meanings", {
   d<-data.table::data.table(x=c("A","B"),y=c(1,2))
   a<-vi_prepare_plot_data(d,"x","y",category_order=list(x=c("B","A","unused")))
   expect_identical(as.character(a$data$x),d$x)
-  expect_identical(levels(a$data$x),c("B","A","unused"))
+  expect_identical(base::levels(a$data$x),c("B","A","unused"))
   expect_identical(d$x,c("A","B"))
   expect_error(vi_prepare_plot_data(d,"x","y",category_order=list(y=c("1","2"))),class="vi_data_error")
   tm<-data.table::data.table(t=as.POSIXct(c("2024-03-01 00:30:00","2024-03-01 08:30:00"),tz="UTC"),y=c(1,2))

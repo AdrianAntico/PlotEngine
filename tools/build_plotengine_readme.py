@@ -36,60 +36,58 @@ def add(title,r,py,note='',interactive=False):items.append(dict(title=title,r=R+
 add('Create an ordinary chart',rc(),pc(),'Constructors create new charts from supplied observations. No update session is needed.')
 add('Plot multiple Y columns',rc('c("Revenue", "Forecast")'),pc('["Revenue", "Forecast"]'),'Each supplied Y column becomes an independently identifiable series.')
 add('Assign series to different axes',rc('c("Revenue", "Volume")','''  y_axis = c(0L, 1L),
-  AxisStyle = AxisStyle(
+  axis = axis(
     axis = "y",
     index = 1L,
     name = "Volume"
   )'''),pc('["Revenue", "Volume"]','''    y_axis=[0, 1],
-    AxisStyle=pe.AxisStyle(
+    axis=pe.axis(
         axis="y",
         index=1,
         name="Volume",
     ),'''),'Native axis indexes are zero-based in both languages. Supplied frame positions remain one-based.')
-add('Style all applicable series',rc('c("Revenue", "Forecast")','''  TitleStyle = TitleStyle(
+add('Style all applicable series',rc('c("Revenue", "Forecast")','''  title = title(
     text = "Supplied observations",
     fontSize = 22
   ),
-  LineStyle = LineStyle(
+  lineStyle = lineStyle(
     width = 3,
     type = "solid",
     shadowBlur = 6
   ),
-  LegendStyle = LegendStyle(
+  legend = legend(
     orient = "horizontal",
     itemGap = 28
   ),
-  TooltipStyle = TooltipStyle(
+  tooltip = tooltip(
     trigger = "axis",
     confine = TRUE
-  )'''),pc('["Revenue", "Forecast"]','''    TitleStyle=pe.TitleStyle(
+  )'''),pc('["Revenue", "Forecast"]','''    title=pe.title(
         text="Supplied observations",
         fontSize=22,
     ),
-    LineStyle=pe.LineStyle(
+    lineStyle=pe.lineStyle(
         width=3,
         type="solid",
         shadowBlur=6,
     ),
-    LegendStyle=pe.LegendStyle(
+    legend=pe.legend(
         orient="horizontal",
         itemGap=28,
     ),
-    TooltipStyle=pe.TooltipStyle(
+    tooltip=pe.tooltip(
         trigger="axis",
         confine=True,
     ),'''),'Canonical ECharts names remain exact. Only genuine Python keywords receive a trailing underscore: `global_` maps to native `global`. Omission inherits; `NULL`/`None` explicitly clears.')
-add('Style one specific series',rc('c("Revenue", "Forecast")','''  LineStyle = LineStyle(width = 3),
-  SeriesStyle = SeriesStyle(
-    series = "Forecast",
-    LineStyle = LineStyle(
+add('Style one specific series',rc('c("Revenue", "Forecast")','''  lineStyle = lineStyle(width = 3),
+  series = series(target= "Forecast",
+    lineStyle = lineStyle(
       width = 5,
       type = "dashed"
     )
-  )'''),pc('["Revenue", "Forecast"]','''    LineStyle=pe.LineStyle(width=3),
-    SeriesStyle=pe.SeriesStyle(
-        series="Forecast",
-        LineStyle=pe.LineStyle(
+  )'''),pc('["Revenue", "Forecast"]','''    lineStyle=pe.lineStyle(width=3),
+    series=pe.series(target="Forecast",
+        lineStyle=pe.lineStyle(
             width=5,
             type="dashed",
         ),
@@ -99,28 +97,28 @@ add('Add layers of different types',rc('c("Revenue", "Forecast")','''  layers = 
       y = "Volume",
       axis = 1L,
       id = "volume",
-      ItemStyle = ItemStyle(opacity = 0.65)
+      itemStyle = itemStyle(opacity = 0.65)
     )
   )'''),pc('["Revenue", "Forecast"]','''    layers=[
         pe.BarLayer(
             y="Volume",
             axis=1,
             id="volume",
-            ItemStyle=pe.ItemStyle(opacity=0.65),
+            itemStyle=pe.itemStyle(opacity=0.65),
         ),
     ],'''),'Typed layers retain explicit supplied columns, native axes and authored identities. They do not estimate new values.')
 add('Discover available Style parameters','''print(names(formals(Lines)))
-print(names(formals(LineStyle)))
-print(names(formals(AxisStyle)))
-print(names(formals(SeriesStyle)))
-# Interactive help: ?LegendStyle
+print(names(formals(lineStyle)))
+print(names(formals(axis)))
+print(names(formals(series)))
+# Interactive help: ?legend
 ''','''import inspect
 
 print(inspect.signature(pe.Lines))
-print(inspect.signature(pe.LineStyle))
-print(inspect.signature(pe.AxisStyle))
-print(inspect.signature(pe.SeriesStyle))
-# Interactive help: help(pe.LegendStyle)
+print(inspect.signature(pe.lineStyle))
+print(inspect.signature(pe.axis))
+print(inspect.signature(pe.series))
+# Interactive help: help(pe.legend)
 ''','Both levels expose actual callable signatures. Nested constructors provide their own named parameters, type hints and native-value documentation.')
 add('Change configuration in an application with Update',rc('c("Revenue", "Forecast")')+'''library(shiny)
 
@@ -135,9 +133,8 @@ server <- function(input, output, session) {
   observeEvent(input$change, {
     Update(
       live,
-      SeriesStyle = SeriesStyle(
-        series = "Forecast",
-        LineStyle = LineStyle(width = 5)
+      series = series(target= "Forecast",
+        lineStyle = lineStyle(width = 5)
       )
     )
   })
@@ -151,9 +148,8 @@ with pe.Live(chart) as live:
     live.wait_ready(timeout=120)
     receipt = pe.Update(
         live,
-        SeriesStyle=pe.SeriesStyle(
-            series="Forecast",
-            LineStyle=pe.LineStyle(width=5),
+        series=pe.series(target="Forecast",
+            lineStyle=pe.lineStyle(width=5),
         ),
     )
     live.wait_painted(receipt)
@@ -173,7 +169,7 @@ board <- Display(
 board <- Update(
   board,
   view = "support",
-  TitleStyle = TitleStyle(text = "Supplied volume")
+  title = title(text = "Supplied volume")
 )
 board
 ''',pc('["Revenue", "Forecast"]')+'''support = pe.Bars(
@@ -190,7 +186,7 @@ board = pe.Display(
 board = pe.Update(
     board,
     view="support",
-    TitleStyle=pe.TitleStyle(text="Supplied volume"),
+    title=pe.title(text="Supplied volume"),
 )
 board
 ''','For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `display="grid"` partitions a supplied group column.')
@@ -199,7 +195,7 @@ Save(chart, archive)
 reopened <- Open(archive)
 reopened <- Update(
   reopened,
-  LineStyle = LineStyle(width = 5)
+  lineStyle = lineStyle(width = 5)
 )
 export_directory <- tempfile("plotengine-export-")
 Export(reopened, export_directory)
@@ -213,7 +209,7 @@ with TemporaryDirectory() as directory:
     reopened = pe.Open(directory / "chart.json")
     reopened = pe.Update(
         reopened,
-        LineStyle=pe.LineStyle(width=5),
+        lineStyle=pe.lineStyle(width=5),
     )
     html = pe.Export(reopened, directory / "html")
     print(html)
@@ -250,8 +246,8 @@ def gallery_add(slug,title,data,roles,theme='nocturne',extra_r='',extra_py=''):
  r='library(PlotEngine)\nlibrary(data.table)\n\ndata <- data.table(\n'+',\n'.join('  '+k+' = '+literal_r(v) for k,v in data.items())+'\n)\nprint(data)\n\n'
  py='import plotengine as pe\nimport polars as pl\n\ndata = pl.DataFrame({\n'+',\n'.join('    '+repr(k)+': '+repr(v) for k,v in data.items())+'\n})\nprint(data)\n\n'
  family=roles.pop('_family');caption=roles.pop('_caption','Illustrative supplied observations; no analytical result asserted')
- r+='chart <- '+family+'(\n  data,\n'+''.join('  '+k+' = '+literal_r(v)+',\n'for k,v in roles.items())+'  theme = '+literal_r(theme)+',\n  TitleStyle = TitleStyle(\n    text = '+literal_r(title)+'\n  )'+extra_r+'\n)\nchart\n'
- py+='chart = pe.'+family+'(\n    data,\n'+''.join('    '+k+'='+repr(v)+',\n'for k,v in roles.items())+'    theme='+repr(theme)+',\n    TitleStyle=pe.TitleStyle(\n        text='+repr(title)+',\n        subtext='+repr(caption)+',\n    ),'+extra_py+'\n)\nchart\n'
+ r+='chart <- '+family+'(\n  data,\n'+''.join('  '+k+' = '+literal_r(v)+',\n'for k,v in roles.items())+'  theme = '+literal_r(theme)+',\n  title = title(\n    text = '+literal_r(title)+'\n  )'+extra_r+'\n)\nchart\n'
+ py+='chart = pe.'+family+'(\n    data,\n'+''.join('    '+k+'='+repr(v)+',\n'for k,v in roles.items())+'    theme='+repr(theme)+',\n    title=pe.title(\n        text='+repr(title)+',\n        subtext='+repr(caption)+',\n    ),'+extra_py+'\n)\nchart\n'
  gallery.append(dict(slug=slug,title=title,r=r,python=py))
 signal={'Month':['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],'Observed':[24.,32.,29.,45.,48.,58.,54.,72.,68.,83.,91.,104.],'Comparison':[27.,29.,36.,39.,47.,52.,61.,64.,76.,79.,94.,98.]}
 gallery_add('areas','Supplied series',signal,{'_family':'Areas','x':'Month','y':['Observed','Comparison']})
@@ -259,7 +255,7 @@ gallery_add('bars','Compare supplied categories',{'Category':['North','East','We
 gallery_add('heatmap','Read every supplied cell',{'x':['A','B','C','D']*3,'y':['P1']*4+['P2']*4+['P3']*4,'value':[-0.,1.0000000000000002,4.,2.,3.,7.,5.,1.,6.,2.,8.,4.]},{'_family':'Heatmap','x':'x','y':'y','value':'value','domain':[-1.,9.]},theme='aurora')
 gallery_add('forest','Supplied bounds',{'Term':['Input A','Input B','Input C','Input D'],'Estimate':[1.2,.75,1.6,.95],'Lower':[.8,.4,1.1,.65],'Upper':[1.7,1.2,2.,1.3]},{'_family':'Forest','label':'Term','estimate':'Estimate','lower':'Lower','upper':'Upper','reference':1.,'_caption':'Illustrative supplied bounds; no confidence or coverage claim'},theme='editorial')
 gallery_add('ternary','Supplied compositions',{'id':['a','b','c','d','e'],'a':[.2,.4,.6,.15,.25],'b':[.3,.2,.1,.6,.5],'c':[.5,.4,.3,.25,.25]},{'_family':'Ternary','a':'a','b':'b','c':'c','id':'id','labels':['Alpha','Beta','Gamma'],'_caption':'Supplied components; geometry is not stretched to fill the panel'},theme='copper')
-gallery_add('surface3d','Explore a supplied surface',{'x':[0.,1.,2.,3.]*4,'y':[0.]*4+[1.]*4+[2.]*4+[3.]*4,'z':[-0.,1.0000000000000002,2.,1.,1.,3.,4.,2.,2.,4.,6.,3.,1.,2.,3.,2.]},{'_family':'Surface3D','x':'x','y':'y','z':'z','shading':'realistic','_caption':'Sixteen supplied grid values; no fitted model or estimator'},extra_r=',\n  Grid3DStyle = Grid3DStyle(\n    viewControl = ViewControlStyle(\n      alpha = 30,\n      beta = 35,\n      distance = 180,\n      autoRotate = FALSE\n    )\n  ),\n  RealisticMaterialStyle = RealisticMaterialStyle(\n    roughness = 0.45,\n    metalness = 0.15\n  )',extra_py='\n    Grid3DStyle=pe.Grid3DStyle(\n        viewControl=pe.ViewControlStyle(\n            alpha=30,\n            beta=35,\n            distance=180,\n            autoRotate=False,\n        ),\n    ),\n    RealisticMaterialStyle=pe.RealisticMaterialStyle(\n        roughness=0.45,\n        metalness=0.15,\n    ),')
+gallery_add('surface3d','Explore a supplied surface',{'x':[0.,1.,2.,3.]*4,'y':[0.]*4+[1.]*4+[2.]*4+[3.]*4,'z':[-0.,1.0000000000000002,2.,1.,1.,3.,4.,2.,2.,4.,6.,3.,1.,2.,3.,2.]},{'_family':'Surface3D','x':'x','y':'y','z':'z','shading':'realistic','_caption':'Sixteen supplied grid values; no fitted model or estimator'},extra_r=',\n  grid3D = grid3D(\n    viewControl = viewControl(\n      alpha = 30,\n      beta = 35,\n      distance = 180,\n      autoRotate = FALSE\n    )\n  ),\n  realisticMaterial = realisticMaterial(\n    roughness = 0.45,\n    metalness = 0.15\n  )',extra_py='\n    grid3D=pe.grid3D(\n        viewControl=pe.viewControl(\n            alpha=30,\n            beta=35,\n            distance=180,\n            autoRotate=False,\n        ),\n    ),\n    realisticMaterial=pe.realisticMaterial(\n        roughness=0.45,\n        metalness=0.15,\n    ),')
 r=gallery[0]['r'].rsplit('\nchart\n',1)[0]+'''\nsupport <- Bars(\n  data,\n  x = "Month",\n  y = "Observed"\n)\nchart <- Display(\n  list(main = chart, support = support),\n  layout = "main main support",\n  breakpoints = list("700" = c("main", "support")),\n  row_height = 340\n)\nchart\n'''
 py=gallery[0]['python'].rsplit('\nchart\n',1)[0]+'''\nsupport = pe.Bars(\n    data,\n    x="Month",\n    y="Observed",\n)\nchart = pe.Display(\n    {"main": chart, "support": support},\n    layout=["main main support"],\n    breakpoints={700: ["main", "support"]},\n    row_height=340,\n)\nchart\n'''
 gallery.append(dict(slug='composition',title='Asymmetric, responsive composition',r=r,python=py))
