@@ -1,0 +1,7 @@
+async page => {
+await page.setViewportSize({width:1100,height:820});
+await page.goto(URL);await page.waitForFunction(()=>{const e=document.getElementById('a');return window.echarts&&e&&echarts.getInstanceByDom(e)?.getModel()?.getSeries()?.length;},null,{timeout:30000});
+await page.evaluate(()=>{const c=echarts.getInstanceByDom(document.getElementById('a'));window.__bench={engine:c.id,events:[],start:performance.now(),r:null,pong:null};Shiny.addCustomMessageHandler('rapid_done',x=>__bench.r=x);Shiny.addCustomMessageHandler('pong',_message=>__bench.pong=performance.now());c.on('finished',()=>__bench.events.push({ms:performance.now()-__bench.start,title:c.getOption().title[0].text,engine:c.id}));});
+await page.click('#rapid');await page.click('#ping');await page.waitForFunction(()=>__bench.r!==null&&__bench.events.some(x=>x.title==='rev 1200'),null,{timeout:180000});
+await page.evaluate(()=>{const c=echarts.getInstanceByDom(document.getElementById('a'));const d=c.getModel().getSeries()[0].getData();window.__benchmarkResult={...__bench,sameEngine:__bench.engine===c.id,canvas:{width:c.getWidth(),height:c.getHeight()},rows:Array.from({length:d.count()},(_,i)=>d.getRawDataItem(i)),option:c.getOption().title,elapsed_to_final_native_s:__bench.events.findLast(x=>x.title==='rev 1200').ms/1000};});
+}

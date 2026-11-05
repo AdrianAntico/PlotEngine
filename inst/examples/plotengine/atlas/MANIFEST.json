@@ -1,0 +1,332 @@
+[
+  {
+    "family": "Areas",
+    "slug": "areas",
+    "theme": "nocturne",
+    "fixture": "sales",
+    "scope": "An area is a line with a fill. The y values stay the values you supplied.",
+    "python_sha256": "df0fb225fe5186dd4a6f1e6bce5d75ee4d28f0cb373d54a87b86404a15e0edbe",
+    "R_sha256": "c833a0b6c70d929a4bf53b809ed7990a811e0ce2204b34d984fc5f4697f3326b",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Bar3D",
+    "slug": "bar3d",
+    "theme": "studio",
+    "fixture": "bars3d",
+    "scope": "Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.",
+    "python_sha256": "6dc2839398870241260f300119b5694dd665ab33f5ccff5da4930266f0b281c8",
+    "R_sha256": "8c486cc792ba3474a4ebfdbc924ac594cc3e7582f5cea2af275cc234dc0aefc3",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Bars",
+    "slug": "bars",
+    "theme": "editorial",
+    "fixture": "sales",
+    "scope": "Bars keep the supplied category order. Nothing is ranked unless you order the rows.",
+    "python_sha256": "25321515072dfefd53863a60253a747ec1e38d3647a60082358b459b98b4311a",
+    "R_sha256": "76208b325110fef89ff09ca84fadd2b1daba6e752e7a77c29c514b274afc1525",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Boxes",
+    "slug": "boxes",
+    "theme": "aurora",
+    "fixture": "boxes",
+    "scope": "Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.",
+    "python_sha256": "02bdb0a1f075a836bce0efc3b0ed4de64f8a05bbae74f6d9c75d6f34247ac3a8",
+    "R_sha256": "41ef37280e76dcbe61fcb6e3fdc3a39b93277f564228f5fd5d90c6ff7cdd5250",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Calendar",
+    "slug": "calendar",
+    "theme": "copper",
+    "fixture": "calendar_days",
+    "scope": "Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.",
+    "python_sha256": "8ccc7b480286921f0c0aa8bd4c63940c97285660361ed482ce0319c2f98d9104",
+    "R_sha256": "09354d844d714cf2195fbb5a4ee39d48850a39fde5f79873c5b8eb2f996670a0",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Candles",
+    "slug": "candles",
+    "theme": "ink",
+    "fixture": "candles",
+    "scope": "Each category has one open, close, low, and high. The chart does not repair an incomplete session.",
+    "python_sha256": "f8adc23b1c37944b44273ca9a27eb85e2fd2fa437e401cf5c7167ef13b616483",
+    "R_sha256": "3958569b08fb227d2d7dd705a360a1db0c6ee489834e775cb7b42f6ad3cb67b0",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Chord",
+    "slug": "chord",
+    "theme": "nocturne",
+    "fixture": "nodes",
+    "scope": "Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.",
+    "python_sha256": "d0198224e21b90363840e65105595132e7761bb0e4ae8283ee92db174deb9762",
+    "R_sha256": "4993803b13e482e61396a71e27c90e399299d92528cb65b6323179e095294af6",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Diagnostics",
+    "slug": "diagnostics",
+    "theme": "studio",
+    "fixture": "diag",
+    "scope": "Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.",
+    "python_sha256": "d51bd103eed951f99c9fc049ad42803edec593a04f76fbb0d48a58f754eca5c9",
+    "R_sha256": "09196f7f3a4e36dcf27d8d8996de43dd2f1b284633f33eadd4442018c05d6f0e",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Distribution",
+    "slug": "distribution",
+    "theme": "editorial",
+    "fixture": "dens",
+    "scope": "A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display=\"grid\" builds one chart per series.",
+    "python_sha256": "77aa32def9491503a76a24afefe2a8d8311042d9b61e4abeb4607994253074cf",
+    "R_sha256": "4b732b888eb1d751ec4d2bdddbc85a2782928bbfec2bd855dfd7364cc93fbc0c",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Forest",
+    "slug": "forest",
+    "theme": "aurora",
+    "fixture": "forest",
+    "scope": "Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.",
+    "python_sha256": "9138c4d87f47e87c6426004f6c2912ba4274ebc5ba68f356a6033ee59e0b6367",
+    "R_sha256": "b4f90a8d52043683f0c45339d799df70310914bdc4cbfeccc104a358af18ba39",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Funnel",
+    "slug": "funnel",
+    "theme": "copper",
+    "fixture": "funnel_a",
+    "scope": "Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.",
+    "python_sha256": "17a3754d3fa6aaa7509e59260da34ea0eedc93867f0414cb9e15f8ccac681757",
+    "R_sha256": "38ada45b5e30906eb3a3158ad76768645d8b3d489d4a090bd27badb81a43d996",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Gauge",
+    "slug": "gauge",
+    "theme": "ink",
+    "fixture": "gauge",
+    "scope": "One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.",
+    "python_sha256": "d12e78a2192b16a33528d5dbbf0b2091d2a00ee1390308a1b6ea08cdbef59c9e",
+    "R_sha256": "973af40f4ac21c43ad2dc7a2d13e7f97f8a85123c82ab885a43457daa735fa5b",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Heatmap",
+    "slug": "heatmap",
+    "theme": "nocturne",
+    "fixture": "heat",
+    "scope": "Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.",
+    "python_sha256": "413618fc100b071e408fd295408ed50a90aadb50f7433eb4a8d6e28ec8704c85",
+    "R_sha256": "f6b69a0cffcf9447b6d73938b9dd6240d14de04edc7a2b5f9293378eb1f33785",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Histogram",
+    "slug": "histogram",
+    "theme": "studio",
+    "fixture": "hist",
+    "scope": "Bins are the lower, upper, and count you supply. The chart does not bin raw observations.",
+    "python_sha256": "4f36ea0dd84f5e237c9f02dbd564045edd23a1c38404b9d683260157227e5616",
+    "R_sha256": "9fb868bee216a5aaa70fd3916b731b475d2eab24c51dbdb6720c8fb7223b5338",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Lines",
+    "slug": "lines",
+    "theme": "editorial",
+    "fixture": "sales",
+    "scope": "A line keeps every supplied point. A missing y stays missing.",
+    "python_sha256": "496d10503cc665bd383b4b2f5884f3c43e181cc96d2cccfb5c7d941e56d36e37",
+    "R_sha256": "097d75d7dece346abcef5276d830e39c7f364cb807c097450393edee136ed0ed",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Network",
+    "slug": "network",
+    "theme": "aurora",
+    "fixture": "nodes",
+    "scope": "Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.",
+    "python_sha256": "ae25900c7a04f415acae4e8b79bf1c6bc99f9affdd3ed2cf3ba416cf4d318795",
+    "R_sha256": "e0313050869ea6a53cdcc1a966b0e2e2b5653ba9380dd953c8f581d967398e48",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Parallel",
+    "slug": "parallel",
+    "theme": "copper",
+    "fixture": "par",
+    "scope": "Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.",
+    "python_sha256": "73a83af35ca88ef10a5de17444559e3dc59057585d2f118abd2d080deecf7b36",
+    "R_sha256": "3c09943c070dce959fc51c9ae018a45eb2fc2c11cbe4e45804ce0ff97ffcaee6",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Path3D",
+    "slug": "path3d",
+    "theme": "ink",
+    "fixture": "path_course",
+    "scope": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+    "python_sha256": "6ffb5adb1686dfefc1daf7dd2b5665b1a5c0fa580348903b713dcdf252bd93c0",
+    "R_sha256": "371900f77147e221de45ae28b5539db20ffecd54fd5f6a58158e0825f43a3d31",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Pie",
+    "slug": "pie",
+    "theme": "nocturne",
+    "fixture": "pie",
+    "scope": "Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.",
+    "python_sha256": "0e2a53bba97a551c31629939772a8bd388f68a4f37ec19818ad4fe6176373b71",
+    "R_sha256": "5bebf116df6b4e76f6965b23fd4ab9b99abf32830527d83937ffe9ec9e18735e",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Points",
+    "slug": "points",
+    "theme": "studio",
+    "fixture": "orders",
+    "scope": "Points plot supplied coordinates. Color and size are columns, not computed scores.",
+    "python_sha256": "66a3f22c48a45c480122d23e4819208976b30c80ffcaf68c81d6a8abe342197c",
+    "R_sha256": "2fa0c46288ca944b2a41ab18c6e1915ce041a1093a350b0d0ea746761306faac",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Points3D",
+    "slug": "points3d",
+    "theme": "editorial",
+    "fixture": "surf",
+    "scope": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+    "python_sha256": "1f5cc0660e6cc35e354b59b5203c84d95f28dee5ff968cced1515b04b9217676",
+    "R_sha256": "abb07c36546c6751fc75f371e9d01f802e531fb1f34c39257ae6b2fde0fc27f6",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Radar",
+    "slug": "radar",
+    "theme": "aurora",
+    "fixture": "radar",
+    "scope": "One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.",
+    "python_sha256": "b4b8a62db6413024846155dc3385e240073cd6d7a4e7871a2ba1dc1c9f5e33d7",
+    "R_sha256": "cbb547a66d2003749a4e331eb138eb1d489f515f62289cd884da31aeb1c0b890",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Sankey",
+    "slug": "sankey",
+    "theme": "copper",
+    "fixture": "links",
+    "scope": "Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.",
+    "python_sha256": "d721e93abd2117dcbd0bca601956fe7c1d1f4490101f49c0860dd749c0eef29a",
+    "R_sha256": "1420a64f6127477a9103e4691656208a8a3917fa9b53913883ee71572593bcda",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Scene",
+    "slug": "scene",
+    "theme": "ink",
+    "fixture": "nodes",
+    "scope": "A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.",
+    "python_sha256": "86955525332bf4b47c0346a96d2d8aa0b9283f60e9371177efc535ffbb7dc932",
+    "R_sha256": "2234c76ca1ef60f01ad1f8b240f1cb2c43ee2783a2ce2da7a6fe996bfb87770c",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Sunburst",
+    "slug": "sunburst",
+    "theme": "nocturne",
+    "fixture": "tree",
+    "scope": "id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.",
+    "python_sha256": "e90a5caa81bc93491d9e33177a6dd00b75afa4bb27e41bba61b525164dc78cde",
+    "R_sha256": "b89eeb8bcc9f1df517e73f2df73accb89e387477c90e0772ca5437e7468e1eff",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Surface3D",
+    "slug": "surface3d",
+    "theme": "studio",
+    "fixture": "surf",
+    "scope": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+    "python_sha256": "f42865f3cd83af51a5b47e0ef8d1ec1e39c69156c296caebae82d1e0b481ab6a",
+    "R_sha256": "07b479f8285eb56e6735dc65b2a709b732d9e35251dd514bdfb0c215f0693d46",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "SurfaceViews",
+    "slug": "surfaceviews",
+    "theme": "editorial",
+    "fixture": "surf",
+    "scope": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+    "python_sha256": "7228bfcf04ed365b1cb37f9570e31b8e6ef952d55e125150cba3b74d054d275f",
+    "R_sha256": "ce9c96e3d7077e74b2c7001a8acfc58b92e33661bac5c5966760097aea332060",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Ternary",
+    "slug": "ternary",
+    "theme": "aurora",
+    "fixture": "tern",
+    "scope": "a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.",
+    "python_sha256": "994915bc35c6fa08ccd0d145aa3ccfb0491cd9c88df3d3b611827ce14b2914be",
+    "R_sha256": "e632305282e82646f4bff98d851e51e798f2096ea31fedbaa4024bdad060e13a",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Transitions",
+    "slug": "transitions",
+    "theme": "copper",
+    "fixture": "states",
+    "scope": "The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.",
+    "python_sha256": "2ba62de0de993c699f1838079d2ce7eb8c8128049651ce31780a5e550707579c",
+    "R_sha256": "15ddbcf2dc25b7a0946bd0cd63bcc1484e73b15e68c5507d68ba1dc2b2fde3a2",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Tree",
+    "slug": "tree",
+    "theme": "ink",
+    "fixture": "org",
+    "scope": "id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.",
+    "python_sha256": "6e9301196aa4a02a8e045c096eafa89ca1fd67b2d431d8d49e547e3c7c313ded",
+    "R_sha256": "a8b88ad859b348767eeea50d332d2f276699ca73095ab4988c76c54da942c587",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Treemap",
+    "slug": "treemap",
+    "theme": "nocturne",
+    "fixture": "tree",
+    "scope": "id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.",
+    "python_sha256": "888052ba1ac3e4237a63caf4943be7551f78376b670eb9d3345768f8d1666d17",
+    "R_sha256": "9fd58f2f5b5bdda8c61cbaab013a87c1f649abfdf1d3b37aad2006876659ab93",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Vectors",
+    "slug": "vectors",
+    "theme": "studio",
+    "fixture": "plane",
+    "scope": "Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.",
+    "python_sha256": "a136b37e2e4b1185650fa0945245d1272a643817a7b009ce3107fa46ae296177",
+    "R_sha256": "bffac782c2f87d5365fba16f0203556fdadc1754ade17df80910cbba2022948d",
+    "verification": "pending installed execution"
+  },
+  {
+    "family": "Vectors3D",
+    "slug": "vectors3d",
+    "theme": "editorial",
+    "fixture": "vecs",
+    "scope": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+    "python_sha256": "1cef5f6bdb18c624dacf9525d3259e6444f8a454233c27714bf17533ecbb6da3",
+    "R_sha256": "919d698dca9c1c6054bf0d5115b0dd38781ed19e4f66af6f97717c0ea308ab66",
+    "verification": "pending installed execution"
+  }
+]

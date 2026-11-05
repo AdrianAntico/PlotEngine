@@ -270,8 +270,8 @@ for item in gallery:
   parts+=['The same supplied-row inspector remains visible at390px, below the plot.\n','| Python at390px | R at390px |\n|---|---|\n| ![Python mobile supplied rows](man/figures/plotengine/forest-mobile-python.png) | ![R mobile supplied rows](man/figures/plotengine/forest-mobile-r.png) |\n']
  for lang,ext,label in [('r','R','R'),('python','py','Python')]:
   filename='gallery/'+item['slug']+'.'+ext;path=OUT/filename;path.parent.mkdir(exist_ok=True);path.write_text(item[lang],encoding='utf-8',newline='\n')
-  parts+=['<details><summary>'+label+' — self-contained program</summary>\n\n```'+('r' if lang=='r' else 'python')+'\n'+item[lang]+'```\n\n</details>\n']
-  manifest.append(dict(gallery=item['slug'],title=item['title'],language=lang,path=filename,interactive=False,artifact='man/figures/plotengine/'+item['slug']+'-'+('r' if lang=='r' else 'python')+'.png',verification='installed program and native render; source-specific receipt retained separately'))
+  parts+=['<details><summary>'+label+' â€” self-contained program</summary>\n\n```'+('r' if lang=='r' else 'python')+'\n'+item[lang]+'```\n\n</details>\n']
+  manifest.append(dict(gallery=item['slug'],title=item['title'],language=lang,path=filename,interactive=False,artifact='man/figures/plotengine/'+item['slug']+'-'+('r' if lang=='r' else 'python')+'.png',verification='historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json'))
 
 parts.append('''## Themes, scientific worlds and native coverage
 
@@ -285,6 +285,9 @@ The existing statistical, scientific, relationship, geographic and 3D engines re
 
 Run `python tools/build_plotengine_readme.py`. The ten bilingual workflows and fourteen visual programs are in `inst/examples/plotengine`; `MANIFEST.json` distinguishes interactive applications. The fixed ten workflows teach the API; visual programs exercise representative families.
 ''')
-(ROOT/'README.md').write_text('\n'.join(parts),encoding='utf-8',newline='\n')
+guide=['# PlotEngine public API workflows\n','[Visual atlas](../README.md) ? [Families](../GALLERY.md) ? [Themes](../THEMES.md)\n']
+for i,item in enumerate(items,1):
+ guide += ['## '+str(i)+'. '+item['title'],item['note'],'<details open><summary>R</summary>\n\n```r\n'+item['r']+'```\n\n</details>','<details><summary>Python</summary>\n\n```python\n'+item['python']+'```\n\n</details>']
+(ROOT/'docs'/'PUBLIC-API-WORKFLOWS.md').write_text('\n\n'.join(guide)+'\n',encoding='utf-8',newline='\n')
 (OUT/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
 print('Generated ten bilingual workflows and seven bilingual visual examples')

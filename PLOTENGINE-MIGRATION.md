@@ -1,6 +1,6 @@
 # PlotEngine migration - implementation candidate
 
-Current installed results and remaining acceptance gaps are summarized in [PLOTENGINE-CLOSURE.md](PLOTENGINE-CLOSURE.md). Both reported blockers are resolved; the synchronous full-replacement performance workload remains a material gap. Historical checkpoint sections below retain their own source-specific scope.
+Current performance, installed qualification and the visual atlas are summarized in [PLOTENGINE-PERFORMANCE-VISUAL.md](PLOTENGINE-PERFORMANCE-VISUAL.md). The following migration sections are historical, source-specific checkpoints; their old timing and coverage statements are not current results.
 
 The dedicated `codex/public-api-replacement` branch preserves the complete VisualizationIntelligence ancestry through `bb42b5f25b908d25706591798ade181985b570a1`. The predecessor repository and licensing remain unchanged. This is an implementation checkpoint, not the completed API candidate or release qualification.
 

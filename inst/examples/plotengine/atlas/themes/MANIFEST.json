@@ -1,0 +1,162 @@
+[
+  {
+    "theme": "studio",
+    "python_sha256": "f2c699a29fa3e78ce7fa13363bd60ad2b13e3935b313c8f26b18d9979b7f0ca9",
+    "R_sha256": "d7b211f7c854c24c94d0f8ae497dc7fe6d854ad6e03aa099b3e6b38180670d59"
+  },
+  {
+    "theme": "nocturne",
+    "python_sha256": "dc5f1056dd8f4540f142d9ca36271a59fd2ea52ebe8090d26dac58fb07fe9703",
+    "R_sha256": "253de6bbd37816fab160b41a487a0c03c1f26fc7cec7a06f68750157e89c219e"
+  },
+  {
+    "theme": "editorial",
+    "python_sha256": "cb7ffb6037b22cb56abb70fa0427a384442ea69733ae13454eeec33a50df8c80",
+    "R_sha256": "a31d507d0f3e212d26e34811ed7cbcc96001c56cdd015c20a29cb84248fb36b7"
+  },
+  {
+    "theme": "aurora",
+    "python_sha256": "e761ee1ac061944e1e9d571e0e7bf30b3991d1f52a7c69a87c50dc50d225f6ac",
+    "R_sha256": "6e0ca3dd815d144ace10e09a98656de022eccf4c591629d69233774d84b8e79f"
+  },
+  {
+    "theme": "copper",
+    "python_sha256": "4e6e7de7da7dc8e78797510eeaec2631b7cfb14f89faa4f1e2319a20eff907c9",
+    "R_sha256": "4690385a889f541c5892724a4ad4ec376e1d1f3a95d3116108c22e1df5a3628d"
+  },
+  {
+    "theme": "ink",
+    "python_sha256": "367c67f4e78006c2e001bf0ab41e1f17d7cdf2fe1e394b7b629ff0b6fb4ae762",
+    "R_sha256": "78d60eda4cec724d5e01980c8f22bc5aae874efdb8aca77b18e2c95c272e013e"
+  },
+  {
+    "theme": "laboratory",
+    "python_sha256": "68c3e517ceb47dffbb93489cdbad985577b0be2c76ceb20f43fb492a62172557",
+    "R_sha256": "fa4a164e3b3d62d5b6bc1f460265b2aec05a596072579bae45f8082e1f128d67"
+  },
+  {
+    "theme": "fieldnotes",
+    "python_sha256": "3c72e3979643714762e8c41a712a94acc32d4150df9d7b6cd5aef28d01e475f1",
+    "R_sha256": "e98a9f63d486cf9c3f13bd4da8c65223055015dddd09e20d239198ad908c6861"
+  },
+  {
+    "theme": "blueprint",
+    "python_sha256": "45a80a88b353fa9a17a4d148463edcc277677750ee9d4daecc4e0cfc0c866ce1",
+    "R_sha256": "64c22ba10ae3d1c3e520f16f8790acff61b14328d90b0028222c81031f9cc384"
+  },
+  {
+    "theme": "observatory",
+    "python_sha256": "405ebacf2bb0a810f11bd5199e726a9bc8f45053a1c5c0b1297c2eb53c7f6e06",
+    "R_sha256": "4d825b1fc6eceb8f7a293cbc22247b2e0cd37aed1e53854b1e3a7e59aa324c59"
+  },
+  {
+    "theme": "clinical",
+    "python_sha256": "3b1f009878fe16de79af1387fce7b871418925fdcb3ba201e7e837d58652c13b",
+    "R_sha256": "d61cbe69d41786a109929e971027f469dc1f8af263a0e259a11cd567a3971cec"
+  },
+  {
+    "theme": "journal",
+    "python_sha256": "251627c9f13358f92863f62f14e465d5120b20b67306cb2234e4ec3fb7db44f4",
+    "R_sha256": "359f0b50bbbcc72430df70203694f3c771a99c111ecd248142e5507e6acf3b83"
+  },
+  {
+    "theme": "gazette",
+    "python_sha256": "8d445133be6ef5207fe808459ba9f8b45b3e0a8e3597d24f26aca0afb7a34f7b",
+    "R_sha256": "375d5af9952668cc3310f277bc51578359c80598d41f5040039b5a6a42779ab7"
+  },
+  {
+    "theme": "folio",
+    "python_sha256": "9fe7d2c2352a287800b65ca83e32797bbb7518e94a2d8eb8bcc47cf0129a5194",
+    "R_sha256": "1b50ac535abfa704e3c4677ae39da8af9c52b8ece4f96e12e745b2a6adf723ef"
+  },
+  {
+    "theme": "atlas",
+    "python_sha256": "c5d370720c56f0af1bcd9ba7a7730186ac482bfda1cc03570d9d347b4e575684",
+    "R_sha256": "f120ff26e10ed481855dbdf22984a602e8975d7cb1b9033b3e73e1128984166e"
+  },
+  {
+    "theme": "letterpress",
+    "python_sha256": "2c8489b8a96f4f69f343c4f5c57d83eeb979e6499be7a4febaa3a7e12d6f4330",
+    "R_sha256": "7932b61cd293a625f7b4153fcf4bc7b07907d21b4a1ddaf33adc0fd7ecae1e47"
+  },
+  {
+    "theme": "contrast-light",
+    "python_sha256": "ab7c7ca620bc0d4b13446b060959c1a03f6bcfbcfef83cd58feaf1a8e47b96e2",
+    "R_sha256": "8f0d9c70747d58573c65bed4772c2c18b0d618152bba6e1d0bec02af0af5cfef"
+  },
+  {
+    "theme": "contrast-dark",
+    "python_sha256": "50d4e4ed1244bfe5ed9eee20a341a86290fcd9c8b8a7cb45b859cae81bb22427",
+    "R_sha256": "bd8e5b880c953e78bc259b22f1b37868c708c0af46889320350d693f9ffd5e43"
+  },
+  {
+    "theme": "signal",
+    "python_sha256": "904a94918dbad498a007efa9f909460ab369ecc5d39e59416a03248774bb1266",
+    "R_sha256": "d538fda5caba13b18fe33835b6aab758258cf693ec14e512cf289b3de32d35d5"
+  },
+  {
+    "theme": "vellum",
+    "python_sha256": "96dbaadfe5dfa3ad94dcf771745e8f2c868718f511f750949e7ed975bf018167",
+    "R_sha256": "b2b3ee88ecee9836c31ab7581f31951682c3478ef51948bb2da35530acaca396"
+  },
+  {
+    "theme": "swiss",
+    "python_sha256": "b624480f1e3a7895e0457da5d7b3f121697e6e85d62474ec8f10bcaaa5b7f9b2",
+    "R_sha256": "72710e3b6528f07b88c8abf512ff0332905ac1a7c662bf8b3893f2cfb7bec9b3"
+  },
+  {
+    "theme": "graphite",
+    "python_sha256": "31dc248513f64afb4f226e122dcf8998e033819de62b11e3b15221cac61b4d6f",
+    "R_sha256": "abc72a8727dbbce29acc70a19acef1b0654d56240ed88bc881cf9e24f1c6b3f2"
+  },
+  {
+    "theme": "silence",
+    "python_sha256": "234a4400c95d3ccb6c777bd693ca8338616913760b4e33916d655092ed6fd43a",
+    "R_sha256": "8a8a89fea4fa88f556f666105a2e9b4ac7f86c949ff6034d1d481da42e6961df"
+  },
+  {
+    "theme": "porcelain",
+    "python_sha256": "7a9450cf3957f82affe73a35107a867eaa28e33dbf2bc9f486ef5246e888880a",
+    "R_sha256": "13cd492b099cc457d5bf330c55e68bd40bfab1ae64e10a1271a96d64ad0ad8d6"
+  },
+  {
+    "theme": "linen",
+    "python_sha256": "ed73499b154f12def84602899e6923df6a465a81a724e202be08156329804c6f",
+    "R_sha256": "b5d8ff66945350269c31b9be5cd9031d11dc162f301aed98de23bbe4e23fcee4"
+  },
+  {
+    "theme": "arctic",
+    "python_sha256": "5619776b2d005fdbe947123e6eacaeed3216298145ab344def8305d79f18435f",
+    "R_sha256": "df8723098fcdaf0f086ac2b900093de18a016d57246436a9ceb7d6273c3aa229"
+  },
+  {
+    "theme": "slate",
+    "python_sha256": "091578691f3c00d6b8a024e977fc0a2848b6b0b34a01f693ea1a089cd66a0b5f",
+    "R_sha256": "67fc4fcff96c5c9e4e1c40500b003453594e69512cccf537373ee6f86f701b02"
+  },
+  {
+    "theme": "velvet",
+    "python_sha256": "7641abf5758d47458304e91c12cad9222822e1f42069176e681e38e940b9703d",
+    "R_sha256": "bbfeadc17ed7ddc63966ab09ed01016165a3f62b346617bed56d7e22431f9be7"
+  },
+  {
+    "theme": "ember",
+    "python_sha256": "52b3e1096d9cd291fb4ef143999b4bb9db7bc1dfb1c54be16e616e280042b7bf",
+    "R_sha256": "b7eb2baef28c1a715538605bc486d7f723ca1ba4d2382a90291847e614e1aece"
+  },
+  {
+    "theme": "circuit",
+    "python_sha256": "73b3c5812fcd15c1e85668f0aa9a9a32e11a7f2647362f503ae2ac664dc4c377",
+    "R_sha256": "ead7fa69111bd220455d4e7956e17faa2f1d34abde46ad5cbd7170ac478e5fea"
+  },
+  {
+    "theme": "bauhaus",
+    "python_sha256": "b4acc56d37624cad9533bae8ba7f4d626820c8279ba118928678b92d52ac57f5",
+    "R_sha256": "af469b8fb7da1b7818938217a61c8fab1b517a5d0be2d5bb661d24769f4a3d35"
+  },
+  {
+    "theme": "orchid",
+    "python_sha256": "4c2777a572ef3468a43555631b24ee2eebe087a4dc7cbf9bd2b123e35f6e07d6",
+    "R_sha256": "5fc5d295c5e225a7a72be8b6734513e802b0a2896293922e691d174c524613db"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "R_runtime": "f739b48246d4f5d77636d7e1bcff100ac21ff3a2",
+  "full_replacements": 200,
+  "rows_each": 3,
+  "viewport": {
+    "width": 1100,
+    "height": 820
+  },
+  "native_canvas": {
+    "width": 1070,
+    "height": 300
+  },
+  "baseline": {
+    "runtime": "96aa0efca86fc6a39ebcbaf6a616fd27df5dddc3",
+    "native_seconds": 106.88,
+    "R": {
+      "elapsed": 106.3157570362091,
+      "construction": 99.91,
+      "update_dispatch_serialization_transport_queue": 6.390000000000043,
+      "full_replacements": 200,
+      "rows_per_replacement": 3
+    }
+  },
+  "candidate": {
+    "native_seconds": 8.550799999952316,
+    "R": {
+      "elapsed": 7.973046064376831,
+      "construction": 1.740000000000123,
+      "update_dispatch_serialization_transport_queue": 6.209999999999866,
+      "full_replacements": 200,
+      "rows_per_replacement": 3
+    },
+    "same_engine": true,
+    "final_supplied_rows": [
+      [
+        "a",
+        1200
+      ],
+      [
+        "b",
+        1200.5
+      ],
+      [
+        "c",
+        1200.3333333333333
+      ]
+    ]
+  },
+  "ratio": 12.499415259460637,
+  "allocations": {
+    "warmed_constructions": 20,
+    "baseline_R_bytes": 249404088,
+    "candidate_R_bytes": 13931472
+  },
+  "scope": "Single matched workstation pair; native completion coalesces replacements. Queue/transport/native latency is not isolated paint CPU. Gross R heap allocations do not imply browser/native RSS."
+}

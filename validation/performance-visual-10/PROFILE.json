@@ -1,0 +1,418 @@
+{
+  "PERF-FINAL-BASELINE-PROFILE.out": {
+    "interval": 0.02,
+    "sampled_total": [
+      {
+        "function_name": "\"FUN\"",
+        "total.pct": 100,
+        "self.pct": 1.57
+      },
+      {
+        "function_name": "\"lapply\"",
+        "total.pct": 100,
+        "self.pct": 1.11
+      },
+      {
+        "function_name": "\"tryCatch\"",
+        "total.pct": 100,
+        "self.pct": 0.26
+      },
+      {
+        "function_name": "\"force\"",
+        "total.pct": 100,
+        "self.pct": 0.12
+      },
+      {
+        "function_name": "\"<Anonymous>\"",
+        "total.pct": 100,
+        "self.pct": 0.09
+      },
+      {
+        "function_name": "\"tryCatchOne\"",
+        "total.pct": 100,
+        "self.pct": 0.09
+      },
+      {
+        "function_name": "\"doTryCatch\"",
+        "total.pct": 100,
+        "self.pct": 0.06
+      },
+      {
+        "function_name": "\"tryCatchList\"",
+        "total.pct": 100,
+        "self.pct": 0.06
+      },
+      {
+        "function_name": "\"..stacktracefloor..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"..stacktraceoff..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"..stacktraceon..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"<observer:observeEvent(input$rapid)>\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"captureStackTraces\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"contextFunc\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"ctx$executeFlushCallbacks\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"ctx$run\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"do\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"domain$wrapSync\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"env$runWith\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"f\"",
+        "total.pct": 100,
+        "self.pct": 0
+      }
+    ],
+    "sampled_self": [
+      {
+        "function_name": "\"gsub\"",
+        "self.pct": 21.58,
+        "total.pct": 21.7
+      },
+      {
+        "function_name": "\".vi_portable\"",
+        "self.pct": 10.7,
+        "total.pct": 19.6
+      },
+      {
+        "function_name": "\"anyDuplicated\"",
+        "self.pct": 8.81,
+        "total.pct": 10.18
+      },
+      {
+        "function_name": "\"paste0\"",
+        "self.pct": 4.29,
+        "total.pct": 5.54
+      },
+      {
+        "function_name": "\".vi_cfg_scan_null\"",
+        "self.pct": 2.92,
+        "total.pct": 9.24
+      },
+      {
+        "function_name": "\"regexpr\"",
+        "self.pct": 2.89,
+        "total.pct": 3.12
+      },
+      {
+        "function_name": "\".vi_cfg_is_unnamed_list\"",
+        "self.pct": 2.77,
+        "total.pct": 4.26
+      },
+      {
+        "function_name": "\".vi_basis_merge\"",
+        "self.pct": 2.65,
+        "total.pct": 14.52
+      },
+      {
+        "function_name": "\"parse_string\"",
+        "self.pct": 2.36,
+        "total.pct": 2.36
+      },
+      {
+        "function_name": "\".vi_basis_materialize\"",
+        "self.pct": 2.04,
+        "total.pct": 3.76
+      },
+      {
+        "function_name": "\".vi_cfg_is_object\"",
+        "self.pct": 1.92,
+        "total.pct": 7.14
+      },
+      {
+        "function_name": "\"FUN\"",
+        "self.pct": 1.57,
+        "total.pct": 100
+      },
+      {
+        "function_name": "\".vi_basis_flatten\"",
+        "self.pct": 1.52,
+        "total.pct": 26.71
+      },
+      {
+        "function_name": "\"%in%\"",
+        "self.pct": 1.52,
+        "total.pct": 1.66
+      },
+      {
+        "function_name": "\"sub\"",
+        "self.pct": 1.31,
+        "total.pct": 1.55
+      },
+      {
+        "function_name": "\".vi_basis_push\"",
+        "self.pct": 1.25,
+        "total.pct": 1.52
+      },
+      {
+        "function_name": "\"anyDuplicated.default\"",
+        "self.pct": 1.22,
+        "total.pct": 1.22
+      },
+      {
+        "function_name": "\"is.data.frame\"",
+        "self.pct": 1.14,
+        "total.pct": 1.14
+      },
+      {
+        "function_name": "\"lapply\"",
+        "self.pct": 1.11,
+        "total.pct": 100
+      },
+      {
+        "function_name": "\".vi_cfg_hostile\"",
+        "self.pct": 1.11,
+        "total.pct": 2.45
+      }
+    ],
+    "scope": "Sampled percentages locate repeated work; Windows sample time is not isolated CPU or native paint time"
+  },
+  "PERF-VERIFIED-CURRENT-PROFILE.out": {
+    "interval": 0.02,
+    "sampled_total": [
+      {
+        "function_name": "\"FUN\"",
+        "total.pct": 100,
+        "self.pct": 9.34
+      },
+      {
+        "function_name": "\"lapply\"",
+        "total.pct": 100,
+        "self.pct": 7.78
+      },
+      {
+        "function_name": "\"<Anonymous>\"",
+        "total.pct": 100,
+        "self.pct": 0.78
+      },
+      {
+        "function_name": "\"tryCatch\"",
+        "total.pct": 100,
+        "self.pct": 0.78
+      },
+      {
+        "function_name": "\"tryCatchOne\"",
+        "total.pct": 100,
+        "self.pct": 0.39
+      },
+      {
+        "function_name": "\"..stacktracefloor..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"..stacktraceoff..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"..stacktraceon..\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"<observer:observeEvent(input$rapid)>\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"captureStackTraces\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"contextFunc\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"ctx$executeFlushCallbacks\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"ctx$run\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"do\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"domain$wrapSync\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"doTryCatch\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"env$runWith\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"f\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"flushCallback\"",
+        "total.pct": 100,
+        "self.pct": 0
+      },
+      {
+        "function_name": "\"flushReact\"",
+        "total.pct": 100,
+        "self.pct": 0
+      }
+    ],
+    "sampled_self": [
+      {
+        "function_name": "\"modifyList\"",
+        "self.pct": 11.28,
+        "total.pct": 20.62
+      },
+      {
+        "function_name": "\"FUN\"",
+        "self.pct": 9.34,
+        "total.pct": 100
+      },
+      {
+        "function_name": "\"%in%\"",
+        "self.pct": 8.56,
+        "total.pct": 9.34
+      },
+      {
+        "function_name": "\"lapply\"",
+        "self.pct": 7.78,
+        "total.pct": 100
+      },
+      {
+        "function_name": "\"vapply\"",
+        "self.pct": 5.45,
+        "total.pct": 17.9
+      },
+      {
+        "function_name": "\".vi_cfg_is_unnamed_list\"",
+        "self.pct": 5.45,
+        "total.pct": 7
+      },
+      {
+        "function_name": "\"gsub\"",
+        "self.pct": 5.45,
+        "total.pct": 5.45
+      },
+      {
+        "function_name": "\"serialize\"",
+        "self.pct": 3.89,
+        "total.pct": 3.89
+      },
+      {
+        "function_name": "\"grepl\"",
+        "self.pct": 2.33,
+        "total.pct": 2.72
+      },
+      {
+        "function_name": "\"digest::digest\"",
+        "self.pct": 1.95,
+        "total.pct": 5.84
+      },
+      {
+        "function_name": "\"match.fun\"",
+        "self.pct": 1.95,
+        "total.pct": 1.95
+      },
+      {
+        "function_name": "\"any\"",
+        "self.pct": 1.56,
+        "total.pct": 1.56
+      },
+      {
+        "function_name": "\"collapse_object\"",
+        "self.pct": 1.56,
+        "total.pct": 1.56
+      },
+      {
+        "function_name": "\".local\"",
+        "self.pct": 1.17,
+        "total.pct": 9.73
+      },
+      {
+        "function_name": "\"deparse_vector\"",
+        "self.pct": 1.17,
+        "total.pct": 1.56
+      },
+      {
+        "function_name": "\"eval\"",
+        "self.pct": 1.17,
+        "total.pct": 1.56
+      },
+      {
+        "function_name": "\"stopifnot\"",
+        "self.pct": 1.17,
+        "total.pct": 1.56
+      },
+      {
+        "function_name": "\".vi_portable\"",
+        "self.pct": 1.17,
+        "total.pct": 1.17
+      },
+      {
+        "function_name": "\"as.character\"",
+        "self.pct": 1.17,
+        "total.pct": 1.17
+      },
+      {
+        "function_name": "\"mostattributes<-\"",
+        "self.pct": 1.17,
+        "total.pct": 1.17
+      }
+    ],
+    "scope": "Sampled percentages locate repeated work; Windows sample time is not isolated CPU or native paint time"
+  }
+}

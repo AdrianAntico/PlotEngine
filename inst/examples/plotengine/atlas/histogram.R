@@ -1,0 +1,27 @@
+library(PlotEngine)
+library(data.table)
+hist <- data.table(
+  lower=c(0,10,20,30,40,50,60,70),
+  upper=c(10,20,30,40,50,60,70,80),
+  count=c(6,14,28,36,31,18,9,4)
+)
+print(hist)
+chart <- Histogram(
+  data = hist,
+  lower = "lower",
+  upper = "upper",
+  count = "count",
+  theme = "studio"
+)
+
+print(formals(Histogram))
+print(PlotOption(chart))
+
+customized <- Update(
+  chart,
+  TitleStyle = TitleStyle(
+    text = "Counts",
+    fontSize = 24
+  ),
+  TooltipStyle = TooltipStyle(confine = TRUE)
+)

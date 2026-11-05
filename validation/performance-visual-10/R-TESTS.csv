@@ -1,0 +1,776 @@
+file,context,test,nb,passed,failed,skipped,error,warning
+test-adaptive-presentation.R,adaptive-presentation,readings use the visible gap and keep stored values exact,22,22,0,FALSE,FALSE,0
+test-adaptive-presentation.R,adaptive-presentation,"placement moves labels, wraps long names, and leaves explicit formatters",11,11,0,FALSE,FALSE,0
+test-adaptive-presentation.R,adaptive-presentation,ordinary lines keep column transport and quiet axes gain precision,4,4,0,FALSE,FALSE,0
+test-adaptive-presentation.R,adaptive-presentation,"heatmap, forest, scene, and 3D keep supplied values",24,24,0,FALSE,FALSE,0
+test-adaptive-presentation.R,adaptive-presentation,semantic families keep their own marks,4,4,0,FALSE,FALSE,0
+test-adaptive-presentation.R,adaptive-presentation,"narrow frames keep long names, quiet surfaces, and exact hover readings",51,51,0,FALSE,FALSE,0
+test-agent-discovery.R,agent-discovery,compatibility narrows executable routes without inspecting columns,10,10,0,FALSE,FALSE,0
+test-agent-discovery.R,agent-discovery,compact results retain exact executable specs and declared requirements,9,9,0,FALSE,FALSE,0
+test-agent-discovery.R,agent-discovery,frozen scientific recipes construct and modify with caller isolation,10,10,0,FALSE,FALSE,0
+test-agent-discovery.R,agent-discovery,published convenience routes use existing IDs and exact supplied values,6,6,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,no-argument discovery guides an actual first-use request,6,6,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,declared intents recover observed natural tasks without data inference,13,13,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,argument guidance is the actual public signature and caller-owned,59,59,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,unavailable discoveries do not offer a misleading construction recipe,2,2,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,declared high-level role aliases filter without changing spec mappings,5,5,0,FALSE,FALSE,0
+test-agent-effectiveness.R,agent-effectiveness,frame guidance separates column roles from supplied constant meaning,1,1,0,FALSE,FALSE,0
+test-agent-reliability.R,agent-reliability,external template references filter without column inference,5,5,0,FALSE,FALSE,0
+test-agent-reliability.R,agent-reliability,compact bindings distinguish numeric coordinates from supplied categories,5,5,0,FALSE,FALSE,0
+test-agent-reliability.R,agent-reliability,reference inspection covers shared nested objects but leaves native data untouched,3,3,0,FALSE,FALSE,0
+test-agent-reliability.R,agent-reliability,inspection keeps authored specs and native values caller-owned,1,1,0,FALSE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,scoping gold graphs become a scene board,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,network diffusion trajectories drive the state scene,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,probability charts use returned ordinates,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,markov fits keep an identified regime distinct from a refusal,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,the direct frontier and its selections are returned states,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,ode and eigen outputs are the plotted mathematical states,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,a glide can name the supplied rows while the paint is visual,2,2,0,FALSE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,ranking probabilities stay attached to the returned items,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,measurement charts use the returned artifacts,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,structural loadings are the fit and a weak block is refused,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,survey totals and standard errors are the returned estimates,1,0,0,TRUE,FALSE,0
+test-analytical-experiences.R,analytical-experiences,"financial charts preserve closed form, paths, and risk measures",1,0,0,TRUE,FALSE,0
+test-analytical-lineage-example.R,analytical-lineage-example,"lineage workflow preserves supplied stages, branches and empty keys",16,16,0,FALSE,FALSE,0
+test-annotation-identity.R,annotation-identity,six themed callouts retain exact supplied coordinates and native overrides,36,36,0,FALSE,FALSE,0
+test-axis-names.R,axis-names,ordinary layers and direct constructors accept axis sides without changing native indexes,9,9,0,FALSE,FALSE,0
+test-calendar-presentation.R,calendar-presentation,calendar readings preserve coordinates and caller formatting,5,5,0,FALSE,FALSE,0
+test-calendar-presentation.R,calendar-presentation,network edge labels point inward without moving supplied nodes,4,4,0,FALSE,FALSE,0
+test-candles-presentation.R,candles-presentation,"supplied OHLC tuple, order, and gaps stay exact",14,14,0,FALSE,FALSE,0
+test-candles-presentation.R,candles-presentation,theme tokens paint rise and fall and an explicit body color wins,15,15,0,FALSE,FALSE,0
+test-candles-presentation.R,candles-presentation,dense candles navigate and a short series does not gain a slider,18,18,0,FALSE,FALSE,0
+test-candles-presentation.R,candles-presentation,Candles keep the default value heading beside the plot and retain native intent,5,5,0,FALSE,FALSE,0
+test-capability-discovery.R,capability-discovery,installed discovery exposes supplied capabilities and public call names,87,87,0,FALSE,FALSE,0
+test-capability-discovery.R,capability-discovery,each language discovers its own world callable,16,16,0,FALSE,FALSE,0
+test-chart-description.R,chart-description,authored descriptions share native and retained customization without changing values,12,12,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,grouped and signed stacked bars retain values without preparation,10,10,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,supplied distributions retain unequal bins and scientific shape,9,9,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,"supplied uncertainty preserves endpoints, gaps and noncontained estimates",13,13,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,diagnostics do not fit quantities and mutable domain checks rerun,3,3,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,layouts retain independent children and fail atomically on revalidation,7,7,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,review grouping and mutable stack-axis findings refuse,3,3,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,versioned discovery and reusable palettes remain explicit,7,7,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,specialized mutable mappings keep their declared shape,3,3,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,a mapped constant group cannot bypass declared uncertainty grouping,3,3,0,FALSE,FALSE,0
+test-codex-capabilities-011.R,codex-capabilities-011,histogram shared boundaries honor supplied endpoint closure,2,2,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,"mixed components retain supplied axes, stacks and source meaning",8,8,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,interval components reuse supplied endpoints without inventing containment,6,6,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,literal references and annotations preserve targets and per-reference style,5,5,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,themes are reusable presentation with immutable data and visible provenance,7,7,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,network and Sankey keep stable IDs and original link values,7,7,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,hierarchy partitions never silently expand supplied parents,7,7,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,"OHLC tuple roles, order and supplied currency survive",4,4,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,"categorical heatmap preserves explicit order, missing gaps and scale domain",11,11,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,funnel order and explicit signed gauge domain do not imply rates,4,4,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,declared long groups split into real series without gap filling or cross-group joins,8,8,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,grouped numeric scatter retains repeated x values without invented aggregation,2,2,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,retained components cannot override admitted structural roles,24,24,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,numeric and typed-time stacks refuse differing ordered domains,8,8,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,grouped typed times retain their classes at the renderer boundary,6,6,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,hierarchy presentation distinguishes branches and preserves explicit native levels,2,2,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,current catalog discovers real implementations and retains historical versions,26,26,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,filled hierarchy labels do not cover cells and dark gauge labels use theme colors,6,6,0,FALSE,FALSE,0
+test-codex-capabilities-020.R,codex-capabilities-020,retained layouts delegate placement to the owned board without losing context,5,5,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,"mixed native composition preserves values, references and unknown options",7,7,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,"native singleton, gap, encode and callbacks remain intentional",8,8,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,ambiguous generated edits and unadmitted data refuse,11,11,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,native noncartesian series and supplied references add no mathematics,5,5,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,catalog covers gallery and maintained analytical obligations without false parity,13,13,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,array identities and dimensional shape cannot silently change,16,16,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,gallery semantic requirements supplement categories,3,3,0,FALSE,FALSE,0
+test-codex-option-catalog.R,codex-option-catalog,presentation arrays also refuse dimensional flattening,2,2,0,FALSE,FALSE,0
+test-codex-prepared.R,codex-prepared,prepared mixed charts retain complete metadata and real payloads,12,12,0,FALSE,FALSE,0
+test-codex-prepared.R,codex-prepared,prepared constructors do not silently discard semantics,7,7,0,FALSE,FALSE,0
+test-codex-prepared.R,codex-prepared,mapped x semantics and mutable specifications are revalidated,10,10,0,FALSE,FALSE,0
+test-competitive-closure.R,competitive-closure,native interval lines include supplied bounds without curvature,7,7,0,FALSE,FALSE,0
+test-competitive-closure.R,competitive-closure,editable and supplied-frame discovery reports existing public lifecycle,4,4,0,FALSE,FALSE,0
+test-competitive-closure.R,competitive-closure,the discoverable editable route reopens and accepts named edits,3,3,0,FALSE,FALSE,0
+test-completion-11.R,completion-11,"self, feedback, empty and selectable groups share the scene renderer",10,10,0,FALSE,FALSE,0
+test-completion-11.R,completion-11,"selection keys are typed, unambiguous and independent of row order",8,8,0,FALSE,FALSE,0
+test-completion-11.R,completion-11,selection and coordinated updates use one public wire and preflight all R charts,11,11,0,FALSE,FALSE,0
+test-completion-11.R,completion-11,all widgets attach once and injected identity dimensions isolate caller tables,10,10,0,FALSE,FALSE,0
+test-completion-11.R,completion-11,selection callback is named and uses the existing event lifecycle,2,2,0,FALSE,FALSE,0
+test-completion-5.R,completion-5,named font removal reaches retained native and restored presentations,12,12,0,FALSE,FALSE,0
+test-completion-5.R,completion-5,native tooltip precision and scene typography can be cleared,3,3,0,FALSE,FALSE,0
+test-completion-5.R,completion-5,font removal keeps future player frames on compact overlays,10,10,0,FALSE,FALSE,0
+test-completion-5.R,completion-5,style materialization can add object paths absent in a future frame,3,3,0,FALSE,FALSE,0
+test-completion-5.R,completion-5,native 2D and 3D named typography and paint support explicit removal,18,18,0,FALSE,FALSE,0
+test-composition-appearance.R,composition-appearance,existing native appearance styles complete compositions without mutating science,96,96,0,FALSE,FALSE,0
+test-composition-appearance.R,composition-appearance,appearance token projection rejects CSS injection and leaves native choices intact,7,7,0,FALSE,FALSE,0
+test-composition-appearance.R,composition-appearance,heatmap theme preserves exact domains and native overrides without adding radial axes,6,6,0,FALSE,FALSE,0
+test-composition-appearance.R,composition-appearance,generated responsive branches retain curated grid appearance and native media wins,3,3,0,FALSE,FALSE,0
+test-composition.R,composition,"tabs keep one panel visible, link a copy, and leave the caller unchanged",48,48,0,FALSE,FALSE,0
+test-composition.R,composition,"sections nest boards, open the requested details, and share a link",42,42,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,basis cells are atomic and parameter ids are unique,19,19,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,a family view keeps that family plus the shared tables,5,5,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,diagnosis refuses known bad values and keeps unknown native fields,15,15,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,flat primitive array members match the accepted kinds,19,19,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,unknown native options pass through and known mistakes still refuse,12,12,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,an invalid native edit is refused and the chart stays unchanged,2,2,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,inspection reports resolved fields without copying observations,5,5,0,FALSE,FALSE,0
+test-config-basis.R,config-basis,ordinary charts match the schema resolver and clear a heatmap label sentinel,4,4,0,FALSE,FALSE,0
+test-config-examples.R,config-examples,representative charts resolve to the intended native options,26,26,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,schema metadata follows the pinned ECharts 6.1.0 option tree,8,8,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,defaults fill absent paths and user values win,12,12,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,explicit NULL is kept and a clear removes an inherited key,7,7,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,clear outranks a user value only as a reported conflict,3,3,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,reusable fragments and series overrides conflict inside their own layer,5,5,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,series overrides win over theme and lose to the user,6,6,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,"family, theme inheritance, and replacement follow precedence",9,9,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,Codex theme objects are a configuration theme layer,3,3,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,invalid options are detected and the caller list is left unchanged,7,7,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,component arrays merge by index and value arrays are replaced,5,5,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,advanced native options validate and the renderer contract stays in place,8,8,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,"clear paths, series sentinels, and peer fragments keep their contracts",24,24,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,"same-layer tails, parent clears, and unindexed names keep the earlier value",31,31,0,FALSE,FALSE,0
+test-config-resolve.R,config-resolve,"object replacement, null slots, and series targets stay explicit",20,20,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,the pinned schema keeps selector arrays on the alias and series indexes scalar,13,13,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,the eight frozen cases accept selectors and refuse numeric objects,9,9,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,valid model-finder selectors resolve and keep their array shape,26,26,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,known numeric fields reject objects and keep documented alternatives,20,20,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,nested arrays and object arrays keep their declared shape,21,21,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,resolved index arrays survive the 17-digit widget payload,4,4,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,dimension names and dataset sources keep their declared shapes,51,51,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,tooltip position lists stay numeric when a sibling alternative is an object,4,4,0,FALSE,FALSE,0
+test-config-schema-repair.R,config-schema-repair,toolbox icon unions admit native strings and refuse numbers and objects,23,23,0,FALSE,FALSE,0
+test-contour-overlay.R,contour-overlay,"contour point overlay preserves original paths, supplied values and independent identities",17,17,0,FALSE,FALSE,0
+test-contour-overlay.R,contour-overlay,"overlay keeps explicit limits, point source metadata and empty data",6,6,0,FALSE,FALSE,0
+test-contour-overlay.R,contour-overlay,"installed joint-posterior workflow preserves literal boundaries, draws and marginals",9,9,0,FALSE,FALSE,0
+test-contract.R,contract,constructors identify the contract and refuse foreign widgets,15,15,0,FALSE,FALSE,0
+test-contract.R,contract,widget controls stay outside the option,10,10,0,FALSE,FALSE,0
+test-contract.R,contract,both datasets stop the render and leave the caller unchanged,2,2,0,FALSE,FALSE,0
+test-contract.R,contract,payload attachment does not mutate the caller option or table,11,11,0,FALSE,FALSE,0
+test-contract.R,contract,a prepared dataset source is attached unchanged,3,3,0,FALSE,FALSE,0
+test-contract.R,contract,a one-column table keeps an array of dimensions,2,2,0,FALSE,FALSE,0
+test-contract.R,contract,length-one data arrays stay lists and indexes stay scalars,4,4,0,FALSE,FALSE,0
+test-contract.R,contract,the foundation imports htmlwidgets and not the refused packages,7,7,0,FALSE,FALSE,0
+test-contract.R,contract,the installed contract and the pinned ECharts build are present,13,13,0,FALSE,FALSE,0
+test-contract.R,contract,data.table columns keep labels and the original table,6,6,0,FALSE,FALSE,0
+test-contract.R,contract,a named dataset collection is prepared element-wise,8,8,0,FALSE,FALSE,0
+test-contract.R,contract,a dataset object with a data.frame source stays one dataset,5,5,0,FALSE,FALSE,0
+test-contract.R,contract,c() of handlers is refused and list() keeps both,2,2,0,FALSE,FALSE,0
+test-contract.R,contract,vi_array drops atomic names and refuses a named list,3,3,0,FALSE,FALSE,0
+test-contract.R,contract,an empty event query is stored as NULL,1,1,0,FALSE,FALSE,0
+test-contract.R,contract,Shiny output helpers exist without importing shiny,2,2,0,FALSE,FALSE,0
+test-cross-family-presentation.R,cross-family-presentation,prepared density defaults to the shared identity without changing supplied values,3,3,0,FALSE,FALSE,0
+test-cross-family-presentation.R,cross-family-presentation,box summary categories and values remain explicit,2,2,0,FALSE,FALSE,0
+test-cross-family-presentation.R,cross-family-presentation,caption control spacing preserves authored native placement,3,3,0,FALSE,FALSE,0
+test-cross-language-render.R,cross-language-render,the shared renderer mounts without requiring htmlwidgets,22,22,0,FALSE,FALSE,0
+test-cross-language-render.R,cross-language-render,the python gallery page is generated from Polars and Pandas,18,18,0,FALSE,FALSE,0
+test-cross-language-render.R,cross-language-render,current Python gallery programs execute through the installed public package,5,5,0,FALSE,FALSE,0
+test-data-box-partition.R,data-box-partition,box partitions preserve supplied points and remap local categories,10,10,0,FALSE,FALSE,0
+test-data-box-partition.R,data-box-partition,box groups without points keep an owned typed empty table,4,4,0,FALSE,FALSE,0
+test-data-frame-index.R,data-frame-index,exact frame lookup coordinates differently ordered supplied registries,6,6,0,FALSE,FALSE,0
+test-data-frame-index.R,data-frame-index,lookup preserves Date and literal missing keys and refuses coercion,3,3,0,FALSE,FALSE,0
+test-data-frame-index.R,data-frame-index,relationship lookup follows node frame identity without materialization,2,2,0,FALSE,FALSE,0
+test-data-frame-registry.R,data-frame-registry,"explicit frame registries preserve empty states, types, and ownership",14,14,0,FALSE,FALSE,0
+test-data-frame-registry.R,data-frame-registry,registries represent wholly empty dated frames without fabricated observations,4,4,0,FALSE,FALSE,0
+test-data-frame-registry.R,data-frame-registry,frame registry safeguards are structural and explicit,4,4,0,FALSE,FALSE,0
+test-data-frame-registry.R,data-frame-registry,relationship and process consumers use registered empty frames unchanged,9,9,0,FALSE,FALSE,0
+test-data-frames.R,data-frames,supplied frames preserve independent tuple identities and input order,15,15,0,FALSE,FALSE,0
+test-data-frames.R,data-frames,"supplied values, interval meaning and common metadata pass through",8,8,0,FALSE,FALSE,0
+test-data-frames.R,data-frames,"calendar, timestamp and factor identities remain typed",8,8,0,FALSE,FALSE,0
+test-data-frames.R,data-frames,"caller, container and separately extracted frames are isolated",8,8,0,FALSE,FALSE,0
+test-data-frames.R,data-frames,only ambiguous mappings and technical inputs refuse,28,28,0,FALSE,FALSE,0
+test-data-frozen.R,data-frozen,prepared inputs and table-qualified metadata preserve source identity,15,15,0,FALSE,FALSE,0
+test-data-frozen.R,data-frozen,types and unsafe transmission are explicit,18,18,0,FALSE,FALSE,0
+test-data-frozen.R,data-frozen,grouping sorting and raw reshape are deterministic,18,18,0,FALSE,FALSE,0
+test-data-frozen.R,data-frozen,supplied result shapes preserve values and refuse invented identities,12,12,0,FALSE,FALSE,0
+test-data-frozen.R,data-frozen,real renderer consumes admitted values but not scientific envelope,5,5,0,FALSE,FALSE,0
+test-data-geometry.R,data-geometry,box geometry maps supplied outliers by typed tuples and preserves order,12,12,0,FALSE,FALSE,0
+test-data-geometry.R,data-geometry,supplied scientific values and claims are not revalidated,6,6,0,FALSE,FALSE,0
+test-data-geometry.R,data-geometry,only mapping and representation errors refuse,13,13,0,FALSE,FALSE,0
+test-data-geometry.R,data-geometry,"numeric dates, factor keys and metadata retain caller ownership",4,4,0,FALSE,FALSE,0
+test-data-geometry.R,data-geometry,existing native renderer receives supplied geometry and zero-based indexes,2,2,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,named grouped descriptive statistics obey frozen missingness references,17,17,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,category order never turns unknown labels into missing values,11,11,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,calendar labels preserve dates instants and timezone meaning,13,13,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,missingness and typed profiles remain distinct from nonfinite values,14,14,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,long series retain typed values units keys and explicit groups,12,12,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,additive preparation preserves supplied scientific intervals,6,6,0,FALSE,FALSE,0
+test-data-helpers-020.R,data-helpers-020,duration profiles distinguish nonfinite storage and indicators refuse unsupported classes,3,3,0,FALSE,FALSE,0
+test-data-intervals.R,data-intervals,"supplied intervals retain noncontained estimates, missingness and provenance",19,19,0,FALSE,FALSE,0
+test-data-intervals.R,data-intervals,typed tuple partitioning supports existing interval panels without crossing groups,14,14,0,FALSE,FALSE,0
+test-data-intervals.R,data-intervals,"partition preserves types, original order, and nested ownership",6,6,0,FALSE,FALSE,0
+test-data-intervals.R,data-intervals,partition refuses ambiguous relationships and revalidates supplied shapes,14,14,0,FALSE,FALSE,0
+test-data-memory.R,data-memory,"projection isolates columns, nested values and secondary metadata",8,8,0,FALSE,FALSE,0
+test-data-memory.R,data-memory,read-only transformations preserve caller keys and exact outputs,21,21,0,FALSE,FALSE,0
+test-data-memory.R,data-memory,linear hierarchy checks cycles again at mutable external boundaries,5,5,0,FALSE,FALSE,0
+test-data-memory.R,data-memory,data.frame admission and payload retain ownership isolation,4,4,0,FALSE,FALSE,0
+test-data-parameters-030.R,data-parameters-030,data settings retain and aggregate semantics use explicit policies,7,7,0,FALSE,FALSE,0
+test-data-parameters-030.R,data-parameters-030,series identity and missing summaries are explicit,9,9,0,FALSE,FALSE,0
+test-data-parameters-030.R,data-parameters-030,prepared results keep scientific metadata and refuse reaggregation,6,6,0,FALSE,FALSE,0
+test-data-parameters-030.R,data-parameters-030,category order and dates preserve explicit meanings,7,7,0,FALSE,FALSE,0
+test-data-parameters-030.R,data-parameters-030,adverse values and unsupported analytical controls refuse,5,5,0,FALSE,FALSE,0
+test-data-process.R,data-process,process roles and nested membership preserve evolving supplied structure,17,17,0,FALSE,FALSE,0
+test-data-process.R,data-process,process snapshots isolate caller tables and selected view metadata,6,6,0,FALSE,FALSE,0
+test-data-process.R,data-process,technical group ambiguity refuses without judging analytical roles,15,15,0,FALSE,FALSE,0
+test-data-process.R,data-process,flat groups and long nesting reuse the existing linear traversal,4,4,0,FALSE,FALSE,0
+test-data-relationships.R,data-relationships,supplied relationship frames map local positions and persistent identities,17,17,0,FALSE,FALSE,0
+test-data-relationships.R,data-relationships,same-time scenarios and typed endpoint tuples do not collide,4,4,0,FALSE,FALSE,0
+test-data-relationships.R,data-relationships,"ownership is isolated for inputs, selected frames and metadata",5,5,0,FALSE,FALSE,0
+test-data-relationships.R,data-relationships,missing endpoints or frames refuse without inferred membership,10,10,0,FALSE,FALSE,0
+test-data-review.R,data-review,reviewed adversarial names and owner metadata cannot silently disappear,5,5,0,FALSE,FALSE,0
+test-data-review.R,data-review,mutable shape invariants are revalidated at consumption,3,3,0,FALSE,FALSE,0
+test-data-review.R,data-review,source identity mismatches and malformed envelopes refuse,2,2,0,FALSE,FALSE,0
+test-data-review.R,data-review,Pareto mutation and stale ordering refuse at consumption,5,5,0,FALSE,FALSE,0
+test-data-scenarios.R,data-scenarios,branch and irregular time tuples preserve supplied frames and origins,10,10,0,FALSE,FALSE,0
+test-data-scenarios.R,data-scenarios,registry identities survive separate containers and changing membership,9,9,0,FALSE,FALSE,0
+test-data-scenarios.R,data-scenarios,typed scenario and timestamp coordinates retain their attributes,5,5,0,FALSE,FALSE,0
+test-data-scenarios.R,data-scenarios,representation errors refuse without interpreting scientific values,15,15,0,FALSE,FALSE,0
+test-data-scenarios.R,data-scenarios,legacy objects still extract and empty registered frames retain identity space,4,4,0,FALSE,FALSE,0
+test-data-structure.R,data-structure,ordinary snapshots preserve values and claims without scientific validation,6,6,0,FALSE,FALSE,0
+test-data-structure.R,data-structure,structure guards preserve references and transport storage without copying,6,6,0,FALSE,FALSE,0
+test-data-structure.R,data-structure,"snapshot secondary tables, metadata, dates and factors are isolated",4,4,0,FALSE,FALSE,0
+test-data-transitions.R,data-transitions,"compact correspondence preserves order, absence and source values",10,10,0,FALSE,FALSE,0
+test-data-transitions.R,data-transitions,relationship correspondence exposes supplied rewiring and absent edges,6,6,0,FALSE,FALSE,0
+test-data-transitions.R,data-transitions,process correspondence preserves supplied membership changes,6,6,0,FALSE,FALSE,0
+test-developer-trust.R,developer-trust,trust is one session flag and is not stored on vi_config,9,9,0,FALSE,FALSE,0
+test-developer-trust.R,developer-trust,untrusted and trusted sessions enforce the same callback policy,22,22,0,FALSE,FALSE,0
+test-developer-trust.R,developer-trust,one Shiny session does not authorize another,7,7,0,FALSE,FALSE,0
+test-dimensional-evolution-example.R,dimensional-evolution-example,ordinary frame builders keep native 2D and 3D options on one player contract,6,6,0,FALSE,FALSE,0
+test-direct-evolution.R,direct-evolution,direct tables delegate exact Date/scenario/empty-state roles to the existing frame helper,7,7,0,FALSE,FALSE,0
+test-direct-evolution.R,direct-evolution,direct raw roles work for proxies and frame binding without extra data grammars,10,10,0,FALSE,FALSE,0
+test-display-option.R,display-option,replace rendering omits an unread dataset and leaves the option in place,11,11,0,FALSE,FALSE,0
+test-distribution-marks.R,distribution-marks,supplied histogram widths and counts survive theme paint,27,27,0,FALSE,FALSE,0
+test-distribution-marks.R,distribution-marks,a supplied density is a quiet filled curve and a quantile pair stays points,11,11,0,FALSE,FALSE,0
+test-distribution-marks.R,distribution-marks,box summaries stay ordered and the quartile fill follows the theme,56,56,0,FALSE,FALSE,0
+test-distribution-marks.R,distribution-marks,diagnostic presentation keeps supplied coordinates and does not invent a fit,24,24,0,FALSE,FALSE,0
+test-distribution-marks.R,distribution-marks,saving a histogram reopens the same supplied bins,4,4,0,FALSE,FALSE,0
+test-dual-navigation.R,dual-navigation,explicit directions stay independent of row count,16,16,0,FALSE,FALSE,0
+test-dual-navigation.R,dual-navigation,"true and x keep the horizontal contract, including horizontal bars",6,6,0,FALSE,FALSE,0
+test-dual-navigation.R,dual-navigation,adaptive vertical navigation follows the value band and leaves rows in place,17,17,0,FALSE,FALSE,0
+test-dual-navigation.R,dual-navigation,"authored windows survive save, theme changes, and native color",13,13,0,FALSE,FALSE,0
+test-ecosystem-experiences.R,ecosystem-experiences,eleven experiences are appended and historical identities stay first,3,3,0,FALSE,FALSE,0
+test-ecosystem-experiences.R,ecosystem-experiences,declared analytical requests lead with the package experience,10,10,0,FALSE,FALSE,0
+test-ecosystem-experiences.R,ecosystem-experiences,"ranking, structure, survey, and forecast projections keep returned values and accept a presentation change",1,0,0,TRUE,FALSE,0
+test-ecosystem-experiences.R,ecosystem-experiences,a financial field list is copied without becoming a package result,13,13,0,FALSE,FALSE,0
+test-ecosystem-experiences.R,ecosystem-experiences,"probability, decision, measurement, network, and inquiry returns render through discovery",1,0,0,TRUE,FALSE,0
+test-event-time-views.R,event-time-views,event-time values are supplied right-continuous geometry without estimation,12,12,0,FALSE,FALSE,0
+test-event-time-views.R,event-time-views,technical step shape safeguards do not validate upstream probabilities,7,7,0,FALSE,FALSE,0
+test-event-time-views.R,event-time-views,raw tables retain supplied metadata and caller isolation,3,3,0,FALSE,FALSE,0
+test-event-time-views.R,event-time-views,risk panel shares the exact time scale and horizontal bounds,4,4,0,FALSE,FALSE,0
+test-evolution-library-callbacks.R,evolution-library-callbacks,generated categorical formatters survive Evolution without script trust,5,5,0,FALSE,FALSE,0
+test-evolution-library-callbacks.R,evolution-library-callbacks,second wire boundary retains only identical admitted callbacks,5,5,0,FALSE,FALSE,0
+test-evolution-position.R,evolution-position,replacement frame containers preserve supplied key instead of ordinal,5,5,0,FALSE,FALSE,0
+test-evolution-position.R,evolution-position,missing implicit typed state refuses but an explicit index chooses supplied state,3,3,0,FALSE,FALSE,0
+test-evolution-position.R,evolution-position,raw replacements retain their declared registry including empty states,3,3,0,FALSE,FALSE,0
+test-evolution-position.R,evolution-position,reordered supplied registry and nested displays retain exact key and values,4,4,0,FALSE,FALSE,0
+test-evolution.R,evolution,evolution keeps registered empty states and the existing native wire,10,10,0,FALSE,FALSE,0
+test-evolution.R,evolution,Shiny frame commands remain public messages and align exact supplied keys,6,6,0,FALSE,FALSE,0
+test-evolution.R,evolution,browser frame acknowledgements lazily synchronize R customization templates,7,7,0,FALSE,FALSE,0
+test-evolution.R,evolution,shared frame presentation equals uncached compilation without data caching,9,9,0,FALSE,FALSE,0
+test-evolution.R,evolution,refused frame rebinding restores the acknowledged supplied collection,4,4,0,FALSE,FALSE,0
+test-evolution.R,evolution,overlapping rebind refusal does not invent an unacknowledged R source,3,3,0,FALSE,FALSE,0
+test-evolution.R,evolution,scenario navigation orders only supplied registry keys and preserves typed time,9,9,0,FALSE,FALSE,0
+test-evolution.R,evolution,named Shiny navigation uses exact supplied roles and acknowledged current state,8,8,0,FALSE,FALSE,0
+test-export.R,export,portable export preserves the authored widget and integrity inventory,27,27,0,FALSE,FALSE,0
+test-export.R,export,compositions export through their existing public materializer,8,8,0,FALSE,FALSE,0
+test-facet-partition.R,facet-partition,facet partition keeps plotted series separate from panel keys,11,11,0,FALSE,FALSE,0
+test-facet-partition.R,facet-partition,trusted facet partition retains upstream records without estimation,6,6,0,FALSE,FALSE,0
+test-facet-partition.R,facet-partition,facet frame rows retain persistent identities and original source positions,5,5,0,FALSE,FALSE,0
+test-facet-partition.R,facet-partition,facet partition does not silently reuse unknown geometry indexes,1,1,0,FALSE,FALSE,0
+test-facets.R,facets,distinct numeric groups keep exact values and leave the source chart alone,12,12,0,FALSE,FALSE,0
+test-facets.R,facets,independent charts do not inherit another group's range,4,4,0,FALSE,FALSE,0
+test-facets.R,facets,grouped dates and signed values stay the supplied values,4,4,0,FALSE,FALSE,0
+test-facets.R,facets,"missing, unknown, empty, and unused group levels are refused or omitted",7,7,0,FALSE,FALSE,0
+test-final-integrated-closure.R,final-integrated-closure,presentation literal reuse matches ordinary wire and never reuses data or admission,7,7,0,FALSE,FALSE,0
+test-final-integrated-closure.R,final-integrated-closure,retained palette edits refresh generated gradients and preserve authored paint,5,5,0,FALSE,FALSE,0
+test-forest.R,forest,"forest preserves supplied order, duplicate labels, intervals and ownership",18,18,0,FALSE,FALSE,0
+test-forest.R,forest,forest keeps technical representation limits explicit,8,8,0,FALSE,FALSE,0
+test-forest.R,forest,forest inspection exposes supplied identities without replacing native row IDs,8,8,0,FALSE,FALSE,0
+test-frame-builders.R,frame-builders,ordinary R builders compile each supplied state once into the common player,9,9,0,FALSE,FALSE,0
+test-frame-builders.R,frame-builders,builder proxies retain callbacks across native frame and multi-output updates,13,13,0,FALSE,FALSE,0
+test-frame-builders.R,frame-builders,acknowledged native builder frames synchronize the current R customization template,6,6,0,FALSE,FALSE,0
+test-frame-builders.R,frame-builders,native builders without metadata do not invent scientific readback,2,2,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,presentation edits retain the original frame wire and bound memory,11,11,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,style overlays refuse analytical and structural edits,5,5,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,acknowledged live collection style messages contain no frame observations,11,11,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,ordinary one-call constructors accept accessible supplied descriptions,8,8,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,tabular optional scene fields admit omission without weakening identities,5,5,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,widget hooks keep compact design edits when later events require full binding,5,5,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,responsive defaults contain axis names and retain explicit native layouts,9,9,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,registered designs follow changing supplied groups and empty frames,7,7,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,live replacement data refreshes generated group styles through the same lifecycle,4,4,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,merged title wrapping distinguishes semantic defaults from authored native overrides,8,8,0,FALSE,FALSE,0
+test-frame-presentation.R,frame-presentation,responsive presentation changes remain compact without admitting media data or queries,4,4,0,FALSE,FALSE,0
+test-frame-update.R,frame-update,reset and replaceMerge extend controls without a new contract version,25,25,0,FALSE,FALSE,0
+test-geometry-presentation.R,geometry-presentation,raw geometry constructors keep supplied coordinates and locked defaults,8,8,0,FALSE,FALSE,0
+test-geometry-presentation.R,geometry-presentation,designed vectors keep endpoints and adapt arrow weight,31,31,0,FALSE,FALSE,0
+test-geometry-presentation.R,geometry-presentation,designed forests keep supplied estimates and endpoints,36,36,0,FALSE,FALSE,0
+test-geometry-presentation.R,geometry-presentation,designed ternary placement and surface cells stay supplied,45,45,0,FALSE,FALSE,0
+test-geometry-presentation.R,geometry-presentation,minimal constructors carry the readable defaults and explicit controls still win,59,59,0,FALSE,FALSE,0
+test-group-display.R,group-display,group without a display stays one chart and does not change the table,9,9,0,FALSE,FALSE,0
+test-group-display.R,group-display,"grid, tabs, and sections are independent charts in supplied order",20,20,0,FALSE,FALSE,0
+test-group-display.R,group-display,"advanced layout, one-panel edits, native options, and nesting stay on the existing board",18,18,0,FALSE,FALSE,0
+test-group-display.R,group-display,save and reopen keeps identities and exact group values,7,7,0,FALSE,FALSE,0
+test-group-display.R,group-display,"group order follows the single-chart series order, including factors and interleaving",9,9,0,FALSE,FALSE,0
+test-group-display.R,group-display,the other Cartesian families and the legacy facet partition use the same display choice,13,13,0,FALSE,FALSE,0
+test-group-display.R,group-display,a partitioning display names one group and one known layout,8,8,0,FALSE,FALSE,0
+test-group-display.R,group-display,families that can stand alone per group use the same display choice,15,15,0,FALSE,FALSE,0
+test-grouped-parity-completion.R,grouped-parity-completion,grouped prepared distributions never join across groups,9,9,0,FALSE,FALSE,0
+test-grouped-parity-completion.R,grouped-parity-completion,"long grouped lines retain independent layers, axes, overrides and identities",14,14,0,FALSE,FALSE,0
+test-grouped-parity-completion.R,grouped-parity-completion,default curated single-axis grouped layers preserve authored options,2,2,0,FALSE,FALSE,0
+test-guides.R,guides,supplied explanation and viewport rewind without changing scientific values,6,6,0,FALSE,FALSE,0
+test-guides.R,guides,replacement data replays guide without accumulating previous explanations,2,2,0,FALSE,FALSE,0
+test-guides.R,guides,world guide maps prepared state text and invalid roles refuse,2,2,0,FALSE,FALSE,0
+test-guides.R,guides,guided shared-presentation caching equals uncached supplied options,2,2,0,FALSE,FALSE,0
+test-guides.R,guides,"supplied point annotations rewind, save and retain native notes",8,8,0,FALSE,FALSE,0
+test-guides.R,guides,missing point cue leaves scientific observations unchanged,4,4,0,FALSE,FALSE,0
+test-guides.R,guides,point cue native styles and scientific signs are retained,5,5,0,FALSE,FALSE,0
+test-guides.R,guides,edge cues use declared viewports without overriding native placement,1,1,0,FALSE,FALSE,0
+test-guides.R,guides,guided captions fit each panel and retain explicit native measures,8,8,0,FALSE,FALSE,0
+test-heat-cell-readings.R,heat-cell-readings,"compact heat readings retain values, overrides and archives",9,9,0,FALSE,FALSE,0
+test-heat-cell-readings.R,heat-cell-readings,scientific narrow header clearance leaves geometry intact,3,3,0,FALSE,FALSE,0
+test-heatmap-clarity.R,heatmap-clarity,Heatmap continuous color cells use untextured native contrast defaults,27,27,0,FALSE,FALSE,0
+test-heatmap-clarity.R,heatmap-clarity,native Heatmap theme styling keeps per-cell ink and authored overrides,4,4,0,FALSE,FALSE,0
+test-heatmap-clarity.R,heatmap-clarity,explicit Heatmap texture and label treatments retain priority,8,8,0,FALSE,FALSE,0
+test-hierarchy-intervals-example.R,hierarchy-intervals-example,separate supplied hierarchy and interval exports retain meaning and identity,19,19,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,"treemap and sunburst keep supplied identities, order, zeros, and refusals",32,32,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,branch color stays on the third treemap level and sunburst inherits by depth,13,13,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,explicit hierarchy presentation survives the theme and a later design,8,8,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,"design paint uses solid branch colors, paper gaps, and a narrow subtitle",73,73,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,sunburst paint follows the palette and keeps the parent hue,18,18,0,FALSE,FALSE,0
+test-hierarchy.R,hierarchy,a dense hierarchy steps type down and a saved chart reopens,8,8,0,FALSE,FALSE,0
+test-highlevel-aesthetics.R,highlevel-aesthetics,named scatter mappings use native dimensions and preserve supplied columns,9,9,0,FALSE,FALSE,0
+test-highlevel-aesthetics.R,highlevel-aesthetics,aesthetic scales refresh with frames and explicit native settings win,9,9,0,FALSE,FALSE,0
+test-highlevel-aesthetics.R,highlevel-aesthetics,named labels and tooltip columns compose with layers and empty frames,2,2,0,FALSE,FALSE,0
+test-highlevel-aesthetics.R,highlevel-aesthetics,native scientific chart metadata follows the common widget and update bridge,4,4,0,FALSE,FALSE,0
+test-highlevel-aesthetics.R,highlevel-aesthetics,common palette settings apply to native data color scales,1,1,0,FALSE,FALSE,0
+test-highlevel-bar-padding.R,highlevel-bar-padding,numeric bar view padding respects explicit native control,9,9,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,data-to-chart core consumes the agreed owner preparation boundary,5,5,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,simple and mixed charts retain mapping and unit admission,6,6,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,retain does not silently aggregate duplicate x or discard metadata,5,5,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,whole axis containers and complete domains validate before extraction,7,7,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,supplied interval metadata is preserved and cannot be silently omitted,9,9,0,FALSE,FALSE,0
+test-highlevel-create-030.R,highlevel-create-030,components and aggregation output names retain explicit semantics,7,7,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,ordinary configuration is reusable with explicit replacement,7,7,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,saved nested mutations cannot evade parameter validation,10,10,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,misnamed rendered style targets refuse with available names,2,2,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,configuration has explicit independent axes and bounded display controls,7,7,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,display settings reject containers that change serialized shape,14,14,0,FALSE,FALSE,0
+test-highlevel-parameters-030.R,highlevel-parameters-030,presentation resolution cannot silently replace analytical mappings,9,9,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,ordinary plotting trusts prepared values and needs no analytical envelope,15,15,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,hybrid composition and native presentation remain explicit,9,9,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,"column transport preserves array boundaries, native types and legacy callbacks",7,7,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,transport refuses unsupported numbers while the chart API avoids scientific validation,3,3,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,supplied factor category order reaches the displayed axis,2,2,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,legacy callbacks retain fields outside visual encode mappings,4,4,0,FALSE,FALSE,0
+test-highlevel-trusted.R,highlevel-trusted,specialized adapters guard geometry storage and identities without scientific scans,9,9,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,one-call constructors preserve exact retained APIs and autocomplete,7,7,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,designs are immutable portable deterministic and session-local,13,13,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,specs compile external data through existing API and refuse structural mistakes,14,14,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,scientific one-call and spec preserve owner semantics,2,2,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,designs apply through display lifecycle and actual registered themes,10,10,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,scientific JSON specs rebuild supplied frames and normalize declared vectors,2,2,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,semantic palettes paint actual bar fills and explicit colors win,4,4,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,explicit mixed layer colors survive semantic defaults,1,1,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,spec identity selection uses the same supplied-key lifecycle,2,2,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,registered theme definitions survive composition traversal,2,2,0,FALSE,FALSE,0
+test-human-agent-experience.R,human-agent-experience,named explicit presentation wins semantic defaults,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,horizontal mixed bars retain sources and physical axis controls,11,11,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,native scientific customization uses common named settings,7,7,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,new one-call families reuse existing chart lifecycle,8,8,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,design derivation is immutable portable and registry-friendly,7,7,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,native design changes actual scientific paint without altering coordinates,6,6,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,one-call evolution and new shared specs use prepared results directly,2,2,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,direct dimensions events and supplied histograms need no widgets or preparation,10,10,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,spec patching preserves unrelated required constructor choices,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,horizontal zoom and supplied sections retain geometry,2,2,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,reapplying a modified design replaces semantic defaults but retains explicit overrides,6,6,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,native named styling keeps data out of future scene recipes,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,named native palettes paint scientific marks and mapped domains,3,3,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,styled 3D surfaces preserve native matrix geometry and domains,6,6,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,scene label visibility uses painter payloads without blanking supplied labels,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,common named live settings produce supported messages without remount controls,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,scene presentation themes remain compatible across repeated frame updates,4,4,0,FALSE,FALSE,0
+test-human-experience-2.R,human-experience-2,four-sided padding stays scalar on every axis,5,5,0,FALSE,FALSE,0
+test-hybrid-final.R,hybrid-final,hybrid direct and layer forms preserve mappings and styles,11,11,0,FALSE,FALSE,0
+test-hybrid-final.R,hybrid-final,supplied frame charts retain exact values and identity,6,6,0,FALSE,FALSE,0
+test-hybrid-final.R,hybrid-final,vectorized winner paths match the scalar authority exactly,12,12,0,FALSE,FALSE,0
+test-independent-api-parity.R,independent-api-parity,design-based public constructors accept the additive theme alias,29,29,0,FALSE,FALSE,0
+test-independent-api-parity.R,independent-api-parity,Sankey endpoint aliases preserve supplied flows and refuse ambiguity,4,4,0,FALSE,FALSE,0
+test-independent-api-parity.R,independent-api-parity,public specification roles never partially match presentation arguments,5,5,0,FALSE,FALSE,0
+test-independent-export-wire.R,independent-export-wire,long numeric coordinate packing preserves exact native wire values,5,5,0,FALSE,FALSE,0
+test-independent-export-wire.R,independent-export-wire,"packing leaves dates, named items, callbacks and identity rows alone",4,4,0,FALSE,FALSE,0
+test-independent-export-wire.R,independent-export-wire,columnar grouped row construction retains the public row objects exactly,5,5,0,FALSE,FALSE,0
+test-integrated-acceptance-3.R,integrated-acceptance-3,later physical axis edits survive retained designs and secondary axes,18,18,0,FALSE,FALSE,0
+test-integrated-acceptance-3.R,integrated-acceptance-3,authored native physical axes outrank named edits,2,2,0,FALSE,FALSE,0
+test-integrated-acceptance-3.R,integrated-acceptance-3,public Network forwards supplied relationship identities without calculating edges,4,4,0,FALSE,FALSE,0
+test-integrated-acceptance-3.R,integrated-acceptance-3,data-dependent native domains refresh and refused data retire the cache,7,7,0,FALSE,FALSE,0
+test-intensity-continuation.R,intensity-continuation,generated intensity follows theme/palette edits while science and native ramps persist,7,7,0,FALSE,FALSE,0
+test-intent-benchmark.R,intent-benchmark,the original 15 intents rank the declared card first,1,1,0,FALSE,FALSE,0
+test-intent-benchmark.R,intent-benchmark,corrected cards name the callable and the link contract,11,11,0,FALSE,FALSE,0
+test-intent-benchmark.R,intent-benchmark,novel intents rank the public card first,1,1,0,FALSE,FALSE,0
+test-intent-benchmark.R,intent-benchmark,map and word cloud stay undiscoverable when unimplemented,2,2,0,FALSE,FALSE,0
+test-intent-discovery.R,intent-discovery,declared intents resolve deterministically without invented matches,6,6,0,FALSE,FALSE,0
+test-intent-discovery.R,intent-discovery,catalog templates use the shared compiler and real public arguments,175,175,0,FALSE,FALSE,0
+test-intent-discovery.R,intent-discovery,every discovered workflow reference is installed and all sixteen scientific workflows are covered,129,129,0,FALSE,FALSE,0
+test-intent-discovery.R,intent-discovery,discovery is a fresh catalog read and templates render supplied values,6,6,0,FALSE,FALSE,0
+test-interaction-defaults.R,interaction-defaults,a short line keeps a horizontal navigator and the native toolbox,11,11,0,FALSE,FALSE,0
+test-interaction-defaults.R,interaction-defaults,explicit interaction switches stay authoritative,6,6,0,FALSE,FALSE,0
+test-interaction-defaults.R,interaction-defaults,family and series count choose different native controls,16,16,0,FALSE,FALSE,0
+test-interaction2.R,interaction2,native graph relationships retain explicit identities,5,5,0,FALSE,FALSE,0
+test-interaction2.R,interaction2,categorical Parallel keeps supplied labels and ordered factor levels,7,7,0,FALSE,FALSE,0
+test-interaction2.R,interaction2,Chord preserves source edge masses without asserting node totals,5,5,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,named grouped stacks use existing supplied grouping without preparation envelopes,10,10,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,direct wide and named stacking share one composition mapping,3,3,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,"layer styles are named, reusable and native overrides remain authoritative",18,18,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,mixed-chart tooltip callbacks and supplied context survive save/readback,4,4,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,bottom legends leave ordinary axis titles clear and native grid stays authoritative,2,2,0,FALSE,FALSE,0
+test-layer-convenience.R,layer-convenience,interval tooltip encoding reports endpoints instead of unrelated segment scalars,5,5,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,named bento spans and responsive placement preserve scientific children,16,16,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,malformed placements refuse without blank successful panels,12,12,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,grouped display reuses observed partitions and layout ids,7,7,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,legacy numeric leaf selectors traverse nested tabs inside named boards,3,3,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,explicit aspect viewports preserve chart-owned axes,3,3,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,live placement sends no scientific payload and retains native identities,13,13,0,FALSE,FALSE,0
+test-layout-milestone3.R,layout-milestone3,nested live placement uses stable public paths,8,8,0,FALSE,FALSE,0
+test-legend-continuation.R,legend-continuation,named legend navigation resets generated opposing anchors,66,66,0,FALSE,FALSE,0
+test-legend-continuation.R,legend-continuation,bottom legends and dense native navigation have separate lanes,3,3,0,FALSE,FALSE,0
+test-line-markers.R,line-markers,automatic Line markers respect supplied density across curated themes,48,48,0,FALSE,FALSE,0
+test-line-markers.R,line-markers,mixed overlay labels are quiet while explicit labels and pure bars remain,3,3,0,FALSE,FALSE,0
+test-line-markers.R,line-markers,endpoint names appear for a short comparison and yield to explicit choices,8,8,0,FALSE,FALSE,0
+test-line-markers.R,line-markers,"explicit markers, selected identities and saved continuation remain authoritative",9,9,0,FALSE,FALSE,0
+test-link-modes.R,link-modes,named composition link modes share one identity-only control path,15,15,0,FALSE,FALSE,0
+test-link-modes.R,link-modes,a display of independent selections keeps selection linking off native connect,6,6,0,FALSE,FALSE,0
+test-live-aesthetics.R,live-aesthetics,live named mappings reuse the retained compiler and explicit clearing,13,13,0,FALSE,FALSE,0
+test-live-aesthetics.R,live-aesthetics,new mappings compile replacement data and refuse before sending on structural errors,5,5,0,FALSE,FALSE,0
+test-live-position.R,live-position,opt-in live binding follows observed typed state through reordered registries,5,5,0,FALSE,FALSE,0
+test-live-position.R,live-position,missing or differently typed live state refuses before admission,8,8,0,FALSE,FALSE,0
+test-live-position.R,live-position,position preservation requires paused painted settled observation,10,10,0,FALSE,FALSE,0
+test-live-position.R,live-position,default first state and explicit empty registry states retain their contracts,5,5,0,FALSE,FALSE,0
+test-live-public.R,live-public,direct customization is discoverable and does not mutate supplied charts,8,8,0,FALSE,FALSE,0
+test-live-public.R,live-public,proxy queues exact wire and distinguishes applied browser acknowledgement,20,20,0,FALSE,FALSE,0
+test-live-public.R,live-public,public series and frame updates preserve supplied scientific ownership,11,11,0,FALSE,FALSE,0
+test-live-public.R,live-public,invalid structure and serialization fail before sending,5,5,0,FALSE,FALSE,0
+test-live-public.R,live-public,browser acknowledgements recover refused R templates without pretending sends applied,4,4,0,FALSE,FALSE,0
+test-live-public.R,live-public,late failed or refused acknowledgements do not discard newer applied templates,15,15,0,FALSE,FALSE,0
+test-living-player-edits.R,living-player-edits,saved mapped players edit supplied data with current styling and identities,8,8,0,FALSE,FALSE,0
+test-living-player-edits.R,living-player-edits,timing and authored position edits preserve the existing frame wire,11,11,0,FALSE,FALSE,0
+test-living-player-edits.R,living-player-edits,compositions edit only players without copying a full collection,5,5,0,FALSE,FALSE,0
+test-living-player-edits.R,living-player-edits,saved process players reuse supplied relationship structures and current styling,10,10,0,FALSE,FALSE,0
+test-living-player-edits.R,living-player-edits,experience guidance is shared catalog data with no analytical inference,3,3,0,FALSE,FALSE,0
+test-maturity-6.R,maturity-6,queued feedback cannot conceal an intermediate applied model,8,8,0,FALSE,FALSE,0
+test-maturity-6.R,maturity-6,nested editable and portable layout output requires no directory preparation,8,8,0,FALSE,FALSE,0
+test-maturity-6.R,maturity-6,event-only editing retains supplied data and option configuration,7,7,0,FALSE,FALSE,0
+test-maturity-6.R,maturity-6,readiness and late queue receipts follow actual model application,16,16,0,FALSE,FALSE,0
+test-milestone2-instrument.R,milestone2-instrument,a short scatter ensemble shows the supplied identity,3,3,0,FALSE,FALSE,0
+test-milestone2-instrument.R,milestone2-instrument,holdings stay supplied and change marks compare the previous state,12,12,0,FALSE,FALSE,0
+test-milestone2-instrument.R,milestone2-instrument,disagreeing or short holdings are refused and repeated keys are refused only for change,4,4,0,FALSE,FALSE,0
+test-milestone2-instrument.R,milestone2-instrument,the gauge domain is a color stop and sunburst names stay upright,8,8,0,FALSE,FALSE,0
+test-motion-navigation.R,motion-navigation,R step and rewind reuse current scenario supplied keys,3,3,0,FALSE,FALSE,0
+test-motion-navigation.R,motion-navigation,"R navigation refuses pending, playing and unsupplied boundaries",7,7,0,FALSE,FALSE,0
+test-named-mark-style.R,named-mark-style,named marker and stroke edits reuse retained configuration and native precedence,10,10,0,FALSE,FALSE,0
+test-named-mark-style.R,named-mark-style,paused supplied frames retain presentation across navigation and archives,4,4,0,FALSE,FALSE,0
+test-named-padding-media.R,named-padding-media,named retained padding survives generated responsive branches,8,8,0,FALSE,FALSE,0
+test-native-families.R,native-families,native families preserve supplied values and public persistence,19,19,0,FALSE,FALSE,0
+test-native-families.R,native-families,new native families use the existing shared spec compiler,4,4,0,FALSE,FALSE,0
+test-native-family-styling.R,native-family-styling,calendar paint preserves sparse days and authored options,15,15,0,FALSE,FALSE,0
+test-native-family-styling.R,native-family-styling,native mark styling preserves explicit supplied geometry,9,9,0,FALSE,FALSE,0
+test-native-path-conflicts.R,native-path-conflicts,normalized native path conflicts refuse before assembly,10,10,0,FALSE,FALSE,0
+test-native-path-conflicts.R,native-path-conflicts,disjoint object and array native edits remain supported,4,4,0,FALSE,FALSE,0
+test-nested-edit-paths.R,nested-edit-paths,explicit paths target nested views without rebuilding untouched views,12,12,0,FALSE,FALSE,0
+test-numeric.R,numeric,finite doubles round-trip through the HTML payload and JavaScript,10,10,0,FALSE,FALSE,0
+test-numeric.R,numeric,a plain htmlwidgets list without TOJSON_ARGS still uses 16 digits,1,1,0,FALSE,FALSE,0
+test-numeric.R,numeric,htmlwidgets:::toJSON is not replaced,2,2,0,FALSE,FALSE,0
+test-numeric.R,numeric,a finite stress sample round-trips on the HTML payload,4,4,0,FALSE,FALSE,0
+test-numeric.R,numeric,negative zero keeps its sign bit on the HTML payload,5,5,0,FALSE,FALSE,0
+test-numeric.R,numeric,Inf and NaN stop the render and leave the caller unchanged,10,10,0,FALSE,FALSE,0
+test-numeric.R,numeric,dates and fractional POSIXct follow the documented wire spelling,10,10,0,FALSE,FALSE,0
+test-numeric.R,numeric,indexes stay JSON scalars beside a high-precision series,4,4,0,FALSE,FALSE,0
+test-operating-points-example.R,operating-points-example,operating-point example retains supplied metrics and counts,13,13,0,FALSE,FALSE,0
+test-palette-rendered-closure.R,palette-rendered-closure,supplied palette seeds generated gradients while explicit series colors win,7,7,0,FALSE,FALSE,0
+test-parallel-presentation.R,parallel-presentation,raw parallel axes stay replaceable and unthemed,8,8,0,FALSE,FALSE,0
+test-parallel-presentation.R,parallel-presentation,public parallel keeps supplied coordinates and adapts display weight,21,21,0,FALSE,FALSE,0
+test-parallel-presentation.R,parallel-presentation,"explicit parallel weight, cohorts, long names, and missingness stay put",43,43,0,FALSE,FALSE,0
+test-parallel-presentation.R,parallel-presentation,parallel save and reopen keeps coordinates across a second theme,8,8,0,FALSE,FALSE,0
+test-parallel-presentation.R,parallel-presentation,parallel axis scaffolding survives quiet Cartesian themes,10,10,0,FALSE,FALSE,0
+test-parameter-ensemble.R,parameter-ensemble,"ensembles preserve parameter order, values, cohort keys and caller ownership",11,11,0,FALSE,FALSE,0
+test-parameter-ensemble.R,parameter-ensemble,parallel representation refuses incomplete coordinates and preserves empty input,5,5,0,FALSE,FALSE,0
+test-parameter-ensemble.R,parameter-ensemble,native axis arrays replace generated axes,1,1,0,FALSE,FALSE,0
+test-part-whole.R,part-whole,a pie keeps supplied names and values and separates slices with the paper,62,62,0,FALSE,FALSE,0
+test-part-whole.R,part-whole,"donut, rose, many slices, and native presentation keep the supplied values",19,19,0,FALSE,FALSE,0
+test-part-whole.R,part-whole,narrow pie media is a default and an explicit legend still shows the slices,7,7,0,FALSE,FALSE,0
+test-part-whole.R,part-whole,funnel order and gauge domain stay supplied while the paper and decal follow the chart,33,33,0,FALSE,FALSE,0
+test-path-order-parity.R,path-order-parity,supplied paths keep typed composite identities and explicit order,7,7,0,FALSE,FALSE,0
+test-phase-explorer-example.R,phase-explorer-example,phase example builders mark only exact supplied states,14,14,0,FALSE,FALSE,0
+test-plotengine-axis-scale.R,plotengine-axis-scale,numeric Cartesian scale configuration preserves supplied values and bindings,5,5,0,FALSE,FALSE,0
+test-plotengine-component-lifecycle.R,plotengine-component-lifecycle,clear replace and reintroduce native components preserve scientific tables,12,12,0,FALSE,FALSE,0
+test-plotengine-component-lifecycle.R,plotengine-component-lifecycle,plain World component updates keep retained and widget references current,9,9,0,FALSE,FALSE,0
+test-plotengine-component-lifecycle.R,plotengine-component-lifecycle,Live on a materialized World uses sparse frame style without duplicating supplied states,8,8,0,FALSE,FALSE,0
+test-plotengine-component-lifecycle.R,plotengine-component-lifecycle,live empty OptionManager collections refuse before transport,6,6,0,FALSE,FALSE,0
+test-plotengine-components.R,plotengine-components,typed root components support independent native instances,9,9,0,FALSE,FALSE,0
+test-plotengine-components.R,plotengine-components,ambiguous flattening keeps canonical typed native hierarchy,9,9,0,FALSE,FALSE,0
+test-plotengine-components.R,plotengine-components,constructor stack remains an admitted role after reopening,3,3,0,FALSE,FALSE,0
+test-plotengine-construction-reuse.R,plotengine-construction-reuse,current typed construction reuses only a matching presentation,20,20,0,FALSE,FALSE,0
+test-plotengine-construction-reuse.R,plotengine-construction-reuse,repeated native intent changes cannot cancel the option revision,9,9,0,FALSE,FALSE,0
+test-plotengine-construction-reuse.R,plotengine-construction-reuse,query arrays do not force scalar title edits through a full compiler,3,3,0,FALSE,FALSE,0
+test-plotengine-construction-reuse.R,plotengine-construction-reuse,"literal title replacement keeps native null, arrays and other intent",4,4,0,FALSE,FALSE,0
+test-plotengine-construction-reuse.R,plotengine-construction-reuse,constructor reuse is limited to literal title changes,3,3,0,FALSE,FALSE,0
+test-plotengine-dimensional-layers.R,plotengine-dimensional-layers,native dimensional layers retain explicit supplied roles through data updates,22,22,0,FALSE,FALSE,0
+test-plotengine-dimensional-layers.R,plotengine-dimensional-layers,grouped native-dimensional layers preserve supplied tuples and identities,34,34,0,FALSE,FALSE,0
+test-plotengine-display-modes.R,plotengine-display-modes,display modes preserve target styling and saved native values,10,10,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,supplied family roles preserve native values and relationships,9,9,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,network roles map explicit columns without changing supplied weights,5,5,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,supplied SurfaceViews registries and native Scene graph layouts are public,7,7,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,inapplicable common configuration refuses while mixed shared styles work,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,generated Forest media restores its inspector space and keeps native overrides,38,38,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,grouped public measures retain caller-selected native axes in supplied order,41,41,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,live Forest grid style sends derived media without observations,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,caller media replaces the generated option collection and survives reopening,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,GL host width is separate from line stroke width,10,10,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,Bar3D supplies the same bounded spatial display box as other GL families,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,live Forest themes recolor row ink without changing observations or identities,15,15,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,the native navigator reserves distinct bottom name and legend rows,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,curated generated grid defaults do not impersonate authored native insets,4,4,0,FALSE,FALSE,0
+test-plotengine-family-roles.R,plotengine-family-roles,generated vertical unit context wraps without dropping scientific words,4,4,0,FALSE,FALSE,0
+test-plotengine-forest-title-media.R,plotengine-forest-title-media,Forest title metrics and width restore with the native default media,24,24,0,FALSE,FALSE,0
+test-plotengine-forest-title-media.R,plotengine-forest-title-media,live Forest title edits transport their derived media without data,5,5,0,FALSE,FALSE,0
+test-plotengine-forest-title-media.R,plotengine-forest-title-media,scientific viewports have room without overriding authored height,10,10,0,FALSE,FALSE,0
+test-plotengine-forest-title-media.R,plotengine-forest-title-media,canonical generated inspector envelopes retain ownership across themes,2,2,0,FALSE,FALSE,0
+test-plotengine-forest-title-media.R,plotengine-forest-title-media,generated inspector observations use full foreground ink,2,2,0,FALSE,FALSE,0
+test-plotengine-native-precedence.R,plotengine-native-precedence,typed native header and grid intent outrank generated responsive branches,41,41,0,FALSE,FALSE,0
+test-plotengine-native-precedence.R,plotengine-native-precedence,empty typed native configurations are objects and explicit arrays remain arrays,7,7,0,FALSE,FALSE,0
+test-plotengine-native-precedence.R,plotengine-native-precedence,native runtime accepts recovered data unions and preserves rejection boundaries,5,5,0,FALSE,FALSE,0
+test-plotengine-native-precedence.R,plotengine-native-precedence,source-declared opaque custom data still rejects hostile and nonfinite values,6,6,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native arrays preserve exact element types and literal aliases,9,9,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native fixed tuples and pinned GL camera unions match Python,11,11,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native typed records and easing literals match Python,8,8,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,concrete generic line states construct update and reopen,4,4,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native emphasis literal retains strict basis validation,5,5,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,callback-containing objects and object arrays retain native shape,4,4,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,pinned browser stroke domains are closed,3,3,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,"source conditionals, intersections, dates and explicit clears preserve meaning",11,11,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,nested targeted states follow actual native series applicability,5,5,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,recovered native array items preserve exact data through update and archive,4,4,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native mapped visual channels have explicit fields and preserve science,5,5,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,upstream open values are portable and native callbacks are client JavaScript,6,6,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,GL arrays and positive geometry dimensions preserve supplied values,8,8,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native browser expressions stay explicit and unsafe for data-only export,4,4,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,native callback methods keep canonical property names,7,7,0,FALSE,FALSE,0
+test-plotengine-native-shapes.R,plotengine-native-shapes,finite native mapped keys and supplied category values are typed,9,9,0,FALSE,FALSE,0
+test-plotengine-nested-configuration.R,plotengine-nested-configuration,nested native objects use structural source compatibility,5,5,0,FALSE,FALSE,0
+test-plotengine-package-encoding.R,plotengine-package-encoding,group display separator has explicit portable UTF-8 encoding,3,3,0,FALSE,FALSE,0
+test-plotengine-package-encoding.R,plotengine-package-encoding,graphic native Pick properties have explicit typed R formals,9,9,0,FALSE,FALSE,0
+test-plotengine-package-encoding.R,plotengine-package-encoding,Forest generated heading metrics and reference caption follow the resolved theme,3,3,0,FALSE,FALSE,0
+test-plotengine-public-update.R,plotengine-public-update,Update owns retained layout while canonical native gap remains valid,5,5,0,FALSE,FALSE,0
+test-plotengine-public-update.R,plotengine-public-update,live aspect payload reuses retained scientific children,7,7,0,FALSE,FALSE,0
+test-plotengine-scene-parity.R,plotengine-scene-parity,replacement Scene exposes the existing nested group and note engines,15,15,0,FALSE,FALSE,0
+test-plotengine-scene-parity.R,plotengine-scene-parity,Network default relationships retain isolated supplied nodes,4,4,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,typed public API preserves direct scientific construction and targeted edits,1,1,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,typed live updates use sparse native options and retain the pending template,7,7,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,typed theme and composition operations preserve existing retained lifecycles,7,7,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,additional native effect-scatter layers retain their actual type,4,4,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,typed presentation cannot replace supplied observations or existing ids,3,3,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,typed native construction and explicit data updates reuse admitted lifecycles,8,8,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,canonical constructor stack and native 3D axis formals remain usable,6,6,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,Update uses typed themes and sends no supplied table for live theme appearance,7,7,0,FALSE,FALSE,0
+test-plotengine-typed-api.R,plotengine-typed-api,grouped multiple supplied measures reuse independent existing axes and layers,12,12,0,FALSE,FALSE,0
+test-plotengine-update-sizing.R,plotengine-update-sizing,retained sizing preserves data and survives nested archive reopening,13,13,0,FALSE,FALSE,0
+test-point-marks.R,point-marks,point marks keep supplied rows and follow the six themes,56,56,0,FALSE,FALSE,0
+test-point-marks.R,point-marks,supplied color and size stay display scales and native bounds win,21,21,0,FALSE,FALSE,0
+test-presentation-excellence.R,presentation-excellence,default bar readings stay short while supplied values stay exact,16,16,0,FALSE,FALSE,0
+test-presentation-excellence.R,presentation-excellence,semantic styles change presentation and keep scientific encodings,9,9,0,FALSE,FALSE,0
+test-presentation-excellence.R,presentation-excellence,scene ink and relationship lanes follow the supplied geometry,6,6,0,FALSE,FALSE,0
+test-presentation-excellence.R,presentation-excellence,heatmap cell readings keep the supplied cell and a contrast halo,6,6,0,FALSE,FALSE,0
+test-presentation.R,presentation,connect and update extend controls without a new contract version,17,17,0,FALSE,FALSE,0
+test-presentation.R,presentation,"the widget script resizes, links, and merges without evaluating option strings",6,6,0,FALSE,FALSE,0
+test-presentation.R,presentation,a placed board links copies and leaves the caller widget unchanged,20,20,0,FALSE,FALSE,0
+test-presentation.R,presentation,"board placement rejects overlap, mixed flow, and data frames",11,11,0,FALSE,FALSE,0
+test-presentation.R,presentation,board HTML uses a container query and keeps each option,11,11,0,FALSE,FALSE,0
+test-presentation.R,presentation,a prepared visualization can sit on a board,4,4,0,FALSE,FALSE,0
+test-presentation.R,presentation,board spacing stays on the element and as.tags renders the grid,11,11,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,supplied process structures render directly with persistent identities and group metadata,24,24,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,process frames use the public bridge and retain native options and event replacement,16,16,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,supplied node frames reuse the scene and no historical frame data is retained,4,4,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,"saved scenes read back without changing identity, native callbacks or metadata",3,3,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,direct supplied replacement and metadata refresh use the scene bridge,4,4,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,selected supplied frames retain caller ownership at the presentation boundary,1,1,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,native scene component overrides do not retain stale supplied metadata,3,3,0,FALSE,FALSE,0
+test-process-scene.R,process-scene,"prepared topology without coordinates uses owned placement, nested groups and semantic edges",7,7,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,automatic feedback placement is bounded deterministic and preserves source,4,4,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,post-bound restyling updates every frame and retains exact values and JS,10,10,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,named customization maps all ordinary display leaves,3,3,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,editable save and spec JSON reopen through the same lifecycle,8,8,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,common named formatting respects physical axes and native overrides,8,8,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,bound live collection customization updates every future frame,7,7,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,validator accepts the same explicit design registry as rendering,2,2,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,semantic and explicit scientific colors survive registered designs,3,3,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,scientific frame specs compile only the selected supplied grid,4,4,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,mixed primary and secondary formatters stay separate,2,2,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,explicit presentation intent survives native and retained materialization,2,2,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,shared specs update an existing live frame collection through public binding,6,6,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,combined font and formatter edits persist across process frame identity replay,5,5,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,sparse GL formatting does not freeze semantic colors or lose bounds,6,6,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,combined native label width and visibility keep both requests,3,3,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,ready distinguishes queued models and actual collection acknowledgements,4,4,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,default painted readings retain compact columns and exact series values,3,3,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,shared frame updates preserve callback row contracts when events are retained,3,3,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,repeated semantic restyling preserves axis contrast and explicit typography,16,16,0,FALSE,FALSE,0
+test-product-experience-3.R,product-experience-3,one-call named typography and native precedence match later customization,12,12,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,public creation is minimal and retains data and scientific context,9,9,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,explicit aggregation and mixed components use the owner boundary,7,7,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,common overrides and retained mutations are coherent,11,11,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,reusable theme objects inherit unless deliberately overridden,8,8,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,"native precedence, clear and refusal protect analytical mappings",7,7,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,"zoom and axis spacing distinguish omission, FALSE and zero",4,4,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,"configured charts retain annotations, layouts and legacy styling",6,6,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,secondary convenience styling cannot relabel further axes,4,4,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,explicit summary provenance remains visible and protected,7,7,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,ordinary native styling cannot obviously hide required context,8,8,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,default discovery preserves historical IDs and explicitly appends implemented scientific capabilities,6,6,0,FALSE,FALSE,0
+test-public-api-030.R,public-api-030,heatmap renderer wording is distinct from recorded upstream summaries,5,5,0,FALSE,FALSE,0
+test-public-call.R,public-call,short names match the long constructors and survive save and reopen,7,7,0,FALSE,FALSE,0
+test-public-call.R,public-call,"evolution, gauge, and discovery use the public roles",10,10,0,FALSE,FALSE,0
+test-public-relationships.R,public-relationships,one-call flow preserves weights and caller ownership,3,3,0,FALSE,FALSE,0
+test-public-relationships.R,public-relationships,one-call network retains supplied coordinates and refuses dangling ids,5,5,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,curated native themes and snapshot inheritance reuse the design contract,70,70,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,dense automatic controls respect explicit choices and native paths,8,8,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,explicit palettes repaint retained line series after theme changes,4,4,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,many short supplied groups do not imply a dense navigator,1,1,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,registered theme family definitions stay out of ordinary options,4,4,0,FALSE,FALSE,0
+test-quickstart-experience.R,quickstart-experience,frame cache preserves density-dependent automatic bar labels,4,4,0,FALSE,FALSE,0
+test-readme-m6.R,readme-m6,current README R programs are independent and match the generated page,28,28,0,FALSE,FALSE,0
+test-rectangle-regions.R,rectangle-regions,supplied rectangles and draws retain exact values and typed identities,15,15,0,FALSE,FALSE,0
+test-rectangle-regions.R,rectangle-regions,only necessary technical region shape safeguards apply,5,5,0,FALSE,FALSE,0
+test-register-series.R,register-series,a named custom series is registered without a new contract version,43,43,0,FALSE,FALSE,0
+test-relations.R,relations,network and sankey keep supplied endpoints and paint only the display,35,35,0,FALSE,FALSE,0
+test-relations.R,relations,an explicit network size and a native sankey color stay put,5,5,0,FALSE,FALSE,0
+test-relations.R,relations,a dense network stays one color and keeps the supplied ring,4,4,0,FALSE,FALSE,0
+test-render-adapter.R,render-adapter,the public renderer materializes retained charts through the existing widget compiler,8,8,0,FALSE,FALSE,0
+test-representation.R,representation,representation policy and data-check ownership are public,10,10,0,FALSE,FALSE,0
+test-representation.R,representation,prepared values stay put and non-finite transmission is refused,12,12,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,a resolved chart does not keep a stale option after customization,5,5,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,a theme change does not alter supplied candle values,3,3,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,a native series color stays authoritative and does not reset the window,4,4,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,navigation does not change analytical rows,4,4,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,clearing an authored native background removes that override,4,4,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,an edited returned option cannot poison the next read,3,3,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,in-place prepared data is visible on the next option read,3,3,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,"a saved chart reopens from the authored specification, not a derived option",7,7,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,the returned chart option is still schema-checked,2,2,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,a repeated constructor reuses the option without sharing the data table,3,3,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,one-branch edits match a full schema resolve,5,5,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,"repeated line, bar, and point charts reuse the option without sharing rows",15,15,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,a repeated forest reuses the option and does not share that option,4,4,0,FALSE,FALSE,0
+test-resolution-cache.R,resolution-cache,several distinct charts stay cached together,5,5,0,FALSE,FALSE,0
+test-response-surface-example.R,response-surface-example,response surface keeps supplied node values and exact cross sections,10,10,0,FALSE,FALSE,0
+test-responsive-native-edits.R,responsive-native-edits,later native layout intent refreshes existing generated width branches,6,6,0,FALSE,FALSE,0
+test-responsive-parallel.R,responsive-parallel,"ten dimensional phone axes retain data, labels and authored orientation",21,21,0,FALSE,FALSE,0
+test-responsive-parallel.R,responsive-parallel,dense parallel keeps exact data and all dimensions,35,35,0,FALSE,FALSE,0
+test-responsive-parallel.R,responsive-parallel,quiet themes clear generated Cartesian axis glow,4,4,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,event changes retain option resolution but never cache callback admission,7,7,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,OHLC non-finite values refuse while ordinary NA remains an explicit gap,26,26,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,native widget transformations retain only admitted callback bytes,3,3,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,constructor reuse equals full resolution for changed supplied observations,40,40,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,compatible constructor continuation actually avoids full recompilation,2,2,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,false legend and ambiguous currency use explicit public policies,3,3,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,time instants render in UTC unless native intent overrides,3,3,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,direct live payload and fused wire retain the existing serialized protocol,8,8,0,FALSE,FALSE,0
+test-runtime-closure-4.R,runtime-closure-4,partial retained native series styling preserves untouched scientific series,14,14,0,FALSE,FALSE,0
+test-runtime-closure-5.R,runtime-closure-5,derived live fragments equal the complete authoritative serializer,21,21,0,FALSE,FALSE,0
+test-runtime-closure-5.R,runtime-closure-5,spec validation reuses required public alias roles,8,8,0,FALSE,FALSE,0
+test-runtime-closure-5.R,runtime-closure-5,scene data updates retain engine initialization and admitted events,7,7,0,FALSE,FALSE,0
+test-runtime-closure-6.R,runtime-closure-6,full live payload remains authoritative without duplicate admission,14,14,0,FALSE,FALSE,0
+test-runtime-closure-6.R,runtime-closure-6,literal registered-theme reuse cannot confer callback admission,7,7,0,FALSE,FALSE,0
+test-runtime-closure-6.R,runtime-closure-6,literal theme snapshots are isolated from by-reference attribute edits,2,2,0,FALSE,FALSE,0
+test-scene.R,scene,"a supplied scene clips edges, pads groups, and keeps ids",54,54,0,FALSE,FALSE,0
+test-scene.R,scene,"vertical edges, data frames, and a second scene keep supplied identity",32,32,0,FALSE,FALSE,0
+test-scene.R,scene,scene input refuses broken geometry and the contract names the scene,19,19,0,FALSE,FALSE,0
+test-scene.R,scene,"layered placement, nested groups, and orthogonal routes keep identities",55,55,0,FALSE,FALSE,0
+test-scientific-geometry.R,scientific-geometry,"vector endpoints, identities and metadata survive native chart creation",13,13,0,FALSE,FALSE,0
+test-scientific-geometry.R,scientific-geometry,supplied contour components and vertex order stay distinct,9,9,0,FALSE,FALSE,0
+test-scientific-geometry.R,scientific-geometry,scientific geometry uses supplied ordering and explicit display limits,8,8,0,FALSE,FALSE,0
+test-scientific-geometry.R,scientific-geometry,path identity names cannot collide with internal row bookkeeping,3,3,0,FALSE,FALSE,0
+test-scientific-group-parity.R,scientific-group-parity,scientific public constructors reuse Group and Display,14,14,0,FALSE,FALSE,0
+test-scientific-theme-labels.R,scientific-theme-labels,ternary corners follow current theme while retaining labels and coordinates,9,9,0,FALSE,FALSE,0
+test-selection-entities.R,selection-entities,repeated identities are explicit and readable names remain independent,6,6,0,FALSE,FALSE,0
+test-selection-entities.R,selection-entities,grouped marks use exact source-row identities and absences have no identity,7,7,0,FALSE,FALSE,0
+test-selection-entities.R,selection-entities,mixed interval compositions attach identities only to primary-table marks,3,3,0,FALSE,FALSE,0
+test-selection-entities.R,selection-entities,empty grouped frames and registered absent identities stay representable,5,5,0,FALSE,FALSE,0
+test-simple-api.R,simple-api,theme values and named mappings retain portable charts,20,20,0,FALSE,FALSE,0
+test-spatial-3d.R,spatial-3d,"points keep supplied coordinates, identities and a visual size scale",20,20,0,FALSE,FALSE,0
+test-spatial-3d.R,spatial-3d,"a surface is the supplied rectangular grid in row-major y, x order",20,20,0,FALSE,FALSE,0
+test-spatial-3d.R,spatial-3d,paths keep vertex order and vectors are only the supplied endpoints,28,28,0,FALSE,FALSE,0
+test-spatial-3d.R,spatial-3d,"spatial frames play supplied states, including an explicit empty grid",13,13,0,FALSE,FALSE,0
+test-spatial-presentation.R,spatial-presentation,"point, path, and vector defaults follow the theme without moving coordinates",84,84,0,FALSE,FALSE,0
+test-spatial-presentation.R,spatial-presentation,a surface theme and an explicit camera leave the supplied grid alone,69,69,0,FALSE,FALSE,0
+test-staged-flows-example.R,staged-flows-example,"staged cohort flows retain supplied identities, weights and independent populations",15,15,0,FALSE,FALSE,0
+test-supplied-density-example.R,supplied-density-example,supplied density example preserves literal ordinates and scenario meaning,8,8,0,FALSE,FALSE,0
+test-supplied-density-example.R,supplied-density-example,"density board keeps exact panels, explicit bounds and source rows",14,14,0,FALSE,FALSE,0
+test-supplied-diagnostics-example.R,supplied-diagnostics-example,"diagnostic board preserves supplied values, observation identity and absence",15,15,0,FALSE,FALSE,0
+test-surface-views.R,surface-views,supplied fields and sparse cross-sections preserve values and ownership,10,10,0,FALSE,FALSE,0
+test-surface-views.R,surface-views,unmappable cells refuse without inventing a surface,4,4,0,FALSE,FALSE,0
+test-surface-views.R,surface-views,prepared and empty supplied registries retain their meaning,3,3,0,FALSE,FALSE,0
+test-tab-displays.R,tab-displays,tabs reuse composed boards and report sections without copying data or mutating callers,18,18,0,FALSE,FALSE,0
+test-tab-keyboard.R,tab-keyboard,tab semantics pair labels and panels and retain one tab stop,8,8,0,FALSE,FALSE,0
+test-ternary.R,ternary,ternary preserves supplied values and only projects display coordinates,15,15,0,FALSE,FALSE,0
+test-ternary.R,ternary,ternary trusts upstream values and preserves native override and empty cases,8,8,0,FALSE,FALSE,0
+test-ternary.R,ternary,installed supplied composition workflow preserves exact scenario and identity,4,4,0,FALSE,FALSE,0
+test-theme-integrity-v3.R,theme-integrity-v3,3D theme reading preserves native axis object and array shapes,14,14,0,FALSE,FALSE,0
+test-theme-integrity-v3.R,theme-integrity-v3,Surface3D theme-customize chains retain supplied scales and can reopen,32,32,0,FALSE,FALSE,0
+test-theme-integrity-v3.R,theme-integrity-v3,multiline calendar dates keep their family gap below explicit native intent,9,9,0,FALSE,FALSE,0
+test-theme-secondary-axes.R,theme-secondary-axes,named themes paint secondary axes without replacing their identities or mappings,576,576,0,FALSE,FALSE,0
+test-theme-secondary-axes.R,theme-secondary-axes,secondary axis native formatting survives theme refresh and archive,22,22,0,FALSE,FALSE,0
+test-theme-secondary-axes.R,theme-secondary-axes,dual-axis responsive legend spacing retains authored placement,14,14,0,FALSE,FALSE,0
+test-theme-transitions.R,theme-transitions,theme changes reset generated title glow and preserve native effects,29,29,0,FALSE,FALSE,0
+test-transition-parity.R,transition-parity,explicit transition graph and board preserve supplied relationships,9,9,0,FALSE,FALSE,0
+test-transition-parity.R,transition-parity,Scene native arrangements reuse public graph lifecycle,9,9,0,FALSE,FALSE,0
+test-transition-parity.R,transition-parity,"transition signs are annotations, Network flow restrictions remain",2,2,0,FALSE,FALSE,0
+test-transition-system.R,transition-system,"transition views preserve sparse matrix, explicit zeros and typed state identities",17,17,0,FALSE,FALSE,0
+test-transition-system.R,transition-system,"focused supplied curves keep irregular order, scenarios and missing gaps",8,8,0,FALSE,FALSE,0
+test-transitions.R,transitions,public transitions keep supplied cells and follow the theme,28,28,0,FALSE,FALSE,0
+test-transitions.R,transitions,long state names keep the supplied zero and widen the matrix,4,4,0,FALSE,FALSE,0
+test-transitions.R,transitions,scene design keeps an explicit relationship color and retints the default,4,4,0,FALSE,FALSE,0
+test-transmission.R,transmission,"saved HTML keeps indexes, canary strings, and the local ECharts file",13,13,0,FALSE,FALSE,0
+test-transmission.R,transmission,a custom-series function stays a function and payload cells keep their types,8,8,0,FALSE,FALSE,0
+test-transmission.R,transmission,a named dataset collection is transmitted as a JSON array,5,5,0,FALSE,FALSE,0
+test-transmission.R,transmission,a named length-one array stays a JSON array,2,2,0,FALSE,FALSE,0
+test-transmission.R,transmission,an empty query is null on the wire,2,2,0,FALSE,FALSE,0
+test-transmission.R,transmission,click handlers are transmitted on controls,4,4,0,FALSE,FALSE,0
+test-transport-3d-example.R,transport-3d-example,"supplied 3D transport keeps distinct geometry, exact states and changing identities",24,24,0,FALSE,FALSE,0
+test-tree-label-reading.R,tree-label-reading,horizontal tree label reading preserves topology and native overrides,51,51,0,FALSE,FALSE,0
+test-tree-label-reading.R,tree-label-reading,dense Parallel caption fits a 320px host without dropping axes,2,2,0,FALSE,FALSE,0
+test-uncertainty-fan.R,uncertainty-fan,"multiple supplied intervals retain meaning, exact values and ownership",12,12,0,FALSE,FALSE,0
+test-uncertainty-fan.R,uncertainty-fan,explicit subsets and glyph-only mode do not invent omitted intervals,7,7,0,FALSE,FALSE,0
+test-uncertainty-fan.R,uncertainty-fan,supplied row order and separate series remain explicit,3,3,0,FALSE,FALSE,0
+test-uncertainty-fan.R,uncertainty-fan,raw supplied tables use one trusted snapshot and retain envelope equivalence,4,4,0,FALSE,FALSE,0
+test-update-presentation-closure.R,update-presentation-closure,data-only reuse equals fresh compilation and transports current values,11,11,0,FALSE,FALSE,0
+test-update-presentation-closure.R,update-presentation-closure,unsupported types refuse without a stale cached message,3,3,0,FALSE,FALSE,0
+test-update-presentation-closure.R,update-presentation-closure,data-dependent colors keep the existing full compile path,3,3,0,FALSE,FALSE,0
+test-update-presentation-closure.R,update-presentation-closure,"scale, sign, missingness and precision changes equal a fresh widget",3,3,0,FALSE,FALSE,0
+test-update-presentation-closure.R,update-presentation-closure,character category reuse equals fresh full messages across semantic changes,25,25,0,FALSE,FALSE,0
+test-vector-straight.R,vector-straight,supplied vectors explicitly draw straight displacements,4,4,0,FALSE,FALSE,0
+test-viewport-navigation.R,viewport-navigation,width branches preserve scientific data and native override priority,10,10,0,FALSE,FALSE,0
+test-viewport-navigation.R,viewport-navigation,semantic export preserves native and quiet choices,3,3,0,FALSE,FALSE,0
+test-viewport-navigation.R,viewport-navigation,different supplied cardinalities do not reuse stale width queries,2,2,0,FALSE,FALSE,0
+test-viewport-navigation.R,viewport-navigation,responsive layout and navigation remain independent native queries,10,10,0,FALSE,FALSE,0
+test-visual-excellence.R,visual-excellence,source-grounded line paint preserves observations and explicit intent,14,14,0,FALSE,FALSE,0
+test-visual-excellence.R,visual-excellence,faceted first-call reading formatters retain exact admitted provenance,1,1,0,FALSE,FALSE,0
+test-visual-excellence.R,visual-excellence,theme value channel refreshes with supplied updates and reopens exactly,3,3,0,FALSE,FALSE,0
+test-visual-families.R,visual-families,matrix mapping/defaults preserve supplied missing values and custom domain,8,8,0,FALSE,FALSE,0
+test-visual-families.R,visual-families,area fills fade and customize without changing exact data,6,6,0,FALSE,FALSE,0
+test-visual-families.R,visual-families,area constructor fill names match public Python roles,3,3,0,FALSE,FALSE,0
+test-visual-maturity-8.R,visual-maturity-8,dark canvases lift shared ink and keep explicit colors and encodings,24,24,0,FALSE,FALSE,0
+test-visual-maturity-8.R,visual-maturity-8,background-only restyle lifts ink through presentation ops,4,4,0,FALSE,FALSE,0
+test-visual-maturity-8.R,visual-maturity-8,scientific readings separate close values and keep units exact,22,22,0,FALSE,FALSE,0
+test-visual-maturity-8.R,visual-maturity-8,"narrow color bars, dark boards, and focus targets reflow without shrinking the hit area",26,26,0,FALSE,FALSE,0
+test-visual-quality.R,visual-quality,theme appearance does not create an area or alter slice values,66,66,0,FALSE,FALSE,0
+test-visual-quality.R,visual-quality,explicit native reading choices remain authoritative,3,3,0,FALSE,FALSE,0
+test-world-caption-layout.R,world-caption-layout,automatic legends clear scientific captions and preserve authored placement,12,12,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,R captures paused supplied position and selection without rebuilding observations,11,11,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,capture refuses unpainted playing pending and mismatched receipts,7,7,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,presentation edits and refusal recovery keep the matching retained player,3,3,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,linked multi-view snapshots refuse divergent supplied positions,2,2,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,new frame binding retains a current editable player,2,2,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,rebinding preserves authored group and panel dimensions for restoration,3,3,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,generated bar formatters survive capture but changed scripts stay refused,4,4,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,capture preserves an existing selection group instead of replacing it,1,1,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,composition cannot silently replace a captured view selection,2,2,0,FALSE,FALSE,0
+test-world-snapshot.R,world-snapshot,captured responsive players retain a concrete standalone panel height,2,2,0,FALSE,FALSE,0
+test-world.R,world,world is an ordinary editable board with exact supplied values,7,7,0,FALSE,FALSE,0
+test-world.R,world,targeted display edits preserve every untouched widget,4,4,0,FALSE,FALSE,0
+test-world.R,world,world captions use existing native subtitles with explicit precedence,3,3,0,FALSE,FALSE,0
+test-world.R,world,world panel height propagates to native htmlwidgets sizing policy,3,3,0,FALSE,FALSE,0
+test-world.R,world,world height survives saved data replacement and targeted edits,4,4,0,FALSE,FALSE,0

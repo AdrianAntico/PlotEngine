@@ -166,7 +166,7 @@
     "path": "gallery/areas.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/areas-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "areas",
@@ -175,7 +175,7 @@
     "path": "gallery/areas.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/areas-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "bars",
@@ -184,7 +184,7 @@
     "path": "gallery/bars.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/bars-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "bars",
@@ -193,7 +193,7 @@
     "path": "gallery/bars.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/bars-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "heatmap",
@@ -202,7 +202,7 @@
     "path": "gallery/heatmap.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/heatmap-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "heatmap",
@@ -211,7 +211,7 @@
     "path": "gallery/heatmap.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/heatmap-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "forest",
@@ -220,7 +220,7 @@
     "path": "gallery/forest.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/forest-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "forest",
@@ -229,7 +229,7 @@
     "path": "gallery/forest.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/forest-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "ternary",
@@ -238,7 +238,7 @@
     "path": "gallery/ternary.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/ternary-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "ternary",
@@ -247,7 +247,7 @@
     "path": "gallery/ternary.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/ternary-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "surface3d",
@@ -256,7 +256,7 @@
     "path": "gallery/surface3d.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/surface3d-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "surface3d",
@@ -265,7 +265,7 @@
     "path": "gallery/surface3d.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/surface3d-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "composition",
@@ -274,7 +274,7 @@
     "path": "gallery/composition.R",
     "interactive": false,
     "artifact": "man/figures/plotengine/composition-r.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   },
   {
     "gallery": "composition",
@@ -283,6 +283,6 @@
     "path": "gallery/composition.py",
     "interactive": false,
     "artifact": "man/figures/plotengine/composition-python.png",
-    "verification": "installed program and native render; source-specific receipt retained separately"
+    "verification": "historical image; current source-bound gallery uses atlas/BUILD-MANIFEST.json"
   }
 ]

@@ -1,6 +1,8 @@
-# PlotEngine implementation closure
+# PlotEngine implementation closure ? historical baseline
 
 **Development candidate; not release-cleared or independently certified.** Main was neither created nor updated. The complete predecessor history remains on `codex/public-api-replacement`.
+
+Current successor: [performance and visual qualification](PLOTENGINE-PERFORMANCE-VISUAL.md). The results below remain attached to their original source.
 
 ## Tested source and installed results
 
