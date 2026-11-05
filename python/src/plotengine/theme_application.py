@@ -202,6 +202,18 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                         if layer.get('line_width') is not None:paint.setdefault('lineStyle',{})['width']=layer['line_width']
                         own=layer.get('options') or {}
                         paint=merge(paint,{k:v for k,v in own.items() if k in ('lineStyle','itemStyle','label','select','blur','emphasis')})
+                if media:
+                    # Generated phone appearance must not undo caller-owned
+                    # series ink after save/reopen. Explicit native media is
+                    # resolved separately and retains its higher precedence.
+                    authored=(recipe.get('native') or {}).get('series') or []
+                    authored=authored if isinstance(authored,list) else [authored]
+                    identity=node.get('id') or ((option.get('series') or [{}])[i].get('id') if i<len(option.get('series') or []) else None)
+                    own=next((entry for entry in authored if isinstance(entry,dict) and identity is not None and entry.get('id')==identity),None)
+                    if own is None and i<len(authored) and isinstance(authored[i],dict) and not authored[i].get('id'):own=authored[i]
+                    if own:
+                        keys=('lineStyle','itemStyle','areaStyle','label','labelLine','emphasis','select','blur')
+                        paint=merge(paint,{key:deepcopy(own[key]) for key in keys if key in own})
                 return merge(node,paint)
             out['series']=components(out['series'],series)
         if not media and isinstance(out.get('media'),list) and 'media' not in (recipe.get('native') or {}):
