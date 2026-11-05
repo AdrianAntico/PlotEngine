@@ -1,0 +1,990 @@
+{
+  "canonical_renderer": "9da256443a9c0fc7b7b653aa1a4970ab631c607d",
+  "packaged_source": "fe868b3",
+  "baseline": {
+    "before": {
+      "width": 1100,
+      "scroll": 1100
+    },
+    "narrow": {
+      "width": 390,
+      "scroll": 1069
+    },
+    "diagnostic": {
+      "width": 390,
+      "scroll": 514
+    }
+  },
+  "Python_cases": [
+    {
+      "theme": "nocturne",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917803500",
+        "ec_1793917803501"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793917803500",
+        "ec_1793917803501"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 129.6666717529297,
+            "y": 219.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 219.6666717529297,
+            "right": 276.75001525878906,
+            "bottom": 311.00000762939453,
+            "left": 129.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793917803500",
+        "ec_1793917803501"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 139.6666717529297,
+            "y": 229.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 229.6666717529297,
+            "right": 286.75001525878906,
+            "bottom": 321.00000762939453,
+            "left": 139.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917803500",
+        "ec_1793917803501"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "studio",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917805663",
+        "ec_1793917805664"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 388.66668701171875,
+            "y": 210.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 535.7500305175781,
+            "bottom": 302.00000762939453,
+            "left": 388.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "studio",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793917805663",
+        "ec_1793917805664"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 128.6666717529297,
+            "y": 220.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 220.6666717529297,
+            "right": 275.75001525878906,
+            "bottom": 312.00000762939453,
+            "left": 128.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "studio",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793917805663",
+        "ec_1793917805664"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 139.6666717529297,
+            "y": 230.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 230.6666717529297,
+            "right": 286.75001525878906,
+            "bottom": 322.00000762939453,
+            "left": 139.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "studio",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917805663",
+        "ec_1793917805664"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 277.66668701171875,
+            "y": 210.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 424.7500305175781,
+            "bottom": 302.00000762939453,
+            "left": 277.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917807638",
+        "ec_1793917807639"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 388.66668701171875,
+            "y": 210.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 537.1666870117188,
+            "bottom": 302.00000762939453,
+            "left": 388.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793917807638",
+        "ec_1793917807639"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 126.66667175292969,
+            "y": 220.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 220.6666717529297,
+            "right": 275.1666717529297,
+            "bottom": 312.00000762939453,
+            "left": 126.66667175292969
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793917807638",
+        "ec_1793917807639"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 137.6666717529297,
+            "y": 230.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 230.6666717529297,
+            "right": 286.1666717529297,
+            "bottom": 322.00000762939453,
+            "left": 137.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "editorial",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917807638",
+        "ec_1793917807639"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 275.66668701171875,
+            "y": 210.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 424.16668701171875,
+            "bottom": 302.00000762939453,
+            "left": 275.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917809639",
+        "ec_1793917809640"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 388.66668701171875,
+            "y": 210.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 537.1666870117188,
+            "bottom": 302.00000762939453,
+            "left": 388.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793917809639",
+        "ec_1793917809640"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 126.66667175292969,
+            "y": 220.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 220.6666717529297,
+            "right": 275.1666717529297,
+            "bottom": 312.00000762939453,
+            "left": 126.66667175292969
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793917809639",
+        "ec_1793917809640"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 137.6666717529297,
+            "y": 230.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 230.6666717529297,
+            "right": 286.1666717529297,
+            "bottom": 322.00000762939453,
+            "left": 137.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793917809639",
+        "ec_1793917809640"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 275.66668701171875,
+            "y": 210.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 210.6666717529297,
+            "right": 424.16668701171875,
+            "bottom": 302.00000762939453,
+            "left": 275.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    }
+  ],
+  "R_cases": [
+    {
+      "theme": "nocturne",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793918065417",
+        "ec_1793918065418"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793918065417",
+        "ec_1793918065418"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 139.6666717529297,
+            "y": 269.66668701171875,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 269.66668701171875,
+            "right": 286.75001525878906,
+            "bottom": 361.0000228881836,
+            "left": 139.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793918065417",
+        "ec_1793918065418"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 157.6666717529297,
+            "y": 267.66668701171875,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 267.66668701171875,
+            "right": 304.75001525878906,
+            "bottom": 359.0000228881836,
+            "left": 157.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "nocturne",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793918065417",
+        "ec_1793918065418"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 292.66668701171875,
+            "y": 244.6666717529297,
+            "width": 147.08334350585938,
+            "height": 91.33333587646484,
+            "top": 244.6666717529297,
+            "right": 439.7500305175781,
+            "bottom": 336.00000762939453,
+            "left": 292.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793918067158",
+        "ec_1793918067159"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 288.66668701171875,
+            "y": 223.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 223.6666717529297,
+            "right": 437.16668701171875,
+            "bottom": 315.00000762939453,
+            "left": 288.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 390,
+      "scroll": 375,
+      "engines": [
+        "ec_1793918067158",
+        "ec_1793918067159"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 135.6666717529297,
+            "y": 238.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 238.6666717529297,
+            "right": 284.1666717529297,
+            "bottom": 330.00000762939453,
+            "left": 135.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 768,
+      "scroll": 768,
+      "engines": [
+        "ec_1793918067158",
+        "ec_1793918067159"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 152.6666717529297,
+            "y": 236.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 236.6666717529297,
+            "right": 301.1666717529297,
+            "bottom": 328.00000762939453,
+            "left": 152.6666717529297
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    {
+      "theme": "journal",
+      "width": 1100,
+      "scroll": 1100,
+      "engines": [
+        "ec_1793918067158",
+        "ec_1793918067159"
+      ],
+      "scientific_bits_equal": true,
+      "tooltips": [
+        {
+          "display": "block",
+          "rect": {
+            "x": 288.66668701171875,
+            "y": 222.6666717529297,
+            "width": 148.5,
+            "height": 91.33333587646484,
+            "top": 222.6666717529297,
+            "right": 437.16668701171875,
+            "bottom": 314.00000762939453,
+            "left": 288.66668701171875
+          }
+        },
+        {
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    }
+  ],
+  "R_installed_focused": {
+    "tests": 10,
+    "passed": 1013,
+    "failed": 0,
+    "errors": 0
+  },
+  "Python_installed_focused": {
+    "passed": 17,
+    "failed": 0
+  },
+  "raw_hashes": {
+    "TOOLTIP-BASELINE.txt": "66238004a7bfa598211dd3196eb81dcf64661e9eda97472b3e49a62c48c6cab2",
+    "TOOLTIP-CANDIDATE-2.txt": "465012cf0d6411784c3abfc68062dd32698a99be72c02c7afccdf660395ca43c",
+    "TOOLTIP-R-CANDIDATE-2.txt": "da014ade0c8b025e5c6e4fa3faa284ac2efa6d12a0ed98ccdba8251452675b73",
+    "PYTHON-FOCUSED.log": "82c8bbd87cf41221377e97e153172b3ca46847255d20edf2363cf21072e584e7",
+    "R-FOCUSED-2.log": "ee5e63e79327d753d5db62d9bc72c62c2f3554052926340273ca5a3bc517ae17",
+    "TOOLTIP-FINAL-LIVE.txt": "1f5fc29effd1a9238caddd7eb9b19ae0c9217761fe317bdc83567c9cddd3ac5d"
+  },
+  "final_tooltip_source": "3b7191fd1e7fce81ea59931759a61a5f5277632d",
+  "final_shared_native_live": {
+    "unconfined": "pe-native-tooltip",
+    "explicit": {
+      "className": "caller",
+      "transitionDuration": 0.6,
+      "position": [
+        10,
+        150
+      ]
+    },
+    "cases": [
+      {
+        "width": 1100,
+        "scroll": 1100,
+        "sameEngine": true,
+        "stage": "render_finished"
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "sameEngine": true,
+        "stage": "render_finished"
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "sameEngine": true,
+        "stage": "render_finished"
+      },
+      {
+        "width": 1100,
+        "scroll": 1100,
+        "sameEngine": true,
+        "stage": "render_finished"
+      }
+    ]
+  }
+}
