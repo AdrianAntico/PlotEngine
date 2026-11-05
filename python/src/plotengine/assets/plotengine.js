@@ -972,6 +972,18 @@ var viDefinition={
 
     function fitHeaderPatch(patch,beforeLayout) {
       if (!sourceOption || !patch) return;
+      // This existing post-patch presentation hook also keeps tooltip defaults
+      // aligned with retained native intent. Never inherit our generated class
+      // when a later live patch changes confine/className/position semantics.
+      if (Object.prototype.hasOwnProperty.call(patch,"tooltip") && patch.tooltip &&
+          !Array.isArray(patch.tooltip) && typeof patch.tooltip === "object") {
+        var oldTip=singleComponent(sourceOption.tooltip) || {};
+        var authoredTip=Object.assign({},oldTip,patch.tooltip);
+        sourceOption=Object.assign({},sourceOption,{tooltip:authoredTip});
+        var presented=boundedTooltips({tooltip:authoredTip}).tooltip;
+        if (beforeLayout) beforeLayout();
+        chart.setOption({tooltip:presented});
+      }
       var next=Object.assign({},sourceOption), changed=false;
       ['title','grid','legend','toolbox','media'].forEach(function(key){
         if (!Object.prototype.hasOwnProperty.call(patch,key)) return;
