@@ -185,7 +185,7 @@ Ternary <- function(dt=NULL,a,b,c,id=NULL,labels=c(a,b,c),
 }
 
 Surface3D <- function(dt=NULL,x,y,z,color=NULL,title=NULL,x_label=x,y_label=y,z_label=z,
-                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=180,data=NULL,theme=NULL) {
+                          xlim=NULL,ylim=NULL,zlim=NULL,native=list(),controls=NULL,metadata=list(),design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,z_formatter=NULL,camera_distance=260,data=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
  dt<-.vi_role(dt,data,"data")
