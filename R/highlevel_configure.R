@@ -123,6 +123,7 @@
     validate = FALSE
   )$option
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
+  if(!is.null(config$native$series)&&!inherits(config$native$series,'vi_replace')&&any(vapply(.vi_config_components(config$native$series),function(part)!is.null(part$id)||!is.null(part$name),logical(1))))config$native$series<-.vi_native_series_align(series,config$native$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
   config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
   title<-if(isTRUE(config$title)).vi_config_auto_title(core$specification) else if(is.null(config$title)||identical(config$title,FALSE))"" else config$title

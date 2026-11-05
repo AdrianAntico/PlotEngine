@@ -145,7 +145,7 @@ print('Generated',len(core)+len(families),'chart constructors,',len(layerfamilie
 # Public exports are derived from actual generated signatures, preserving imports/S3 registrations.
 namespace=ROOT/'NAMESPACE'
 lines=[line for line in namespace.read_text(encoding='utf-8').splitlines() if not line.startswith('export(')]
-public_names=list(pub)+exports+['Save','Open','Export','PlotOption','Live','State','Output','Render','Display','Panel','JS','Trust','World','Play','Pause','Step','Rewind','Seek','Snapshot','DataOnlyOption']
+public_names=list(pub)+exports+['perTarget','Save','Open','Export','PlotOption','Live','State','Output','Render','Display','Panel','JS','Trust','World','Play','Pause','Step','Rewind','Seek','Snapshot','DataOnlyOption']
 namespace.write_text('\n'.join(lines+[f'export({name})' for name in dict.fromkeys(public_names)])+'\n',encoding='utf-8',newline='\n')
 coverage=ROOT/'inst/config/plotengine-coverage-1.0.0.json'
 import hashlib

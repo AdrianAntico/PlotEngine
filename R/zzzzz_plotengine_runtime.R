@@ -224,17 +224,29 @@
  }
  for(config in targeted) {
   if(!identical(attr(config,'pe_constructor'),'series'))stop('Use series(...)',call.=FALSE)
-  target<-config$target;hits<-which(vapply(ss,function(x)identical(x$id,target),logical(1)))
-  if(!length(hits))hits<-which(vapply(ss,function(x)identical(x$name,target),logical(1)))
-  if(length(hits)!=1L)stop('series target is absent or ambiguous; use an exact id',call.=FALSE)
-  i<-hits[[1L]];patch<-.pe_native(config);n<-.pe_authority()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.pe_authority()$nodes[[n]]$keys))
-  if(length(bad))stop('series properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
-  incompatible<-names(patch)[!vapply(names(patch),function(key).pe_supports_native_property(ss[[i]]$type,key,patch[[key]]),logical(1))]
-  if(length(incompatible))stop('series nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
-  entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE
+  targets<-config$target
+  if(length(targets)==1L&&.pe_has_assignments(config))stop('Per-target values require an explicit multiple series target',call.=FALSE)
+  indices<-integer()
+  for(target in targets) {
+   hits<-which(vapply(ss,function(x)identical(x$id,target),logical(1)))
+   if(!length(hits))hits<-which(vapply(ss,function(x)identical(x$name,target),logical(1)))
+   if(length(hits)!=1L)stop('series target is absent or ambiguous; use an exact id',call.=FALSE)
+   if(hits[[1L]]%in%indices)stop('Duplicate resolved series target identity',call.=FALSE)
+   indices<-c(indices,hits[[1L]])
+  }
+  for(at in seq_along(indices)) {
+   i<-indices[[at]];patch<-.pe_native(.pe_resolve_target(config,targets,at));n<-.pe_authority()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.pe_authority()$nodes[[n]]$keys))
+   if(length(bad))stop('series properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
+   incompatible<-names(patch)[!vapply(names(patch),function(key).pe_supports_native_property(ss[[i]]$type,key,patch[[key]]),logical(1))]
+   if(length(incompatible))stop('series nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
+   entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE
+  }
  }
  if(any(changed)) {
-  for(i in which(changed))if(!is.null(ss[[i]]$id))entries[[i]]$id<-ss[[i]]$id
+  for(i in which(changed)) {
+   if(!is.null(ss[[i]]$id))entries[[i]]$id<-ss[[i]]$id
+   else if(!'name'%in%names(entries[[i]])&&!is.null(ss[[i]]$name)&&sum(vapply(ss,function(x)identical(x$name,ss[[i]]$name),logical(1)))==1L)entries[[i]]$name<-ss[[i]]$name
+  }
   # Positional placeholders remain when a native component has no authored id.
   root$series<-entries
  }

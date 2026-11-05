@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
 import re, math
-from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration,_shape_matches
+from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration,_shape_matches,_resolve_target,_has_assignments
 from .design import merge, native_overlay
 
 @dataclass(frozen=True)
@@ -93,16 +93,24 @@ def _patch(option,values,components):
         if selected:entries[i]=dict(id=s['id'],**selected) if s.get('id') else selected
     for config in targeted:
         if config._name!='series':raise TypeError('series requires series(...)')
-        name=config._values.get('target');series=_series(option)
-        hits=[i for i,s in enumerate(series) if s.get('id')==name]
-        if not hits:hits=[i for i,s in enumerate(series) if s.get('name')==name]
-        if len(hits)!=1:raise ValueError('series target is absent or ambiguous; use an exact stable id')
-        i=hits[0];native=SCHEMA['series_types'].get(series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
-        patch=config.native();bad=set(patch)-set(allowed)
-        if bad:raise ValueError('series properties not applicable to '+str(series[i].get('type'))+': '+','.join(sorted(bad)))
-        incompatible=[k for k,v in patch.items() if not _supports_native_property(series[i].get('type'),k,v)]
-        if incompatible:raise ValueError('series nested properties not applicable to '+str(series[i].get('type'))+': '+','.join(incompatible))
-        entries[i]=merge(entries.get(i,dict(id=series[i]['id']) if series[i].get('id') else {}),patch)
+        selector=config._values.get('target');native_series=_series(option)
+        targets=list(selector) if isinstance(selector,(list,tuple)) else [selector]
+        if not isinstance(selector,(list,tuple)) and _has_assignments(config):raise ValueError('Per-target values require an explicit multiple series target')
+        indices=[]
+        for name in targets:
+            hits=[i for i,s in enumerate(native_series) if s.get('id')==name]
+            if not hits:hits=[i for i,s in enumerate(native_series) if s.get('name')==name]
+            if len(hits)!=1:raise ValueError('series target is absent or ambiguous; use an exact stable id')
+            if hits[0] in indices:raise ValueError('Duplicate resolved series target identity')
+            indices.append(hits[0])
+        for at,i in enumerate(indices):
+            resolved=_resolve_target(config,targets,at)
+            native=SCHEMA['series_types'].get(native_series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
+            patch=resolved.native();bad=set(patch)-set(allowed)
+            if bad:raise ValueError('series properties not applicable to '+str(native_series[i].get('type'))+': '+','.join(sorted(bad)))
+            incompatible=[k for k,v in patch.items() if not _supports_native_property(native_series[i].get('type'),k,v)]
+            if incompatible:raise ValueError('series nested properties not applicable to '+str(native_series[i].get('type'))+': '+','.join(incompatible))
+            entries[i]=merge(entries.get(i,dict(id=native_series[i]['id']) if native_series[i].get('id') else {}),patch)
     if entries:
         # Address by stable id. No data/encode arrays are copied into a presentation patch.
         root['series']=[entries.get(i,{}) for i in range(max(entries)+1)]

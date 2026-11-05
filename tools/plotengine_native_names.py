@@ -91,3 +91,13 @@ def project_native_names(schema,old,union_properties):
         'keyword_fields':[{'native':k,'python':k+'_','r':k} for k in sorted({k for rec in result.values() for k in rec['properties'] if keyword.iskeyword(k)})],
         'target_selector':'series(target=exact_id_or_unambiguous_name); axis(axis=kind,index=zero_based_index)'}
     return result,names,naming
+
+
+def target_leaf(spec):
+    """Declaration-only scalar classification; runtime validates each assignment."""
+    kinds=set(spec.get('kinds',[]))
+    for shape in spec.get('accepted_shapes',[]):
+        if 'array' in shape or 'tuple' in shape or 'record' in shape or 'node' in shape:return False
+        if shape.get('kind')=='native_value' or 'intersection' in shape:return False
+        if shape.get('kind'):kinds.add(shape['kind'])
+    return bool(kinds) and not spec.get('any') and not kinds.intersection(('object','array')) and not spec.get('array') and not spec.get('nested')

@@ -30,6 +30,64 @@ class Configuration:
             else:dest[path[-1]]=_native(v)
         return out
 
+class perTarget:
+    """Explicit per-target values for native array/object unions.
+
+    values: complete positional list/tuple, or selective target-name dictionary.
+    An entry of None explicitly clears only that target. Native arrays otherwise
+    retain their ECharts meaning. Use only within series(target=[...]).
+    """
+    __slots__=('values',)
+    def __init__(self, values: Sequence[NativeValue] | Mapping[str, NativeValue]):
+        if not isinstance(values,(list,tuple,Mapping)) or not values:
+            raise ValueError('perTarget requires nonempty positional or named values')
+        if isinstance(values,Mapping) and any(not isinstance(k,str) or not k for k in values):
+            raise ValueError('perTarget names must be nonempty target identities')
+        object.__setattr__(self,'values',_freeze(values))
+    def __setattr__(self,name,value):raise TypeError('perTarget values are immutable')
+
+
+def _assignment(value,spec,key):
+    if isinstance(value,perTarget):return value
+    if key in ('data','source','value','coord','dimensions','encode'):return None
+    shapes=spec.get('accepted_shapes',[])
+    if not shapes:return None
+    # Named scalars cannot be native arrays. Typed native object/record values
+    # remain untouched, including gradients and rich label dictionaries.
+    if isinstance(value,Mapping):
+        if any('record' in shape for shape in shapes) or all(isinstance(v,Configuration) for v in value.values()):return None
+        return perTarget(value)
+    if isinstance(value,(list,tuple)) and not _shape_matches(value,shapes):return perTarget(value)
+    return None
+
+
+def _has_assignments(value):
+    if isinstance(value,perTarget):return True
+    if isinstance(value,Configuration):return any(_has_assignments(v) for v in value._values.values())
+    return False
+
+
+def _resolve_target(config,targets,at):
+    if not _has_assignments(config):return config
+    values={}
+    for key,value in config._values.items():
+        if isinstance(value,perTarget):
+            source=value.values
+            if isinstance(source,Mapping):
+                unknown=set(source)-set(targets)
+                if unknown:raise ValueError('Unknown selective targets: '+', '.join(sorted(unknown)))
+                if targets[at] not in source:continue
+                value=source[targets[at]]
+            else:
+                if len(source)!=len(targets):raise ValueError('Positional values require complete target coverage; no recycling')
+                value=source[at]
+        elif isinstance(value,Configuration):value=_resolve_target(value,targets,at)
+        # A selective nested object with no authored fields is omission.
+        if isinstance(value,Configuration) and not value._values:continue
+        values[key]=value
+    return type(config)(**values)
+
+
 NativeValue: TypeAlias = Union[str,float,bool,None,date,datetime,Configuration,'JS',Sequence['NativeValue'],Mapping[str,'NativeValue']]
 
 def _portable_native_value(value,depth=0):
@@ -44,6 +102,7 @@ def _portable_native_value(value,depth=0):
     return False
 
 def _native(value):
+    if isinstance(value,perTarget):raise ValueError('Per-target values require an explicit multiple series target')
     if isinstance(value,(date,datetime)):return value.isoformat()
     if isinstance(value,Configuration):return value.native()
     if isinstance(value,(list,tuple)):return [_native(x) for x in value]
@@ -82,7 +141,7 @@ def _nested_compatible(value,spec,*,element=False):
     refs=list(refs)+([spec['node']] if spec.get('node') else [])
     candidates=[SCHEMA['nodes'][r] for r in refs if r in SCHEMA['nodes'] and SCHEMA['nodes'][r].get('keys')]
     if not candidates:return True  # Native opaque/undeclared union: audit separately.
-    actual=value.native()
+    actual={PUBLIC[value._name].get('mappings',{}).get(k,k).split('.')[0] for k in value._values if k not in PUBLIC[value._name]['targets']}
     return any(node.get('open') or node.get('native_index_signature') or set(actual)<=set(node['keys']) for node in candidates)
 
 
@@ -155,7 +214,9 @@ def _configuration(name,values):
         if value is UNSET:continue
         key=public_key[:-1] if public_key.endswith('_') and keyword.iskeyword(public_key[:-1]) else public_key
         if key in rec['targets']:
-            if key in ('target','axis') and (not isinstance(value,str) or not value):raise ValueError(name+'.'+key+' requires a nonempty target')
+            if key=='target' and name=='series' and isinstance(value,(list,tuple)):
+                if not value or any(not isinstance(x,str) or not x for x in value) or len(set(value))!=len(value):raise ValueError('series targets must be nonempty distinct exact identities')
+            elif key in ('target','axis') and (not isinstance(value,str) or not value):raise ValueError(name+'.'+key+' requires a nonempty target')
             if key=='index' and (type(value) is not int or value<0):raise ValueError('axis.index is a zero-based nonnegative integer')
         elif key in rec.get('components',{}):
             if value is not None and (not isinstance(value,Configuration) or value._name!=key):raise TypeError(name+'.'+key+' requires a typed '+key+' value')
@@ -163,6 +224,16 @@ def _configuration(name,values):
             if key not in rec['properties']:raise TypeError('Unknown '+name+' property '+key)
             if value is not None:
                 spec=rec['properties'][key];kinds=_kinds(spec)
+                assignment=_assignment(value,spec,key)
+                if assignment is not None:
+                    candidates=assignment.values.values() if isinstance(assignment.values,Mapping) else assignment.values
+                    for candidate in candidates:_configuration(name,{key:candidate})
+                    out[key]=assignment
+                    continue
+                if isinstance(value,Configuration) and _has_assignments(value):
+                    if not _nested_compatible(value,spec):raise TypeError(name+'.'+key+' requires a structurally compatible native configuration')
+                    out[key]=value
+                    continue
                 nested=value.values() if isinstance(value,Mapping) else value if isinstance(value,(list,tuple)) else [value]
                 nested_spec=dict(spec,refs=[spec['object_values_ref']]) if spec.get('object_values_ref') and isinstance(value,Mapping) else spec
                 if any(not _nested_compatible(v,nested_spec,element=isinstance(value,(list,tuple))) for v in nested):raise TypeError(name+'.'+key+' requires a structurally compatible native configuration')

@@ -1,3 +1,37 @@
+# Explicit disambiguation for native arrays/objects; never emitted to ECharts.
+perTarget <- function(values) {
+ if(inherits(values,'pe_configuration')||!is.list(values)&&!is.atomic(values)||!length(values))stop('perTarget requires nonempty positional or named values',call.=FALSE)
+ n<-names(values)
+ if(!is.null(n)&&(anyNA(n)||any(!nzchar(n))||anyDuplicated(n)))stop('perTarget names must be nonempty distinct exact targets; no mixed naming',call.=FALSE)
+ structure(list(values=values),class='pe_per_target')
+}
+.pe_has_assignments <- function(value) {
+ if(inherits(value,'pe_per_target'))return(TRUE)
+ inherits(value,'pe_configuration')&&any(vapply(value,.pe_has_assignments,logical(1)))
+}
+.pe_resolve_target <- function(config,targets,at) {
+ if(!.pe_has_assignments(config))return(config)
+ values<-list()
+ for(key in names(config)) {
+  value<-config[[key]]
+  if(inherits(value,'pe_per_target')) {
+   source<-value$values
+   if(!is.null(names(source))) {
+    unknown<-setdiff(names(source),targets)
+    if(length(unknown))stop('Unknown selective targets: ',paste(unknown,collapse=', '),call.=FALSE)
+    if(!targets[[at]]%in%names(source))next
+    value<-source[[targets[[at]]]]
+   } else {
+    if(length(source)!=length(targets))stop('Positional values require complete target coverage; no recycling',call.=FALSE)
+    value<-source[[at]]
+   }
+  } else if(inherits(value,'pe_configuration'))value<-.pe_resolve_target(value,targets,at)
+  if(inherits(value,'pe_configuration')&&!length(value))next
+  values[key]<-list(value)
+ }
+ .pe_configuration(attr(config,'pe_constructor'),values)
+}
+
 .pe_missing <- new.env(parent=emptyenv())
 .pe_authority <- function() .vi_cfg_schema()
 .pe_nested_compatible <- function(value,spec,element=FALSE) {
@@ -6,7 +40,7 @@
  nodes<-.pe_authority()$nodes
  candidates<-Filter(function(n)length(n$keys)>0L,nodes[intersect(refs,names(nodes))])
  if(!length(candidates))return(TRUE) # Native opaque/undeclared unions remain audit items.
- actual<-names(.pe_native(value))
+ actual<-names(value);rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];actual<-setdiff(actual,unlist(rec$targets));actual<-vapply(actual,function(k){m<-rec$mappings[[k]];if(is.null(m))k else strsplit(m,'.',fixed=TRUE)[[1L]][[1L]]},'')
  any(vapply(candidates,function(n)isTRUE(n$open)||!is.null(n$native_index_signature)||all(actual%in%names(n$keys)),logical(1)))
 }
 .pe_portable_native_value <- function(value,depth=0L) {
@@ -118,7 +152,9 @@
  for(k in names(values)) {
   v<-values[[k]];if(identical(v,.pe_missing))next
   if(k%in%unlist(rec$targets)) {
-   if(k%in%c('target','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
+   if(k=='target'&&name=='series') {
+    if(!is.character(v)||!length(v)||anyNA(v)||any(!nzchar(v))||anyDuplicated(v))stop('series targets must be nonempty distinct exact identities',call.=FALSE)
+   } else if(k%in%c('target','axis')&&(!is.character(v)||length(v)!=1L||is.na(v)||!nzchar(v)))stop(name,'.',k,' requires one target',call.=FALSE)
    if(k=='index'&&(!is.numeric(v)||length(v)!=1L||!is.finite(v)||v<0||v!=as.integer(v)))stop('axis.index is a zero-based integer',call.=FALSE)
   } else if(k%in%names(rec$components)) {
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
@@ -134,6 +170,22 @@
    if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
    if(!is.null(spec$node))kinds<-union(kinds,'object')
    if(!is.null(v)) {
+    assignment<-inherits(v,'pe_per_target')
+    if(!assignment&&length(spec$accepted_shapes)&&length(kinds)&&!any(c('array','object')%in%kinds)&&!inherits(v,c('pe_configuration','JS_EVAL'))&&(length(v)!=1L||!is.null(names(v)))) {v<-perTarget(v);assignment<-TRUE}
+    if(!assignment&&is.list(v)&&!inherits(v,'pe_configuration')&&!is.null(names(v))&&length(spec$accepted_shapes)&&!'array'%in%kinds&&!.pe_shape_matches(v,spec$accepted_shapes)) {v<-perTarget(v);assignment<-TRUE}
+    if(!assignment&&is.atomic(v)&&!is.null(names(v))&&!inherits(v,'JS_EVAL')&&length(spec$accepted_shapes)) {
+     array_shapes<-Filter(function(x)'array'%in%names(x)||'tuple'%in%names(x),spec$accepted_shapes)
+     if(!length(array_shapes)||!.pe_shape_matches(v,array_shapes)) {v<-perTarget(v);assignment<-TRUE}
+    }
+    if(!assignment&&!k%in%c('data','source','value','coord','dimensions','encode')&&is.atomic(v)&&length(v)>1L&&length(spec$accepted_shapes)&&!.pe_shape_matches(v,spec$accepted_shapes)) {v<-perTarget(v);assignment<-TRUE}
+    if(assignment) {
+     for(candidate in as.list(v$values)).pe_configuration(name,stats::setNames(list(candidate),k))
+     out[k]<-list(v);next
+    }
+    if(inherits(v,'pe_configuration')&&.pe_has_assignments(v)) {
+     if(!.pe_nested_compatible(v,spec))stop(name,'.',k,' requires a structurally compatible native configuration',call.=FALSE)
+     out[k]<-list(v);next
+    }
     shapes<-spec$accepted_shapes
     record_only<-length(shapes)>0L&&all(vapply(shapes,function(x)'record'%in%names(x),logical(1)))
     if(record_only&&is.list(v)&&!length(v))names(v)<-character()
@@ -166,6 +218,7 @@
  result
 }
 .pe_native <- function(value) {
+ if(inherits(value,'pe_per_target'))stop('Per-target values require an explicit multiple series target',call.=FALSE)
  if(inherits(value,'Date'))return(as.character(value))
  if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)
  if(inherits(value,'pe_configuration')) {

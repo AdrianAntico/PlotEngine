@@ -1,3 +1,22 @@
+.vi_native_series_align <- function(series,patch) {
+ patches<-.vi_config_components(patch)
+ if(!length(series)||!length(patches)||inherits(patch,'vi_replace'))return(patches)
+ identified<-vapply(patches,function(part)is.list(part)&&(!is.null(part$id)||!is.null(part$name)),logical(1))
+ if(!any(identified))return(patches)
+ # Stateless native component matching, never an observation/position registry.
+ aligned<-rep(list(list()),max(length(series),length(patches)));occupied<-integer()
+ for(i in seq_along(patches)) {
+  part<-patches[[i]];if(is.list(part)&&!length(part))next
+  key<-if(is.list(part)&&!is.null(part$id))'id' else if(is.list(part)&&!is.null(part$name))'name' else NULL
+  hits<-if(is.null(key))integer() else which(vapply(series,function(x)identical(x[[key]],part[[key]]),logical(1)))
+  if(length(hits)>1L)stop('Ambiguous native series identity',call.=FALSE)
+  at<-if(length(hits))hits[[1L]] else i
+  if(at%in%occupied)stop('Duplicate native series identity assignment',call.=FALSE)
+  occupied<-c(occupied,at);aligned[at]<-list(part)
+ }
+ aligned
+}
+
 # Presentation resolution does not re-admit authored geometry or extension types.
 # Already-owned matrix payloads and types absent from the 2D schema are opaque.
 # The engine/registered extension still owns support; this confers no qualification.
@@ -13,6 +32,8 @@
  }
  saved<-list();series<-.vi_config_components(base$series)
  patches<-.vi_config_components(user$series);known<-vi_config_schema()$series_types
+ patches<-.vi_native_series_align(series,user$series)
+
  for(i in seq_along(series)) {
   source<-series[[i]];opaque<-is.character(source$type)&&!source$type%in%known
   matrix<-!is.null(dim(source$data))

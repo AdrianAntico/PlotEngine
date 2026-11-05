@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "single",
+    "title": "Single-series customization",
+    "R": "single.R",
+    "Python": "single.py"
+  },
+  {
+    "slug": "broadcast",
+    "title": "Scalar broadcast",
+    "R": "broadcast.R",
+    "Python": "broadcast.py"
+  },
+  {
+    "slug": "positional",
+    "title": "Complete positional settings with mixed property modes",
+    "R": "positional.R",
+    "Python": "positional.py"
+  },
+  {
+    "slug": "selective",
+    "title": "Selective named settings",
+    "R": "selective.R",
+    "Python": "selective.py"
+  },
+  {
+    "slug": "successive",
+    "title": "Successive Updates retain earlier properties",
+    "R": "successive.R",
+    "Python": "successive.py"
+  },
+  {
+    "slug": "save-reopen",
+    "title": "Named settings, save, reopen and continue",
+    "R": "save-reopen.R",
+    "Python": "save-reopen.py"
+  }
+]

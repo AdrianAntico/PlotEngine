@@ -75,8 +75,11 @@ def ann(sp,key=None):
   for ref in naming['property_nodes'].get(key,[]):local[ref]=key
  result=python_annotation(sp,nodes,local)
  if key in public and naming['property_nodes'].get(key) and key not in result.replace('[',' ').replace(']',' ').replace('|',' ').split():result=key+' | '+result
- return result
-py=['"""Generated explicit PlotEngine ECharts configuration constructors."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','try:','    from typing import Never','except ImportError:  # Python 3.10: the same uninhabited type.','    from typing import NoReturn as Never','from datetime import date, datetime','from ._configuration import Configuration, NativeValue, UNSET, _configuration','from .core import JS','']
+ # Expand only scalar-native leaf declarations; native arrays stay atomic.
+ from plotengine_native_names import target_leaf
+ if target_leaf(sp):result=result+' | Sequence['+result+'] | Mapping[str, '+result+' | None]'
+ return result+' | perTarget'
+py=['"""Generated explicit PlotEngine ECharts configuration constructors."""','from __future__ import annotations','from typing import Callable, Literal, Mapping, Sequence','try:','    from typing import Never','except ImportError:  # Python 3.10: the same uninhabited type.','    from typing import NoReturn as Never','from datetime import date, datetime','from ._configuration import Configuration, NativeValue, UNSET, _configuration, perTarget','from .core import JS','']
 r=['# Generated from inst/schema/echarts-option-6.1.0.json. Do not hand-edit.']
 exports=[];audit=[]
 for name,rec in public.items():
@@ -86,8 +89,9 @@ for name,rec in public.items():
  external=any(k.startswith('__') and not k.endswith('__') for k in pnames)
  indent='    ' if external else '        '
  if not external:py.append('class '+name+'(Configuration):')
- py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k],k) if k in props else (k if k in components else ('Literal['+', '.join(repr(v) for v in s['axis_targets'])+']' if k=='axis' else 'int' if k=='index' else 'str')))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
+ py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k],k) if k in props else (k if k in components else ('Literal['+', '.join(repr(v) for v in s['axis_targets'])+']' if k=='axis' else 'int' if k=='index' else 'str | Sequence[str]' if k=='target' else 'str')))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
  doc=name+' native '+rec['node']+'. Omitted fields inherit the native/theme value; None explicitly clears.\n\n'
+ doc+='Within series(target=[...]), scalar leaves broadcast; positional values require complete coverage; named values select exact targets. Native arrays stay atomic; perTarget(values=...) disambiguates native-array or object assignments.\n\n'
  for k,n in zip(keys,pnames):
   spec=props.get(k,{})
   purpose=spec.get('description') or ('Selects the existing '+k+' target.' if k in targets else 'Controls native '+rec['mappings'].get(k,k)+'.')
@@ -100,7 +104,7 @@ for name,rec in public.items():
  exports.append(name)
  for k in keys:
   audit.append({'native_node':rec['node'],'native_property':rec['mappings'].get(k,components.get(k,k)),'constructor':name,'formal_R':k,'formal_Python':k+'_' if keyword.iskeyword(k) else k,'accepted_schema':props.get(k,{}),'R_signature_generated':True,'Python_signature_generated':True,'native_mapping':'generated; runtime qualification pending','documentation':'mapping/types generated; full semantic prose audit pending','automated_test':'pending','applicable_chart_families':[typ for typ,n in s['series_types'].items() if k in nodes[n].get('keys',{})]})
-(ROOT/'python/src/plotengine/styles.py').write_text('\n'.join(py)+'\n__all__='+repr(exports)+'\n',encoding='utf-8',newline='\n')
+(ROOT/'python/src/plotengine/styles.py').write_text('\n'.join(py)+'\n__all__='+repr(exports+['perTarget'])+'\n',encoding='utf-8',newline='\n')
 (ROOT/'R/zzzz_plotengine_styles.R').write_text('\n'.join(r)+'\n',encoding='utf-8',newline='\n')
 (ROOT/'inst/config/plotengine-coverage-1.0.0.json').write_text(json.dumps({'source_schema_sha256':hashlib.sha256(PATH.read_bytes()).hexdigest(),'native_nodes':len(nodes),'native_property_declarations':sum(len(n.get('keys',{})) for n in nodes.values() if not n.get('public_projection_of')),'configuration_constructors':len(exports),'properties':audit,'uncovered_extension':'GL defaults/manual declarations are present; exhaustive accepted unions and native execution remain pending','declaration_dispositions':{'CallbackDataParams':'Engine-supplied callback input with non-authorable $vars; not a configuration constructor','TooltipPositionCallbackParams':'Engine-supplied callback input with non-authorable $vars; not a configuration constructor','SeriesOption':'Common base properties inherited into native series constructors and SeriesStyle target union'},'complete':False},indent=2),encoding='utf-8',newline='\n')
 # Build native help for every formal; semantic enrichment is tracked, not falsely marked complete.
@@ -122,7 +126,7 @@ for name,rec in public.items():
   detail=purpose+' Native path: '+rec['mappings'].get(k,rec.get('components',{}).get(k,k))+'. Native declaration: '+accepted+'.'
   if closed:detail+=' Literal alternatives: '+json.dumps(closed,ensure_ascii=False)+'. Other declared type alternatives remain available.'
   detail+=' Applicable native nodes: '+', '.join(spec.get('applicable_native_nodes',rec.get('applicable_native_nodes',[])))+'.'
-  detail+=' Omission inherits the engine/theme value; explicit NULL clears. Nested options use typed constructors. Invalid authored values are refused.'
+  detail+=' Omission inherits the engine/theme value; explicit NULL clears. Within series(target=c(...)), scalar leaves broadcast, complete positional values map in target order, and named values select exact targets. Native arrays remain atomic; perTarget(values=...) explicitly assigns array/object values or selective NULL. Nested options use identically named typed constructors. Invalid authored values are refused.'
   rd.append('\\item{'+rd_escape(k)+'}{'+rd_escape(detail)+'}')
  rd+=['}','\\value{An immutable typed PlotEngine configuration value.}','\\seealso{\\code{Update}, \\code{Lines}}']
  (helpdir/(name+'.Rd')).write_text('\n'.join(line.rstrip() for line in '\n'.join(rd).splitlines())+'\n',encoding='utf-8',newline='\n')
