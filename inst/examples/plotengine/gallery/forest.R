@@ -18,7 +18,7 @@ chart <- Forest(
   reference = 1.0,
   theme = "editorial",
   TitleStyle = TitleStyle(
-    text = "Supplied estimates and bounds"
+    text = "Supplied bounds"
   )
 )
 chart

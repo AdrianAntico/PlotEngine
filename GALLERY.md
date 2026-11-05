@@ -1,3 +1,21 @@
+# PlotEngine gallery
+
+These current images come from the installed replacement API at runtime commit `c6797b04b91c9a5bb1f8c49ae0f634fca0931bb4`. Every example constructs and prints its own explicitly illustrative observations. [Runnable R/Python programs and typed customization](README.md#visual-gallery) accompany the images. [Qualification and remaining limits](PLOTENGINE-CLOSURE.md) distinguish native rendering from declaration coverage.
+
+| Family | Python | R |
+| --- | --- | --- |
+| Areas | ![Python Areas](man/figures/plotengine/areas-python.png) | ![R Areas](man/figures/plotengine/areas-r.png) |
+| Bars | ![Python Bars](man/figures/plotengine/bars-python.png) | ![R Bars](man/figures/plotengine/bars-r.png) |
+| Heatmap | ![Python Heatmap](man/figures/plotengine/heatmap-python.png) | ![R Heatmap](man/figures/plotengine/heatmap-r.png) |
+| Forest | ![Python Forest](man/figures/plotengine/forest-python.png) | ![R Forest](man/figures/plotengine/forest-r.png) |
+| Ternary | ![Python Ternary](man/figures/plotengine/ternary-python.png) | ![R Ternary](man/figures/plotengine/ternary-r.png) |
+| Surface 3D | ![Python Surface 3D](man/figures/plotengine/surface3d-python.png) | ![R Surface 3D](man/figures/plotengine/surface3d-r.png) |
+| Responsive composition | ![Python Responsive composition](man/figures/plotengine/composition-python.png) | ![R Responsive composition](man/figures/plotengine/composition-r.png) |
+
+No image asserts fitted mathematics, confidence coverage, a forecast or an optimization result. The surface uses sixteen supplied ordinates; Forest endpoints are supplied bounds.
+
+<details><summary>Preserved predecessor visual references ? historical sources</summary>
+
 # PlotEngine visual reference gallery
 
 These maintained native-engine images preserve the qualified predecessor's visual lineage. They are not new API or current-source browser acceptance. Use the [PlotEngine README](README.md) for executable creation, typed configuration, Update, composition and persistence workflows.
@@ -360,3 +378,5 @@ Scientific coordinates and summaries are supplied; these reference images establ
 ## Surface and cross-sections
 
 ![Surface and cross-sections](man/figures/product-gallery/r-surfaceviews.png)
+
+</details>

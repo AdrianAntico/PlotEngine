@@ -8,7 +8,7 @@ Create a chart, discover its styling in your IDE, and keep the same vocabulary w
 
 *Actual installed PlotEngine output. Nocturne is the first-call default; observations are explicitly illustrative. [R and Python programs](#visual-gallery) reproduce the image through the public API.*
 
-This branch is the full public-API migration in progress, not a released or fully qualified candidate. See [migration status](PLOTENGINE-MIGRATION.md). The predecessor repository remains unchanged.
+This development branch implements the replacement public API. It is not a release: the synchronous full-replacement update workload remains a material performance limitation. See [migration status](PLOTENGINE-MIGRATION.md). The predecessor repository remains unchanged.
 
 Every example below constructs and prints its own illustrative observations. No example claims a forecast, optimization result or scientific finding. Configuration uses actual explicit formals, not an arbitrary style dictionary.
 
@@ -897,11 +897,11 @@ chart
 
 </details>
 
-### Supplied estimates and bounds
+### Supplied bounds
 
 | Python | R |
 |---|---|
-| ![Python Supplied estimates and bounds](man/figures/plotengine/forest-python.png) | ![R Supplied estimates and bounds](man/figures/plotengine/forest-r.png) |
+| ![Python Supplied bounds](man/figures/plotengine/forest-python.png) | ![R Supplied bounds](man/figures/plotengine/forest-r.png) |
 
 <details><summary>R — self-contained program</summary>
 
@@ -926,7 +926,7 @@ chart <- Forest(
   reference = 1.0,
   theme = "editorial",
   TitleStyle = TitleStyle(
-    text = "Supplied estimates and bounds"
+    text = "Supplied bounds"
   )
 )
 chart
@@ -957,7 +957,7 @@ chart = pe.Forest(
     reference=1.0,
     theme='editorial',
     TitleStyle=pe.TitleStyle(
-        text='Supplied estimates and bounds',
+        text='Supplied bounds',
         subtext='Illustrative supplied bounds; no confidence or coverage claim',
     ),
 )

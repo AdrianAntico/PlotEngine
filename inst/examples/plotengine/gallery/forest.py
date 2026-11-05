@@ -18,7 +18,7 @@ chart = pe.Forest(
     reference=1.0,
     theme='editorial',
     TitleStyle=pe.TitleStyle(
-        text='Supplied estimates and bounds',
+        text='Supplied bounds',
         subtext='Illustrative supplied bounds; no confidence or coverage claim',
     ),
 )

@@ -215,7 +215,7 @@
   },
   {
     "gallery": "forest",
-    "title": "Supplied estimates and bounds",
+    "title": "Supplied bounds",
     "language": "r",
     "path": "gallery/forest.R",
     "interactive": false,
@@ -224,7 +224,7 @@
   },
   {
     "gallery": "forest",
-    "title": "Supplied estimates and bounds",
+    "title": "Supplied bounds",
     "language": "python",
     "path": "gallery/forest.py",
     "interactive": false,

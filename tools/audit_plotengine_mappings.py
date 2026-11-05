@@ -201,7 +201,7 @@ if a.r_roundtrips:
         row['R_constructor_roundtrip']=by_id[row['id']]['status']
         row['R_constructor_failure']=by_id[row['id']]['failure']
     report['R_constructor_roundtrip_summary']={**dict(collections.Counter(row['R_constructor_roundtrip'] for row in results)),'clear_only_declarations_included':summary.get('native_declaration_clear_only',0)}
-    report['scope']['R']='actual exported formals/help and one sampled constructor admission/native readback per mapping; often empty containers; not exhaustive union-arm, installed-package, serialization transport or native/browser execution'
+    report['scope']['R']='actual exported formals/help and one sampled constructor admission/native readback per mapping; often empty containers; not exhaustive union-arm, serialization transport or native/browser execution; installation identity is recorded in the supplied R evidence'
     report['R_constructor_evidence_sha256']=hashlib.sha256(a.r_roundtrips.read_bytes()).hexdigest()
 a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(report,indent=2),encoding='utf-8')
 if a.write_inventory:
