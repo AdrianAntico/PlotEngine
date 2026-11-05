@@ -246780,6 +246780,8 @@
     }
   ],
   "exceptions": [],
+  "R_source_signature_parity": true,
+  "R_exports_checked": 235,
   "errors": [],
   "scope": "Source/signature generation check, not exhaustive runtime qualification."
 }

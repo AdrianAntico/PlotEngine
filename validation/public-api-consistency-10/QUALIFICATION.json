@@ -38,7 +38,11 @@
         "r": "global"
       }
     ],
-    "retired_type_descriptors": 3
+    "retired_type_descriptors": 3,
+    "original_mismatched_or_ambiguous_formals": 3822,
+    "original_ambiguous_formals": 861,
+    "R_generation_export_checks": 235,
+    "R_generation_operation_formal_checks": 1989
   },
   "browser": {
     "atlas_cases": 202,
@@ -65,7 +69,9 @@
       "all_loaded": true,
       "horizontal_overflow": false
     },
-    "signed_in_GitHub_DOM": "not available; not claimed"
+    "signed_in_GitHub_DOM": "not available; not claimed",
+    "ordinary_live_producer_implementation": "efd32a4e0b28a728fb79bc3e88c6ab4b035e39f4; final series/theme transport branch unchanged; final native family payload equivalence and full suites verified",
+    "final_axis_live_producer_implementation": "b00e512fd15ac91d8bb4aef8a99cbc429d132b32"
   },
   "performance": {
     "native_seconds": 7.9445,

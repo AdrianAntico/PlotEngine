@@ -14,6 +14,8 @@ The configuration workflow is now **copy parameter name ? call the same name ? i
 
 ## Complete naming audit
 
+The original checkpoint has **3822 mismatched or ambiguous typed formals** in its actual generated Python signatures, including **861 ambiguous formals**. The final generation check reports zero. [Exact baseline records and counting method](validation/public-api-consistency-10/NAMING-BASELINE.json). Shared unions change the denominator rather than carrying thousands of aliases forward.
+
 | Check | Result |
 | --- | --- |
 | Predecessor constructors accounted for | 980 |

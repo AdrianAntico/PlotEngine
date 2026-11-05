@@ -1,6 +1,6 @@
 """Generation-time public naming contract over the existing native schema."""
 from pathlib import Path
-import ast,json,keyword
+import ast,json,keyword,re
 from plotengine_native_names import object_refs
 ROOT=Path(__file__).resolve().parents[1]
 def audit(write=True):
@@ -8,9 +8,16 @@ def audit(write=True):
     public=schema['public_api'];constructors=public['constructors'];nodes=schema['nodes']
     syntax=ast.parse((ROOT/'python/src/plotengine/styles.py').read_text(encoding='utf-8'))
     classes={n.name:n for n in syntax.body if isinstance(n,ast.ClassDef)}
+    r_source=(ROOT/'R/zzzz_plotengine_styles.R').read_text(encoding='utf-8')
+    namespace=set(re.findall(r'^export\(([^)]+)\)',(ROOT/'NAMESPACE').read_text(encoding='utf-8'),re.M))
     pairs=[];errors=[]
     for owner,rec in constructors.items():
         if owner not in classes:errors.append('Missing callable: '+owner);continue
+        match=re.search(r'^'+re.escape(owner)+r'\s*<-\s*function\(([^\n]*)\)\s*\.pe_configuration',r_source,re.M)
+        expected=set(rec['targets'])|set(rec['properties'])|set(rec.get('components',{}))
+        actual=set(part.split('=')[0].strip().strip('`') for part in match[1].split(',')) if match else set()
+        if actual!=expected:errors.append('R/Python formal mismatch: '+owner)
+        if owner not in namespace:errors.append('Missing R exported callable: '+owner)
         init=next((x for x in classes[owner].body if isinstance(x,ast.FunctionDef) and x.name=='__init__'),None)
         if init is None:init=next(x for x in syntax.body if isinstance(x,ast.FunctionDef) and x.name=='_init_'+owner)
         signatures={x.arg:ast.unparse(x.annotation) for x in init.args.kwonlyargs}
@@ -38,6 +45,13 @@ def audit(write=True):
             if typed!={key}:errors.append(function.name+'.'+key+' ambiguous annotation '+repr(sorted(typed)))
             operation_pairs.append({'operation':function.name,'parameter':parameter.arg,'constructor':key,
                 'native_path':public.get('charts',{}).get(function.name,{}).get('components',{}).get(key,key)})
+    r_api=(ROOT/'R/zzzzz_plotengine_api.R').read_text(encoding='utf-8')
+    for pair in operation_pairs:
+        name=pair['operation'];line=next((line for line in r_api.splitlines() if line.startswith(name+' <- function(')),None)
+        arguments=line.split('function(',1)[1].split(') .pe_',1)[0] if line else ''
+        formal_names={part.split('=')[0].strip().strip('`') for part in arguments.split(',')}
+        native=pair['parameter'][:-1] if pair['parameter'].endswith('_') and keyword.iskeyword(pair['parameter'][:-1]) else pair['parameter']
+        if native not in formal_names:errors.append('Missing R operation typed formal: '+name+'.'+native)
     # Applicability is derived from native series references, not guessed from names.
     # Root components remain separate: a legend style can be authored on any family
     # even when that family's series does not own the same style field.
@@ -81,7 +95,7 @@ def audit(write=True):
     if any(r['constructor'] is None for r in native):errors.append('Missing native typed-field projection')
     record={'contract':'parameter = constructor at every typed depth','constructors':len(constructors),'typed_public_pairs':len(pairs),
         'native_typed_fields':len(native),'property_applicability':property_applicability,'documented_properties':len(property_applicability),'pairs':pairs,'operation_pairs':operation_pairs,'typed_operation_pairs':len(operation_pairs),'native_fields':native,'exceptions':public['naming']['exceptions'],
-        'errors':errors,'scope':'Source/signature generation check, not exhaustive runtime qualification.'}
+        'R_source_signature_parity':True,'R_exports_checked':len(constructors),'errors':errors,'scope':'Source/signature generation check, not exhaustive runtime qualification.'}
     if write:
         (ROOT/'inst/config/plotengine-naming-audit.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
         lines=['# Native-name configuration discovery','','Copy a typed parameter name and call it. This holds recursively in R and Python.','','```r','Update(chart, grid3D = grid3D(','  viewControl = viewControl(alpha = 32, beta = 35, distance = 260)', '))','```','','```python','pe.Update(chart, grid3D=pe.grid3D(','    viewControl=pe.viewControl(alpha=32, beta=35, distance=260)', '))','```','','A shared constructor exposes the union of applicable native fields. Its enclosing native component or series validates the authored fields and values. Incompatible use refuses before admission; it is never silently dropped. An explicit `series(type=...)` validates against that native series immediately. Use `series(target=...)` to update an exact existing id or unambiguous name.','','Omitted fields inherit; `NULL`/`None` explicitly clears. Native arrays remain arrays; scalar/callback alternatives remain available where declared. Python `global_` maps to R/native `global`. No retired Style-name aliases are exported.','','R native constructors can share names with base, graphics, utils or data.table functions. Use `PlotEngine::matrix(...)`, for example, for native configuration and `base::matrix(...)` for a data matrix. Namespace qualification preserves the same parameter/callable spelling. Internal base calls are qualified.','','The schema projects three former type-descriptor constructors out of the public API: legend page-formatter and axis-mapper callback inputs are engine-supplied; pictorial-bar `positionExtra` is a generic type descriptor, not an emitted field.','','[Machine-readable field/constructor/native-path/applicability audit](../inst/config/plotengine-naming-audit.json). The audit checks generated signatures and original native declarations; it does not claim exhaustive runtime or browser verification.','','## Component applicability','','The machine-readable audit also lists series-scoped chart-family applicability for each typed field, derived by following native references from each family. Root components such as legends and toolboxes have separate native contexts; availability of a constructor does not make every union field applicable to every family.','','Every row is generated from the pinned native schema. See installed constructor help for accepted scalar values, arrays and literal domains. The original native-node paths identify applicability more precisely than family names alone. Use `NativeChart` with the same typed native fields for expert construction; arbitrary executable callbacks remain subject to explicit Trust and safe-export rules.','','| Callable / typed parameter | Applicable native nodes | Native paths |','| --- | --- | --- |']
