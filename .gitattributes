@@ -11,5 +11,5 @@ python/evidence/native-1/** -text
 python/src/plotengine/assets/* -text
 inst/htmlwidgets/lib/vi-live/vi-live.js -text
 
-# Public atlas programs carry exact source hashes across platforms.
-inst/examples/plotengine/atlas/** text eol=lf
+# Source-bound atlas programs and manifests preserve their executed bytes.
+inst/examples/plotengine/atlas/** -text

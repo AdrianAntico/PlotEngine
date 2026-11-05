@@ -34,3 +34,8 @@ external evidence store. They were not replaced by reconstructed receipts.
 
 Archive equality, native completion, scientific-value checks and actual screenshots
 are distinct acceptance boundaries. None imply independent certification.
+
+A pre-publication Git audit also caught line-ending normalization of four lifecycle
+programs. Atlas source attributes now preserve their exact executed bytes. Every
+source and image checksum is checked against the Git index, not merely the working
+copy; the first unpublished normalization attempt remains in history.
