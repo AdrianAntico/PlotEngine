@@ -1,0 +1,1477 @@
+{
+  "tested_source": {
+    "commit": "97d2032c0f48c947927ecc08e7632d2e343d8d10",
+    "tree": "8e3a75c1f54ed9ef0fd123bc5ba8548352c897d7",
+    "runtime_commit": "054c7bb0f8849faaf57352bf08e6084ac0be4db3",
+    "runtime_tree": "4b70cddca58a3263e968c6c52df8a86ed69d1919",
+    "predecessor": "d8b4a0997c25f39b30a87da735d6fda7e9a5bc7c"
+  },
+  "R": {
+    "tests": 785,
+    "expectations": 9787,
+    "passed": 9774,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "skipped": 13
+  },
+  "Python": {
+    "tests": "927",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "1",
+    "time": "484.922"
+  },
+  "examples": [
+    {
+      "example": "single.py",
+      "language": "Python",
+      "sha256": "0656a44762391a86f0d8673e86b413bb210ac27ad88f37908793cdde503d47a0",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-single.py.log"
+    },
+    {
+      "example": "single.R",
+      "language": "R",
+      "sha256": "d453ab424ca9e4cb4b7c0e9e8c49a4faf676b8dcc25e5018888b30fee3296576",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-single.R.log"
+    },
+    {
+      "example": "broadcast.py",
+      "language": "Python",
+      "sha256": "af928f726a8dedee38331787131cc72a74526144a0d7f080a53b5e1b8c2cda85",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-broadcast.py.log"
+    },
+    {
+      "example": "broadcast.R",
+      "language": "R",
+      "sha256": "44a918b531151a72dc919863c85cf5c9652c9215292d99dbe4fd84feee045e95",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-broadcast.R.log"
+    },
+    {
+      "example": "positional.py",
+      "language": "Python",
+      "sha256": "7fcdec796ff1ceaca53fe957a71b4f541ef9c9458be5c4b4cfba2e8b92ec8530",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-positional.py.log"
+    },
+    {
+      "example": "positional.R",
+      "language": "R",
+      "sha256": "3ab80807855235bfc9759ca9f50a240d48238c48681b4e88e8032b0606549ce9",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-positional.R.log"
+    },
+    {
+      "example": "selective.py",
+      "language": "Python",
+      "sha256": "3dcb1f7d68731c160453e2d61a35348d3628eb1b137cb58fa70bf5fc08f9d701",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-selective.py.log"
+    },
+    {
+      "example": "selective.R",
+      "language": "R",
+      "sha256": "1d9750f4d7f8fa478cff74ff8c5243c9717d5267d9a4d35de14d9f59c4f26b8e",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-selective.R.log"
+    },
+    {
+      "example": "successive.py",
+      "language": "Python",
+      "sha256": "b55335eca5c6701d99dc1190ecc9162442968d151ce98ecab488389b4b3e6c8f",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-successive.py.log"
+    },
+    {
+      "example": "successive.R",
+      "language": "R",
+      "sha256": "0a8b6d2540434960bfe789e50914556dd6a9ecb7db1f43cdc551a7767e825ae8",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-successive.R.log"
+    },
+    {
+      "example": "save-reopen.py",
+      "language": "Python",
+      "sha256": "603af72ab87e1ee61483b445cc635b7b43dfc1a0e5f1b75e554307d20722406f",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-save-reopen.py.log"
+    },
+    {
+      "example": "save-reopen.R",
+      "language": "R",
+      "sha256": "4e5a296c62b53672bf29f6ff6860c205d3e99253ead440d574c2110a5142142a",
+      "returncode": 0,
+      "log": "UTF8-EXAMPLE-save-reopen.R.log"
+    }
+  ],
+  "naming": {
+    "constructors": 235,
+    "typed_public_pairs": 1211,
+    "typed_operation_pairs": 1989,
+    "native_typed_fields": 3123,
+    "errors": []
+  },
+  "installed_python_source_wheel_bindings": [
+    {
+      "file": "__init__.py",
+      "source_sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe",
+      "wheel_sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe",
+      "installed_sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe"
+    },
+    {
+      "file": "_api_runtime.py",
+      "source_sha256": "8a4140509c1ef5ae648be5af1e03c9ff461c2056cc8540750ccf8a4aca9a2db6",
+      "wheel_sha256": "8a4140509c1ef5ae648be5af1e03c9ff461c2056cc8540750ccf8a4aca9a2db6",
+      "installed_sha256": "8a4140509c1ef5ae648be5af1e03c9ff461c2056cc8540750ccf8a4aca9a2db6"
+    },
+    {
+      "file": "_configuration.py",
+      "source_sha256": "ae38cf7328324e74194fdcda3d16a3d878a666fe7ed9eb5849c41c606124d799",
+      "wheel_sha256": "ae38cf7328324e74194fdcda3d16a3d878a666fe7ed9eb5849c41c606124d799",
+      "installed_sha256": "ae38cf7328324e74194fdcda3d16a3d878a666fe7ed9eb5849c41c606124d799"
+    },
+    {
+      "file": "_data.py",
+      "source_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76",
+      "wheel_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76",
+      "installed_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76"
+    },
+    {
+      "file": "_layout.py",
+      "source_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096",
+      "wheel_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096",
+      "installed_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096"
+    },
+    {
+      "file": "_scene.py",
+      "source_sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f",
+      "wheel_sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f",
+      "installed_sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f"
+    },
+    {
+      "file": "advanced.py",
+      "source_sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269",
+      "wheel_sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269",
+      "installed_sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269"
+    },
+    {
+      "file": "api.py",
+      "source_sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc",
+      "wheel_sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc",
+      "installed_sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc"
+    },
+    {
+      "file": "assets/capabilities.json",
+      "source_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+      "wheel_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+      "installed_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5"
+    },
+    {
+      "file": "assets/CONTRACT.md",
+      "source_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8",
+      "wheel_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8",
+      "installed_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8"
+    },
+    {
+      "file": "assets/curated-designs.json",
+      "source_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6",
+      "wheel_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6",
+      "installed_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6"
+    },
+    {
+      "file": "assets/echarts-gl.min.js",
+      "source_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+      "wheel_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+      "installed_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842"
+    },
+    {
+      "file": "assets/echarts-option-6.1.0.json",
+      "source_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1",
+      "wheel_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1",
+      "installed_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1"
+    },
+    {
+      "file": "assets/echarts.min.js",
+      "source_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+      "wheel_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+      "installed_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57"
+    },
+    {
+      "file": "assets/LICENSE",
+      "source_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+      "wheel_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+      "installed_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+    },
+    {
+      "file": "assets/LICENSE.echarts",
+      "source_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "wheel_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "installed_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "file": "assets/LICENSE.echarts-gl",
+      "source_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+      "wheel_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+      "installed_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4"
+    },
+    {
+      "file": "assets/NOTICE.echarts",
+      "source_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+      "wheel_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+      "installed_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784"
+    },
+    {
+      "file": "assets/plotengine.js",
+      "source_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e",
+      "wheel_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e",
+      "installed_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e"
+    },
+    {
+      "file": "assets/python-mount.js",
+      "source_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7",
+      "wheel_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7",
+      "installed_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7"
+    },
+    {
+      "file": "assets/scene-painters.json",
+      "source_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc",
+      "wheel_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc",
+      "installed_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc"
+    },
+    {
+      "file": "assets/shared-assets.json",
+      "source_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b",
+      "wheel_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b",
+      "installed_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b"
+    },
+    {
+      "file": "assets/spec.schema.json",
+      "source_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4",
+      "wheel_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4",
+      "installed_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4"
+    },
+    {
+      "file": "assets/vi-layout.js",
+      "source_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+      "wheel_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+      "installed_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7"
+    },
+    {
+      "file": "assets/vi-live.js",
+      "source_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+      "wheel_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+      "installed_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c"
+    },
+    {
+      "file": "assets/vi-player.js",
+      "source_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+      "wheel_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+      "installed_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081"
+    },
+    {
+      "file": "assets/vi-selection.js",
+      "source_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+      "wheel_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+      "installed_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e"
+    },
+    {
+      "file": "basis.py",
+      "source_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1",
+      "wheel_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1",
+      "installed_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1"
+    },
+    {
+      "file": "charts.py",
+      "source_sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1",
+      "wheel_sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1",
+      "installed_sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1"
+    },
+    {
+      "file": "core.py",
+      "source_sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f",
+      "wheel_sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f",
+      "installed_sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f"
+    },
+    {
+      "file": "data_only.py",
+      "source_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6",
+      "wheel_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6",
+      "installed_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6"
+    },
+    {
+      "file": "design.py",
+      "source_sha256": "2f114c4aaec747bb65ffcf1949b75d1d44ab1c181b650dd6c8ea05daa61ff01c",
+      "wheel_sha256": "2f114c4aaec747bb65ffcf1949b75d1d44ab1c181b650dd6c8ea05daa61ff01c",
+      "installed_sha256": "2f114c4aaec747bb65ffcf1949b75d1d44ab1c181b650dd6c8ea05daa61ff01c"
+    },
+    {
+      "file": "discovery.py",
+      "source_sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce",
+      "wheel_sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce",
+      "installed_sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce"
+    },
+    {
+      "file": "display.py",
+      "source_sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e",
+      "wheel_sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e",
+      "installed_sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e"
+    },
+    {
+      "file": "examples/__init__.py",
+      "source_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41",
+      "wheel_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41",
+      "installed_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41"
+    },
+    {
+      "file": "examples/complete_workflow.py",
+      "source_sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa",
+      "wheel_sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa",
+      "installed_sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa"
+    },
+    {
+      "file": "examples/gallery.py",
+      "source_sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a",
+      "wheel_sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a",
+      "installed_sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a"
+    },
+    {
+      "file": "experience.py",
+      "source_sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f",
+      "wheel_sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f",
+      "installed_sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f"
+    },
+    {
+      "file": "group_display.py",
+      "source_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c",
+      "wheel_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c",
+      "installed_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c"
+    },
+    {
+      "file": "guide.py",
+      "source_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d",
+      "wheel_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d",
+      "installed_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d"
+    },
+    {
+      "file": "lifecycle.py",
+      "source_sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4",
+      "wheel_sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4",
+      "installed_sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4"
+    },
+    {
+      "file": "live.py",
+      "source_sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716",
+      "wheel_sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716",
+      "installed_sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716"
+    },
+    {
+      "file": "native_families.py",
+      "source_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8",
+      "wheel_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8",
+      "installed_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8"
+    },
+    {
+      "file": "navigation.py",
+      "source_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08",
+      "wheel_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08",
+      "installed_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08"
+    },
+    {
+      "file": "py.typed",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wheel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "relationships.py",
+      "source_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769",
+      "wheel_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769",
+      "installed_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769"
+    },
+    {
+      "file": "remaining.py",
+      "source_sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3",
+      "wheel_sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3",
+      "installed_sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3"
+    },
+    {
+      "file": "scientific.py",
+      "source_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a",
+      "wheel_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a",
+      "installed_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a"
+    },
+    {
+      "file": "spec.py",
+      "source_sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a",
+      "wheel_sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a",
+      "installed_sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a"
+    },
+    {
+      "file": "styles.py",
+      "source_sha256": "8b11b5d466102971e5cbc2bb1f1a26d63e9043aae2379e50537d157e1ea89677",
+      "wheel_sha256": "8b11b5d466102971e5cbc2bb1f1a26d63e9043aae2379e50537d157e1ea89677",
+      "installed_sha256": "8b11b5d466102971e5cbc2bb1f1a26d63e9043aae2379e50537d157e1ea89677"
+    },
+    {
+      "file": "theme_application.py",
+      "source_sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693",
+      "wheel_sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693",
+      "installed_sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693"
+    },
+    {
+      "file": "theme_readings.py",
+      "source_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56",
+      "wheel_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56",
+      "installed_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56"
+    },
+    {
+      "file": "theme_tokens.py",
+      "source_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245",
+      "wheel_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245",
+      "installed_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245"
+    }
+  ],
+  "installed_R_body_formals": [
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_common",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_effective_theme",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_axis",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_labels",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_caption_room",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_series",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_auto_title",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_preparation_caption",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_config_resolve_chart",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_cfg_fingerprint",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_option_stamp",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_resolution_copy",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_plot_option_compute",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_design_cache_copy",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_public_chart_copy",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_design_cache_get",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_design_cache_put",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_public_recall",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_validate_partial",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_resolution_store",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": ".vi_configure_assign",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": "vi_plot_option",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": "vi_configure",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "highlevel_configure.R",
+      "name": "vi_configuration_report",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "native_presentation.R",
+      "name": ".vi_native_series_align",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "native_presentation.R",
+      "name": ".vi_native_resolve",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "native_presentation.R",
+      "name": ".vi_presentation_merge",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "world_snapshot.R",
+      "name": ".vi_capture_bound_widget",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "world_snapshot.R",
+      "name": ".vi_snapshot_proxy",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "world_snapshot.R",
+      "name": "vi_snapshot",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": "perTarget",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_target_assignment",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_has_assignments",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_resolve_target",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_authority",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_nested_compatible",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_portable_native_value",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_shape_matches",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_intersection_shapes",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_configuration",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzz_plotengine_configuration.R",
+      "name": ".pe_native",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_host_dimensions",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_component_replacement",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_replacement_intent",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_typed_merge",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_forest_native_media",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_retained_patch",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_layer",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_supports_native_property",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_patch",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_construction_key",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_construction_recall",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_construct",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_update",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Save",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Open",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Export",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "PlotOption",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Live",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "State",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Output",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Render",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_render_widget",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "JS",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Trust",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Display",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Panel",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_construct_family",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "World",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Play",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Pause",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Step",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Rewind",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Seek",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "Snapshot",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_theme",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": "DataOnlyOption",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_native_chart",
+      "body_equal": true,
+      "formals_equal": true
+    },
+    {
+      "file": "zzzzz_plotengine_runtime.R",
+      "name": ".pe_theme_presentation",
+      "body_equal": true,
+      "formals_equal": true
+    }
+  ],
+  "retained_configuration_performance": {
+    "Python": {
+      "construction": {
+        "samples_seconds": [
+          0.2140695999842137,
+          0.21949939988553524,
+          0.2221028001513332,
+          0.21948460000567138,
+          0.21213870006613433
+        ],
+        "median_seconds": 0.21948460000567138,
+        "peak_python_traced_allocation_bytes": 4674399,
+        "retained_python_traced_bytes": 1641685
+      },
+      "retained_vector": {
+        "samples_seconds": [
+          0.025293100159615278,
+          0.024261799873784184,
+          0.02363190008327365,
+          0.02380510000512004,
+          0.022976099979132414
+        ],
+        "median_seconds": 0.02380510000512004,
+        "peak_python_traced_allocation_bytes": 127368,
+        "retained_python_traced_bytes": 56184
+      },
+      "retained_successive": {
+        "samples_seconds": [
+          0.41988949989899993,
+          0.417947200126946,
+          0.4315859000198543,
+          0.41477129980921745,
+          0.41423640004359186
+        ],
+        "median_seconds": 0.417947200126946,
+        "peak_python_traced_allocation_bytes": 189568,
+        "retained_python_traced_bytes": 66008
+      },
+      "series": 24,
+      "rows": 3,
+      "supplied_values": 72,
+      "vector_successive_exact_native_equal": true,
+      "scope": "Five ordered workstation samples. Tracemalloc is Python allocation, not process RSS or browser/GPU memory. No general performance claim."
+    },
+    "R": {
+      "series": 24,
+      "rows": 3,
+      "supplied_values": 72,
+      "vector_successive_exact_native_equal": true,
+      "measurements": [
+        {
+          "name": "construction",
+          "samples_seconds": [
+            0.00999999999999979,
+            0.02,
+            0,
+            0.00999999999999979,
+            0
+          ],
+          "median_seconds": 0.00999999999999979,
+          "r_profile_allocated_bytes": 238248,
+          "allocation_events": 150
+        },
+        {
+          "name": "retained_vector",
+          "samples_seconds": [
+            0.12,
+            0.12,
+            0.12,
+            0.12,
+            0.13
+          ],
+          "median_seconds": 0.12,
+          "r_profile_allocated_bytes": 3562080,
+          "allocation_events": 2528
+        },
+        {
+          "name": "retained_successive",
+          "samples_seconds": [
+            1.53,
+            1.52,
+            1.52,
+            1.5,
+            1.6
+          ],
+          "median_seconds": 1.52,
+          "r_profile_allocated_bytes": 33712728,
+          "allocation_events": 52352
+        }
+      ],
+      "scope": "Five ordered workstation samples. Rprofmem allocation events are not peak RSS, browser or GPU memory."
+    }
+  },
+  "matched_live": {
+    "vector": {
+      "command": "vector",
+      "dispatch_seconds": 0.1727834001649171,
+      "native_ack_seconds": 1.1862340001389384,
+      "series": 24,
+      "scope": "One ordered matched style run per independent identical view; native events may coalesce. Not 24 separately acknowledged paints."
+    },
+    "successive": {
+      "command": "successive",
+      "dispatch_seconds": 1.1381510000210255,
+      "native_ack_seconds": 2.1554404001217335,
+      "series": 24,
+      "scope": "One ordered matched style run per independent identical view; native events may coalesce. Not 24 separately acknowledged paints."
+    },
+    "exact_native_series": true,
+    "engines_preserved": true,
+    "native_event_counts": [
+      2,
+      2
+    ]
+  },
+  "original200": {
+    "engine": "ec_1793912601937",
+    "events": [
+      {
+        "ms": 8043.299999952316,
+        "title": "rev 1200",
+        "engine": "ec_1793912601937"
+      }
+    ],
+    "start": 1563.1000001430511,
+    "r": {
+      "elapsed": 7.45756196975708,
+      "construction": 1.790000000000006,
+      "update_dispatch_serialization_transport_queue": 5.649999999999991,
+      "full_replacements": 200,
+      "rows_per_replacement": 3
+    },
+    "pong": 9092,
+    "sameEngine": true,
+    "canvas": {
+      "width": 1070,
+      "height": 300
+    },
+    "rows": [
+      [
+        "a",
+        1200
+      ],
+      [
+        "b",
+        1200.5
+      ],
+      [
+        "c",
+        1200.3333333333333
+      ]
+    ],
+    "option": [
+      {
+        "left": 24,
+        "top": 22,
+        "itemGap": 8,
+        "textStyle": {
+          "color": "#DEEAFC",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "textShadowBlur": 10,
+          "lineHeight": 34,
+          "textShadowColor": "#5298FF",
+          "overflow": "break",
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "width": 1017
+        },
+        "subtextStyle": {
+          "color": "#9BAAC2",
+          "fontSize": 14,
+          "fontWeight": "500",
+          "lineHeight": 20,
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "overflow": "break",
+          "width": 1017
+        },
+        "text": "rev 1200",
+        "subtext": "Source: unspecified; currentness: unknown",
+        "width": "92%",
+        "z": 6,
+        "show": true,
+        "target": "blank",
+        "subtarget": "blank",
+        "backgroundColor": "rgba(0,0,0,0)",
+        "borderColor": "#3c3c41",
+        "borderWidth": 0,
+        "padding": 5,
+        "right": null,
+        "bottom": null
+      }
+    ],
+    "elapsed_to_final_native_s": 8.043299999952316,
+    "nativeMetrics": [
+      {
+        "name": "Documents",
+        "value": 1
+      },
+      {
+        "name": "Nodes",
+        "value": 85
+      },
+      {
+        "name": "LayoutCount",
+        "value": 0
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 18128036
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 97140736
+      }
+    ]
+  },
+  "preservation": {
+    "unchanged_native_js_files": 15,
+    "unchanged_binary_gallery_images": 1576,
+    "all_gallery_native_assets": 1610,
+    "full_binding_manifest_sha256": "ab68701b679b86b305672095a89a91c2da12564d6b11bbe757d36d74320fd402",
+    "note": "Canonical archive/wheel/install bytes match. Base/candidate gallery and native assets match; raw Git blob/archive text EOL differences are recorded in local full binding evidence. Existing gallery/runtime Git objects are unchanged."
+  },
+  "browser_raw_hashes": {
+    "BROWSER-VECTOR": "ec53ab1a1358581ada7dac72b0f98bbdf377919d50650725a702c6b1de75c746",
+    "BROWSER-SEQUENTIAL": "4a6bfc83832b703cbe8c01b92a64929e1e84dd58e9bd44249b2be4480c2ec39b",
+    "BROWSER-FINAL": "88683fdaf77c3dad7abdc08d971a5cdf2345ba468ddec28131100aa0d3d5e3d9",
+    "R-FINAL-VECTOR": "3f5c5b275858d7d7dabe657652b71f87535720fd269a72024296e3bc53886b78",
+    "R-FINAL-SEQUENTIAL": "cb187e975a7d8e90907236f647efc47c0b11ff4aa766cef34e3e64938975af0c",
+    "BROWSER-REOPEN-SETTLED-FINAL": "050b79a3639608a67dbdd28dc0536e79b2dfbed45321e50f14a128f2d4ce67c4",
+    "BROWSER-STATIC-R": "65237ac59c88eefcc7e186bf2a73311df740f05962888a787b86a113290cba50",
+    "MATCHED-LIVE-VERIFIED": "ac3f6f007f5e551a54233d68ffaa5410569b4ffae18a78cd2d74976497b8a274",
+    "CANDIDATE-BENCHMARK-200": "e271a409dccf35a9b5745be8d9d4cea4d1a557547b26dfb5eaa0f2adf06df930"
+  },
+  "source_specific_limits": [
+    "Native HTML tooltip hidden-transform overflow after hover/resize remains; visible chart bounds fit the tested matrix.",
+    "The explicit native 3D camera fixture clips axes at narrow width. Geometry/value checks do not establish general responsive 3D excellence.",
+    "Capture is last acknowledged retained recipe and observed selection, not atomic camera/zoom/unretained edits.",
+    "Optional external scientific package examples still contain obsolete vi_* calls; 13 failures reproduce against preserved predecessor with that optional ecosystem installed. No compatibility aliases were restored. Declared dependency qualification skips those 13 optional tests.",
+    "Python console examples need UTF-8 output for Polars table glyphs on Windows; CP1252 failures preserved.",
+    "Native fields accepting arrays/tuples use explicit perTarget to distinguish assignment from atomic native value. Singleton/repeated components without a target selector retain the native interface.",
+    "Performance figures are ordered workstation samples, not causal or general speed/RSS/GPU claims. Native events may coalesce;200 replacements do not prove200 distinct paints.",
+    "No independent Product-Ready certification performed."
+  ],
+  "artifact_hashes": {
+    "CANDIDATE-97d2032.zip": "477cb073d79e0fb1e1d6c45030d99a82b356325fc1b5f54658216ba883379e6c",
+    "candidate-wheels/plotengine-0.1.0-py3-none-any.whl": "311c92f41842627783102a9bd0cd163984e74c4a25df30aeff635f80d8a86669",
+    "candidate-r-build/PlotEngine_0.3.0.tar.gz": "9905d15a0b22650aa3dfa66aff6c32098c0ad2cd324fcded7d50355752cf7dc5",
+    "CANDIDATE-FULL-PYTHON.xml": "4e0a67aa939a5dc7e7c27eef817ebe3c5bc1e786ad098fb2a4452c957faf8059",
+    "CANDIDATE-FULL-R.json": "fb2f0c2468122960eb3f21ad93ca74365476a5ee857e7f278f85ea58ce39e45b",
+    "R-DEPENDENCIES.json": "2d50a08338a78c01eb23a336b19b113256ffc1ae5296c903835099a8ce0b7745",
+    "UTF8-EXAMPLES-VERIFIED.json": "53d10a8e3b5c393543c51379d90c74ac700765fea1140e330aa24820572f1bec"
+  },
+  "public_signatures": {
+    "series": {
+      "Python": "(*, target: 'str | Sequence[str]' = UNSET, maxCount: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, multiple: 'multiple | None | perTarget' = UNSET, single: 'single | None | perTarget' = UNSET, animation: 'bool | None | perTarget' = UNSET, animationDelay: 'float | JS | None | Sequence[float | JS | None] | Mapping[str, float | JS | None | None] | perTarget' = UNSET, animationDelayUpdate: 'float | JS | None | Sequence[float | JS | None] | Mapping[str, float | JS | None | None] | perTarget' = UNSET, animationDuration: 'float | JS | None | Sequence[float | JS | None] | Mapping[str, float | JS | None | None] | perTarget' = UNSET, animationDurationUpdate: 'float | JS | None | Sequence[float | JS | None] | Mapping[str, float | JS | None | None] | perTarget' = UNSET, animationEasing: \"Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | JS | None | Sequence[Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | JS | None] | Mapping[str, Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | JS | None | None] | perTarget\" = UNSET, animationEasingUpdate: \"Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | str | JS | None | Sequence[Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | str | JS | None] | Mapping[str, Literal['linear', 'quadraticIn', 'quadraticOut', 'quadraticInOut', 'cubicIn', 'cubicOut', 'cubicInOut', 'quarticIn', 'quarticOut', 'quarticInOut', 'quinticIn', 'quinticOut', 'quinticInOut', 'sinusoidalIn', 'sinusoidalOut', 'sinusoidalInOut', 'exponentialIn', 'exponentialOut', 'exponentialInOut', 'circularIn', 'circularOut', 'circularInOut', 'elasticIn', 'elasticOut', 'elasticInOut', 'backIn', 'backOut', 'backInOut', 'bounceIn', 'bounceOut', 'bounceInOut'] | str | JS | None | None] | perTarget\" = UNSET, animationThreshold: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, bevelSize: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, bevelSmoothness: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, blendMode: 'str | None | perTarget' = UNSET, blur: 'NativeValue | blur | None | perTarget' = UNSET, color: 'str | color | Sequence[str | color] | Sequence[str] | None | perTarget' = UNSET, colorBy: \"Literal['series', 'data'] | None | perTarget\" = UNSET, colorLayer: 'Sequence[Sequence[str | colorLayer]] | None | perTarget' = UNSET, colorMaterial: 'colorMaterial | None | perTarget' = UNSET, coord: 'float | str | date | datetime | None | Sequence[float | str | date | datetime | None] | Sequence[float | str | date | datetime | Sequence[float | str | date | datetime] | None] | None | perTarget' = UNSET, coordinateSystem: \"Literal['cartesian2d', 'polar', 'none', 'geo', 'calendar', 'matrix', 'radar', 'view', 'singleAxis'] | str | None | perTarget\" = UNSET, coordinateSystemUsage: \"Literal['data', 'box'] | None | perTarget\" = UNSET, cursor: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, data: \"Sequence[data | NativeValue] | Sequence[data | str | float | date | datetime | None | Sequence[str | float | date | datetime | None]] | Sequence[Sequence[Literal['-'] | float] | data] | Sequence[Sequence[str | float | date | datetime | None] | data] | NativeValue | Sequence[NativeValue] | Sequence[Literal['-'] | float | Sequence[Literal['-'] | float] | data] | Sequence[Literal['-'] | float | data] | Sequence[data | Sequence[str | float | date | datetime | None]] | Sequence[str | float | date | datetime | None | Sequence[str | float | date | datetime | None] | data] | Sequence[data] | Sequence[float] | data | Sequence[tuple[date | datetime | str | float, Literal['-'] | float, str] | Sequence[date | datetime | str | float | Literal['-'] | float | str]] | None | perTarget\" = UNSET, dataGroupId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, emphasis: 'emphasis | None | perTarget' = UNSET, geo3DIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, globeIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, grid3DIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, hatchingMaterial: 'hatchingMaterial | None | perTarget' = UNSET, hoverLayerThreshold: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, id: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, itemStyle: 'itemStyle | None | perTarget' = UNSET, label: 'label | None | perTarget' = UNSET, labelLayout: 'labelLayout | JS | None | perTarget' = UNSET, labelLine: 'labelLine | None | perTarget' = UNSET, lambertMaterial: 'lambertMaterial | None | perTarget' = UNSET, legendHoverLink: 'bool | None | perTarget' = UNSET, mainType: \"Literal['series'] | None | Sequence[Literal['series'] | None] | Mapping[str, Literal['series'] | None | None] | perTarget\" = UNSET, minHeight: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, name: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, onGridPlane: 'str | None | perTarget' = UNSET, progressive: 'Literal[False] | float | None | Sequence[Literal[False] | float | None] | Mapping[str, Literal[False] | float | None | None] | perTarget' = UNSET, progressiveChunkMode: \"Literal['mod'] | None | Sequence[Literal['mod'] | None] | Mapping[str, Literal['mod'] | None | None] | perTarget\" = UNSET, progressiveThreshold: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, realisticMaterial: 'realisticMaterial | None | perTarget' = UNSET, select: 'select | None | perTarget' = UNSET, selectedMap: \"Literal['all'] | Mapping[str, bool] | None | perTarget\" = UNSET, selectedMode: \"Literal['single', 'multiple', 'series'] | bool | None | Sequence[Literal['single', 'multiple', 'series'] | bool | None] | Mapping[str, Literal['single', 'multiple', 'series'] | bool | None | None] | perTarget\" = UNSET, seriesLayoutBy: \"Literal['column', 'row'] | None | perTarget\" = UNSET, shading: \"Literal['color', 'lambert', 'realistic', 'hatching'] | str | None | Sequence[Literal['color', 'lambert', 'realistic', 'hatching'] | str | None] | Mapping[str, Literal['color', 'lambert', 'realistic', 'hatching'] | str | None | None] | perTarget\" = UNSET, silent: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, stack: 'stack | str | None | Sequence[stack | str | None] | Mapping[str, stack | str | None | None] | perTarget' = UNSET, stackOrder: \"Literal['seriesAsc', 'seriesDesc'] | str | None | Sequence[Literal['seriesAsc', 'seriesDesc'] | str | None] | Mapping[str, Literal['seriesAsc', 'seriesDesc'] | str | None | None] | perTarget\" = UNSET, stackStrategy: \"Literal['samesign', 'all', 'positive', 'negative'] | str | None | Sequence[Literal['samesign', 'all', 'positive', 'negative'] | str | None] | Mapping[str, Literal['samesign', 'all', 'positive', 'negative'] | str | None | None] | perTarget\" = UNSET, stateAnimation: 'stateAnimation | None | perTarget' = UNSET, type: \"Literal['bar', 'boxplot', 'candlestick', 'chord', 'custom', 'effectScatter', 'funnel', 'gauge', 'graph', 'heatmap', 'line', 'lines', 'map', 'parallel', 'pictorialBar', 'pie', 'radar', 'sankey', 'scatter', 'sunburst', 'themeRiver', 'tree', 'treemap'] | str | None | Sequence[Literal['bar', 'boxplot', 'candlestick', 'chord', 'custom', 'effectScatter', 'funnel', 'gauge', 'graph', 'heatmap', 'line', 'lines', 'map', 'parallel', 'pictorialBar', 'pie', 'radar', 'sankey', 'scatter', 'sunburst', 'themeRiver', 'tree', 'treemap'] | str | None] | Mapping[str, Literal['bar', 'boxplot', 'candlestick', 'chord', 'custom', 'effectScatter', 'funnel', 'gauge', 'graph', 'heatmap', 'line', 'lines', 'map', 'parallel', 'pictorialBar', 'pie', 'radar', 'sankey', 'scatter', 'sunburst', 'themeRiver', 'tree', 'treemap'] | str | None | None] | perTarget\" = UNSET, universalTransition: 'bool | universalTransition | None | perTarget' = UNSET, z: 'float | None | perTarget' = UNSET, zlevel: 'float | None | perTarget' = UNSET, backgroundStyle: 'backgroundStyle | None | perTarget' = UNSET, barCategoryGap: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, barGap: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, barMaxWidth: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, barMinAngle: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, barMinHeight: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, barMinWidth: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, barWidth: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, clip: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, datasetId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, datasetIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, defaultBarGap: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, dimensions: 'Sequence[str | dimensions] | str | dimensions | None | perTarget' = UNSET, encode: 'encode | None | perTarget' = UNSET, large: 'bool | None | perTarget' = UNSET, largeThreshold: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, markArea: 'markArea | None | perTarget' = UNSET, markLine: 'markLine | None | perTarget' = UNSET, markPoint: 'markPoint | None | perTarget' = UNSET, polarId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, polarIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, realtimeSort: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, roundCap: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, sampling: \"Literal['none', 'average', 'min', 'max', 'minmax', 'sum', 'lttb'] | JS | None | Sequence[Literal['none', 'average', 'min', 'max', 'minmax', 'sum', 'lttb'] | JS | None] | Mapping[str, Literal['none', 'average', 'min', 'max', 'minmax', 'sum', 'lttb'] | JS | None | None] | perTarget\" = UNSET, showBackground: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, sourceHeader: \"Literal['auto'] | bool | float | None | Sequence[Literal['auto'] | bool | float | None] | Mapping[str, Literal['auto'] | bool | float | None | None] | perTarget\" = UNSET, tooltip: 'tooltip | None | perTarget' = UNSET, xAxisId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, xAxisIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, yAxisId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, yAxisIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, boxWidth: 'Sequence[str | float] | float | None | perTarget' = UNSET, layout: \"Literal['vertical', 'horizontal', 'none', 'force', 'circular', 'orthogonal', 'radial'] | str | None | Sequence[Literal['vertical', 'horizontal', 'none', 'force', 'circular', 'orthogonal', 'radial'] | str | None] | Mapping[str, Literal['vertical', 'horizontal', 'none', 'force', 'circular', 'orthogonal', 'radial'] | str | None | None] | perTarget\" = UNSET, bottom: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, calendarId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, calendarIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, center: 'Sequence[float | str] | Sequence[float | str] | Never | Never | str | float | None | perTarget' = UNSET, clockwise: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, edgeLabel: 'edgeLabel | None | perTarget' = UNSET, edges: 'Sequence[edges] | Sequence[NativeValue] | None | perTarget' = UNSET, endAngle: \"Literal['auto'] | float | None | Sequence[Literal['auto'] | float | None] | Mapping[str, Literal['auto'] | float | None | None] | perTarget\" = UNSET, geoId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, geoIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, height: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, left: 'float | str | None | perTarget' = UNSET, lineStyle: 'lineStyle | None | perTarget' = UNSET, links: 'Sequence[links] | None | perTarget' = UNSET, matrixId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, matrixIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, minAngle: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, nodeScaleRatio: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, nodes: 'Sequence[nodes | str | float | date | datetime | None | Sequence[str | float | date | datetime | None]] | Sequence[NativeValue] | Sequence[nodes] | None | perTarget' = UNSET, padAngle: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, radius: 'Sequence[float | str] | float | str | None | perTarget' = UNSET, right: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, roam: \"Literal['pan', 'move', 'zoom', 'scale'] | bool | None | perTarget\" = UNSET, roamTrigger: \"Literal['global', 'selfRect'] | None | None | Sequence[Literal['global', 'selfRect'] | None | None] | Mapping[str, Literal['global', 'selfRect'] | None | None | None] | perTarget\" = UNSET, scaleLimit: 'scaleLimit | None | perTarget' = UNSET, singleAxisId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, singleAxisIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, startAngle: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, symbol: 'str | JS | Sequence[str] | None | perTarget' = UNSET, symbolKeepAspect: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, symbolOffset: 'str | float | Sequence[str | float] | JS | Sequence[float | str] | None | perTarget' = UNSET, symbolRotate: 'float | JS | None | Sequence[float | JS | None] | Mapping[str, float | JS | None | None] | perTarget' = UNSET, symbolSize: 'float | Sequence[float] | JS | Sequence[float | str] | str | None | perTarget' = UNSET, top: 'float | str | None | perTarget' = UNSET, width: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, zoom: 'float | None | perTarget' = UNSET, itemPayload: 'Mapping[str, NativeValue] | None | perTarget' = UNSET, renderItem: 'JS | None | Sequence[JS | None] | Mapping[str, JS | None | None] | perTarget' = UNSET, effectType: \"Literal['ripple'] | None | Sequence[Literal['ripple'] | None] | Mapping[str, Literal['ripple'] | None | None] | perTarget\" = UNSET, rippleEffect: 'rippleEffect | None | perTarget' = UNSET, showEffectOn: \"Literal['render', 'emphasis'] | None | Sequence[Literal['render', 'emphasis'] | None] | Mapping[str, Literal['render', 'emphasis'] | None | None] | perTarget\" = UNSET, colorTexture: 'str | JS | None | Sequence[str | JS | None] | Mapping[str, str | JS | None | None] | perTarget' = UNSET, gridHeight: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, gridWidth: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, particleDensity: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, particleSize: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, particleSpeed: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, particleTrail: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, particleType: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, supersampling: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, funnelAlign: \"Literal['left', 'center', 'right', 'top', 'middle', 'bottom'] | None | perTarget\" = UNSET, gap: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, max: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, maxSize: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, min: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, minSize: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, orient: \"Literal['vertical', 'horizontal', 'LR', 'TB', 'RL', 'BT'] | None | Sequence[Literal['vertical', 'horizontal', 'LR', 'TB', 'RL', 'BT'] | None] | Mapping[str, Literal['vertical', 'horizontal', 'LR', 'TB', 'RL', 'BT'] | None | None] | perTarget\" = UNSET, sort: \"Literal['ascending', 'descending', 'none', 'desc', 'asc'] | JS | bool | None | Sequence[Literal['ascending', 'descending', 'none', 'desc', 'asc'] | JS | bool | None] | Mapping[str, Literal['ascending', 'descending', 'none', 'desc', 'asc'] | JS | bool | None | None] | perTarget\" = UNSET, anchor: 'anchor | None | perTarget' = UNSET, axisLabel: 'axisLabel | None | perTarget' = UNSET, axisLine: 'axisLine | None | perTarget' = UNSET, axisTick: 'axisTick | None | perTarget' = UNSET, detail: 'detail | None | perTarget' = UNSET, pointer: 'pointer | None | perTarget' = UNSET, progress: 'progress | None | perTarget' = UNSET, splitLine: 'splitLine | None | perTarget' = UNSET, splitNumber: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, title: 'title | None | perTarget' = UNSET, focusNodeAdjacency: \"Literal['inEdges', 'outEdges', 'allEdges'] | bool | None | perTarget\" = UNSET, focusNodeAdjacencyOn: 'str | None | perTarget' = UNSET, forceAtlas2: 'forceAtlas2 | None | perTarget' = UNSET, autoCurveness: 'bool | float | Sequence[float] | None | perTarget' = UNSET, categories: 'Sequence[categories] | None | perTarget' = UNSET, circular: 'circular | None | perTarget' = UNSET, draggable: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, edgeSymbol: 'str | Sequence[str] | None | perTarget' = UNSET, edgeSymbolSize: 'float | Sequence[float] | None | perTarget' = UNSET, force: 'force | None | perTarget' = UNSET, preserveAspect: \"Literal['contain', 'cover'] | bool | None | Sequence[Literal['contain', 'cover'] | bool | None] | Mapping[str, Literal['contain', 'cover'] | bool | None | None] | perTarget\" = UNSET, preserveAspectAlign: \"Literal['left', 'right', 'center'] | None | Sequence[Literal['left', 'right', 'center'] | None] | Mapping[str, Literal['left', 'right', 'center'] | None | None] | perTarget\" = UNSET, preserveAspectVerticalAlign: \"Literal['top', 'bottom', 'middle'] | None | Sequence[Literal['top', 'bottom', 'middle'] | None] | Mapping[str, Literal['top', 'bottom', 'middle'] | None | None] | perTarget\" = UNSET, blurSize: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, maxOpacity: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, minOpacity: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, pointSize: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, areaStyle: 'areaStyle | None | perTarget' = UNSET, connectNulls: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, endLabel: 'endLabel | None | perTarget' = UNSET, showAllSymbol: \"Literal['auto'] | bool | None | Sequence[Literal['auto'] | bool | None] | Mapping[str, Literal['auto'] | bool | None | None] | perTarget\" = UNSET, showSymbol: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, smooth: 'bool | float | None | Sequence[bool | float | None] | Mapping[str, bool | float | None | None] | perTarget' = UNSET, smoothMonotone: \"Literal['x', 'y', 'none'] | None | Sequence[Literal['x', 'y', 'none'] | None] | Mapping[str, Literal['x', 'y', 'none'] | None | None] | perTarget\" = UNSET, step: \"Literal[False, 'start', 'end', 'middle'] | None | Sequence[Literal[False, 'start', 'end', 'middle'] | None] | Mapping[str, Literal[False, 'start', 'end', 'middle'] | None | None] | perTarget\" = UNSET, triggerEvent: \"Literal['line', 'area'] | bool | None | Sequence[Literal['line', 'area'] | bool | None] | Mapping[str, Literal['line', 'area'] | bool | None | None] | perTarget\" = UNSET, triggerLineEvent: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, effect: 'effect | None | perTarget' = UNSET, polyline: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, postEffect: 'postEffect | None | perTarget' = UNSET, boxDepth: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, boxHeight: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, environment: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, groundPlane: 'groundPlane | None | perTarget' = UNSET, instancing: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, light: 'light | None | perTarget' = UNSET, map: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, regionHeight: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, temporalSuperSampling: 'temporalSuperSampling | None | perTarget' = UNSET, viewControl: 'viewControl | None | perTarget' = UNSET, aspectScale: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, boundingCoords: 'Sequence[Sequence[float]] | None | perTarget' = UNSET, geoCoord: 'Mapping[str, Sequence[float]] | None | perTarget' = UNSET, layoutCenter: 'Sequence[float | str] | None | perTarget' = UNSET, layoutSize: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, mapValueCalculation: \"Literal['sum', 'average', 'min', 'max'] | None | perTarget\" = UNSET, nameMap: 'Mapping[str, str] | None | perTarget' = UNSET, nameProperty: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, projection: 'projection | None | perTarget' = UNSET, showLegendSymbol: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, activeOpacity: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, inactiveOpacity: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, parallelAxisDefault: 'parallelAxisDefault | None | perTarget' = UNSET, parallelId: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, parallelIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, realtime: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, symbolBoundingData: 'float | Sequence[float] | None | perTarget' = UNSET, symbolClip: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, symbolMargin: 'Sequence[float | str] | float | str | None | perTarget' = UNSET, symbolPatternSize: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, symbolPosition: \"Literal['start', 'end', 'center'] | None | Sequence[Literal['start', 'end', 'center'] | None] | Mapping[str, Literal['start', 'end', 'center'] | None | None] | perTarget\" = UNSET, symbolRepeat: \"Literal['fixed'] | bool | float | None | Sequence[Literal['fixed'] | bool | float | None] | Mapping[str, Literal['fixed'] | bool | float | None | None] | perTarget\" = UNSET, symbolRepeatDirection: \"Literal['start', 'end'] | None | Sequence[Literal['start', 'end'] | None] | Mapping[str, Literal['start', 'end'] | None | None] | perTarget\" = UNSET, animationType: \"Literal['expansion', 'scale'] | None | Sequence[Literal['expansion', 'scale'] | None] | Mapping[str, Literal['expansion', 'scale'] | None | None] | perTarget\" = UNSET, animationTypeUpdate: \"Literal['transition', 'expansion'] | None | Sequence[Literal['transition', 'expansion'] | None] | Mapping[str, Literal['transition', 'expansion'] | None | None] | perTarget\" = UNSET, avoidLabelOverlap: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, emptyCircleStyle: 'emptyCircleStyle | None | perTarget' = UNSET, minShowLabelAngle: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, percentPrecision: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, roseType: \"Literal['radius', 'area'] | None | Sequence[Literal['radius', 'area'] | None] | Mapping[str, Literal['radius', 'area'] | None | None] | perTarget\" = UNSET, selectedOffset: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, showEmptyCircle: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, stillShowZeroSum: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, multiPolygon: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, show: 'bool | None | perTarget' = UNSET, radarId: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, radarIndex: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, layoutIterations: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, levels: 'Sequence[levels] | None | perTarget' = UNSET, nodeAlign: \"Literal['justify', 'left', 'right'] | None | Sequence[Literal['justify', 'left', 'right'] | None] | Mapping[str, Literal['justify', 'left', 'right'] | None | None] | perTarget\" = UNSET, nodeGap: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, nodeWidth: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, zoomScale: 'float | None | perTarget' = UNSET, nodeClick: \"Literal['rootToNode', 'link', False, 'zoomToNode'] | None | Sequence[Literal['rootToNode', 'link', False, 'zoomToNode'] | None] | Mapping[str, Literal['rootToNode', 'link', False, 'zoomToNode'] | None | None] | perTarget\" = UNSET, renderLabelForZeroData: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, dataShape: 'tuple[int, int] | Sequence[int] | None | perTarget' = UNSET, equation: 'equation | None | perTarget' = UNSET, parametric: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, parametricEquation: 'parametricEquation | None | perTarget' = UNSET, wireframe: 'wireframe | None | perTarget' = UNSET, boundaryGap: 'Sequence[str | float] | None | perTarget' = UNSET, edgeForkPosition: 'str | float | None | Sequence[str | float | None] | Mapping[str, str | float | None | None] | perTarget' = UNSET, edgeShape: \"Literal['polyline', 'curve'] | None | Sequence[Literal['polyline', 'curve'] | None] | Mapping[str, Literal['polyline', 'curve'] | None | None] | perTarget\" = UNSET, expandAndCollapse: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET, initialTreeDepth: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, leaves: 'leaves | None | perTarget' = UNSET, breadcrumb: 'breadcrumb | None | perTarget' = UNSET, childrenVisibleMin: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, clipWindow: \"Literal['origin', 'fullscreen'] | None | Sequence[Literal['origin', 'fullscreen'] | None] | Mapping[str, Literal['origin', 'fullscreen'] | None | None] | perTarget\" = UNSET, colorAlpha: \"Literal['none'] | Sequence[float] | None | perTarget\" = UNSET, colorMappingBy: \"Literal['value', 'index', 'id'] | None | Sequence[Literal['value', 'index', 'id'] | None] | Mapping[str, Literal['value', 'index', 'id'] | None | None] | perTarget\" = UNSET, colorSaturation: \"Literal['none'] | Sequence[float] | None | perTarget\" = UNSET, drillDownIcon: 'str | None | Sequence[str | None] | Mapping[str, str | None | None] | perTarget' = UNSET, leafDepth: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, squareRatio: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, upperLabel: 'upperLabel | None | perTarget' = UNSET, visibleMin: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, visualDimension: 'float | str | None | Sequence[float | str | None] | Mapping[str, float | str | None | None] | perTarget' = UNSET, visualMax: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, visualMin: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, zoomToNodeRatio: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET) -> 'None'",
+      "R_formals": [
+        "target",
+        "maxCount",
+        "multiple",
+        "single",
+        "animation",
+        "animationDelay",
+        "animationDelayUpdate",
+        "animationDuration",
+        "animationDurationUpdate",
+        "animationEasing",
+        "animationEasingUpdate",
+        "animationThreshold",
+        "bevelSize",
+        "bevelSmoothness",
+        "blendMode",
+        "blur",
+        "color",
+        "colorBy",
+        "colorLayer",
+        "colorMaterial",
+        "coord",
+        "coordinateSystem",
+        "coordinateSystemUsage",
+        "cursor",
+        "data",
+        "dataGroupId",
+        "emphasis",
+        "geo3DIndex",
+        "globeIndex",
+        "grid3DIndex",
+        "hatchingMaterial",
+        "hoverLayerThreshold",
+        "id",
+        "itemStyle",
+        "label",
+        "labelLayout",
+        "labelLine",
+        "lambertMaterial",
+        "legendHoverLink",
+        "mainType",
+        "minHeight",
+        "name",
+        "onGridPlane",
+        "progressive",
+        "progressiveChunkMode",
+        "progressiveThreshold",
+        "realisticMaterial",
+        "select",
+        "selectedMap",
+        "selectedMode",
+        "seriesLayoutBy",
+        "shading",
+        "silent",
+        "stack",
+        "stackOrder",
+        "stackStrategy",
+        "stateAnimation",
+        "type",
+        "universalTransition",
+        "z",
+        "zlevel",
+        "backgroundStyle",
+        "barCategoryGap",
+        "barGap",
+        "barMaxWidth",
+        "barMinAngle",
+        "barMinHeight",
+        "barMinWidth",
+        "barWidth",
+        "clip",
+        "datasetId",
+        "datasetIndex",
+        "defaultBarGap",
+        "dimensions",
+        "encode",
+        "large",
+        "largeThreshold",
+        "markArea",
+        "markLine",
+        "markPoint",
+        "polarId",
+        "polarIndex",
+        "realtimeSort",
+        "roundCap",
+        "sampling",
+        "showBackground",
+        "sourceHeader",
+        "tooltip",
+        "xAxisId",
+        "xAxisIndex",
+        "yAxisId",
+        "yAxisIndex",
+        "boxWidth",
+        "layout",
+        "bottom",
+        "calendarId",
+        "calendarIndex",
+        "center",
+        "clockwise",
+        "edgeLabel",
+        "edges",
+        "endAngle",
+        "geoId",
+        "geoIndex",
+        "height",
+        "left",
+        "lineStyle",
+        "links",
+        "matrixId",
+        "matrixIndex",
+        "minAngle",
+        "nodeScaleRatio",
+        "nodes",
+        "padAngle",
+        "radius",
+        "right",
+        "roam",
+        "roamTrigger",
+        "scaleLimit",
+        "singleAxisId",
+        "singleAxisIndex",
+        "startAngle",
+        "symbol",
+        "symbolKeepAspect",
+        "symbolOffset",
+        "symbolRotate",
+        "symbolSize",
+        "top",
+        "width",
+        "zoom",
+        "itemPayload",
+        "renderItem",
+        "effectType",
+        "rippleEffect",
+        "showEffectOn",
+        "colorTexture",
+        "gridHeight",
+        "gridWidth",
+        "particleDensity",
+        "particleSize",
+        "particleSpeed",
+        "particleTrail",
+        "particleType",
+        "supersampling",
+        "funnelAlign",
+        "gap",
+        "max",
+        "maxSize",
+        "min",
+        "minSize",
+        "orient",
+        "sort",
+        "anchor",
+        "axisLabel",
+        "axisLine",
+        "axisTick",
+        "detail",
+        "pointer",
+        "progress",
+        "splitLine",
+        "splitNumber",
+        "title",
+        "focusNodeAdjacency",
+        "focusNodeAdjacencyOn",
+        "forceAtlas2",
+        "autoCurveness",
+        "categories",
+        "circular",
+        "draggable",
+        "edgeSymbol",
+        "edgeSymbolSize",
+        "force",
+        "preserveAspect",
+        "preserveAspectAlign",
+        "preserveAspectVerticalAlign",
+        "blurSize",
+        "maxOpacity",
+        "minOpacity",
+        "pointSize",
+        "areaStyle",
+        "connectNulls",
+        "endLabel",
+        "showAllSymbol",
+        "showSymbol",
+        "smooth",
+        "smoothMonotone",
+        "step",
+        "triggerEvent",
+        "triggerLineEvent",
+        "effect",
+        "polyline",
+        "postEffect",
+        "boxDepth",
+        "boxHeight",
+        "environment",
+        "groundPlane",
+        "instancing",
+        "light",
+        "map",
+        "regionHeight",
+        "temporalSuperSampling",
+        "viewControl",
+        "aspectScale",
+        "boundingCoords",
+        "geoCoord",
+        "layoutCenter",
+        "layoutSize",
+        "mapValueCalculation",
+        "nameMap",
+        "nameProperty",
+        "projection",
+        "showLegendSymbol",
+        "activeOpacity",
+        "inactiveOpacity",
+        "parallelAxisDefault",
+        "parallelId",
+        "parallelIndex",
+        "realtime",
+        "symbolBoundingData",
+        "symbolClip",
+        "symbolMargin",
+        "symbolPatternSize",
+        "symbolPosition",
+        "symbolRepeat",
+        "symbolRepeatDirection",
+        "animationType",
+        "animationTypeUpdate",
+        "avoidLabelOverlap",
+        "emptyCircleStyle",
+        "minShowLabelAngle",
+        "percentPrecision",
+        "roseType",
+        "selectedOffset",
+        "showEmptyCircle",
+        "stillShowZeroSum",
+        "multiPolygon",
+        "show",
+        "radarId",
+        "radarIndex",
+        "layoutIterations",
+        "levels",
+        "nodeAlign",
+        "nodeGap",
+        "nodeWidth",
+        "zoomScale",
+        "nodeClick",
+        "renderLabelForZeroData",
+        "dataShape",
+        "equation",
+        "parametric",
+        "parametricEquation",
+        "wireframe",
+        "boundaryGap",
+        "edgeForkPosition",
+        "edgeShape",
+        "expandAndCollapse",
+        "initialTreeDepth",
+        "leaves",
+        "breadcrumb",
+        "childrenVisibleMin",
+        "clipWindow",
+        "colorAlpha",
+        "colorMappingBy",
+        "colorSaturation",
+        "drillDownIcon",
+        "leafDepth",
+        "squareRatio",
+        "upperLabel",
+        "visibleMin",
+        "visualDimension",
+        "visualMax",
+        "visualMin",
+        "zoomToNodeRatio"
+      ]
+    },
+    "lineStyle": {
+      "Python": "(*, cap: \"Literal['butt', 'round', 'square', 'inherit'] | None | Sequence[Literal['butt', 'round', 'square', 'inherit'] | None] | Mapping[str, Literal['butt', 'round', 'square', 'inherit'] | None | None] | perTarget\" = UNSET, color: \"Literal['inherit'] | str | color | Sequence[tuple[float, str] | Sequence[float | str]] | NativeValue | None | perTarget\" = UNSET, curveness: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, dashOffset: \"Literal['inherit'] | float | None | Sequence[Literal['inherit'] | float | None] | Mapping[str, Literal['inherit'] | float | None | None] | perTarget\" = UNSET, join: \"Literal['bevel', 'miter', 'round', 'inherit'] | None | Sequence[Literal['bevel', 'miter', 'round', 'inherit'] | None] | Mapping[str, Literal['bevel', 'miter', 'round', 'inherit'] | None | None] | perTarget\" = UNSET, miterLimit: \"Literal['inherit'] | float | None | Sequence[Literal['inherit'] | float | None] | Mapping[str, Literal['inherit'] | float | None | None] | perTarget\" = UNSET, opacity: \"Literal['inherit'] | float | None | perTarget\" = UNSET, shadowBlur: \"Literal['inherit'] | float | None | Sequence[Literal['inherit'] | float | None] | Mapping[str, Literal['inherit'] | float | None | None] | perTarget\" = UNSET, shadowColor: \"Literal['inherit'] | str | None | Sequence[Literal['inherit'] | str | None] | Mapping[str, Literal['inherit'] | str | None | None] | perTarget\" = UNSET, shadowOffsetX: \"Literal['inherit'] | float | None | Sequence[Literal['inherit'] | float | None] | Mapping[str, Literal['inherit'] | float | None | None] | perTarget\" = UNSET, shadowOffsetY: \"Literal['inherit'] | float | None | Sequence[Literal['inherit'] | float | None] | Mapping[str, Literal['inherit'] | float | None | None] | perTarget\" = UNSET, type: \"Literal['solid', 'dotted', 'dashed', 'inherit'] | float | Sequence[float] | str | None | perTarget\" = UNSET, width: \"Literal['inherit', 'auto', 'bolder'] | float | None | Sequence[Literal['inherit', 'auto', 'bolder'] | float | None] | Mapping[str, Literal['inherit', 'auto', 'bolder'] | float | None | None] | perTarget\" = UNSET, inactiveColor: 'inactiveColor | str | None | Sequence[inactiveColor | str | None] | Mapping[str, inactiveColor | str | None | None] | perTarget' = UNSET, inactiveWidth: 'float | None | Sequence[float | None] | Mapping[str, float | None | None] | perTarget' = UNSET, lineStyle: 'lineStyle | None | perTarget' = UNSET, show: 'bool | None | Sequence[bool | None] | Mapping[str, bool | None | None] | perTarget' = UNSET) -> 'None'",
+      "R_formals": [
+        "cap",
+        "color",
+        "curveness",
+        "dashOffset",
+        "join",
+        "miterLimit",
+        "opacity",
+        "shadowBlur",
+        "shadowColor",
+        "shadowOffsetX",
+        "shadowOffsetY",
+        "type",
+        "width",
+        "inactiveColor",
+        "inactiveWidth",
+        "lineStyle",
+        "show"
+      ]
+    },
+    "perTarget": {
+      "Python": "(values: 'Sequence[NativeValue] | Mapping[str, NativeValue]') -> 'None'",
+      "R_formals": [
+        "values"
+      ]
+    }
+  }
+}

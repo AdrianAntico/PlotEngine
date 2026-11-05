@@ -1,0 +1,37 @@
+[
+  {
+    "file": "benchmark_configuration.py",
+    "bytes": 1606,
+    "sha256": "6a99ffdb66b5752e111c9efc602a51b0ab16ae2cd2fcdaa4bb9a3bdb8e49666b"
+  },
+  {
+    "file": "benchmark_configuration.R",
+    "bytes": 1646,
+    "sha256": "1174bc994dad4e9225a6acb6cd4896e9c5a46d308d01bb9af3cc1a0c80fe0092"
+  },
+  {
+    "file": "FIRST-FAILURES.md",
+    "bytes": 2201,
+    "sha256": "a8a5e9c2e4a6835da9a8f20753c148e2e52de003f0e9191549491feb9ee48d63"
+  },
+  {
+    "file": "python-vector-1420.png",
+    "bytes": 124530,
+    "sha256": "a68cd4658a08cff8e1f0d6ae6282f57ab2290e849775630d268402fe6db23749"
+  },
+  {
+    "file": "README.md",
+    "bytes": 9843,
+    "sha256": "3ab0fa3d35fecea1ee27a87bb5145c30f63cb9713c9ca45deb293bb3a5d0c06c"
+  },
+  {
+    "file": "RESULTS.json",
+    "bytes": 85177,
+    "sha256": "b3afc1f0e3a5960751d69a2afac62f2f380111084b3200deb1880e3916188f83"
+  },
+  {
+    "file": "settled-final-r-live-reopened-390.png",
+    "bytes": 61587,
+    "sha256": "3e4428191e3602ac51bcaef8d4e4308b0e27d11c31bc40d6f944c6e512154c7b"
+  }
+]
