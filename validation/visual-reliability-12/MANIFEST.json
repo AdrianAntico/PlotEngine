@@ -1,0 +1,42 @@
+[
+  {
+    "file": "3d-after-390.png",
+    "bytes": 24770,
+    "sha256": "e82f9ce1b983554237853ee8751792e8c60e44840454d4999b07cd35f0b1b8f1"
+  },
+  {
+    "file": "3d-before-390.png",
+    "bytes": 21347,
+    "sha256": "2f34c7169bd6a446396ca3f41f5ab7eec1ae4b5118ee6188779c20d6072794c8"
+  },
+  {
+    "file": "3d-R-surface-390.png",
+    "bytes": 27138,
+    "sha256": "f2591d9e1f9593f03b5d28d8df96e740e0d5a0b6ecb537dfc6b40ead07d9cd19"
+  },
+  {
+    "file": "FINAL.json",
+    "bytes": 52261,
+    "sha256": "dbd45df964f5692753b04677c25f87973e2d85b8c5215aee8d0aa64e20347b29"
+  },
+  {
+    "file": "README.md",
+    "bytes": 7203,
+    "sha256": "a90807816b6aa72b1c00524ebe40900b1ffb1aa2d6c14e92bf3b0e523bd97329"
+  },
+  {
+    "file": "reproduce_3d.py",
+    "bytes": 770,
+    "sha256": "3ab4c5b48374b11bad83dfee0ad70a83050cba483478519cb666639f4a5c83da"
+  },
+  {
+    "file": "reproduce_3d.R",
+    "bytes": 431,
+    "sha256": "6b88c2e823eb93007b0bd9a647f5a43dad685368b4ab76025fb96626aff15217"
+  },
+  {
+    "file": "TOOLTIP.json",
+    "bytes": 23720,
+    "sha256": "d270126770e5cf6aaa33885eeddfe17e50e1e05a7a5aa33efe3c81626c3eebcd"
+  }
+]

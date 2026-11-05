@@ -1,0 +1,2191 @@
+{
+  "source_commit": "711243f72e9cdfcb74af383ea995a79305bf11f5",
+  "source_tree": "96b89e70ea2e2f5e1ec22d63f89f1f41e16c97ac",
+  "Python_focused": {
+    "passed": 22,
+    "failed": 0
+  },
+  "R_focused": {
+    "tests": 10,
+    "passed": 233,
+    "failed": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "package_bindings": {
+    "source_commit": "711243f",
+    "Python_source_wheel_installed": [
+      {
+        "file": "__init__.py",
+        "sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe"
+      },
+      {
+        "file": "_api_runtime.py",
+        "sha256": "8a4140509c1ef5ae648be5af1e03c9ff461c2056cc8540750ccf8a4aca9a2db6"
+      },
+      {
+        "file": "_configuration.py",
+        "sha256": "ae38cf7328324e74194fdcda3d16a3d878a666fe7ed9eb5849c41c606124d799"
+      },
+      {
+        "file": "_data.py",
+        "sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76"
+      },
+      {
+        "file": "_layout.py",
+        "sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096"
+      },
+      {
+        "file": "_scene.py",
+        "sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f"
+      },
+      {
+        "file": "advanced.py",
+        "sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269"
+      },
+      {
+        "file": "api.py",
+        "sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc"
+      },
+      {
+        "file": "assets/capabilities.json",
+        "sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5"
+      },
+      {
+        "file": "assets/CONTRACT.md",
+        "sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8"
+      },
+      {
+        "file": "assets/curated-designs.json",
+        "sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6"
+      },
+      {
+        "file": "assets/echarts-gl.min.js",
+        "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842"
+      },
+      {
+        "file": "assets/echarts-option-6.1.0.json",
+        "sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1"
+      },
+      {
+        "file": "assets/echarts.min.js",
+        "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57"
+      },
+      {
+        "file": "assets/LICENSE",
+        "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
+      },
+      {
+        "file": "assets/LICENSE.echarts",
+        "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+      },
+      {
+        "file": "assets/LICENSE.echarts-gl",
+        "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4"
+      },
+      {
+        "file": "assets/NOTICE.echarts",
+        "sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784"
+      },
+      {
+        "file": "assets/plotengine.js",
+        "sha256": "082849cd1d0d782a78452cc9a54e9edf96b6f973cbf3e506c57fbcbd4ccbf335"
+      },
+      {
+        "file": "assets/python-mount.js",
+        "sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7"
+      },
+      {
+        "file": "assets/scene-painters.json",
+        "sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc"
+      },
+      {
+        "file": "assets/shared-assets.json",
+        "sha256": "0eb0725a360105953fa2d3a954fcd03f251233e4685c17bd114b212d49645e52"
+      },
+      {
+        "file": "assets/spec.schema.json",
+        "sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4"
+      },
+      {
+        "file": "assets/vi-layout.js",
+        "sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7"
+      },
+      {
+        "file": "assets/vi-live.js",
+        "sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c"
+      },
+      {
+        "file": "assets/vi-player.js",
+        "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081"
+      },
+      {
+        "file": "assets/vi-selection.js",
+        "sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e"
+      },
+      {
+        "file": "basis.py",
+        "sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1"
+      },
+      {
+        "file": "charts.py",
+        "sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1"
+      },
+      {
+        "file": "core.py",
+        "sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f"
+      },
+      {
+        "file": "data_only.py",
+        "sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6"
+      },
+      {
+        "file": "design.py",
+        "sha256": "b851f96be7dcd127ad26ea3ff9310dcff59f3df0baa1134198c097f81edc6aa5"
+      },
+      {
+        "file": "discovery.py",
+        "sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce"
+      },
+      {
+        "file": "display.py",
+        "sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e"
+      },
+      {
+        "file": "examples/__init__.py",
+        "sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41"
+      },
+      {
+        "file": "examples/complete_workflow.py",
+        "sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa"
+      },
+      {
+        "file": "examples/gallery.py",
+        "sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a"
+      },
+      {
+        "file": "experience.py",
+        "sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f"
+      },
+      {
+        "file": "group_display.py",
+        "sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c"
+      },
+      {
+        "file": "guide.py",
+        "sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d"
+      },
+      {
+        "file": "lifecycle.py",
+        "sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4"
+      },
+      {
+        "file": "live.py",
+        "sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716"
+      },
+      {
+        "file": "native_families.py",
+        "sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8"
+      },
+      {
+        "file": "navigation.py",
+        "sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08"
+      },
+      {
+        "file": "py.typed",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "relationships.py",
+        "sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769"
+      },
+      {
+        "file": "remaining.py",
+        "sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3"
+      },
+      {
+        "file": "scientific.py",
+        "sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a"
+      },
+      {
+        "file": "spec.py",
+        "sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a"
+      },
+      {
+        "file": "styles.py",
+        "sha256": "8b11b5d466102971e5cbc2bb1f1a26d63e9043aae2379e50537d157e1ea89677"
+      },
+      {
+        "file": "theme_application.py",
+        "sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693"
+      },
+      {
+        "file": "theme_readings.py",
+        "sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56"
+      },
+      {
+        "file": "theme_tokens.py",
+        "sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245"
+      }
+    ],
+    "R_shared_renderer_equal": true,
+    "R_archive": {
+      "files": 149,
+      "mismatches": []
+    }
+  },
+  "native_3D_cases": [
+    {
+      "language": "python",
+      "family": "Points3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 412.58668084316065,
+        "right": 596.9112999526841,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Points3D",
+      "width": 390,
+      "canvas": [
+        370,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 72.01592688710386,
+        "right": 293.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 220,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Points3D",
+      "width": 768,
+      "canvas": [
+        728,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 208.00708073118864,
+        "right": 466.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Points3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 374.00708073118864,
+        "right": 632.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Surface3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 358.5866808431606,
+        "right": 542.9112999526842,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Surface3D",
+      "width": 390,
+      "canvas": [
+        370,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 72.01592688710386,
+        "right": 293.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 220,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Surface3D",
+      "width": 768,
+      "canvas": [
+        728,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 154.00708073118864,
+        "right": 412.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Surface3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 320.00708073118864,
+        "right": 578.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Bar3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 412.58668084316065,
+        "right": 596.9112999526841,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Bar3D",
+      "width": 390,
+      "canvas": [
+        370,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 72.01592688710386,
+        "right": 293.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 220,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Bar3D",
+      "width": 768,
+      "canvas": [
+        728,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 208.00708073118864,
+        "right": 466.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "python",
+      "family": "Bar3D",
+      "width": 1100,
+      "canvas": [
+        1060,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 374.00708073118864,
+        "right": 632.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Points3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 432.58668084316065,
+        "right": 616.9112999526842,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Points3D",
+      "width": 390,
+      "canvas": [
+        390,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 82.01592688710386,
+        "right": 303.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 220,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Points3D",
+      "width": 768,
+      "canvas": [
+        768,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 228.00708073118864,
+        "right": 486.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Points3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 394.00708073118864,
+        "right": 652.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Surface3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 378.5866808431606,
+        "right": 562.9112999526842,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Surface3D",
+      "width": 390,
+      "canvas": [
+        390,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 82.01592688710386,
+        "right": 303.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 220,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Surface3D",
+      "width": 768,
+      "canvas": [
+        768,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 174.00708073118864,
+        "right": 432.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Surface3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 340.00708073118864,
+        "right": 598.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Bar3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 432.58668084316065,
+        "right": 616.9112999526842,
+        "top": 62.75732998233485,
+        "bottom": 393.88164688572544
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        48,
+        48,
+        120
+      ],
+      "camera": {
+        "projection": "perspective",
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotate": false,
+        "minDistance": 40,
+        "maxDistance": 400,
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "damping": 0.8,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Bar3D",
+      "width": 390,
+      "canvas": [
+        390,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 82.01592688710386,
+        "right": 303.5670525839729,
+        "top": 161.72094693124274,
+        "bottom": 337.22358149889357
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "alpha": 24,
+        "beta": 40,
+        "distance": 220,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotate": false,
+        "minDistance": 40,
+        "maxDistance": 400,
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "damping": 0.8,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Bar3D",
+      "width": 768,
+      "canvas": [
+        768,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 228.00708073118864,
+        "right": 486.08879354545064,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotate": false,
+        "minDistance": 40,
+        "maxDistance": 400,
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "damping": 0.8,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    },
+    {
+      "language": "R",
+      "family": "Bar3D",
+      "width": 1100,
+      "canvas": [
+        1100,
+        520
+      ],
+      "sameEngine": true,
+      "scientificBitsEqual": true,
+      "domains": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "bounds": {
+        "left": 394.00708073118864,
+        "right": 652.0887935454507,
+        "top": 137.63145865463264,
+        "bottom": 342.56102280869203
+      },
+      "stage": "render_finished",
+      "phone_or_desktop_box": [
+        72,
+        72,
+        50
+      ],
+      "camera": {
+        "projection": "perspective",
+        "alpha": 24,
+        "beta": 40,
+        "distance": 230,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotate": false,
+        "minDistance": 40,
+        "maxDistance": 400,
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "damping": 0.8,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      }
+    }
+  ],
+  "supplied_binary64_witnesses": [
+    {
+      "language": "python",
+      "family": "Points3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "0000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    },
+    {
+      "language": "python",
+      "family": "Surface3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "0000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    },
+    {
+      "language": "python",
+      "family": "Bar3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "0000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    },
+    {
+      "language": "R",
+      "family": "Points3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "0000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    },
+    {
+      "language": "R",
+      "family": "Surface3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "8000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    },
+    {
+      "language": "R",
+      "family": "Bar3D",
+      "bits": [
+        "8000000000000000",
+        "0000000000000000",
+        "3ff0000000000001",
+        "3ff0000000000000",
+        "0000000000000000",
+        "4000000000000000",
+        "0000000000000000",
+        "3ff0000000000000",
+        "4008000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "4010000000000000"
+      ],
+      "stage": "render_finished"
+    }
+  ],
+  "native_camera_controls": {
+    "physicalRotation": {
+      "before": {
+        "projection": "perspective",
+        "autoRotate": false,
+        "damping": 0.82,
+        "rotateSensitivity": 1,
+        "zoomSensitivity": 1,
+        "panSensitivity": 1,
+        "alpha": 24,
+        "beta": 40,
+        "minDistance": 40,
+        "maxDistance": 480,
+        "distance": 220,
+        "center": [
+          0,
+          -16,
+          0
+        ],
+        "autoRotateDirection": "cw",
+        "autoRotateSpeed": 10,
+        "autoRotateAfterStill": 3,
+        "panMouseButton": "middle",
+        "rotateMouseButton": "left",
+        "orthographicSize": 150,
+        "maxOrthographicSize": 400,
+        "minOrthographicSize": 20,
+        "minAlpha": -90,
+        "maxAlpha": 90
+      },
+      "after": {
+        "sameEngine": true,
+        "view": {
+          "projection": "perspective",
+          "autoRotate": false,
+          "damping": 0.82,
+          "rotateSensitivity": 1,
+          "zoomSensitivity": 1,
+          "panSensitivity": 1,
+          "alpha": 30.30253574643905,
+          "beta": 33.7195010918352,
+          "minDistance": 40,
+          "maxDistance": 480,
+          "distance": 220,
+          "center": [
+            0,
+            -16,
+            0
+          ],
+          "autoRotateDirection": "cw",
+          "autoRotateSpeed": 10,
+          "autoRotateAfterStill": 3,
+          "panMouseButton": "middle",
+          "rotateMouseButton": "left",
+          "orthographicSize": 150,
+          "maxOrthographicSize": 400,
+          "minOrthographicSize": 20,
+          "minAlpha": -90,
+          "maxAlpha": 90
+        }
+      }
+    },
+    "explicit": [
+      {
+        "width": 390,
+        "camera": {
+          "alpha": 30,
+          "beta": 25,
+          "distance": 300,
+          "autoRotate": false,
+          "minDistance": 40,
+          "maxDistance": 400,
+          "projection": "perspective",
+          "autoRotateDirection": "cw",
+          "autoRotateSpeed": 10,
+          "autoRotateAfterStill": 3,
+          "damping": 0.8,
+          "rotateSensitivity": 1,
+          "zoomSensitivity": 1,
+          "panSensitivity": 1,
+          "panMouseButton": "middle",
+          "rotateMouseButton": "left",
+          "orthographicSize": 150,
+          "maxOrthographicSize": 400,
+          "minOrthographicSize": 20,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "minAlpha": -90,
+          "maxAlpha": 90
+        },
+        "domain": [
+          -1,
+          2
+        ]
+      },
+      {
+        "width": 1100,
+        "camera": {
+          "alpha": 30,
+          "beta": 25,
+          "distance": 300,
+          "autoRotate": false,
+          "minDistance": 40,
+          "maxDistance": 400,
+          "projection": "perspective",
+          "autoRotateDirection": "cw",
+          "autoRotateSpeed": 10,
+          "autoRotateAfterStill": 3,
+          "damping": 0.8,
+          "rotateSensitivity": 1,
+          "zoomSensitivity": 1,
+          "panSensitivity": 1,
+          "panMouseButton": "middle",
+          "rotateMouseButton": "left",
+          "orthographicSize": 150,
+          "maxOrthographicSize": 400,
+          "minOrthographicSize": 20,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "minAlpha": -90,
+          "maxAlpha": 90
+        },
+        "domain": [
+          -1,
+          2
+        ]
+      }
+    ]
+  },
+  "polish": {
+    "physicalLinkedSelection": [
+      {
+        "engine": "ec_1793919564589",
+        "keys": [
+          "node:19:character:character2:VB"
+        ]
+      },
+      {
+        "engine": "ec_1793919564590",
+        "keys": [
+          "node:19:character:character2:VB"
+        ]
+      }
+    ],
+    "intervals": [
+      {
+        "width": 390,
+        "scroll": 390,
+        "rows": [
+          [
+            [
+              0,
+              "A",
+              -0.5,
+              0.5
+            ],
+            [
+              1.0000000000000002,
+              "B",
+              0.5,
+              1.5
+            ],
+            [
+              2.5,
+              "C",
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "width": 768,
+        "scroll": 768,
+        "rows": [
+          [
+            [
+              0,
+              "A",
+              -0.5,
+              0.5
+            ],
+            [
+              1.0000000000000002,
+              "B",
+              0.5,
+              1.5
+            ],
+            [
+              2.5,
+              "C",
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "width": 1100,
+        "scroll": 1100,
+        "rows": [
+          [
+            [
+              0,
+              "A",
+              -0.5,
+              0.5
+            ],
+            [
+              1.0000000000000002,
+              "B",
+              0.5,
+              1.5
+            ],
+            [
+              2.5,
+              "C",
+              2,
+              3
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "native200": {
+    "elapsed_to_final_native_s": 8.014200000047683,
+    "r": {
+      "elapsed": 7.431699991226196,
+      "construction": 2.030000000000008,
+      "update_dispatch_serialization_transport_queue": 5.349999999999987,
+      "full_replacements": 200,
+      "rows_per_replacement": 3
+    },
+    "sameEngine": true,
+    "rows": [
+      [
+        "a",
+        1200
+      ],
+      [
+        "b",
+        1200.5
+      ],
+      [
+        "c",
+        1200.3333333333333
+      ]
+    ],
+    "events": [
+      {
+        "ms": 8014.200000047684,
+        "title": "rev 1200",
+        "engine": "ec_1793919340330"
+      }
+    ],
+    "canvas": {
+      "width": 1070,
+      "height": 300
+    }
+  },
+  "raw_hashes": {
+    "THREE-D-FINAL.txt": "d5ce2f22fefcd35da875c2ee293abca91c4e34b4dcc707b5134a691b18bdb65f",
+    "THREE-D-SUPPLIED-BITS.txt": "ecfdd4a85e200503d55f42d183c87ed1a3c11bb6eb522a785c3f82baf9b7a439",
+    "THREE-D-CONTROLS.txt": "8f16a901d196e30591717dd713cbe9bd010c6b70c0b3e06765b8b98de4b58fc2",
+    "FINAL-POLISH.txt": "3eedacf77374a8ac8982159cabafc75e9d5e4c6894d53363704b43a066eeca80",
+    "BENCHMARK-200.txt": "d15373bd84063619f05fbe8b501d39bf91a7ba7db0e7b8c9936a0cd836c71485",
+    "FINAL-PYTHON-FOCUSED.log": "88172117658107cf4a15e99d647c33346294f4ad6c27afbb61f473244efaa930",
+    "FINAL-3D-R.log": "4c4db992399b5910a8e7d29f072e74ea7dcdcbb56f960627fd55480b9dd64292"
+  }
+}
