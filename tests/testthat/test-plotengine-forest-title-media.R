@@ -51,3 +51,10 @@ test_that("canonical generated inspector envelopes retain ownership across theme
  expect_true(generated(list(elements=list(list(viGeometryPlate=TRUE)))))
  expect_false(generated(list(elements=list(list(id="caller-inspector")))))
 })
+
+test_that("generated inspector observations use full foreground ink", {
+ card<-get(".vi_inspector_card",asNamespace("PlotEngine"))("Supplied rows",c("id","estimate","lower","upper"),list(c("A","1","0.5","1.5")),"#88bbff","#f8fafc","#234455","#88bbff",TRUE)
+ values<-Filter(function(x)!is.null(x$style$text)&&x$style$text%in%c("1","0.5","1.5"),card$children)
+ expect_equal(length(values),3L)
+ expect_true(all(vapply(values,function(x)identical(x$style$fill,"#f8fafc"),logical(1))))
+})

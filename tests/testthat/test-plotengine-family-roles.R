@@ -143,3 +143,14 @@ test_that("GL host width is separate from line stroke width", {
  expect_identical(PlotOption(path)$series[[1L]]$data[[1L]][[1L]],-0)
  expect_identical(PlotOption(path)$series[[1L]]$data[[2L]][[1L]],1.0000000000000002)
 })
+
+test_that("Bar3D supplies the same bounded spatial display box as other GL families", {
+ d<-data.table::data.table(x=c(0,1,2),y=c(0,1,0),z=c(1,6,2))
+ c<-Bar3D(d,x="x",y="y",z="z")
+ box<-get(".vi_spatial_box",asNamespace("PlotEngine"))(d$x,d$y,d$z)
+ expect_identical(PlotOption(c)$grid3D[names(box)],box)
+ explicit<-Bar3D(d,x="x",y="y",z="z",Grid3DStyle=Grid3DStyle(boxWidth=96,boxHeight=110))
+ expect_equal(PlotOption(explicit)$grid3D$boxWidth,96)
+ expect_equal(PlotOption(explicit)$grid3D$boxHeight,110)
+ expect_identical(PlotOption(explicit)$series,PlotOption(c)$series)
+})

@@ -85,6 +85,9 @@ Bar3D <- function(dt=NULL,x=NULL,y=NULL,z=NULL,id=NULL,data=NULL,title=NULL,grou
  if(!is.null(id)).vi_columns(d,id)
  items<-lapply(seq_len(nrow(d)),function(i){v<-list(d[[x]][i],d[[y]][i],d[[z]][i]);if(is.null(id))v else list(id=as.character(d[[id]][i]),name=as.character(d[[id]][i]),value=v)})
  option<-list(animation=FALSE,title=list(text=title),grid3D=list(viewControl=list(projection="perspective")),xAxis3D=list(type="value",name=x),yAxis3D=list(type="value",name=y),zAxis3D=list(type="value",name=z),series=list(list(id="supplied-bars-3d",type="bar3D",coordinateSystem="cartesian3D",shading="lambert",animation=FALSE,data=items)))
+ # Use the same existing supplied-span display rule as the other GL families.
+ # Coordinates and native axis values stay untouched; caller grid3D wins later.
+ option$grid3D<-.vi_object_merge(.vi_spatial_box(d[[x]],d[[y]],d[[z]]),option$grid3D)
  if(is.null(height))height<-720
  chart<-vi_chart(option,metadata=c(input$metadata,list(meaning="Supplied numeric positions and signed heights; no bins or aggregation")))
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}

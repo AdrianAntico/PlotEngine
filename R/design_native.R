@@ -334,6 +334,8 @@
 .vi_inspector_card <- function(title, headers, rows, inks, fg, quiet, accent, dark, note=NULL, left=NULL, right=NULL, top=92, compact=FALSE) {
  n<-length(rows)
  if(!n) return(NULL)
+ # Numeric observations need body-text contrast, not accent-muted guide ink.
+ quiet<-.vi_wash(fg,0.82)
  name_long<-any(vapply(rows, function(r) is.character(r[[1L]])&&nchar(r[[1L]])>16L, logical(1)))
  row_h<-if(isTRUE(compact))20L else if(name_long) 42L else 28L
  xs<-if(isTRUE(compact))c(34L,120L,190L,260L)[seq_along(headers)] else c(34L, 168L, 252L, 336L, 420L)[seq_along(headers)]
@@ -354,7 +356,7 @@
   ink<-if(!is.null(inks)&&length(inks)>=i) inks[[i]] else accent
   children[[length(children)+1L]]<-list(type="circle", silent=TRUE, z=3, left=12, top=y, shape=list(cx=5, cy=8, r=4.5), style=list(fill=ink))
   for(j in seq_along(rows[[i]])) {
-   style<-list(text=rows[[i]][[j]], fill=if(j==1L) fg else quiet, fontSize=if(isTRUE(compact))12 else 13, fontWeight=if(j==1L) "650" else "560")
+   style<-list(text=rows[[i]][[j]], fill=fg, fontSize=if(isTRUE(compact))12 else 13, fontWeight=if(j==1L) "650" else "560")
    if(j==1L&&name_long) { style$width<-if(isTRUE(compact))80 else 120; style$overflow<-if(isTRUE(compact))"truncate" else "break" }
    children[[length(children)+1L]]<-list(type="text", silent=TRUE, z=3, left=xs[[j]], top=y, style=style)
   }
