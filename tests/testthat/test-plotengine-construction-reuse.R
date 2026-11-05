@@ -60,3 +60,14 @@ test_that("literal title replacement keeps native null, arrays and other intent"
  expect_identical(edited$title[[1L]]$text,"a")
  expect_identical(edited$title[[2L]]$text,"new")
 })
+
+test_that("constructor reuse is limited to literal title changes", {
+ key<-get(".pe_construction_key",asNamespace("PlotEngine"))
+ t<-TitleStyle(text="literal")
+ values<-list(data=data.table::data.table(x="a",y=1),x="x",y="y",TitleStyle=t)
+ expect_false(is.null(key("Bars",values)))
+ values$TitleStyle$text<-htmlwidgets::JS("function(){return 1;}")
+ expect_null(key("Bars",values))
+ values$TitleStyle$text<-list("not a title")
+ expect_null(key("Bars",values))
+})

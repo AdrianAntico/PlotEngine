@@ -255,6 +255,8 @@
  intent<-values[setdiff(names(values),"data")]
  if(!is.null(intent$TitleStyle)) {
   if(!inherits(intent$TitleStyle,"pe_configuration"))return(NULL)
+  text<-intent$TitleStyle$text
+  if(!is.null(text)&&(!is.character(text)||length(text)!=1L||is.na(text)||inherits(text,"JS_EVAL")))return(NULL)
   intent$TitleStyle<-unclass(intent$TitleStyle)
   intent$TitleStyle$text<-NULL
  }
