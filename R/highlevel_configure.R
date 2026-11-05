@@ -499,7 +499,12 @@
   out <- .vi_nav_apply_window(out, x$specification$navigation)
   out <- .vi_nav_strip(out)
   config <- x$specification$configuration
-  out <- .vi_nav_room(out, if (is.list(config)) config$native else NULL)
+  # Curated compilation stores generated grid/media values in config$native.
+  # Only the existing authored base may lock navigator room; treating generated
+  # defaults as caller intent prevented the resolved legend/name reservation.
+  authored_native <- if (is.list(config)) config$native else NULL
+  if (is.list(x$specification$design_base_native)) authored_native <- x$specification$design_base_native
+  out <- .vi_nav_room(out, authored_native)
   out <- .vi_nav_ensure_restore(out)
   out <- .vi_lift_dark_text(out, native = if (is.list(config)) config$native else NULL, foreground = if (is.list(config)) config$foreground else NULL)
   # Serialized time instants use UTC. Native useUTC=FALSE remains explicit intent.

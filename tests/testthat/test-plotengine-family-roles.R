@@ -185,3 +185,14 @@ test_that('the native navigator reserves distinct bottom name and legend rows', 
  expect_equal(room(o,list(grid=list(bottom=88)))$grid$bottom,96)
  o$legend$show<-FALSE;expect_equal(room(o)$grid$bottom,96)
 })
+
+
+test_that('curated generated grid defaults do not impersonate authored native insets', {
+ d<-data.table::data.table(Month=month.abb[1:6],Observed=c(24,32,28,41,49,58),Comparison=c(27,30,36,39,47,52))
+ c<-Lines(d,x='Month',y=c('Observed','Comparison'),theme='studio')
+ expect_equal(PlotOption(c)$grid$bottom,120)
+ locked<-Lines(d,x='Month',y=c('Observed','Comparison'),theme='studio',GridStyle=GridStyle(bottom=88))
+ expect_equal(PlotOption(locked)$grid$bottom,88)
+ expect_identical(PlotOption(locked)$dataset,PlotOption(c)$dataset)
+ f<-tempfile(fileext='.rds');Save(c,f);expect_identical(PlotOption(Open(f)),PlotOption(c))
+})
