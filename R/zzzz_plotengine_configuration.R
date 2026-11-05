@@ -95,6 +95,16 @@
 }
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
+ if(name=='axis') {
+  selector<-values$axis;if(identical(selector,.pe_missing))selector<-'y'
+  native<-if(is.character(selector)&&length(selector)==1L).pe_authority()$axis_targets[[selector]] else NULL
+  if(is.null(native))stop('axis selector must be one of ',paste(names(.pe_authority()$axis_targets),collapse=', '),call.=FALSE)
+  properties<-.pe_authority()$public_api$constructors[[native]]$properties
+  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
+  bad<-setdiff(provided,c(names(properties),unlist(rec$targets)))
+  if(length(bad))stop('axis ',selector,' properties not applicable to native ',native,': ',paste(bad,collapse=', '),call.=FALSE)
+  rec$properties<-properties
+ }
  if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
   kind<-values$type
   node<-if(is.character(kind)&&length(kind)==1L).pe_authority()$series_types[[kind]] else NULL

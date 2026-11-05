@@ -137,6 +137,14 @@ def _shape_matches(value,shapes,*,missing=False,depth=0):
 def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
+    if name=='axis':
+        selector=values.get('axis',UNSET);selector='y' if selector is UNSET else selector
+        native=SCHEMA['axis_targets'].get(selector) if isinstance(selector,str) else None
+        if native is None:raise ValueError('axis selector must be one of '+', '.join(SCHEMA['axis_targets']))
+        properties=PUBLIC[native]['properties']
+        bad={k for k,v in values.items() if v is not UNSET}-set(properties)-set(rec['targets'])
+        if bad:raise ValueError('axis '+selector+' properties not applicable to native '+native+': '+','.join(sorted(bad)))
+        rec=dict(rec,properties=properties)
     if name=='series' and values.get('type',UNSET) not in (UNSET,None):
         kind=values['type'];node=SCHEMA['series_types'].get(kind) if isinstance(kind,str) else None
         if node is None:raise ValueError('series type is not an installed native series')

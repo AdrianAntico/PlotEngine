@@ -26,6 +26,8 @@ The schema projects three former type-descriptor constructors out of the public 
 
 ## Component applicability
 
+The machine-readable audit also lists series-scoped chart-family applicability for each typed field, derived by following native references from each family. Root components such as legends and toolboxes have separate native contexts; availability of a constructor does not make every union field applicable to every family.
+
 Every row is generated from the pinned native schema. See installed constructor help for accepted scalar values, arrays and literal domains. The original native-node paths identify applicability more precisely than family names alone. Use `NativeChart` with the same typed native fields for expert construction; arbitrary executable callbacks remain subject to explicit Trust and safe-export rules.
 
 | Callable / typed parameter | Applicable native nodes | Native paths |

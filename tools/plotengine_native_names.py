@@ -41,6 +41,9 @@ def project_native_names(schema,old,union_properties):
         result[key]={'node':projection,'properties':props,'mappings':{},'targets':targets,
             'applicable_native_nodes':native_nodes,'native_paths':sorted(contexts[key])}
         for ref in native_nodes:names.setdefault(ref,key)
+    schema['axis_targets']={
+        (key[:-6]+'3D' if key.endswith('Axis3D') else key[:-4]):key
+        for key in nodes['EChartsOption']['keys'] if key.endswith('Axis') or key.endswith('Axis3D')}
     # Preserve the existing title's documented shorthand fields, not old callables.
     title=old['TitleStyle'];result['title']['properties'].update(title['properties'])
     result['title']['mappings']=title['mappings']

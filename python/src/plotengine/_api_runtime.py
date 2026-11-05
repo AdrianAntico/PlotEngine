@@ -109,7 +109,7 @@ def _patch(option,values,components):
     for config in axes:
         if config._name!='axis':raise TypeError('axis requires axis(...)')
         axis=config._values.get('axis','y');index=config._values.get('index',0)
-        key={'x':'xAxis','y':'yAxis','radius':'radiusAxis','angle':'angleAxis','single':'singleAxis','parallel':'parallelAxis','x3D':'xAxis3D','y3D':'yAxis3D','z3D':'zAxis3D'}.get(axis)
+        key=SCHEMA['axis_targets'].get(axis)
         if key is None:raise ValueError('axis.axis is x, y, radius, angle, single or parallel')
         original=option.get(key,[]);original=original if isinstance(original,list) else [original]
         if index>=len(original):raise ValueError('axis index does not exist in supplied chart')
@@ -497,7 +497,7 @@ def _native_chart(values):
         series.append(option)
     option={'series':series}
     for config in _items(values['axis'],'axis') if values.get('axis',UNSET) is not UNSET and values['axis'] is not None else []:
-        key={'x':'xAxis','y':'yAxis','radius':'radiusAxis','angle':'angleAxis','single':'singleAxis','parallel':'parallelAxis','x3D':'xAxis3D','y3D':'yAxis3D','z3D':'zAxis3D'}.get(config._values.get('axis','y'))
+        key=SCHEMA['axis_targets'].get(config._values.get('axis','y'))
         if key is None:raise ValueError('Unknown native axis selector')
         index=config._values.get('index',0);items=option.setdefault(key,[])
         while len(items)<=index:items.append({'type':'value'})

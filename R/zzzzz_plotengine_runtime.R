@@ -241,7 +241,7 @@
  for(config in axes) {
   if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use axis(...)',call.=FALSE)
   axis<-config$axis;if(is.null(axis))axis<-'y';index<-config$index;if(is.null(index))index<-0L
-  key<-switch(axis,x='xAxis',y='yAxis',radius='radiusAxis',angle='angleAxis',single='singleAxis',parallel='parallelAxis',x3D='xAxis3D',y3D='yAxis3D',z3D='zAxis3D',NULL)
+  key<-.pe_authority()$axis_targets[[axis]]
   if(is.null(key))stop('Unknown axis target',call.=FALSE)
   original<-.vi_config_components(option[[key]]);i<-as.integer(index)+1L
   if(i>length(original))stop('axis index does not exist',call.=FALSE)
@@ -618,7 +618,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  if(!is.null(values$axis)) {
   axes<-if(inherits(values$axis,'pe_configuration'))list(values$axis) else values$axis
   for(axis in axes) {
-   key<-switch(if(is.null(axis$axis))'y' else axis$axis,x='xAxis',y='yAxis',radius='radiusAxis',angle='angleAxis',single='singleAxis',parallel='parallelAxis',x3D='xAxis3D',y3D='yAxis3D',z3D='zAxis3D',NULL)
+   key<-.pe_authority()$axis_targets[[if(is.null(axis$axis))'y' else axis$axis]]
    if(is.null(key))stop('Unknown native axis selector',call.=FALSE)
    i<-if(is.null(axis$index))1L else as.integer(axis$index)+1L
    if(is.null(option[[key]]))option[[key]]<-list()

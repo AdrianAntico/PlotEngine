@@ -45,3 +45,13 @@ def test_native_names_targeting_theme_precision_and_archive(tmp_path):
     reopened=pe.Open(archive)
     assert pe.PlotOption(changed)==pe.PlotOption(reopened)
     assert [struct.pack('>d',v) for v in reopened.data()['y']]==[struct.pack('>d',v) for v in d['y']]
+
+
+def test_axis_union_uses_its_declared_native_component_context():
+    with pytest.raises(ValueError,match='not applicable'):
+        pe.axis(axis='x',grid3DIndex=0)
+    with pytest.raises(ValueError,match='not applicable'):
+        pe.axis(axis='x3D',gridIndex=0)
+    assert pe.axis(axis='x3D',grid3DIndex=0,min=-2,max=5).native()=={'grid3DIndex':0,'max':5,'min':-2}
+    assert pe.axis(axis='x',gridIndex=0,min=-2,max=5).native()=={'gridIndex':0,'max':5,'min':-2}
+    assert 'x3D' in str(inspect.signature(pe.axis))

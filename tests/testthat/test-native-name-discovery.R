@@ -21,3 +21,10 @@ test_that("native named targeted updates preserve values and saved state", {
   path<-tempfile(fileext=".rds");on.exit(unlink(path))
   Save(b,path);expect_equal(PlotOption(Open(path)),PlotOption(b),tolerance=0)
 })
+
+test_that("axis union refuses fields belonging to a different native component", {
+  expect_error(axis(axis="x",grid3DIndex=0),"not applicable")
+  expect_error(axis(axis="x3D",gridIndex=0),"not applicable")
+  expect_equal(PlotEngine:::.pe_native(axis(axis="x3D",grid3DIndex=0,min=-2,max=5)),list(grid3DIndex=0,max=5,min=-2))
+  expect_equal(PlotEngine:::.pe_native(axis(axis="x",gridIndex=0,min=-2,max=5)),list(gridIndex=0,max=5,min=-2))
+})

@@ -86,7 +86,7 @@ for name,rec in public.items():
  external=any(k.startswith('__') and not k.endswith('__') for k in pnames)
  indent='    ' if external else '        '
  if not external:py.append('class '+name+'(Configuration):')
- py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k],k) if k in props else (k if k in components else 'str | int | Configuration | Sequence[Configuration] | None'))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
+ py.append(('def _init_'+name if external else '    def __init__')+'(self, *, '+', '.join(n+': '+(ann(props[k],k) if k in props else (k if k in components else ('Literal['+', '.join(repr(v) for v in s['axis_targets'])+']' if k=='axis' else 'int' if k=='index' else 'str')))+' = UNSET' for k,n in zip(keys,pnames))+') -> None:')
  doc=name+' native '+rec['node']+'. Omitted fields inherit the native/theme value; None explicitly clears.\n\n'
  for k,n in zip(keys,pnames):
   spec=props.get(k,{})
