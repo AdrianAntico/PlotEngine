@@ -6,6 +6,8 @@ R with data.table. Python with Polars. Your observations, intervals and identiti
 
 [33-family atlas](#chart-atlas) Ãƒâ€šÃ‚Â· [Start here](#start-here) Ãƒâ€šÃ‚Â· [32 themes](#themes) Ãƒâ€šÃ‚Â· [Compose and explore](#compose-and-explore) Ãƒâ€šÃ‚Â· [API guide](docs/PUBLIC-API-WORKFLOWS.md) Ãƒâ€šÃ‚Â· [Reference](API.md) Ãƒâ€šÃ‚Â· [Verified scope](PLOTENGINE-API-CONSISTENCY.md)
 
+[Configure one series or dozens](#configure-one-series-or-dozens)
+
 ## Chart atlas
 
 Choose a chart. Every tile opens defaults, typed customization and complete executable R/Python source.

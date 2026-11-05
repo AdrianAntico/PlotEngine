@@ -192,6 +192,8 @@ section='\n\n'.join(parts)+'\n'
 readme=ROOT/'README.md';text=readme.read_text(encoding='utf-8');start=text.find('## Configure one series or dozens');end=text.find('## Start here')
 if start>=0:text=text[:start]+text[end:]
 text=text.replace('## Start here',section+'\n## Start here',1)
+link='[Configure one series or dozens](#configure-one-series-or-dozens)'
+if link not in text:text=text.replace('## Chart atlas',link+'\n\n## Chart atlas',1)
 readme.write_text(text,encoding='utf-8',newline='\n')
 (OUT/'MANIFEST.json').write_text(json.dumps([dict(slug=r['slug'],title=r['title'],R=r['slug']+'.R',Python=r['slug']+'.py')for r in rows],indent=2)+'\n',encoding='utf-8',newline='\n')
 print('Generated six complete bilingual workflows and README section')
