@@ -12,4 +12,6 @@ python/src/plotengine/assets/* -text
 inst/htmlwidgets/lib/vi-live/vi-live.js -text
 
 # Source-bound atlas programs and manifests preserve their executed bytes.
-inst/examples/plotengine/atlas/** -text
+inst/examples/plotengine/atlas/** text eol=lf
+inst/examples/plotengine/atlas/**/*.R -text -eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+inst/examples/plotengine/atlas/**/*.py -text -eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
