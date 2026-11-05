@@ -16,6 +16,10 @@ test_that("Forest title metrics and width restore with the native default media"
   expect_identical(z$title$textStyle$width,240)
   expect_identical(z$title$textStyle$lineHeight,37)
   expect_identical(PlotOption(custom)$series,o$series)
+  switched<-Update(c,theme="copper");sw<-PlotOption(switched)
+  fallback_sw<-Filter(function(m)is.null(m$query),sw$media)[[1L]]$option
+  expect_identical(fallback_sw$title$textStyle$fontSize,sw$title$textStyle$fontSize)
+  expect_equal(fallback_sw$graphic$elements,sw$graphic)
   f<-tempfile(fileext=".rds");Save(c,f);expect_identical(PlotOption(Open(f)),o)
  }
 })

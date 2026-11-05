@@ -1124,7 +1124,7 @@
    # Element shorthand is not expanded on this native default-media path.
    fallback<-list(option=list(grid=data.table::copy(out$grid),graphic=list(elements=data.table::copy(out$graphic))))
    if(!length(defaults))out$media<-c(out$media,list(fallback)) else for(i in defaults)
-    if(setequal(names(out$media[[i]]$option),c('grid','graphic')))out$media[[i]]<-fallback
+    if(setequal(names(out$media[[i]]$option),c('grid','graphic'))||setequal(names(out$media[[i]]$option),c('grid','graphic','title')))out$media[[i]]<-fallback
   }
  }
  if(ternary_n>0L || any(vapply(ss,function(s) is.list(s)&&identical(s$id,"ternary-boundary"), logical(1)))) {
