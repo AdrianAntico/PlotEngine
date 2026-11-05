@@ -498,7 +498,11 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  remap<-switch(family,Candles=c(open='Open',close='Close',low='Low',high='High'),Boxes=c(q1='q1',q3='q3'),NULL)
  if(length(remap))for(k in intersect(names(args),names(remap)))names(args)[names(args)==k]<-remap[[k]]
  accepted<-names(formals(engine))
- for(k in intersect(c('group','display','theme','width','height'),accepted))if(!is.null(values[[k]]))args[k]<-list(values[[k]])
+ # These GL engines use width for a line stroke. The public width is the host
+ # dimension; .vi_public_finish applies it below. Typed LineStyle owns ink.
+ host_fields<-c('group','display','theme','width','height')
+ if(family%in%c('Path3D','Vectors3D'))host_fields<-setdiff(host_fields,'width')
+ for(k in intersect(host_fields,accepted))if(!is.null(values[[k]]))args[k]<-list(values[[k]])
  if(family%in%c('Treemap','Sunburst','Network','Scene','Chord'))args$nodes<-data else if(family=='Transitions')args$states<-data else args$data<-data
  if(family=='Scene'&&!is.null(values$layout))args$layout<-values$layout
  if(family=='Network') {

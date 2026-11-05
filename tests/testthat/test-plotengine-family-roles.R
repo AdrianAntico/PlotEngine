@@ -129,3 +129,17 @@ test_that('caller media replaces the generated option collection and survives re
  expect_identical(PlotOption(Open(file))$media,o$media)
  expect_error(Update(c,replaceMerge='media'),'native component')
 })
+
+test_that("GL host width is separate from line stroke width", {
+ d<-data.table::data.table(x=c(-0,1.0000000000000002),y=c(0,1),z=c(1,2),path=c("p","p"),step=c(1,2),xend=c(1,2),yend=c(1,2),zend=c(2,3))
+ path<-Path3D(d,x="x",y="y",z="z",path="path",order="step",width="90%",height=520,LineStyle=LineStyle(width=4))
+ vectors<-Vectors3D(d,x="x",y="y",z="z",xend="xend",yend="yend",zend="zend",width="90%",height=520,LineStyle=LineStyle(width=4))
+ for(chart in list(path,vectors)) {
+  expect_identical(chart$display$width,"90%")
+  expect_identical(chart$display$height,520)
+  expect_equal(PlotOption(chart)$series[[1L]]$lineStyle$width,4)
+  f<-tempfile(fileext=".rds");Save(chart,f);expect_identical(PlotOption(Open(f)),PlotOption(chart))
+ }
+ expect_identical(PlotOption(path)$series[[1L]]$data[[1L]][[1L]],-0)
+ expect_identical(PlotOption(path)$series[[1L]]$data[[2L]][[1L]],1.0000000000000002)
+})
