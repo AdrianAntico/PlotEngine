@@ -631,7 +631,7 @@ test-quickstart-experience.R,quickstart-experience,explicit palettes repaint ret
 test-quickstart-experience.R,quickstart-experience,many short supplied groups do not imply a dense navigator,1,1,0,FALSE,FALSE,0
 test-quickstart-experience.R,quickstart-experience,registered theme family definitions stay out of ordinary options,4,4,0,FALSE,FALSE,0
 test-quickstart-experience.R,quickstart-experience,frame cache preserves density-dependent automatic bar labels,4,4,0,FALSE,FALSE,0
-test-readme-m6.R,readme-m6,current README R programs are independent and match the generated page,28,28,0,FALSE,FALSE,0
+test-readme-m6.R,readme-m6,current README R programs are independent and match the generated page,32,32,0,FALSE,FALSE,0
 test-rectangle-regions.R,rectangle-regions,supplied rectangles and draws retain exact values and typed identities,15,15,0,FALSE,FALSE,0
 test-rectangle-regions.R,rectangle-regions,only necessary technical region shape safeguards apply,5,5,0,FALSE,FALSE,0
 test-register-series.R,register-series,a named custom series is registered without a new contract version,43,43,0,FALSE,FALSE,0

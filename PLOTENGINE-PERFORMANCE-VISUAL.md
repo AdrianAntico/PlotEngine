@@ -15,14 +15,15 @@ The later atlas/documentation commit preserves these runtime trees.
 | Installed boundary | Result |
 | --- | --- |
 | Python 3.12, isolated offline environment and full frozen-source suite | 905 passed; one optional-dependency skip |
-| R 4.5.2, fresh own-package build/install and full frozen-source suite | 775 tests; 8,757 passing expectations; 13 external-producer skips; zero failures, errors or warnings |
+| R 4.5.2, fresh own-package build/install and full frozen-source suite | 775 tests; 8,761 passing expectations; 13 external-producer skips; zero failures, errors or warnings |
 | Installed R namespace retrieval | All 1,961 bindings retrieved, no lazy-load error |
 | Source/install correspondence | 53 Python package files match the tested wheel and install; 93 R source files match the immutable build source, and 1,936 installed function bodies/formals match their direct source definitions; text EOL normalization is declared |
 | Ten bilingual workflow sources | Nine executions per language; Python interactive workflow 08 syntax checked, R 08 application definition evaluated; actual live UI checked separately |
 
-The final Python wheel is built from the frozen runtime above. R is tested at
-`f739b48246d4f5d77636d7e1bcff100ac21ff3a2`; its complete R source tree is unchanged
-in the final runtime.
+The final Python wheel is built from the frozen runtime above. Both final complete suites execute frozen source
+`62e6bc81085473b86aff52ca0ea2b58727484375`, including the final visual documentation
+and exact source/image assertions. Its report-only successor preserves those runtime,
+example and test trees. The R runtime tree remains identical to `f739b482`.
 R dependency libraries were reused on Windows. This is not a fresh closed dependency
 or cross-platform qualification. Optional producer skips are not product failures.
 
@@ -106,6 +107,8 @@ The supplied-state World examples physically select the supplied B identity,
 advance/reverse, switch scenarios, rewind, play/pause and resize while retaining
 linked selection and exact encoded values. A GIF illustrates actual observed frames;
 its dwell time is editorial, not a speed benchmark.
+
+[Complete machine-readable qualification](validation/performance-visual-10/QUALIFICATION.json). All 202 source/image hashes also match the frozen Git archive. Local GitHub-style previews load every image; signed-in GitHub DOM rendering was not tested.
 
 ## Deliberate limits
 

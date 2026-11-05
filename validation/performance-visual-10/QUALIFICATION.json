@@ -1,0 +1,137 @@
+{
+  "qualification_source_commit": "62e6bc81085473b86aff52ca0ea2b58727484375",
+  "qualification_source_tree": "ded44b162c630cf013710ad1cc88312b17e5f081",
+  "runtime_commit": "113875e5ce66d3372307cf8e091f5dbd74c8f8fa",
+  "R": {
+    "tests": 775,
+    "expectations": 8774,
+    "passed": 8761,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "skipped": 13
+  },
+  "Python": {
+    "tests": 906,
+    "passed": 905,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 493.71
+  },
+  "source_builds": {
+    "R_archive_sha256": "d84df41db3ba3d704e99ad6103dddbf27511f4229088ac228e02b39b6c951acc",
+    "Python_wheel_sha256": "914e80b0de556312c0cd7404dbec9de4c038b42ccff1cfc94738f5a3b3e2222f",
+    "Python_installed_package_files": 53,
+    "R_source_files": 93,
+    "R_direct_body_formal_matches": 1936,
+    "R_namespace_bindings": 1961
+  },
+  "native_browser": {
+    "family_cases_R": 66,
+    "family_cases_Python": 66,
+    "theme_cases_R": 32,
+    "theme_cases_Python": 32,
+    "lifecycle_initial_cases_per_language": 3,
+    "widths": [
+      1140,
+      390,
+      768,
+      1100
+    ],
+    "World_physical_states_per_language": 10,
+    "Forest_final_live_states": 10,
+    "fresh_live_archive_reopen_states": 6,
+    "scope": "Actual Chrome native events and bounds; scientific binary64 checks are specific to Forest/live/replacement witnesses; exact encoded World values; not exhaustive native property coverage"
+  },
+  "documentation": {
+    "families": 33,
+    "themes": 32,
+    "source_bound_images": 202,
+    "local_previews": [
+      {
+        "name": "README",
+        "images": 67,
+        "allLoaded": true,
+        "overflow": false
+      },
+      {
+        "name": "GALLERY",
+        "images": 132,
+        "allLoaded": true,
+        "overflow": false
+      },
+      {
+        "name": "THEMES",
+        "images": 68,
+        "allLoaded": true,
+        "overflow": false
+      }
+    ],
+    "Git_source_and_image_hashes": "All 202 exact in immutable Git archive; executed program bytes pinned",
+    "signed_in_GitHub_DOM": "Not tested; authenticated Git tree publication verified separately"
+  },
+  "benchmark": {
+    "R_runtime": "f739b48246d4f5d77636d7e1bcff100ac21ff3a2",
+    "full_replacements": 200,
+    "rows_each": 3,
+    "viewport": {
+      "width": 1100,
+      "height": 820
+    },
+    "native_canvas": {
+      "width": 1070,
+      "height": 300
+    },
+    "baseline": {
+      "runtime": "96aa0efca86fc6a39ebcbaf6a616fd27df5dddc3",
+      "native_seconds": 106.88,
+      "R": {
+        "elapsed": 106.3157570362091,
+        "construction": 99.91,
+        "update_dispatch_serialization_transport_queue": 6.390000000000043,
+        "full_replacements": 200,
+        "rows_per_replacement": 3
+      }
+    },
+    "candidate": {
+      "native_seconds": 8.550799999952316,
+      "R": {
+        "elapsed": 7.973046064376831,
+        "construction": 1.740000000000123,
+        "update_dispatch_serialization_transport_queue": 6.209999999999866,
+        "full_replacements": 200,
+        "rows_per_replacement": 3
+      },
+      "same_engine": true,
+      "final_supplied_rows": [
+        [
+          "a",
+          1200
+        ],
+        [
+          "b",
+          1200.5
+        ],
+        [
+          "c",
+          1200.3333333333333
+        ]
+      ]
+    },
+    "ratio": 12.499415259460637,
+    "allocations": {
+      "warmed_constructions": 20,
+      "baseline_R_bytes": 249404088,
+      "candidate_R_bytes": 13931472
+    },
+    "scope": "Single matched workstation pair; native completion coalesces replacements. Queue/transport/native latency is not isolated paint CPU. Gross R heap allocations do not imply browser/native RSS."
+  },
+  "limits": [
+    "Five-second full-replacement target remains aspirational; measured final native completion is 8.5508s",
+    "Windows R 4.5.2 own-package install with reused dependencies; no new cross-platform certification",
+    "Source/signature inventory does not prove every native/GL union arm executes correctly",
+    "Caller-owned complex/rich layout collision avoidance and atomic camera/zoom capture are not promised",
+    "Independent Product-Ready certification and main/release approval remain separate"
+  ]
+}

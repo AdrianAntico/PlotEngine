@@ -954,6 +954,8 @@
     "lazy_load_bindings": 1961,
     "errors": 0
   },
-  "R_tested_commit": "f739b48246d4f5d77636d7e1bcff100ac21ff3a2",
-  "R_source_tree": "eef87ec4d67cd939496a9db3db000c16e5be981f"
+  "R_tested_commit": "62e6bc81085473b86aff52ca0ea2b58727484375",
+  "R_source_tree": "eef87ec4d67cd939496a9db3db000c16e5be981f",
+  "Python_suite_commit": "62e6bc81085473b86aff52ca0ea2b58727484375",
+  "Python_wheel_source": "113875e5ce66d3372307cf8e091f5dbd74c8f8fa"
 }
