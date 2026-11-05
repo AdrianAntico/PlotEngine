@@ -2,13 +2,13 @@
 
 Every chart below is an actual installed-package render. Inputs are explicitly illustrative. No estimate, forecast, aggregation or scientific confidence is inferred.
 
-[Opening gallery](README.md) · [Themes](THEMES.md) · [API workflows](docs/PUBLIC-API-WORKFLOWS.md)
+[Opening gallery](README.md) Â· [Themes](THEMES.md) Â· [API workflows](docs/PUBLIC-API-WORKFLOWS.md)
 
 ## Areas
 
 An area is a line with a fill. The y values stay the values you supplied.
 
-[Constructor & defaults](#areas-constructor) · [Inspect & customize](#areas-customize) · [R source](inst/examples/plotengine/atlas/areas.R) · [Python source](inst/examples/plotengine/atlas/areas.py)
+[Constructor & defaults](#areas-constructor) Â· [Inspect & customize](#areas-customize) Â· [R source](inst/examples/plotengine/atlas/areas.R) Â· [Python source](inst/examples/plotengine/atlas/areas.py)
 
 <a id="areas-constructor"></a>
 
@@ -97,7 +97,7 @@ customized <- Update(
 
 Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
 
-[Constructor & defaults](#bar3d-constructor) · [Inspect & customize](#bar3d-customize) · [R source](inst/examples/plotengine/atlas/bar3d.R) · [Python source](inst/examples/plotengine/atlas/bar3d.py)
+[Constructor & defaults](#bar3d-constructor) Â· [Inspect & customize](#bar3d-customize) Â· [R source](inst/examples/plotengine/atlas/bar3d.R) Â· [Python source](inst/examples/plotengine/atlas/bar3d.py)
 
 <a id="bar3d-constructor"></a>
 
@@ -196,7 +196,7 @@ customized <- Update(
 
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
 
-[Constructor & defaults](#bars-constructor) · [Inspect & customize](#bars-customize) · [R source](inst/examples/plotengine/atlas/bars.R) · [Python source](inst/examples/plotengine/atlas/bars.py)
+[Constructor & defaults](#bars-constructor) Â· [Inspect & customize](#bars-customize) Â· [R source](inst/examples/plotengine/atlas/bars.R) Â· [Python source](inst/examples/plotengine/atlas/bars.py)
 
 <a id="bars-constructor"></a>
 
@@ -285,7 +285,7 @@ customized <- Update(
 
 Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
-[Constructor & defaults](#boxes-constructor) · [Inspect & customize](#boxes-customize) · [R source](inst/examples/plotengine/atlas/boxes.R) · [Python source](inst/examples/plotengine/atlas/boxes.py)
+[Constructor & defaults](#boxes-constructor) Â· [Inspect & customize](#boxes-customize) Â· [R source](inst/examples/plotengine/atlas/boxes.R) Â· [Python source](inst/examples/plotengine/atlas/boxes.py)
 
 <a id="boxes-constructor"></a>
 
@@ -388,7 +388,7 @@ customized <- Update(
 
 Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
 
-[Constructor & defaults](#calendar-constructor) · [Inspect & customize](#calendar-customize) · [R source](inst/examples/plotengine/atlas/calendar.R) · [Python source](inst/examples/plotengine/atlas/calendar.py)
+[Constructor & defaults](#calendar-constructor) Â· [Inspect & customize](#calendar-customize) Â· [R source](inst/examples/plotengine/atlas/calendar.R) Â· [Python source](inst/examples/plotengine/atlas/calendar.py)
 
 <a id="calendar-constructor"></a>
 
@@ -472,7 +472,7 @@ customized <- Update(
 
 Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
-[Constructor & defaults](#candles-constructor) · [Inspect & customize](#candles-customize) · [R source](inst/examples/plotengine/atlas/candles.R) · [Python source](inst/examples/plotengine/atlas/candles.py)
+[Constructor & defaults](#candles-constructor) Â· [Inspect & customize](#candles-customize) Â· [R source](inst/examples/plotengine/atlas/candles.R) Â· [Python source](inst/examples/plotengine/atlas/candles.py)
 
 <a id="candles-constructor"></a>
 
@@ -563,7 +563,7 @@ customized <- Update(
 
 Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
 
-[Constructor & defaults](#chord-constructor) · [Inspect & customize](#chord-customize) · [R source](inst/examples/plotengine/atlas/chord.R) · [Python source](inst/examples/plotengine/atlas/chord.py)
+[Constructor & defaults](#chord-constructor) Â· [Inspect & customize](#chord-customize) Â· [R source](inst/examples/plotengine/atlas/chord.R) Â· [Python source](inst/examples/plotengine/atlas/chord.py)
 
 <a id="chord-constructor"></a>
 
@@ -653,7 +653,7 @@ customized <- Update(
 
 Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
 
-[Constructor & defaults](#diagnostics-constructor) · [Inspect & customize](#diagnostics-customize) · [R source](inst/examples/plotengine/atlas/diagnostics.R) · [Python source](inst/examples/plotengine/atlas/diagnostics.py)
+[Constructor & defaults](#diagnostics-constructor) Â· [Inspect & customize](#diagnostics-customize) Â· [R source](inst/examples/plotengine/atlas/diagnostics.R) Â· [Python source](inst/examples/plotengine/atlas/diagnostics.py)
 
 <a id="diagnostics-constructor"></a>
 
@@ -740,7 +740,7 @@ customized <- Update(
 
 A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
-[Constructor & defaults](#distribution-constructor) · [Inspect & customize](#distribution-customize) · [R source](inst/examples/plotengine/atlas/distribution.R) · [Python source](inst/examples/plotengine/atlas/distribution.py)
+[Constructor & defaults](#distribution-constructor) Â· [Inspect & customize](#distribution-customize) Â· [R source](inst/examples/plotengine/atlas/distribution.R) Â· [Python source](inst/examples/plotengine/atlas/distribution.py)
 
 <a id="distribution-constructor"></a>
 
@@ -826,7 +826,7 @@ customized <- Update(
 
 Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
-[Constructor & defaults](#forest-constructor) · [Inspect & customize](#forest-customize) · [R source](inst/examples/plotengine/atlas/forest.R) · [Python source](inst/examples/plotengine/atlas/forest.py)
+[Constructor & defaults](#forest-constructor) Â· [Inspect & customize](#forest-customize) Â· [R source](inst/examples/plotengine/atlas/forest.R) Â· [Python source](inst/examples/plotengine/atlas/forest.py)
 
 <a id="forest-constructor"></a>
 
@@ -935,7 +935,7 @@ customized <- Update(
 
 Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
 
-[Constructor & defaults](#funnel-constructor) · [Inspect & customize](#funnel-customize) · [R source](inst/examples/plotengine/atlas/funnel.R) · [Python source](inst/examples/plotengine/atlas/funnel.py)
+[Constructor & defaults](#funnel-constructor) Â· [Inspect & customize](#funnel-customize) Â· [R source](inst/examples/plotengine/atlas/funnel.R) Â· [Python source](inst/examples/plotengine/atlas/funnel.py)
 
 <a id="funnel-constructor"></a>
 
@@ -1023,7 +1023,7 @@ customized <- Update(
 
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
 
-[Constructor & defaults](#gauge-constructor) · [Inspect & customize](#gauge-customize) · [R source](inst/examples/plotengine/atlas/gauge.R) · [Python source](inst/examples/plotengine/atlas/gauge.py)
+[Constructor & defaults](#gauge-constructor) Â· [Inspect & customize](#gauge-customize) Â· [R source](inst/examples/plotengine/atlas/gauge.R) Â· [Python source](inst/examples/plotengine/atlas/gauge.py)
 
 <a id="gauge-constructor"></a>
 
@@ -1111,7 +1111,7 @@ customized <- Update(
 
 Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
 
-[Constructor & defaults](#heatmap-constructor) · [Inspect & customize](#heatmap-customize) · [R source](inst/examples/plotengine/atlas/heatmap.R) · [Python source](inst/examples/plotengine/atlas/heatmap.py)
+[Constructor & defaults](#heatmap-constructor) Â· [Inspect & customize](#heatmap-customize) Â· [R source](inst/examples/plotengine/atlas/heatmap.R) Â· [Python source](inst/examples/plotengine/atlas/heatmap.py)
 
 <a id="heatmap-constructor"></a>
 
@@ -1202,7 +1202,7 @@ customized <- Update(
 
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
 
-[Constructor & defaults](#histogram-constructor) · [Inspect & customize](#histogram-customize) · [R source](inst/examples/plotengine/atlas/histogram.R) · [Python source](inst/examples/plotengine/atlas/histogram.py)
+[Constructor & defaults](#histogram-constructor) Â· [Inspect & customize](#histogram-customize) Â· [R source](inst/examples/plotengine/atlas/histogram.R) Â· [Python source](inst/examples/plotengine/atlas/histogram.py)
 
 <a id="histogram-constructor"></a>
 
@@ -1289,7 +1289,7 @@ customized <- Update(
 
 A line keeps every supplied point. A missing y stays missing.
 
-[Constructor & defaults](#lines-constructor) · [Inspect & customize](#lines-customize) · [R source](inst/examples/plotengine/atlas/lines.R) · [Python source](inst/examples/plotengine/atlas/lines.py)
+[Constructor & defaults](#lines-constructor) Â· [Inspect & customize](#lines-customize) Â· [R source](inst/examples/plotengine/atlas/lines.R) Â· [Python source](inst/examples/plotengine/atlas/lines.py)
 
 <a id="lines-constructor"></a>
 
@@ -1378,7 +1378,7 @@ customized <- Update(
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
-[Constructor & defaults](#network-constructor) · [Inspect & customize](#network-customize) · [R source](inst/examples/plotengine/atlas/network.R) · [Python source](inst/examples/plotengine/atlas/network.py)
+[Constructor & defaults](#network-constructor) Â· [Inspect & customize](#network-customize) Â· [R source](inst/examples/plotengine/atlas/network.R) Â· [Python source](inst/examples/plotengine/atlas/network.py)
 
 <a id="network-constructor"></a>
 
@@ -1468,7 +1468,7 @@ customized <- Update(
 
 Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
-[Constructor & defaults](#parallel-constructor) · [Inspect & customize](#parallel-customize) · [R source](inst/examples/plotengine/atlas/parallel.R) · [Python source](inst/examples/plotengine/atlas/parallel.py)
+[Constructor & defaults](#parallel-constructor) Â· [Inspect & customize](#parallel-customize) Â· [R source](inst/examples/plotengine/atlas/parallel.R) Â· [Python source](inst/examples/plotengine/atlas/parallel.py)
 
 <a id="parallel-constructor"></a>
 
@@ -1561,7 +1561,7 @@ customized <- Update(
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#path3d-constructor) · [Inspect & customize](#path3d-customize) · [R source](inst/examples/plotengine/atlas/path3d.R) · [Python source](inst/examples/plotengine/atlas/path3d.py)
+[Constructor & defaults](#path3d-constructor) Â· [Inspect & customize](#path3d-customize) Â· [R source](inst/examples/plotengine/atlas/path3d.R) Â· [Python source](inst/examples/plotengine/atlas/path3d.py)
 
 <a id="path3d-constructor"></a>
 
@@ -1670,7 +1670,7 @@ customized <- Update(
 
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
 
-[Constructor & defaults](#pie-constructor) · [Inspect & customize](#pie-customize) · [R source](inst/examples/plotengine/atlas/pie.R) · [Python source](inst/examples/plotengine/atlas/pie.py)
+[Constructor & defaults](#pie-constructor) Â· [Inspect & customize](#pie-customize) Â· [R source](inst/examples/plotengine/atlas/pie.R) Â· [Python source](inst/examples/plotengine/atlas/pie.py)
 
 <a id="pie-constructor"></a>
 
@@ -1754,7 +1754,7 @@ customized <- Update(
 
 Points plot supplied coordinates. Color and size are columns, not computed scores.
 
-[Constructor & defaults](#points-constructor) · [Inspect & customize](#points-customize) · [R source](inst/examples/plotengine/atlas/points.R) · [Python source](inst/examples/plotengine/atlas/points.py)
+[Constructor & defaults](#points-constructor) Â· [Inspect & customize](#points-customize) Â· [R source](inst/examples/plotengine/atlas/points.R) Â· [Python source](inst/examples/plotengine/atlas/points.py)
 
 <a id="points-constructor"></a>
 
@@ -1843,7 +1843,7 @@ customized <- Update(
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#points3d-constructor) · [Inspect & customize](#points3d-customize) · [R source](inst/examples/plotengine/atlas/points3d.R) · [Python source](inst/examples/plotengine/atlas/points3d.py)
+[Constructor & defaults](#points3d-constructor) Â· [Inspect & customize](#points3d-customize) Â· [R source](inst/examples/plotengine/atlas/points3d.R) Â· [Python source](inst/examples/plotengine/atlas/points3d.py)
 
 <a id="points3d-constructor"></a>
 
@@ -1950,7 +1950,7 @@ customized <- Update(
 
 One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
 
-[Constructor & defaults](#radar-constructor) · [Inspect & customize](#radar-customize) · [R source](inst/examples/plotengine/atlas/radar.R) · [Python source](inst/examples/plotengine/atlas/radar.py)
+[Constructor & defaults](#radar-constructor) Â· [Inspect & customize](#radar-customize) Â· [R source](inst/examples/plotengine/atlas/radar.R) Â· [Python source](inst/examples/plotengine/atlas/radar.py)
 
 <a id="radar-constructor"></a>
 
@@ -2039,7 +2039,7 @@ customized <- Update(
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
-[Constructor & defaults](#sankey-constructor) · [Inspect & customize](#sankey-customize) · [R source](inst/examples/plotengine/atlas/sankey.R) · [Python source](inst/examples/plotengine/atlas/sankey.py)
+[Constructor & defaults](#sankey-constructor) Â· [Inspect & customize](#sankey-customize) Â· [R source](inst/examples/plotengine/atlas/sankey.R) Â· [Python source](inst/examples/plotengine/atlas/sankey.py)
 
 <a id="sankey-constructor"></a>
 
@@ -2126,7 +2126,7 @@ customized <- Update(
 
 A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
 
-[Constructor & defaults](#scene-constructor) · [Inspect & customize](#scene-customize) · [R source](inst/examples/plotengine/atlas/scene.R) · [Python source](inst/examples/plotengine/atlas/scene.py)
+[Constructor & defaults](#scene-constructor) Â· [Inspect & customize](#scene-customize) Â· [R source](inst/examples/plotengine/atlas/scene.R) Â· [Python source](inst/examples/plotengine/atlas/scene.py)
 
 <a id="scene-constructor"></a>
 
@@ -2218,7 +2218,7 @@ customized <- Update(
 
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
-[Constructor & defaults](#sunburst-constructor) · [Inspect & customize](#sunburst-customize) · [R source](inst/examples/plotengine/atlas/sunburst.R) · [Python source](inst/examples/plotengine/atlas/sunburst.py)
+[Constructor & defaults](#sunburst-constructor) Â· [Inspect & customize](#sunburst-customize) Â· [R source](inst/examples/plotengine/atlas/sunburst.R) Â· [Python source](inst/examples/plotengine/atlas/sunburst.py)
 
 <a id="sunburst-constructor"></a>
 
@@ -2313,7 +2313,7 @@ customized <- Update(
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#surface3d-constructor) · [Inspect & customize](#surface3d-customize) · [R source](inst/examples/plotengine/atlas/surface3d.R) · [Python source](inst/examples/plotengine/atlas/surface3d.py)
+[Constructor & defaults](#surface3d-constructor) Â· [Inspect & customize](#surface3d-customize) Â· [R source](inst/examples/plotengine/atlas/surface3d.R) Â· [Python source](inst/examples/plotengine/atlas/surface3d.py)
 
 <a id="surface3d-constructor"></a>
 
@@ -2420,7 +2420,7 @@ customized <- Update(
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#surfaceviews-constructor) · [Inspect & customize](#surfaceviews-customize) · [R source](inst/examples/plotengine/atlas/surfaceviews.R) · [Python source](inst/examples/plotengine/atlas/surfaceviews.py)
+[Constructor & defaults](#surfaceviews-constructor) Â· [Inspect & customize](#surfaceviews-customize) Â· [R source](inst/examples/plotengine/atlas/surfaceviews.R) Â· [Python source](inst/examples/plotengine/atlas/surfaceviews.py)
 
 <a id="surfaceviews-constructor"></a>
 
@@ -2505,7 +2505,7 @@ customized <- Update(
 
 a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
 
-[Constructor & defaults](#ternary-constructor) · [Inspect & customize](#ternary-customize) · [R source](inst/examples/plotengine/atlas/ternary.R) · [Python source](inst/examples/plotengine/atlas/ternary.py)
+[Constructor & defaults](#ternary-constructor) Â· [Inspect & customize](#ternary-customize) Â· [R source](inst/examples/plotengine/atlas/ternary.R) Â· [Python source](inst/examples/plotengine/atlas/ternary.py)
 
 <a id="ternary-constructor"></a>
 
@@ -2593,7 +2593,7 @@ customized <- Update(
 
 The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
-[Constructor & defaults](#transitions-constructor) · [Inspect & customize](#transitions-customize) · [R source](inst/examples/plotengine/atlas/transitions.R) · [Python source](inst/examples/plotengine/atlas/transitions.py)
+[Constructor & defaults](#transitions-constructor) Â· [Inspect & customize](#transitions-customize) Â· [R source](inst/examples/plotengine/atlas/transitions.R) Â· [Python source](inst/examples/plotengine/atlas/transitions.py)
 
 <a id="transitions-constructor"></a>
 
@@ -2687,7 +2687,7 @@ customized <- Update(
 
 id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
-[Constructor & defaults](#tree-constructor) · [Inspect & customize](#tree-customize) · [R source](inst/examples/plotengine/atlas/tree.R) · [Python source](inst/examples/plotengine/atlas/tree.py)
+[Constructor & defaults](#tree-constructor) Â· [Inspect & customize](#tree-customize) Â· [R source](inst/examples/plotengine/atlas/tree.R) Â· [Python source](inst/examples/plotengine/atlas/tree.py)
 
 <a id="tree-constructor"></a>
 
@@ -2782,7 +2782,7 @@ customized <- Update(
 
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
-[Constructor & defaults](#treemap-constructor) · [Inspect & customize](#treemap-customize) · [R source](inst/examples/plotengine/atlas/treemap.R) · [Python source](inst/examples/plotengine/atlas/treemap.py)
+[Constructor & defaults](#treemap-constructor) Â· [Inspect & customize](#treemap-customize) Â· [R source](inst/examples/plotengine/atlas/treemap.R) Â· [Python source](inst/examples/plotengine/atlas/treemap.py)
 
 <a id="treemap-constructor"></a>
 
@@ -2873,7 +2873,7 @@ customized <- Update(
 
 Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
 
-[Constructor & defaults](#vectors-constructor) · [Inspect & customize](#vectors-customize) · [R source](inst/examples/plotengine/atlas/vectors.R) · [Python source](inst/examples/plotengine/atlas/vectors.py)
+[Constructor & defaults](#vectors-constructor) Â· [Inspect & customize](#vectors-customize) Â· [R source](inst/examples/plotengine/atlas/vectors.R) Â· [Python source](inst/examples/plotengine/atlas/vectors.py)
 
 <a id="vectors-constructor"></a>
 
@@ -2963,7 +2963,7 @@ customized <- Update(
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#vectors3d-constructor) · [Inspect & customize](#vectors3d-customize) · [R source](inst/examples/plotengine/atlas/vectors3d.R) · [Python source](inst/examples/plotengine/atlas/vectors3d.py)
+[Constructor & defaults](#vectors3d-constructor) Â· [Inspect & customize](#vectors3d-customize) Â· [R source](inst/examples/plotengine/atlas/vectors3d.R) Â· [Python source](inst/examples/plotengine/atlas/vectors3d.py)
 
 <a id="vectors3d-constructor"></a>
 

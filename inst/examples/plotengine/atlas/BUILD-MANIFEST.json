@@ -1,5 +1,5 @@
 {
-  "runtime_commit": "113875e5ce66d3372307cf8e091f5dbd74c8f8fa",
+  "runtime_commit": "6c67ecfca4dbfe31242bc8372c50ee97e5659ded",
   "reference_repository": "AdrianAntico/VisualizationIntelligence",
   "reference_main": "bb42b5f25b908d25706591798ade181985b570a1",
   "R": "0.3.0",
@@ -8,77 +8,77 @@
     "atlas-python": {
       "package_version": "0.1.0",
       "source_hashes": {
-        "areas": "df0fb225fe5186dd4a6f1e6bce5d75ee4d28f0cb373d54a87b86404a15e0edbe",
-        "bar3d": "6dc2839398870241260f300119b5694dd665ab33f5ccff5da4930266f0b281c8",
-        "bars": "25321515072dfefd53863a60253a747ec1e38d3647a60082358b459b98b4311a",
-        "boxes": "02bdb0a1f075a836bce0efc3b0ed4de64f8a05bbae74f6d9c75d6f34247ac3a8",
-        "calendar": "8ccc7b480286921f0c0aa8bd4c63940c97285660361ed482ce0319c2f98d9104",
-        "candles": "f8adc23b1c37944b44273ca9a27eb85e2fd2fa437e401cf5c7167ef13b616483",
-        "chord": "d0198224e21b90363840e65105595132e7761bb0e4ae8283ee92db174deb9762",
-        "diagnostics": "d51bd103eed951f99c9fc049ad42803edec593a04f76fbb0d48a58f754eca5c9",
-        "distribution": "77aa32def9491503a76a24afefe2a8d8311042d9b61e4abeb4607994253074cf",
-        "forest": "9138c4d87f47e87c6426004f6c2912ba4274ebc5ba68f356a6033ee59e0b6367",
-        "funnel": "17a3754d3fa6aaa7509e59260da34ea0eedc93867f0414cb9e15f8ccac681757",
-        "gauge": "d12e78a2192b16a33528d5dbbf0b2091d2a00ee1390308a1b6ea08cdbef59c9e",
-        "heatmap": "413618fc100b071e408fd295408ed50a90aadb50f7433eb4a8d6e28ec8704c85",
-        "histogram": "4f36ea0dd84f5e237c9f02dbd564045edd23a1c38404b9d683260157227e5616",
-        "lines": "496d10503cc665bd383b4b2f5884f3c43e181cc96d2cccfb5c7d941e56d36e37",
-        "network": "ae25900c7a04f415acae4e8b79bf1c6bc99f9affdd3ed2cf3ba416cf4d318795",
-        "parallel": "73a83af35ca88ef10a5de17444559e3dc59057585d2f118abd2d080deecf7b36",
-        "path3d": "6ffb5adb1686dfefc1daf7dd2b5665b1a5c0fa580348903b713dcdf252bd93c0",
-        "pie": "0e2a53bba97a551c31629939772a8bd388f68a4f37ec19818ad4fe6176373b71",
-        "points": "66a3f22c48a45c480122d23e4819208976b30c80ffcaf68c81d6a8abe342197c",
-        "points3d": "1f5cc0660e6cc35e354b59b5203c84d95f28dee5ff968cced1515b04b9217676",
-        "radar": "b4b8a62db6413024846155dc3385e240073cd6d7a4e7871a2ba1dc1c9f5e33d7",
-        "sankey": "d721e93abd2117dcbd0bca601956fe7c1d1f4490101f49c0860dd749c0eef29a",
-        "scene": "86955525332bf4b47c0346a96d2d8aa0b9283f60e9371177efc535ffbb7dc932",
-        "sunburst": "e90a5caa81bc93491d9e33177a6dd00b75afa4bb27e41bba61b525164dc78cde",
-        "surface3d": "f42865f3cd83af51a5b47e0ef8d1ec1e39c69156c296caebae82d1e0b481ab6a",
-        "surfaceviews": "7228bfcf04ed365b1cb37f9570e31b8e6ef952d55e125150cba3b74d054d275f",
-        "ternary": "994915bc35c6fa08ccd0d145aa3ccfb0491cd9c88df3d3b611827ce14b2914be",
-        "transitions": "2ba62de0de993c699f1838079d2ce7eb8c8128049651ce31780a5e550707579c",
-        "tree": "6e9301196aa4a02a8e045c096eafa89ca1fd67b2d431d8d49e547e3c7c313ded",
-        "treemap": "888052ba1ac3e4237a63caf4943be7551f78376b670eb9d3345768f8d1666d17",
-        "vectors": "a136b37e2e4b1185650fa0945245d1272a643817a7b009ce3107fa46ae296177",
-        "vectors3d": "1cef5f6bdb18c624dacf9525d3259e6444f8a454233c27714bf17533ecbb6da3"
+        "areas": "acb668c5340d1d6c5151146708573fbcb73c8f8d0a816d22e4ce85e16c6f309b",
+        "bar3d": "9dd577e602882c4210786981e2cbd3390dfc43a514809c93c24fa3a32820b252",
+        "bars": "aa8ffda92276a8e2a4cf1221d3187d5e0dd28baa03e37400d1cb2e32124795d5",
+        "boxes": "afa616d56039e3c8250bbbeea05ca62e3746ad9e460b6b62e7922e97c2f43aeb",
+        "calendar": "459e867b610288abcd3d3682388c86f8740600659cc2d277227fdda001729adb",
+        "candles": "a1d058405b8a7085d6ffbc3c2f534e118a0e48d6da39250f8e1e398a8adfcbb3",
+        "chord": "056340be86a54abfa5bd15263956eaf392267d07e4d767501e330cafa9e99f3d",
+        "diagnostics": "98929f969dca3447a4ea059e61d367888f1367c7bf84895381c6e5f1310cade4",
+        "distribution": "202eaae020750fe72eefa41b141c5c4ce30360e511a658a5b90897b5b57c7b43",
+        "forest": "820c7fe1627a480cdc864d7fdda87454b29794b08b23637165c38418e2d0d40c",
+        "funnel": "3d4c3460a341a7a87c502201211fb42de8af353efe3f96af257ce459d0312fb0",
+        "gauge": "686d5ce97649c698d65ad11b2fdba287e43794a73b323b0dee4a548ec2f5eb7e",
+        "heatmap": "bfa9694680c501ae8c804439831c0dd8c567aeb8735ebf43e5815b14a8be18e9",
+        "histogram": "44a02785679518888a2674ac760fdcccb5302d71a175ff911fa53376d6003480",
+        "lines": "e5acd1e183df0a5e9fa57b10c2802856612e5f36c4d79caf3343315dd3451812",
+        "network": "104345592159c183971949eb066ef95207e499fc7d2d0e9a70908984fc8e6c77",
+        "parallel": "227d75880845faadd2ce4ba458e6059310c24e41d985099e322011b51d789771",
+        "path3d": "4e32fa61d76ce3263848907a6a9980c31397ebfe752db2ceceaa7af05db99e99",
+        "pie": "35abf34df2d09b79fbc54400082dce50527294d42942acbd8b1385da2ce60a9c",
+        "points": "1ac68f21dbf80ad54a2fc4b2d79a9c080016d02f5026083dbb76ba2b9d49107f",
+        "points3d": "ca2ce79720869121bf5f68d7e972bbf09f60796c400bca6327325bc1a6783967",
+        "radar": "01931b12279f4d2a974ce883ccde9d84884552c25a047fbcbe47272dc84fdc08",
+        "sankey": "10658dee23c76be1fcf13d9fadb37879d2f337cedb18230d6d93d6812e302b73",
+        "scene": "e08f829b38d56036a5eb4cf646f9bebce361176293bc6723a58da9543a0c150c",
+        "sunburst": "5e638e8236e604ee400f86600879a2cbcfcd039e884543fd183da50a337c039c",
+        "surface3d": "9ef7dd9ba67ba4a9d7e544ccf99bdeece365557ea408d5dbc0f9e05b40feb78f",
+        "surfaceviews": "ad5901b7c23e876c279365a97ade3acdccc0f2ec4739a3abc3a72841d61652d3",
+        "ternary": "91d7734ad2b8d0b6f3314f5091ad148a8f6052372079f64f3e25d615e59ca6a6",
+        "transitions": "36601c0afae8e1927422b4c298ebfd61e16909b15fdf13aefc34d109b004e341",
+        "tree": "483f9fde6322204e49b89250cb31d9d2b1ca1d603eca85ccf900ebbbd8fbac96",
+        "treemap": "393be415d2125ee169b3d7748e21cb0c15c631fbc5801aa80b62121914127ef9",
+        "vectors": "83394e74152ec74771895c7bc7b6eb2b0c2f9fbfea378fb05cefe195c28b88a2",
+        "vectors3d": "5a22bbe7bf669865aaf21cdd866967fe956cc263533b70ca0c9b4cc8eec107b1"
       }
     },
     "atlas-R": {
       "package_version": "0.3.0",
       "source_hashes": {
-        "areas": "c833a0b6c70d929a4bf53b809ed7990a811e0ce2204b34d984fc5f4697f3326b",
-        "bar3d": "8c486cc792ba3474a4ebfdbc924ac594cc3e7582f5cea2af275cc234dc0aefc3",
-        "bars": "76208b325110fef89ff09ca84fadd2b1daba6e752e7a77c29c514b274afc1525",
-        "boxes": "41ef37280e76dcbe61fcb6e3fdc3a39b93277f564228f5fd5d90c6ff7cdd5250",
-        "calendar": "09354d844d714cf2195fbb5a4ee39d48850a39fde5f79873c5b8eb2f996670a0",
-        "candles": "3958569b08fb227d2d7dd705a360a1db0c6ee489834e775cb7b42f6ad3cb67b0",
-        "chord": "4993803b13e482e61396a71e27c90e399299d92528cb65b6323179e095294af6",
-        "diagnostics": "09196f7f3a4e36dcf27d8d8996de43dd2f1b284633f33eadd4442018c05d6f0e",
-        "distribution": "4b732b888eb1d751ec4d2bdddbc85a2782928bbfec2bd855dfd7364cc93fbc0c",
-        "forest": "b4f90a8d52043683f0c45339d799df70310914bdc4cbfeccc104a358af18ba39",
-        "funnel": "38ada45b5e30906eb3a3158ad76768645d8b3d489d4a090bd27badb81a43d996",
-        "gauge": "973af40f4ac21c43ad2dc7a2d13e7f97f8a85123c82ab885a43457daa735fa5b",
-        "heatmap": "f6b69a0cffcf9447b6d73938b9dd6240d14de04edc7a2b5f9293378eb1f33785",
-        "histogram": "9fb868bee216a5aaa70fd3916b731b475d2eab24c51dbdb6720c8fb7223b5338",
-        "lines": "097d75d7dece346abcef5276d830e39c7f364cb807c097450393edee136ed0ed",
-        "network": "e0313050869ea6a53cdcc1a966b0e2e2b5653ba9380dd953c8f581d967398e48",
-        "parallel": "3c09943c070dce959fc51c9ae018a45eb2fc2c11cbe4e45804ce0ff97ffcaee6",
-        "path3d": "371900f77147e221de45ae28b5539db20ffecd54fd5f6a58158e0825f43a3d31",
-        "pie": "5bebf116df6b4e76f6965b23fd4ab9b99abf32830527d83937ffe9ec9e18735e",
-        "points": "2fa0c46288ca944b2a41ab18c6e1915ce041a1093a350b0d0ea746761306faac",
-        "points3d": "abb07c36546c6751fc75f371e9d01f802e531fb1f34c39257ae6b2fde0fc27f6",
-        "radar": "cbb547a66d2003749a4e331eb138eb1d489f515f62289cd884da31aeb1c0b890",
-        "sankey": "1420a64f6127477a9103e4691656208a8a3917fa9b53913883ee71572593bcda",
-        "scene": "2234c76ca1ef60f01ad1f8b240f1cb2c43ee2783a2ce2da7a6fe996bfb87770c",
-        "sunburst": "b89eeb8bcc9f1df517e73f2df73accb89e387477c90e0772ca5437e7468e1eff",
-        "surface3d": "07b479f8285eb56e6735dc65b2a709b732d9e35251dd514bdfb0c215f0693d46",
-        "surfaceviews": "ce9c96e3d7077e74b2c7001a8acfc58b92e33661bac5c5966760097aea332060",
-        "ternary": "e632305282e82646f4bff98d851e51e798f2096ea31fedbaa4024bdad060e13a",
-        "transitions": "15ddbcf2dc25b7a0946bd0cd63bcc1484e73b15e68c5507d68ba1dc2b2fde3a2",
-        "tree": "a8b88ad859b348767eeea50d332d2f276699ca73095ab4988c76c54da942c587",
-        "treemap": "9fd58f2f5b5bdda8c61cbaab013a87c1f649abfdf1d3b37aad2006876659ab93",
-        "vectors": "bffac782c2f87d5365fba16f0203556fdadc1754ade17df80910cbba2022948d",
-        "vectors3d": "919d698dca9c1c6054bf0d5115b0dd38781ed19e4f66af6f97717c0ea308ab66"
+        "areas": "ec2be9661a1ef96feacc2b5cbb076ddefa6ba11ed7fa285daeb9dc99ca972768",
+        "bar3d": "aa411f602a2f4bb85c5331181307c5c49d4110aab237b2594e033ef47e51187c",
+        "bars": "843041658e8962888dc0749c6689d55978e38c9033aab52d598bafa252ef70bd",
+        "boxes": "4cc3cc27226eecec8ee415dfa9e5d64f4d74f5d928a0d184bf949d24225155f6",
+        "calendar": "a0ac44d25fe08d00aa3ad57526ff97098651dac90003d658035853212b17e2e3",
+        "candles": "f124e87b67cf90a3835fbb07db477d9b03b72b62bb02aac71c72b1e72c61fe1a",
+        "chord": "ea0e5336a7544cdd1ff3d922fa1942ec37c52c6822db97d5bdb5ab0de09a3862",
+        "diagnostics": "ed6358f5ec35a1ba10e23d65a18e05ed06d3de796695ea3326126142d936559b",
+        "distribution": "ad2fa1d06b82f486b7946f7eab45311739dba6635961991ff361955616bcc381",
+        "forest": "95fe7df994abdac0d9f767cffff6a22f9f088dc1c44b4904081df5150cfc7427",
+        "funnel": "447cb04105998a4993cc13018ad50e185fb2db81d62abe4496bdb6e3fbb24cae",
+        "gauge": "72526b4663c4c508f94a376eea219d03c5bd4c63d7e83fffee5ffa929b2a9efe",
+        "heatmap": "d3fe81a48e687a9f62cb6dd365ed359345786beb720d7edaf0139fc44a24f528",
+        "histogram": "b4850cd6b4d8efff116726380e2e9ea0f49eb288ac543385a62c375c9780f0f7",
+        "lines": "6724fa9c880087cbfab60f045ff3a5d78e88f56dd96906ace0fb8f87e2cb01c7",
+        "network": "14f591a8de2101ad2336e1aeb08b888d22bcbf4412ab6615458b494f616d6d44",
+        "parallel": "8c6c139a10a447b3dc9e8bf49fa1382fc93ca97a31bcca190e037b5bc2ee7371",
+        "path3d": "73d2a612dac8b54d38410f8459d487b379d3d7f1cd43129daba7d2476f8005f8",
+        "pie": "6702678d359487060c7062f2dd38457f2a342efaeb8dea6796cca44746efee15",
+        "points": "81166a3b30eeecb921bbf8905353a2e956bcf5a0aed9c7fc5fccccb52eff5a36",
+        "points3d": "4ce5dcc1948a3688c19e1217d8c5745fce9b916a250934f1c29dd87c3bb3edef",
+        "radar": "f1616cd9f9a1da4314340176a2d1ec2febbbca61ed8b30219c2c0bfd4e8b9640",
+        "sankey": "141add9a7bf29062f1deb782fcc38c7acc7eaef69eba2b009cdb5eb9fab8a072",
+        "scene": "114210ade59772ffcdcaaccd0bf6233f03d33c9414e91c4ca612b88c51cdf464",
+        "sunburst": "3984d5bb60a9bddd6d438be653b7e1bd5d48223898e73f5298942df76d852489",
+        "surface3d": "4b27cb6d56b18212711c871f6467736860636f546ba6675aceb4cdf648a7c6d7",
+        "surfaceviews": "a2a307f9789de83146f73606bbf05b59d01d823f40f9bd9694e4ddb4a4ea30a7",
+        "ternary": "4453a1ead70b6998de29e86a1c46ec34c30b94d0bd79b400ce76acd004676878",
+        "transitions": "788fbd99e6884cf6daa7556cebf97bce0603b53bb5847709259723263fdb08d2",
+        "tree": "94fb6c640bd02f88ef11f3cde8f9cb19fbbaf4e98979ec54603dd65c7b8b993a",
+        "treemap": "658f20f3ece658230b042c3c214aaa61c3226a28a619be4e98efdd9302707532",
+        "vectors": "0542650135a5c7083fffda9acdff7b75db968d627328eb3d0e3a5250c1944fbd",
+        "vectors3d": "98f4ca71b8d9be815a2f7963b72e7e269de3b576ab9e878db3bfb5398c732fbb"
       }
     },
     "themes-python": {
@@ -166,7 +166,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/areas.py",
-      "source_sha256": "df0fb225fe5186dd4a6f1e6bce5d75ee4d28f0cb373d54a87b86404a15e0edbe",
+      "source_sha256": "acb668c5340d1d6c5151146708573fbcb73c8f8d0a816d22e4ce85e16c6f309b",
       "artifact_sha256": "910de33c2c840b731ea4250d9ad3d7c2a31dee54637bf1c64e122ad0b638f07c"
     },
     {
@@ -176,47 +176,47 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/areas.py",
-      "source_sha256": "df0fb225fe5186dd4a6f1e6bce5d75ee4d28f0cb373d54a87b86404a15e0edbe",
+      "source_sha256": "acb668c5340d1d6c5151146708573fbcb73c8f8d0a816d22e4ce85e16c6f309b",
       "artifact_sha256": "75862c42a3337f45b53dbced4ea345565b8c02690e83403cbe1d7c075e471799"
     },
     {
       "image": "man/figures/plotengine-atlas/bar3d-minimal-python.png",
-      "sha256": "f99e9b7c93f901239c507073fb539a4253ee8de49eb0147fc9bd1554de513f64",
+      "sha256": "8774a1b9f5f28a21e55a2dff64ca71483db1af427c658c9b7840fb049ea946d5",
       "family": "bar3d",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/bar3d.py",
-      "source_sha256": "6dc2839398870241260f300119b5694dd665ab33f5ccff5da4930266f0b281c8",
+      "source_sha256": "9dd577e602882c4210786981e2cbd3390dfc43a514809c93c24fa3a32820b252",
       "artifact_sha256": "f4bdff17c9522f4a3e725d15985457e32581968298d013933cec5acb400db3b2"
     },
     {
       "image": "man/figures/plotengine-atlas/bar3d-customized-python.png",
-      "sha256": "c3be140e01098d8ea6bf2756e6075ce80764b148ed0e93450cc01fa1d8ad8126",
+      "sha256": "405b4c7e62f842d3f4156e9007f173b1ab14b550054ee25c0214441390ee3eab",
       "family": "bar3d",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/bar3d.py",
-      "source_sha256": "6dc2839398870241260f300119b5694dd665ab33f5ccff5da4930266f0b281c8",
+      "source_sha256": "9dd577e602882c4210786981e2cbd3390dfc43a514809c93c24fa3a32820b252",
       "artifact_sha256": "81474c0aa1e7849fcfabab204a5a2120735ce63f21f66758c91cab62deeebb3c"
     },
     {
       "image": "man/figures/plotengine-atlas/bars-minimal-python.png",
-      "sha256": "33cbecfaf561d5ba28c4aea4ffe24d337ea4c85a07e8ddbc7a1920b7ef00ae41",
+      "sha256": "73ce419f9943d56565071b24bad1c93f0002e40e8e88fb52c23cb2becd989ed4",
       "family": "bars",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/bars.py",
-      "source_sha256": "25321515072dfefd53863a60253a747ec1e38d3647a60082358b459b98b4311a",
+      "source_sha256": "aa8ffda92276a8e2a4cf1221d3187d5e0dd28baa03e37400d1cb2e32124795d5",
       "artifact_sha256": "788000a9fa6a191ec06949141f0e797a571c09e3cff5ed50251ed61744716c1e"
     },
     {
       "image": "man/figures/plotengine-atlas/bars-customized-python.png",
-      "sha256": "a444c95a8325d8ca09b21d2a19e6a9d0124904464c5b1c95653a72eff4e122a1",
+      "sha256": "3759d463fe7f2e55bb27b80bc8ad2d4074ec0d4537a689917e930620ea5f7587",
       "family": "bars",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/bars.py",
-      "source_sha256": "25321515072dfefd53863a60253a747ec1e38d3647a60082358b459b98b4311a",
+      "source_sha256": "aa8ffda92276a8e2a4cf1221d3187d5e0dd28baa03e37400d1cb2e32124795d5",
       "artifact_sha256": "7e4147e5d73407bba1555fb66e3fac0ceb5fca4884d2377650ca3b275fef1fc5"
     },
     {
@@ -226,7 +226,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/boxes.py",
-      "source_sha256": "02bdb0a1f075a836bce0efc3b0ed4de64f8a05bbae74f6d9c75d6f34247ac3a8",
+      "source_sha256": "afa616d56039e3c8250bbbeea05ca62e3746ad9e460b6b62e7922e97c2f43aeb",
       "artifact_sha256": "e42cb7b3ed2ba91d158c0a52da70632c2bb42251db54c96cce9bb7cb77919ce4"
     },
     {
@@ -236,7 +236,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/boxes.py",
-      "source_sha256": "02bdb0a1f075a836bce0efc3b0ed4de64f8a05bbae74f6d9c75d6f34247ac3a8",
+      "source_sha256": "afa616d56039e3c8250bbbeea05ca62e3746ad9e460b6b62e7922e97c2f43aeb",
       "artifact_sha256": "99072a6da77346bd268e1123237a8885ee179ec9ce5df4add56e0e97b9bcdcdf"
     },
     {
@@ -246,7 +246,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/calendar.py",
-      "source_sha256": "8ccc7b480286921f0c0aa8bd4c63940c97285660361ed482ce0319c2f98d9104",
+      "source_sha256": "459e867b610288abcd3d3682388c86f8740600659cc2d277227fdda001729adb",
       "artifact_sha256": "8211f7823c4adfd2dcf72e5c1422a343e455ba4f7e12b49a2536ac3dd65097ba"
     },
     {
@@ -256,27 +256,27 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/calendar.py",
-      "source_sha256": "8ccc7b480286921f0c0aa8bd4c63940c97285660361ed482ce0319c2f98d9104",
+      "source_sha256": "459e867b610288abcd3d3682388c86f8740600659cc2d277227fdda001729adb",
       "artifact_sha256": "1ad326d15c356f4f683a4bc818f2542599c99fbcc5bd3796124e0aa6b9047113"
     },
     {
       "image": "man/figures/plotengine-atlas/candles-minimal-python.png",
-      "sha256": "c8e8f0a9245ab961e1fd3629ff19a99665621f9d779504a0d8288ebde08e2a86",
+      "sha256": "c0de9327845c5de657650833927549b2cc5969fedde369ba9f080ccb0e2b4de8",
       "family": "candles",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/candles.py",
-      "source_sha256": "f8adc23b1c37944b44273ca9a27eb85e2fd2fa437e401cf5c7167ef13b616483",
+      "source_sha256": "a1d058405b8a7085d6ffbc3c2f534e118a0e48d6da39250f8e1e398a8adfcbb3",
       "artifact_sha256": "394f29b44b22eafe1c94a584db60a0c5aa7cdc53c9953d782d9a9293ec96e4fb"
     },
     {
       "image": "man/figures/plotengine-atlas/candles-customized-python.png",
-      "sha256": "87e6bf46e43184a4c611f2e3e6389b8a6a472f949d0ea7652c2267b024e8a836",
+      "sha256": "104608f53f51a4e5e2d23bba099d2cdbc3a37a499dc5a0b40e8d8b718e7984d1",
       "family": "candles",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/candles.py",
-      "source_sha256": "f8adc23b1c37944b44273ca9a27eb85e2fd2fa437e401cf5c7167ef13b616483",
+      "source_sha256": "a1d058405b8a7085d6ffbc3c2f534e118a0e48d6da39250f8e1e398a8adfcbb3",
       "artifact_sha256": "dea3c297465fc55d9bf850ea0793ef3be8c97f24a8b98d25700c9e319ee2992f"
     },
     {
@@ -286,7 +286,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/chord.py",
-      "source_sha256": "d0198224e21b90363840e65105595132e7761bb0e4ae8283ee92db174deb9762",
+      "source_sha256": "056340be86a54abfa5bd15263956eaf392267d07e4d767501e330cafa9e99f3d",
       "artifact_sha256": "0422c17d5c1b4b1e48641f7445a9db3324108f4ac25736a8d5a33bc2a396d7d5"
     },
     {
@@ -296,47 +296,47 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/chord.py",
-      "source_sha256": "d0198224e21b90363840e65105595132e7761bb0e4ae8283ee92db174deb9762",
+      "source_sha256": "056340be86a54abfa5bd15263956eaf392267d07e4d767501e330cafa9e99f3d",
       "artifact_sha256": "f3ec5180cf4cc2d0da3e56f92d8d732919057ceb698dbbf0534cfdfcec83f8f4"
     },
     {
       "image": "man/figures/plotengine-atlas/diagnostics-minimal-python.png",
-      "sha256": "1659eaf86bb9ebb3d7d116bc0f338553e149429fdbcdc2401e9a934398037ab1",
+      "sha256": "ffefa23cc2fd586d2d12d6090c6dc72aa5331d5904e4a509857c2d33f28713fe",
       "family": "diagnostics",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/diagnostics.py",
-      "source_sha256": "d51bd103eed951f99c9fc049ad42803edec593a04f76fbb0d48a58f754eca5c9",
+      "source_sha256": "98929f969dca3447a4ea059e61d367888f1367c7bf84895381c6e5f1310cade4",
       "artifact_sha256": "bd5feb59d30f7f04fe6348bb72c56605db97bb8be048afbdf5babbc61a06db72"
     },
     {
       "image": "man/figures/plotengine-atlas/diagnostics-customized-python.png",
-      "sha256": "71981411b3f594b4924832598b89d86df11da8761364e1f74ff4a0282c56ae4f",
+      "sha256": "ac87e66fbb4dd9a318d11670af3bbcb474dfa03eb443e3855672e742715cc184",
       "family": "diagnostics",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/diagnostics.py",
-      "source_sha256": "d51bd103eed951f99c9fc049ad42803edec593a04f76fbb0d48a58f754eca5c9",
+      "source_sha256": "98929f969dca3447a4ea059e61d367888f1367c7bf84895381c6e5f1310cade4",
       "artifact_sha256": "456ae244f85c2d7d53f85df40b3b043bf11be9e42e89bd312a84a2af05ebfe7b"
     },
     {
       "image": "man/figures/plotengine-atlas/distribution-minimal-python.png",
-      "sha256": "e8f5d87e16282aab54698a10f6fa3c83212db4f691d969e971d4c203e127b40e",
+      "sha256": "d77746357458be07dc24012a6a804857ce8a03143271914340fc65e459ef4cd2",
       "family": "distribution",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/distribution.py",
-      "source_sha256": "77aa32def9491503a76a24afefe2a8d8311042d9b61e4abeb4607994253074cf",
+      "source_sha256": "202eaae020750fe72eefa41b141c5c4ce30360e511a658a5b90897b5b57c7b43",
       "artifact_sha256": "6f6d8d8eefd9d7347b3c7229a0ed2734a803e30f7ef8ffd6573c8632b1a826d3"
     },
     {
       "image": "man/figures/plotengine-atlas/distribution-customized-python.png",
-      "sha256": "fa448d05caf5a5d7f41ce38b6deaba7a968c9a932f9b7d8a6d292e1a6a3c1c21",
+      "sha256": "2e82605da0472ac0401c7d276711d5e77c590a6d375de98a5f973188755d89a8",
       "family": "distribution",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/distribution.py",
-      "source_sha256": "77aa32def9491503a76a24afefe2a8d8311042d9b61e4abeb4607994253074cf",
+      "source_sha256": "202eaae020750fe72eefa41b141c5c4ce30360e511a658a5b90897b5b57c7b43",
       "artifact_sha256": "98cd6ffa6a63d8e50c802246d37b399db387616852f61a01de7e3b26e622b6a2"
     },
     {
@@ -346,7 +346,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/forest.py",
-      "source_sha256": "9138c4d87f47e87c6426004f6c2912ba4274ebc5ba68f356a6033ee59e0b6367",
+      "source_sha256": "820c7fe1627a480cdc864d7fdda87454b29794b08b23637165c38418e2d0d40c",
       "artifact_sha256": "588b4b9326705a1d3df8cae2cca137dc61ca5ab8d8ef5c076e2bb0e7eab34427"
     },
     {
@@ -356,7 +356,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/forest.py",
-      "source_sha256": "9138c4d87f47e87c6426004f6c2912ba4274ebc5ba68f356a6033ee59e0b6367",
+      "source_sha256": "820c7fe1627a480cdc864d7fdda87454b29794b08b23637165c38418e2d0d40c",
       "artifact_sha256": "95797c0624fcc9ff21d02d494f1cf92afdfb6d2568f4733df028d258dd385b09"
     },
     {
@@ -366,7 +366,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/funnel.py",
-      "source_sha256": "17a3754d3fa6aaa7509e59260da34ea0eedc93867f0414cb9e15f8ccac681757",
+      "source_sha256": "3d4c3460a341a7a87c502201211fb42de8af353efe3f96af257ce459d0312fb0",
       "artifact_sha256": "39ea1bb2fb6a9ddfc87c8fbb9cca3923050489de5376a8fe96c4fd49dccb2e9f"
     },
     {
@@ -376,7 +376,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/funnel.py",
-      "source_sha256": "17a3754d3fa6aaa7509e59260da34ea0eedc93867f0414cb9e15f8ccac681757",
+      "source_sha256": "3d4c3460a341a7a87c502201211fb42de8af353efe3f96af257ce459d0312fb0",
       "artifact_sha256": "94966a09d901eab9581e09cefc97790813bdcbc2cd3435add6324cb6a4a43de7"
     },
     {
@@ -386,7 +386,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/gauge.py",
-      "source_sha256": "d12e78a2192b16a33528d5dbbf0b2091d2a00ee1390308a1b6ea08cdbef59c9e",
+      "source_sha256": "686d5ce97649c698d65ad11b2fdba287e43794a73b323b0dee4a548ec2f5eb7e",
       "artifact_sha256": "ee3f25af6ead19cd57577b48cc8156fa7750112f21f3e489c56a60ee9637baee"
     },
     {
@@ -396,7 +396,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/gauge.py",
-      "source_sha256": "d12e78a2192b16a33528d5dbbf0b2091d2a00ee1390308a1b6ea08cdbef59c9e",
+      "source_sha256": "686d5ce97649c698d65ad11b2fdba287e43794a73b323b0dee4a548ec2f5eb7e",
       "artifact_sha256": "10c708c330b19c4a33527be15313fdb5af94a165941d614aa84cdc97419b2f25"
     },
     {
@@ -406,7 +406,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/heatmap.py",
-      "source_sha256": "413618fc100b071e408fd295408ed50a90aadb50f7433eb4a8d6e28ec8704c85",
+      "source_sha256": "bfa9694680c501ae8c804439831c0dd8c567aeb8735ebf43e5815b14a8be18e9",
       "artifact_sha256": "54931a6f16eb559e2179e00fe7a5d554dba3a9d00a41d0dcfc3e1679c6394200"
     },
     {
@@ -416,7 +416,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/heatmap.py",
-      "source_sha256": "413618fc100b071e408fd295408ed50a90aadb50f7433eb4a8d6e28ec8704c85",
+      "source_sha256": "bfa9694680c501ae8c804439831c0dd8c567aeb8735ebf43e5815b14a8be18e9",
       "artifact_sha256": "40b9ee3312360222e943693120184cadce1f96734df87d910157d4e1ec19a172"
     },
     {
@@ -426,7 +426,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/histogram.py",
-      "source_sha256": "4f36ea0dd84f5e237c9f02dbd564045edd23a1c38404b9d683260157227e5616",
+      "source_sha256": "44a02785679518888a2674ac760fdcccb5302d71a175ff911fa53376d6003480",
       "artifact_sha256": "f2c902b9fefe65ae3ff85ddcf3db6f4b832296848b02335b6bd3226d2f601841"
     },
     {
@@ -436,47 +436,47 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/histogram.py",
-      "source_sha256": "4f36ea0dd84f5e237c9f02dbd564045edd23a1c38404b9d683260157227e5616",
+      "source_sha256": "44a02785679518888a2674ac760fdcccb5302d71a175ff911fa53376d6003480",
       "artifact_sha256": "be07e0b2dc5f80de664a9c9daea912be4c0754452f0fec725177a5c294a45aa1"
     },
     {
       "image": "man/figures/plotengine-atlas/lines-minimal-python.png",
-      "sha256": "a3e8c8c14883e73d962ffa47fdc55166884850de75dd5a700610d18ef6bf369f",
+      "sha256": "db7c6bd2fb5bcbc2ab0e856a8f28d891716b3278708fec0d33f4e0c83f3fe111",
       "family": "lines",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/lines.py",
-      "source_sha256": "496d10503cc665bd383b4b2f5884f3c43e181cc96d2cccfb5c7d941e56d36e37",
+      "source_sha256": "e5acd1e183df0a5e9fa57b10c2802856612e5f36c4d79caf3343315dd3451812",
       "artifact_sha256": "5e51e80d83eb3ba562b5bf40320a8d33c56b55385aff4d7bde54dca2a861224d"
     },
     {
       "image": "man/figures/plotengine-atlas/lines-customized-python.png",
-      "sha256": "b418219265930390dfd32b3da8334e235a4f54acb7e057040c57fe1ca510ece8",
+      "sha256": "1a25e363342f6329d088f7044ffb47018074ef054149b2c2410da89a18c6bc82",
       "family": "lines",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/lines.py",
-      "source_sha256": "496d10503cc665bd383b4b2f5884f3c43e181cc96d2cccfb5c7d941e56d36e37",
+      "source_sha256": "e5acd1e183df0a5e9fa57b10c2802856612e5f36c4d79caf3343315dd3451812",
       "artifact_sha256": "cc85096245077af2f46ea8f60d169f9b5e2e493441d5480940172c747ff55cb3"
     },
     {
       "image": "man/figures/plotengine-atlas/network-minimal-python.png",
-      "sha256": "caff56236fc1fe0a860bfffc275d41a9d5c29d5796db8a9eb6de48e68680da2b",
+      "sha256": "73b0c7ca6740fc777c8f63ad5c112663c6fce37e6d2e16423f73b972220cc7e4",
       "family": "network",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/network.py",
-      "source_sha256": "ae25900c7a04f415acae4e8b79bf1c6bc99f9affdd3ed2cf3ba416cf4d318795",
+      "source_sha256": "104345592159c183971949eb066ef95207e499fc7d2d0e9a70908984fc8e6c77",
       "artifact_sha256": "b143119fbedd2de0c9b4c40d692705c0284b4f467cc9575f93a9ea20cb4e8400"
     },
     {
       "image": "man/figures/plotengine-atlas/network-customized-python.png",
-      "sha256": "9539c7c68527211efd8926827d7a04469fa6656141a06a7a758c77838067ee5c",
+      "sha256": "f7e06bde1fdbfac588f8f9322a87aa6f86776bd7f8ff61aef1a13d9110c8d307",
       "family": "network",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/network.py",
-      "source_sha256": "ae25900c7a04f415acae4e8b79bf1c6bc99f9affdd3ed2cf3ba416cf4d318795",
+      "source_sha256": "104345592159c183971949eb066ef95207e499fc7d2d0e9a70908984fc8e6c77",
       "artifact_sha256": "8331cddfb4704dbb1218f786999b4c95662db791e3c625555dce1f635fcc2dc0"
     },
     {
@@ -486,7 +486,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/parallel.py",
-      "source_sha256": "73a83af35ca88ef10a5de17444559e3dc59057585d2f118abd2d080deecf7b36",
+      "source_sha256": "227d75880845faadd2ce4ba458e6059310c24e41d985099e322011b51d789771",
       "artifact_sha256": "ba989680847462d6bca01caab6d0d06af09643d02d5193ea0a4fae58e2f15c36"
     },
     {
@@ -496,27 +496,27 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/parallel.py",
-      "source_sha256": "73a83af35ca88ef10a5de17444559e3dc59057585d2f118abd2d080deecf7b36",
+      "source_sha256": "227d75880845faadd2ce4ba458e6059310c24e41d985099e322011b51d789771",
       "artifact_sha256": "853cdee8269f7e773b59ac1375631f9248cd751de0f7def9f609ae26cf00ad5b"
     },
     {
       "image": "man/figures/plotengine-atlas/path3d-minimal-python.png",
-      "sha256": "9dc1ee8cdb1a1df1f898906d4fa17adeee4d2e229950b33dbfa0577501ce78b0",
+      "sha256": "90943ed84dc89ad5667a1b9d239bd9b7a1289ac9faaf21c2514c88a13ec2d3a4",
       "family": "path3d",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/path3d.py",
-      "source_sha256": "6ffb5adb1686dfefc1daf7dd2b5665b1a5c0fa580348903b713dcdf252bd93c0",
+      "source_sha256": "4e32fa61d76ce3263848907a6a9980c31397ebfe752db2ceceaa7af05db99e99",
       "artifact_sha256": "3856b8a8b9ccade8f35c1865a3afa2eddc968134ac8d9988d98302305bafaa8e"
     },
     {
       "image": "man/figures/plotengine-atlas/path3d-customized-python.png",
-      "sha256": "5ca1485ea97005dbfda5968b9e5742602129bad624ae387b06b0e34bbe2e034b",
+      "sha256": "4500aa4353678fd6bdb8d553e4b662632dc4f7cde2befbef14568879140f42c5",
       "family": "path3d",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/path3d.py",
-      "source_sha256": "6ffb5adb1686dfefc1daf7dd2b5665b1a5c0fa580348903b713dcdf252bd93c0",
+      "source_sha256": "4e32fa61d76ce3263848907a6a9980c31397ebfe752db2ceceaa7af05db99e99",
       "artifact_sha256": "f772edf2f0fbf3402f4a40f4dee353cde99e39951ce9ce004985250550d66afc"
     },
     {
@@ -526,7 +526,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/pie.py",
-      "source_sha256": "0e2a53bba97a551c31629939772a8bd388f68a4f37ec19818ad4fe6176373b71",
+      "source_sha256": "35abf34df2d09b79fbc54400082dce50527294d42942acbd8b1385da2ce60a9c",
       "artifact_sha256": "359e3568f805b819fd4708a4604cc0f2572b957eb13d5165dca31a77381fe03d"
     },
     {
@@ -536,7 +536,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/pie.py",
-      "source_sha256": "0e2a53bba97a551c31629939772a8bd388f68a4f37ec19818ad4fe6176373b71",
+      "source_sha256": "35abf34df2d09b79fbc54400082dce50527294d42942acbd8b1385da2ce60a9c",
       "artifact_sha256": "662e31db970f316c8ba7dd0827cef505b9186e5370349967dd6a5ca1e2970503"
     },
     {
@@ -546,7 +546,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/points.py",
-      "source_sha256": "66a3f22c48a45c480122d23e4819208976b30c80ffcaf68c81d6a8abe342197c",
+      "source_sha256": "1ac68f21dbf80ad54a2fc4b2d79a9c080016d02f5026083dbb76ba2b9d49107f",
       "artifact_sha256": "180f2f021b1cc0ebbc08f4bb3c4931b593824dbb50da7e5d2a6a54d75d816d15"
     },
     {
@@ -556,27 +556,27 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/points.py",
-      "source_sha256": "66a3f22c48a45c480122d23e4819208976b30c80ffcaf68c81d6a8abe342197c",
+      "source_sha256": "1ac68f21dbf80ad54a2fc4b2d79a9c080016d02f5026083dbb76ba2b9d49107f",
       "artifact_sha256": "664e9cb0b0b8dcd7533000d92e607f3a1ad30d0981471bdd95f1a5d88947b099"
     },
     {
       "image": "man/figures/plotengine-atlas/points3d-minimal-python.png",
-      "sha256": "cccfb938163f0f4504aa831b6165120f1313c963855a27fc57c0f75bf169383a",
+      "sha256": "e780b0283e9e32b83c7342b3aa29f22d81c15c4b982143b792e7802f7fbe1e62",
       "family": "points3d",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/points3d.py",
-      "source_sha256": "1f5cc0660e6cc35e354b59b5203c84d95f28dee5ff968cced1515b04b9217676",
+      "source_sha256": "ca2ce79720869121bf5f68d7e972bbf09f60796c400bca6327325bc1a6783967",
       "artifact_sha256": "8c092a20202e3716d22c1b1fe9d372986c6a7b87b7bb84eaea80b7f0c73cbea9"
     },
     {
       "image": "man/figures/plotengine-atlas/points3d-customized-python.png",
-      "sha256": "eb73dbf16dd35ddfe918b61cf1b22cf2ec9a3e49b13b0fe6c27817fa9437450a",
+      "sha256": "40ede89bc8b45603676e34367e75ae1f79975ec10e95a19b4777ba24fef5ccd0",
       "family": "points3d",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/points3d.py",
-      "source_sha256": "1f5cc0660e6cc35e354b59b5203c84d95f28dee5ff968cced1515b04b9217676",
+      "source_sha256": "ca2ce79720869121bf5f68d7e972bbf09f60796c400bca6327325bc1a6783967",
       "artifact_sha256": "8c2305d3dccfc9d810502a694f511f3c3a5b411a2bbd7aec4b1679141262d3a9"
     },
     {
@@ -586,7 +586,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/radar.py",
-      "source_sha256": "b4b8a62db6413024846155dc3385e240073cd6d7a4e7871a2ba1dc1c9f5e33d7",
+      "source_sha256": "01931b12279f4d2a974ce883ccde9d84884552c25a047fbcbe47272dc84fdc08",
       "artifact_sha256": "8a93186f42a89966a0e463e867fefc1a1b2f169e0214242d51bff4be854f244d"
     },
     {
@@ -596,7 +596,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/radar.py",
-      "source_sha256": "b4b8a62db6413024846155dc3385e240073cd6d7a4e7871a2ba1dc1c9f5e33d7",
+      "source_sha256": "01931b12279f4d2a974ce883ccde9d84884552c25a047fbcbe47272dc84fdc08",
       "artifact_sha256": "5a607316cb8d5f98afea221b1f3dbb42d110dbe43534bf5d2280969acde6a565"
     },
     {
@@ -606,7 +606,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/sankey.py",
-      "source_sha256": "d721e93abd2117dcbd0bca601956fe7c1d1f4490101f49c0860dd749c0eef29a",
+      "source_sha256": "10658dee23c76be1fcf13d9fadb37879d2f337cedb18230d6d93d6812e302b73",
       "artifact_sha256": "f360fe497c62846900e092c523b76bfcefc3535c86634d48ffafb546a260b2d6"
     },
     {
@@ -616,7 +616,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/sankey.py",
-      "source_sha256": "d721e93abd2117dcbd0bca601956fe7c1d1f4490101f49c0860dd749c0eef29a",
+      "source_sha256": "10658dee23c76be1fcf13d9fadb37879d2f337cedb18230d6d93d6812e302b73",
       "artifact_sha256": "4e34d452b46714300fe02200e6bfd3344e69fc2c032ead9a4c89caf5f8fca3ee"
     },
     {
@@ -626,7 +626,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/scene.py",
-      "source_sha256": "86955525332bf4b47c0346a96d2d8aa0b9283f60e9371177efc535ffbb7dc932",
+      "source_sha256": "e08f829b38d56036a5eb4cf646f9bebce361176293bc6723a58da9543a0c150c",
       "artifact_sha256": "c33325b1322864c19d8cf0971b6b3552914f238d510ac5e0c1d7f71366a5752a"
     },
     {
@@ -636,7 +636,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/scene.py",
-      "source_sha256": "86955525332bf4b47c0346a96d2d8aa0b9283f60e9371177efc535ffbb7dc932",
+      "source_sha256": "e08f829b38d56036a5eb4cf646f9bebce361176293bc6723a58da9543a0c150c",
       "artifact_sha256": "c61c8fb402ea0597154c7fdd1f748e46055657a5b59c135456188236a2c95879"
     },
     {
@@ -646,7 +646,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/sunburst.py",
-      "source_sha256": "e90a5caa81bc93491d9e33177a6dd00b75afa4bb27e41bba61b525164dc78cde",
+      "source_sha256": "5e638e8236e604ee400f86600879a2cbcfcd039e884543fd183da50a337c039c",
       "artifact_sha256": "34c706ad116ca69b72ddc08bc615400c38043e86a01be01440ef83a6f9b3e18e"
     },
     {
@@ -656,67 +656,67 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/sunburst.py",
-      "source_sha256": "e90a5caa81bc93491d9e33177a6dd00b75afa4bb27e41bba61b525164dc78cde",
+      "source_sha256": "5e638e8236e604ee400f86600879a2cbcfcd039e884543fd183da50a337c039c",
       "artifact_sha256": "54eb906a525d0e1d5741640a5fb76ace3055227b3011aebd3a7a7aa2fd140b1a"
     },
     {
       "image": "man/figures/plotengine-atlas/surface3d-minimal-python.png",
-      "sha256": "a7449a6f049d6cf347daad46a8c1c54bcd4a277343b8c333df94e964022511e3",
+      "sha256": "52839c78ccc18097b60094dd3dba7d2151f7db2b632452083b640bb2f994b0b0",
       "family": "surface3d",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/surface3d.py",
-      "source_sha256": "f42865f3cd83af51a5b47e0ef8d1ec1e39c69156c296caebae82d1e0b481ab6a",
+      "source_sha256": "9ef7dd9ba67ba4a9d7e544ccf99bdeece365557ea408d5dbc0f9e05b40feb78f",
       "artifact_sha256": "99701c8990de694c31707b780385147c1b46ae8ab0e6bf15637dc4ef6f7c68d6"
     },
     {
       "image": "man/figures/plotengine-atlas/surface3d-customized-python.png",
-      "sha256": "b7d6587864690780c02e3d45ee043ed72103c6ddeacaa5b3b2c3d2b717c682cb",
+      "sha256": "dc87dee5cc7b5c1a6edf88c00d68bf2d7a76df7762854dd91f153d68a9a22a0d",
       "family": "surface3d",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/surface3d.py",
-      "source_sha256": "f42865f3cd83af51a5b47e0ef8d1ec1e39c69156c296caebae82d1e0b481ab6a",
+      "source_sha256": "9ef7dd9ba67ba4a9d7e544ccf99bdeece365557ea408d5dbc0f9e05b40feb78f",
       "artifact_sha256": "a72b53713851d3d297f315b35ff19efe01b690e73a009f6f9c83bf8b1048002b"
     },
     {
       "image": "man/figures/plotengine-atlas/surfaceviews-minimal-python.png",
-      "sha256": "87d3d2fe0166ece2ab6eb384a935e1ef91292f869b8cce0a273b013736375933",
+      "sha256": "be0f3ba567ed612ea153e7a7827745ca4d176213b99b0750e989c8ee597f24c9",
       "family": "surfaceviews",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/surfaceviews.py",
-      "source_sha256": "7228bfcf04ed365b1cb37f9570e31b8e6ef952d55e125150cba3b74d054d275f",
+      "source_sha256": "ad5901b7c23e876c279365a97ade3acdccc0f2ec4739a3abc3a72841d61652d3",
       "artifact_sha256": "6fd126ab556e165708f4cfa49f823b8b448c694949b52975d8b69fc68d72526b"
     },
     {
       "image": "man/figures/plotengine-atlas/surfaceviews-customized-python.png",
-      "sha256": "6f1f99ab23e4b5e13445a573f88b29562503a8699945721727e6582e2998c843",
+      "sha256": "3480f49ae536c70e99804cd8734a5842bac6e646204775e4af11296d4eb97d83",
       "family": "surfaceviews",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/surfaceviews.py",
-      "source_sha256": "7228bfcf04ed365b1cb37f9570e31b8e6ef952d55e125150cba3b74d054d275f",
+      "source_sha256": "ad5901b7c23e876c279365a97ade3acdccc0f2ec4739a3abc3a72841d61652d3",
       "artifact_sha256": "83b1901885dafd790259548bcdc78e66da8508c0e5668c1e4d9ab6b445b6be15"
     },
     {
       "image": "man/figures/plotengine-atlas/ternary-minimal-python.png",
-      "sha256": "eecf53ace3e0066f30153b4cf2cd9af773315906771f096175b3a625954e7d42",
+      "sha256": "de883c6f95ea0b03332626104ae95555b2996c62a56984ce239289635924b423",
       "family": "ternary",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/ternary.py",
-      "source_sha256": "994915bc35c6fa08ccd0d145aa3ccfb0491cd9c88df3d3b611827ce14b2914be",
+      "source_sha256": "91d7734ad2b8d0b6f3314f5091ad148a8f6052372079f64f3e25d615e59ca6a6",
       "artifact_sha256": "0cd62c5969baeab35689477acc1dfa6a962b0040e84dce532a1a6b67944e4cf9"
     },
     {
       "image": "man/figures/plotengine-atlas/ternary-customized-python.png",
-      "sha256": "3360acf3a6179ca7ab98a6490dd3b7a0583f6c4b672fd54af02358b8f43ee5af",
+      "sha256": "5d243e1cb90508287921c8d50f1f275864d85e2bcef12af20728df0ea202651b",
       "family": "ternary",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/ternary.py",
-      "source_sha256": "994915bc35c6fa08ccd0d145aa3ccfb0491cd9c88df3d3b611827ce14b2914be",
+      "source_sha256": "91d7734ad2b8d0b6f3314f5091ad148a8f6052372079f64f3e25d615e59ca6a6",
       "artifact_sha256": "fb60db409d79df48c307176cabbff98a1fed1c32a63458ed4c444b077a4b6ca1"
     },
     {
@@ -726,7 +726,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/transitions.py",
-      "source_sha256": "2ba62de0de993c699f1838079d2ce7eb8c8128049651ce31780a5e550707579c",
+      "source_sha256": "36601c0afae8e1927422b4c298ebfd61e16909b15fdf13aefc34d109b004e341",
       "artifact_sha256": "8d538c9bfb92ccd62edaa91e9471380f0987ef9232fbe8d04c27cc2a812e2c08"
     },
     {
@@ -736,7 +736,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/transitions.py",
-      "source_sha256": "2ba62de0de993c699f1838079d2ce7eb8c8128049651ce31780a5e550707579c",
+      "source_sha256": "36601c0afae8e1927422b4c298ebfd61e16909b15fdf13aefc34d109b004e341",
       "artifact_sha256": "bfab17cab78e382419ec3e3f83bf80bed996418055f59de0cc6f7df442ba43cf"
     },
     {
@@ -746,7 +746,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/tree.py",
-      "source_sha256": "6e9301196aa4a02a8e045c096eafa89ca1fd67b2d431d8d49e547e3c7c313ded",
+      "source_sha256": "483f9fde6322204e49b89250cb31d9d2b1ca1d603eca85ccf900ebbbd8fbac96",
       "artifact_sha256": "5faaf4310f85848dbd0a202f3bd75174970be87677f8b0e50113dd77de55cbb0"
     },
     {
@@ -756,7 +756,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/tree.py",
-      "source_sha256": "6e9301196aa4a02a8e045c096eafa89ca1fd67b2d431d8d49e547e3c7c313ded",
+      "source_sha256": "483f9fde6322204e49b89250cb31d9d2b1ca1d603eca85ccf900ebbbd8fbac96",
       "artifact_sha256": "f776e8d8e5fbe813832f4f89ca1ffca4be5669ff4f96ae0e4c93dc017d101769"
     },
     {
@@ -766,7 +766,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/treemap.py",
-      "source_sha256": "888052ba1ac3e4237a63caf4943be7551f78376b670eb9d3345768f8d1666d17",
+      "source_sha256": "393be415d2125ee169b3d7748e21cb0c15c631fbc5801aa80b62121914127ef9",
       "artifact_sha256": "7373ced50e03a83285b5cb4a606db32b0e5347ed67360556696763ccc20e3c5d"
     },
     {
@@ -776,7 +776,7 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/treemap.py",
-      "source_sha256": "888052ba1ac3e4237a63caf4943be7551f78376b670eb9d3345768f8d1666d17",
+      "source_sha256": "393be415d2125ee169b3d7748e21cb0c15c631fbc5801aa80b62121914127ef9",
       "artifact_sha256": "8d6ef7399a2808a8e98d8728aa219704877afb91a7d5142f450d590174d2997b"
     },
     {
@@ -786,7 +786,7 @@
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/vectors.py",
-      "source_sha256": "a136b37e2e4b1185650fa0945245d1272a643817a7b009ce3107fa46ae296177",
+      "source_sha256": "83394e74152ec74771895c7bc7b6eb2b0c2f9fbfea378fb05cefe195c28b88a2",
       "artifact_sha256": "de26e9a10aba13429cbc848cfbab5f344065e7f1d97cbdecf5330e84ea6ee699"
     },
     {
@@ -796,27 +796,27 @@
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/vectors.py",
-      "source_sha256": "a136b37e2e4b1185650fa0945245d1272a643817a7b009ce3107fa46ae296177",
+      "source_sha256": "83394e74152ec74771895c7bc7b6eb2b0c2f9fbfea378fb05cefe195c28b88a2",
       "artifact_sha256": "267001bac178d38c320d6e1b2c5bb665aafada6f973ef531b0b4488203d0dbad"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors3d-minimal-python.png",
-      "sha256": "fe132dd461315930db157e37c93fb15fbf97dc91e8711fd009adfe715181d9c7",
+      "sha256": "16e718d2deac6bff492f287ec0f34e73cb5162f3ee72981cdc87e8306afa5087",
       "family": "vectors3d",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/vectors3d.py",
-      "source_sha256": "1cef5f6bdb18c624dacf9525d3259e6444f8a454233c27714bf17533ecbb6da3",
+      "source_sha256": "5a22bbe7bf669865aaf21cdd866967fe956cc263533b70ca0c9b4cc8eec107b1",
       "artifact_sha256": "ad53574a75746a6379ae5ec218c9edf8b279cf5bd898a27a45ff088b85a4a1f1"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors3d-customized-python.png",
-      "sha256": "41ac0f75ae78ff72633ce4be89bb51e61dae5af7b368cdfd7c431d2613b39187",
+      "sha256": "3c71b63cf41c72e528318bab2e3ab58ffb636d042b0be24fe539b50bc4c676b9",
       "family": "vectors3d",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/vectors3d.py",
-      "source_sha256": "1cef5f6bdb18c624dacf9525d3259e6444f8a454233c27714bf17533ecbb6da3",
+      "source_sha256": "5a22bbe7bf669865aaf21cdd866967fe956cc263533b70ca0c9b4cc8eec107b1",
       "artifact_sha256": "87c396a897757d8049a31c363aa2c6bec66c2ceb922b8f9bd3adb67cbde6e99f"
     },
     {
@@ -826,8 +826,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/areas.R",
-      "source_sha256": "c833a0b6c70d929a4bf53b809ed7990a811e0ce2204b34d984fc5f4697f3326b",
-      "artifact_sha256": "bee0ab472281e12f295755651d423c64f7e986c242772c6c236545a8c139f923"
+      "source_sha256": "ec2be9661a1ef96feacc2b5cbb076ddefa6ba11ed7fa285daeb9dc99ca972768",
+      "artifact_sha256": "91addf0fb91587508c9da83ae9908f83b06fde60a7c6e10eff7c0f4120609c42"
     },
     {
       "image": "man/figures/plotengine-atlas/areas-customized-r.png",
@@ -836,48 +836,48 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/areas.R",
-      "source_sha256": "c833a0b6c70d929a4bf53b809ed7990a811e0ce2204b34d984fc5f4697f3326b",
-      "artifact_sha256": "b71cd82cc2fc75635afa46a6f330124e4fbcd82d6493e35a050142e8879bce6c"
+      "source_sha256": "ec2be9661a1ef96feacc2b5cbb076ddefa6ba11ed7fa285daeb9dc99ca972768",
+      "artifact_sha256": "8dd1b368068f1e3e3c36088f71327518040054a375ef204dcf36196f085589e2"
     },
     {
       "image": "man/figures/plotengine-atlas/bar3d-minimal-r.png",
-      "sha256": "e80954a312992d141e238304a2c11c6fcc9271bce3cfbe4f13662811bf14de45",
+      "sha256": "536307f3e08c7c5715f910f5ec0150220d59c4939c31f3d75ca5e91aa727aa9f",
       "family": "bar3d",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/bar3d.R",
-      "source_sha256": "8c486cc792ba3474a4ebfdbc924ac594cc3e7582f5cea2af275cc234dc0aefc3",
-      "artifact_sha256": "3439bb2cc2029410ee2805392d6977ed61423843edc6d50e6149546abb37d711"
+      "source_sha256": "aa411f602a2f4bb85c5331181307c5c49d4110aab237b2594e033ef47e51187c",
+      "artifact_sha256": "90b8856dee72e0d2557234735955e124d2ce4619e348a5343ec6db2915ae4acd"
     },
     {
       "image": "man/figures/plotengine-atlas/bar3d-customized-r.png",
-      "sha256": "4f5024fa4ede86fac81cc09c4b4c0b1164d851ccede4cf1437590e8641c459dc",
+      "sha256": "eec2e06e56339eedaa4b1f123dfb62381d9fdcb493e2d28f4117c582d987afa8",
       "family": "bar3d",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/bar3d.R",
-      "source_sha256": "8c486cc792ba3474a4ebfdbc924ac594cc3e7582f5cea2af275cc234dc0aefc3",
-      "artifact_sha256": "0a6a4f08a4a476220c0fa022d24f97623d921a92268f8719e533591de4fd4ddc"
+      "source_sha256": "aa411f602a2f4bb85c5331181307c5c49d4110aab237b2594e033ef47e51187c",
+      "artifact_sha256": "e2baf7c108c4e84f09e6a86ec7bdcf092beea3242976e222158573c38e455e67"
     },
     {
       "image": "man/figures/plotengine-atlas/bars-minimal-r.png",
-      "sha256": "2475fb1f5aee4b7453073d87edfe5c4d4b94bc6d54f2ead7bdba9b76bc596fe9",
+      "sha256": "4ceba354bb9abb486f10ee213e71bf49cc953e0d81fb83f600cfaa77d5b395aa",
       "family": "bars",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/bars.R",
-      "source_sha256": "76208b325110fef89ff09ca84fadd2b1daba6e752e7a77c29c514b274afc1525",
-      "artifact_sha256": "00e4838549eb7b46f1e341e80d172b6f1f7b2e98a0aebcb27745d9994af762a8"
+      "source_sha256": "843041658e8962888dc0749c6689d55978e38c9033aab52d598bafa252ef70bd",
+      "artifact_sha256": "e70c5b3905a708ea11daf2a6c9e2a8100189f14e452d104df0343502ffec7576"
     },
     {
       "image": "man/figures/plotengine-atlas/bars-customized-r.png",
-      "sha256": "48c06e3e0c7298f4c097764ad25fc987c8b8e3f836d947212392eca8d0f449df",
+      "sha256": "8af1b5ba582dcdedbedf6918f7b1c83e8ca0841ed520908fb32f80326729bf48",
       "family": "bars",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/bars.R",
-      "source_sha256": "76208b325110fef89ff09ca84fadd2b1daba6e752e7a77c29c514b274afc1525",
-      "artifact_sha256": "5948c2e91716804991dc0508df1e13b436c190fefb69d615a431ec676726b39e"
+      "source_sha256": "843041658e8962888dc0749c6689d55978e38c9033aab52d598bafa252ef70bd",
+      "artifact_sha256": "85476a8a08c20e6f1cfb31c8c4a8acf2b7565db56c270c93f8591190a5a62f4f"
     },
     {
       "image": "man/figures/plotengine-atlas/boxes-minimal-r.png",
@@ -886,8 +886,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/boxes.R",
-      "source_sha256": "41ef37280e76dcbe61fcb6e3fdc3a39b93277f564228f5fd5d90c6ff7cdd5250",
-      "artifact_sha256": "1f966509cad82779078ac01617721b13816eeda5666df94d053cfce949dc1c92"
+      "source_sha256": "4cc3cc27226eecec8ee415dfa9e5d64f4d74f5d928a0d184bf949d24225155f6",
+      "artifact_sha256": "96385b90dfac5872a40801a7d603fa2276eb1327ce60f37490d54364a6624f26"
     },
     {
       "image": "man/figures/plotengine-atlas/boxes-customized-r.png",
@@ -896,8 +896,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/boxes.R",
-      "source_sha256": "41ef37280e76dcbe61fcb6e3fdc3a39b93277f564228f5fd5d90c6ff7cdd5250",
-      "artifact_sha256": "0bd218e6b47893adc3f39dce355faf52e1a284e28148bb986683d9484dfc2898"
+      "source_sha256": "4cc3cc27226eecec8ee415dfa9e5d64f4d74f5d928a0d184bf949d24225155f6",
+      "artifact_sha256": "af3a9c716a677cd6700da3eec9fef9b06bc38eaa29cf98db665116858b087ce7"
     },
     {
       "image": "man/figures/plotengine-atlas/calendar-minimal-r.png",
@@ -906,8 +906,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/calendar.R",
-      "source_sha256": "09354d844d714cf2195fbb5a4ee39d48850a39fde5f79873c5b8eb2f996670a0",
-      "artifact_sha256": "f2fd7b416b53a0d463a81534cf7b5627e3ec57107b685afc0b53115a297d4cfc"
+      "source_sha256": "a0ac44d25fe08d00aa3ad57526ff97098651dac90003d658035853212b17e2e3",
+      "artifact_sha256": "18bdad8097af4109ea0d36634628654bf64bd8c1ef9ae91f53a60f917ee7379d"
     },
     {
       "image": "man/figures/plotengine-atlas/calendar-customized-r.png",
@@ -916,28 +916,28 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/calendar.R",
-      "source_sha256": "09354d844d714cf2195fbb5a4ee39d48850a39fde5f79873c5b8eb2f996670a0",
-      "artifact_sha256": "114e46d8d92292e35e3241a3f95a2f9b692749359976388fd24b853e8972a1b1"
+      "source_sha256": "a0ac44d25fe08d00aa3ad57526ff97098651dac90003d658035853212b17e2e3",
+      "artifact_sha256": "d3dcfd3ee8a26655f68b2cb6c8af9282b58eefa8ac2ac92f50ebf315be4ee381"
     },
     {
       "image": "man/figures/plotengine-atlas/candles-minimal-r.png",
-      "sha256": "b7e2e91fc37972e5e81145f3cf8ef1e866c7da8089b65df07fab49f0276bbc78",
+      "sha256": "2473d87c27ed2352bf4e576b452e804ae57e6bf1d530c0fbdf4a9628dde4ba68",
       "family": "candles",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/candles.R",
-      "source_sha256": "3958569b08fb227d2d7dd705a360a1db0c6ee489834e775cb7b42f6ad3cb67b0",
-      "artifact_sha256": "1e04069315e536aa7a02885e89225c9f6e3b564d50afcac2741c42e8bc7a3013"
+      "source_sha256": "f124e87b67cf90a3835fbb07db477d9b03b72b62bb02aac71c72b1e72c61fe1a",
+      "artifact_sha256": "8162e55df2b550d70b80cd4760b847b882ab54e720bd57b51706c0675eb58387"
     },
     {
       "image": "man/figures/plotengine-atlas/candles-customized-r.png",
-      "sha256": "97fff1a44762206ec27859de9d91cc1a615059cb03678773a725b7d3edbfdcdf",
+      "sha256": "6e1ddae86531184f6e16ca8179f218adeb8856320b6eca4ed512ec321b7277a6",
       "family": "candles",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/candles.R",
-      "source_sha256": "3958569b08fb227d2d7dd705a360a1db0c6ee489834e775cb7b42f6ad3cb67b0",
-      "artifact_sha256": "df993299bb6db3dc75b40db1453bc59727634ed0d9649376fdb99d4d3e868656"
+      "source_sha256": "f124e87b67cf90a3835fbb07db477d9b03b72b62bb02aac71c72b1e72c61fe1a",
+      "artifact_sha256": "80181f6de276a690a4086e61234ecaac8cb4ebb872aaffdb96e44a95b88e3897"
     },
     {
       "image": "man/figures/plotengine-atlas/chord-minimal-r.png",
@@ -946,8 +946,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/chord.R",
-      "source_sha256": "4993803b13e482e61396a71e27c90e399299d92528cb65b6323179e095294af6",
-      "artifact_sha256": "de6816a5d02e5c2400a5e58647c36ff320a3337ff73f600c9d172684d1d670b9"
+      "source_sha256": "ea0e5336a7544cdd1ff3d922fa1942ec37c52c6822db97d5bdb5ab0de09a3862",
+      "artifact_sha256": "db6c8e11629b4b45687aa73d34a001a9a2e44d097d6a96387e94575ff83c351b"
     },
     {
       "image": "man/figures/plotengine-atlas/chord-customized-r.png",
@@ -956,48 +956,48 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/chord.R",
-      "source_sha256": "4993803b13e482e61396a71e27c90e399299d92528cb65b6323179e095294af6",
-      "artifact_sha256": "f44a860c1733f87c07f1374e6af428916bbf5ba5caec97cf13227e990a302d2d"
+      "source_sha256": "ea0e5336a7544cdd1ff3d922fa1942ec37c52c6822db97d5bdb5ab0de09a3862",
+      "artifact_sha256": "0a74e042c921a0c10cf8770690a9a01536c866020c59eff784474063cbbcb7b5"
     },
     {
       "image": "man/figures/plotengine-atlas/diagnostics-minimal-r.png",
-      "sha256": "2179710c9e22f8188ee9c6b2f0c65b25132cfa9b3cedc3e1cc4ee2999c050a6f",
+      "sha256": "5262f351136ad891090a77d74e083973c79d634a48f706a0ef64088369a82ff5",
       "family": "diagnostics",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/diagnostics.R",
-      "source_sha256": "09196f7f3a4e36dcf27d8d8996de43dd2f1b284633f33eadd4442018c05d6f0e",
-      "artifact_sha256": "696025dfa5a2c257496df51002bba58ae4b9e60c49dcefb7eb7add78cefff978"
+      "source_sha256": "ed6358f5ec35a1ba10e23d65a18e05ed06d3de796695ea3326126142d936559b",
+      "artifact_sha256": "5fa0db200d631927f1c88d3c771c23eb359efdc5da0c6a64a4cd9113c84f1167"
     },
     {
       "image": "man/figures/plotengine-atlas/diagnostics-customized-r.png",
-      "sha256": "40bc0703705b6c9786b90227d2cc0b02187bb15dfa6cc75fe348055c823c24b6",
+      "sha256": "6d9227b4733d08e4ef3309b0676b93d8d55466169c165ab2ec49fd7b686f4a71",
       "family": "diagnostics",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/diagnostics.R",
-      "source_sha256": "09196f7f3a4e36dcf27d8d8996de43dd2f1b284633f33eadd4442018c05d6f0e",
-      "artifact_sha256": "a5d13bf632136aa314b8b6a5c354b29e5247f91e1e600fcbebbfebd2c5a2b543"
+      "source_sha256": "ed6358f5ec35a1ba10e23d65a18e05ed06d3de796695ea3326126142d936559b",
+      "artifact_sha256": "b03e7b445879167888f26871cefff3b131ba78d108325a48e47f0f4bcc44f00b"
     },
     {
       "image": "man/figures/plotengine-atlas/distribution-minimal-r.png",
-      "sha256": "87643a0ad78d5327b05fe877c65695fd2435fe1a4f54d51b8c7fd0f85c07b158",
+      "sha256": "ef24a311793a8fee05238674957b9d64092ce941b09f95cce9944c3efa0e5596",
       "family": "distribution",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/distribution.R",
-      "source_sha256": "4b732b888eb1d751ec4d2bdddbc85a2782928bbfec2bd855dfd7364cc93fbc0c",
-      "artifact_sha256": "21c3b65c7324f8d219a78a6210bd30924ea593f6e652c36a48e4d36fc25629c5"
+      "source_sha256": "ad2fa1d06b82f486b7946f7eab45311739dba6635961991ff361955616bcc381",
+      "artifact_sha256": "76cf59c6214a844e061bb9f19ce905d7ca0bbc3c04693da6876c00afd12d9daf"
     },
     {
       "image": "man/figures/plotengine-atlas/distribution-customized-r.png",
-      "sha256": "0d39d7ff3969e7e9d9343362440531acbe1d812dcbadc62ea54d9fe946afe2b7",
+      "sha256": "0d9a4c3c9261c57e4cb4aaaed18cb97aed8f5f200c9acd1a768d374f6fa4e0df",
       "family": "distribution",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/distribution.R",
-      "source_sha256": "4b732b888eb1d751ec4d2bdddbc85a2782928bbfec2bd855dfd7364cc93fbc0c",
-      "artifact_sha256": "85b12ff35399038ac82bed7034da39935ff233eaa87cedaaba9b9ccbf631d40a"
+      "source_sha256": "ad2fa1d06b82f486b7946f7eab45311739dba6635961991ff361955616bcc381",
+      "artifact_sha256": "57564af81a6d3fff57efde9923258ad9bce502a1d56a33cabb1eacc95e62e5f4"
     },
     {
       "image": "man/figures/plotengine-atlas/forest-minimal-r.png",
@@ -1006,18 +1006,18 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/forest.R",
-      "source_sha256": "b4f90a8d52043683f0c45339d799df70310914bdc4cbfeccc104a358af18ba39",
-      "artifact_sha256": "5371878f6bf56499088b2e819d639c2d1a2460012c6bbdc3604c62a4c02405bf"
+      "source_sha256": "95fe7df994abdac0d9f767cffff6a22f9f088dc1c44b4904081df5150cfc7427",
+      "artifact_sha256": "bbbc9d055ff98e6915534ef1fdb8df2d7e3d38b5a8bff009db7c166aa7542f0b"
     },
     {
       "image": "man/figures/plotengine-atlas/forest-customized-r.png",
-      "sha256": "13cff9fd8d71837106e68f6af497b4ec53c3872011a86d546609ad48fb8cbde2",
+      "sha256": "9f4b2c344680ce4191a759763943c97a5a054e82aaa53c04b571ddb069828202",
       "family": "forest",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/forest.R",
-      "source_sha256": "b4f90a8d52043683f0c45339d799df70310914bdc4cbfeccc104a358af18ba39",
-      "artifact_sha256": "da4854ec2a4dde4b2f2389b4d6152bd7d5dc29374e2048465b762382ec204a27"
+      "source_sha256": "95fe7df994abdac0d9f767cffff6a22f9f088dc1c44b4904081df5150cfc7427",
+      "artifact_sha256": "a1edd527add8ef9b30eb084455e43a527f0af649f055ef1e56974b0c1d986d95"
     },
     {
       "image": "man/figures/plotengine-atlas/funnel-minimal-r.png",
@@ -1026,8 +1026,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/funnel.R",
-      "source_sha256": "38ada45b5e30906eb3a3158ad76768645d8b3d489d4a090bd27badb81a43d996",
-      "artifact_sha256": "82ad8e58d912bb057babcffba91217d73f06fab668468051974328f3fce31572"
+      "source_sha256": "447cb04105998a4993cc13018ad50e185fb2db81d62abe4496bdb6e3fbb24cae",
+      "artifact_sha256": "1ddbf3dcafab71a35729df1406d237ab361d24b8fb379d619263ce600e272cf5"
     },
     {
       "image": "man/figures/plotengine-atlas/funnel-customized-r.png",
@@ -1036,8 +1036,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/funnel.R",
-      "source_sha256": "38ada45b5e30906eb3a3158ad76768645d8b3d489d4a090bd27badb81a43d996",
-      "artifact_sha256": "9e471c5d0c5c9df960892c75a7ac80d75f1afee3fcffe238dadced13fe25434e"
+      "source_sha256": "447cb04105998a4993cc13018ad50e185fb2db81d62abe4496bdb6e3fbb24cae",
+      "artifact_sha256": "e296041527eda57e97f9b3c568a231119222f718acea45120da20765c80ba5c7"
     },
     {
       "image": "man/figures/plotengine-atlas/gauge-minimal-r.png",
@@ -1046,8 +1046,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/gauge.R",
-      "source_sha256": "973af40f4ac21c43ad2dc7a2d13e7f97f8a85123c82ab885a43457daa735fa5b",
-      "artifact_sha256": "f8ac0173e0c798328a5adc9c9b28fbc36cb6189b2de2bb4d183fe33bdd3e1628"
+      "source_sha256": "72526b4663c4c508f94a376eea219d03c5bd4c63d7e83fffee5ffa929b2a9efe",
+      "artifact_sha256": "4282ef5afeb3d64a9eea6190e842b8db22787c69f163c8f1d8863392b1f7b1f8"
     },
     {
       "image": "man/figures/plotengine-atlas/gauge-customized-r.png",
@@ -1056,8 +1056,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/gauge.R",
-      "source_sha256": "973af40f4ac21c43ad2dc7a2d13e7f97f8a85123c82ab885a43457daa735fa5b",
-      "artifact_sha256": "d976fcdbc378e38937d8b5a51d2096505f6bc9361bc6fb76f5ac3972fe12c613"
+      "source_sha256": "72526b4663c4c508f94a376eea219d03c5bd4c63d7e83fffee5ffa929b2a9efe",
+      "artifact_sha256": "dff6bad73d15216080c14f1fd8ba54d8b2be155bc347f53822054304c472cd9f"
     },
     {
       "image": "man/figures/plotengine-atlas/heatmap-minimal-r.png",
@@ -1066,8 +1066,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/heatmap.R",
-      "source_sha256": "f6b69a0cffcf9447b6d73938b9dd6240d14de04edc7a2b5f9293378eb1f33785",
-      "artifact_sha256": "b315c42ccbf813643a4eb0b2b24ee383a71704ecd54d1a349914041f851dae08"
+      "source_sha256": "d3fe81a48e687a9f62cb6dd365ed359345786beb720d7edaf0139fc44a24f528",
+      "artifact_sha256": "a6b73761dfde48390c5fb0f191bb1bc8b66c8ce8e38a75666c36612a244c278d"
     },
     {
       "image": "man/figures/plotengine-atlas/heatmap-customized-r.png",
@@ -1076,8 +1076,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/heatmap.R",
-      "source_sha256": "f6b69a0cffcf9447b6d73938b9dd6240d14de04edc7a2b5f9293378eb1f33785",
-      "artifact_sha256": "e72a6ad01f14924f563dfd0d552e93eb55dc918e057e763730d78f3ba7ae35f7"
+      "source_sha256": "d3fe81a48e687a9f62cb6dd365ed359345786beb720d7edaf0139fc44a24f528",
+      "artifact_sha256": "263e0dbafe5160eaa1dbeee9270e58863b711f94105e62c01c970f48220e7f0c"
     },
     {
       "image": "man/figures/plotengine-atlas/histogram-minimal-r.png",
@@ -1086,8 +1086,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/histogram.R",
-      "source_sha256": "9fb868bee216a5aaa70fd3916b731b475d2eab24c51dbdb6720c8fb7223b5338",
-      "artifact_sha256": "5783023cd11ec93b366a6be5b69476aeb27671c9d4151abdf9c997c5605edfce"
+      "source_sha256": "b4850cd6b4d8efff116726380e2e9ea0f49eb288ac543385a62c375c9780f0f7",
+      "artifact_sha256": "e950cbe38a393333ed313bc8c64589dcd5faaaf480d63d11c7ea595a248594b9"
     },
     {
       "image": "man/figures/plotengine-atlas/histogram-customized-r.png",
@@ -1096,48 +1096,48 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/histogram.R",
-      "source_sha256": "9fb868bee216a5aaa70fd3916b731b475d2eab24c51dbdb6720c8fb7223b5338",
-      "artifact_sha256": "2db017f6643cd1a344f66ac28105eb7458f8ca1e33360cc4c9e3c8ae87f0d2fd"
+      "source_sha256": "b4850cd6b4d8efff116726380e2e9ea0f49eb288ac543385a62c375c9780f0f7",
+      "artifact_sha256": "acfc25f27b6837ebece35f30a8e2688208b2dabd2bd37b50be294c01c2be1950"
     },
     {
       "image": "man/figures/plotengine-atlas/lines-minimal-r.png",
-      "sha256": "5d36aa10633271d04f4b1508715101352fadbb2bc2ff7de38091daa245144ccf",
+      "sha256": "66e33954102d72e41e66b1d4a44521b0463d0d98769d02f4fa5e1704f6982ec7",
       "family": "lines",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/lines.R",
-      "source_sha256": "097d75d7dece346abcef5276d830e39c7f364cb807c097450393edee136ed0ed",
-      "artifact_sha256": "acfffec8da73db3d75f6db99c944b21d8177a51a58c7709be070a0d9954cc10b"
+      "source_sha256": "6724fa9c880087cbfab60f045ff3a5d78e88f56dd96906ace0fb8f87e2cb01c7",
+      "artifact_sha256": "c335bf3509dbb3b744562bf320f81620d03acd897946d24b93bdf525bfb78070"
     },
     {
       "image": "man/figures/plotengine-atlas/lines-customized-r.png",
-      "sha256": "0b15d2f47beaf333544320e33440c9b50db7f714e909cd38f3e1bbf1b3b535f3",
+      "sha256": "6e02c7af818e074eb6b0e4a901fecb4761571d2cc262997ceb7f3836d2051e56",
       "family": "lines",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/lines.R",
-      "source_sha256": "097d75d7dece346abcef5276d830e39c7f364cb807c097450393edee136ed0ed",
-      "artifact_sha256": "0a99c6366368ebb8d0b8100a56cb5caa8bad6166463d1040f8d331f0959b8187"
+      "source_sha256": "6724fa9c880087cbfab60f045ff3a5d78e88f56dd96906ace0fb8f87e2cb01c7",
+      "artifact_sha256": "1193268bbd2de67be72c301c9a7668dcc2c4f4d9d27f36b5d9e6f9056f48a996"
     },
     {
       "image": "man/figures/plotengine-atlas/network-minimal-r.png",
-      "sha256": "d14938dd33f57cbc6510ea08e601af955e1119005cd5ae8c66b5761c33101a45",
+      "sha256": "c4631193213ce8334823307884ab4ee047aadc853d3f375d1f7d6e80f7529811",
       "family": "network",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/network.R",
-      "source_sha256": "e0313050869ea6a53cdcc1a966b0e2e2b5653ba9380dd953c8f581d967398e48",
-      "artifact_sha256": "fd160ab6efa409fe68588c86fa4ba52c61bc802abdab0dbf0c2726d32215ae58"
+      "source_sha256": "14f591a8de2101ad2336e1aeb08b888d22bcbf4412ab6615458b494f616d6d44",
+      "artifact_sha256": "768edcaa131564c174e713bcecec3291c82b90b90e097c2ed2bf8caec45ebecb"
     },
     {
       "image": "man/figures/plotengine-atlas/network-customized-r.png",
-      "sha256": "17432ed7c98a7e68d55f5f07e02e93e833a2186ba573493e12852099f6478ef0",
+      "sha256": "cc4aa05f7dd40ace3496915c959dc7d534204f8f26eccabe68f3141d4bb95156",
       "family": "network",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/network.R",
-      "source_sha256": "e0313050869ea6a53cdcc1a966b0e2e2b5653ba9380dd953c8f581d967398e48",
-      "artifact_sha256": "7c31570d6cd0e53a806b9c6f876009eb0c9ca4fb8f1ec7b7b0f043b7b32dbc6b"
+      "source_sha256": "14f591a8de2101ad2336e1aeb08b888d22bcbf4412ab6615458b494f616d6d44",
+      "artifact_sha256": "e3a707f6639e9a3a39239e7497e49d0d2e85814dd12446f773080aa2e469c696"
     },
     {
       "image": "man/figures/plotengine-atlas/parallel-minimal-r.png",
@@ -1146,8 +1146,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/parallel.R",
-      "source_sha256": "3c09943c070dce959fc51c9ae018a45eb2fc2c11cbe4e45804ce0ff97ffcaee6",
-      "artifact_sha256": "9ee9308c39d69f5f79f9a69d1ddf55c18b90fc8a28574c5bf2243bfa54d2d1f7"
+      "source_sha256": "8c6c139a10a447b3dc9e8bf49fa1382fc93ca97a31bcca190e037b5bc2ee7371",
+      "artifact_sha256": "e57c5518e17aa7bdc7186d63bfed2cc0714b4bd3d8ad4abd30e17c2d919db720"
     },
     {
       "image": "man/figures/plotengine-atlas/parallel-customized-r.png",
@@ -1156,28 +1156,28 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/parallel.R",
-      "source_sha256": "3c09943c070dce959fc51c9ae018a45eb2fc2c11cbe4e45804ce0ff97ffcaee6",
-      "artifact_sha256": "c11d2c5ba23a17ea19274f34171739549f6b1d31f224473dfcd655a843d55367"
+      "source_sha256": "8c6c139a10a447b3dc9e8bf49fa1382fc93ca97a31bcca190e037b5bc2ee7371",
+      "artifact_sha256": "c9f59df425e4269fe2cf1ad8af777f000e2799ac90fa1a30da545c8d8029a53d"
     },
     {
       "image": "man/figures/plotengine-atlas/path3d-minimal-r.png",
-      "sha256": "17a97da669f6ad390658f0b391898e2967aa709058fcdafa38d7e982ddee4da3",
+      "sha256": "0390ed53c3813d0565337f676496fc630581f8ba1c6bf86c3f3efbb352506081",
       "family": "path3d",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/path3d.R",
-      "source_sha256": "371900f77147e221de45ae28b5539db20ffecd54fd5f6a58158e0825f43a3d31",
-      "artifact_sha256": "5141d95cb8f398d41284647fe7292b4be05e628664e68ea0df300b819922d887"
+      "source_sha256": "73d2a612dac8b54d38410f8459d487b379d3d7f1cd43129daba7d2476f8005f8",
+      "artifact_sha256": "56c93d37d19fc29c1e36588c60ed2380b5d8e426485be4e8c34b791a0ed62589"
     },
     {
       "image": "man/figures/plotengine-atlas/path3d-customized-r.png",
-      "sha256": "317a2b07f801d6173e7673991904a8dd5bde4fa7563ee1eb7a60adf6a9611482",
+      "sha256": "b5549cda674b91cf9b88472359f5e2b7474e1c5a3501a454d97ecdf3e795f1da",
       "family": "path3d",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/path3d.R",
-      "source_sha256": "371900f77147e221de45ae28b5539db20ffecd54fd5f6a58158e0825f43a3d31",
-      "artifact_sha256": "4e8483fb3ee8fb30cad97243d81b9dfb65f44cc940b2d4f783623552ab7646de"
+      "source_sha256": "73d2a612dac8b54d38410f8459d487b379d3d7f1cd43129daba7d2476f8005f8",
+      "artifact_sha256": "1df8424c56faad4881296e30a6421e4c2988f969b5a239a52281c0e948cb7487"
     },
     {
       "image": "man/figures/plotengine-atlas/pie-minimal-r.png",
@@ -1186,8 +1186,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/pie.R",
-      "source_sha256": "5bebf116df6b4e76f6965b23fd4ab9b99abf32830527d83937ffe9ec9e18735e",
-      "artifact_sha256": "607b7cc3f42ce3a85a00280a779335723ff7d886bc7696bafc2e050958f9fb04"
+      "source_sha256": "6702678d359487060c7062f2dd38457f2a342efaeb8dea6796cca44746efee15",
+      "artifact_sha256": "4b8e8148e8c4810dd1fd1d825b9de907f2f7297adc7ee4176e6e8ee68121289a"
     },
     {
       "image": "man/figures/plotengine-atlas/pie-customized-r.png",
@@ -1196,48 +1196,48 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/pie.R",
-      "source_sha256": "5bebf116df6b4e76f6965b23fd4ab9b99abf32830527d83937ffe9ec9e18735e",
-      "artifact_sha256": "1f1a28a25c619e68dd2984394ab8d36ff72cf02099fd26cb5330ec465eef12c1"
+      "source_sha256": "6702678d359487060c7062f2dd38457f2a342efaeb8dea6796cca44746efee15",
+      "artifact_sha256": "fc9ef48566e6885b655ac015aca3e6903f9686b29db3e44e578cfb71e2953aa5"
     },
     {
       "image": "man/figures/plotengine-atlas/points-minimal-r.png",
-      "sha256": "e89a6726da06dc85e3e1078805d1607d8d3620dba277b014bb83c12005d9ce9c",
+      "sha256": "76b3beef8c2ccb33324a3fc3b087cccf8d245fd3b7fe4a0e6cf9ac49574476c0",
       "family": "points",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/points.R",
-      "source_sha256": "2fa0c46288ca944b2a41ab18c6e1915ce041a1093a350b0d0ea746761306faac",
-      "artifact_sha256": "e42b6534a8acb69f4f989b9985cf69bfbc6bae80fbdde28913c18c07a1c72594"
+      "source_sha256": "81166a3b30eeecb921bbf8905353a2e956bcf5a0aed9c7fc5fccccb52eff5a36",
+      "artifact_sha256": "7b48939449fcb57d9930f0dc72ede9097aa7297836c0d66ac64bcdacbce7def4"
     },
     {
       "image": "man/figures/plotengine-atlas/points-customized-r.png",
-      "sha256": "f13e0c6289a84e143465f549585a363ec00db291e4d0d86dc7ae0f52f597b74f",
+      "sha256": "81472f9f7422064e074a4ad5f2464c062fb5611e9d8f835f8d1b80c70c0f278f",
       "family": "points",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/points.R",
-      "source_sha256": "2fa0c46288ca944b2a41ab18c6e1915ce041a1093a350b0d0ea746761306faac",
-      "artifact_sha256": "5e9be2a38ae69c157b7b817916a925c8dfb70e7c6ed1ecb18ca93975210b1cd5"
+      "source_sha256": "81166a3b30eeecb921bbf8905353a2e956bcf5a0aed9c7fc5fccccb52eff5a36",
+      "artifact_sha256": "344a686186b66a2a865875cb9769a414d933b79759c75faea73f058554df4178"
     },
     {
       "image": "man/figures/plotengine-atlas/points3d-minimal-r.png",
-      "sha256": "10d950e4fb7d5050c790a1991f81d1a344751474f2357b91f46dcb26c9eb6533",
+      "sha256": "ab4a8d49a84b49ccc1bcc02ceb07cb6a198e06dab5b85ebca78ebcd9c0511965",
       "family": "points3d",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/points3d.R",
-      "source_sha256": "abb07c36546c6751fc75f371e9d01f802e531fb1f34c39257ae6b2fde0fc27f6",
-      "artifact_sha256": "c83ce88cda05ad79b86a1909f8d7b295a2320c604d541288561b1bb23dc0a0b5"
+      "source_sha256": "4ce5dcc1948a3688c19e1217d8c5745fce9b916a250934f1c29dd87c3bb3edef",
+      "artifact_sha256": "c711e5a7ba784ec64747c8ccd19c867ae1545865d7a783947a4ad9b477e8f715"
     },
     {
       "image": "man/figures/plotengine-atlas/points3d-customized-r.png",
-      "sha256": "7f716142a02b483f5be8ca32fde9a4efcdcf76875c52e9f54566f23a741e3acd",
+      "sha256": "28ae97e56d6e691524f8c388e23208d8ea8898d6e8df6f37b4d6eda70d48ba11",
       "family": "points3d",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/points3d.R",
-      "source_sha256": "abb07c36546c6751fc75f371e9d01f802e531fb1f34c39257ae6b2fde0fc27f6",
-      "artifact_sha256": "980735d8403ee83222089c6896c25e248f421013a0d078f65c72a571cd60f1d0"
+      "source_sha256": "4ce5dcc1948a3688c19e1217d8c5745fce9b916a250934f1c29dd87c3bb3edef",
+      "artifact_sha256": "b9a21426713b4f75113d5b50e6737730d7600740ac344e7bd3a2fa0376db7d26"
     },
     {
       "image": "man/figures/plotengine-atlas/radar-minimal-r.png",
@@ -1246,8 +1246,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/radar.R",
-      "source_sha256": "cbb547a66d2003749a4e331eb138eb1d489f515f62289cd884da31aeb1c0b890",
-      "artifact_sha256": "ef555a377757ece0f1c22e57d634ab3437ddd9b5acf6a1945196eda93321e931"
+      "source_sha256": "f1616cd9f9a1da4314340176a2d1ec2febbbca61ed8b30219c2c0bfd4e8b9640",
+      "artifact_sha256": "0784c16ea1736a6acd778976632f497be3e4eb0fc112650bd059ce35739d9364"
     },
     {
       "image": "man/figures/plotengine-atlas/radar-customized-r.png",
@@ -1256,8 +1256,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/radar.R",
-      "source_sha256": "cbb547a66d2003749a4e331eb138eb1d489f515f62289cd884da31aeb1c0b890",
-      "artifact_sha256": "8e964c362ba87c649a76d27b6cdecec9eead747d50f3efd3b8457bee5830f741"
+      "source_sha256": "f1616cd9f9a1da4314340176a2d1ec2febbbca61ed8b30219c2c0bfd4e8b9640",
+      "artifact_sha256": "92fd1f463fcbe5222d4ef09c46b5704f5ce9980f51564cbf61ddacfb2196ba06"
     },
     {
       "image": "man/figures/plotengine-atlas/sankey-minimal-r.png",
@@ -1266,8 +1266,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/sankey.R",
-      "source_sha256": "1420a64f6127477a9103e4691656208a8a3917fa9b53913883ee71572593bcda",
-      "artifact_sha256": "291944a080d473702f8cd710c61b2adf1c7f8b179a25cc666a1f758d0a3cc6b8"
+      "source_sha256": "141add9a7bf29062f1deb782fcc38c7acc7eaef69eba2b009cdb5eb9fab8a072",
+      "artifact_sha256": "ba2cdd9de3865f6917698843e1c350e6bf8847d47e2a70f358f34ce884773c36"
     },
     {
       "image": "man/figures/plotengine-atlas/sankey-customized-r.png",
@@ -1276,8 +1276,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/sankey.R",
-      "source_sha256": "1420a64f6127477a9103e4691656208a8a3917fa9b53913883ee71572593bcda",
-      "artifact_sha256": "d29fbcecab50c0943d9f812a1f916f85b583675025080ac394824719b2db213a"
+      "source_sha256": "141add9a7bf29062f1deb782fcc38c7acc7eaef69eba2b009cdb5eb9fab8a072",
+      "artifact_sha256": "2ae5be7e708198cfbc3786485b235841a446fa82f2a5d3dd786bfbcfc8a729a3"
     },
     {
       "image": "man/figures/plotengine-atlas/scene-minimal-r.png",
@@ -1286,8 +1286,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/scene.R",
-      "source_sha256": "2234c76ca1ef60f01ad1f8b240f1cb2c43ee2783a2ce2da7a6fe996bfb87770c",
-      "artifact_sha256": "855fd6fd2b3354a801077327a80c074bca7d09e960b65ac6197c3082e820b9fa"
+      "source_sha256": "114210ade59772ffcdcaaccd0bf6233f03d33c9414e91c4ca612b88c51cdf464",
+      "artifact_sha256": "0cf0c0a2d74681b365fbc2b7e72a2b492c8b762f47444f7087ef8700851d55e6"
     },
     {
       "image": "man/figures/plotengine-atlas/scene-customized-r.png",
@@ -1296,8 +1296,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/scene.R",
-      "source_sha256": "2234c76ca1ef60f01ad1f8b240f1cb2c43ee2783a2ce2da7a6fe996bfb87770c",
-      "artifact_sha256": "357d382da3f3e2836378330e9e311f7602e1c65d645f2cbb9d1c12dc36aa1232"
+      "source_sha256": "114210ade59772ffcdcaaccd0bf6233f03d33c9414e91c4ca612b88c51cdf464",
+      "artifact_sha256": "f6403a90294d07a4fe54b9a985e578b3383ab9235d8ed8833f71945ae7ee31db"
     },
     {
       "image": "man/figures/plotengine-atlas/sunburst-minimal-r.png",
@@ -1306,8 +1306,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/sunburst.R",
-      "source_sha256": "b89eeb8bcc9f1df517e73f2df73accb89e387477c90e0772ca5437e7468e1eff",
-      "artifact_sha256": "a23537fdb6722cbf312b689caca2b7b68ef01bad6ee86f3cccdc6cfd837d8c99"
+      "source_sha256": "3984d5bb60a9bddd6d438be653b7e1bd5d48223898e73f5298942df76d852489",
+      "artifact_sha256": "468c31ffe7eae505695665ab8f70fb9091b3068c0870cef3aad37aaef5d30c39"
     },
     {
       "image": "man/figures/plotengine-atlas/sunburst-customized-r.png",
@@ -1316,68 +1316,68 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/sunburst.R",
-      "source_sha256": "b89eeb8bcc9f1df517e73f2df73accb89e387477c90e0772ca5437e7468e1eff",
-      "artifact_sha256": "38b4484ac9dece4a822978383db4afff74a0eb2e39762b92214020718602a557"
+      "source_sha256": "3984d5bb60a9bddd6d438be653b7e1bd5d48223898e73f5298942df76d852489",
+      "artifact_sha256": "735e2376180a91fb13b981ddf4c94e5d42ea0b44a784c92d8f072ca8e57ababf"
     },
     {
       "image": "man/figures/plotengine-atlas/surface3d-minimal-r.png",
-      "sha256": "56b813b813e93e6b9302e0103afc06b9e5cbe7a8d461e313d6b43b35fd859258",
+      "sha256": "24a790c17da7a78ebc6526ebecd724f0709b4c075e17c1a24249eb88748d45c1",
       "family": "surface3d",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/surface3d.R",
-      "source_sha256": "07b479f8285eb56e6735dc65b2a709b732d9e35251dd514bdfb0c215f0693d46",
-      "artifact_sha256": "0918c787d2f96b4a81531d200c344a9ba1c105020f25bcd9bca6257b65de146e"
+      "source_sha256": "4b27cb6d56b18212711c871f6467736860636f546ba6675aceb4cdf648a7c6d7",
+      "artifact_sha256": "234c4ee45fb8cc189eb9eff19d61326fb25b0c52959ebc00ce347984a407f50e"
     },
     {
       "image": "man/figures/plotengine-atlas/surface3d-customized-r.png",
-      "sha256": "6e426a4aa4a6355dd1193c153e1f46d9b9b0c3af742314ed13e9f58a58c0b477",
+      "sha256": "3b739b5d68828ae7a9db670180901392950cd77053b9f848ce809dd06dcef201",
       "family": "surface3d",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/surface3d.R",
-      "source_sha256": "07b479f8285eb56e6735dc65b2a709b732d9e35251dd514bdfb0c215f0693d46",
-      "artifact_sha256": "97a838765d08f44e407a6c035ed67f8c89d6c265e83cc5fceaa82eb83cde3baa"
+      "source_sha256": "4b27cb6d56b18212711c871f6467736860636f546ba6675aceb4cdf648a7c6d7",
+      "artifact_sha256": "b8870ec683fb6de6df7a3ae791490c6b6c8dcc03594243a1f7a8e7ef004ff4d7"
     },
     {
       "image": "man/figures/plotengine-atlas/surfaceviews-minimal-r.png",
-      "sha256": "d8c09cd5d5102ae55641451702bca5b108b8e692cb32ee3f75f0dcb92ba6cf6a",
+      "sha256": "45e7d347dbd2d9c5df2ba4103d53a6427613227b56f3e4e81ace21855beacb96",
       "family": "surfaceviews",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/surfaceviews.R",
-      "source_sha256": "ce9c96e3d7077e74b2c7001a8acfc58b92e33661bac5c5966760097aea332060",
+      "source_sha256": "a2a307f9789de83146f73606bbf05b59d01d823f40f9bd9694e4ddb4a4ea30a7",
       "artifact_sha256": "dd8e3027929ecb0cde16e1cbe8fb2ef5960869af61f63ce865025dc50331d88f"
     },
     {
       "image": "man/figures/plotengine-atlas/surfaceviews-customized-r.png",
-      "sha256": "3fb75af661e5ef42121535801f38d0912a03a5b1ac11254a987e1ed91d9056c4",
+      "sha256": "546a75856d01e902105c8a36296084c3aee3b294eb8d39eb61b465a9ee35b38d",
       "family": "surfaceviews",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/surfaceviews.R",
-      "source_sha256": "ce9c96e3d7077e74b2c7001a8acfc58b92e33661bac5c5966760097aea332060",
+      "source_sha256": "a2a307f9789de83146f73606bbf05b59d01d823f40f9bd9694e4ddb4a4ea30a7",
       "artifact_sha256": "85c7ff6f0e6b7642cdbc675b53fbabe4ba56c2f7a6eb1550ea4553b03eeb697a"
     },
     {
       "image": "man/figures/plotengine-atlas/ternary-minimal-r.png",
-      "sha256": "070e3c432ac8a710e141bac9298a2ad13024575d47ca1d334c8860455500389d",
+      "sha256": "91884e2da0c458bd62a55076a754fa9f72594d757a4bd98e2cd768a22918495d",
       "family": "ternary",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/ternary.R",
-      "source_sha256": "e632305282e82646f4bff98d851e51e798f2096ea31fedbaa4024bdad060e13a",
-      "artifact_sha256": "693ffd13431cdb7226272f22d462616e47140281e5447b255e3825228401e0a3"
+      "source_sha256": "4453a1ead70b6998de29e86a1c46ec34c30b94d0bd79b400ce76acd004676878",
+      "artifact_sha256": "05898f3e60bfcce035eec487124d67a61344a4a039e69bddb6e3e4595f686e78"
     },
     {
       "image": "man/figures/plotengine-atlas/ternary-customized-r.png",
-      "sha256": "afb73c91b4344c62efdb77994459decc3bbd6a6af01df434c7691c0bca7a9c5a",
+      "sha256": "8ab02b88fbfb29b363db2ac4d02dd946e1c0c9dece08dab77febfe5a5156a0d8",
       "family": "ternary",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/ternary.R",
-      "source_sha256": "e632305282e82646f4bff98d851e51e798f2096ea31fedbaa4024bdad060e13a",
-      "artifact_sha256": "55e2fe7952ac5a8ba805505583b037fba885b4f811a3f2c8f453ea12425ce5ea"
+      "source_sha256": "4453a1ead70b6998de29e86a1c46ec34c30b94d0bd79b400ce76acd004676878",
+      "artifact_sha256": "23be07f8745a492f093af3f29a9b8f488939f76dc005b247bfda12131b3bb2ee"
     },
     {
       "image": "man/figures/plotengine-atlas/transitions-minimal-r.png",
@@ -1386,8 +1386,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/transitions.R",
-      "source_sha256": "15ddbcf2dc25b7a0946bd0cd63bcc1484e73b15e68c5507d68ba1dc2b2fde3a2",
-      "artifact_sha256": "06bd0d612fbd5ede4bd13c1cd5c8da57d35b81a74e3b58d1815cf10ac1056196"
+      "source_sha256": "788fbd99e6884cf6daa7556cebf97bce0603b53bb5847709259723263fdb08d2",
+      "artifact_sha256": "040b3a8f3c78804061eccddce82e7eb228bd14600477563295365ec0c7c4c86b"
     },
     {
       "image": "man/figures/plotengine-atlas/transitions-customized-r.png",
@@ -1396,8 +1396,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/transitions.R",
-      "source_sha256": "15ddbcf2dc25b7a0946bd0cd63bcc1484e73b15e68c5507d68ba1dc2b2fde3a2",
-      "artifact_sha256": "7283d47f878bbb8b641aaf8e1a992601d80b8cfa50564d059ee5d312efb93902"
+      "source_sha256": "788fbd99e6884cf6daa7556cebf97bce0603b53bb5847709259723263fdb08d2",
+      "artifact_sha256": "e059ba2b0d320c3071e47b0e044f79a41a9f40ca8cf987f241838d17af5a8b71"
     },
     {
       "image": "man/figures/plotengine-atlas/tree-minimal-r.png",
@@ -1406,8 +1406,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/tree.R",
-      "source_sha256": "a8b88ad859b348767eeea50d332d2f276699ca73095ab4988c76c54da942c587",
-      "artifact_sha256": "425aa8d03cd56c34209cb2ecb66fff09c1307ff0420b54e5a4d454f7de267336"
+      "source_sha256": "94fb6c640bd02f88ef11f3cde8f9cb19fbbaf4e98979ec54603dd65c7b8b993a",
+      "artifact_sha256": "3a76513181dcbd8b1af6cae9bfa5b86f2b145b3fb1683f04f272ccb6e27c7a34"
     },
     {
       "image": "man/figures/plotengine-atlas/tree-customized-r.png",
@@ -1416,8 +1416,8 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/tree.R",
-      "source_sha256": "a8b88ad859b348767eeea50d332d2f276699ca73095ab4988c76c54da942c587",
-      "artifact_sha256": "f2cddf3c5977802ef9a84ee26e4de2da176c08325b3d84f1814900d0b61ab878"
+      "source_sha256": "94fb6c640bd02f88ef11f3cde8f9cb19fbbaf4e98979ec54603dd65c7b8b993a",
+      "artifact_sha256": "b9624c830e6cd34616d71c792d3084c6873136ff27c2703bf31dc88b538cf2cf"
     },
     {
       "image": "man/figures/plotengine-atlas/treemap-minimal-r.png",
@@ -1426,8 +1426,8 @@
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/treemap.R",
-      "source_sha256": "9fd58f2f5b5bdda8c61cbaab013a87c1f649abfdf1d3b37aad2006876659ab93",
-      "artifact_sha256": "84fa73b5e95a86ae96282a0ffa4949a92f1bcd8733003e6f112de4e9ba0c8813"
+      "source_sha256": "658f20f3ece658230b042c3c214aaa61c3226a28a619be4e98efdd9302707532",
+      "artifact_sha256": "458f658f5022d3277d9a8cf10ed95d4745d26a55a9214cdf5ffb3dd2b855860c"
     },
     {
       "image": "man/figures/plotengine-atlas/treemap-customized-r.png",
@@ -1436,52 +1436,52 @@
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/treemap.R",
-      "source_sha256": "9fd58f2f5b5bdda8c61cbaab013a87c1f649abfdf1d3b37aad2006876659ab93",
-      "artifact_sha256": "8e673a4d034e89f990528b56cf97b2b1b78baa8dc88d2ac6db683bb8d861eced"
+      "source_sha256": "658f20f3ece658230b042c3c214aaa61c3226a28a619be4e98efdd9302707532",
+      "artifact_sha256": "c578daf2a8e55ad29ec411742128c524b36f5b2675460143b665dfe6d390f56c"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors-minimal-r.png",
-      "sha256": "6e57366e456c769b2737a1d0ea9bb4c65746b2332c496f4fe0ed11e5e3383f43",
+      "sha256": "997dca3852b769cb970f8fc2b2d561e9b01db8f5c9b14ad9d08afb353c1b1a15",
       "family": "vectors",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/vectors.R",
-      "source_sha256": "bffac782c2f87d5365fba16f0203556fdadc1754ade17df80910cbba2022948d",
-      "artifact_sha256": "afcdad1004d7f4d177975bd9393a7ae6d24151c2aed6293c28b190733877dc05"
+      "source_sha256": "0542650135a5c7083fffda9acdff7b75db968d627328eb3d0e3a5250c1944fbd",
+      "artifact_sha256": "45c45010f51ab7802bc8b42a0c9c9077ba01173a642bd8cecdef89c2f7ed9426"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors-customized-r.png",
-      "sha256": "222410560d8a9a5250c39d2be83f56cf25bc8a21624ad0f8fae7f68b22df2c70",
+      "sha256": "13270edec78485fe63eee1bd8d559cb619b54d5211aa2b82c79e37c126e6bb24",
       "family": "vectors",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/vectors.R",
-      "source_sha256": "bffac782c2f87d5365fba16f0203556fdadc1754ade17df80910cbba2022948d",
-      "artifact_sha256": "54f91cefafcf7ccd85374984e10310ef3e88a68f2adeefc47ccd9be38fc99d82"
+      "source_sha256": "0542650135a5c7083fffda9acdff7b75db968d627328eb3d0e3a5250c1944fbd",
+      "artifact_sha256": "08e65c64e9931e16ba8464a5e9d797f94f641dab4d18f9e5a86ee02379b9783b"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors3d-minimal-r.png",
-      "sha256": "b9d3611d111a259636818f56f36953426d199d13460d6fcf36e35feec7b95174",
+      "sha256": "3f5905b54628ea8658fa46c499ef90b4d54025226046c8bb124d0ea098a7cfde",
       "family": "vectors3d",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/vectors3d.R",
-      "source_sha256": "919d698dca9c1c6054bf0d5115b0dd38781ed19e4f66af6f97717c0ea308ab66",
-      "artifact_sha256": "d27c3e4b6d72ae69fd754ac7d4b8accbd311c9abfe67f073048b09ad727c9c23"
+      "source_sha256": "98f4ca71b8d9be815a2f7963b72e7e269de3b576ab9e878db3bfb5398c732fbb",
+      "artifact_sha256": "0b0e1f80c0d035a9d1691ee37e234a9e9630030149dd3fb473eccb3fcfe4c64d"
     },
     {
       "image": "man/figures/plotengine-atlas/vectors3d-customized-r.png",
-      "sha256": "fdf5d0fd385f157a387d1e71558e33c38ca4b340c91c3bddb5ab42c8a95d0bdd",
+      "sha256": "d9d2b34cbae4937556ffa44b53f6f7819acc1b00500dd3fb48bf900ec11d8f14",
       "family": "vectors3d",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/vectors3d.R",
-      "source_sha256": "919d698dca9c1c6054bf0d5115b0dd38781ed19e4f66af6f97717c0ea308ab66",
-      "artifact_sha256": "a120db085dec863684e15dcd89e9ed7349808350572781b056185519d83fe4a1"
+      "source_sha256": "98f4ca71b8d9be815a2f7963b72e7e269de3b576ab9e878db3bfb5398c732fbb",
+      "artifact_sha256": "3a2ed4888850a9a138c876cc0bdd762f660f0e456d7c033b4751958d809fa7cf"
     },
     {
       "image": "man/figures/plotengine-atlas/studio-theme-python.png",
-      "sha256": "7936a600a25a7ca967c237d518b5f78281ef59df6a88763f38fb87dbffc238da",
+      "sha256": "9fac18969b8359bedc1f18470db9a65be00fff7fecc466bb5350887a8c7de188",
       "family": "studio",
       "language": "python",
       "stage": "theme",
@@ -1491,7 +1491,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/nocturne-theme-python.png",
-      "sha256": "75f9eb311654be83079617b8048d57f0ca337b21265b6eec05c599a3dcabab80",
+      "sha256": "0c4321a29bc0adaee1cb39159002ca42659436667f82a7077b03da64db8d404e",
       "family": "nocturne",
       "language": "python",
       "stage": "theme",
@@ -1501,7 +1501,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/editorial-theme-python.png",
-      "sha256": "e24f135640a1b14714cf0f4c2813c7859184c0215ba7621793373e3fd63a4028",
+      "sha256": "9d4979adcc626758a215385923069f1779b3c7f252d917b27b5ca629fd0137b6",
       "family": "editorial",
       "language": "python",
       "stage": "theme",
@@ -1511,7 +1511,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/aurora-theme-python.png",
-      "sha256": "d53fdd2fb4668e4bd1cfb752e00c90d3891c6f01faf33a3889a65ac44aa5ca4d",
+      "sha256": "73fc584566b621898c284342dd9e09a4b0c620ff5193a7ebfb221dd9cb39325e",
       "family": "aurora",
       "language": "python",
       "stage": "theme",
@@ -1521,7 +1521,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/copper-theme-python.png",
-      "sha256": "f53d29384a019e16df0407f7b576e00c3e4e3139051f41f021ba190f2bcb60c7",
+      "sha256": "3e95b8b4d581542b75577fdb8e5284a1339aeb4544eee33bdf542be7f385ee51",
       "family": "copper",
       "language": "python",
       "stage": "theme",
@@ -1531,7 +1531,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/ink-theme-python.png",
-      "sha256": "ef9f15ca5188f2c0eba631642fb58922cbe44cbe78dbed09b4f770201625d238",
+      "sha256": "2cd3400080d79b8f1a4eaadc6ed1f6a6e93f5479724349c533bb4fce7c3e021b",
       "family": "ink",
       "language": "python",
       "stage": "theme",
@@ -1541,7 +1541,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/laboratory-theme-python.png",
-      "sha256": "4393a267b986ab1bd55f4196cef59f50a8f0c5eab90cea18825abc6ee66959c9",
+      "sha256": "f206b3e34aada84f61729fb07e90abf1c5a17fd7848faabac471b130dabcc337",
       "family": "laboratory",
       "language": "python",
       "stage": "theme",
@@ -1551,7 +1551,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/fieldnotes-theme-python.png",
-      "sha256": "4b0ec20735f056d0e6fadfff07e7794c0484baec575ebf66343fb65a2b204027",
+      "sha256": "db40020afb54820748a65b7c00b6baba9c29638954377f13ad651da5fc822471",
       "family": "fieldnotes",
       "language": "python",
       "stage": "theme",
@@ -1561,7 +1561,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/blueprint-theme-python.png",
-      "sha256": "8ce22eeaf8145c9ab0c0bee45a7a88b3b9027a5dc2647ff2c64668a26a3617ed",
+      "sha256": "8d2f5ff9cd31533046b4a16c2fe40d85d179b7d4224a9d68fa4efb704013b203",
       "family": "blueprint",
       "language": "python",
       "stage": "theme",
@@ -1571,7 +1571,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/observatory-theme-python.png",
-      "sha256": "83259c3a5b6d5b10075defab21bf1f220a31de43fbf3c49bccdd77483df0d30b",
+      "sha256": "e3d4102a5b34433c0ddef49991d0ee265be98b636d2959f4f8013e667ae500a7",
       "family": "observatory",
       "language": "python",
       "stage": "theme",
@@ -1581,7 +1581,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/clinical-theme-python.png",
-      "sha256": "f187dd26f049e5e106360e57a9aaed72bdae9c6d5292d1504d4db00998fcbd15",
+      "sha256": "dc07e99344c20def2f5658c91a198e9d31628ee9e8a8955186efe1c7fb48640f",
       "family": "clinical",
       "language": "python",
       "stage": "theme",
@@ -1591,7 +1591,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/journal-theme-python.png",
-      "sha256": "d3f496999f0e9d14397886cb88b45304662d2bce37b854005362ee51aa2999ad",
+      "sha256": "68888a78a1bba8574137a2cf148ebbacb153cb4803b3154fc8ce40746629cc53",
       "family": "journal",
       "language": "python",
       "stage": "theme",
@@ -1601,7 +1601,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/gazette-theme-python.png",
-      "sha256": "2b6b8485e99a3b3f930e17fc6f4aeb9333f6192f3c91435f60d5729139cf43e2",
+      "sha256": "2a82523a819c276cfa015bc6d9f73092bb566dc87811b4eb038a49373d056abd",
       "family": "gazette",
       "language": "python",
       "stage": "theme",
@@ -1611,7 +1611,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/folio-theme-python.png",
-      "sha256": "c05fc70e61a42c62c63941d652c99f8faf652c114e2d7d0d3c242350a8a83669",
+      "sha256": "31b6da9ace2d57ce6d0b736a76f5b6a8f795c80b7ff6ef913aa0696aeefe9a9c",
       "family": "folio",
       "language": "python",
       "stage": "theme",
@@ -1621,7 +1621,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/atlas-theme-python.png",
-      "sha256": "fdb26d13c834fd76dda85412867b534f999d43417008b3859dccf5813005f234",
+      "sha256": "64c8b112045c41046630b3cf54e0c0eedc5261d0737881d387608250967d2600",
       "family": "atlas",
       "language": "python",
       "stage": "theme",
@@ -1631,7 +1631,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/letterpress-theme-python.png",
-      "sha256": "4ec8e31b54a11c97ba76c7dc6541253eb42de6671c8fd12d49c92bb31441fc7f",
+      "sha256": "709a6dc1324c7210b5b1eb3fba70902c7b241e1eea7845fed3e39ef0f9ad3b72",
       "family": "letterpress",
       "language": "python",
       "stage": "theme",
@@ -1641,7 +1641,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/contrast-light-theme-python.png",
-      "sha256": "6a791b0238ebe856c65ecd94b10b60b950165428781b413273c47584fef9ba14",
+      "sha256": "0744f3e76cdd45fee521eb5e37d7e23fca0adb8bea03812f759c9329bc0b324f",
       "family": "contrast-light",
       "language": "python",
       "stage": "theme",
@@ -1651,7 +1651,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/contrast-dark-theme-python.png",
-      "sha256": "3ba5268ec0d077f23d9f73deb50b55b55cec9b67b1f6df99df3acbe21672f992",
+      "sha256": "e308115239050892fbe39644c5eb7fd25b95881ec9af6969028201c433e0ceaf",
       "family": "contrast-dark",
       "language": "python",
       "stage": "theme",
@@ -1661,7 +1661,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/signal-theme-python.png",
-      "sha256": "b5fe2b69eb75c33792cb2ac5b7d60e01dc010aec9e8ba374afe199a3796313da",
+      "sha256": "0118bb02603be5196354bbad64cb634f56c4270ff9896c6d1d758bda6f439f60",
       "family": "signal",
       "language": "python",
       "stage": "theme",
@@ -1671,7 +1671,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/vellum-theme-python.png",
-      "sha256": "46ce5008d2e586987b94dae33a28733a442380100929fc65812b13f145d23f54",
+      "sha256": "5cf2a8543582c95afaab6928b8224da416d86afdbd98117a3c9ccab05d5e7c2b",
       "family": "vellum",
       "language": "python",
       "stage": "theme",
@@ -1681,7 +1681,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/swiss-theme-python.png",
-      "sha256": "36b880428c9acb15c02bf4068930f3c3a7ddd34f98bd2c1863b6c74b11395e99",
+      "sha256": "9f80ef1b7015a9a91f82d00116e9738f765fae4c8a9c45e5af7868d3bcb7c989",
       "family": "swiss",
       "language": "python",
       "stage": "theme",
@@ -1691,7 +1691,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/graphite-theme-python.png",
-      "sha256": "b720ea7acf9e9e5d81c0feedeaa31ed6773006eb0b793ea586cc1bfc8125ede5",
+      "sha256": "38cbf5553542c4967d4b8e04de466f5b1988dd0fbe41c0cee77bd311edfc4b79",
       "family": "graphite",
       "language": "python",
       "stage": "theme",
@@ -1701,7 +1701,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/silence-theme-python.png",
-      "sha256": "d9993930e1bf9ff1f436844da3d4b521069cb58ab30b9a5058ebdbf44acfa458",
+      "sha256": "2a68ced6f555cacc81993fafaf8b9f586fb03875ab0f415be81648f89a751f80",
       "family": "silence",
       "language": "python",
       "stage": "theme",
@@ -1711,7 +1711,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/porcelain-theme-python.png",
-      "sha256": "e1ce922abc06f89b0cf5f7fe4f64c7d66c54508dde8707521f8f83f5427ae06a",
+      "sha256": "ba561a5f13fdcafdf51c7fdcc2bbd4dffae1e1fd821e2d3ba22f44bc811f811e",
       "family": "porcelain",
       "language": "python",
       "stage": "theme",
@@ -1721,7 +1721,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/linen-theme-python.png",
-      "sha256": "98c715c57a17bfe5d8b330ed3dff55846e2b1e836222abfb25566dae843699b5",
+      "sha256": "c76dfb8c40c95a3912b803be237f55a2d9139945ebb367bde504af3ed8ad61b9",
       "family": "linen",
       "language": "python",
       "stage": "theme",
@@ -1731,7 +1731,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/arctic-theme-python.png",
-      "sha256": "207e6d2b41422871953893c27c08f06a1838e7e169a8649127030094bd7e392f",
+      "sha256": "a763374e191ba464036e0fc15e88e50af696cf5a78dca8925588b4be4c9b3f62",
       "family": "arctic",
       "language": "python",
       "stage": "theme",
@@ -1741,7 +1741,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/slate-theme-python.png",
-      "sha256": "6576cbbc7588c7998d54bba2b0d44eb145d4f31d668cbf346349b962fa6d1439",
+      "sha256": "19da0bb86bff4bd4b1071928f8b56e5a758cf246f6b0a0578b8c36d169f3d2d0",
       "family": "slate",
       "language": "python",
       "stage": "theme",
@@ -1751,7 +1751,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/velvet-theme-python.png",
-      "sha256": "a2841341559ef124bbf330ab7a3c408aa6e03b611b04c6518be4a834a4845632",
+      "sha256": "5b20799059947b4f290aa41c481572f47daf57927b7c129d7535900d51cae9a7",
       "family": "velvet",
       "language": "python",
       "stage": "theme",
@@ -1761,7 +1761,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/ember-theme-python.png",
-      "sha256": "7e657c6009287eb4573bdfa48e6971399eee36f9dd71e97484bfa7570a0c93ad",
+      "sha256": "32b4c3debeb82b7b0e057601694d90eae4b59b6c85e0b3086c951a987f350505",
       "family": "ember",
       "language": "python",
       "stage": "theme",
@@ -1771,7 +1771,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/circuit-theme-python.png",
-      "sha256": "f114f1bb5dc5a1816862de3c06875d6567a2513324f0acd543eda7c24c033590",
+      "sha256": "c7e0a4245eb65118d0fb22bf78b69e15d2ad5644980c7272b5c0a92785f4167f",
       "family": "circuit",
       "language": "python",
       "stage": "theme",
@@ -1781,7 +1781,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/bauhaus-theme-python.png",
-      "sha256": "42c66283edfcfa726caecac6768c9efb39d968a13fb9bd3658fc3f78f3ddaccc",
+      "sha256": "3ae3db1550177947fecce75df0aff9af75d294bd9539bc8685dd9e1e1758ed99",
       "family": "bauhaus",
       "language": "python",
       "stage": "theme",
@@ -1791,7 +1791,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/orchid-theme-python.png",
-      "sha256": "1a0c9ad35e66feed6f24ed6e3f608f9c616ed043d49cc9c33e790e9f27610108",
+      "sha256": "a37902c1d2f3e05b64b171afa50c7334a241c596e7745f596b601b8b3efa37b8",
       "family": "orchid",
       "language": "python",
       "stage": "theme",
@@ -1801,7 +1801,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/studio-theme-r.png",
-      "sha256": "97425a0c6a897636f81104c25dede667bf5cea36b36b7576320e92b7305bad99",
+      "sha256": "389da785bba2f771bef9e535584d3bcf696ece4d5e8d9a7cade7ae1a72062df0",
       "family": "studio",
       "language": "R",
       "stage": "theme",
@@ -1811,7 +1811,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/nocturne-theme-r.png",
-      "sha256": "21b546b9af844a1eeb1764f2c086c91ebe6e4e84cd362d14db61099f731f8f74",
+      "sha256": "bad471aa68f9c93b9d62865a7b4d79c744a771644051a1d7213bec4f69f30c7e",
       "family": "nocturne",
       "language": "R",
       "stage": "theme",
@@ -1821,7 +1821,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/editorial-theme-r.png",
-      "sha256": "6df8820c810be9d71e74ef9f8991422c104770314212aa8ba3c86144cbacc5ec",
+      "sha256": "b79f360955d00302748c1953602c0669bc806a12f3fdb27cb75478470e3224ff",
       "family": "editorial",
       "language": "R",
       "stage": "theme",
@@ -1831,7 +1831,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/aurora-theme-r.png",
-      "sha256": "1853b2bfbf827ae2bf40c05922bb508d87cddc1baaa48ce51bf06e1c93af90d5",
+      "sha256": "3083d8a406df8953de83b6f43fde2bbea883619167fffcec7b3dc7b5b3d54672",
       "family": "aurora",
       "language": "R",
       "stage": "theme",
@@ -1841,7 +1841,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/copper-theme-r.png",
-      "sha256": "ea1d3ff641df2fab941b30652535a49c370f59d10dcf4dc30bc639eb74b05e84",
+      "sha256": "d330e9d35f0ae3f21f742bd79e3c7fd4478f79cf32910f847c48d7ea2143c8c6",
       "family": "copper",
       "language": "R",
       "stage": "theme",
@@ -1851,7 +1851,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/ink-theme-r.png",
-      "sha256": "6b9b4654765fd5260817292651db9e863ba652679567895a084f2714a1579922",
+      "sha256": "9faec01c29530ccaea2c71140c894b01d50322f3281c4c5a2aa85c84eb3ae54f",
       "family": "ink",
       "language": "R",
       "stage": "theme",
@@ -1861,7 +1861,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/laboratory-theme-r.png",
-      "sha256": "fb4780055f77f0d7e6dfb4b0ec11f7b9b6b3ada693e5ad829e13cf556fe93877",
+      "sha256": "5168760a486408563bed673fb136feb5bddc6ea002bfea8ad6247133fe793682",
       "family": "laboratory",
       "language": "R",
       "stage": "theme",
@@ -1871,7 +1871,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/fieldnotes-theme-r.png",
-      "sha256": "a552fee8bf56935d1bad57c7b8aa9059381b49abb726ae6120990ba4e5d1ae85",
+      "sha256": "326e30c3372f01cedb56e038ba83968fd6053a1b9c66a56bd8a35c1de13fa63c",
       "family": "fieldnotes",
       "language": "R",
       "stage": "theme",
@@ -1881,7 +1881,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/blueprint-theme-r.png",
-      "sha256": "3da6eb4350d2268d51127d2b2b0ddb0fbc84d3d24e0bfb57d89379686469f1b5",
+      "sha256": "81c2fe4f460227313cff45ec64d2869a6e98f452408804cfc30283b1b1ee7584",
       "family": "blueprint",
       "language": "R",
       "stage": "theme",
@@ -1891,7 +1891,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/observatory-theme-r.png",
-      "sha256": "d6842ccf09f73a51a7c5312173b683a73223853516e8f941129640dd22c87a08",
+      "sha256": "27dcb97f31947d31e06ec6a304c8185988a530ed566af59d54e95f110393c50f",
       "family": "observatory",
       "language": "R",
       "stage": "theme",
@@ -1901,7 +1901,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/clinical-theme-r.png",
-      "sha256": "aae5f4a7f76848d3b8a7229f6732c1d3513371251dae578cfcabaf679ce3e1fa",
+      "sha256": "2182271abbd57b0c6c0149f194742070d31b6603d12c61f13912a4d78a8d7a74",
       "family": "clinical",
       "language": "R",
       "stage": "theme",
@@ -1911,7 +1911,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/journal-theme-r.png",
-      "sha256": "917c95bc604b87658109a315d11486fe3836193f3244eee4af7f8d2c1ac6519d",
+      "sha256": "ece015599a1bac245eea934536521aaa2139e4b7ef2365551e871fe7c988aafe",
       "family": "journal",
       "language": "R",
       "stage": "theme",
@@ -1921,7 +1921,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/gazette-theme-r.png",
-      "sha256": "193f8b29c240119b11c959a79f9da30c6a05bb9d9d9acaa4c886a4f0e96ed758",
+      "sha256": "527aaeeb16decbe0e02a17e7eb2b2c6ea8c8b6c1973865ce3e6f5ee6106ea3c4",
       "family": "gazette",
       "language": "R",
       "stage": "theme",
@@ -1931,7 +1931,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/folio-theme-r.png",
-      "sha256": "636a052402e1fb1500818af1075e70cac1cbec572e100cdac3c780ae3586a420",
+      "sha256": "fb16bc2dce12d41665c80f15f2b0ca43439770e00ed1288dbb993acb29fe6507",
       "family": "folio",
       "language": "R",
       "stage": "theme",
@@ -1941,7 +1941,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/atlas-theme-r.png",
-      "sha256": "ef63e67dffcf1b8ebd951fab8c0b841029774f1c6339dd4db045d34e66e50fc5",
+      "sha256": "8f046fd91b10888cfe523c5ed6971a415fe814eb4e1d2d8af1a0fcc651db3b9a",
       "family": "atlas",
       "language": "R",
       "stage": "theme",
@@ -1951,7 +1951,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/letterpress-theme-r.png",
-      "sha256": "6ea03a5a2a38905155166ddba950aa2de1d71699c5c088be048b01a3ca05efa9",
+      "sha256": "6279bd0738dbcb4b9201f2945edad9826e6230e64e14cc49b060e080dc8eed11",
       "family": "letterpress",
       "language": "R",
       "stage": "theme",
@@ -1961,7 +1961,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/contrast-light-theme-r.png",
-      "sha256": "e724597c6c016bcf22071011b7e36886065ddb47dc65d63cc0b6b752b97c15ce",
+      "sha256": "b5fbe9574223298bad9ee4adcc42f7aeaf59c47fa7343da83774575bf09a8cc9",
       "family": "contrast-light",
       "language": "R",
       "stage": "theme",
@@ -1971,7 +1971,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/contrast-dark-theme-r.png",
-      "sha256": "39a94924b500c6fec7793b22df6b54eef5b8412666c13c29680c0bbc8f74df07",
+      "sha256": "07cf24a7d9bd34ab25192d2fd0bc1f7f4766e02a7135966bb43f06b3083e5ec0",
       "family": "contrast-dark",
       "language": "R",
       "stage": "theme",
@@ -1981,7 +1981,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/signal-theme-r.png",
-      "sha256": "0588b6844f259d59ef7113df833e3117181ba81fde8721f2ccb8ff276bb356c2",
+      "sha256": "307039880f5758244e2e8a10479fc13ed2b814499c5c31c94ca80c454cd78d37",
       "family": "signal",
       "language": "R",
       "stage": "theme",
@@ -1991,7 +1991,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/vellum-theme-r.png",
-      "sha256": "091610f8a39aecc534777dccad6cec3e7c47ca5c405d1dbee00f02dc59f62fff",
+      "sha256": "87df19d1eb065c8e7e5863e883db7ab8433d92a3cb627b817d8b4419c1e4a54d",
       "family": "vellum",
       "language": "R",
       "stage": "theme",
@@ -2001,7 +2001,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/swiss-theme-r.png",
-      "sha256": "19c9e6ce32a0ebc05e3441ae43115c5c5f40f1b7b5670ff13433b94ef61da208",
+      "sha256": "d331e0b867f8ad6d554e4ee29fa166efc4b2d0896135b51b8ee9cfc7a1c9ff38",
       "family": "swiss",
       "language": "R",
       "stage": "theme",
@@ -2011,7 +2011,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/graphite-theme-r.png",
-      "sha256": "904c10366f6f45ac811416a3b80445238a0f33f5d5365402853c5806326da877",
+      "sha256": "8814ae13aa880c20008592434a80ba8e8379d599f2722ee09ff41c33b81b1ccb",
       "family": "graphite",
       "language": "R",
       "stage": "theme",
@@ -2021,7 +2021,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/silence-theme-r.png",
-      "sha256": "5dc7e327e4406c7dbd80284ec7f6a7cda609c9202793ebb803698e2f83d90697",
+      "sha256": "e38ca85618768bb72c30281fb76fec8789d05243d88d1928895452912648503b",
       "family": "silence",
       "language": "R",
       "stage": "theme",
@@ -2031,7 +2031,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/porcelain-theme-r.png",
-      "sha256": "0339d8f1df7a50c8677e573b732071ad287d7e0c18908fd2adbe7183ff7ce874",
+      "sha256": "b36dd36276dded115b2b2008453188058acc9a674f770af6664da277c435a2dc",
       "family": "porcelain",
       "language": "R",
       "stage": "theme",
@@ -2041,7 +2041,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/linen-theme-r.png",
-      "sha256": "d11fe3628744e965aa09b205730777bb86a5b877db1491fafcf902a9a2804af1",
+      "sha256": "28a89d717796dcd6f102586920f472e3bd2c429db0a8b7058a64d8d7f5ff4395",
       "family": "linen",
       "language": "R",
       "stage": "theme",
@@ -2051,7 +2051,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/arctic-theme-r.png",
-      "sha256": "2dfab1d8c0b5aae9bacdfd0a1d53fdbca1509b4e16db4416472cbd54d2204db6",
+      "sha256": "7b5780221d570cec30645893709e22e4ac3004f774b3ca297ad19f1a8757e718",
       "family": "arctic",
       "language": "R",
       "stage": "theme",
@@ -2061,7 +2061,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/slate-theme-r.png",
-      "sha256": "9531eecf4913a5184fd0c7ebdcb32da920a3b5754c80b48e7b979b2f36a6ec08",
+      "sha256": "c4b528c68e4bdf0d6a4f10d5dcc8bb5fe7a71ca7ff9ae639899f0947a1fa5583",
       "family": "slate",
       "language": "R",
       "stage": "theme",
@@ -2071,7 +2071,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/velvet-theme-r.png",
-      "sha256": "a999696b232c9a5a9efacb35024056769dc82b38921b022f8c3656c20b050945",
+      "sha256": "35cd246b9fab8434101362be1749edb07bd8531f621c78fd0cfd96e619d5477f",
       "family": "velvet",
       "language": "R",
       "stage": "theme",
@@ -2081,7 +2081,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/ember-theme-r.png",
-      "sha256": "6ee0fd709e6040199660bf40c4c2d0ad04829507472fee098816e35736e0b0b9",
+      "sha256": "faf3dc451cce9ff9d740e6dcfe8fc0ccac8960c7dba17decbecc9d449bfaf56c",
       "family": "ember",
       "language": "R",
       "stage": "theme",
@@ -2091,7 +2091,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/circuit-theme-r.png",
-      "sha256": "96bdc957a5fff0b61b02a5e18881846c1a9ccf18e5b1a4975dda2ed150af63b9",
+      "sha256": "c7b36f93327a2caf2e584ef5bad0c3caacfcf9a63f17c1b980ee95ba64c78a32",
       "family": "circuit",
       "language": "R",
       "stage": "theme",
@@ -2101,7 +2101,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/bauhaus-theme-r.png",
-      "sha256": "a3fa97803a44f32a91cd6a41cb7d866777dd983faa29dd71ff592c6e7eee1799",
+      "sha256": "07cd11aebadef833b5e06b19485eaf3c6794493820e355c40304c3b3d5582584",
       "family": "bauhaus",
       "language": "R",
       "stage": "theme",
@@ -2111,7 +2111,7 @@
     },
     {
       "image": "man/figures/plotengine-atlas/orchid-theme-r.png",
-      "sha256": "561a437eb22959e65bd5548fa978b2510a02612a13a31df86ee7b5ff8d69dc1d",
+      "sha256": "30f6f84b86cc7fec84c3cd5bd19f733e2abdb3a7658d9b85666032b29a5ed324",
       "family": "orchid",
       "language": "R",
       "stage": "theme",
@@ -2121,57 +2121,57 @@
     },
     {
       "image": "man/figures/plotengine-atlas/inheritance-minimal-python.png",
-      "sha256": "9243e903d83a292ca10619d8211589776599883d24814993adbbade4141e84d9",
+      "sha256": "173de4d9cf83c6625153ba92a980389de1ce39fce6b3363d0821d2f9d951f579",
       "family": "inheritance",
       "language": "python",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/lifecycle/inheritance.py",
-      "source_sha256": "eba9b1d126642164b79d60a22fb887a201f593f1f004b06d6e1a0217aac9a4be"
+      "source_sha256": "add797606acfc0d6710f59e63f8b31576919198b4b50faa70fa1d80acb580f72"
     },
     {
       "image": "man/figures/plotengine-atlas/inheritance-customized-python.png",
-      "sha256": "c6276c9c477443f37f12956d5ec906b70b39273d6493367be84305616cad4711",
+      "sha256": "7d2b735ac4a3c732b45013bed52a3f1829a8d4e51eb2a56cd5f15fc8ea1f5742",
       "family": "inheritance",
       "language": "python",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/lifecycle/inheritance.py",
-      "source_sha256": "eba9b1d126642164b79d60a22fb887a201f593f1f004b06d6e1a0217aac9a4be"
+      "source_sha256": "add797606acfc0d6710f59e63f8b31576919198b4b50faa70fa1d80acb580f72"
     },
     {
       "image": "man/figures/plotengine-atlas/inheritance-minimal-r.png",
-      "sha256": "4540b1d54d9aef7710f35a349d8f7c32c14f0788eb1c7ad87a85a9e3de3879f4",
+      "sha256": "bc8522c6e8b95054f29ac3a6bf7db9ca5b86834021f8b84b7136961fcfb4bfc4",
       "family": "inheritance",
       "language": "R",
       "stage": "minimal",
       "source": "inst/examples/plotengine/atlas/lifecycle/inheritance.R",
-      "source_sha256": "66e961e2c511ff886ae47f5bbfe12b80dfe4d6658d77f766dc898ddc62a3c157"
+      "source_sha256": "43576838a6b3cf87fe16ad6113d87ad1e9853a68cb6604cf4acfeb7040bc2062"
     },
     {
       "image": "man/figures/plotengine-atlas/inheritance-customized-r.png",
-      "sha256": "adc0eaeb46f1e861d62c34e1b89137468126403ab4abcbb876ab2fba487f63e5",
+      "sha256": "558164f6bfb987e7eca87ed5f0efa6e8c92c16b4b474f928ec9c9d0a541a5b44",
       "family": "inheritance",
       "language": "R",
       "stage": "customized",
       "source": "inst/examples/plotengine/atlas/lifecycle/inheritance.R",
-      "source_sha256": "66e961e2c511ff886ae47f5bbfe12b80dfe4d6658d77f766dc898ddc62a3c157"
-    },
-    {
-      "image": "man/figures/plotengine-atlas/world-R.gif",
-      "sha256": "7e62845a50fb3d724b1094e5c209fc7b1fc940086ace28412f07b6724d482580",
-      "family": "world",
-      "language": "R",
-      "stage": "supplied-state-cycle",
-      "source": "inst/examples/plotengine/atlas/lifecycle/world.R",
-      "source_sha256": "6089277aa40f1d54570cbb8e3964c4f09570c827cd36735206a662873fa65412"
+      "source_sha256": "43576838a6b3cf87fe16ad6113d87ad1e9853a68cb6604cf4acfeb7040bc2062"
     },
     {
       "image": "man/figures/plotengine-atlas/world-python.gif",
-      "sha256": "91524b87f3d24061d12161e24a3f07a220c274f3238e0dd2a67fcd8a731f6930",
+      "sha256": "ec56eba8dd51a62fc53fdd92c56edbdd3201334bcdc45662d3e7cc9f1d3ffcbd",
       "family": "world",
       "language": "python",
       "stage": "supplied-state-cycle",
       "source": "inst/examples/plotengine/atlas/lifecycle/world.py",
-      "source_sha256": "4f3de8f4a33701627be1c6712604ce7caaffda5726a2c7fed248b1582448200f"
+      "source_sha256": "b19042ba87d024afc7fe19d93b2ab059d56b9f409b5813cafcdf46ee2972c7c5"
+    },
+    {
+      "image": "man/figures/plotengine-atlas/world-R.gif",
+      "sha256": "786e701e5bfce98b509d601afc40ff18e2c0c2f5e56893f19d3bd0d00696b106",
+      "family": "world",
+      "language": "R",
+      "stage": "supplied-state-cycle",
+      "source": "inst/examples/plotengine/atlas/lifecycle/world.R",
+      "source_sha256": "7188d62641f97316a5934e2389971879a0bc4eb69e020e5986f1f83703dc4a22"
     }
   ],
   "runtime_bindings": {
@@ -3130,8 +3130,10 @@
       "lazy_load_bindings": 1961,
       "errors": 0
     },
-    "R_tested_commit": "f739b48246d4f5d77636d7e1bcff100ac21ff3a2",
-    "R_source_tree": "eef87ec4d67cd939496a9db3db000c16e5be981f"
+    "R_tested_commit": "62e6bc81085473b86aff52ca0ea2b58727484375",
+    "R_source_tree": "eef87ec4d67cd939496a9db3db000c16e5be981f",
+    "Python_suite_commit": "62e6bc81085473b86aff52ca0ea2b58727484375",
+    "Python_wheel_source": "113875e5ce66d3372307cf8e091f5dbd74c8f8fa"
   },
   "scope": "Installed example/archive execution and source-bound actual Chrome native resize captures; individual GL union arms and cross-platform certification are not claimed."
 }

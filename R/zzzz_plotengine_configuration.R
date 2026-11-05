@@ -95,6 +95,16 @@
 }
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
+ if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
+  kind<-values$type
+  node<-if(is.character(kind)&&length(kind)==1L).pe_authority()$series_types[[kind]] else NULL
+  if(is.null(node))stop('series type is not an installed native series',call.=FALSE)
+  native<-.pe_authority()$nodes[[node]]$keys
+  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
+  bad<-setdiff(provided,c(names(native),unlist(rec$targets)))
+  if(length(bad))stop('series type ',kind,' properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
+  rec$properties<-native
+ }
  for(k in names(values)) {
   v<-values[[k]];if(identical(v,.pe_missing))next
   if(k%in%unlist(rec$targets)) {
@@ -142,10 +152,7 @@
   out[k]<-list(v)
  }
  result<-structure(out,class=c('pe_configuration','list'),pe_constructor=name)
- if(name=='series'&&!is.null(out$type)) {
-  node<-.pe_authority()$series_types[[out$type]]
-  if(is.null(node)||length(setdiff(names(.pe_native(result)),names(.pe_authority()$nodes[[node]]$keys)))||!.pe_shape_matches(.pe_native(result),list(list(node=node))))stop('series type ',out$type,' contains properties or values not applicable to its native schema',call.=FALSE)
- }
+
  result
 }
 .pe_native <- function(value) {

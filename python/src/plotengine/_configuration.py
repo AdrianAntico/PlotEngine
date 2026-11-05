@@ -137,6 +137,12 @@ def _shape_matches(value,shapes,*,missing=False,depth=0):
 def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
+    if name=='series' and values.get('type',UNSET) not in (UNSET,None):
+        kind=values['type'];node=SCHEMA['series_types'].get(kind) if isinstance(kind,str) else None
+        if node is None:raise ValueError('series type is not an installed native series')
+        bad={k for k,v in values.items() if v is not UNSET}-set(SCHEMA['nodes'][node]['keys'])-set(rec['targets'])
+        if bad:raise ValueError('series type '+kind+' properties not applicable: '+','.join(sorted(bad)))
+        rec=dict(rec,properties=SCHEMA['nodes'][node]['keys'])
     for public_key,value in values.items():
         if value is UNSET:continue
         key=public_key[:-1] if public_key.endswith('_') and keyword.iskeyword(public_key[:-1]) else public_key
@@ -166,8 +172,4 @@ def _configuration(name,values):
                 if actual=='number' and not math.isfinite(value):raise ValueError(name+'.'+key+' must be finite')
                 if key=='opacity' and actual=='number' and not 0<=value<=1:raise ValueError(name+'.opacity must be in [0,1]')
         out[key]=_freeze(value)
-    if name=='series' and out.get('type') is not None:
-        kind=out['type'];node=SCHEMA['series_types'].get(kind)
-        actual={k:_native(v) for k,v in out.items() if k not in rec['targets']}
-        if node is None or set(actual)-set(SCHEMA['nodes'][node]['keys']) or not _shape_matches(actual,[{'node':node}]):raise ValueError('series type '+str(kind)+' contains properties or values not applicable to its native schema')
     return out

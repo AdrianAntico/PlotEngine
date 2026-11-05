@@ -2,7 +2,7 @@
 
 Thirty-two maintained themes, shown on identical supplied observations and the same native three-panel composition. Themes change presentation; values and geometry remain supplied.
 
-[Visual atlas](README.md) · [Theme inheritance source: Python](inst/examples/plotengine/atlas/lifecycle/inheritance.py) · [R](inst/examples/plotengine/atlas/lifecycle/inheritance.R)
+[Visual atlas](README.md) Â· [Theme inheritance source: Python](inst/examples/plotengine/atlas/lifecycle/inheritance.py) Â· [R](inst/examples/plotengine/atlas/lifecycle/inheritance.R)
 
 ## Inspect, derive, save and reuse
 
@@ -115,7 +115,7 @@ customized <- Update(
 | --- | --- |
 | ![studio, installed Python](man/figures/plotengine-atlas/studio-theme-python.png) | ![studio, installed R](man/figures/plotengine-atlas/studio-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/studio.py) · [R source](inst/examples/plotengine/atlas/themes/studio.R)
+[Python source](inst/examples/plotengine/atlas/themes/studio.py) Â· [R source](inst/examples/plotengine/atlas/themes/studio.R)
 
 ## nocturne
 
@@ -123,7 +123,7 @@ customized <- Update(
 | --- | --- |
 | ![nocturne, installed Python](man/figures/plotengine-atlas/nocturne-theme-python.png) | ![nocturne, installed R](man/figures/plotengine-atlas/nocturne-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/nocturne.py) · [R source](inst/examples/plotengine/atlas/themes/nocturne.R)
+[Python source](inst/examples/plotengine/atlas/themes/nocturne.py) Â· [R source](inst/examples/plotengine/atlas/themes/nocturne.R)
 
 ## editorial
 
@@ -131,7 +131,7 @@ customized <- Update(
 | --- | --- |
 | ![editorial, installed Python](man/figures/plotengine-atlas/editorial-theme-python.png) | ![editorial, installed R](man/figures/plotengine-atlas/editorial-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/editorial.py) · [R source](inst/examples/plotengine/atlas/themes/editorial.R)
+[Python source](inst/examples/plotengine/atlas/themes/editorial.py) Â· [R source](inst/examples/plotengine/atlas/themes/editorial.R)
 
 ## aurora
 
@@ -139,7 +139,7 @@ customized <- Update(
 | --- | --- |
 | ![aurora, installed Python](man/figures/plotengine-atlas/aurora-theme-python.png) | ![aurora, installed R](man/figures/plotengine-atlas/aurora-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/aurora.py) · [R source](inst/examples/plotengine/atlas/themes/aurora.R)
+[Python source](inst/examples/plotengine/atlas/themes/aurora.py) Â· [R source](inst/examples/plotengine/atlas/themes/aurora.R)
 
 ## copper
 
@@ -147,7 +147,7 @@ customized <- Update(
 | --- | --- |
 | ![copper, installed Python](man/figures/plotengine-atlas/copper-theme-python.png) | ![copper, installed R](man/figures/plotengine-atlas/copper-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/copper.py) · [R source](inst/examples/plotengine/atlas/themes/copper.R)
+[Python source](inst/examples/plotengine/atlas/themes/copper.py) Â· [R source](inst/examples/plotengine/atlas/themes/copper.R)
 
 ## ink
 
@@ -155,7 +155,7 @@ customized <- Update(
 | --- | --- |
 | ![ink, installed Python](man/figures/plotengine-atlas/ink-theme-python.png) | ![ink, installed R](man/figures/plotengine-atlas/ink-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/ink.py) · [R source](inst/examples/plotengine/atlas/themes/ink.R)
+[Python source](inst/examples/plotengine/atlas/themes/ink.py) Â· [R source](inst/examples/plotengine/atlas/themes/ink.R)
 
 ## laboratory
 
@@ -163,7 +163,7 @@ customized <- Update(
 | --- | --- |
 | ![laboratory, installed Python](man/figures/plotengine-atlas/laboratory-theme-python.png) | ![laboratory, installed R](man/figures/plotengine-atlas/laboratory-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/laboratory.py) · [R source](inst/examples/plotengine/atlas/themes/laboratory.R)
+[Python source](inst/examples/plotengine/atlas/themes/laboratory.py) Â· [R source](inst/examples/plotengine/atlas/themes/laboratory.R)
 
 ## fieldnotes
 
@@ -171,7 +171,7 @@ customized <- Update(
 | --- | --- |
 | ![fieldnotes, installed Python](man/figures/plotengine-atlas/fieldnotes-theme-python.png) | ![fieldnotes, installed R](man/figures/plotengine-atlas/fieldnotes-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/fieldnotes.py) · [R source](inst/examples/plotengine/atlas/themes/fieldnotes.R)
+[Python source](inst/examples/plotengine/atlas/themes/fieldnotes.py) Â· [R source](inst/examples/plotengine/atlas/themes/fieldnotes.R)
 
 ## blueprint
 
@@ -179,7 +179,7 @@ customized <- Update(
 | --- | --- |
 | ![blueprint, installed Python](man/figures/plotengine-atlas/blueprint-theme-python.png) | ![blueprint, installed R](man/figures/plotengine-atlas/blueprint-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/blueprint.py) · [R source](inst/examples/plotengine/atlas/themes/blueprint.R)
+[Python source](inst/examples/plotengine/atlas/themes/blueprint.py) Â· [R source](inst/examples/plotengine/atlas/themes/blueprint.R)
 
 ## observatory
 
@@ -187,7 +187,7 @@ customized <- Update(
 | --- | --- |
 | ![observatory, installed Python](man/figures/plotengine-atlas/observatory-theme-python.png) | ![observatory, installed R](man/figures/plotengine-atlas/observatory-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/observatory.py) · [R source](inst/examples/plotengine/atlas/themes/observatory.R)
+[Python source](inst/examples/plotengine/atlas/themes/observatory.py) Â· [R source](inst/examples/plotengine/atlas/themes/observatory.R)
 
 ## clinical
 
@@ -195,7 +195,7 @@ customized <- Update(
 | --- | --- |
 | ![clinical, installed Python](man/figures/plotengine-atlas/clinical-theme-python.png) | ![clinical, installed R](man/figures/plotengine-atlas/clinical-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/clinical.py) · [R source](inst/examples/plotengine/atlas/themes/clinical.R)
+[Python source](inst/examples/plotengine/atlas/themes/clinical.py) Â· [R source](inst/examples/plotengine/atlas/themes/clinical.R)
 
 ## journal
 
@@ -203,7 +203,7 @@ customized <- Update(
 | --- | --- |
 | ![journal, installed Python](man/figures/plotengine-atlas/journal-theme-python.png) | ![journal, installed R](man/figures/plotengine-atlas/journal-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/journal.py) · [R source](inst/examples/plotengine/atlas/themes/journal.R)
+[Python source](inst/examples/plotengine/atlas/themes/journal.py) Â· [R source](inst/examples/plotengine/atlas/themes/journal.R)
 
 ## gazette
 
@@ -211,7 +211,7 @@ customized <- Update(
 | --- | --- |
 | ![gazette, installed Python](man/figures/plotengine-atlas/gazette-theme-python.png) | ![gazette, installed R](man/figures/plotengine-atlas/gazette-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/gazette.py) · [R source](inst/examples/plotengine/atlas/themes/gazette.R)
+[Python source](inst/examples/plotengine/atlas/themes/gazette.py) Â· [R source](inst/examples/plotengine/atlas/themes/gazette.R)
 
 ## folio
 
@@ -219,7 +219,7 @@ customized <- Update(
 | --- | --- |
 | ![folio, installed Python](man/figures/plotengine-atlas/folio-theme-python.png) | ![folio, installed R](man/figures/plotengine-atlas/folio-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/folio.py) · [R source](inst/examples/plotengine/atlas/themes/folio.R)
+[Python source](inst/examples/plotengine/atlas/themes/folio.py) Â· [R source](inst/examples/plotengine/atlas/themes/folio.R)
 
 ## atlas
 
@@ -227,7 +227,7 @@ customized <- Update(
 | --- | --- |
 | ![atlas, installed Python](man/figures/plotengine-atlas/atlas-theme-python.png) | ![atlas, installed R](man/figures/plotengine-atlas/atlas-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/atlas.py) · [R source](inst/examples/plotengine/atlas/themes/atlas.R)
+[Python source](inst/examples/plotengine/atlas/themes/atlas.py) Â· [R source](inst/examples/plotengine/atlas/themes/atlas.R)
 
 ## letterpress
 
@@ -235,7 +235,7 @@ customized <- Update(
 | --- | --- |
 | ![letterpress, installed Python](man/figures/plotengine-atlas/letterpress-theme-python.png) | ![letterpress, installed R](man/figures/plotengine-atlas/letterpress-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/letterpress.py) · [R source](inst/examples/plotengine/atlas/themes/letterpress.R)
+[Python source](inst/examples/plotengine/atlas/themes/letterpress.py) Â· [R source](inst/examples/plotengine/atlas/themes/letterpress.R)
 
 ## contrast-light
 
@@ -243,7 +243,7 @@ customized <- Update(
 | --- | --- |
 | ![contrast-light, installed Python](man/figures/plotengine-atlas/contrast-light-theme-python.png) | ![contrast-light, installed R](man/figures/plotengine-atlas/contrast-light-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/contrast-light.py) · [R source](inst/examples/plotengine/atlas/themes/contrast-light.R)
+[Python source](inst/examples/plotengine/atlas/themes/contrast-light.py) Â· [R source](inst/examples/plotengine/atlas/themes/contrast-light.R)
 
 ## contrast-dark
 
@@ -251,7 +251,7 @@ customized <- Update(
 | --- | --- |
 | ![contrast-dark, installed Python](man/figures/plotengine-atlas/contrast-dark-theme-python.png) | ![contrast-dark, installed R](man/figures/plotengine-atlas/contrast-dark-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/contrast-dark.py) · [R source](inst/examples/plotengine/atlas/themes/contrast-dark.R)
+[Python source](inst/examples/plotengine/atlas/themes/contrast-dark.py) Â· [R source](inst/examples/plotengine/atlas/themes/contrast-dark.R)
 
 ## signal
 
@@ -259,7 +259,7 @@ customized <- Update(
 | --- | --- |
 | ![signal, installed Python](man/figures/plotengine-atlas/signal-theme-python.png) | ![signal, installed R](man/figures/plotengine-atlas/signal-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/signal.py) · [R source](inst/examples/plotengine/atlas/themes/signal.R)
+[Python source](inst/examples/plotengine/atlas/themes/signal.py) Â· [R source](inst/examples/plotengine/atlas/themes/signal.R)
 
 ## vellum
 
@@ -267,7 +267,7 @@ customized <- Update(
 | --- | --- |
 | ![vellum, installed Python](man/figures/plotengine-atlas/vellum-theme-python.png) | ![vellum, installed R](man/figures/plotengine-atlas/vellum-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/vellum.py) · [R source](inst/examples/plotengine/atlas/themes/vellum.R)
+[Python source](inst/examples/plotengine/atlas/themes/vellum.py) Â· [R source](inst/examples/plotengine/atlas/themes/vellum.R)
 
 ## swiss
 
@@ -275,7 +275,7 @@ customized <- Update(
 | --- | --- |
 | ![swiss, installed Python](man/figures/plotengine-atlas/swiss-theme-python.png) | ![swiss, installed R](man/figures/plotengine-atlas/swiss-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/swiss.py) · [R source](inst/examples/plotengine/atlas/themes/swiss.R)
+[Python source](inst/examples/plotengine/atlas/themes/swiss.py) Â· [R source](inst/examples/plotengine/atlas/themes/swiss.R)
 
 ## graphite
 
@@ -283,7 +283,7 @@ customized <- Update(
 | --- | --- |
 | ![graphite, installed Python](man/figures/plotengine-atlas/graphite-theme-python.png) | ![graphite, installed R](man/figures/plotengine-atlas/graphite-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/graphite.py) · [R source](inst/examples/plotengine/atlas/themes/graphite.R)
+[Python source](inst/examples/plotengine/atlas/themes/graphite.py) Â· [R source](inst/examples/plotengine/atlas/themes/graphite.R)
 
 ## silence
 
@@ -291,7 +291,7 @@ customized <- Update(
 | --- | --- |
 | ![silence, installed Python](man/figures/plotengine-atlas/silence-theme-python.png) | ![silence, installed R](man/figures/plotengine-atlas/silence-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/silence.py) · [R source](inst/examples/plotengine/atlas/themes/silence.R)
+[Python source](inst/examples/plotengine/atlas/themes/silence.py) Â· [R source](inst/examples/plotengine/atlas/themes/silence.R)
 
 ## porcelain
 
@@ -299,7 +299,7 @@ customized <- Update(
 | --- | --- |
 | ![porcelain, installed Python](man/figures/plotengine-atlas/porcelain-theme-python.png) | ![porcelain, installed R](man/figures/plotengine-atlas/porcelain-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/porcelain.py) · [R source](inst/examples/plotengine/atlas/themes/porcelain.R)
+[Python source](inst/examples/plotengine/atlas/themes/porcelain.py) Â· [R source](inst/examples/plotengine/atlas/themes/porcelain.R)
 
 ## linen
 
@@ -307,7 +307,7 @@ customized <- Update(
 | --- | --- |
 | ![linen, installed Python](man/figures/plotengine-atlas/linen-theme-python.png) | ![linen, installed R](man/figures/plotengine-atlas/linen-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/linen.py) · [R source](inst/examples/plotengine/atlas/themes/linen.R)
+[Python source](inst/examples/plotengine/atlas/themes/linen.py) Â· [R source](inst/examples/plotengine/atlas/themes/linen.R)
 
 ## arctic
 
@@ -315,7 +315,7 @@ customized <- Update(
 | --- | --- |
 | ![arctic, installed Python](man/figures/plotengine-atlas/arctic-theme-python.png) | ![arctic, installed R](man/figures/plotengine-atlas/arctic-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/arctic.py) · [R source](inst/examples/plotengine/atlas/themes/arctic.R)
+[Python source](inst/examples/plotengine/atlas/themes/arctic.py) Â· [R source](inst/examples/plotengine/atlas/themes/arctic.R)
 
 ## slate
 
@@ -323,7 +323,7 @@ customized <- Update(
 | --- | --- |
 | ![slate, installed Python](man/figures/plotengine-atlas/slate-theme-python.png) | ![slate, installed R](man/figures/plotengine-atlas/slate-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/slate.py) · [R source](inst/examples/plotengine/atlas/themes/slate.R)
+[Python source](inst/examples/plotengine/atlas/themes/slate.py) Â· [R source](inst/examples/plotengine/atlas/themes/slate.R)
 
 ## velvet
 
@@ -331,7 +331,7 @@ customized <- Update(
 | --- | --- |
 | ![velvet, installed Python](man/figures/plotengine-atlas/velvet-theme-python.png) | ![velvet, installed R](man/figures/plotengine-atlas/velvet-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/velvet.py) · [R source](inst/examples/plotengine/atlas/themes/velvet.R)
+[Python source](inst/examples/plotengine/atlas/themes/velvet.py) Â· [R source](inst/examples/plotengine/atlas/themes/velvet.R)
 
 ## ember
 
@@ -339,7 +339,7 @@ customized <- Update(
 | --- | --- |
 | ![ember, installed Python](man/figures/plotengine-atlas/ember-theme-python.png) | ![ember, installed R](man/figures/plotengine-atlas/ember-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/ember.py) · [R source](inst/examples/plotengine/atlas/themes/ember.R)
+[Python source](inst/examples/plotengine/atlas/themes/ember.py) Â· [R source](inst/examples/plotengine/atlas/themes/ember.R)
 
 ## circuit
 
@@ -347,7 +347,7 @@ customized <- Update(
 | --- | --- |
 | ![circuit, installed Python](man/figures/plotengine-atlas/circuit-theme-python.png) | ![circuit, installed R](man/figures/plotengine-atlas/circuit-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/circuit.py) · [R source](inst/examples/plotengine/atlas/themes/circuit.R)
+[Python source](inst/examples/plotengine/atlas/themes/circuit.py) Â· [R source](inst/examples/plotengine/atlas/themes/circuit.R)
 
 ## bauhaus
 
@@ -355,7 +355,7 @@ customized <- Update(
 | --- | --- |
 | ![bauhaus, installed Python](man/figures/plotengine-atlas/bauhaus-theme-python.png) | ![bauhaus, installed R](man/figures/plotengine-atlas/bauhaus-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/bauhaus.py) · [R source](inst/examples/plotengine/atlas/themes/bauhaus.R)
+[Python source](inst/examples/plotengine/atlas/themes/bauhaus.py) Â· [R source](inst/examples/plotengine/atlas/themes/bauhaus.R)
 
 ## orchid
 
@@ -363,4 +363,4 @@ customized <- Update(
 | --- | --- |
 | ![orchid, installed Python](man/figures/plotengine-atlas/orchid-theme-python.png) | ![orchid, installed R](man/figures/plotengine-atlas/orchid-theme-r.png) |
 
-[Python source](inst/examples/plotengine/atlas/themes/orchid.py) · [R source](inst/examples/plotengine/atlas/themes/orchid.R)
+[Python source](inst/examples/plotengine/atlas/themes/orchid.py) Â· [R source](inst/examples/plotengine/atlas/themes/orchid.R)
