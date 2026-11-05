@@ -1,5 +1,5 @@
 """Exact target vectors over the pinned native schema; never observation vectors."""
-import inspect,struct
+import inspect,struct,typing
 import polars as pl
 import pytest
 import plotengine as pe
@@ -79,6 +79,7 @@ def test_stable_style_binding_survives_reordered_replacement(tmp_path):
 
 
 def test_explicit_discoverable_signatures_and_array_refusals():
+    assert typing.get_type_hints(pe.perTarget.__init__)['return'] is type(None)
     assert 'target' in inspect.signature(pe.series).parameters
     assert 'Sequence[str]' in str(inspect.signature(pe.series).parameters['target'])
     assert 'width' in inspect.signature(pe.lineStyle).parameters

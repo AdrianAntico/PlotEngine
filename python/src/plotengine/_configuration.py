@@ -12,6 +12,7 @@ UNSET=_Unset()
 from .design import _option_schema
 SCHEMA=_option_schema()
 PUBLIC=SCHEMA['public_api']['constructors']
+from .core import JS  # Resolve public NativeValue annotations, including perTarget.
 class Configuration:
     __slots__=('_name','_values')
     def _initialize(self,name,values):
@@ -38,7 +39,7 @@ class perTarget:
     retain their ECharts meaning. Use only within series(target=[...]).
     """
     __slots__=('values',)
-    def __init__(self, values: Sequence[NativeValue] | Mapping[str, NativeValue]):
+    def __init__(self, values: Sequence[NativeValue] | Mapping[str, NativeValue]) -> None:
         if not isinstance(values,(list,tuple,Mapping)) or not values:
             raise ValueError('perTarget requires nonempty positional or named values')
         if isinstance(values,Mapping) and any(not isinstance(k,str) or not k for k in values):
@@ -49,6 +50,7 @@ class perTarget:
 
 def _assignment(value,spec,key):
     if isinstance(value,perTarget):return value
+    if not isinstance(value,(list,tuple,Mapping)):return None
     if key in ('data','source','value','coord','dimensions','encode'):return None
     shapes=spec.get('accepted_shapes',[])
     scalar=[s for s in shapes if s.get('kind') in ('number','integer','string','boolean','date','function','host_object') or 'literal' in s]

@@ -7,6 +7,7 @@ perTarget <- function(values) {
 }
 .pe_target_assignment <- function(value,spec,key) {
  if(inherits(value,'pe_per_target'))return(value)
+ if(is.atomic(value)&&length(value)==1L&&is.null(names(value)))return(NULL)
  if(key%in%c('data','source','value','coord','dimensions','encode')||inherits(value,c('pe_configuration','JS_EVAL')))return(NULL)
  shapes<-spec$accepted_shapes
  scalar<-Filter(function(s)identical(s$kind,'number')||identical(s$kind,'integer')||identical(s$kind,'string')||identical(s$kind,'boolean')||identical(s$kind,'date')||identical(s$kind,'function')||identical(s$kind,'host_object')||'literal'%in%names(s),shapes)
