@@ -1273,3 +1273,45 @@
  option$series<-if(isTRUE(single)&&length(parts)==1L) parts[[1L]] else parts
  option
 }
+
+# Forest's generated native media must restore the whole title, not just its
+# plot/inspector geometry. Queryless defaults are the existing ECharts authority.
+.vi_forest_title_media <- function(option,authored=list()) {
+ ss<-.vi_config_components(option$series)
+ if(!any(vapply(ss,function(s)identical(s$id,"supplied-effect-estimates"),logical(1)))||
+    !is.list(option$title)||is.null(names(option$title))||!is.null(authored$media))return(option)
+ root<-option$title
+ face<-root$textStyle;if(!is.list(face))face<-list()
+ if(is.null(face$width))face["width"]<-list(NULL)
+ root$textStyle<-face
+ defaults<-which(vapply(option$media,function(m)is.null(m$query)||!length(m$query),logical(1)))
+ for(i in seq_along(option$media)) {
+  m<-option$media[[i]]
+  if(i%in%defaults) {m$option$title<-root;option$media[[i]]<-m;next}
+  width<-m$query$maxWidth
+  if(!is.numeric(width)||length(width)!=1L||width>980)next
+  narrow<-width<=420;style<-face
+  font<-if(is.numeric(face$fontSize))face$fontSize else 20
+  if(is.null(authored$title$textStyle$fontSize))font<-min(font,if(narrow)20 else 24)
+  style$fontSize<-font
+  style$lineHeight<-if(!is.null(authored$title$textStyle$lineHeight))authored$title$textStyle$lineHeight else font*1.2
+  measure<-if(narrow)268 else min(width-80,620)
+  requested_width<-if(!is.null(authored$title$textStyle$width))authored$title$textStyle$width else authored$title$width
+  style$width<-if(!is.null(requested_width))requested_width else measure
+  style$overflow<-if(!is.null(authored$title$textStyle$overflow))authored$title$textStyle$overflow else "break"
+  caption<-root$subtextStyle;if(!is.list(caption))caption<-list()
+  caption$fontSize<-if(!is.null(authored$title$subtextStyle$fontSize))authored$title$subtextStyle$fontSize else if(narrow)12 else 14
+  caption$lineHeight<-if(!is.null(authored$title$subtextStyle$lineHeight))authored$title$subtextStyle$lineHeight else caption$fontSize*1.3
+  caption$width<-if(!is.null(authored$title$subtextStyle$width))authored$title$subtextStyle$width else measure
+  m$option$title<-.vi_object_merge(m$option$title,list(textStyle=style,subtextStyle=caption))
+  # Reserve generated header space; explicit native grid constraints still win.
+  if(is.null(authored$grid$top)&&is.numeric(style$width)&&is.character(root$text)&&length(root$text)==1L) {
+   title_lines<-sum(pmax(1,ceiling(nchar(strsplit(root$text,"\n",fixed=TRUE)[[1L]])*font*.58/style$width)))
+   caption_lines<-if(is.character(root$subtext)&&length(root$subtext)==1L)sum(pmax(1,ceiling(nchar(strsplit(root$subtext,"\n",fixed=TRUE)[[1L]])*caption$fontSize*.55/measure))) else 0
+   reserve<-22+title_lines*style$lineHeight+8+caption_lines*caption$lineHeight+24
+   m$option$grid$top<-max(if(is.numeric(m$option$grid$top))m$option$grid$top else 108,reserve)
+  }
+  option$media[[i]]<-m
+ }
+ option
+}

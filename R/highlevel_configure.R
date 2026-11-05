@@ -454,27 +454,12 @@
 }
 # Position-dependent fingerprint of the inputs that determine a derived option.
 # The derived option itself is not an input. design_recipe is a refresh handle.
+# A cache revision must remain sensitive to repeated changes in separate fields.
+# XOR folding cancels equal edits in duplicated native intent and can return a
+# stale option. digest is the existing package dependency used for source hashes;
+# its native SHA-256 also avoids interpreted per-word allocation on every read.
 .vi_cfg_fingerprint <- function(x) {
-  raw <- serialize(x, NULL, version = 2)
-  n <- length(raw)
-  if (!n) return("0")
-  pad <- (4L - (n %% 4L)) %% 4L
-  if (pad) raw <- c(raw, raw(pad))
-  ints <- readBin(raw, what = "integer", n = length(raw) %/% 4L, endian = "little")
-  # Four independent 32-bit lanes. A false cache hit has to collide on every lane.
-  # Salts stay inside R's signed integers so the fold never becomes NA.
-  fold <- function(lane) {
-    while (length(lane) > 1L) {
-      if (length(lane) %% 2L) lane <- c(lane, 0L)
-      half <- length(lane) %/% 2L
-      lane <- bitwXor(lane[seq_len(half)], lane[seq.int(half + 1L, length(lane))])
-    }
-    format(lane[[1L]], scientific = FALSE, trim = TRUE)
-  }
-  seqs <- seq_along(ints)
-  salts <- c(1L, -1640531527L, 1013904223L, -2048144777L)
-  lanes <- vapply(salts, function(salt) fold(bitwXor(ints, bitwXor(seqs, salt))), character(1))
-  paste0(n, ":", paste(lanes, collapse = "."))
+  digest::digest(x, algo="sha256", serialize=TRUE, serializeVersion=2)
 }
 
 .vi_option_stamp <- function(x) {

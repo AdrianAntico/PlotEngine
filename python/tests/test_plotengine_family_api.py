@@ -144,3 +144,12 @@ def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_p
     assert pe.Open(path).data().equals(d)
     with pytest.raises(ValueError,match='native component'):
         pe.Update(c,replaceMerge='media')
+
+
+def test_scientific_viewport_defaults_preserve_caller_height():
+    import inspect
+    for family in ['Forest', 'Surface3D', 'Points3D', 'Path3D', 'Bar3D', 'Vectors3D']:
+        assert inspect.signature(getattr(pe, family)).parameters['height'].default == 640
+    data = pl.DataFrame({'term':['A'], 'estimate':[1.], 'lower':[.5], 'upper':[1.5]})
+    chart = pe.Forest(data, label='term', estimate='estimate', lower='lower', upper='upper', height=520)
+    assert chart.height == 520

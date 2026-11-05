@@ -35,6 +35,17 @@
  patch
 }
 .pe_typed_merge <- function(base,patch,replace_merge=character(),intent=FALSE) {
+ # A scalar title edit cannot change component shape, scientific mappings or
+ # callback authority. Do not resolve an entire admitted option to replace one
+ # literal. Multiple/identified titles and all other native shapes use the full
+ # component resolver below.
+ if(!length(replace_merge)&&identical(names(patch),"title")&&
+    is.list(patch$title)&&identical(names(patch$title),"text")&&
+    is.list(base$title)&&!is.null(names(base$title))&&
+    (is.null(patch$title$text)||(is.character(patch$title$text)&&length(patch$title$text)==1L&&!is.na(patch$title$text)&&!inherits(patch$title$text,"JS_EVAL")))) {
+  base$title["text"]<-list(patch$title$text)
+  return(base)
+ }
  markers<-names(Filter(function(v)inherits(v,'vi_replace'),base))
  for(k in markers)base[k]<-list(.vi_basis_materialize(base[[k]]))
  expanded<-.pe_replacement_intent(base,patch,replace_merge)
@@ -114,7 +125,7 @@
  if(inherits(chart,'vi_chart')) {
   chart$presentation_native<-.pe_typed_merge(chart$presentation_native,patch,replace_merge,intent=TRUE)
   if('grid'%in%names(patch))option<-.pe_forest_native_media(option,chart$presentation_native)
-  chart$option<-option
+  chart$option<-.vi_forest_title_media(option,chart$presentation_native)
   return(chart)
  }
  chart$specification$configuration$native<-.pe_typed_merge(chart$specification$configuration$native,patch,intent=TRUE)
@@ -128,7 +139,7 @@
  # immediately, as they do after archive reopening. Cached generated placement
  # is not a second persistence authority.
  schema<-.pe_authority()$nodes$EChartsOption$keys
- roots<-setdiff(names(Filter(function(sp)isTRUE(sp$component_array),schema)),c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D'))
+ roots<-setdiff(names(Filter(function(sp)isTRUE(sp$component_array),schema)),c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','media','options'))
  multiple<-any(vapply(roots,function(key)length(.vi_config_components(chart$specification$configuration$native[[key]]))>1L,logical(1)))
  changed_shape<-any(vapply(intersect(names(patch),roots),function(key)length(.vi_config_components(before[[key]]))!=length(.vi_config_components(option[[key]])),logical(1)))
  # Typed native layout intent uses the same retained design refresh as the
@@ -235,6 +246,41 @@
  }
  root
 }
+.pe_construction_key <- function(family,values) {
+ # Reuse the existing bounded presentation cache, not an observation cache.
+ # The exact typed arguments remain in the key; only rows and title text vary.
+ if(isTRUE(.vi_cfg_env$force_resolve)||!is.data.frame(values$data)||
+    inherits(values$data,"vi_prepared_data")||!is.null(values$group)||
+    !is.null(values$display)||length(values$layers)||!is.null(values$keys))return(NULL)
+ intent<-values[setdiff(names(values),"data")]
+ if(!is.null(intent$TitleStyle)) {
+  if(!inherits(intent$TitleStyle,"pe_configuration"))return(NULL)
+  intent$TitleStyle<-unclass(intent$TitleStyle)
+  intent$TitleStyle$text<-NULL
+ }
+ list(plotengine_construction=family,intent=intent)
+}
+.pe_construction_recall <- function(key,values) {
+ if(is.null(key))return(NULL)
+ prior<-.vi_design_cache_get(key)
+ if(is.null(prior)||!is.null(prior$specification$theme_value))return(NULL)
+ before<-.vi_update_presentation_key(prior)
+ if(is.null(before))return(NULL)
+ candidate<-prior
+ candidate$prepared<-.vi_chart_input(values$data,prior$specification$x,prior$specification$y)
+ after<-.vi_update_presentation_key(candidate)
+ if(is.null(after)||!identical(before,after))return(NULL)
+ option<-vi_plot_option(prior)
+ series<-.vi_config_components(option$series)
+ if(!is.null(option$dataset)||!length(series)||
+    !all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))return(NULL)
+ candidate<-.vi_resolution_store(candidate,option=option)
+ if(inherits(values$TitleStyle,"pe_configuration")&&"text"%in%names(values$TitleStyle)) {
+  patch<-.pe_native(values$TitleStyle)["text"]
+  candidate<-.pe_retained_patch(candidate,list(title=patch),constructing=TRUE)
+ }
+ .vi_design_cache_put(key,candidate)
+}
 .pe_construct <- function(family,values) {
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
  data<-values$data;x<-values$x;y<-values$y
@@ -244,6 +290,9 @@
  if(length(axes)!=length(y)||anyNA(axes)||any(axes<0)||any(axes!=as.integer(axes)))stop('y_axis needs native zero-based integer indexes',call.=FALSE)
  layers<-values$layers;if(is.null(layers))layers<-list()
  if(!is.list(layers)||!all(vapply(layers,inherits,logical(1),'pe_layer')))stop('layers require typed layer constructors',call.=FALSE)
+ recall_key<-.pe_construction_key(family,values)
+ recalled<-.pe_construction_recall(recall_key,values)
+ if(!is.null(recalled))return(.vi_public_chart(recalled))
  encoded<-lapply(layers,function(l){type<-switch(l$family,LineLayer='line',BarLayer='bar',AreaLayer='area',ScatterLayer='scatter',EffectScatterLayer='effectScatter',CandlestickLayer='candlestick',BoxplotLayer='boxplot');opt<-l$option;if(!is.null(l$id))opt$id<-l$id;vi_series(l$y[[1L]],type=type,axis=l$axis,name=if(is.null(l$name)&&length(l$y)>1L)paste(l$y,collapse=' / ') else l$name,options=opt,native_y=if(length(l$y)>1L)l$y else NULL)})
  fn<-switch(family,Lines=vi_line,Bars=vi_bar,Areas=vi_area,Points=vi_scatter)
  args<-list(data=data,x=x,y=y,y_axis=as.integer(axes),layers=encoded)
@@ -281,6 +330,7 @@
  patch<-.pe_patch(PlotOption(chart),values,.pe_authority()$public_api$charts[[family]]$components)
  if(length(patch))chart<-.pe_retained_patch(chart,patch,constructing=TRUE)
  chart$display$width<-values$width;chart$display$height<-values$height
+ if(!is.null(recall_key))chart<-.vi_design_cache_put(recall_key,chart)
  .vi_public_chart(chart)
 }
 .pe_update <- function(chart,values) {
@@ -352,7 +402,7 @@
   edited<-transform(chart$chart)
   # Derived responsive presentation belongs to the same style patch, without
   # resending supplied observations or replacing the retained native instance.
-  if('grid'%in%names(patch)&&!'media'%in%names(patch)&&!identical(PlotOption(chart$chart)$media,PlotOption(edited)$media))patch$media<-PlotOption(edited)$media
+  if(any(c('grid','title')%in%names(patch))&&!'media'%in%names(patch)&&!identical(PlotOption(chart$chart)$media,PlotOption(edited)$media))patch$media<-PlotOption(edited)$media
   if('theme'%in%names(values)&&!identical(values$theme,.pe_missing))patch<-.pe_theme_presentation(PlotOption(chart$chart),PlotOption(edited))
   metadata<-if(inherits(edited,'vi_visualization'))edited$prepared$metadata else edited$metadata
   plan<-.pe_component_replacement(patch,values$replaceMerge)

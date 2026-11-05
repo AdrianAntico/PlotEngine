@@ -103,6 +103,7 @@ def component_annotation(name):
 
 for family,rec in surfaces.items():
  layer=family.endswith('Layer');components=rec['components'];props=rec['properties']
+ default_height='640' if family in ('Forest','Surface3D','Points3D','Path3D','Bar3D','Vectors3D') else '460'
  all_components.update(components);all_props.update(props)
  base=['y','axis','id','name'] if layer else ['data']+list(rec['roles'])+['group','display','keys','selection_group','theme','width','height'] if 'roles' in rec else ['data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height']
  params=[];rp=[]
@@ -114,12 +115,12 @@ for family,rec in surfaces.items():
   elif k=='layers':ann='Sequence[object]';default='()'
   elif k=='theme':ann='str | object';default="'nocturne'"
   elif k=='width':ann='str | int';default="'100%'"
-  elif k=='height':ann='str | int';default='460'
+  elif k=='height':ann='str | int';default=default_height
   if k in rec.get('roles',{}):
    value=rec['roles'][k];default=repr(value);ann='object' if k in ('relationships','groups','annotations','transitions','holding','populations','outliers','metadata') else 'int' if k=='columns' else 'Sequence[float] | None' if k=='domain' else 'bool' if isinstance(value,bool) else 'str | Sequence[str] | float | None'
   if family=='Scene' and k=='layout':ann="Literal['supplied', 'layered', 'none', 'force', 'circular'] | None"
   params.append(k+': '+ann+' = '+default)
-  rd='NULL' if default=='None' else '0L' if default=='0' else 'list()' if k=='layers' else json.dumps('nocturne') if k=='theme' else json.dumps('100%') if k=='width' else '460' if k=='height' else '.pe_missing';rd=('TRUE' if value is True else 'FALSE' if value is False else 'NULL' if value is None else json.dumps(value)) if k in rec.get('roles',{}) else rd;rp.append('`'+k+'`='+rd)
+  rd='NULL' if default=='None' else '0L' if default=='0' else 'list()' if k=='layers' else json.dumps('nocturne') if k=='theme' else json.dumps('100%') if k=='width' else default_height if k=='height' else '.pe_missing';rd=('TRUE' if value is True else 'FALSE' if value is False else 'NULL' if value is None else json.dumps(value)) if k in rec.get('roles',{}) else rd;rp.append('`'+k+'`='+rd)
  if not layer:components=dict(components,AxisStyle='axis',SeriesStyle='series')
  for k in components:
   if k not in base:params.append(k+': '+component_annotation(k)+' = UNSET');rp.append('`'+k+'`=.pe_missing')

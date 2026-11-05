@@ -602,6 +602,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
+  chart$option<-.vi_forest_title_media(chart$option,.vi_object_merge(if(is.null(prior))list() else prior,native))
   chart$option<-.vi_parallel_media_overrides(chart$option,.vi_object_merge(if(is.null(prior))list() else prior,native))
   if(!is.null(chart$option$grid3D)) chart$option<-.vi_spatial_reading(chart$option, design, explicit)
   if((!is.null(chart$option$grid3D)||!is.null(chart$option$calendar))&&exists("entry",inherits=FALSE)&&entry$kind=="theme") {
