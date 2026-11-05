@@ -2,7 +2,7 @@
 
 PlotEngine compiles supplied Polars data into interactive ECharts and ECharts-GL visualizations. No R service, Shiny session or R package is required by the Python runtime.
 
-This is the replacement API development branch. Use the [main README](../README.md) for installed visual examples and the [API reference](../API.md) for explicit configuration signatures and language differences. Historical API names are not part of the replacement public surface.
+This is the replacement public API. Use the [main README](../README.md) for installed visual examples and the [API reference](../API.md) for explicit configuration signatures and language differences. Historical API names are not part of the replacement public surface.
 
 ## Install and create
 
@@ -30,9 +30,9 @@ chart = pe.Lines(
 )
 chart = pe.Update(
     chart,
-    SeriesStyle=pe.SeriesStyle(
-        series="Forecast",
-        LineStyle=pe.LineStyle(width=4),
+    series=pe.series(
+        target="Forecast",
+        lineStyle=pe.lineStyle(width=4),
     ),
 )
 pe.Save(chart, "revenue.json")
@@ -46,6 +46,6 @@ The observations above are illustrative supplied values, not an estimated foreca
 
 Use `Display([chart, other], columns=2)` for an automatic grid. Named charts support asymmetric and nested placement. `Update(..., view=...)` targets a panel without replacing unaffected charts. `World` binds supplied scientific states; it does not estimate or interpolate new results. `Live` connects the existing retained chart to the native browser lifecycle; `wait_painted` observes genuine native completion.
 
-Use `inspect.signature(pe.Lines)`, `help(pe.TitleStyle)` and the typed nested constructors for discoverable customization. For heading width/overflow use `TitleTextStyle` inside `TitleStyle`; generic `TextStyle` has a different native contract. [Theme examples](../THEMES.md) demonstrate inspection, inheritance, portable save and reuse.
+Use `inspect.signature(pe.Lines)`, `help(pe.title)` and the typed nested constructors for discoverable customization. Copy a typed parameter name and call that same name, recursively: `grid3D=pe.grid3D(viewControl=pe.viewControl(alpha=32, beta=35, distance=260))`. For heading width/overflow use `title=pe.title(textStyle=pe.textStyle(width=180, overflow="truncate"))`; its native title context validates applicability. [Theme examples](../THEMES.md) demonstrate inspection, inheritance, portable save and reuse.
 
-Optional integrations can be installed with `plotengine[pandas]` or `plotengine[notebook]`. The core tabular runtime is Polars. Safe data-only export and interactive callback-bearing options have different contracts; saved files never grant JavaScript execution permission.
+From the repository, optional integrations can be installed with `python -m pip install "./python[pandas]"` or `python -m pip install "./python[notebook]"`. The core tabular runtime is Polars. Safe data-only export and interactive callback-bearing options have different contracts; saved files never grant JavaScript execution permission.

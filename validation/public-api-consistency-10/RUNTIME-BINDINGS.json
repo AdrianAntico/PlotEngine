@@ -1,0 +1,441 @@
+{
+  "implementation_commit": "b00e512fd15ac91d8bb4aef8a99cbc429d132b32",
+  "implementation_tree": "a1c8618f03fd85b15ddfdfd411995c1cf9ac60d4",
+  "Python": {
+    "files": [
+      {
+        "path": "python/src/plotengine/__init__.py",
+        "source_sha256": "1dc5e83e107e4797007625e02cb9f74602cc0cbb6273cc20e956be82659b5190",
+        "wheel_sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe",
+        "installed_sha256": "76dcc015c73dcfae1338eb9a8e659b109112e5a31be5c542299a9976d43974fe",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/_api_runtime.py",
+        "source_sha256": "7da852e306a6dc3a42bf90f303cfb9cc63fa83f14e3ac7f4b917edbc59015155",
+        "wheel_sha256": "44cc41f60e4d4c2e4570ede2349dbba79c59d3b31f91460ddd6a3c096bed3a40",
+        "installed_sha256": "44cc41f60e4d4c2e4570ede2349dbba79c59d3b31f91460ddd6a3c096bed3a40",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/_configuration.py",
+        "source_sha256": "b10a745423c5563ad3442d06059051882bcdd7ed7582e78bce92a6806ca4680b",
+        "wheel_sha256": "5036454e3c45f1b012cbdc48076481b7c778b09a75c97202be53350ece3db807",
+        "installed_sha256": "5036454e3c45f1b012cbdc48076481b7c778b09a75c97202be53350ece3db807",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/_data.py",
+        "source_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76",
+        "wheel_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76",
+        "installed_sha256": "f428ea03659d45125a9c3c788f59ebb16bb205ed6362bdca974b92a8a7beac76",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/_layout.py",
+        "source_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096",
+        "wheel_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096",
+        "installed_sha256": "a8b704285b2eaf86524ce443169ef85cb005e4ee20a497efd5a5f78068462096",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/_scene.py",
+        "source_sha256": "cdeeafe23d0cb9818b2f67aca49632ed3f271087532fdf5d7076c6e90b74f441",
+        "wheel_sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f",
+        "installed_sha256": "8bf22433071b2809fbd7dbdee7f7dcb3c74d4a8e4ed92098071074ae03bdce2f",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/advanced.py",
+        "source_sha256": "c6ddf1b673f8681dab18db750ab973db5950f59aaece84a840cb2900104eebc9",
+        "wheel_sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269",
+        "installed_sha256": "24b5f3fd23a32edbc998fe150a8377b0e038065ff469c6d37b73e2b0b138a269",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/api.py",
+        "source_sha256": "e61c11e8fbf90d9159289032bb90df87b71407d391f9ca52fcae650c5bd36a53",
+        "wheel_sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc",
+        "installed_sha256": "a7cdb5c883f4b509efffc65e613261754756246a114afc6745e7a5bc2e5f4bfc",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/assets/CONTRACT.md",
+        "source_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8",
+        "wheel_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8",
+        "installed_sha256": "fdb6bf8400b47ea2a40724c28140d08e1ff0de2494b4ca50aac89002765143c8",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/LICENSE",
+        "source_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+        "wheel_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+        "installed_sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/LICENSE.echarts",
+        "source_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "wheel_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "installed_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/LICENSE.echarts-gl",
+        "source_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+        "wheel_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+        "installed_sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/NOTICE.echarts",
+        "source_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+        "wheel_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+        "installed_sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/capabilities.json",
+        "source_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+        "wheel_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+        "installed_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/curated-designs.json",
+        "source_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6",
+        "wheel_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6",
+        "installed_sha256": "bc6244635defa88eea3d2211d92e3f1ed13251b6f1ffef61999c389b2d8a45a6",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/echarts-gl.min.js",
+        "source_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+        "wheel_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+        "installed_sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/echarts-option-6.1.0.json",
+        "source_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1",
+        "wheel_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1",
+        "installed_sha256": "dbd5dfebb5b77603a41f602ae48f420d96b8a9c0a006e9f99e47c2ec5444d4b1",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/echarts.min.js",
+        "source_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+        "wheel_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+        "installed_sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/plotengine.js",
+        "source_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e",
+        "wheel_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e",
+        "installed_sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/python-mount.js",
+        "source_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7",
+        "wheel_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7",
+        "installed_sha256": "17f157e414e242fbdfd6ce9693ac56a9a31313ce408e9a48cdcb0505b2b63dd7",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/scene-painters.json",
+        "source_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc",
+        "wheel_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc",
+        "installed_sha256": "599f7e477dfa0e29cc6c329ecbadbee7e329220aa7af3ec9d4975928ff6c90cc",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/shared-assets.json",
+        "source_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b",
+        "wheel_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b",
+        "installed_sha256": "7da293edc0e0aea438bb2d05140f02edba35a6650812a1acbe8251ea9fa9190b",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/spec.schema.json",
+        "source_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4",
+        "wheel_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4",
+        "installed_sha256": "ed32c5934e5d34ef0a312db6760e36a7c3e2c9de27c1c791dc740f01fbfa74e4",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/vi-layout.js",
+        "source_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+        "wheel_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+        "installed_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/vi-live.js",
+        "source_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+        "wheel_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+        "installed_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/vi-player.js",
+        "source_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+        "wheel_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+        "installed_sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/assets/vi-selection.js",
+        "source_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+        "wheel_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+        "installed_sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/basis.py",
+        "source_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1",
+        "wheel_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1",
+        "installed_sha256": "04aec2237db52a66168c5463058292c7de2a994c018144670be7c707250824a1",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/charts.py",
+        "source_sha256": "5b55ec2c14cb7a25349ec14322868eef999029e1545a7b70ecc341c8e76c3605",
+        "wheel_sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1",
+        "installed_sha256": "9058b94785d93dc64b6b360f4e5c6cfc3fa0ac6ba97a818cfc8f67308b8697b1",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/core.py",
+        "source_sha256": "380ecb0808392dc5fd59dab0bc45b43a79b91ee0938483bd038e3fc574df4c7b",
+        "wheel_sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f",
+        "installed_sha256": "2cd3c5846e1327eff2600f73168a738c1bef9a9def97895fd86b538468b99a8f",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/data_only.py",
+        "source_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6",
+        "wheel_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6",
+        "installed_sha256": "3a80583103d2fc378ce810c00688da33619b36f42b8934afc5a91513dea18fe6",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/design.py",
+        "source_sha256": "89f53e04d3ed7d3c905313d8fee5eb67fac741c8c2d5c04d2d188b0f54625a82",
+        "wheel_sha256": "2f114c4aaec747bb65ffcf1949b75d1d44ab1c181b650dd6c8ea05daa61ff01c",
+        "installed_sha256": "2f114c4aaec747bb65ffcf1949b75d1d44ab1c181b650dd6c8ea05daa61ff01c",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/discovery.py",
+        "source_sha256": "c7785ce4374ad25bacbd6c025e6bae173f551b9f19a4129224fe6e040dc7dd6b",
+        "wheel_sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce",
+        "installed_sha256": "cbbd8655379c14912bbdc2c8cfb0a087bc13d672cdf54a841c1920e4565807ce",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/display.py",
+        "source_sha256": "bafa25d33d57de3aeb7b90a4326fa58446ac5e692cc348a3bac35315cbc0d860",
+        "wheel_sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e",
+        "installed_sha256": "606a9b08afb94e13fee1538d896f735c4066bfa1ae8c881f25c6b7e58f59ba9e",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/examples/__init__.py",
+        "source_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41",
+        "wheel_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41",
+        "installed_sha256": "81210cd9ef05843a001055cf08ac72043a7c99cb38724ebe64e56bf0d03afb41",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/examples/complete_workflow.py",
+        "source_sha256": "cde54757d99092f9b117fa30d7a1da08a319909a5ad3e114198a0f7b7b306a40",
+        "wheel_sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa",
+        "installed_sha256": "55fd7fac638f13c9309986ff6e6923cbc3cadf6677bd07c7d0079f1d6dea9ffa",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/examples/gallery.py",
+        "source_sha256": "0ee9a6035140ee1c7f506783b5ad725edb24e5a0ea0bbd4cf2134abfa8e8f1f6",
+        "wheel_sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a",
+        "installed_sha256": "f7a57bd4f98d26a94616ef113621403dfc72d6290d39940da72780fb0101a35a",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/experience.py",
+        "source_sha256": "f52d38c12f5a306eebc7165792a09f0d02faf31f908e97cf3d189065a0a4cefe",
+        "wheel_sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f",
+        "installed_sha256": "c65bb62290b956c1d3710f049ed1321ff3bcaf4126a3721ff0bf395332891e6f",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/group_display.py",
+        "source_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c",
+        "wheel_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c",
+        "installed_sha256": "1e993b84663dd11d4a302a783c8efa1e54c2be7d6f96a3daac342305da54b49c",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/guide.py",
+        "source_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d",
+        "wheel_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d",
+        "installed_sha256": "607a5c7e6a9446fce168924299f3643be472c45b9d827fa5f2bb173b62c2268d",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/lifecycle.py",
+        "source_sha256": "3de0f07ed81c81661f1b2fa6c3b7ed2d7617b1a9c160484b9653edd80e23715f",
+        "wheel_sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4",
+        "installed_sha256": "aee935a31bc2f2bcea8078f31686026476fc65827ab87c0697158ccdcc6b3ef4",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/live.py",
+        "source_sha256": "4a7bd9c596f1e268f7a9c9479b652f3ab6d7fd55a3f7a78392d80d65b7738a32",
+        "wheel_sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716",
+        "installed_sha256": "ce631b23dd608131f8b6c490f573f88e0920e745596bd7ae285e347247234716",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/native_families.py",
+        "source_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8",
+        "wheel_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8",
+        "installed_sha256": "731cde51124c854d8e7f05456bbd9d846d24c152da5ea15ea5dd8460fa35e0b8",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/navigation.py",
+        "source_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08",
+        "wheel_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08",
+        "installed_sha256": "93af619eef752e2fd186d7e9380e8ee8c86174234bc67962811c2d52bf8c9f08",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/py.typed",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wheel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "normalization": "none"
+      },
+      {
+        "path": "python/src/plotengine/relationships.py",
+        "source_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769",
+        "wheel_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769",
+        "installed_sha256": "10d901c24a776994dea84a49c3de236a6eda3bf195cf2228d2e143192b00b769",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/remaining.py",
+        "source_sha256": "6b7187189c3ac558d92fa64f4f6c2dcd6555de6ea46cb5d0eee0e7ef04a0fa00",
+        "wheel_sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3",
+        "installed_sha256": "d78087aafc22c33f222dc98e774ddb0c61768777e0d2dda4abc664bca8e88ca3",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/scientific.py",
+        "source_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a",
+        "wheel_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a",
+        "installed_sha256": "5a05b42120e2eb961697857fd360b0a08aeeaca974c36b3f8822234b38cdff6a",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/spec.py",
+        "source_sha256": "e755e4212bf8d0b2eb3e2dbb2f0c00fa9b53b1b38383678ce4929c79fabccda4",
+        "wheel_sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a",
+        "installed_sha256": "cb652456a46e2be55e42ac8d779ea7b77f73c98ec0b2c0d432eb8b21a9f1d73a",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/styles.py",
+        "source_sha256": "0b2b665161dfbbcdf295ed7fdb34b1d90ba18db57dd9ae096502d8ecbfc32fdf",
+        "wheel_sha256": "0fbb97cee02cc31c46ded6ae2a40554d012de6e07bc14020d15cb454b515bf29",
+        "installed_sha256": "0fbb97cee02cc31c46ded6ae2a40554d012de6e07bc14020d15cb454b515bf29",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/theme_application.py",
+        "source_sha256": "e31d85f87d36bab83875670e53183e73824d07d629d5c9798f46c881d943b05f",
+        "wheel_sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693",
+        "installed_sha256": "dfcf93d890c07bca713edabeb5e5bef5b64bf9d614cdd312966d59d3f483f693",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/theme_readings.py",
+        "source_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56",
+        "wheel_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56",
+        "installed_sha256": "7264ecb1e0f3c08eb46fa638af8818d3f01689db936fbcc7db4f5322bbfbfe56",
+        "normalization": "Python CRLF/LF only"
+      },
+      {
+        "path": "python/src/plotengine/theme_tokens.py",
+        "source_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245",
+        "wheel_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245",
+        "installed_sha256": "8128d4b21474142f249d4d772b68b3e324efaa028591026f7d5c2530d002f245",
+        "normalization": "Python CRLF/LF only"
+      }
+    ],
+    "all_match": true,
+    "wheel_sha256": "f8eb3eb76d94243137265569d4dc0fa5a73ef4188226dbd7e0cb5d93aa9e994b",
+    "runtime": "Python 3.12, isolated offline core + pytest; pip check passed"
+  },
+  "R": {
+    "direct_function_definitions": 1191,
+    "matching_formals_and_bodies": 1191,
+    "differences": [],
+    "runtime": "Windows R 4.5.2; clean own-package install, existing qualified dependencies reused",
+    "source_package_sha256": "353391d4c8e406231e58b40536a12b9d941a9185616389220f1d3cf2fbd6f34a"
+  },
+  "native_assets": [
+    {
+      "path": "inst/htmlwidgets/lib/echarts-6.1.0/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/echarts-6.1.0/NOTICE",
+      "sha256": "ada80038c48949e2920840c8cbbbe79e4735e8ac34032107f6c63903aee21290"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js",
+      "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/echarts-gl-2.1.0/LICENSE",
+      "sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/echarts-gl-2.1.0/echarts-gl.min.js",
+      "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/echarts-gl-2.1.0/package.json",
+      "sha256": "930800d3bf398e1d114d50a5db6a9b656b632a3020233f2dd0ccd545331824f8"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/vi-live/vi-layout.js",
+      "sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/vi-live/vi-live.js",
+      "sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/vi-live/vi-player.js",
+      "sha256": "69d567088ef1389183f0488672a01147794fbc28fa297858c143732ce3e38cf7"
+    },
+    {
+      "path": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
+      "sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e"
+    },
+    {
+      "path": "inst/htmlwidgets/plotengine.js",
+      "sha256": "f1230606f6eceea4b572e9f2e78e89b285eaea358ba005b67dc054ea1240be0e"
+    },
+    {
+      "path": "inst/htmlwidgets/plotengine.yaml",
+      "sha256": "b31f1a9646b8626271496f2424434e563dd09c2cbd1e251d2d34c44f8f3056b9"
+    }
+  ],
+  "scope": "Exact package-file and function bindings; native runtime cases are separately enumerated.",
+  "native_js_renderer_assets_changed_from_abd2b138": false
+}

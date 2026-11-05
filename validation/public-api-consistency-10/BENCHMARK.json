@@ -1,0 +1,91 @@
+{
+  "engine": "ec_1793900225131",
+  "events": [
+    {
+      "ms": 495.2000000476837,
+      "title": "rev 1",
+      "engine": "ec_1793900225131"
+    },
+    {
+      "ms": 7944.5,
+      "title": "rev 1200",
+      "engine": "ec_1793900225131"
+    }
+  ],
+  "start": 1612.7999999523163,
+  "r": {
+    "elapsed": 7.365093946456909,
+    "construction": 1.849999999999998,
+    "update_dispatch_serialization_transport_queue": 5.490000000000002,
+    "full_replacements": 200,
+    "rows_per_replacement": 3
+  },
+  "pong": 9043.700000047684,
+  "sameEngine": true,
+  "canvas": {
+    "width": 1070,
+    "height": 300
+  },
+  "rows": [
+    [
+      "a",
+      1200
+    ],
+    [
+      "b",
+      1200.5
+    ],
+    [
+      "c",
+      1200.3333333333333
+    ]
+  ],
+  "option": [
+    {
+      "left": 24,
+      "top": 22,
+      "itemGap": 8,
+      "textStyle": {
+        "color": "#DEEAFC",
+        "fontSize": 28,
+        "fontWeight": 700,
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "textShadowBlur": 10,
+        "lineHeight": 34,
+        "textShadowColor": "#5298FF",
+        "overflow": "break",
+        "textShadowOffsetX": 0,
+        "textShadowOffsetY": 0,
+        "width": 1017
+      },
+      "subtextStyle": {
+        "color": "#9BAAC2",
+        "fontSize": 14,
+        "fontWeight": "500",
+        "lineHeight": 20,
+        "fontFamily": "Segoe UI, system-ui, sans-serif",
+        "overflow": "break",
+        "width": 1017
+      },
+      "text": "rev 1200",
+      "subtext": "Source: unspecified; currentness: unknown",
+      "width": "92%",
+      "z": 6,
+      "show": true,
+      "target": "blank",
+      "subtarget": "blank",
+      "backgroundColor": "rgba(0,0,0,0)",
+      "borderColor": "#3c3c41",
+      "borderWidth": 0,
+      "padding": 5,
+      "right": null,
+      "bottom": null
+    }
+  ],
+  "elapsed_to_final_native_s": 7.9445,
+  "baseline_source": "96aa0efca86fc6a39ebcbaf6a616fd27df5dddc3",
+  "baseline_native_s": 106.88,
+  "relative_to_preserved_baseline": 13.453332494178362,
+  "implementation_source": "b00e512fd15ac91d8bb4aef8a99cbc429d132b32",
+  "scope": "One matched workstation replay; native updates coalesce, not 200 separately acknowledged paints. Not a general causal performance/RSS claim."
+}

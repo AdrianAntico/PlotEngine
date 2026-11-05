@@ -1,0 +1,95 @@
+{
+  "implementation_commit": "b00e512fd15ac91d8bb4aef8a99cbc429d132b32",
+  "implementation_tree": "a1c8618f03fd85b15ddfdfd411995c1cf9ac60d4",
+  "R_test_source_commit": "a803a7183995483457dadc9b1da0857b232bee4b",
+  "R_test_source_tree": "bc023acf17b7276016beceaec84c62dff0893a9b",
+  "Python": {
+    "tests": 911,
+    "passed": 910,
+    "skipped": [
+      {
+        "test": "test_pandas_nullable_category_and_caller",
+        "reason": "could not import 'pandas': No module named 'pandas'"
+      }
+    ],
+    "failures": 0
+  },
+  "R": {
+    "tests": 778,
+    "expectations": 9731,
+    "passed": 9718,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "skipped": 13
+  },
+  "naming": {
+    "predecessor_constructors_accounted": 980,
+    "shared_native_field_constructors": 235,
+    "typed_nested_parameter_pairs": 1211,
+    "typed_operation_parameter_pairs": 1989,
+    "native_typed_fields": 3123,
+    "documented_native_properties": 6198,
+    "errors": [],
+    "Python_keyword_fields": [
+      {
+        "native": "global",
+        "python": "global_",
+        "r": "global"
+      }
+    ],
+    "retired_type_descriptors": 3
+  },
+  "browser": {
+    "atlas_cases": 202,
+    "widths": [
+      1140,
+      390,
+      768,
+      1100
+    ],
+    "families": 33,
+    "themes": 32,
+    "World_observed_positions": 20,
+    "World_linked_selection": "actual physical B selection plus Next/Previous/scenario/rewind/play/pause",
+    "final_native_family_payload_equivalence": {
+      "R": 66,
+      "Python": 66
+    },
+    "final_axis_live": "actual invalid-context refusal, valid z3D -1..5, same engine, 48 supplied coordinates exact, 390/1100 widths, fresh save/reopen",
+    "final_plain_live": "named series width/theme, native completion, signed-zero/ULP values, resize and fresh reopen",
+    "local_GFM_previews": {
+      "README_images": 67,
+      "GALLERY_images": 132,
+      "THEMES_images": 68,
+      "all_loaded": true,
+      "horizontal_overflow": false
+    },
+    "signed_in_GitHub_DOM": "not available; not claimed"
+  },
+  "performance": {
+    "native_seconds": 7.9445,
+    "R_seconds": 7.365093946456909,
+    "full_replacements": 200,
+    "rows_per_replacement": 3,
+    "same_native_engine": true,
+    "canvas": {
+      "width": 1070,
+      "height": 300
+    },
+    "baseline_seconds": 106.88,
+    "baseline_ratio": 13.453332494178362,
+    "native_finished_events": 2,
+    "scope": "One matched workstation replay; native updates coalesce, not 200 separately acknowledged paints. Not a general causal performance/RSS claim."
+  },
+  "limitations": [
+    "Windows R 4.5.2; dependency library reused, no cross-platform qualification claim.",
+    "Optional pandas bridge and 13 external scientific-producer R cases skipped because dependencies are absent.",
+    "All native/GL union arms are not individually browser-qualified; open/opaque native declarations retain their existing boundaries.",
+    "R native names that collide with host functions require namespace qualification where ambiguous; Python global_ maps exactly to global.",
+    "The five-second 200-replacement aspiration remains unmet.",
+    "Captures describe observed native paint and supplied state, not atomic camera/zoom/tab/focus capture."
+  ],
+  "remaining_supported_behavior_failures": 0,
+  "independent_Product_Ready_certification": "not performed"
+}

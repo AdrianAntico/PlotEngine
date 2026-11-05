@@ -11,7 +11,7 @@ The public model is **construct -> configure with typed values -> Update existin
 
 {', '.join('`'+n+'`' for n in charts)}.
 
-Each constructor exposes its applicable Style objects as actual named arguments. Supplied columns describe observations, intervals, coordinates, graph relationships or other prepared geometry. Mathematical calculations remain upstream.
+Each constructor exposes native-field configuration values as actual named arguments. Copy a typed parameter name and call the same name, recursively. Supplied columns describe observations, intervals, coordinates, graph relationships or other prepared geometry. Mathematical calculations remain upstream.
 
 ## Typed native configuration
 
@@ -23,7 +23,7 @@ Axis indexes are native zero-based indexes. `series(target=...)` chooses an exac
 
 ## Layers and composition
 
-`LineLayer`, `BarLayer`, `AreaLayer`, `ScatterLayer`, `EffectScatterLayer`, `CandlestickLayer` and `BoxplotLayer` carry supplied-column and native-axis roles. Candlestick Y columns are ordered open, close, lowest, highest; boxplot columns are minimum, Q1, median, Q3, maximum. All dimensions are supplied, never estimated. Additional native layer/application coverage remains part of the full migration; it is not declared complete.
+`LineLayer`, `BarLayer`, `AreaLayer`, `ScatterLayer`, `EffectScatterLayer`, `CandlestickLayer` and `BoxplotLayer` carry supplied-column and native-axis roles. Candlestick Y columns are ordered open, close, lowest, highest; boxplot columns are minimum, Q1, median, Q3, maximum. All dimensions are supplied, never estimated. These layers preserve supplied dimensions and validate their native context. Expert native series use `NativeChart(series=series(type=...))`; generated signature coverage and actual runtime/browser evidence are reported separately.
 
 `Display(charts, columns=2)` makes an automatic grid. `kind="tabs"` and `kind="sections"` preserve the existing alternate composition modes; grid placement is expressed by a nested board, never silently ignored. Named charts provide stable selectors; layout rows, spans, nesting and breakpoints reuse the existing composition implementation. `Update(board, view=...)` targets an explicit child/path. Shared retained styling omits the view selector. Grouped construction uses `group` and `display`.
 
@@ -107,7 +107,7 @@ text+='| Theme | Reference |\n|---|---|\n'
 for name in names:
  path=f'man/figures/readme-m6/theme-{name}.png'
  assert (root/path).is_file(),path
- text+=f'| `{name}` | ![{name}]({path}) |\n'
+ text+=f'| `{name}` | ![{name}](../{path}) |\n'
 (root/'docs/THEME-NATIVE-REFERENCE.md').write_text(text,encoding='utf-8',newline='\n')
 (root/'inst/examples/plotengine/theme.R').write_text(r,encoding='utf-8',newline='\n')
 (root/'inst/examples/plotengine/theme.py').write_text(py,encoding='utf-8',newline='\n')
