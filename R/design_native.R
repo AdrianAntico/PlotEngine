@@ -331,17 +331,17 @@
  if(length(value)!=1L||is.null(value)||(is.numeric(value)&&is.na(value))) return("missing")
  .vi_plain_number(value)
 }
-.vi_inspector_card <- function(title, headers, rows, inks, fg, quiet, accent, dark, note=NULL, left=NULL, right=NULL, top=92) {
+.vi_inspector_card <- function(title, headers, rows, inks, fg, quiet, accent, dark, note=NULL, left=NULL, right=NULL, top=92, compact=FALSE) {
  n<-length(rows)
  if(!n) return(NULL)
  name_long<-any(vapply(rows, function(r) is.character(r[[1L]])&&nchar(r[[1L]])>16L, logical(1)))
- row_h<-if(name_long) 42L else 28L
- xs<-c(34L, 168L, 252L, 336L, 420L)[seq_along(headers)]
- width<-xs[[length(xs)]]+if(name_long) 28L else 56L
- head_y<-44L
- body<-head_y+24L
+ row_h<-if(isTRUE(compact))20L else if(name_long) 42L else 28L
+ xs<-if(isTRUE(compact))c(34L,120L,190L,260L)[seq_along(headers)] else c(34L, 168L, 252L, 336L, 420L)[seq_along(headers)]
+ width<-if(isTRUE(compact))330L else xs[[length(xs)]]+if(name_long) 28L else 56L
+ head_y<-if(isTRUE(compact))32L else 44L
+ body<-head_y+if(isTRUE(compact))20L else 24L
  note_h<-if(is.character(note)&&length(note)==1L&&!is.na(note)&&nzchar(note)) 28L else 0L
- height<-body+n*row_h+16L+note_h
+ height<-body+n*row_h+if(isTRUE(compact))12L else 16L+note_h
  fill<-if(isTRUE(dark)) .vi_wash("#f8fafc", 0.06) else .vi_wash(accent, 0.045)
  stroke<-if(isTRUE(dark)) .vi_wash("#f8fafc", 0.18) else .vi_wash(accent, 0.24)
  children<-list(
@@ -354,8 +354,8 @@
   ink<-if(!is.null(inks)&&length(inks)>=i) inks[[i]] else accent
   children[[length(children)+1L]]<-list(type="circle", silent=TRUE, z=3, left=12, top=y, shape=list(cx=5, cy=8, r=4.5), style=list(fill=ink))
   for(j in seq_along(rows[[i]])) {
-   style<-list(text=rows[[i]][[j]], fill=if(j==1L) fg else quiet, fontSize=13, fontWeight=if(j==1L) "650" else "560")
-   if(j==1L&&name_long) { style$width<-120; style$overflow<-"break" }
+   style<-list(text=rows[[i]][[j]], fill=if(j==1L) fg else quiet, fontSize=if(isTRUE(compact))12 else 13, fontWeight=if(j==1L) "650" else "560")
+   if(j==1L&&name_long) { style$width<-if(isTRUE(compact))80 else 120; style$overflow<-if(isTRUE(compact))"truncate" else "break" }
    children[[length(children)+1L]]<-list(type="text", silent=TRUE, z=3, left=xs[[j]], top=y, style=style)
   }
  }
@@ -374,7 +374,7 @@
  }
  .vi_inspector_card("Supplied endpoints", c("id","x0","y0","x1","y1"), rows, inks, fg, quiet, accent, dark, left=left, right=right, top=96)
 }
-.vi_forest_plate <- function(series, colors, fg, quiet, accent, dark) {
+.vi_forest_plate <- function(series, colors, fg, quiet, accent, dark, compact=FALSE) {
  rows<-vector("list", length(series$data)); inks<-character(length(series$data))
  for(i in seq_along(series$data)) {
   item<-series$data[[i]]
@@ -382,8 +382,12 @@
   rows[[i]]<-c(name, .vi_bound_text(item$viEstimate), .vi_bound_text(item$viLower), .vi_bound_text(item$viUpper))
   inks[[i]]<-.vi_palette_ink(colors, i)
  }
- card<-.vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96)
+ card<-.vi_inspector_card("Supplied rows", c("id","estimate","lower","upper"), rows, inks, fg, quiet, accent, dark, right=20, top=96, compact=compact)
  card$id<-"pe:forest-supplied-rows";card$ignore<-FALSE
+ card$left<-if(isTRUE(compact))"center" else "auto"
+ card$right<-if(isTRUE(compact))"auto" else 20
+ card$top<-if(isTRUE(compact))"auto" else 96
+ card$bottom<-if(isTRUE(compact))14 else "auto"
  card
 }
 .vi_ternary_plate <- function(series, colors, fg, quiet, accent, dark, left) {
@@ -1106,8 +1110,13 @@
   })
   if(isTRUE(plate)&&!.vi_media_width(out$media, 980)) out$media<-c(list(list(query=list(maxWidth=980), option=list(grid=list(right=28, containLabel=TRUE, outerBoundsMode="same", outerBoundsContain="all"), graphic=list()))), if(is.list(out$media)) out$media else list())
   if(isTRUE(plate)) {
+   compact<-.vi_forest_plate(forest_series, colors, fg, geo_quiet, accent, dark, compact=TRUE)
+   compact_height<-compact$children[[1L]]$shape$height
    out$media<-lapply(out$media,function(m) {
-    if(is.list(m$option)&&is.list(m$option$graphic)&&!length(m$option$graphic))m$option$graphic<-list(elements=list(list(id="pe:forest-supplied-rows",ignore=TRUE)))
+    if(is.list(m$option)&&is.list(m$option$graphic)&&!length(m$option$graphic)) {
+     m$option$graphic<-list(elements=list(data.table::copy(compact)))
+     m$option$grid$bottom<-compact_height+40
+    }
     m
    })
    defaults<-which(vapply(out$media,function(m)is.null(m$query)||!length(m$query),logical(1)))

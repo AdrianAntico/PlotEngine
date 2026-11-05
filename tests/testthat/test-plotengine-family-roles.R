@@ -64,7 +64,13 @@ test_that('generated Forest media restores its inspector space and keeps native 
   expect_identical(fallback[[1]]$option$graphic$elements,o$graphic)
   expect_identical(o$graphic[[1L]]$id,'pe:forest-supplied-rows')
   expect_false(o$graphic[[1L]]$ignore)
-  expect_true(any(vapply(o$media,function(m)identical(m$option$graphic$elements,list(list(id='pe:forest-supplied-rows',ignore=TRUE))),logical(1))))
+  compact<-Filter(function(m)identical(m$query$maxWidth,980),o$media)[[1L]]$option
+  group<-compact$graphic$elements[[1L]]
+  expect_identical(group$id,'pe:forest-supplied-rows');expect_false(group$ignore)
+  expect_identical(group$top,'auto');expect_identical(group$bottom,14)
+  expect_identical(group$children[[1L]]$shape$width,330L)
+  expect_gt(compact$grid$bottom,group$children[[1L]]$shape$height)
+  expect_identical(fallback[[1L]]$option$graphic$elements[[1L]]$bottom,'auto')
   edited<-Update(c,GridStyle=GridStyle(right=72));eo<-PlotOption(edited)
   expect_identical(eo$grid$right,72)
   expect_true(all(vapply(eo$media,function(m)identical(m$option$grid$right,72),logical(1))))

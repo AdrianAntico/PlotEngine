@@ -521,11 +521,14 @@ def paint_intervals(option: dict, colors, native: dict | None=None) -> dict:
         if not any(isinstance(item, dict) and (item.get('query') or {}).get('maxWidth')==980 for item in existing):
             drop=dict(query=dict(maxWidth=980), option=dict(grid=dict(right=28, containLabel=True), graphic=[]))
             out['media']=[drop]+existing
-        # Empty graphic element arrays are native merge no-ops, not retirement.
-        # Hide the same generated group by id; the default restores ignore=False.
+        # Keep the supplied-row inspector visible below narrow plots. Native
+        # anchors are explicit in both layouts so a resize restores the same group.
+        compact=_interval_inspector(interval_rows,solids or [accent],accent,paper,compact=True)
+        compact_height=compact[0]['children'][0]['shape']['height']
         for branch in out['media']:
             if isinstance(branch,dict) and isinstance(branch.get('option'),dict) and branch['option'].get('graphic')==[]:
-                branch['option']['graphic']=dict(elements=[dict(id='pe:forest-supplied-rows',ignore=True)])
+                branch['option']['graphic']=dict(elements=deepcopy(compact))
+                branch['option'].setdefault('grid',{})['bottom']=compact_height+40
         defaults=[i for i,item in enumerate(out['media']) if isinstance(item,dict) and not item.get('query')]
         # Queryless native media defaults do not expand graphic-element shorthand.
         # Supply an explicit component so its elements survive native merging.
@@ -547,7 +550,7 @@ def _paper_dark(paper: str) -> bool:
     return (0.2126*channels[0]+0.7152*channels[1]+0.0722*channels[2]) < 140
 
 
-def _interval_inspector(rows, colors, accent, paper='#ffffff'):
+def _interval_inspector(rows, colors, accent, paper='#ffffff', compact=False):
     import math
     def shown(value):
         if value is None:
@@ -568,25 +571,27 @@ def _interval_inspector(rows, colors, accent, paper='#ffffff'):
     dark=_paper_dark(paper)
     quiet='#cbd5e1' if dark else '#5c6b80'
     ink='#f8fafc' if dark else '#172033'
-    row_h=28
-    body=68
-    height=body+len(parsed)*row_h+16
-    width=430
+    row_h=20 if compact else 28
+    body=52 if compact else 68
+    height=body+len(parsed)*row_h+(12 if compact else 16)
+    width=330 if compact else 430
     wash=_rgba(accent, 0.16 if dark else 0.06)
     stroke=_rgba(accent, 0.42 if dark else 0.24)
     children=[
         dict(type='rect', silent=True, z=1, shape=dict(x=0, y=0, width=width, height=height, r=16), style=dict(fill=wash, stroke=stroke, lineWidth=1.25)),
         dict(type='text', silent=True, z=3, left=16, top=14, style=dict(text='Supplied rows', fill=ink, fontSize=14, fontWeight='700')),
     ]
-    for text, x in (('id', 34), ('estimate', 168), ('lower', 268), ('upper', 348)):
-        children.append(dict(type='text', silent=True, z=3, left=x, top=44, style=dict(text=text, fill=quiet, fontSize=11, fontWeight='700')))
+    for text, x in (('id', 34), ('estimate', 120 if compact else 168), ('lower', 190 if compact else 268), ('upper', 260 if compact else 348)):
+        children.append(dict(type='text', silent=True, z=3, left=x, top=32 if compact else 44, style=dict(text=text, fill=quiet, fontSize=11, fontWeight='700')))
     for i, value in enumerate(parsed):
         y=body+(i*row_h)
         color=(colors or [accent])[i % len(colors or [accent])]
         children.append(dict(type='circle', silent=True, z=3, left=12, top=y, shape=dict(cx=5, cy=8, r=4.5), style=dict(fill=color)))
-        for text, x in ((str(value[1]), 34), (shown(value[0]), 168), (shown(value[2]), 268), (shown(value[3]), 348)):
-            children.append(dict(type='text', silent=True, z=3, left=x, top=y, style=dict(text=text, fill=ink if x==34 else quiet, fontSize=13, fontWeight='650' if x==34 else '560')))
-    return [dict(id='pe:forest-supplied-rows',type='group',right=20,top=96,silent=True,z=2,ignore=False,children=children)]
+        for text, x in ((str(value[1]), 34), (shown(value[0]), 120 if compact else 168), (shown(value[2]), 190 if compact else 268), (shown(value[3]), 260 if compact else 348)):
+            style=dict(text=text, fill=ink if x==34 else quiet, fontSize=12 if compact else 13, fontWeight='650' if x==34 else '560')
+            if compact and x==34:style.update(width=80,overflow='truncate')
+            children.append(dict(type='text', silent=True, z=3, left=x, top=y, style=style))
+    return [dict(id='pe:forest-supplied-rows',type='group',left='center' if compact else 'auto',right='auto' if compact else 20,top='auto' if compact else 96,bottom=14 if compact else 'auto',silent=True,z=2,ignore=False,children=children)]
 
 
 def _spatial_light(paper: str, dark: bool) -> dict:
