@@ -247,16 +247,24 @@
   x_on <- any(vapply(parts, function(z) .vi_nav_shown_slider(z, "x"), logical(1)))
   if (!y_on && !x_on) return(option)
   native_grid <- if (is.list(native) && is.list(native$grid)) native$grid else list()
+  # A bottom legend and a centered category name occupy separate rows above
+  # the horizontal navigator. The former 96px floor put both on the same line.
+  bottom_legend<-any(vapply(.vi_config_components(option$legend),function(l)
+    !identical(l$show,FALSE)&&is.numeric(l$bottom)&&length(l$bottom)==1L&&
+    is.finite(l$bottom)&&l$bottom>=0&&(is.null(l$top)||identical(l$top,"auto")),logical(1)))
+  named_x<-any(vapply(.vi_config_components(option$xAxis),function(a)
+    is.character(a$name)&&length(a$name)==1L&&nzchar(a$name)&&identical(a$nameLocation,"middle"),logical(1)))
+  floor_bottom<-if(bottom_legend&&named_x)120 else 96
   bump <- function(g) {
     if (!is.list(g) || is.null(names(g))) return(g)
     if (y_on && is.null(native_grid$right) && (is.null(g$right) || (is.numeric(g$right) && length(g$right) == 1L && g$right < 56))) g$right <- 56
-    if (x_on && is.null(native_grid$bottom) && is.numeric(g$bottom) && length(g$bottom) == 1L && g$bottom < 96) g$bottom <- 96
+    if (x_on && is.null(native_grid$bottom) && is.numeric(g$bottom) && length(g$bottom) == 1L && g$bottom < floor_bottom) g$bottom <- floor_bottom
     g
   }
   if (is.list(option$grid)) option$grid <- if (is.null(names(option$grid))) lapply(option$grid, bump) else bump(option$grid)
   if (x_on && is.list(option$grid) && !is.null(names(option$grid)) && is.null(native_grid$bottom) &&
-      (is.null(option$grid$bottom) || (is.numeric(option$grid$bottom) && length(option$grid$bottom) == 1L && option$grid$bottom < 96)))
-    option$grid$bottom <- 96
+      (is.null(option$grid$bottom) || (is.numeric(option$grid$bottom) && length(option$grid$bottom) == 1L && option$grid$bottom < floor_bottom)))
+    option$grid$bottom <- floor_bottom
   if (length(option$media) && (is.null(native) || is.null(native$media))) option$media <- lapply(option$media, function(m) {
     if (is.list(m$option) && is.list(m$option$grid)) {
       g <- m$option$grid

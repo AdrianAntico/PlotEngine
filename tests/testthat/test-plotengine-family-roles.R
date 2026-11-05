@@ -176,3 +176,12 @@ test_that('live Forest themes recolor row ink without changing observations or i
  bad<-after;bad$series[[1L]]$data[[1L]]$coords[[1L]][[1L]]<-99
  expect_error(patch(before,bad),'cannot replace admitted data')
 })
+
+
+test_that('the native navigator reserves distinct bottom name and legend rows', {
+ room<-get('.vi_nav_room',asNamespace('PlotEngine'))
+ o<-list(grid=list(bottom=96),xAxis=list(list(type='category',name='Month',nameLocation='middle')),legend=list(show=TRUE,top='auto',bottom=50),dataZoom=list(list(type='slider',filterMode='none',xAxisIndex=0L)),media=list(list(query=list(maxWidth=700),option=list(grid=list(bottom=96)))))
+ got<-room(o);expect_equal(got$grid$bottom,120);expect_equal(got$media[[1L]]$option$grid$bottom,120)
+ expect_equal(room(o,list(grid=list(bottom=88)))$grid$bottom,96)
+ o$legend$show<-FALSE;expect_equal(room(o)$grid$bottom,96)
+})
