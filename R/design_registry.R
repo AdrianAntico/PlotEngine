@@ -199,6 +199,13 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
   axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(endsWith(key,"3D"))18 else if(startsWith(key,"x"))24 else 40
   paint_axis<-function(a) {
+   # The full generated unit qualifier stays visible, but a rotated one-line
+   # compound name can make native outerBounds collapse the value plot.
+   # Only generated defaults are painted here; the authored base/native axis
+   # is overlaid afterward by the existing design lifecycle.
+   if(identical(key,"yAxis")&&isTRUE(a$type%in%c("value","log"))&&
+      is.character(a$name)&&length(a$name)==1L&&!is.na(a$name)&&endsWith(a$name," (unit unspecified)"))
+    a$name<-sub(" (unit unspecified)","\n(unit unspecified)",a$name,fixed=TRUE)
    ink<-axis;gap<-.vi_theme_calendar_gap(a)
    if(!is.null(gap))ink$nameGap<-gap
    .vi_object_merge(a,ink)

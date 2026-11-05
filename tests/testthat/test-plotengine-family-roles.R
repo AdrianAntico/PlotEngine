@@ -196,3 +196,15 @@ test_that('curated generated grid defaults do not impersonate authored native in
  expect_identical(PlotOption(locked)$dataset,PlotOption(c)$dataset)
  f<-tempfile(fileext='.rds');Save(c,f);expect_identical(PlotOption(Open(f)),PlotOption(c))
 })
+
+
+test_that('generated vertical unit context wraps without dropping scientific words', {
+ d<-data.table::data.table(Month=month.abb[1:6],Revenue=c(24,32,28,41,49,58),Forecast=c(27,30,36,39,47,52))
+ c<-Lines(d,x='Month',y=c('Revenue','Forecast'),theme='nocturne')
+ o<-PlotOption(c);axis<-get('.vi_config_components',asNamespace('PlotEngine'))(o$yAxis)[[1L]]
+ expect_match(axis$name,'\n(unit unspecified)',fixed=TRUE)
+ expect_match(gsub('[[:space:]]+',' ',axis$name),'unit unspecified',fixed=TRUE)
+ own<-Lines(d,x='Month',y=c('Revenue','Forecast'),theme='nocturne',AxisStyle=AxisStyle(axis='y',name='Author exact (unit unspecified)'))
+ expect_identical(get('.vi_config_components',asNamespace('PlotEngine'))(PlotOption(own)$yAxis)[[1L]]$name,'Author exact (unit unspecified)')
+ expect_identical(PlotOption(own)$dataset,o$dataset)
+})
