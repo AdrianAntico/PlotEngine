@@ -38,6 +38,30 @@
     mountedWidgets.delete(el);
     if(!mountedWidgets.size&&mountObserver){mountObserver.disconnect();mountObserver=null;}
   }
+// Native HTML tooltips retain their last transformed box when hidden. That box
+// still contributes to document overflow after a narrower resize. Remove only
+// invisible tooltip boxes from layout; visible rich content remains scrollable.
+function boundedTooltips(option) {
+  if (!option || !option.tooltip || typeof option.tooltip !== "object") return option;
+  function one(value) {
+    if (!value || typeof value !== "object" || value.renderMode === "richText") return value;
+    var tip=Object.assign({},value);
+    if (tip.className == null) {
+      tip.className="pe-native-tooltip"+(tip.confine === false ? "" : " pe-confined-tooltip");
+      if (!document.getElementById("pe-native-tooltip-style")) {
+        var style=document.createElement("style");style.id="pe-native-tooltip-style";
+        style.textContent='.pe-native-tooltip[style*="visibility: hidden"]{display:none!important}' +
+          '.pe-confined-tooltip{box-sizing:border-box;max-width:min(100%,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;overflow-wrap:anywhere}';
+        document.head.appendChild(style);
+      }
+    }
+    // Animated transforms cross the old, wider viewport before reaching the
+    // new confined position. Explicit native animation choices remain intact.
+    if (tip.transitionDuration == null) tip.transitionDuration=0;
+    return tip;
+  }
+  return Object.assign({},option,{tooltip:Array.isArray(option.tooltip)?option.tooltip.map(one):one(option.tooltip)});
+}
 // Dispose or merge, init, setOption, then chart.on.
 // Option strings are not evaluated. JavaScript functions arrive only as
 // htmlwidgets JS values already placed on the object.
@@ -1607,7 +1631,7 @@ var viDefinition={
 
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
-      shown = keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""));
+      shown = boundedTooltips(keepSpatialCamera(polishBars(shown, (controls && controls.theme) || "")));
       if (shown && Object.prototype.hasOwnProperty.call(shown, "viVisualMotion")) {
         var quiet = {};
         for (var key in shown) {
