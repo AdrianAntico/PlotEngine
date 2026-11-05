@@ -14,7 +14,7 @@ test_that("declared intents recover observed natural tasks without data inferenc
  # deliberately not advertised as a callable public function after migration.
  if(!a$constructors[[1]]$name%in%getNamespaceExports("PlotEngine"))expect_length(a$constructors[[1]]$argument_names,0L)
  expect_true("title"%in%unlist(.vi_discovery_arguments("Bars")))
- expect_false("title"%in%unlist(.vi_discovery_arguments("Bars")))
+ expect_false("TitleStyle"%in%unlist(.vi_discovery_arguments("Bars")))
  expect_false("height"%in%unlist(a$constructors[[1]]$argument_names))
  s<-vi_discover("supplied state vectors and positions",compact=TRUE,executable=TRUE,input_kind="table")[[1]]
  expect_identical(s$id,"analytical.phase_space")

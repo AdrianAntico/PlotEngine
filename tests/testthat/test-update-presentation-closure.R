@@ -45,7 +45,7 @@ test_that("character category reuse equals fresh full messages across semantic c
  d<-data.frame(label=c('North','South','West'),y=c(-0,1.0000000000000002,2))
  p<-vi_proxy('chart',session=session,chart=.pe_family_engines$Bars(d,'label','y',palette=c('#123456','#abcdef')))
  message<-getFromNamespace('.vi_chart_message','PlotEngine')
- for(z in list(d,transform(d,y=c(-1,NA,1e300)),transform(d,label=c('East','South','West')),d[3:1,],transform(d,label=c('North','North','West')))) {
+ for(z in list(d,base::transform(d,y=c(-1,NA,1e300)),base::transform(d,label=c('East','South','West')),d[3:1,],base::transform(d,label=c('North','North','West')))) {
    vi_update(p,data=z)
    expect_true(!is.null(p$presentation))
    a<-message(p$chart,FALSE,TRUE,'auto',option=p$presentation$option)

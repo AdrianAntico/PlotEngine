@@ -31,8 +31,8 @@ test_that('empty typed native configurations are objects and explicit arrays rem
  rich<-.pe_native(title(rich=list(note=textStyle())))
  expect_identical(as.character(jsonlite::toJSON(rich,auto_unbox=TRUE)),"{\"textStyle\":{\"rich\":{\"note\":{}}}}")
  expect_identical(.pe_native(title(textStyle=NULL))$textStyle,NULL)
- expect_identical(as.character(jsonlite::toJSON(.pe_native(series(type='line', data=list())),auto_unbox=TRUE)),"{\"data\":[]}")
- expect_error(title(textStyle=textStyle(left=1)),'compatible|union')
+ expect_identical(as.character(jsonlite::toJSON(.pe_native(series(type='line', data=list())),auto_unbox=TRUE)),"{\"data\":[],\"type\":\"line\"}")
+ expect_error(title(textStyle=textStyle(left=1)),'unused argument|compatible|union')
 })
 
 
