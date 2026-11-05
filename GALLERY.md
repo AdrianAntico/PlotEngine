@@ -1,6 +1,6 @@
 # PlotEngine gallery
 
-These current images come from the installed replacement API at runtime commit `c6797b04b91c9a5bb1f8c49ae0f634fca0931bb4`. Every example constructs and prints its own explicitly illustrative observations. [Runnable R/Python programs and typed customization](README.md#visual-gallery) accompany the images. [Qualification and remaining limits](PLOTENGINE-CLOSURE.md) distinguish native rendering from declaration coverage.
+These current images come from the installed replacement API at runtime commit `08664496e10ea8e29fda73691b0f1376991e81a6`. Every example constructs and prints its own explicitly illustrative observations. [Runnable R/Python programs and typed customization](README.md#visual-gallery) accompany the images. [Qualification and remaining limits](PLOTENGINE-CLOSURE.md) distinguish native rendering from declaration coverage.
 
 | Family | Python | R |
 | --- | --- | --- |
@@ -11,6 +11,12 @@ These current images come from the installed replacement API at runtime commit `
 | Ternary | ![Python Ternary](man/figures/plotengine/ternary-python.png) | ![R Ternary](man/figures/plotengine/ternary-r.png) |
 | Surface 3D | ![Python Surface 3D](man/figures/plotengine/surface3d-python.png) | ![R Surface 3D](man/figures/plotengine/surface3d-r.png) |
 | Responsive composition | ![Python Responsive composition](man/figures/plotengine/composition-python.png) | ![R Responsive composition](man/figures/plotengine/composition-r.png) |
+
+The same Forest example at390px keeps its supplied-row inspector visible below the plot.
+
+| Python mobile | R mobile |
+|---|---|
+| ![Python mobile inspector](man/figures/plotengine/forest-mobile-python.png) | ![R mobile inspector](man/figures/plotengine/forest-mobile-r.png) |
 
 No image asserts fitted mathematics, confidence coverage, a forecast or an optimization result. The surface uses sixteen supplied ordinates; Forest endpoints are supplied bounds.
 

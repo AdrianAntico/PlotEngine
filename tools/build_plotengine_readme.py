@@ -266,6 +266,8 @@ gallery.append(dict(slug='composition',title='Asymmetric, responsive composition
 parts+=['## Visual gallery\n','Inputs are supplied explicitly and printed. Appearance comes from PlotEngine and its existing ECharts engine. Static images do not establish interaction lifecycle acceptance.\n']
 for item in gallery:
  parts+=['### '+item['title']+'\n','| Python | R |\n|---|---|\n| ![Python '+item['title']+'](man/figures/plotengine/'+item['slug']+'-python.png) | ![R '+item['title']+'](man/figures/plotengine/'+item['slug']+'-r.png) |\n']
+ if item['slug']=='forest':
+  parts+=['The same supplied-row inspector remains visible at390px, below the plot.\n','| Python at390px | R at390px |\n|---|---|\n| ![Python mobile supplied rows](man/figures/plotengine/forest-mobile-python.png) | ![R mobile supplied rows](man/figures/plotengine/forest-mobile-r.png) |\n']
  for lang,ext,label in [('r','R','R'),('python','py','Python')]:
   filename='gallery/'+item['slug']+'.'+ext;path=OUT/filename;path.parent.mkdir(exist_ok=True);path.write_text(item[lang],encoding='utf-8',newline='\n')
   parts+=['<details><summary>'+label+' — self-contained program</summary>\n\n```'+('r' if lang=='r' else 'python')+'\n'+item[lang]+'```\n\n</details>\n']

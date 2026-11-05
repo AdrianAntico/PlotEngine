@@ -903,6 +903,12 @@ chart
 |---|---|
 | ![Python Supplied bounds](man/figures/plotengine/forest-python.png) | ![R Supplied bounds](man/figures/plotengine/forest-r.png) |
 
+The same supplied-row inspector remains visible at390px, below the plot.
+
+| Python at390px | R at390px |
+|---|---|
+| ![Python mobile supplied rows](man/figures/plotengine/forest-mobile-python.png) | ![R mobile supplied rows](man/figures/plotengine/forest-mobile-r.png) |
+
 <details><summary>R — self-contained program</summary>
 
 ```r

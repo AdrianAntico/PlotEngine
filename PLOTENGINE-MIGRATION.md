@@ -196,3 +196,9 @@ Actual visual review found a generated R Editorial heading inheriting a 20px lin
 Native ECharts ignores empty media/timeline-option collections on lightweight setOption. Public live Update now refuses those clears before transport with UPDATE_OPTION_COLLECTION and requests an explicit replacement. Static clear/save/reopen remains supported. This is a truthful bounded limitation, not silent full-data substitution or a successful paint claim. Other partial native collection semantics remain ECharts-owned.
 
 The final full installed rerun, representative native/browser checks, source-byte bindings and benchmark receipts are recorded separately; final qualification is not inferred from generated declarations or the initial run above.
+
+### Visible mobile inspector acceptance correction
+
+The previous native repair restored the desktop inspector but deliberately collapsed it on mobile. That did not satisfy the founder's visibility requirement. The existing R/Python graphic helpers now produce a compact native table below the narrow plot, reserve its vertical space and explicitly restore all desktop anchors. No renderer, state authority, new API, generated declaration, supplied value or chart instance is replaced. Caller-authored media remains highest priority.
+
+Immutable installed source08664496 has901 passing Python tests/one optional skip and758 R tests/8629 passing expectations/thirteen external-package skips/zero failures, errors or warnings. Twelve Chrome default/GridStyle/caller-media/reopen cases retain visible mobile rows; four actual R theme/reopen cases pass. Actual installed live GridStyle and contrasting-theme edits, captures and fresh-process reopened snapshots retain exact data and the same chart engine across the six phone/desktop observations. The earlier collapse receipts remain preserved under their own sources and are not relabeled as visibility acceptance.
