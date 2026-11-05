@@ -40,7 +40,7 @@ test_that("live Forest title edits transport their derived media without data", 
 })
 
 test_that("scientific viewports have room without overriding authored height", {
- for(family in c("Forest","Surface3D","Points3D","Path3D","Bar3D","Vectors3D"))expect_equal(formals(get(family))$height,640)
+ for(family in c("Forest","Ternary","Vectors","SurfaceViews","Surface3D","Points3D","Path3D","Bar3D","Vectors3D"))expect_equal(formals(get(family))$height,640)
  d<-data.table::data.table(term=c("A","B"),estimate=c(1,2),lower=c(.5,1.5),upper=c(1.5,2.5))
  c<-Forest(d,label="term",estimate="estimate",lower="lower",upper="upper",height=520)
  expect_equal(c$display$height,520)

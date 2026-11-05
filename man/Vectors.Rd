@@ -15,7 +15,7 @@
   `selection_group`=.pe_missing,
   `theme`="nocturne",
   `width`="100\%",
-  `height`=460,
+  `height`=640,
   `AriaStyle`=.pe_missing,
   `AxisPointerStyle`=.pe_missing,
   `BrushStyle`=.pe_missing,

@@ -103,7 +103,7 @@ def component_annotation(name):
 
 for family,rec in surfaces.items():
  layer=family.endswith('Layer');components=rec['components'];props=rec['properties']
- default_height='640' if family in ('Forest','Surface3D','Points3D','Path3D','Bar3D','Vectors3D') else '460'
+ default_height='640' if family in ('Forest','Ternary','Vectors','SurfaceViews','Surface3D','Points3D','Path3D','Bar3D','Vectors3D') else '460'
  all_components.update(components);all_props.update(props)
  base=['y','axis','id','name'] if layer else ['data']+list(rec['roles'])+['group','display','keys','selection_group','theme','width','height'] if 'roles' in rec else ['data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height']
  params=[];rp=[]
