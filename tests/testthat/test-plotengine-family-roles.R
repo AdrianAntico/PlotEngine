@@ -175,6 +175,10 @@ test_that('live Forest themes recolor row ink without changing observations or i
  expect_error(patch(before,bad),'cannot replace admitted data')
  bad<-after;bad$series[[1L]]$data[[1L]]$coords[[1L]][[1L]]<-99
  expect_error(patch(before,bad),'cannot replace admitted data')
+ bad<-after;bad$series[[1L]]$data[[1L]]$label<-'changed scientific observation label'
+ expect_error(patch(before,bad),'cannot replace admitted data')
+ bad<-after;bad$series[[1L]]$data[[1L]]$lineStyle<-list(observedValue=99)
+ expect_error(patch(before,bad),'cannot replace admitted data')
 })
 
 

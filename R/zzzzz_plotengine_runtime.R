@@ -635,11 +635,17 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  # Native scientific painters may carry generated ink inside each row. Compare
  # every observation/identity/coordinate after removing only native row styles;
  # keep the ordinary guard unchanged for all other update paths.
+ authority<-.pe_authority()$public_api$constructors
+ style_keys<-list(itemStyle=names(authority$ItemStyle$properties),lineStyle=names(authority$LineStyle$properties))
  scientific_rows<-function(option) {
   ss<-.vi_config_components(option$series)
   for(i in seq_along(ss))if(is.list(ss[[i]]$data)&&!is.data.frame(ss[[i]]$data))
    ss[[i]]$data<-lapply(ss[[i]]$data,function(row) {
-    if(is.list(row)&&!is.null(names(row)))row[intersect(names(row),c('itemStyle','lineStyle','label','emphasis','blur','select'))]<-NULL
+    if(is.list(row)&&!is.null(names(row)))for(key in intersect(names(row),names(style_keys))) {
+     style<-row[[key]]
+     if(is.list(style)&&!is.data.frame(style)&&(!length(style)||
+        (!is.null(names(style))&&all(nzchar(names(style)))&&all(names(style)%in%style_keys[[key]]))))row[key]<-NULL
+    }
     row
    })
   option$series<-ss;option
