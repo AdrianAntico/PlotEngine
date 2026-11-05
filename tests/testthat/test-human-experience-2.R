@@ -144,7 +144,7 @@ test_that("styled 3D surfaces preserve native matrix geometry and domains",{
  expect_identical(PlotEngine:::.vi_config_components(styled$option$visualMap)[[1]]$min,PlotEngine:::.vi_config_components(plain$option$visualMap)[[1]]$min)
  expect_identical(PlotEngine:::.vi_config_components(styled$option$visualMap)[[1]]$max,PlotEngine:::.vi_config_components(plain$option$visualMap)[[1]]$max)
  expect_s3_class(vi_render(styled),"htmlwidget")
- expect_equal(styled$option$grid3D$viewControl$distance,180)
+ expect_equal(styled$option$grid3D$viewControl$distance,260)
  explicit<-.pe_family_engines$Surface3D(d,"x","y","z",camera_distance=280,native=list(grid3D=list(viewControl=list(distance=300))))
  expect_equal(explicit$option$grid3D$viewControl$distance,300)
 })

@@ -154,3 +154,25 @@ test_that("Bar3D supplies the same bounded spatial display box as other GL famil
  expect_equal(PlotOption(explicit)$grid3D$boxHeight,110)
  expect_identical(PlotOption(explicit)$series,PlotOption(c)$series)
 })
+
+
+test_that('live Forest themes recolor row ink without changing observations or identities', {
+ d<-data.table::data.table(term=c('A','B'),estimate=c(-0,1.0000000000000002),lower=c(-.5,.8),upper=c(.5,1.7))
+ c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper',theme='nocturne')
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(type,message)session$wire<-message
+ proxy<-Live('chart',session,chart=c);Update(proxy,theme='editorial')
+ wire<-jsonlite::fromJSON(session$wire,simplifyVector=FALSE)$x
+ expect_identical(wire$op,'patch');expect_null(wire$option$dataset)
+ expect_true(any(vapply(wire$option$series,function(s)!is.null(s$data),logical(1))))
+ before<-PlotOption(c);after<-PlotOption(proxy$chart)
+ for(i in seq_along(before$series))for(j in seq_along(before$series[[i]]$data)) {
+  a<-before$series[[i]]$data[[j]];b<-after$series[[i]]$data[[j]]
+  a$lineStyle<-a$itemStyle<-NULL;b$lineStyle<-b$itemStyle<-NULL
+  expect_identical(a,b)
+ }
+ patch<-get('.pe_theme_presentation',asNamespace('PlotEngine'))
+ bad<-after;bad$series[[1L]]$data[[1L]]$viEstimate<-99
+ expect_error(patch(before,bad),'cannot replace admitted data')
+ bad<-after;bad$series[[1L]]$data[[1L]]$coords[[1L]][[1L]]<-99
+ expect_error(patch(before,bad),'cannot replace admitted data')
+})

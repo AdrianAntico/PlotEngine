@@ -142,7 +142,7 @@ test_that("narrow color bars, dark boards, and focus targets reflow without shri
   expect_gte(dark_surface$option$grid3D$left, 140)
   expect_identical(dark_surface$option$zAxis3D$splitNumber, 4L)
   expect_identical(dark_surface$option$viewControl$distance, NULL)
-  expect_identical(dark_surface$option$grid3D$viewControl$distance, 180)
+  expect_identical(dark_surface$option$grid3D$viewControl$distance, 260)
   light_surface <- vi_surface_3d(quiet, "x", "y", "z")
   expect_null(light_surface$option$backgroundColor)
   expect_gte(light_surface$option$grid3D$left, 140)

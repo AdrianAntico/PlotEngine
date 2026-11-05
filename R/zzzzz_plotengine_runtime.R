@@ -632,10 +632,30 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
 
 # Reuse the existing mapping contract; omit every supplied table and scientific series field.
 .pe_theme_presentation <- function(before,after) {
- .vi_config_mapping_check(before,after)
+ # Native scientific painters may carry generated ink inside each row. Compare
+ # every observation/identity/coordinate after removing only native row styles;
+ # keep the ordinary guard unchanged for all other update paths.
+ scientific_rows<-function(option) {
+  ss<-.vi_config_components(option$series)
+  for(i in seq_along(ss))if(is.list(ss[[i]]$data)&&!is.data.frame(ss[[i]]$data))
+   ss[[i]]$data<-lapply(ss[[i]]$data,function(row) {
+    if(is.list(row)&&!is.null(names(row)))row[intersect(names(row),c('itemStyle','lineStyle','label','emphasis','blur','select'))]<-NULL
+    row
+   })
+  option$series<-ss;option
+ }
+ .vi_config_mapping_check(scientific_rows(before),scientific_rows(after))
  patch<-after;patch$dataset<-NULL
+ old_series<-.vi_config_components(before$series)
  ss<-.vi_config_components(patch$series)
- for(i in seq_along(ss))ss[[i]][setdiff(.vi_structural_series_fields(),'type')]<-NULL
+ for(i in seq_along(ss)) {
+  rows<-ss[[i]]$data
+  changed_rows<-!identical(old_series[[i]]$data,rows)
+  ss[[i]][setdiff(.vi_structural_series_fields(),'type')]<-NULL
+  # ECharts requires native row packets to recolor per-observation ink. This is
+  # explicit derived presentation transport, never a replaced supplied table.
+  if(changed_rows)ss[[i]]$data<-rows
+ }
  patch$series<-ss
  for(key in .vi_cfg_chr(.pe_authority()$axis_components))if(!is.null(patch[[key]])) {
   aa<-.vi_config_components(patch[[key]])
