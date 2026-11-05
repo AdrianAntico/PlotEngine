@@ -838,7 +838,7 @@ def paint_cartesian3d(option: dict, colors, paper, dark: bool=False, family: str
         out['visualMap']=scale
     if not isinstance(out.get('media'), list):
         phone_option = dict(grid3D=dict(
-            boxWidth=72, boxDepth=72, boxHeight=50, left=100, right=36, top=58, bottom=48,
+            boxWidth=72, boxDepth=72, boxHeight=50, left=24, right=24, top=58, bottom=48,
             viewControl=dict(distance=220)))
         # A media visualMap creates a color bar. Restyle one that already exists.
         if isinstance(out.get('visualMap'), (dict, list)):

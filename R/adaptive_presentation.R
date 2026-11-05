@@ -431,10 +431,10 @@
                               font = "600 13px \"Segoe UI\", system-ui, sans-serif",
                               label_room = NULL, legend = FALSE, scale = FALSE) {
   mid_left <- 72L
-  narrow_left <- 100L
+  narrow_left <- 24L
   if (is.numeric(label_room) && length(label_room) == 1L && is.finite(label_room)) {
     mid_left <- as.integer(max(72L, min(150L, label_room)))
-    narrow_left <- as.integer(max(100L, min(128L, label_room)))
+    # GL clips labels to its viewport: reserve room inside, not outside it.
   }
   mid <- list(
     grid3D = list(boxWidth = 90, boxDepth = 90, boxHeight = 64, left = mid_left, right = 108, top = 68, bottom = 48, viewControl = list(distance = 280)),
@@ -444,7 +444,7 @@
     title = .vi_title_wrap(620, 18)
   )
   phone <- list(
-    grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 36, top = 58, bottom = 48, viewControl = list(distance = 220)),
+    grid3D = list(boxWidth = 72, boxDepth = 72, boxHeight = 50, left = narrow_left, right = 24, top = 58, bottom = 48, viewControl = list(distance = 220)),
     xAxis3D = list(name = x_label, nameGap = 16, nameTextStyle = list(fontSize = 14), axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
     yAxis3D = list(name = y_label, nameGap = 16, nameTextStyle = list(fontSize = 14), axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
     zAxis3D = list(axisLabel = list(fontSize = 12, margin = 6, hideOverlap = TRUE)),
