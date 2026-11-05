@@ -7,6 +7,8 @@ def test_targeted_ink_survives_generated_phone_branch_and_archive(theme,tmp_path
     data=pl.DataFrame({"x":["A","B","C"],"value":[-0.,1.0000000000000002,2.5],"comparison":[1.,2.,3.]})
     chart=pe.Lines(data,x="x",y=["value","comparison"])
     chart=pe.Update(chart,SeriesStyle=pe.SeriesStyle(series="comparison",LineStyle=pe.LineStyle(width=5)))
+    pe.Save(chart,tmp_path/"before-theme.json")
+    assert pe.PlotOption(pe.Open(tmp_path/"before-theme.json"))==pe.PlotOption(chart)
     chart=pe.Update(chart,theme=theme)
     pe.Save(chart,tmp_path/"chart.json")
     restored=pe.Open(tmp_path/"chart.json")

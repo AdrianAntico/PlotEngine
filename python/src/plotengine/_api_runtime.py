@@ -183,6 +183,10 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     if chart._recipe is not None:
         result._recipe=dict(chart._recipe)
         result._recipe['native']=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
+        if 'series' in patch:
+            from .theme_application import authored_media_series_ink
+            result._option=authored_media_series_ink(result._option,result._recipe)
+            presentation_patch(before,result._option)
     count=lambda value:len(value) if isinstance(value,list) else 1 if isinstance(value,dict) else 0
     component_shape=any(key not in ('media','options') and spec.get('component_array') and key in patch and count(chart._option.get(key))!=count(result._option.get(key)) for key,spec in SCHEMA['nodes']['EChartsOption']['keys'].items())
     if (replace_merge or component_shape) and result._recipe is not None and not chart._frames:

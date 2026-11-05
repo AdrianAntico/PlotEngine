@@ -50,6 +50,29 @@ def clear_theme_series_appearance(option, previous):
             out['media']=branches
     return out
 
+def authored_media_series_ink(option, recipe):
+    """Overlay authored ink on generated queries; never copy scientific arrays."""
+    authored=recipe.get('native') or {}
+    if 'media' in authored or not isinstance(option.get('media'),list):return option
+    entries=authored.get('series') or []
+    entries=entries if isinstance(entries,list) else [entries]
+    if not entries:return option
+    from .design import merge
+    keys=('lineStyle','itemStyle','areaStyle','label','labelLine','emphasis','select','blur')
+    def ink(node,i):
+        roots=option.get('series') or []
+        identity=node.get('id') or (roots[i].get('id') if i<len(roots) else None)
+        own=next((e for e in entries if isinstance(e,dict) and identity is not None and e.get('id')==identity),None)
+        if own is None and i<len(entries) and isinstance(entries[i],dict) and not entries[i].get('id'):own=entries[i]
+        return merge(node,{k:deepcopy(own[k]) for k in keys if k in own}) if own else node
+    branches=[]
+    for branch in option['media']:
+        local=branch.get('option') or {}
+        if isinstance(local.get('series'),list):local=dict(local,series=[ink(node,i) if isinstance(node,dict) else node for i,node in enumerate(local['series'])])
+        branches.append(dict(branch,option=local))
+    return dict(option,media=branches)
+
+
 def apply_theme_appearance(option, theme, choices=None, recipe=None):
     from .design import merge
     choices=choices or {};recipe=recipe or {}
@@ -202,18 +225,6 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                         if layer.get('line_width') is not None:paint.setdefault('lineStyle',{})['width']=layer['line_width']
                         own=layer.get('options') or {}
                         paint=merge(paint,{k:v for k,v in own.items() if k in ('lineStyle','itemStyle','label','select','blur','emphasis')})
-                if media:
-                    # Generated phone appearance must not undo caller-owned
-                    # series ink after save/reopen. Explicit native media is
-                    # resolved separately and retains its higher precedence.
-                    authored=(recipe.get('native') or {}).get('series') or []
-                    authored=authored if isinstance(authored,list) else [authored]
-                    identity=node.get('id') or ((option.get('series') or [{}])[i].get('id') if i<len(option.get('series') or []) else None)
-                    own=next((entry for entry in authored if isinstance(entry,dict) and identity is not None and entry.get('id')==identity),None)
-                    if own is None and i<len(authored) and isinstance(authored[i],dict) and not authored[i].get('id'):own=authored[i]
-                    if own:
-                        keys=('lineStyle','itemStyle','areaStyle','label','labelLine','emphasis','select','blur')
-                        paint=merge(paint,{key:deepcopy(own[key]) for key in keys if key in own})
                 return merge(node,paint)
             out['series']=components(out['series'],series)
         if not media and isinstance(out.get('media'),list) and 'media' not in (recipe.get('native') or {}):
@@ -234,4 +245,4 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                     paint={p:{k:v for k,v in (own.get(p) or {}).items() if k in ('color','fontFamily')} for p in ('axisLabel','nameTextStyle')}
                     branch['option'][key]=components(branch['option'][key],lambda node,i:merge(node,paint))
         return out
-    return appearance(option)
+    return authored_media_series_ink(appearance(option),recipe)
