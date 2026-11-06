@@ -71,3 +71,16 @@ Run the maintained ten workflow sources separately. Python workflow 08 starts an
 interactive server and is syntax-checked by the unattended runner; R workflow 08
 constructs the Shiny application. Actual live-browser checks are a separate
 acceptance boundary, not implied by constructing an app.
+
+
+## Regenerate presentation without rerunning the charts
+
+With the development-only Pillow dependency available, run:
+
+```text
+python tools/assemble_plotengine_readme.py --documents-only
+python tools/check_plotengine_docs.py
+python tools/test_plotengine_docs.py
+```
+
+This mode checks the existing image/example hashes, preserves the original capture manifest and produces proportionally fitted, uniformly padded 640x400 PNG thumbnails. Only an exactly uniform outer border can be trimmed; internal plot and scientific-context pixels are retained. Every thumbnail links its unchanged full-resolution capture. No new installed runtime acceptance is inferred from documentation regeneration. GitHub tables, links, disclosures and img width attributes are used; no CSS-dependent layout or cropped object-fit images are required. The integrity gate rejects known mojibake, broken local image/link/anchor references and malformed disclosure tags.

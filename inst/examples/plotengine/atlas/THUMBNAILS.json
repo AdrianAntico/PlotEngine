@@ -1,0 +1,3402 @@
+[
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/areas-minimal-python.png",
+    "sha256": "d30712fa8a1db1d3e6ca506f7ae7e6d16e67a58c5b0ade615752fd7d0c827619",
+    "full_resolution": "man/figures/plotengine-atlas/areas-minimal-python.png",
+    "full_sha256": "4cea4ff0ed99b66dcee980023e080ab7d2f0cf6d4da7840f5efff111b2a243e6",
+    "uniform_border_crop": [
+      5,
+      9,
+      1089,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/areas-customized-python.png",
+    "sha256": "581ad25684c82f2457f69eb5906739d4911c94c8d0e480012c602e32fa88ae1c",
+    "full_resolution": "man/figures/plotengine-atlas/areas-customized-python.png",
+    "full_sha256": "6fe7291b2752c1bff4c55699bb224943d7e882a577e799eeeb4448e9028bae95",
+    "uniform_border_crop": [
+      5,
+      11,
+      1089,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bar3d-minimal-python.png",
+    "sha256": "3b3c65a7ff852b93a9fb33cc6cd48074cae8e03fc998aa1a9dc0fa821629dd1b",
+    "full_resolution": "man/figures/plotengine-atlas/bar3d-minimal-python.png",
+    "full_sha256": "8774a1b9f5f28a21e55a2dff64ca71483db1af427c658c9b7840fb049ea946d5",
+    "uniform_border_crop": [
+      359,
+      0,
+      1100,
+      526
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bar3d-customized-python.png",
+    "sha256": "f0a25a658c4d29465ee2962282ff6fbc412bebcfc10b8621d7a078d72671d90c",
+    "full_resolution": "man/figures/plotengine-atlas/bar3d-customized-python.png",
+    "full_sha256": "405b4c7e62f842d3f4156e9007f173b1ab14b550054ee25c0214441390ee3eab",
+    "uniform_border_crop": [
+      18,
+      0,
+      1100,
+      536
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bars-minimal-python.png",
+    "sha256": "1e1173391767663a4997e522b38624e6ec666f5af24d6ccf6c88c6e52a46137e",
+    "full_resolution": "man/figures/plotengine-atlas/bars-minimal-python.png",
+    "full_sha256": "73ce419f9943d56565071b24bad1c93f0002e40e8e88fb52c23cb2becd989ed4",
+    "uniform_border_crop": [
+      16,
+      16,
+      1084,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bars-customized-python.png",
+    "sha256": "760d67f40898cc0a352f59c3ca503b83e15fa2e22757b7779661e49bae05c36b",
+    "full_resolution": "man/figures/plotengine-atlas/bars-customized-python.png",
+    "full_sha256": "3759d463fe7f2e55bb27b80bc8ad2d4074ec0d4537a689917e930620ea5f7587",
+    "uniform_border_crop": [
+      17,
+      16,
+      1084,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/boxes-minimal-python.png",
+    "sha256": "e5b83e02b8655aaa67111b2a88a1c871143fbdbab3518794c6a48b8fb4f42d63",
+    "full_resolution": "man/figures/plotengine-atlas/boxes-minimal-python.png",
+    "full_sha256": "951eebee8268b071e4f39b266f3fc915e2bc95a7a225eb6edf8136a26ea74bf7",
+    "uniform_border_crop": [
+      43,
+      79,
+      1084,
+      408
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/boxes-customized-python.png",
+    "sha256": "3fea88b10ed02abe1a65a1016e3001c7c6bf7f8c01cdceba801033016935fd15",
+    "full_resolution": "man/figures/plotengine-atlas/boxes-customized-python.png",
+    "full_sha256": "9310d23ecb65a9e836b16a4ebe81a25baba413a70a720f7955266ad2fe77da99",
+    "uniform_border_crop": [
+      17,
+      16,
+      1084,
+      408
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/calendar-minimal-python.png",
+    "sha256": "a8d91c95f270364819e72cbbcc4b5631a093b6cfc2ad4b84a5d4982ba1c18412",
+    "full_resolution": "man/figures/plotengine-atlas/calendar-minimal-python.png",
+    "full_sha256": "2d99ac23f5f93f50025d5272b9900fa977bafac3fddf1d40a0a48a812dbcdcb9",
+    "uniform_border_crop": [
+      15,
+      60,
+      1089,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/calendar-customized-python.png",
+    "sha256": "cbdcf855f8fef7cc2bfb0c038e7b0f83ff593a343c426e01fc3f6f2afa228810",
+    "full_resolution": "man/figures/plotengine-atlas/calendar-customized-python.png",
+    "full_sha256": "c0bc73a8752f551ddbc03449546b719365975b3d93ec479c36f6a83a2207af1c",
+    "uniform_border_crop": [
+      15,
+      17,
+      1089,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/candles-minimal-python.png",
+    "sha256": "0cf11e5b2759ddae1f09eb6445eba8ae42782b63aba75d9f37d3cd6e3b56f055",
+    "full_resolution": "man/figures/plotengine-atlas/candles-minimal-python.png",
+    "full_sha256": "c0de9327845c5de657650833927549b2cc5969fedde369ba9f080ccb0e2b4de8",
+    "uniform_border_crop": [
+      21,
+      78,
+      1084,
+      425
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/candles-customized-python.png",
+    "sha256": "98018aa5386884ff43332f2140dd7b2b8ba0b0e82aa898496bbddbee3bcecb4b",
+    "full_resolution": "man/figures/plotengine-atlas/candles-customized-python.png",
+    "full_sha256": "104608f53f51a4e5e2d23bba099d2cdbc3a37a499dc5a0b40e8d8b718e7984d1",
+    "uniform_border_crop": [
+      17,
+      16,
+      1084,
+      425
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/chord-minimal-python.png",
+    "sha256": "1766ac480d5a0b64ff220c153a11667b27bb09bf2403c0eb8ae18aae1d8d6eb8",
+    "full_resolution": "man/figures/plotengine-atlas/chord-minimal-python.png",
+    "full_sha256": "7de938ebc3d4545335b7bbd404bea6b940358836dfaaf6671e5ce28839bac2c7",
+    "uniform_border_crop": [
+      248,
+      18,
+      1075,
+      454
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/chord-customized-python.png",
+    "sha256": "3d4e39b370f09b60cfd67eb9cbd49d2a00af2517915e37392ba7000ddfd77607",
+    "full_resolution": "man/figures/plotengine-atlas/chord-customized-python.png",
+    "full_sha256": "cdd36fd5228a782a588b741b729b1cb99522f1e524226a71e47fea7b0e231202",
+    "uniform_border_crop": [
+      8,
+      11,
+      1075,
+      454
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/diagnostics-minimal-python.png",
+    "sha256": "d5fd239d215ccfa2ea1a507be62ab6ffb041595f3e8dcf6022921274b40c5460",
+    "full_resolution": "man/figures/plotengine-atlas/diagnostics-minimal-python.png",
+    "full_sha256": "ffefa23cc2fd586d2d12d6090c6dc72aa5331d5904e4a509857c2d33f28713fe",
+    "uniform_border_crop": [
+      18,
+      16,
+      1091,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/diagnostics-customized-python.png",
+    "sha256": "997c17f9f0e7a1c9e3fcaf84b01ec4350e8d09048ec0eec5d66dd70da71140f0",
+    "full_resolution": "man/figures/plotengine-atlas/diagnostics-customized-python.png",
+    "full_sha256": "ac87e66fbb4dd9a318d11670af3bbcb474dfa03eb443e3855672e742715cc184",
+    "uniform_border_crop": [
+      18,
+      16,
+      1091,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/distribution-minimal-python.png",
+    "sha256": "64a11b6090ef0bc69a4f18c5183cd61eccc38381b29b1fd1a858085ce667bdbd",
+    "full_resolution": "man/figures/plotengine-atlas/distribution-minimal-python.png",
+    "full_sha256": "d77746357458be07dc24012a6a804857ce8a03143271914340fc65e459ef4cd2",
+    "uniform_border_crop": [
+      16,
+      16,
+      1090,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/distribution-customized-python.png",
+    "sha256": "72da38c4897db9e46fbef3e94949be2f2f4c6f1cf50a1535d577621357e01681",
+    "full_resolution": "man/figures/plotengine-atlas/distribution-customized-python.png",
+    "full_sha256": "2e82605da0472ac0401c7d276711d5e77c590a6d375de98a5f973188755d89a8",
+    "uniform_border_crop": [
+      17,
+      17,
+      1090,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/forest-minimal-python.png",
+    "sha256": "4f87a9afe3a4b6cd2aaf389e34ea0d31e58f4a008cd5595fa650340cab972df3",
+    "full_resolution": "man/figures/plotengine-atlas/forest-minimal-python.png",
+    "full_sha256": "771bd873f49447c1d77c93e2d2dee4cbe9721dee9545c193e6d8ec433bc8faad",
+    "uniform_border_crop": [
+      0,
+      15,
+      1092,
+      604
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/forest-customized-python.png",
+    "sha256": "ee1a05ae7ba5a0224aa0add32f687c4a3e20f130ec87dedea0ee2c0dec1c3ac3",
+    "full_resolution": "man/figures/plotengine-atlas/forest-customized-python.png",
+    "full_sha256": "47064e2b59211f0e3d9927256bd02bb5432fe97cc27c9fe2d919933eda61a402",
+    "uniform_border_crop": [
+      0,
+      16,
+      1092,
+      604
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/funnel-minimal-python.png",
+    "sha256": "3ace5722336c284ccbb212fe653bf02a5ca0adf40fc8b35594d5ed3d82391f31",
+    "full_resolution": "man/figures/plotengine-atlas/funnel-minimal-python.png",
+    "full_sha256": "b952aea381ed6670adb56fc067ba594bb9106d4c869153d12b6090f27d48136a",
+    "uniform_border_crop": [
+      17,
+      26,
+      1075,
+      447
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/funnel-customized-python.png",
+    "sha256": "e7b61ed8e06640a8b48eff73b8cb9c1e154e283d2bfa326a1e0d345565fce13c",
+    "full_resolution": "man/figures/plotengine-atlas/funnel-customized-python.png",
+    "full_sha256": "161cd0830bb591bae9e3d074ab8227e5d2d5789971218776a7fe361e2777e3e7",
+    "uniform_border_crop": [
+      15,
+      16,
+      1075,
+      443
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gauge-minimal-python.png",
+    "sha256": "15ae08296fc9c3bb1feb8fbd84cab9bdd6331885137da67dad9e4859efb68361",
+    "full_resolution": "man/figures/plotengine-atlas/gauge-minimal-python.png",
+    "full_sha256": "9c8c48a080a2b866819614bd799882dd602399a4abdccedb1dca2b405b390703",
+    "uniform_border_crop": [
+      17,
+      27,
+      1075,
+      419
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gauge-customized-python.png",
+    "sha256": "e5eaaae65c58b90225329d85ad65256d538da601149c932b26c3d9075f46fd2f",
+    "full_resolution": "man/figures/plotengine-atlas/gauge-customized-python.png",
+    "full_sha256": "b4a89f89386fc7a44a44954284324d58794a5202f53d6606e831497dd7f0ce19",
+    "uniform_border_crop": [
+      17,
+      17,
+      1075,
+      419
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/heatmap-minimal-python.png",
+    "sha256": "d79fe63af72bed74cf98aac646035c08c751895a5a346731752d5cd684205fd1",
+    "full_resolution": "man/figures/plotengine-atlas/heatmap-minimal-python.png",
+    "full_sha256": "9fff2ae8e3ff684364f282873c089f6728a5f8ef8e538bf959c7bdb91e181afc",
+    "uniform_border_crop": [
+      58,
+      79,
+      1078,
+      439
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/heatmap-customized-python.png",
+    "sha256": "894eb45aa3c6ba4e257159ac22f738d99fecaedabb7f89d11d960592e5f8de82",
+    "full_resolution": "man/figures/plotengine-atlas/heatmap-customized-python.png",
+    "full_sha256": "562ebc11e1ef32414c5667e5de658d4ba04e48f6463a21e0053f23505ed47d7a",
+    "uniform_border_crop": [
+      7,
+      11,
+      1078,
+      439
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/histogram-minimal-python.png",
+    "sha256": "7796861b6e78ba6f0bed850b56cf4fde9e27b747b17a6dd161a84039a77f3766",
+    "full_resolution": "man/figures/plotengine-atlas/histogram-minimal-python.png",
+    "full_sha256": "253e786bf272b38daa4b3b4d527c7c230c26c0fb00e81f63f5718038945bbdb2",
+    "uniform_border_crop": [
+      16,
+      16,
+      1095,
+      432
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/histogram-customized-python.png",
+    "sha256": "ed20084d33516f176667920dddd8127f2c5617d91360c77e46abc53dbe33f290",
+    "full_resolution": "man/figures/plotengine-atlas/histogram-customized-python.png",
+    "full_sha256": "6bcb6222f6ef5a9d3f54b77e81de896a73ff61462c8c2eb4c56a429535e3d9b4",
+    "uniform_border_crop": [
+      16,
+      17,
+      1095,
+      432
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/lines-minimal-python.png",
+    "sha256": "c29d36e03d61bcc049566487fcabe13a4ea36d3bb23dfbf1b09eea8df35e9941",
+    "full_resolution": "man/figures/plotengine-atlas/lines-minimal-python.png",
+    "full_sha256": "db7c6bd2fb5bcbc2ab0e856a8f28d891716b3278708fec0d33f4e0c83f3fe111",
+    "uniform_border_crop": [
+      16,
+      16,
+      1089,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/lines-customized-python.png",
+    "sha256": "393f9b54b00db1733aa8045a31200ef44334815b94ef988ac627d1d5b6c63f79",
+    "full_resolution": "man/figures/plotengine-atlas/lines-customized-python.png",
+    "full_sha256": "1a25e363342f6329d088f7044ffb47018074ef054149b2c2410da89a18c6bc82",
+    "uniform_border_crop": [
+      17,
+      16,
+      1089,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/network-minimal-python.png",
+    "sha256": "f0bcaf286bf063915f011dd7ae530cd9b1da9d8e5aa3b9a353e824ae2d869c7c",
+    "full_resolution": "man/figures/plotengine-atlas/network-minimal-python.png",
+    "full_sha256": "73b0c7ca6740fc777c8f63ad5c112663c6fce37e6d2e16423f73b972220cc7e4",
+    "uniform_border_crop": [
+      272,
+      79,
+      1075,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/network-customized-python.png",
+    "sha256": "f3b400ca5f3accd183df21fde5273259a1030718d02d99b2ce7028bd7368af2d",
+    "full_resolution": "man/figures/plotengine-atlas/network-customized-python.png",
+    "full_sha256": "f7e06bde1fdbfac588f8f9322a87aa6f86776bd7f8ff61aef1a13d9110c8d307",
+    "uniform_border_crop": [
+      17,
+      16,
+      1075,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/parallel-minimal-python.png",
+    "sha256": "175a4ee14ce3260d6e35161fa6515131ec25aefa7823f8b2b506478ca2facac0",
+    "full_resolution": "man/figures/plotengine-atlas/parallel-minimal-python.png",
+    "full_sha256": "92468128de22dd2f676617e19e9e1b34aa6bccb440a9b9e73b625c210c62c83a",
+    "uniform_border_crop": [
+      17,
+      15,
+      1075,
+      431
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/parallel-customized-python.png",
+    "sha256": "2402d6889ef4d9c4f497b90c708310bfe9d86078feafb44d29908fdbaafb2bb9",
+    "full_resolution": "man/figures/plotengine-atlas/parallel-customized-python.png",
+    "full_sha256": "6e24f03879cf560a6765fcec5b9f6c79e9d7a0995ecf1879bceccda76eda6a34",
+    "uniform_border_crop": [
+      17,
+      16,
+      1075,
+      431
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/path3d-minimal-python.png",
+    "sha256": "72442af697f9f512039df17600ce702dd716167f77a11e75107e0ac3aa0693b2",
+    "full_resolution": "man/figures/plotengine-atlas/path3d-minimal-python.png",
+    "full_sha256": "90943ed84dc89ad5667a1b9d239bd9b7a1289ac9faaf21c2514c88a13ec2d3a4",
+    "uniform_border_crop": [
+      149,
+      0,
+      1100,
+      632
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/path3d-customized-python.png",
+    "sha256": "699b83402d0a49339b7207aa3b5d3b6e58fbb61aecdd6931c61016803849bf8d",
+    "full_resolution": "man/figures/plotengine-atlas/path3d-customized-python.png",
+    "full_sha256": "4500aa4353678fd6bdb8d553e4b662632dc4f7cde2befbef14568879140f42c5",
+    "uniform_border_crop": [
+      18,
+      0,
+      1100,
+      632
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/pie-minimal-python.png",
+    "sha256": "7a9880f6eec1b83463061fa752074e1e750f82e6e2040556040235f808973a90",
+    "full_resolution": "man/figures/plotengine-atlas/pie-minimal-python.png",
+    "full_sha256": "a2d8845b4f2f18f7776d549991ef6a5d366eea391e858a850d34537a20afc048",
+    "uniform_border_crop": [
+      8,
+      2,
+      1075,
+      401
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/pie-customized-python.png",
+    "sha256": "9ea56380287dfc2fa46506e937f49562e9a200734b88ea3d7bf118f43abed5fb",
+    "full_resolution": "man/figures/plotengine-atlas/pie-customized-python.png",
+    "full_sha256": "e4593a4cb6fd3220e20f80ee99673862435d9d7c8bccc1758075be122307bf71",
+    "uniform_border_crop": [
+      7,
+      2,
+      1075,
+      401
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points-minimal-python.png",
+    "sha256": "0fc1cbe7e8a76628a6dd0ae0601b025af54d1cf38a5b744d0b0d6d6594be9232",
+    "full_resolution": "man/figures/plotengine-atlas/points-minimal-python.png",
+    "full_sha256": "f74bff3c24f84978073a1618fd69dd8a07d2766ae152c68ea33a36e702570032",
+    "uniform_border_crop": [
+      15,
+      16,
+      1091,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points-customized-python.png",
+    "sha256": "38a7e4ccb95fe461b079e9d890c38e06bf8b7d6de4b3ba871eee5dbec9a2f495",
+    "full_resolution": "man/figures/plotengine-atlas/points-customized-python.png",
+    "full_sha256": "01328b119673c12280cf624a3b941e14bb30494035f3cfff2c19f9499fa2c63f",
+    "uniform_border_crop": [
+      15,
+      16,
+      1091,
+      423
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points3d-minimal-python.png",
+    "sha256": "5aa31d20de6e1d871838c15c51a1079a072e55ff18fc432601d57aa3de7a8b87",
+    "full_resolution": "man/figures/plotengine-atlas/points3d-minimal-python.png",
+    "full_sha256": "e780b0283e9e32b83c7342b3aa29f22d81c15c4b982143b792e7802f7fbe1e62",
+    "uniform_border_crop": [
+      240,
+      0,
+      1100,
+      551
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points3d-customized-python.png",
+    "sha256": "e25403b5eae7bb4454abf95b3a23df5deec3e6a1b7ebd25aa5e370908529e9f2",
+    "full_resolution": "man/figures/plotengine-atlas/points3d-customized-python.png",
+    "full_sha256": "40ede89bc8b45603676e34367e75ae1f79975ec10e95a19b4777ba24fef5ccd0",
+    "uniform_border_crop": [
+      17,
+      0,
+      1100,
+      573
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/radar-minimal-python.png",
+    "sha256": "7eb4f73b537f1def5ac78bbbb7829bc2468622c3713a30abc573813d44cc7728",
+    "full_resolution": "man/figures/plotengine-atlas/radar-minimal-python.png",
+    "full_sha256": "223259312b62a5ebe1b01068988e1d9b594ace9bd40fbacf8cc2c3b6d6b03812",
+    "uniform_border_crop": [
+      349,
+      79,
+      1075,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/radar-customized-python.png",
+    "sha256": "b0ffa269593167a2770a2db8504377881e463f46299dffe6624832c2a77caa6d",
+    "full_resolution": "man/figures/plotengine-atlas/radar-customized-python.png",
+    "full_sha256": "1b6a62a5c71e74b12afc84ce2d49735dba3023d031aacc9876607d13bba503d1",
+    "uniform_border_crop": [
+      18,
+      16,
+      1075,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sankey-minimal-python.png",
+    "sha256": "9f5c6f5209cf1549d50f7663e71ac63afe84c21af0c5818c9057103b4d7a0d15",
+    "full_resolution": "man/figures/plotengine-atlas/sankey-minimal-python.png",
+    "full_sha256": "3bd26f2880e82ba9e0c7984fb4c1a4f46f887fc527beb958b6ddc91b37762a77",
+    "uniform_border_crop": [
+      0,
+      72,
+      1075,
+      448
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sankey-customized-python.png",
+    "sha256": "99c05905e406c2dc42a63e2d8ece1fc7020e9459b2585c8bbbdc27a4651364e8",
+    "full_resolution": "man/figures/plotengine-atlas/sankey-customized-python.png",
+    "full_sha256": "5811ee659c41110d30d7b48fba1860c3c14c4b285e2f8c8b2af2f92d82b0a51b",
+    "uniform_border_crop": [
+      0,
+      16,
+      1075,
+      448
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/scene-minimal-python.png",
+    "sha256": "62380c4511c80fd387bbc749b083f1bafdd010be90f03ba8de32dd93ed0a77f0",
+    "full_resolution": "man/figures/plotengine-atlas/scene-minimal-python.png",
+    "full_sha256": "6dfff3fef07cf1498fe88cb7002923270dded64b4acad57557da4a929b837337",
+    "uniform_border_crop": [
+      74,
+      79,
+      1075,
+      454
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/scene-customized-python.png",
+    "sha256": "0f8d53c9e2942fef8840b655229ba8bea5f571d4ffdd659150aa5b1c68c6c22c",
+    "full_resolution": "man/figures/plotengine-atlas/scene-customized-python.png",
+    "full_sha256": "6a286eae8f6888f7b2d0654d3574e0ed165ed2f753eac0269524892b428739e7",
+    "uniform_border_crop": [
+      17,
+      17,
+      1075,
+      454
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sunburst-minimal-python.png",
+    "sha256": "e867906e1e4545ef6bbfafdbb16ee644c96b0135fb5787d53ff80e48e40e76e7",
+    "full_resolution": "man/figures/plotengine-atlas/sunburst-minimal-python.png",
+    "full_sha256": "7d44a7cb3b9245ff85910b77bc3427990befd6cf2dd58d46404a32173f5edb44",
+    "uniform_border_crop": [
+      17,
+      27,
+      1075,
+      441
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sunburst-customized-python.png",
+    "sha256": "ae9ec87694c90ec524a1420e9182a64db895939a9e9c15b5123a5a2f03dfc17c",
+    "full_resolution": "man/figures/plotengine-atlas/sunburst-customized-python.png",
+    "full_sha256": "1787f8bb00b1bef1dfc6492c8ef562a759c99121783e2fe511fbb613502817f3",
+    "uniform_border_crop": [
+      8,
+      11,
+      1075,
+      436
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surface3d-minimal-python.png",
+    "sha256": "3a81ccee725d0d0f4e76a8423bd29fab8128ed0eb8996eacca0780bd8efca52b",
+    "full_resolution": "man/figures/plotengine-atlas/surface3d-minimal-python.png",
+    "full_sha256": "52839c78ccc18097b60094dd3dba7d2151f7db2b632452083b640bb2f994b0b0",
+    "uniform_border_crop": [
+      187,
+      0,
+      1100,
+      549
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surface3d-customized-python.png",
+    "sha256": "ddce66f4ee51263dbc65c6bc1d135cd6b08507711b5a040121fed9a11a1c8c01",
+    "full_resolution": "man/figures/plotengine-atlas/surface3d-customized-python.png",
+    "full_sha256": "dc87dee5cc7b5c1a6edf88c00d68bf2d7a76df7762854dd91f153d68a9a22a0d",
+    "uniform_border_crop": [
+      18,
+      0,
+      1100,
+      571
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-python.png",
+    "sha256": "ba5ad7249fa0ad14bb49bfbcffc38d977a080ebcfa1cc2c1cbb3998a64031a6c",
+    "full_resolution": "man/figures/plotengine-atlas/surfaceviews-minimal-python.png",
+    "full_sha256": "be0f3ba567ed612ea153e7a7827745ca4d176213b99b0750e989c8ee597f24c9",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      1299
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surfaceviews-customized-python.png",
+    "sha256": "1a4e949d9768873411072411c7188d6d4472141ab7b733e39efa5e886243b78d",
+    "full_resolution": "man/figures/plotengine-atlas/surfaceviews-customized-python.png",
+    "full_sha256": "3480f49ae536c70e99804cd8734a5842bac6e646204775e4af11296d4eb97d83",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      1299
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ternary-minimal-python.png",
+    "sha256": "1db3bb429c5a41c9f32601153c891d372901e62ad0ac622100a79462dcc2bbf3",
+    "full_resolution": "man/figures/plotengine-atlas/ternary-minimal-python.png",
+    "full_sha256": "de883c6f95ea0b03332626104ae95555b2996c62a56984ce239289635924b423",
+    "uniform_border_crop": [
+      17,
+      15,
+      1075,
+      634
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ternary-customized-python.png",
+    "sha256": "45de584dd2c3c90a07f201a64a27d32c0bf09ccf0ac8855938f287e8dfdd506f",
+    "full_resolution": "man/figures/plotengine-atlas/ternary-customized-python.png",
+    "full_sha256": "5d243e1cb90508287921c8d50f1f275864d85e2bcef12af20728df0ea202651b",
+    "uniform_border_crop": [
+      17,
+      16,
+      1075,
+      634
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/transitions-minimal-python.png",
+    "sha256": "ee29beca26097fe446f8bd045500bc7fc495dacf65c063d98934505121f2e98d",
+    "full_resolution": "man/figures/plotengine-atlas/transitions-minimal-python.png",
+    "full_sha256": "96523d2627924977d9e407f258760ac1f47210f2861d7177bb8e4a1186b5b597",
+    "uniform_border_crop": [
+      425,
+      79,
+      1075,
+      356
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/transitions-customized-python.png",
+    "sha256": "fb1e5c8065603a144651f7eb9634273a4371bfe9779a0a24482ec2564bd32b7a",
+    "full_resolution": "man/figures/plotengine-atlas/transitions-customized-python.png",
+    "full_sha256": "f38ef09765a12e24e629a582502fdca38a373025918fd12bbe033428a51bb0c2",
+    "uniform_border_crop": [
+      17,
+      17,
+      1075,
+      356
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/tree-minimal-python.png",
+    "sha256": "a0513ae494c29cf66f15e84d4116a522c0d8ec2bf5e4af76101257542f9cfe52",
+    "full_resolution": "man/figures/plotengine-atlas/tree-minimal-python.png",
+    "full_sha256": "07442a226d5d1631bf841779c43c33cbdff922a70d98c9666da78b999d7cf0b0",
+    "uniform_border_crop": [
+      32,
+      79,
+      1087,
+      370
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/tree-customized-python.png",
+    "sha256": "cbdd28b2dcafe6862a9e32cd56fb658660312cf6c2e03bdfe8ad2e6c905d6c46",
+    "full_resolution": "man/figures/plotengine-atlas/tree-customized-python.png",
+    "full_sha256": "41d5596ee6b2ebc23801ba9e96b572b6aeb3b4cade867b184511a39ff712b940",
+    "uniform_border_crop": [
+      17,
+      16,
+      1087,
+      370
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/treemap-minimal-python.png",
+    "sha256": "ac1f9aded4e184177c19c67624f52d662aa9205c25fa64f942ee713e55a47fd9",
+    "full_resolution": "man/figures/plotengine-atlas/treemap-minimal-python.png",
+    "full_sha256": "4b4f9132aed3e715638628e8b27e59ada928bfc6f9b3ff9de19982b96ba48302",
+    "uniform_border_crop": [
+      9,
+      27,
+      1088,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/treemap-customized-python.png",
+    "sha256": "1d6c7204dd9c34150ee080145c128f8740d18b9300289b8f0de23acb6a90d435",
+    "full_resolution": "man/figures/plotengine-atlas/treemap-customized-python.png",
+    "full_sha256": "46cb0b9cd4aeeddccf631150e19c8bbbddbee35666fda960e1a51f5a6f9ca58e",
+    "uniform_border_crop": [
+      8,
+      10,
+      1088,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors-minimal-python.png",
+    "sha256": "fa687f0e7e9a14a95164b387442da6e6997b01a93675d194ac1ed2ba45950f4e",
+    "full_resolution": "man/figures/plotengine-atlas/vectors-minimal-python.png",
+    "full_sha256": "dbc324b956a510dab8254a5f8854ec52f6182d8f2051ce96705fcd9c44a4d415",
+    "uniform_border_crop": [
+      16,
+      16,
+      1100,
+      634
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors-customized-python.png",
+    "sha256": "741dc212d744b4911b7e96ce1cf02283b1ff1350a6330384b150e81181f32e5d",
+    "full_resolution": "man/figures/plotengine-atlas/vectors-customized-python.png",
+    "full_sha256": "a2749abaf78fe064b5706298f788e88e21cef1335ce464a2e7e24f426f7639c0",
+    "uniform_border_crop": [
+      16,
+      17,
+      1100,
+      634
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors3d-minimal-python.png",
+    "sha256": "f99cd906a862a77b3c990700a80d72a8d6842f2ce9250dce1a683333acee1f6a",
+    "full_resolution": "man/figures/plotengine-atlas/vectors3d-minimal-python.png",
+    "full_sha256": "16e718d2deac6bff492f287ec0f34e73cb5162f3ee72981cdc87e8306afa5087",
+    "uniform_border_crop": [
+      152,
+      0,
+      1100,
+      527
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors3d-customized-python.png",
+    "sha256": "af563b8f53486fbb12e7d8ebfdf63acec522bbbcb63a1602dd9e226f7e152eb9",
+    "full_resolution": "man/figures/plotengine-atlas/vectors3d-customized-python.png",
+    "full_sha256": "3c71b63cf41c72e528318bab2e3ab58ffb636d042b0be24fe539b50bc4c676b9",
+    "uniform_border_crop": [
+      16,
+      0,
+      1100,
+      573
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/areas-minimal-r.png",
+    "sha256": "b8be90fdec53f208c7881ef588808c4b513ba7313275f523b96c0cc357b54060",
+    "full_resolution": "man/figures/plotengine-atlas/areas-minimal-r.png",
+    "full_sha256": "9e78e76676074a56a4ca042cfbbeb73ad70846cd7c6a5cc3fc8aadf3498e1f88",
+    "uniform_border_crop": [
+      7,
+      9,
+      1116,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/areas-customized-r.png",
+    "sha256": "479369ee38d7581d38046d59a551f5a578a9a581a840d00eb3ea05990b0bb267",
+    "full_resolution": "man/figures/plotengine-atlas/areas-customized-r.png",
+    "full_sha256": "f5c1260c6173f50fd0fd61e9198e5b30f841738ac7b078365685e9588756e5f5",
+    "uniform_border_crop": [
+      7,
+      11,
+      1116,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bar3d-minimal-r.png",
+    "sha256": "ec3c57ece0dfafa67a7ce4bbdc1409b342904f9a3295c32b86682a16a0f904c6",
+    "full_resolution": "man/figures/plotengine-atlas/bar3d-minimal-r.png",
+    "full_sha256": "536307f3e08c7c5715f910f5ec0150220d59c4939c31f3d75ca5e91aa727aa9f",
+    "uniform_border_crop": [
+      399,
+      0,
+      1140,
+      499
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bar3d-customized-r.png",
+    "sha256": "0757da4165a39e8639eded9cc2bbc1ba378c64d6a921745318fd394ece9bd5f8",
+    "full_resolution": "man/figures/plotengine-atlas/bar3d-customized-r.png",
+    "full_sha256": "eec2e06e56339eedaa4b1f123dfb62381d9fdcb493e2d28f4117c582d987afa8",
+    "uniform_border_crop": [
+      18,
+      0,
+      1140,
+      511
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bars-minimal-r.png",
+    "sha256": "12f2cbbc32186939ed3f9a04d8e73ba89ae6a4ee6ecc597f3e88d945448d1d24",
+    "full_resolution": "man/figures/plotengine-atlas/bars-minimal-r.png",
+    "full_sha256": "4ceba354bb9abb486f10ee213e71bf49cc953e0d81fb83f600cfaa77d5b395aa",
+    "uniform_border_crop": [
+      16,
+      19,
+      1115,
+      420
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bars-customized-r.png",
+    "sha256": "3de9e1d59a4ffc60cb8a6c0dddf23ebdce02a079ab6ebf4d01842a96bb1eecf1",
+    "full_resolution": "man/figures/plotengine-atlas/bars-customized-r.png",
+    "full_sha256": "8af1b5ba582dcdedbedf6918f7b1c83e8ca0841ed520908fb32f80326729bf48",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      420
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/boxes-minimal-r.png",
+    "sha256": "58e840e905ceda4dde3ed3cddc435f5e800701e20f1a3d7b5ace01f3edc639d3",
+    "full_resolution": "man/figures/plotengine-atlas/boxes-minimal-r.png",
+    "full_sha256": "287694b7fe17f617bc071a3c7842c14434824231aa0b7a9e3633315569a901af",
+    "uniform_border_crop": [
+      17,
+      18,
+      1115,
+      408
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/boxes-customized-r.png",
+    "sha256": "29a9dfa3a04ee1cc242e6c3081186617786f12692ae3b922d942996d4919f00b",
+    "full_resolution": "man/figures/plotengine-atlas/boxes-customized-r.png",
+    "full_sha256": "1d35d976e6802a06c3f5fb172666eb04cf8b9ca78e6cebe4535e6979194d5543",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      408
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/calendar-minimal-r.png",
+    "sha256": "905393574c05bef1a1706fe934cff4e5c9def2e3ee69dc0d6a2826b04afecb82",
+    "full_resolution": "man/figures/plotengine-atlas/calendar-minimal-r.png",
+    "full_sha256": "00da505c008f39850c556360575d627905df98a7eee2d7849666bf6980582580",
+    "uniform_border_crop": [
+      15,
+      60,
+      1129,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/calendar-customized-r.png",
+    "sha256": "d0e8a8d5ca6fbd611ee36e118e559e86b3f61c60170b802e347f612e2ef9a4ff",
+    "full_resolution": "man/figures/plotengine-atlas/calendar-customized-r.png",
+    "full_sha256": "d82155d3d62025bf6de53663f99f42677a33979e7688558ab7f2de405d0a439e",
+    "uniform_border_crop": [
+      15,
+      20,
+      1129,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/candles-minimal-r.png",
+    "sha256": "940b9d1c85b6645bf4b7ccc025386290f8c71ddfb6dcc924c4659aeee6a60922",
+    "full_resolution": "man/figures/plotengine-atlas/candles-minimal-r.png",
+    "full_sha256": "2473d87c27ed2352bf4e576b452e804ae57e6bf1d530c0fbdf4a9628dde4ba68",
+    "uniform_border_crop": [
+      17,
+      27,
+      1115,
+      395
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/candles-customized-r.png",
+    "sha256": "624044e05195fcf460d495512f14649795598b5bf0609907e75372141082dc85",
+    "full_resolution": "man/figures/plotengine-atlas/candles-customized-r.png",
+    "full_sha256": "6e1ddae86531184f6e16ca8179f218adeb8856320b6eca4ed512ec321b7277a6",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      399
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/chord-minimal-r.png",
+    "sha256": "8584cb39af54eaabef8107f8fbf2c615216a8181144376ccf5fdb54bc36af3a3",
+    "full_resolution": "man/figures/plotengine-atlas/chord-minimal-r.png",
+    "full_sha256": "37861a3529b00c834a7ab98a4ba96e264ddbc71a68674ae4a39420d2dd4df425",
+    "uniform_border_crop": [
+      268,
+      18,
+      1115,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/chord-customized-r.png",
+    "sha256": "9c07f03a0f292ac158b9b3a0e9cdb3fa40f18d237dd707eef23663d10fdff262",
+    "full_resolution": "man/figures/plotengine-atlas/chord-customized-r.png",
+    "full_sha256": "73d9cb81dd3964aab6feb6da2444f995511e83b21fd9ac7c7cc347145f26f430",
+    "uniform_border_crop": [
+      8,
+      11,
+      1115,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/diagnostics-minimal-r.png",
+    "sha256": "9e9f29692be9794895469f1bfc77f4e7a150f634a9a744d16f70adafdcc87e12",
+    "full_resolution": "man/figures/plotengine-atlas/diagnostics-minimal-r.png",
+    "full_sha256": "5262f351136ad891090a77d74e083973c79d634a48f706a0ef64088369a82ff5",
+    "uniform_border_crop": [
+      17,
+      27,
+      1115,
+      424
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/diagnostics-customized-r.png",
+    "sha256": "02eae92a352738729f688576e79d2b9198a9a639357c2dad40439d159ddd0001",
+    "full_resolution": "man/figures/plotengine-atlas/diagnostics-customized-r.png",
+    "full_sha256": "6d9227b4733d08e4ef3309b0676b93d8d55466169c165ab2ec49fd7b686f4a71",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      424
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/distribution-minimal-r.png",
+    "sha256": "8fa8daba27d0de0b2b59cf4784b05cc0f1d586e36b6ac8df280f79d9e09aec28",
+    "full_resolution": "man/figures/plotengine-atlas/distribution-minimal-r.png",
+    "full_sha256": "ef24a311793a8fee05238674957b9d64092ce941b09f95cce9944c3efa0e5596",
+    "uniform_border_crop": [
+      17,
+      26,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/distribution-customized-r.png",
+    "sha256": "65aec70bb02a8bf7a00a659b51ff7c727213bb38a02357d98da93f10b0c3e1c8",
+    "full_resolution": "man/figures/plotengine-atlas/distribution-customized-r.png",
+    "full_sha256": "0d9a4c3c9261c57e4cb4aaaed18cb97aed8f5f200c9acd1a768d374f6fa4e0df",
+    "uniform_border_crop": [
+      17,
+      21,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/forest-minimal-r.png",
+    "sha256": "766ba54b086b93948d3e206ed21966a42ccd814aa56556b2f069d07ce1d11c5b",
+    "full_resolution": "man/figures/plotengine-atlas/forest-minimal-r.png",
+    "full_sha256": "b2ddc17980d7c59e72a46c40299b35eab2ef5b7a09edd218de32c007c6323cde",
+    "uniform_border_crop": [
+      3,
+      18,
+      1132,
+      612
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/forest-customized-r.png",
+    "sha256": "243e8c4e0acdd328127d77f586a413190670cddc1efb196316f5be2bc086ecd3",
+    "full_resolution": "man/figures/plotengine-atlas/forest-customized-r.png",
+    "full_sha256": "9f4b2c344680ce4191a759763943c97a5a054e82aaa53c04b571ddb069828202",
+    "uniform_border_crop": [
+      3,
+      19,
+      1132,
+      612
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/funnel-minimal-r.png",
+    "sha256": "17f3f4f0eecd63860f42e4eac7f2c5f788523c56c7e476ddc700b73b4e3aac0b",
+    "full_resolution": "man/figures/plotengine-atlas/funnel-minimal-r.png",
+    "full_sha256": "436a63eafe6421d78a3e5ea00038e47fded79b59b3b78e42c0fa8999b30f1a2d",
+    "uniform_border_crop": [
+      17,
+      26,
+      1115,
+      447
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/funnel-customized-r.png",
+    "sha256": "d993faf4da41f089088b9f0f8e2bfb1545fa61b53b107c16642f906593c9656d",
+    "full_resolution": "man/figures/plotengine-atlas/funnel-customized-r.png",
+    "full_sha256": "266b9d4b8a2a655ba396e9db0b8de751be046ca36343b8a4b85ce36599939340",
+    "uniform_border_crop": [
+      15,
+      19,
+      1115,
+      443
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gauge-minimal-r.png",
+    "sha256": "fec695c7fca882665b716f1da4a440cde1356b2c9d7a6a50c921ec7632446f15",
+    "full_resolution": "man/figures/plotengine-atlas/gauge-minimal-r.png",
+    "full_sha256": "b2e98cffef647645b1ba0f352041fa170e5a45707952a4e52c8481a71d333a51",
+    "uniform_border_crop": [
+      17,
+      27,
+      1115,
+      419
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gauge-customized-r.png",
+    "sha256": "b98f3b57bfbc1a61c56df188f6f97343947c127a05224da8a20916e14c866251",
+    "full_resolution": "man/figures/plotengine-atlas/gauge-customized-r.png",
+    "full_sha256": "40bba79209fcb2331fe781750d76be0a539e1d8862beddd791a3c2d5d53eff47",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      419
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/heatmap-minimal-r.png",
+    "sha256": "136cbfa44010f2417dddc604c660e6ec06952e31e39209c754280e0f8edfbdac",
+    "full_resolution": "man/figures/plotengine-atlas/heatmap-minimal-r.png",
+    "full_sha256": "513e23930bc4a25c73ae3f1a642f5477fb2b8044bf035b77175aa05e8293362f",
+    "uniform_border_crop": [
+      17,
+      27,
+      1118,
+      439
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/heatmap-customized-r.png",
+    "sha256": "dfc923c88e357f60e5e46519f543ff17264dc8a236c162a3b01c2b83d01aedee",
+    "full_resolution": "man/figures/plotengine-atlas/heatmap-customized-r.png",
+    "full_sha256": "135628a2445bcc7ccadf8a208eefa4b03a3a6da6239c8dceebf523e555e45235",
+    "uniform_border_crop": [
+      7,
+      11,
+      1118,
+      439
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/histogram-minimal-r.png",
+    "sha256": "8c80b49fe95dc9871b8824f6acb6a94663920fd996aff59706ed3714f16cdfd0",
+    "full_resolution": "man/figures/plotengine-atlas/histogram-minimal-r.png",
+    "full_sha256": "61f3806ad596174437aedf358096d3a6a6eb73f52dd0d29769ded4f190f43859",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      425
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/histogram-customized-r.png",
+    "sha256": "bb5ad3bb07e0a9b3e5591f38a28bf621714c77d78271910f250825c80f237a54",
+    "full_resolution": "man/figures/plotengine-atlas/histogram-customized-r.png",
+    "full_sha256": "ab113356cdf208de23ad6e26ac0bd366d10131c8e32008cc543a821e7d33daec",
+    "uniform_border_crop": [
+      17,
+      21,
+      1115,
+      425
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/lines-minimal-r.png",
+    "sha256": "2ec0c90d27747b889ee0bf9981599e1d6f016d210650eec590a5b67f39be8a6a",
+    "full_resolution": "man/figures/plotengine-atlas/lines-minimal-r.png",
+    "full_sha256": "66e33954102d72e41e66b1d4a44521b0463d0d98769d02f4fa5e1704f6982ec7",
+    "uniform_border_crop": [
+      16,
+      19,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/lines-customized-r.png",
+    "sha256": "594a55ba6611e90146ab2905dd16b772a08d6ad791b4f56d7d6fe840d07c1205",
+    "full_resolution": "man/figures/plotengine-atlas/lines-customized-r.png",
+    "full_sha256": "6e02c7af818e074eb6b0e4a901fecb4761571d2cc262997ceb7f3836d2051e56",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/network-minimal-r.png",
+    "sha256": "de0420a97962386ae1a3f52eb5f8ebdf3ff2d89913602331cb1a68a58a98dc2d",
+    "full_resolution": "man/figures/plotengine-atlas/network-minimal-r.png",
+    "full_sha256": "c4631193213ce8334823307884ab4ee047aadc853d3f375d1f7d6e80f7529811",
+    "uniform_border_crop": [
+      17,
+      27,
+      1115,
+      400
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/network-customized-r.png",
+    "sha256": "08a81b646caf705317e61240c5058a66e1d380acdb1651b41a6e6c6d21b6db9c",
+    "full_resolution": "man/figures/plotengine-atlas/network-customized-r.png",
+    "full_sha256": "cc4aa05f7dd40ace3496915c959dc7d534204f8f26eccabe68f3141d4bb95156",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      421
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/parallel-minimal-r.png",
+    "sha256": "43c43d9a9eea06e71cfb38648fbba021c9bdd49d4d589211a0c6cc6f099315b2",
+    "full_resolution": "man/figures/plotengine-atlas/parallel-minimal-r.png",
+    "full_sha256": "f2eabe94a8eda4b905e3fe1f5f892aa06db625b5c28a0be7ce2aaf522abc324b",
+    "uniform_border_crop": [
+      17,
+      18,
+      1115,
+      431
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/parallel-customized-r.png",
+    "sha256": "6eea53464efa4a7a6de3875566e557326e3a339066fcef3a4bba1c5dd97c2758",
+    "full_resolution": "man/figures/plotengine-atlas/parallel-customized-r.png",
+    "full_sha256": "1708c07c53cdcf7451aec66110a2754b1f578d6b68f024da182deeb595f80be5",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      431
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/path3d-minimal-r.png",
+    "sha256": "5353341d0ca3878aa556dda996760799d7b50c68b0305943f49565da9cb88946",
+    "full_resolution": "man/figures/plotengine-atlas/path3d-minimal-r.png",
+    "full_sha256": "0390ed53c3813d0565337f676496fc630581f8ba1c6bf86c3f3efbb352506081",
+    "uniform_border_crop": [
+      229,
+      0,
+      1140,
+      525
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/path3d-customized-r.png",
+    "sha256": "73ef5c1c5d97d2fa04b086d2be1847f9eab030b2d647b5368aa3d7c7a7eca288",
+    "full_resolution": "man/figures/plotengine-atlas/path3d-customized-r.png",
+    "full_sha256": "b5549cda674b91cf9b88472359f5e2b7474e1c5a3501a454d97ecdf3e795f1da",
+    "uniform_border_crop": [
+      18,
+      0,
+      1140,
+      561
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/pie-minimal-r.png",
+    "sha256": "06e15b0b588e7d26a4211d3fe716c7dbbc8a60c6ac7e11596d31eb491ab11f0c",
+    "full_resolution": "man/figures/plotengine-atlas/pie-minimal-r.png",
+    "full_sha256": "3a15cdd4c8d7fd9026684afe09a1e7fa11315f44be6e97b9254595d065104fb1",
+    "uniform_border_crop": [
+      8,
+      8,
+      1115,
+      396
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/pie-customized-r.png",
+    "sha256": "cdc72a9ca1f5ce2ae3cada14763edb05f7c88d55f0b0f3dabbc1aac9a4554c51",
+    "full_resolution": "man/figures/plotengine-atlas/pie-customized-r.png",
+    "full_sha256": "59abd52a3844c68ded8904bc48c0125347990ba0212c1b5fa340ce6d9855140c",
+    "uniform_border_crop": [
+      7,
+      8,
+      1115,
+      396
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points-minimal-r.png",
+    "sha256": "05bcc787867112f4d82e7ec9a1b29b071f8d71fa15177f6dc1fe4ce8dea0f466",
+    "full_resolution": "man/figures/plotengine-atlas/points-minimal-r.png",
+    "full_sha256": "76b3beef8c2ccb33324a3fc3b087cccf8d245fd3b7fe4a0e6cf9ac49574476c0",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      416
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points-customized-r.png",
+    "sha256": "523ce71050f151aca1c8ab5b82de32e3963c352761a36c229fb6bb98b172d822",
+    "full_resolution": "man/figures/plotengine-atlas/points-customized-r.png",
+    "full_sha256": "81472f9f7422064e074a4ad5f2464c062fb5611e9d8f835f8d1b80c70c0f278f",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      416
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points3d-minimal-r.png",
+    "sha256": "4c0ad205e64c7d85a5b1689fc126c0301d0631e8b2f0ad5a405032394b8521ac",
+    "full_resolution": "man/figures/plotengine-atlas/points3d-minimal-r.png",
+    "full_sha256": "ab4a8d49a84b49ccc1bcc02ceb07cb6a198e06dab5b85ebca78ebcd9c0511965",
+    "uniform_border_crop": [
+      296,
+      0,
+      1140,
+      543
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/points3d-customized-r.png",
+    "sha256": "0acdf9d663cc1e840ecf8c3b5a68bf533da78468f02d84b9e5749b4c558436ce",
+    "full_resolution": "man/figures/plotengine-atlas/points3d-customized-r.png",
+    "full_sha256": "28ae97e56d6e691524f8c388e23208d8ea8898d6e8df6f37b4d6eda70d48ba11",
+    "uniform_border_crop": [
+      17,
+      0,
+      1140,
+      564
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/radar-minimal-r.png",
+    "sha256": "20bdb1f32f1315861261ee9add5d250a6c812aff976d9d7a871ffefd77a0061b",
+    "full_resolution": "man/figures/plotengine-atlas/radar-minimal-r.png",
+    "full_sha256": "724e199ec61c2a30b7c2627706ce9e73f16b98509fc0d4cae5dbd982040909ec",
+    "uniform_border_crop": [
+      369,
+      79,
+      1115,
+      450
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/radar-customized-r.png",
+    "sha256": "ca06cbf87cd3abf83ec76e396b751bef1b399a406a4d7108bb021da5bd405c1b",
+    "full_resolution": "man/figures/plotengine-atlas/radar-customized-r.png",
+    "full_sha256": "83424e1397554cc0047e663ac497ceeff6a9026fcac5441461a1252eea6c74e6",
+    "uniform_border_crop": [
+      18,
+      19,
+      1115,
+      450
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sankey-minimal-r.png",
+    "sha256": "5483eb4e56c0a159f6f1fd2d8005769e2a2b281e8b74d810087d0598b724c2e7",
+    "full_resolution": "man/figures/plotengine-atlas/sankey-minimal-r.png",
+    "full_sha256": "fbe4083794f7474abfad29d9e39746ad52daf7943b027228f4257ba2f5e50d72",
+    "uniform_border_crop": [
+      0,
+      26,
+      1115,
+      445
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sankey-customized-r.png",
+    "sha256": "991cd624cb4292c163517fc71f1c160cb8d8850b1b8f2096292859fb2b9c563d",
+    "full_resolution": "man/figures/plotengine-atlas/sankey-customized-r.png",
+    "full_sha256": "61ad3e55c04ebae2ca9326fa512d1dde10f885a76e7f5f4dc32529c0ee3653df",
+    "uniform_border_crop": [
+      0,
+      19,
+      1115,
+      445
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/scene-minimal-r.png",
+    "sha256": "a346d6adc7fe6f140b9d2414f9549494190a9fc79b6b24c9c92919c3c363d374",
+    "full_resolution": "man/figures/plotengine-atlas/scene-minimal-r.png",
+    "full_sha256": "fd573797b531f8ddee12c349b3b3581a05a42fe65f2d370725c2b637355f2f00",
+    "uniform_border_crop": [
+      94,
+      79,
+      1115,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/scene-customized-r.png",
+    "sha256": "ae99d857cc94aa11d233681fd910f3254a42e55f451121ebed575975f5ad2498",
+    "full_resolution": "man/figures/plotengine-atlas/scene-customized-r.png",
+    "full_sha256": "6872bafe8e7cb598ae0dd14a79c916fa2507290a904f4585c7dcfd7042669ff5",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      452
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sunburst-minimal-r.png",
+    "sha256": "e120f715f299489f6770120652dfc1a7f1959753950f1a8aa5b0f48fc488edd3",
+    "full_resolution": "man/figures/plotengine-atlas/sunburst-minimal-r.png",
+    "full_sha256": "6bbca4720313bc6618b45a7242c76d796cf4113bdb632d52b17274113e1af1a5",
+    "uniform_border_crop": [
+      17,
+      27,
+      1115,
+      441
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/sunburst-customized-r.png",
+    "sha256": "b5617d508156f8ef0d5506e8c6dfd06127327d7d3453a056dbb4d07efb478ac7",
+    "full_resolution": "man/figures/plotengine-atlas/sunburst-customized-r.png",
+    "full_sha256": "873bfbcb91b67e26c0f6f374e16de8bec60ac52f520348c703f5c51741a2ac35",
+    "uniform_border_crop": [
+      8,
+      11,
+      1115,
+      436
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surface3d-minimal-r.png",
+    "sha256": "b1f4a4cfe618c194d838e67e29e3d51f566203825cdbfb2bc102ee975253cd17",
+    "full_resolution": "man/figures/plotengine-atlas/surface3d-minimal-r.png",
+    "full_sha256": "24a790c17da7a78ebc6526ebecd724f0709b4c075e17c1a24249eb88748d45c1",
+    "uniform_border_crop": [
+      243,
+      0,
+      1140,
+      543
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surface3d-customized-r.png",
+    "sha256": "e745472aba3dc6e14aafdd388b8460a7dc18d093c6896f492c34183a15a24402",
+    "full_resolution": "man/figures/plotengine-atlas/surface3d-customized-r.png",
+    "full_sha256": "3b739b5d68828ae7a9db670180901392950cd77053b9f848ce809dd06dcef201",
+    "uniform_border_crop": [
+      18,
+      0,
+      1140,
+      564
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-r.png",
+    "sha256": "aaa5833eb153ed4cb71a0601d491e7c7247a943edb11731d6a9c41cfe72df215",
+    "full_resolution": "man/figures/plotengine-atlas/surfaceviews-minimal-r.png",
+    "full_sha256": "45e7d347dbd2d9c5df2ba4103d53a6427613227b56f3e4e81ace21855beacb96",
+    "uniform_border_crop": [
+      0,
+      0,
+      1124,
+      1282
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/surfaceviews-customized-r.png",
+    "sha256": "6f934ff555a05f5260e0c54cccfef4adb137ad463a395138bb300102d2e5456b",
+    "full_resolution": "man/figures/plotengine-atlas/surfaceviews-customized-r.png",
+    "full_sha256": "546a75856d01e902105c8a36296084c3aee3b294eb8d39eb61b465a9ee35b38d",
+    "uniform_border_crop": [
+      0,
+      0,
+      1124,
+      1282
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ternary-minimal-r.png",
+    "sha256": "42a457378b34e5f8aa23fcbaed459d1906a6e7d9f5e423be84e0b5942a231286",
+    "full_resolution": "man/figures/plotengine-atlas/ternary-minimal-r.png",
+    "full_sha256": "91884e2da0c458bd62a55076a754fa9f72594d757a4bd98e2cd768a22918495d",
+    "uniform_border_crop": [
+      17,
+      18,
+      1115,
+      534
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ternary-customized-r.png",
+    "sha256": "acf85f91e2e19b2ae41fb0ea9346b7e0e1e3ba5701564b6533e2c27a5b28a800",
+    "full_resolution": "man/figures/plotengine-atlas/ternary-customized-r.png",
+    "full_sha256": "8ab02b88fbfb29b363db2ac4d02dd946e1c0c9dece08dab77febfe5a5156a0d8",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      534
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/transitions-minimal-r.png",
+    "sha256": "7c5b0183b016dd7079d689a28694f27d1cf6fe1e36eb3a3dee6159b4e949584c",
+    "full_resolution": "man/figures/plotengine-atlas/transitions-minimal-r.png",
+    "full_sha256": "3af2f885e47c8a057538f5986f2e1963ec276075e8c176868deab934d2b4f836",
+    "uniform_border_crop": [
+      17,
+      26,
+      1115,
+      383
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/transitions-customized-r.png",
+    "sha256": "fee1aee371737ca3a0f7ce50c3e6a28e9fe74c42c6addd48a3d466f88f3d39f7",
+    "full_resolution": "man/figures/plotengine-atlas/transitions-customized-r.png",
+    "full_sha256": "3b1355170acb88ca927827dd6ffcc47c17f41efab411f400c4a187dd5bf94445",
+    "uniform_border_crop": [
+      17,
+      20,
+      1115,
+      383
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/tree-minimal-r.png",
+    "sha256": "d1bfb59c1bf895fbdb843a004f08859391d02e02d94fe45f2ce6417c7ebf4e99",
+    "full_resolution": "man/figures/plotengine-atlas/tree-minimal-r.png",
+    "full_sha256": "c836ebf6a2e04264297201cf42a8fc39cc3859c736048a278bf50968d1dc16bd",
+    "uniform_border_crop": [
+      32,
+      79,
+      1127,
+      370
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/tree-customized-r.png",
+    "sha256": "8682973f4d7037e2465ce9636ad0403738813a8f93afe77c5e6b27a18cf0a2a9",
+    "full_resolution": "man/figures/plotengine-atlas/tree-customized-r.png",
+    "full_sha256": "fd7442017b3a28805f85bbc8c11c10ce819c889d000e0907f556f16986687b27",
+    "uniform_border_crop": [
+      17,
+      19,
+      1127,
+      370
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/treemap-minimal-r.png",
+    "sha256": "504fd8fc8164b817f666f4ef8e0885e4369ed290d607552928d2466627370b3f",
+    "full_resolution": "man/figures/plotengine-atlas/treemap-minimal-r.png",
+    "full_sha256": "53ae9afd4c723f0791b34b672e92d8143afe8d9643dd0aa9adadfa7516207fbc",
+    "uniform_border_crop": [
+      9,
+      27,
+      1128,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/treemap-customized-r.png",
+    "sha256": "ccf2114984b66ddbdd73c46e3525d14073c070ee8e3f60e32c41e0793ec897aa",
+    "full_resolution": "man/figures/plotengine-atlas/treemap-customized-r.png",
+    "full_sha256": "0208d2122150f3cafd1f32bacaf370bf94796dc1f128b7fd77d314e243b3e8d8",
+    "uniform_border_crop": [
+      8,
+      10,
+      1128,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors-minimal-r.png",
+    "sha256": "f3bb47ec0be47a1c4f1e053ccda6c6fd45230ca3e42b17d0ab229c93f1853f8f",
+    "full_resolution": "man/figures/plotengine-atlas/vectors-minimal-r.png",
+    "full_sha256": "997dca3852b769cb970f8fc2b2d561e9b01db8f5c9b14ad9d08afb353c1b1a15",
+    "uniform_border_crop": [
+      0,
+      19,
+      1134,
+      640
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors-customized-r.png",
+    "sha256": "ec093527ff3ed35ab5a3888efcfa37f61b746da10cfee1ec326fb52fd47253dd",
+    "full_resolution": "man/figures/plotengine-atlas/vectors-customized-r.png",
+    "full_sha256": "13270edec78485fe63eee1bd8d559cb619b54d5211aa2b82c79e37c126e6bb24",
+    "uniform_border_crop": [
+      0,
+      21,
+      1134,
+      640
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors3d-minimal-r.png",
+    "sha256": "b93e6cbc62c5e9394215359bb968328160e9117e829be9c88e2f9fe3ce595b64",
+    "full_resolution": "man/figures/plotengine-atlas/vectors3d-minimal-r.png",
+    "full_sha256": "3f5905b54628ea8658fa46c499ef90b4d54025226046c8bb124d0ea098a7cfde",
+    "uniform_border_crop": [
+      219,
+      0,
+      1140,
+      503
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vectors3d-customized-r.png",
+    "sha256": "31bc4aa8e12fcc5652d54f8324cc5dab0bbc97975616fe61a22da5a9e628bd0c",
+    "full_resolution": "man/figures/plotengine-atlas/vectors3d-customized-r.png",
+    "full_sha256": "d9d2b34cbae4937556ffa44b53f6f7819acc1b00500dd3fb48bf900ec11d8f14",
+    "uniform_border_crop": [
+      16,
+      0,
+      1140,
+      545
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/studio-theme-python.png",
+    "sha256": "b2258b1d4804fb8081baeb43d3b21878d120dcc663359f0c1aca1406316a9a71",
+    "full_resolution": "man/figures/plotengine-atlas/studio-theme-python.png",
+    "full_sha256": "9fac18969b8359bedc1f18470db9a65be00fff7fecc466bb5350887a8c7de188",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/nocturne-theme-python.png",
+    "sha256": "7a6b61237af6d0ab1a318626735e7f6e14e21bc133e2904e6be0737dc76c2f89",
+    "full_resolution": "man/figures/plotengine-atlas/nocturne-theme-python.png",
+    "full_sha256": "0c4321a29bc0adaee1cb39159002ca42659436667f82a7077b03da64db8d404e",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/editorial-theme-python.png",
+    "sha256": "5cb23d177a620e0343e023133877d12e83ea1630096bc7eec6fe231b33544e9c",
+    "full_resolution": "man/figures/plotengine-atlas/editorial-theme-python.png",
+    "full_sha256": "9d4979adcc626758a215385923069f1779b3c7f252d917b27b5ca629fd0137b6",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/aurora-theme-python.png",
+    "sha256": "3334082e65d916bc71b92c0f545e4551b9b765e928440ed41e662abeb863f366",
+    "full_resolution": "man/figures/plotengine-atlas/aurora-theme-python.png",
+    "full_sha256": "73fc584566b621898c284342dd9e09a4b0c620ff5193a7ebfb221dd9cb39325e",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/copper-theme-python.png",
+    "sha256": "20048f4c7770e1b2cb355ed72c409781327055f7c427f41d3030b0ce983bc06d",
+    "full_resolution": "man/figures/plotengine-atlas/copper-theme-python.png",
+    "full_sha256": "3e95b8b4d581542b75577fdb8e5284a1339aeb4544eee33bdf542be7f385ee51",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ink-theme-python.png",
+    "sha256": "3933b80bac8f34b47f30aea1adb07e2745fccd7cefe2e7f25bd05ea883ba54ed",
+    "full_resolution": "man/figures/plotengine-atlas/ink-theme-python.png",
+    "full_sha256": "2cd3400080d79b8f1a4eaadc6ed1f6a6e93f5479724349c533bb4fce7c3e021b",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/laboratory-theme-python.png",
+    "sha256": "71d47a96609d5de41104cf7694247f46d13ef4fb567661eb1d8d788ad945e823",
+    "full_resolution": "man/figures/plotengine-atlas/laboratory-theme-python.png",
+    "full_sha256": "f206b3e34aada84f61729fb07e90abf1c5a17fd7848faabac471b130dabcc337",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/fieldnotes-theme-python.png",
+    "sha256": "345443d9663865768bfbc6921cb8455ece441352a9235b6c7a21be1b50935a03",
+    "full_resolution": "man/figures/plotengine-atlas/fieldnotes-theme-python.png",
+    "full_sha256": "db40020afb54820748a65b7c00b6baba9c29638954377f13ad651da5fc822471",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/blueprint-theme-python.png",
+    "sha256": "3d0a31089a9988ac0d456321c230f88ec0a33ebe77837ceea04ff179ecd9ef58",
+    "full_resolution": "man/figures/plotengine-atlas/blueprint-theme-python.png",
+    "full_sha256": "8d2f5ff9cd31533046b4a16c2fe40d85d179b7d4224a9d68fa4efb704013b203",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/observatory-theme-python.png",
+    "sha256": "15a146e9ef0d93f79253783e025dba42eed3ece11918ec45d60fdf786f565535",
+    "full_resolution": "man/figures/plotengine-atlas/observatory-theme-python.png",
+    "full_sha256": "e3d4102a5b34433c0ddef49991d0ee265be98b636d2959f4f8013e667ae500a7",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/clinical-theme-python.png",
+    "sha256": "f642124554ad52f3d2ab7d517f0aed7de961e8b99bbaf55c4687fe548f958a7b",
+    "full_resolution": "man/figures/plotengine-atlas/clinical-theme-python.png",
+    "full_sha256": "dc07e99344c20def2f5658c91a198e9d31628ee9e8a8955186efe1c7fb48640f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/journal-theme-python.png",
+    "sha256": "a308ba1894ffc3534fff469a9593c608aac09ed70e231111d2baf3ccf3ec9d3d",
+    "full_resolution": "man/figures/plotengine-atlas/journal-theme-python.png",
+    "full_sha256": "68888a78a1bba8574137a2cf148ebbacb153cb4803b3154fc8ce40746629cc53",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gazette-theme-python.png",
+    "sha256": "48e8dbc7edab0f10ab71c2454ed6afafdae6635c14014b0fc34b9d822d6017eb",
+    "full_resolution": "man/figures/plotengine-atlas/gazette-theme-python.png",
+    "full_sha256": "2a82523a819c276cfa015bc6d9f73092bb566dc87811b4eb038a49373d056abd",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/folio-theme-python.png",
+    "sha256": "ff889e8e770f47c26d18680e4646e131b07d2ac77cf5ba2b6822ff274e129025",
+    "full_resolution": "man/figures/plotengine-atlas/folio-theme-python.png",
+    "full_sha256": "31b6da9ace2d57ce6d0b736a76f5b6a8f795c80b7ff6ef913aa0696aeefe9a9c",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/atlas-theme-python.png",
+    "sha256": "3020ed212a2d9f9782c46e2b478bed2c1edfb44ab1d293ce5ebd9f58f417e4d6",
+    "full_resolution": "man/figures/plotengine-atlas/atlas-theme-python.png",
+    "full_sha256": "64c8b112045c41046630b3cf54e0c0eedc5261d0737881d387608250967d2600",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/letterpress-theme-python.png",
+    "sha256": "7c8e5d725a8c52d7bd17b7999ba729e32f7e743530e1fcb302b9b774c7482db1",
+    "full_resolution": "man/figures/plotengine-atlas/letterpress-theme-python.png",
+    "full_sha256": "709a6dc1324c7210b5b1eb3fba70902c7b241e1eea7845fed3e39ef0f9ad3b72",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/contrast-light-theme-python.png",
+    "sha256": "97021f5250c2916aff85cb8fd58faa7bfd9c022d89e3360391b416444db78735",
+    "full_resolution": "man/figures/plotengine-atlas/contrast-light-theme-python.png",
+    "full_sha256": "0744f3e76cdd45fee521eb5e37d7e23fca0adb8bea03812f759c9329bc0b324f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/contrast-dark-theme-python.png",
+    "sha256": "4d4e99c8fb0ba1aa85d0b05b4891b3a47615579c45c3e0d753b4b95e9796101b",
+    "full_resolution": "man/figures/plotengine-atlas/contrast-dark-theme-python.png",
+    "full_sha256": "e308115239050892fbe39644c5eb7fd25b95881ec9af6969028201c433e0ceaf",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/signal-theme-python.png",
+    "sha256": "5806fd822f1d3c8969c21cb2013b3ad9725fb398101d5f6da1653e6ff679e5b1",
+    "full_resolution": "man/figures/plotengine-atlas/signal-theme-python.png",
+    "full_sha256": "0118bb02603be5196354bbad64cb634f56c4270ff9896c6d1d758bda6f439f60",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vellum-theme-python.png",
+    "sha256": "599336faf61ed0abcd1139ad30ccf27cdb7ce1ae028e165bdd9b7af5c4500b80",
+    "full_resolution": "man/figures/plotengine-atlas/vellum-theme-python.png",
+    "full_sha256": "5cf2a8543582c95afaab6928b8224da416d86afdbd98117a3c9ccab05d5e7c2b",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/swiss-theme-python.png",
+    "sha256": "e56cb749144e32104a424b2c58a8da1f51f8e7918d43f71a3c22d32b606ea12f",
+    "full_resolution": "man/figures/plotengine-atlas/swiss-theme-python.png",
+    "full_sha256": "9f80ef1b7015a9a91f82d00116e9738f765fae4c8a9c45e5af7868d3bcb7c989",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/graphite-theme-python.png",
+    "sha256": "2f310d1c54d8862502602c912bedaf500ae86f1bef2822553a75b05fc67a616c",
+    "full_resolution": "man/figures/plotengine-atlas/graphite-theme-python.png",
+    "full_sha256": "38cbf5553542c4967d4b8e04de466f5b1988dd0fbe41c0cee77bd311edfc4b79",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/silence-theme-python.png",
+    "sha256": "0eea0389539b523e031bcc9d016dfa03c93f933ab2500fc000d9a14f06478e76",
+    "full_resolution": "man/figures/plotengine-atlas/silence-theme-python.png",
+    "full_sha256": "2a68ced6f555cacc81993fafaf8b9f586fb03875ab0f415be81648f89a751f80",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/porcelain-theme-python.png",
+    "sha256": "314e400283b48329a263d6351fb6f12537020243b9aaf9f2eb2ba0f945672f79",
+    "full_resolution": "man/figures/plotengine-atlas/porcelain-theme-python.png",
+    "full_sha256": "ba561a5f13fdcafdf51c7fdcc2bbd4dffae1e1fd821e2d3ba22f44bc811f811e",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/linen-theme-python.png",
+    "sha256": "161fa43c4c130a9fd0f3bcc923fa38570a60ba1f419cb502938b89207c092f9b",
+    "full_resolution": "man/figures/plotengine-atlas/linen-theme-python.png",
+    "full_sha256": "c76dfb8c40c95a3912b803be237f55a2d9139945ebb367bde504af3ed8ad61b9",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/arctic-theme-python.png",
+    "sha256": "219be0d298eb06d489f6137b54147fd02f536c55ddfd47f42c0d34e490f7a438",
+    "full_resolution": "man/figures/plotengine-atlas/arctic-theme-python.png",
+    "full_sha256": "a763374e191ba464036e0fc15e88e50af696cf5a78dca8925588b4be4c9b3f62",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/slate-theme-python.png",
+    "sha256": "eed46b22bc478a3551f0019334e689b871f478570fca90a6678eb191b40888ed",
+    "full_resolution": "man/figures/plotengine-atlas/slate-theme-python.png",
+    "full_sha256": "19da0bb86bff4bd4b1071928f8b56e5a758cf246f6b0a0578b8c36d169f3d2d0",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/velvet-theme-python.png",
+    "sha256": "154c107029b87ba761ac2d4843e2e1fb2543d92b0d6ab7083c3b10ad067380d7",
+    "full_resolution": "man/figures/plotengine-atlas/velvet-theme-python.png",
+    "full_sha256": "5b20799059947b4f290aa41c481572f47daf57927b7c129d7535900d51cae9a7",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ember-theme-python.png",
+    "sha256": "b4ec4bbd014a1ab41bbdae6f04884833fb0643327e176b44a46018644746cc3c",
+    "full_resolution": "man/figures/plotengine-atlas/ember-theme-python.png",
+    "full_sha256": "32b4c3debeb82b7b0e057601694d90eae4b59b6c85e0b3086c951a987f350505",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/circuit-theme-python.png",
+    "sha256": "3664b0086badb7fa27fe50811a40d914a45ac02f20b29385f2c91387f39f98b6",
+    "full_resolution": "man/figures/plotengine-atlas/circuit-theme-python.png",
+    "full_sha256": "c7e0a4245eb65118d0fb22bf78b69e15d2ad5644980c7272b5c0a92785f4167f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bauhaus-theme-python.png",
+    "sha256": "ec97be852ae872b053084790c106431596d4f495b65c1ae32dc8a5b3d1bf7912",
+    "full_resolution": "man/figures/plotengine-atlas/bauhaus-theme-python.png",
+    "full_sha256": "3ae3db1550177947fecce75df0aff9af75d294bd9539bc8685dd9e1e1758ed99",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/orchid-theme-python.png",
+    "sha256": "706bf15589a9d941a8f2e1e41c85902e96ad9d21651f0b048ad6cd96ccdbf3bb",
+    "full_resolution": "man/figures/plotengine-atlas/orchid-theme-python.png",
+    "full_sha256": "a37902c1d2f3e05b64b171afa50c7334a241c596e7745f596b601b8b3efa37b8",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      938
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/studio-theme-r.png",
+    "sha256": "5d49065568f49013202761e6ed4ed8b089ba770d9be0d10b8a5b0412120b7cc8",
+    "full_resolution": "man/figures/plotengine-atlas/studio-theme-r.png",
+    "full_sha256": "389da785bba2f771bef9e535584d3bcf696ece4d5e8d9a7cade7ae1a72062df0",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/nocturne-theme-r.png",
+    "sha256": "262113bfe7c2999921f4dd89b12bdd5a97e66bd4d875550846d9f5c334b14215",
+    "full_resolution": "man/figures/plotengine-atlas/nocturne-theme-r.png",
+    "full_sha256": "bad471aa68f9c93b9d62865a7b4d79c744a771644051a1d7213bec4f69f30c7e",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/editorial-theme-r.png",
+    "sha256": "a73516436fb5d0e3bc16b6608a9e2e13d80497c50ba3131a880b094fdb734c2b",
+    "full_resolution": "man/figures/plotengine-atlas/editorial-theme-r.png",
+    "full_sha256": "b79f360955d00302748c1953602c0669bc806a12f3fdb27cb75478470e3224ff",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/aurora-theme-r.png",
+    "sha256": "2b2a25805dc9cac42ae14b01fe559d6cd0da251205351f2cedc79853cc4fd964",
+    "full_resolution": "man/figures/plotengine-atlas/aurora-theme-r.png",
+    "full_sha256": "3083d8a406df8953de83b6f43fde2bbea883619167fffcec7b3dc7b5b3d54672",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/copper-theme-r.png",
+    "sha256": "c85c14ce2f4fccc9f229ffb99a3e156808e2c6c6621232b41e471a7781379f0d",
+    "full_resolution": "man/figures/plotengine-atlas/copper-theme-r.png",
+    "full_sha256": "d330e9d35f0ae3f21f742bd79e3c7fd4478f79cf32910f847c48d7ea2143c8c6",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ink-theme-r.png",
+    "sha256": "9c3e1534823d579bb7406ee3a28936130b119d0a74f3d33456364e95a95d3212",
+    "full_resolution": "man/figures/plotengine-atlas/ink-theme-r.png",
+    "full_sha256": "9faec01c29530ccaea2c71140c894b01d50322f3281c4c5a2aa85c84eb3ae54f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/laboratory-theme-r.png",
+    "sha256": "d25fedd5a2cae56de32ba42729c662767e345adf92dc16ac8dfcaef62c4ec059",
+    "full_resolution": "man/figures/plotengine-atlas/laboratory-theme-r.png",
+    "full_sha256": "5168760a486408563bed673fb136feb5bddc6ea002bfea8ad6247133fe793682",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/fieldnotes-theme-r.png",
+    "sha256": "0cd371ebc27c15f70e56703fe0f29d02289bcb87e0600dd1b505addd1c0fef84",
+    "full_resolution": "man/figures/plotengine-atlas/fieldnotes-theme-r.png",
+    "full_sha256": "326e30c3372f01cedb56e038ba83968fd6053a1b9c66a56bd8a35c1de13fa63c",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/blueprint-theme-r.png",
+    "sha256": "300f4be3ad7d264329bb4e4981bce360e4b7f94bfdea58a6083e168c4fd4574c",
+    "full_resolution": "man/figures/plotengine-atlas/blueprint-theme-r.png",
+    "full_sha256": "81c2fe4f460227313cff45ec64d2869a6e98f452408804cfc30283b1b1ee7584",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/observatory-theme-r.png",
+    "sha256": "ea4f742bfefcb7ab2b98eeaf8f4b17c175c47e92dea0a568a38cb33a1fe58db4",
+    "full_resolution": "man/figures/plotengine-atlas/observatory-theme-r.png",
+    "full_sha256": "27dcb97f31947d31e06ec6a304c8185988a530ed566af59d54e95f110393c50f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/clinical-theme-r.png",
+    "sha256": "b1121225d17dbfc7f2d76f56676d8adacccfc91d7d0d58f0ebf79c59024f3603",
+    "full_resolution": "man/figures/plotengine-atlas/clinical-theme-r.png",
+    "full_sha256": "2182271abbd57b0c6c0149f194742070d31b6603d12c61f13912a4d78a8d7a74",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/journal-theme-r.png",
+    "sha256": "ef174a5953e8b01902736d13c80e7791b92df385565586564fb7e68aea7ced83",
+    "full_resolution": "man/figures/plotengine-atlas/journal-theme-r.png",
+    "full_sha256": "ece015599a1bac245eea934536521aaa2139e4b7ef2365551e871fe7c988aafe",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/gazette-theme-r.png",
+    "sha256": "d943377c1bd777cf1d3283d06422ec464b11607a7f7f8dd98354ad84a895d584",
+    "full_resolution": "man/figures/plotengine-atlas/gazette-theme-r.png",
+    "full_sha256": "527aaeeb16decbe0e02a17e7eb2b2c6ea8c8b6c1973865ce3e6f5ee6106ea3c4",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/folio-theme-r.png",
+    "sha256": "db2c0675788ffaddb7145fc79d039f47f9be328c8ad5206ea32266eeccd7c6bd",
+    "full_resolution": "man/figures/plotengine-atlas/folio-theme-r.png",
+    "full_sha256": "fb16bc2dce12d41665c80f15f2b0ca43439770e00ed1288dbb993acb29fe6507",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/atlas-theme-r.png",
+    "sha256": "b3e9557042273986ffdae43e281a956c3c4ecd95d4ab873018d931811ab4434d",
+    "full_resolution": "man/figures/plotengine-atlas/atlas-theme-r.png",
+    "full_sha256": "8f046fd91b10888cfe523c5ed6971a415fe814eb4e1d2d8af1a0fcc651db3b9a",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/letterpress-theme-r.png",
+    "sha256": "e4566489abc7ebfad85447e05ffd9e299d726c78171326286b1aeb3068530771",
+    "full_resolution": "man/figures/plotengine-atlas/letterpress-theme-r.png",
+    "full_sha256": "6279bd0738dbcb4b9201f2945edad9826e6230e64e14cc49b060e080dc8eed11",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/contrast-light-theme-r.png",
+    "sha256": "b6363a3f0c2ef8c3666ddf9c4accccfd9e7a25d4521a37cab688e4ce31da7c51",
+    "full_resolution": "man/figures/plotengine-atlas/contrast-light-theme-r.png",
+    "full_sha256": "b5fbe9574223298bad9ee4adcc42f7aeaf59c47fa7343da83774575bf09a8cc9",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/contrast-dark-theme-r.png",
+    "sha256": "e9875d446524b63f60736b332c55a6dc456de6167e57439c1a3c954c75a8e06e",
+    "full_resolution": "man/figures/plotengine-atlas/contrast-dark-theme-r.png",
+    "full_sha256": "07cf24a7d9bd34ab25192d2fd0bc1f7f4766e02a7135966bb43f06b3083e5ec0",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/signal-theme-r.png",
+    "sha256": "43d99496ea0f7facc6e05ad883331fdceb79c80139607b22172af31272143c18",
+    "full_resolution": "man/figures/plotengine-atlas/signal-theme-r.png",
+    "full_sha256": "307039880f5758244e2e8a10479fc13ed2b814499c5c31c94ca80c454cd78d37",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/vellum-theme-r.png",
+    "sha256": "f129b54fce67f4157c7ff7dd07fd6ba686a804ad2800926621883f77f3ba4dd8",
+    "full_resolution": "man/figures/plotengine-atlas/vellum-theme-r.png",
+    "full_sha256": "87df19d1eb065c8e7e5863e883db7ab8433d92a3cb627b817d8b4419c1e4a54d",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/swiss-theme-r.png",
+    "sha256": "f8f912c89c71b29f273bc18c10614eb7ffe8900bb93b1875e266b7f6c40f24ec",
+    "full_resolution": "man/figures/plotengine-atlas/swiss-theme-r.png",
+    "full_sha256": "d331e0b867f8ad6d554e4ee29fa166efc4b2d0896135b51b8ee9cfc7a1c9ff38",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/graphite-theme-r.png",
+    "sha256": "0ab15ec78b8e03182c0bb192f1a946336e56bfd032cfc3a34c3672f230581d52",
+    "full_resolution": "man/figures/plotengine-atlas/graphite-theme-r.png",
+    "full_sha256": "8814ae13aa880c20008592434a80ba8e8379d599f2722ee09ff41c33b81b1ccb",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/silence-theme-r.png",
+    "sha256": "aaf947ca566688f6655168e674af62c6ce9f17463dc2a0b67906be353375c87a",
+    "full_resolution": "man/figures/plotengine-atlas/silence-theme-r.png",
+    "full_sha256": "e38ca85618768bb72c30281fb76fec8789d05243d88d1928895452912648503b",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/porcelain-theme-r.png",
+    "sha256": "83de42f737bde9f67747c9aee4b14fc11b71ce72b19ddb66ad952cd3c6e4a05f",
+    "full_resolution": "man/figures/plotengine-atlas/porcelain-theme-r.png",
+    "full_sha256": "b36dd36276dded115b2b2008453188058acc9a674f770af6664da277c435a2dc",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/linen-theme-r.png",
+    "sha256": "e526e4674ae58d047a72ade22313e0d00cc6500f257f57b148f113ae6d80f568",
+    "full_resolution": "man/figures/plotengine-atlas/linen-theme-r.png",
+    "full_sha256": "28a89d717796dcd6f102586920f472e3bd2c429db0a8b7058a64d8d7f5ff4395",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/arctic-theme-r.png",
+    "sha256": "d291b9e6e40eea4d0eb6d243d1fc47ef2f141a5cf5429aad0913eb695a339fa4",
+    "full_resolution": "man/figures/plotengine-atlas/arctic-theme-r.png",
+    "full_sha256": "7b5780221d570cec30645893709e22e4ac3004f774b3ca297ad19f1a8757e718",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/slate-theme-r.png",
+    "sha256": "6786e6dba66b3125b43ca65159ab986ea45cc136e62d43deee526a3a29d93d7c",
+    "full_resolution": "man/figures/plotengine-atlas/slate-theme-r.png",
+    "full_sha256": "c4b528c68e4bdf0d6a4f10d5dcc8bb5fe7a71ca7ff9ae639899f0947a1fa5583",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/velvet-theme-r.png",
+    "sha256": "120aae4bba8bc1619c840c418454ad2f4fd85f1ccf4df89cbadf0afd9b95459c",
+    "full_resolution": "man/figures/plotengine-atlas/velvet-theme-r.png",
+    "full_sha256": "35cd246b9fab8434101362be1749edb07bd8531f621c78fd0cfd96e619d5477f",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/ember-theme-r.png",
+    "sha256": "7c1ce108168601a98113ed9e7e1a831bb78200d9a288ac6df851a40678a4400d",
+    "full_resolution": "man/figures/plotengine-atlas/ember-theme-r.png",
+    "full_sha256": "faf3dc451cce9ff9d740e6dcfe8fc0ccac8960c7dba17decbecc9d449bfaf56c",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/circuit-theme-r.png",
+    "sha256": "9df4e6a631b2d8f95febee31b71c96ff070e3d0719e1329eafaf680e6ad0371d",
+    "full_resolution": "man/figures/plotengine-atlas/circuit-theme-r.png",
+    "full_sha256": "c7b36f93327a2caf2e584ef5bad0c3caacfcf9a63f17c1b980ee95ba64c78a32",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/bauhaus-theme-r.png",
+    "sha256": "040c6ef0d4164b29d1b311bd1fbe87fbcbf5bbb7f085c778346dfc567985ee80",
+    "full_resolution": "man/figures/plotengine-atlas/bauhaus-theme-r.png",
+    "full_sha256": "07cd11aebadef833b5e06b19485eaf3c6794493820e355c40304c3b3d5582584",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/orchid-theme-r.png",
+    "sha256": "a6119caa8f70cac748eb3f8826adecddae0d8facb2319ba0e4b475fa38e9414a",
+    "full_resolution": "man/figures/plotengine-atlas/orchid-theme-r.png",
+    "full_sha256": "30f6f84b86cc7fec84c3cd5bd19f733e2abdb3a7658d9b85666032b29a5ed324",
+    "uniform_border_crop": [
+      0,
+      0,
+      1100,
+      940
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/inheritance-minimal-python.png",
+    "sha256": "14c982dc7802e1a3967ffba3eaa0cc1ee33a63596ba4090e1e33ac0423f852d6",
+    "full_resolution": "man/figures/plotengine-atlas/inheritance-minimal-python.png",
+    "full_sha256": "173de4d9cf83c6625153ba92a980389de1ce39fce6b3363d0821d2f9d951f579",
+    "uniform_border_crop": [
+      15,
+      16,
+      1075,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/inheritance-customized-python.png",
+    "sha256": "4bcede89765a3b2189937b490bb34891bb5da9746c5647d070efacab733c33b5",
+    "full_resolution": "man/figures/plotengine-atlas/inheritance-customized-python.png",
+    "full_sha256": "7d2b735ac4a3c732b45013bed52a3f1829a8d4e51eb2a56cd5f15fc8ea1f5742",
+    "uniform_border_crop": [
+      15,
+      16,
+      1075,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/inheritance-minimal-r.png",
+    "sha256": "bbbbd73230a0e69cca1b2c677474c981303a58b52b65e35aa028348d34f62ceb",
+    "full_resolution": "man/figures/plotengine-atlas/inheritance-minimal-r.png",
+    "full_sha256": "bc8522c6e8b95054f29ac3a6bf7db9ca5b86834021f8b84b7136961fcfb4bfc4",
+    "uniform_border_crop": [
+      17,
+      19,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  },
+  {
+    "thumbnail": "man/figures/plotengine-atlas/thumbs/inheritance-customized-r.png",
+    "sha256": "08cf4a25d4e8033e707d723ebd1115082ba5fc9bf29f0463555f30562729912d",
+    "full_resolution": "man/figures/plotengine-atlas/inheritance-customized-r.png",
+    "full_sha256": "558164f6bfb987e7eca87ed5f0efa6e8c92c16b4b474f928ec9c9d0a541a5b44",
+    "uniform_border_crop": [
+      17,
+      18,
+      1115,
+      460
+    ],
+    "size": [
+      640,
+      400
+    ],
+    "rule": "Uniform outer-border trim, proportional fit, padded canvas; no stretching or internal cropping"
+  }
+]

@@ -2,29 +2,29 @@
 
 Every chart below is an actual installed-package render. Inputs are explicitly illustrative. No estimate, forecast, aggregation or scientific confidence is inferred.
 
-[Opening gallery](README.md) Ãƒâ€šÃ‚Â· [Themes](THEMES.md) Ãƒâ€šÃ‚Â· [API workflows](docs/PUBLIC-API-WORKFLOWS.md)
+[Opening gallery](README.md) / [Themes](THEMES.md) / [API workflows](docs/PUBLIC-API-WORKFLOWS.md)
+
+<a id="areas"></a>
 
 ## Areas
 
 An area is a line with a fill. The y values stay the values you supplied.
 
-[Constructor & defaults](#areas-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#areas-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/areas.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/areas.py)
+[Constructor & defaults](#areas-constructor) / [Inspect & customize](#areas-customize) / [R source](inst/examples/plotengine/atlas/areas.R) / [Python source](inst/examples/plotengine/atlas/areas.py)
 
 <a id="areas-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Areas, installed Python defaults](man/figures/plotengine-atlas/areas-minimal-python.png) | ![Areas, installed R defaults](man/figures/plotengine-atlas/areas-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/areas-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/areas-minimal-python.png" alt="Areas, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/areas-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/areas-minimal-r.png" alt="Areas, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="areas-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Areas, installed Python customization](man/figures/plotengine-atlas/areas-customized-python.png) | ![Areas, installed R customization](man/figures/plotengine-atlas/areas-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/areas-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/areas-customized-python.png" alt="Areas, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/areas-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/areas-customized-r.png" alt="Areas, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -93,27 +93,27 @@ customized <- Update(
 
 </details>
 
+<a id="bar3d"></a>
+
 ## Bar3D
 
 Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
 
-[Constructor & defaults](#bar3d-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#bar3d-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/bar3d.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/bar3d.py)
+[Constructor & defaults](#bar3d-constructor) / [Inspect & customize](#bar3d-customize) / [R source](inst/examples/plotengine/atlas/bar3d.R) / [Python source](inst/examples/plotengine/atlas/bar3d.py)
 
 <a id="bar3d-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Bar3D, installed Python defaults](man/figures/plotengine-atlas/bar3d-minimal-python.png) | ![Bar3D, installed R defaults](man/figures/plotengine-atlas/bar3d-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/bar3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-minimal-python.png" alt="Bar3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/bar3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-minimal-r.png" alt="Bar3D, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="bar3d-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Bar3D, installed Python customization](man/figures/plotengine-atlas/bar3d-customized-python.png) | ![Bar3D, installed R customization](man/figures/plotengine-atlas/bar3d-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/bar3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-customized-python.png" alt="Bar3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/bar3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-customized-r.png" alt="Bar3D, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -192,27 +192,27 @@ customized <- Update(
 
 </details>
 
+<a id="bars"></a>
+
 ## Bars
 
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
 
-[Constructor & defaults](#bars-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#bars-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/bars.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/bars.py)
+[Constructor & defaults](#bars-constructor) / [Inspect & customize](#bars-customize) / [R source](inst/examples/plotengine/atlas/bars.R) / [Python source](inst/examples/plotengine/atlas/bars.py)
 
 <a id="bars-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Bars, installed Python defaults](man/figures/plotengine-atlas/bars-minimal-python.png) | ![Bars, installed R defaults](man/figures/plotengine-atlas/bars-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/bars-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/bars-minimal-python.png" alt="Bars, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/bars-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/bars-minimal-r.png" alt="Bars, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="bars-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Bars, installed Python customization](man/figures/plotengine-atlas/bars-customized-python.png) | ![Bars, installed R customization](man/figures/plotengine-atlas/bars-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/bars-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/bars-customized-python.png" alt="Bars, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/bars-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/bars-customized-r.png" alt="Bars, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -281,27 +281,27 @@ customized <- Update(
 
 </details>
 
+<a id="boxes"></a>
+
 ## Boxes
 
 Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
-[Constructor & defaults](#boxes-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#boxes-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/boxes.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/boxes.py)
+[Constructor & defaults](#boxes-constructor) / [Inspect & customize](#boxes-customize) / [R source](inst/examples/plotengine/atlas/boxes.R) / [Python source](inst/examples/plotengine/atlas/boxes.py)
 
 <a id="boxes-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Boxes, installed Python defaults](man/figures/plotengine-atlas/boxes-minimal-python.png) | ![Boxes, installed R defaults](man/figures/plotengine-atlas/boxes-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/boxes-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-minimal-python.png" alt="Boxes, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/boxes-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-minimal-r.png" alt="Boxes, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="boxes-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Boxes, installed Python customization](man/figures/plotengine-atlas/boxes-customized-python.png) | ![Boxes, installed R customization](man/figures/plotengine-atlas/boxes-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/boxes-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-customized-python.png" alt="Boxes, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/boxes-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-customized-r.png" alt="Boxes, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -384,27 +384,27 @@ customized <- Update(
 
 </details>
 
+<a id="calendar"></a>
+
 ## Calendar
 
 Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
 
-[Constructor & defaults](#calendar-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#calendar-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/calendar.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/calendar.py)
+[Constructor & defaults](#calendar-constructor) / [Inspect & customize](#calendar-customize) / [R source](inst/examples/plotengine/atlas/calendar.R) / [Python source](inst/examples/plotengine/atlas/calendar.py)
 
 <a id="calendar-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Calendar, installed Python defaults](man/figures/plotengine-atlas/calendar-minimal-python.png) | ![Calendar, installed R defaults](man/figures/plotengine-atlas/calendar-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/calendar-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-minimal-python.png" alt="Calendar, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/calendar-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-minimal-r.png" alt="Calendar, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="calendar-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Calendar, installed Python customization](man/figures/plotengine-atlas/calendar-customized-python.png) | ![Calendar, installed R customization](man/figures/plotengine-atlas/calendar-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/calendar-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-customized-python.png" alt="Calendar, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/calendar-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-customized-r.png" alt="Calendar, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -468,27 +468,27 @@ customized <- Update(
 
 </details>
 
+<a id="candles"></a>
+
 ## Candles
 
 Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
-[Constructor & defaults](#candles-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#candles-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/candles.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/candles.py)
+[Constructor & defaults](#candles-constructor) / [Inspect & customize](#candles-customize) / [R source](inst/examples/plotengine/atlas/candles.R) / [Python source](inst/examples/plotengine/atlas/candles.py)
 
 <a id="candles-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Candles, installed Python defaults](man/figures/plotengine-atlas/candles-minimal-python.png) | ![Candles, installed R defaults](man/figures/plotengine-atlas/candles-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/candles-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/candles-minimal-python.png" alt="Candles, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/candles-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/candles-minimal-r.png" alt="Candles, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="candles-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Candles, installed Python customization](man/figures/plotengine-atlas/candles-customized-python.png) | ![Candles, installed R customization](man/figures/plotengine-atlas/candles-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/candles-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/candles-customized-python.png" alt="Candles, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/candles-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/candles-customized-r.png" alt="Candles, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -559,27 +559,27 @@ customized <- Update(
 
 </details>
 
+<a id="chord"></a>
+
 ## Chord
 
 Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
 
-[Constructor & defaults](#chord-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#chord-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/chord.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/chord.py)
+[Constructor & defaults](#chord-constructor) / [Inspect & customize](#chord-customize) / [R source](inst/examples/plotengine/atlas/chord.R) / [Python source](inst/examples/plotengine/atlas/chord.py)
 
 <a id="chord-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Chord, installed Python defaults](man/figures/plotengine-atlas/chord-minimal-python.png) | ![Chord, installed R defaults](man/figures/plotengine-atlas/chord-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/chord-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/chord-minimal-python.png" alt="Chord, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/chord-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/chord-minimal-r.png" alt="Chord, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="chord-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Chord, installed Python customization](man/figures/plotengine-atlas/chord-customized-python.png) | ![Chord, installed R customization](man/figures/plotengine-atlas/chord-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/chord-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/chord-customized-python.png" alt="Chord, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/chord-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/chord-customized-r.png" alt="Chord, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -649,27 +649,27 @@ customized <- Update(
 
 </details>
 
+<a id="diagnostics"></a>
+
 ## Diagnostics
 
 Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
 
-[Constructor & defaults](#diagnostics-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#diagnostics-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/diagnostics.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/diagnostics.py)
+[Constructor & defaults](#diagnostics-constructor) / [Inspect & customize](#diagnostics-customize) / [R source](inst/examples/plotengine/atlas/diagnostics.R) / [Python source](inst/examples/plotengine/atlas/diagnostics.py)
 
 <a id="diagnostics-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Diagnostics, installed Python defaults](man/figures/plotengine-atlas/diagnostics-minimal-python.png) | ![Diagnostics, installed R defaults](man/figures/plotengine-atlas/diagnostics-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/diagnostics-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-minimal-python.png" alt="Diagnostics, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/diagnostics-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-minimal-r.png" alt="Diagnostics, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="diagnostics-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Diagnostics, installed Python customization](man/figures/plotengine-atlas/diagnostics-customized-python.png) | ![Diagnostics, installed R customization](man/figures/plotengine-atlas/diagnostics-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/diagnostics-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-customized-python.png" alt="Diagnostics, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/diagnostics-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-customized-r.png" alt="Diagnostics, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -736,27 +736,27 @@ customized <- Update(
 
 </details>
 
+<a id="distribution"></a>
+
 ## Distribution
 
 A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
-[Constructor & defaults](#distribution-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#distribution-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/distribution.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/distribution.py)
+[Constructor & defaults](#distribution-constructor) / [Inspect & customize](#distribution-customize) / [R source](inst/examples/plotengine/atlas/distribution.R) / [Python source](inst/examples/plotengine/atlas/distribution.py)
 
 <a id="distribution-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Distribution, installed Python defaults](man/figures/plotengine-atlas/distribution-minimal-python.png) | ![Distribution, installed R defaults](man/figures/plotengine-atlas/distribution-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/distribution-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-minimal-python.png" alt="Distribution, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/distribution-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-minimal-r.png" alt="Distribution, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="distribution-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Distribution, installed Python customization](man/figures/plotengine-atlas/distribution-customized-python.png) | ![Distribution, installed R customization](man/figures/plotengine-atlas/distribution-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/distribution-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-customized-python.png" alt="Distribution, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/distribution-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-customized-r.png" alt="Distribution, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -822,27 +822,27 @@ customized <- Update(
 
 </details>
 
+<a id="forest"></a>
+
 ## Forest
 
 Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
-[Constructor & defaults](#forest-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#forest-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/forest.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/forest.py)
+[Constructor & defaults](#forest-constructor) / [Inspect & customize](#forest-customize) / [R source](inst/examples/plotengine/atlas/forest.R) / [Python source](inst/examples/plotengine/atlas/forest.py)
 
 <a id="forest-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Forest, installed Python defaults](man/figures/plotengine-atlas/forest-minimal-python.png) | ![Forest, installed R defaults](man/figures/plotengine-atlas/forest-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/forest-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/forest-minimal-python.png" alt="Forest, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/forest-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/forest-minimal-r.png" alt="Forest, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="forest-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Forest, installed Python customization](man/figures/plotengine-atlas/forest-customized-python.png) | ![Forest, installed R customization](man/figures/plotengine-atlas/forest-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/forest-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/forest-customized-python.png" alt="Forest, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/forest-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/forest-customized-r.png" alt="Forest, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -931,27 +931,27 @@ customized <- Update(
 
 </details>
 
+<a id="funnel"></a>
+
 ## Funnel
 
 Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
 
-[Constructor & defaults](#funnel-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#funnel-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/funnel.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/funnel.py)
+[Constructor & defaults](#funnel-constructor) / [Inspect & customize](#funnel-customize) / [R source](inst/examples/plotengine/atlas/funnel.R) / [Python source](inst/examples/plotengine/atlas/funnel.py)
 
 <a id="funnel-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Funnel, installed Python defaults](man/figures/plotengine-atlas/funnel-minimal-python.png) | ![Funnel, installed R defaults](man/figures/plotengine-atlas/funnel-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/funnel-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-minimal-python.png" alt="Funnel, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/funnel-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-minimal-r.png" alt="Funnel, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="funnel-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Funnel, installed Python customization](man/figures/plotengine-atlas/funnel-customized-python.png) | ![Funnel, installed R customization](man/figures/plotengine-atlas/funnel-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/funnel-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-customized-python.png" alt="Funnel, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/funnel-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-customized-r.png" alt="Funnel, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1019,27 +1019,27 @@ customized <- Update(
 
 </details>
 
+<a id="gauge"></a>
+
 ## Gauge
 
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
 
-[Constructor & defaults](#gauge-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#gauge-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/gauge.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/gauge.py)
+[Constructor & defaults](#gauge-constructor) / [Inspect & customize](#gauge-customize) / [R source](inst/examples/plotengine/atlas/gauge.R) / [Python source](inst/examples/plotengine/atlas/gauge.py)
 
 <a id="gauge-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Gauge, installed Python defaults](man/figures/plotengine-atlas/gauge-minimal-python.png) | ![Gauge, installed R defaults](man/figures/plotengine-atlas/gauge-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/gauge-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-minimal-python.png" alt="Gauge, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/gauge-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-minimal-r.png" alt="Gauge, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="gauge-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Gauge, installed Python customization](man/figures/plotengine-atlas/gauge-customized-python.png) | ![Gauge, installed R customization](man/figures/plotengine-atlas/gauge-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/gauge-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-customized-python.png" alt="Gauge, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/gauge-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-customized-r.png" alt="Gauge, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1107,27 +1107,27 @@ customized <- Update(
 
 </details>
 
+<a id="heatmap"></a>
+
 ## Heatmap
 
 Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
 
-[Constructor & defaults](#heatmap-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#heatmap-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/heatmap.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/heatmap.py)
+[Constructor & defaults](#heatmap-constructor) / [Inspect & customize](#heatmap-customize) / [R source](inst/examples/plotengine/atlas/heatmap.R) / [Python source](inst/examples/plotengine/atlas/heatmap.py)
 
 <a id="heatmap-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Heatmap, installed Python defaults](man/figures/plotengine-atlas/heatmap-minimal-python.png) | ![Heatmap, installed R defaults](man/figures/plotengine-atlas/heatmap-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/heatmap-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-minimal-python.png" alt="Heatmap, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/heatmap-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-minimal-r.png" alt="Heatmap, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="heatmap-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Heatmap, installed Python customization](man/figures/plotengine-atlas/heatmap-customized-python.png) | ![Heatmap, installed R customization](man/figures/plotengine-atlas/heatmap-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/heatmap-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-customized-python.png" alt="Heatmap, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/heatmap-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-customized-r.png" alt="Heatmap, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1198,27 +1198,27 @@ customized <- Update(
 
 </details>
 
+<a id="histogram"></a>
+
 ## Histogram
 
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
 
-[Constructor & defaults](#histogram-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#histogram-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/histogram.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/histogram.py)
+[Constructor & defaults](#histogram-constructor) / [Inspect & customize](#histogram-customize) / [R source](inst/examples/plotengine/atlas/histogram.R) / [Python source](inst/examples/plotengine/atlas/histogram.py)
 
 <a id="histogram-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Histogram, installed Python defaults](man/figures/plotengine-atlas/histogram-minimal-python.png) | ![Histogram, installed R defaults](man/figures/plotengine-atlas/histogram-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/histogram-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-minimal-python.png" alt="Histogram, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/histogram-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-minimal-r.png" alt="Histogram, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="histogram-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Histogram, installed Python customization](man/figures/plotengine-atlas/histogram-customized-python.png) | ![Histogram, installed R customization](man/figures/plotengine-atlas/histogram-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/histogram-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-customized-python.png" alt="Histogram, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/histogram-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-customized-r.png" alt="Histogram, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1285,27 +1285,27 @@ customized <- Update(
 
 </details>
 
+<a id="lines"></a>
+
 ## Lines
 
 A line keeps every supplied point. A missing y stays missing.
 
-[Constructor & defaults](#lines-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#lines-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/lines.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/lines.py)
+[Constructor & defaults](#lines-constructor) / [Inspect & customize](#lines-customize) / [R source](inst/examples/plotengine/atlas/lines.R) / [Python source](inst/examples/plotengine/atlas/lines.py)
 
 <a id="lines-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Lines, installed Python defaults](man/figures/plotengine-atlas/lines-minimal-python.png) | ![Lines, installed R defaults](man/figures/plotengine-atlas/lines-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/lines-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/lines-minimal-python.png" alt="Lines, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/lines-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/lines-minimal-r.png" alt="Lines, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="lines-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Lines, installed Python customization](man/figures/plotengine-atlas/lines-customized-python.png) | ![Lines, installed R customization](man/figures/plotengine-atlas/lines-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/lines-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/lines-customized-python.png" alt="Lines, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/lines-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/lines-customized-r.png" alt="Lines, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1374,27 +1374,27 @@ customized <- Update(
 
 </details>
 
+<a id="network"></a>
+
 ## Network
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
-[Constructor & defaults](#network-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#network-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/network.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/network.py)
+[Constructor & defaults](#network-constructor) / [Inspect & customize](#network-customize) / [R source](inst/examples/plotengine/atlas/network.R) / [Python source](inst/examples/plotengine/atlas/network.py)
 
 <a id="network-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Network, installed Python defaults](man/figures/plotengine-atlas/network-minimal-python.png) | ![Network, installed R defaults](man/figures/plotengine-atlas/network-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/network-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/network-minimal-python.png" alt="Network, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/network-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/network-minimal-r.png" alt="Network, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="network-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Network, installed Python customization](man/figures/plotengine-atlas/network-customized-python.png) | ![Network, installed R customization](man/figures/plotengine-atlas/network-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/network-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/network-customized-python.png" alt="Network, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/network-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/network-customized-r.png" alt="Network, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1464,27 +1464,27 @@ customized <- Update(
 
 </details>
 
+<a id="parallel"></a>
+
 ## Parallel
 
 Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
-[Constructor & defaults](#parallel-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#parallel-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/parallel.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/parallel.py)
+[Constructor & defaults](#parallel-constructor) / [Inspect & customize](#parallel-customize) / [R source](inst/examples/plotengine/atlas/parallel.R) / [Python source](inst/examples/plotengine/atlas/parallel.py)
 
 <a id="parallel-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Parallel, installed Python defaults](man/figures/plotengine-atlas/parallel-minimal-python.png) | ![Parallel, installed R defaults](man/figures/plotengine-atlas/parallel-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/parallel-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-minimal-python.png" alt="Parallel, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/parallel-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-minimal-r.png" alt="Parallel, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="parallel-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Parallel, installed Python customization](man/figures/plotengine-atlas/parallel-customized-python.png) | ![Parallel, installed R customization](man/figures/plotengine-atlas/parallel-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/parallel-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-customized-python.png" alt="Parallel, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/parallel-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-customized-r.png" alt="Parallel, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1557,27 +1557,27 @@ customized <- Update(
 
 </details>
 
+<a id="path3d"></a>
+
 ## Path3D
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#path3d-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#path3d-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/path3d.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/path3d.py)
+[Constructor & defaults](#path3d-constructor) / [Inspect & customize](#path3d-customize) / [R source](inst/examples/plotengine/atlas/path3d.R) / [Python source](inst/examples/plotengine/atlas/path3d.py)
 
 <a id="path3d-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Path3D, installed Python defaults](man/figures/plotengine-atlas/path3d-minimal-python.png) | ![Path3D, installed R defaults](man/figures/plotengine-atlas/path3d-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/path3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-minimal-python.png" alt="Path3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/path3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-minimal-r.png" alt="Path3D, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="path3d-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Path3D, installed Python customization](man/figures/plotengine-atlas/path3d-customized-python.png) | ![Path3D, installed R customization](man/figures/plotengine-atlas/path3d-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/path3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-customized-python.png" alt="Path3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/path3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-customized-r.png" alt="Path3D, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1666,27 +1666,27 @@ customized <- Update(
 
 </details>
 
+<a id="pie"></a>
+
 ## Pie
 
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
 
-[Constructor & defaults](#pie-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#pie-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/pie.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/pie.py)
+[Constructor & defaults](#pie-constructor) / [Inspect & customize](#pie-customize) / [R source](inst/examples/plotengine/atlas/pie.R) / [Python source](inst/examples/plotengine/atlas/pie.py)
 
 <a id="pie-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Pie, installed Python defaults](man/figures/plotengine-atlas/pie-minimal-python.png) | ![Pie, installed R defaults](man/figures/plotengine-atlas/pie-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/pie-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/pie-minimal-python.png" alt="Pie, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/pie-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/pie-minimal-r.png" alt="Pie, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="pie-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Pie, installed Python customization](man/figures/plotengine-atlas/pie-customized-python.png) | ![Pie, installed R customization](man/figures/plotengine-atlas/pie-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/pie-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/pie-customized-python.png" alt="Pie, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/pie-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/pie-customized-r.png" alt="Pie, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1750,27 +1750,27 @@ customized <- Update(
 
 </details>
 
+<a id="points"></a>
+
 ## Points
 
 Points plot supplied coordinates. Color and size are columns, not computed scores.
 
-[Constructor & defaults](#points-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#points-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/points.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/points.py)
+[Constructor & defaults](#points-constructor) / [Inspect & customize](#points-customize) / [R source](inst/examples/plotengine/atlas/points.R) / [Python source](inst/examples/plotengine/atlas/points.py)
 
 <a id="points-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Points, installed Python defaults](man/figures/plotengine-atlas/points-minimal-python.png) | ![Points, installed R defaults](man/figures/plotengine-atlas/points-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/points-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/points-minimal-python.png" alt="Points, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/points-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/points-minimal-r.png" alt="Points, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="points-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Points, installed Python customization](man/figures/plotengine-atlas/points-customized-python.png) | ![Points, installed R customization](man/figures/plotengine-atlas/points-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/points-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/points-customized-python.png" alt="Points, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/points-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/points-customized-r.png" alt="Points, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1839,27 +1839,27 @@ customized <- Update(
 
 </details>
 
+<a id="points3d"></a>
+
 ## Points3D
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#points3d-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#points3d-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/points3d.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/points3d.py)
+[Constructor & defaults](#points3d-constructor) / [Inspect & customize](#points3d-customize) / [R source](inst/examples/plotengine/atlas/points3d.R) / [Python source](inst/examples/plotengine/atlas/points3d.py)
 
 <a id="points3d-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Points3D, installed Python defaults](man/figures/plotengine-atlas/points3d-minimal-python.png) | ![Points3D, installed R defaults](man/figures/plotengine-atlas/points3d-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/points3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-minimal-python.png" alt="Points3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/points3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-minimal-r.png" alt="Points3D, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="points3d-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Points3D, installed Python customization](man/figures/plotengine-atlas/points3d-customized-python.png) | ![Points3D, installed R customization](man/figures/plotengine-atlas/points3d-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/points3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-customized-python.png" alt="Points3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/points3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-customized-r.png" alt="Points3D, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -1946,27 +1946,27 @@ customized <- Update(
 
 </details>
 
+<a id="radar"></a>
+
 ## Radar
 
 One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
 
-[Constructor & defaults](#radar-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#radar-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/radar.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/radar.py)
+[Constructor & defaults](#radar-constructor) / [Inspect & customize](#radar-customize) / [R source](inst/examples/plotengine/atlas/radar.R) / [Python source](inst/examples/plotengine/atlas/radar.py)
 
 <a id="radar-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Radar, installed Python defaults](man/figures/plotengine-atlas/radar-minimal-python.png) | ![Radar, installed R defaults](man/figures/plotengine-atlas/radar-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/radar-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/radar-minimal-python.png" alt="Radar, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/radar-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/radar-minimal-r.png" alt="Radar, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="radar-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Radar, installed Python customization](man/figures/plotengine-atlas/radar-customized-python.png) | ![Radar, installed R customization](man/figures/plotengine-atlas/radar-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/radar-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/radar-customized-python.png" alt="Radar, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/radar-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/radar-customized-r.png" alt="Radar, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2035,27 +2035,27 @@ customized <- Update(
 
 </details>
 
+<a id="sankey"></a>
+
 ## Sankey
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
-[Constructor & defaults](#sankey-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#sankey-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/sankey.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/sankey.py)
+[Constructor & defaults](#sankey-constructor) / [Inspect & customize](#sankey-customize) / [R source](inst/examples/plotengine/atlas/sankey.R) / [Python source](inst/examples/plotengine/atlas/sankey.py)
 
 <a id="sankey-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Sankey, installed Python defaults](man/figures/plotengine-atlas/sankey-minimal-python.png) | ![Sankey, installed R defaults](man/figures/plotengine-atlas/sankey-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/sankey-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-minimal-python.png" alt="Sankey, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/sankey-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-minimal-r.png" alt="Sankey, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="sankey-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Sankey, installed Python customization](man/figures/plotengine-atlas/sankey-customized-python.png) | ![Sankey, installed R customization](man/figures/plotengine-atlas/sankey-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/sankey-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-customized-python.png" alt="Sankey, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/sankey-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-customized-r.png" alt="Sankey, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2122,27 +2122,27 @@ customized <- Update(
 
 </details>
 
+<a id="scene"></a>
+
 ## Scene
 
 A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
 
-[Constructor & defaults](#scene-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#scene-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/scene.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/scene.py)
+[Constructor & defaults](#scene-constructor) / [Inspect & customize](#scene-customize) / [R source](inst/examples/plotengine/atlas/scene.R) / [Python source](inst/examples/plotengine/atlas/scene.py)
 
 <a id="scene-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Scene, installed Python defaults](man/figures/plotengine-atlas/scene-minimal-python.png) | ![Scene, installed R defaults](man/figures/plotengine-atlas/scene-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/scene-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/scene-minimal-python.png" alt="Scene, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/scene-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/scene-minimal-r.png" alt="Scene, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="scene-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Scene, installed Python customization](man/figures/plotengine-atlas/scene-customized-python.png) | ![Scene, installed R customization](man/figures/plotengine-atlas/scene-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/scene-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/scene-customized-python.png" alt="Scene, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/scene-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/scene-customized-r.png" alt="Scene, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2214,27 +2214,27 @@ customized <- Update(
 
 </details>
 
+<a id="sunburst"></a>
+
 ## Sunburst
 
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
-[Constructor & defaults](#sunburst-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#sunburst-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/sunburst.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/sunburst.py)
+[Constructor & defaults](#sunburst-constructor) / [Inspect & customize](#sunburst-customize) / [R source](inst/examples/plotengine/atlas/sunburst.R) / [Python source](inst/examples/plotengine/atlas/sunburst.py)
 
 <a id="sunburst-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Sunburst, installed Python defaults](man/figures/plotengine-atlas/sunburst-minimal-python.png) | ![Sunburst, installed R defaults](man/figures/plotengine-atlas/sunburst-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/sunburst-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-minimal-python.png" alt="Sunburst, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/sunburst-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-minimal-r.png" alt="Sunburst, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="sunburst-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Sunburst, installed Python customization](man/figures/plotengine-atlas/sunburst-customized-python.png) | ![Sunburst, installed R customization](man/figures/plotengine-atlas/sunburst-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/sunburst-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-customized-python.png" alt="Sunburst, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/sunburst-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-customized-r.png" alt="Sunburst, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2309,27 +2309,27 @@ customized <- Update(
 
 </details>
 
+<a id="surface3d"></a>
+
 ## Surface3D
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#surface3d-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#surface3d-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/surface3d.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/surface3d.py)
+[Constructor & defaults](#surface3d-constructor) / [Inspect & customize](#surface3d-customize) / [R source](inst/examples/plotengine/atlas/surface3d.R) / [Python source](inst/examples/plotengine/atlas/surface3d.py)
 
 <a id="surface3d-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Surface3D, installed Python defaults](man/figures/plotengine-atlas/surface3d-minimal-python.png) | ![Surface3D, installed R defaults](man/figures/plotengine-atlas/surface3d-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/surface3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-minimal-python.png" alt="Surface3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/surface3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-minimal-r.png" alt="Surface3D, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="surface3d-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Surface3D, installed Python customization](man/figures/plotengine-atlas/surface3d-customized-python.png) | ![Surface3D, installed R customization](man/figures/plotengine-atlas/surface3d-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/surface3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-customized-python.png" alt="Surface3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/surface3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-customized-r.png" alt="Surface3D, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2416,27 +2416,27 @@ customized <- Update(
 
 </details>
 
+<a id="surfaceviews"></a>
+
 ## SurfaceViews
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#surfaceviews-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#surfaceviews-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/surfaceviews.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/surfaceviews.py)
+[Constructor & defaults](#surfaceviews-constructor) / [Inspect & customize](#surfaceviews-customize) / [R source](inst/examples/plotengine/atlas/surfaceviews.R) / [Python source](inst/examples/plotengine/atlas/surfaceviews.py)
 
 <a id="surfaceviews-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![SurfaceViews, installed Python defaults](man/figures/plotengine-atlas/surfaceviews-minimal-python.png) | ![SurfaceViews, installed R defaults](man/figures/plotengine-atlas/surfaceviews-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/surfaceviews-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-python.png" alt="SurfaceViews, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/surfaceviews-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-r.png" alt="SurfaceViews, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="surfaceviews-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![SurfaceViews, installed Python customization](man/figures/plotengine-atlas/surfaceviews-customized-python.png) | ![SurfaceViews, installed R customization](man/figures/plotengine-atlas/surfaceviews-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/surfaceviews-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-customized-python.png" alt="SurfaceViews, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/surfaceviews-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-customized-r.png" alt="SurfaceViews, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2501,27 +2501,27 @@ customized <- Update(
 
 </details>
 
+<a id="ternary"></a>
+
 ## Ternary
 
 a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
 
-[Constructor & defaults](#ternary-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#ternary-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/ternary.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/ternary.py)
+[Constructor & defaults](#ternary-constructor) / [Inspect & customize](#ternary-customize) / [R source](inst/examples/plotengine/atlas/ternary.R) / [Python source](inst/examples/plotengine/atlas/ternary.py)
 
 <a id="ternary-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Ternary, installed Python defaults](man/figures/plotengine-atlas/ternary-minimal-python.png) | ![Ternary, installed R defaults](man/figures/plotengine-atlas/ternary-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/ternary-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-minimal-python.png" alt="Ternary, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/ternary-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-minimal-r.png" alt="Ternary, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="ternary-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Ternary, installed Python customization](man/figures/plotengine-atlas/ternary-customized-python.png) | ![Ternary, installed R customization](man/figures/plotengine-atlas/ternary-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/ternary-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-customized-python.png" alt="Ternary, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/ternary-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-customized-r.png" alt="Ternary, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2589,27 +2589,27 @@ customized <- Update(
 
 </details>
 
+<a id="transitions"></a>
+
 ## Transitions
 
 The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
-[Constructor & defaults](#transitions-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#transitions-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/transitions.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/transitions.py)
+[Constructor & defaults](#transitions-constructor) / [Inspect & customize](#transitions-customize) / [R source](inst/examples/plotengine/atlas/transitions.R) / [Python source](inst/examples/plotengine/atlas/transitions.py)
 
 <a id="transitions-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Transitions, installed Python defaults](man/figures/plotengine-atlas/transitions-minimal-python.png) | ![Transitions, installed R defaults](man/figures/plotengine-atlas/transitions-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/transitions-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-minimal-python.png" alt="Transitions, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/transitions-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-minimal-r.png" alt="Transitions, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="transitions-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Transitions, installed Python customization](man/figures/plotengine-atlas/transitions-customized-python.png) | ![Transitions, installed R customization](man/figures/plotengine-atlas/transitions-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/transitions-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-customized-python.png" alt="Transitions, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/transitions-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-customized-r.png" alt="Transitions, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2683,27 +2683,27 @@ customized <- Update(
 
 </details>
 
+<a id="tree"></a>
+
 ## Tree
 
 id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
-[Constructor & defaults](#tree-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#tree-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/tree.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/tree.py)
+[Constructor & defaults](#tree-constructor) / [Inspect & customize](#tree-customize) / [R source](inst/examples/plotengine/atlas/tree.R) / [Python source](inst/examples/plotengine/atlas/tree.py)
 
 <a id="tree-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Tree, installed Python defaults](man/figures/plotengine-atlas/tree-minimal-python.png) | ![Tree, installed R defaults](man/figures/plotengine-atlas/tree-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/tree-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/tree-minimal-python.png" alt="Tree, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/tree-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/tree-minimal-r.png" alt="Tree, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="tree-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Tree, installed Python customization](man/figures/plotengine-atlas/tree-customized-python.png) | ![Tree, installed R customization](man/figures/plotengine-atlas/tree-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/tree-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/tree-customized-python.png" alt="Tree, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/tree-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/tree-customized-r.png" alt="Tree, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2778,27 +2778,27 @@ customized <- Update(
 
 </details>
 
+<a id="treemap"></a>
+
 ## Treemap
 
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
-[Constructor & defaults](#treemap-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#treemap-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/treemap.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/treemap.py)
+[Constructor & defaults](#treemap-constructor) / [Inspect & customize](#treemap-customize) / [R source](inst/examples/plotengine/atlas/treemap.R) / [Python source](inst/examples/plotengine/atlas/treemap.py)
 
 <a id="treemap-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Treemap, installed Python defaults](man/figures/plotengine-atlas/treemap-minimal-python.png) | ![Treemap, installed R defaults](man/figures/plotengine-atlas/treemap-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/treemap-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-minimal-python.png" alt="Treemap, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/treemap-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-minimal-r.png" alt="Treemap, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="treemap-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Treemap, installed Python customization](man/figures/plotengine-atlas/treemap-customized-python.png) | ![Treemap, installed R customization](man/figures/plotengine-atlas/treemap-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/treemap-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-customized-python.png" alt="Treemap, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/treemap-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-customized-r.png" alt="Treemap, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2869,27 +2869,27 @@ customized <- Update(
 
 </details>
 
+<a id="vectors"></a>
+
 ## Vectors
 
 Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
 
-[Constructor & defaults](#vectors-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#vectors-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/vectors.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/vectors.py)
+[Constructor & defaults](#vectors-constructor) / [Inspect & customize](#vectors-customize) / [R source](inst/examples/plotengine/atlas/vectors.R) / [Python source](inst/examples/plotengine/atlas/vectors.py)
 
 <a id="vectors-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Vectors, installed Python defaults](man/figures/plotengine-atlas/vectors-minimal-python.png) | ![Vectors, installed R defaults](man/figures/plotengine-atlas/vectors-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/vectors-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-minimal-python.png" alt="Vectors, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-minimal-r.png" alt="Vectors, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="vectors-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Vectors, installed Python customization](man/figures/plotengine-atlas/vectors-customized-python.png) | ![Vectors, installed R customization](man/figures/plotengine-atlas/vectors-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/vectors-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-customized-python.png" alt="Vectors, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-customized-r.png" alt="Vectors, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
@@ -2959,27 +2959,27 @@ customized <- Update(
 
 </details>
 
+<a id="vectors3d"></a>
+
 ## Vectors3D
 
 Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
 
-[Constructor & defaults](#vectors3d-constructor) Ãƒâ€šÃ‚Â· [Inspect & customize](#vectors3d-customize) Ãƒâ€šÃ‚Â· [R source](inst/examples/plotengine/atlas/vectors3d.R) Ãƒâ€šÃ‚Â· [Python source](inst/examples/plotengine/atlas/vectors3d.py)
+[Constructor & defaults](#vectors3d-constructor) / [Inspect & customize](#vectors3d-customize) / [R source](inst/examples/plotengine/atlas/vectors3d.R) / [Python source](inst/examples/plotengine/atlas/vectors3d.py)
 
 <a id="vectors3d-constructor"></a>
 
 ### Minimal constructor
 
-|   |   |
-| --- | --- |
-| ![Vectors3D, installed Python defaults](man/figures/plotengine-atlas/vectors3d-minimal-python.png) | ![Vectors3D, installed R defaults](man/figures/plotengine-atlas/vectors3d-minimal-r.png) |
+| <a href="man/figures/plotengine-atlas/vectors3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-minimal-python.png" alt="Vectors3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-minimal-r.png" alt="Vectors3D, installed R defaults" width="320"></a> |
+| :---: | :---: |
 
 <a id="vectors3d-customize"></a>
 
 ### Typed configuration and retained customization
 
-|   |   |
-| --- | --- |
-| ![Vectors3D, installed Python customization](man/figures/plotengine-atlas/vectors3d-customized-python.png) | ![Vectors3D, installed R customization](man/figures/plotengine-atlas/vectors3d-customized-r.png) |
+| <a href="man/figures/plotengine-atlas/vectors3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-customized-python.png" alt="Vectors3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-customized-r.png" alt="Vectors3D, installed R customization" width="320"></a> |
+| :---: | :---: |
 
 <details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
 
