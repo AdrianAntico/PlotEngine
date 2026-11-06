@@ -17,7 +17,7 @@ def description(schema,native,field,constructor=None):
  elif kind=='js':purpose='Explicit JS(...) callback or native host expression for '+key+'. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target.'
  elif kind=='title':purpose='Simple string title. Composes with disjoint TitleParams properties; conflicting TitleParams.text refuses. None/NULL clears only when the existing scientific/source visibility contract permits it.'
  elif kind=='model':
-  purpose={'data':'Prepared Polars (Python) or data.table (R) observations. Values are represented, never estimated or aggregated.', 'target':'Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.', 'axis':'Native axis selector (x, y, radius, angle, single, parallel or the supported 3D selector); defaults to y on AxisParams.', 'index':'Native zero-based axis index; defaults to 0.', 'theme':'Built-in theme name or reusable Theme value. Nocturne is the ordinary first-call default.', 'view':'Existing composition panel selector. Python accepts stable title or index/path; R supports its documented one-based selector.', 'chart':'Existing retained chart or connected live handle to update.', 'replacement':'Explicit full replacement using the existing lifecycle; distinct from a lightweight presentation edit.', 'layers':'Typed additional supplied-data layers; their observations and axis routing remain explicit.', 'group':'Supplied grouping columns; group does not aggregate.', 'display':'Existing group/display arrangement, not a statistical transformation.'}.get(key,'Existing '+key+' model, domain, data-role or lifecycle argument; it is not renamed as configuration.')
+  purpose={'data':'Prepared Polars (Python) or data.table (R) observations. Values are represented, never estimated or aggregated.', 'target':'Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.', 'axis':'Native axis selector (x, y, radius, angle, single, parallel or the supported 3D selector); defaults to y on AxisParams.', 'index':'Native zero-based axis index; defaults to 0.', 'theme':'Built-in theme name or reusable Theme value. Nocturne is the ordinary first-call default.', 'view':'Existing composition panel selector. Python accepts stable title or index/path; R supports its documented one-based selector.', 'chart':'Existing retained chart or connected live handle to update.', 'replacement':'Explicit full replacement using the existing lifecycle; distinct from a lightweight presentation edit.', 'layers':'Typed additional supplied-data layers; their observations and axis routing remain explicit.', 'group':'Supplied grouping columns; group does not aggregate.', 'display':'Existing group/display arrangement, not a statistical transformation.'}.get(key,'Existing '+key+' model, domain, data-role or lifecycle argument; it is not renamed as configuration.')
  else:purpose+=' Ordinary value only; typed configurations and executable JS refuse in this argument.'
  if kind not in ('model','title'):
   if spec.get('native_type'):purpose+=' Native declaration: '+' '.join(spec['native_type'].split())+'.'
@@ -49,9 +49,25 @@ def sample(schema,native,fields):
 
 def emit_help(root,schema):
  interface=schema['public_api']['interface'];pub=schema['public_api']['constructors'];r=[];index=[]
+ # Persisted JSON sorts object keys; emitted signatures retain the intentional
+ # argument order. Derive help/formals from that emitted API, so regeneration
+ # from disk does not alphabetically regroup Params and ordinary alternatives.
+ for filename,kind in [('styles.py','constructors'),('api.py','operations')]:
+  tree=ast.parse((root/'python/src/plotengine'/filename).read_text(encoding='utf-8'))
+  for node in tree.body:
+   if kind=='constructors' and isinstance(node,ast.ClassDef):
+    name=node.name;fn=next((n for n in node.body if isinstance(n,ast.FunctionDef) and n.name=='__init__'),None)
+   elif isinstance(node,ast.FunctionDef):name=node.name.removeprefix('_init_');fn=node
+   else:continue
+   native=next((n for n in interface[kind] if (n[0].upper()+n[1:]+'Params' if kind=='constructors' else n)==name),None)
+   if native is None or fn is None:continue
+   fields=interface[kind][native];keys=[a.arg for a in fn.args.posonlyargs+fn.args.args+fn.args.kwonlyargs if a.arg!='self']
+   keys=[k[:-1] if k.endswith('_') and k[:-1] in fields else k for k in keys]
+   interface[kind][native]={k:fields[k] for k in keys if k in fields}|{k:v for k,v in fields.items() if k not in keys}
  for native,fields in interface['constructors'].items():
   name=native[0].upper()+native[1:]+'Params';rec=pub[native];example=sample(schema,native,fields)
   intro=name+' authors native '+native+' configuration. Its Params arguments match typed constructors recursively; JS arguments are explicit callbacks. This value has no observations or execution authority.'
+  if native=='series':intro+=' An omitted target configures every existing series; explicit targets select exact ids or unambiguous names. Per-target assignments require an explicit multiple target.'
   comments=["#' "+name+' typed configuration',"#'", "#' "+intro]
   lines=['\\encoding{UTF-8}','\\name{'+name+'}','\\alias{'+name+'}','\\title{'+name+' typed configuration}','\\description{'+escape(intro)+'}','\\usage{'+name+'('+', '.join('`'+k+'` = .pe_missing' for k in fields)+')}','\\arguments{']
   for key,field in fields.items():

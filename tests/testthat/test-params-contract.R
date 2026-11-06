@@ -47,7 +47,7 @@ test_that("retained title edits cannot be undone by a generated fallback", {
  changed<-Update(original,title="Changed")
  o<-PlotOption(changed)
  expect_equal(o$title$text,"Changed")
- for(branch in o$media)expect_null(branch$option$title$text)
+ for(branch in o$media)expect_null(branch$option$title[["text"]])
  expect_equal(PlotOption(original)$title$text,"Original")
 })
 
@@ -65,6 +65,50 @@ test_that("root and Gauge title contexts keep their native semantics", {
  g<-Gauge(data=data.table::data.table(name="Supplied",value=50),label="name",value="value",min=0,max=100)
  item<-PlotOption(g)$series[[1L]]
  target<-if(!is.null(item$id))item$id else item$name
- changed<-Update(g,SeriesParams=SeriesParams(target=target,TitleParams=TitleParams(fontSize=24)))
+ changed<-Update(g,SeriesParams=SeriesParams(TitleParams=TitleParams(fontSize=24)))
  expect_equal(PlotOption(changed)$series[[1L]]$title$fontSize,24)
+})
+
+
+test_that("omitted series targets apply every existing series without identity guessing", {
+ d<-data.table::data.table(x=c("A","B"),a=c(-0,1.0000000000000002),b=c(3,4))
+ g<-Lines(data=d,x="x",y=c("a","b"),SeriesParams=SeriesParams(LineStyleParams=LineStyleParams(width=3)))
+ before<-PlotOption(g)
+ expect_true(all(vapply(before$series,function(s)identical(s$lineStyle$width,3),logical(1))))
+ changed<-Update(g,SeriesParams=SeriesParams(LineStyleParams=LineStyleParams(width=5)))
+ expect_true(all(vapply(PlotOption(changed)$series,function(s)identical(s$lineStyle$width,5),logical(1))))
+ expect_identical(changed$prepared$data,g$prepared$data)
+ expect_identical(lapply(PlotOption(changed)$series,`[[`,"id"),lapply(before$series,`[[`,"id"))
+ expect_error(Update(g,SeriesParams=SeriesParams(LineStyleParams=LineStyleParams(width=perTarget(c(2,4))))),"explicit multiple")
+})
+
+
+test_that("native numeric visual dimensions preserve supplied schema and refuse ineffective live edits", {
+ d<-data.table::data.table(score=c(10,50,90),x=c(1,2,3),y=c(-0,1.0000000000000002,4))
+ mapping<-VisualMapParams(dimension=0,min=0,max=100,InRangeParams=InRangeParams(symbolSize=c(6,24),color=c("#223344","#FFB454")))
+ g<-Points(data=d,x="x",y="y",VisualMapParams=mapping)
+ expect_identical(PlotEngine:::.vi_chart_payload_columns(g,PlotOption(g)),names(d))
+ changed<-Update(g,VisualMapParams=VisualMapParams(dimension=0,max=120))
+ expect_identical(changed$prepared$data,g$prepared$data)
+ f<-tempfile(fileext=".rds");Save(changed,f)
+ expect_equal(PlotOption(Open(f)),PlotOption(changed),tolerance=0)
+ expect_error(Points(data=d,x="x",y="y",VisualMapParams=VisualMapParams(dimension=3)),"unencoded dimension")
+ expect_error(Points(data=d,x="x",y="y",VisualMapParams=VisualMapParams(dimension=.5)),"native integer")
+ ordinary<-Points(data=d,x="x",y="y")
+ session<-new.env();session$input<-list();session$ns<-identity;session$sendCustomMessage<-function(...)stop("must refuse before transport")
+ proxy<-Live("plot",session,chart=ordinary);before<-proxy$sequence
+ expect_error(Update(proxy,VisualMapParams=VisualMapParams(dimension=2)),"unencoded dimension")
+ expect_identical(proxy$sequence,before)
+})
+
+
+test_that("conditional mapping admission does not relax scientific geometry", {
+ ordinary<-list(series=list(list(type="scatter",encode=list(x="x",y="y"))))
+ changed<-ordinary;changed$visualMap<-list(dimension=2,min=0,max=100)
+ expect_error(PlotEngine:::.vi_config_mapping_check(ordinary,changed),"cannot replace admitted")
+ expect_silent(PlotEngine:::.vi_config_mapping_check(ordinary,changed,visual_mapping=TRUE))
+ changed$series[[1L]]$encode$y<-"other"
+ expect_error(PlotEngine:::.vi_config_mapping_check(ordinary,changed,visual_mapping=TRUE),"cannot replace admitted")
+ ordinary$series[[1L]]$type<-"custom";changed<-ordinary;changed$visualMap<-list(dimension=2)
+ expect_error(PlotEngine:::.vi_config_mapping_check(ordinary,changed,visual_mapping=TRUE),"cannot replace admitted")
 })

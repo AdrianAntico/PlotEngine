@@ -286,8 +286,16 @@ vi_config_update <- function(config,...) {
     keys=c("type","dimension","seriesIndex","min","max","pieces","categories"))
   out
 }
-.vi_config_mapping_check <- function(before,after,visual_domains=FALSE) {
+.vi_config_mapping_check <- function(before,after,visual_domains=FALSE,visual_mapping=FALSE) {
   a<-.vi_config_projection(before);b<-.vi_config_projection(after)
+  # Conditional color/size on already supplied Cartesian dimensions is native
+  # presentation. The public compiler validates dimension metadata separately;
+  # dataset, encode, identity and geometry remain protected below.
+  cartesian<-function(o) {
+    ss<-.vi_config_components(o$series)
+    length(ss)>0L&&all(vapply(ss,function(s)s$type%in%c('line','bar','scatter','effectScatter')&&is.null(s$renderItem),logical(1)))
+  }
+  if(visual_mapping&&cartesian(before)&&cartesian(after)){a$visualMap<-NULL;b$visualMap<-NULL}
   # A numeric Cartesian scale is presentation. Switching value/log changes
   # neither the supplied observations nor their admitted native axis binding.
   # Custom analytical painters retain their fixed scale contract.

@@ -112,17 +112,19 @@ def _patch(option,values,components):
         selected={k:v for k,v in common.items() if k in allowed and _supports_native_property(s.get('type'),k,v)}
         if selected:entries[i]=dict(id=s['id'],**selected) if s.get('id') else selected
     for config in targeted:
-        if config._name!='series':raise TypeError('series requires series(...)')
+        if config._name!='series':raise TypeError('series requires SeriesParams(...)')
         selector=config._values.get('target');native_series=_series(option)
         targets=list(selector) if isinstance(selector,(list,tuple)) else [selector]
         if not isinstance(selector,(list,tuple)) and _has_assignments(config):raise ValueError('Per-target values require an explicit multiple series target')
-        indices=[]
-        for name in targets:
-            hits=[i for i,s in enumerate(native_series) if s.get('id')==name]
-            if not hits:hits=[i for i,s in enumerate(native_series) if s.get('name')==name]
-            if len(hits)!=1:raise ValueError('series target is absent or ambiguous; use an exact stable id')
-            if hits[0] in indices:raise ValueError('Duplicate resolved series target identity')
-            indices.append(hits[0])
+        indices=list(range(len(native_series))) if selector is None else []
+        if selector is None:targets=[s.get('id') or s.get('name') for s in native_series]
+        else:
+            for name in targets:
+                hits=[i for i,s in enumerate(native_series) if s.get('id')==name]
+                if not hits:hits=[i for i,s in enumerate(native_series) if s.get('name')==name]
+                if len(hits)!=1:raise ValueError('series target is absent or ambiguous; use an exact stable id')
+                if hits[0] in indices:raise ValueError('Duplicate resolved series target identity')
+                indices.append(hits[0])
         for at,i in enumerate(indices):
             resolved=_resolve_target(config,targets,at)
             native=SCHEMA['series_types'].get(native_series[i].get('type'));allowed=SCHEMA['nodes'].get(native,{}).get('keys',{})
@@ -204,6 +206,37 @@ def _replacement_overlay(base,patch,keys):
     return native_overlay({k:v for k,v in base.items() if k not in keys},patch,copy_on_write=True)
 
 
+def _validate_visual_dimensions(option,patch):
+    """Refuse ineffective explicit native mappings against transported metadata.
+
+    Lightweight Update never admits a column that was not transported. Supply a
+    chart replacement to change the dataset schema; no hidden data resend occurs.
+    """
+    datasets=option.get('dataset',[])
+    datasets=[datasets] if isinstance(datasets,dict) else datasets
+    series=_series(option)
+    for mapping in ([patch['visualMap']] if isinstance(patch.get('visualMap'),dict) else patch.get('visualMap') or []):
+        if not isinstance(mapping,dict) or 'dimension' not in mapping:continue
+        dimension=mapping['dimension']
+        if dimension is None:continue
+        if type(dimension) not in (int,float) or not math.isfinite(dimension) or dimension<0 or int(dimension)!=dimension:
+            raise ValueError('VISUAL_DIMENSION: dimension requires a nonnegative native integer')
+        target=mapping.get('seriesIndex','all')
+        targets=list(range(len(series))) if target=='all' else target if isinstance(target,list) else [target]
+        for index in targets:
+            if type(index) is not int or index<0 or index>=len(series):continue # native applicability validates selectors separately
+            item=series[index]
+            if 'data' in item or 'nodes' in item:continue
+            dataset=next((d for d in datasets if d.get('id')==item['datasetId']),None) if 'datasetId' in item else datasets[item.get('datasetIndex',0)] if datasets and item.get('datasetIndex',0)<len(datasets) else None
+            dimensions=dataset.get('dimensions',[]) if dataset else []
+            if dimensions and dimension>=len(dimensions):
+                raise ValueError('VISUAL_DIMENSION: unencoded dimension; construct with VisualMapParams or use explicit Update(replacement=...)')
+    for key in ('baseOption','option'):
+        if isinstance(patch.get(key),dict):_validate_visual_dimensions(option,patch[key])
+    for key in ('media','options'):
+        for branch in patch.get(key,[]) or []:_validate_visual_dimensions(option,branch)
+
+
 def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     from .basis import refuse as _refuse_native
     _refuse_native(patch)
@@ -218,6 +251,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     if constructing:
         before=dict(before,series=[dict(old,id=new.get('id'),**{k:new.get(k) for k in ('stack','stackStrategy') if k in new}) for old,new in zip(_series(before),_series(result._option))])
     presentation_patch(before,result._option)
+    _validate_visual_dimensions(result._option,patch)
     for nested in _nested_presentations(patch):
         presentation_patch(before,native_overlay(before,nested,copy_on_write=True))
         for deeper in _nested_presentations(nested):presentation_patch(before,native_overlay(before,deeper,copy_on_write=True))

@@ -28,7 +28,7 @@ test_that('empty typed native configurations are objects and explicit arrays rem
  expect_identical(as.character(jsonlite::toJSON(empty,auto_unbox=TRUE)),"{}")
  title<-.pe_native(TitleParams(TextStyleParams=TextStyleParams()))
  expect_identical(as.character(jsonlite::toJSON(title,auto_unbox=TRUE)),"{\"textStyle\":{}}")
- rich<-.pe_native(TitleParams(RichParams=list(note=TextStyleParams())))
+ rich<-.pe_native(TitleParams(TextStyleParams=TextStyleParams(RichParams=list(note=RichParams()))))
  expect_identical(as.character(jsonlite::toJSON(rich,auto_unbox=TRUE)),"{\"textStyle\":{\"rich\":{\"note\":{}}}}")
  expect_identical(.pe_native(TitleParams(TextStyleParams=NULL))$textStyle,NULL)
  expect_identical(as.character(jsonlite::toJSON(.pe_native(SeriesParams(type='line', data=list())),auto_unbox=TRUE)),"{\"data\":[],\"type\":\"line\"}")

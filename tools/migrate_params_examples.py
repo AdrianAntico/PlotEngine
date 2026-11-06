@@ -33,10 +33,11 @@ def python(text,preserve_invalid=False):
  from root_title_typography import migrate as migrate_typography
  text,typography_edits=migrate_typography(text)
  tree=ast.parse(text);starts=offsets(text);edits=[];variables={}
+ aliases={'pe','plotengine'}|{a.asname or a.name for n in ast.walk(tree) if isinstance(n,ast.Import) for a in n.names if a.name=='plotengine'}
  imported={a.asname or a.name:a.name for n in ast.walk(tree) if isinstance(n,ast.ImportFrom) and n.module in ('plotengine','plotengine.styles','plotengine.api') for a in n.names}
  def name(call):
   f=call.func
-  return f.attr if isinstance(f,ast.Attribute) and isinstance(f.value,ast.Name) and f.value.id in ('pe','plotengine') else (imported.get(f.id) if isinstance(f,ast.Name) else None)
+  return f.attr if isinstance(f,ast.Attribute) and isinstance(f.value,ast.Name) and f.value.id in aliases else (imported.get(f.id) if isinstance(f,ast.Name) else None)
  def kind(value):
   if isinstance(value,ast.Call):
    n=name(value)
@@ -74,7 +75,7 @@ def python(text,preserve_invalid=False):
    if new!=kw.arg:
     start=starts[kw.lineno-1]+kw.col_offset;edits.append((start,start+len(kw.arg),new))
  for node in ast.walk(tree):
-  if isinstance(node,ast.Attribute) and isinstance(node.value,ast.Name) and node.value.id in ('pe','plotengine') and node.attr in CONFIG:
+  if isinstance(node,ast.Attribute) and isinstance(node.value,ast.Name) and node.value.id in aliases and node.attr in CONFIG:
    end=starts[node.end_lineno-1]+node.end_col_offset
    edits.append((end-len(node.attr),end,node.attr[0].upper()+node.attr[1:]+'Params'))
  result=apply(text,edits);ast.parse(result);return result,len(set(edits))+typography_edits

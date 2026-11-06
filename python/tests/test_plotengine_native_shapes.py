@@ -149,15 +149,15 @@ def test_gl_typed_arrays_and_positive_geometry_shape_preserve_values():
     assert pe.AreaStyleParams(color=['#112233','#aabbcc']).native()['color']==['#112233','#aabbcc']
     with pytest.raises(ValueError):pe.SeriesParams(type='scatter3D', symbolSize=[4,'bad'])
     for key in ('data','nodes','edges','links'):
-        value=[getattr(pe,key)(source='a',target='b',value=1.0000000000000002)] if key in ('edges','links') else [[0,1,-0.0]]
+        value=[getattr(pe,key[0].upper()+key[1:]+'Params')(source='a',target='b',value=1.0000000000000002)] if key in ('edges','links') else [[0,1,-0.0]]
         # Native raw data is supplied data; style objects remain typed.
-        cfg=pe.SeriesParams(type='graphGL', **{key:value})
+        cfg=pe.SeriesParams(type='graphGL', **{(key[0].upper()+key[1:]+'Params' if key in ('edges','links') else key):value})
         assert cfg.native()[key]==[v.native() if hasattr(v,'native') else v for v in value]
 
 
 def test_host_object_expressions_reuse_explicit_trust_and_safe_export_boundary(tmp_path):
     with pe.Trust(True):
-        value=pe.AreaColorParams(imageJS=pe.JS("document.createElement('canvas')"),repeat='repeat')
+        value=pe.ColorParams(imageJS=pe.JS("document.createElement('canvas')"),repeat='repeat')
         c=pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='host-bars',data=[1.,2.]),AxisParams=[pe.AxisParams(axis='x',type='category',data=['A','B']),pe.AxisParams(axis='y',type='value')],ItemStyleParams=pe.ItemStyleParams(ColorParams=value))
         changed=pe.Update(c,ItemStyleParams=pe.ItemStyleParams(ColorParams=value))
         pe.Save(changed,tmp_path/'host.json')
@@ -170,9 +170,9 @@ def test_host_object_expressions_reuse_explicit_trust_and_safe_export_boundary(t
 
 def test_native_methods_use_canonical_names_not_parameter_artifacts():
     import inspect
-    assert 'mapper' in inspect.signature(pe.LinkParams).parameters
+    assert 'mapperJS' in inspect.signature(pe.LinkParams).parameters
     assert 'targetAxisInfo' not in inspect.signature(pe.LinkParams).parameters
-    for name in ('project','unproject','stream'):assert name in inspect.signature(pe.ProjectionParams).parameters
+    for name in ('projectJS','unprojectJS','streamJS'):assert name in inspect.signature(pe.ProjectionParams).parameters
     assert 'point' not in inspect.signature(pe.ProjectionParams).parameters
     assert 'outStream' not in inspect.signature(pe.ProjectionParams).parameters
     assert not any(hasattr(pe,name) for name in ('ZRTextStyle','PathStyle','CallbackDataParamsStyle','TooltipPositionCallbackParamsStyle'))
@@ -192,8 +192,8 @@ def test_finite_native_mapped_keys_and_nested_category_values():
     formatter=pe.FormatterParams(year='{yyyy}',MonthParams=pe.MonthParams(day='{dd}'))
     assert pe.AxisLabelParams(FormatterParams=formatter).native()['formatter']=={'year':'{yyyy}','month':{'day':'{dd}'}}
     with pytest.raises((ValueError,TypeError)):pe.FormatterParams(year=42)
-    magic=pe.MagicTypeParams(OptionParams={'line':pe.SeriesParams(type='line', smooth=True)},title={'line':'Lines'})
-    assert magic.native()['option']['line']['smooth'] is True
+    magic=pe.MagicTypeParams(OptionParams={'line':pe.OptionParams(SeriesParams=pe.SeriesParams(type='line', smooth=True))},title={'line':'Lines'})
+    assert magic.native()['option']['line']['series']['smooth'] is True
     with pytest.raises((ValueError,TypeError)):pe.MagicTypeParams(title={'invented':'No'})
     with pe.Trust(True):
         callback=pe.JS('function(event){return false;}')

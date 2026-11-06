@@ -23,7 +23,10 @@ class Canonical(ast.NodeTransformer):
     f=ast.Attribute(ast.Name('pe',ast.Load()),'title',ast.Load())
     kw.value=ast.Call(f,[],[ast.keyword('text',kw.value)])
   return node
-def canonical(text):return ast.dump(Canonical().visit(ast.parse(text)),include_attributes=False)
+def canonical(text):
+ from root_title_typography import migrate
+ text,_=migrate(text)
+ return ast.dump(Canonical().visit(ast.parse(text)),include_attributes=False)
 def verify(before):
  manifest=json.loads((ROOT/'inst/examples/plotengine/readme/MANIFEST.json').read_text());rows=[]
  for item in manifest['examples']:

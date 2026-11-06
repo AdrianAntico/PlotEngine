@@ -99,6 +99,7 @@
   if(length(dimensions)) {
    metadata<-option;metadata$dataset<-list(dimensions=as.list(dimensions))
    .pe_validate_label_dimensions(metadata,list(series=option$series))
+   .pe_validate_visual_dimensions(metadata,patch)
   }
  }
  if(!constructing) {
@@ -121,11 +122,11 @@
    }
   }
  }
- .vi_config_mapping_check(before,option)
+ .vi_config_mapping_check(before,option,visual_mapping="visualMap"%in%names(patch))
  check_nested<-function(p) {
   branches<-c(if(is.list(p$baseOption))list(p$baseOption) else list(),p$options,lapply(p$media,function(m)m$option))
   for(branch in branches)if(is.list(branch)) {
-   .vi_config_mapping_check(before,.vi_presentation_merge(before,branch))
+   .vi_config_mapping_check(before,.vi_presentation_merge(before,branch),visual_mapping="visualMap"%in%names(branch))
    check_nested(branch)
   }
  }
@@ -180,6 +181,27 @@
  spec<-.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys[[key]]
  !is.null(spec)&&(is.null(value)||!length(spec$accepted_shapes)||.pe_shape_matches(value,spec$accepted_shapes,missing=key%in%c('data','coord')))
 }
+.pe_validate_visual_dimensions <- function(option,patch) {
+ datasets<-.vi_config_components(option$dataset);ss<-.vi_config_components(option$series)
+ for(mapping in .vi_config_components(patch$visualMap)) {
+  dimension<-mapping$dimension
+  if(is.null(dimension))next
+  if(!is.numeric(dimension)||length(dimension)!=1L||!is.finite(dimension)||dimension<0||dimension!=floor(dimension))stop('VISUAL_DIMENSION: dimension requires a nonnegative native integer',call.=FALSE)
+  target<-mapping$seriesIndex
+  indices<-if(is.null(target)||identical(target,'all'))seq_along(ss) else unlist(target,use.names=FALSE)+1L
+  for(index in indices) {
+   if(!is.numeric(index)||index<1L||index>length(ss))next
+   item<-ss[[index]];if(!is.null(item$data)||!is.null(item$nodes))next
+   at<-if(is.null(item$datasetIndex))1L else item$datasetIndex+1L
+   if(!is.null(item$datasetId))at<-which(vapply(datasets,function(d)identical(d$id,item$datasetId),logical(1)))
+   dims<-if(length(at)==1L&&at>0L&&at<=length(datasets))datasets[[at]]$dimensions else NULL
+   if(length(dims)&&dimension>=length(dims))stop('VISUAL_DIMENSION: unencoded dimension; construct with VisualMapParams or use explicit Update(replacement=...)',call.=FALSE)
+  }
+ }
+ for(branch in c(if(is.list(patch$baseOption))list(patch$baseOption) else list(),patch$options,lapply(patch$media,function(m)m$option)))if(is.list(branch)).pe_validate_visual_dimensions(option,branch)
+ invisible(NULL)
+}
+
 .pe_validate_label_dimensions <- function(option,patch) {
  datasets<-.vi_config_components(option$dataset);ss<-.vi_config_components(option$series)
  changes<-.vi_config_components(patch$series)
@@ -265,11 +287,11 @@
   if(length(patch)){entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE}
  }
  for(config in targeted) {
-  if(!identical(attr(config,'pe_constructor'),'series'))stop('Use series(...)',call.=FALSE)
+  if(!identical(attr(config,'pe_constructor'),'series'))stop('Use SeriesParams(...)',call.=FALSE)
   targets<-config$target
-  if(length(targets)==1L&&.pe_has_assignments(config))stop('Per-target values require an explicit multiple series target',call.=FALSE)
-  indices<-integer()
-  for(target in targets) {
+  if(length(targets)<=1L&&.pe_has_assignments(config))stop('Per-target values require an explicit multiple series target',call.=FALSE)
+  indices<-if(is.null(targets))seq_along(ss) else integer()
+  if(is.null(targets))targets<-lapply(ss,function(s)if(!is.null(s$id))s$id else s$name) else for(target in targets) {
    hits<-which(vapply(ss,function(x)identical(x$id,target),logical(1)))
    if(!length(hits))hits<-which(vapply(ss,function(x)identical(x$name,target),logical(1)))
    if(length(hits)!=1L)stop('series target is absent or ambiguous; use an exact id',call.=FALSE)
@@ -293,7 +315,7 @@
   root$series<-entries
  }
  for(config in axes) {
-  if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use axis(...)',call.=FALSE)
+  if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use AxisParams(...)',call.=FALSE)
   axis<-config$axis;if(is.null(axis))axis<-'y';index<-config$index;if(is.null(index))index<-0L
   key<-.pe_authority()$axis_targets[[axis]]
   if(is.null(key))stop('Unknown axis target',call.=FALSE)
@@ -461,6 +483,12 @@
   for(key in c('media','options'))if(key%in%names(values)&&!identical(values[[key]],.pe_missing)&&!length(values[[key]]))
    stop('UPDATE_OPTION_COLLECTION: clearing native collections requires explicit Update(replacement=...)',call.=FALSE)
   transform<-function(node) {
+   before<-PlotOption(node)
+   if(inherits(node,'vi_visualization')) {
+    dims<-.vi_chart_payload_columns(node,before)
+    if(length(dims))before$dataset<-list(dimensions=as.list(dims))
+   }
+   .pe_validate_visual_dimensions(before,.pe_patch(before,values,components))
    edited<-.pe_update(node,values)
    if(inherits(edited,'vi_visualization'))edited$specification$controls<-node$specification$controls else edited$controls<-node$controls
    edited

@@ -239,6 +239,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         for role in l.get('native',{}).get('encode',{}).values():
             layer_columns.extend([role] if isinstance(role,str) else [v for v in role if isinstance(v,str)] if isinstance(role,(list,tuple)) else [])
     cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+layer_columns+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
+    # Numeric native dimensions refer to the supplied table's ordered schema,
+    # not the smaller x/y transport projection. Preserve that schema whenever
+    # an authored visualMap names a numeric dimension (also in media options).
+    def numeric_visual_dimension(node):
+        if not isinstance(node,dict):return False
+        maps=node.get('visualMap',[]);maps=[maps] if isinstance(maps,dict) else maps
+        if any(isinstance(v,dict) and isinstance(v.get('dimension'),(int,float)) for v in maps or []):return True
+        return any(numeric_visual_dimension(v) for key in ('baseOption','option') for v in [node.get(key)]) or any(numeric_visual_dimension(v) for key in ('media','options') for v in node.get(key,[]) or [])
+    if numeric_visual_dimension(native):cols=list(d.columns)
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
     original=d;key_dimension='.vi_selection_key'

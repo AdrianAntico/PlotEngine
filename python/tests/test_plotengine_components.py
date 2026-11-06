@@ -24,8 +24,8 @@ def test_typed_root_collections_preserve_native_instances_and_tables(tmp_path):
 
 
 def test_native_hierarchy_stays_canonical_when_constructor_names_collide(tmp_path):
- assert 'baseOption' in inspect.signature(pe.Lines).parameters
- assert 'options' in inspect.signature(pe.Lines).parameters
+ assert 'BaseOptionParams' in inspect.signature(pe.Lines).parameters
+ assert 'OptionsParams' in inspect.signature(pe.Lines).parameters
  assert 'option' not in inspect.signature(pe.Lines).parameters
  c=pe.Lines(source(),x='x',y='a',BaseOptionParams=pe.BaseOptionParams(animation=False),OptionsParams=[pe.OptionsParams(TitleParams=pe.TitleParams(text='First state'))],MediaParams=pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=420),OptionParams=pe.OptionParams(TitleParams=pe.TitleParams(text='Narrow heading'))))
  o=pe.PlotOption(c)
@@ -38,9 +38,9 @@ def test_native_hierarchy_stays_canonical_when_constructor_names_collide(tmp_pat
 
 
 def test_nested_native_configuration_remains_typed_and_scientifically_bounded():
- with pytest.raises(TypeError,match='requires baseOption|typed nested'):
+ with pytest.raises(TypeError,match='matching BaseOptionParams'):
   pe.Lines(source(),x='x',y='a',BaseOptionParams={'title':{'text':'Opaque'}})
- with pytest.raises(TypeError,match='textStyle'):
+ with pytest.raises(TypeError,match='TextStyleParams'):
   pe.Lines(source(),x='x',y='a',TextStyleParams=[pe.TextStyleParams(fontSize=18)])
  with pytest.raises(Exception,match='mapping/data changed'):
   pe.Lines(source(),x='x',y='a',OptionsParams=[pe.OptionsParams(SeriesParams=[pe.SeriesParams(type='line', data=[99.,100.])])])

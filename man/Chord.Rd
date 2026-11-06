@@ -10,7 +10,7 @@
 \item{id}{Existing id model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
 \item{label}{Existing label model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
 \item{source}{Existing source model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
-\item{target}{Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.}
+\item{target}{Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.}
 \item{value}{Existing value model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
 \item{group}{Supplied grouping columns; group does not aggregate.}
 \item{display}{Existing group/display arrangement, not a statistical transformation.}

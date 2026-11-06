@@ -11,7 +11,7 @@ def test_phone_viewport_retains_camera_box_science_and_native_priority(family,tm
     assert (phone['boxWidth'],phone['boxDepth'],phone['boxHeight'])==(72,72,50)
     assert phone['viewControl']['distance']==220
     path=tmp_path/'scene.json';p.Save(c,path);assert p.PlotOption(p.Open(path))==o
-    native=getattr(p,family)(data,x='x',y='y',z='z',xAxis3D=p.xAxis3D(min=-2,max=2),media=[p.media(query=p.query(maxWidth=420),option=p.option(grid3D=p.grid3D(left=64,right=18,viewControl=p.viewControl(distance=310))))])
+    native=getattr(p,family)(data,x='x',y='y',z='z',XAxis3DParams=p.XAxis3DParams(min=-2,max=2),MediaParams=[p.MediaParams(QueryParams=p.QueryParams(maxWidth=420),OptionParams=p.OptionParams(Grid3DParams=p.Grid3DParams(left=64,right=18,ViewControlParams=p.ViewControlParams(distance=310))))])
     n=p.PlotOption(native);assert n['xAxis3D']['min']==-2 and n['xAxis3D']['max']==2
     override=next(x['option']['grid3D']for x in n['media']if x.get('query',{}).get('maxWidth')==420)
     assert (override['left'],override['right'],override['viewControl']['distance'])==(64,18,310)

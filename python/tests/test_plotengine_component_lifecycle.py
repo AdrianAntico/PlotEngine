@@ -47,6 +47,6 @@ def test_live_empty_option_manager_collections_refuse_before_send():
  with pe.Live(c) as live:
   def unexpected(*args,**kwargs):raise AssertionError('must refuse before transport')
   live._send=unexpected
-  for kwargs in ({'media':None},{'media':[]},{'options':None},{'options':[]}):
+  for kwargs in ({'MediaParams':None},{'MediaParams':[]},{'OptionsParams':None},{'OptionsParams':[]}):
    with pytest.raises(ValueError,match='UPDATE_OPTION_COLLECTION'):pe.Update(live,**kwargs)
  assert pe.PlotOption(pe.Update(c,MediaParams=[])).get('media')==[]

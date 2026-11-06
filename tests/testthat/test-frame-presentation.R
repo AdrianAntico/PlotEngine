@@ -48,9 +48,9 @@ test_that("acknowledged live collection style messages contain no frame observat
 test_that("ordinary one-call constructors accept accessible supplied descriptions", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
  for(fn in list(Bars,Lines,Areas,Points)) {
-  c<-fn(d,"x","y",aria=aria(enabled=TRUE,label=label(description="Caller supplied analytical description")))
+  c<-fn(d,"x","y",AriaParams=AriaParams(enabled=TRUE,LabelParams=LabelParams(description="Caller supplied analytical description")))
   expect_identical(vi_plot_option(c)$aria$label$description,"Caller supplied analytical description")
-  c<-Update(c,aria=aria(label=label(description="Revised description")))
+  c<-Update(c,AriaParams=AriaParams(LabelParams=LabelParams(description="Revised description")))
   expect_identical(vi_plot_option(c)$aria$label$description,"Revised description")
  }
 })
@@ -83,11 +83,11 @@ test_that("widget hooks keep compact design edits when later events require full
 
 test_that("responsive defaults contain axis names and retain explicit native layouts", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- c<-vi_plot_option(Bars(d,x="x",y="y",axis=axis(axis="y",axisLabel=axisLabel(formatter="{value} very long units"))))
+ c<-vi_plot_option(Bars(d,x="x",y="y",AxisParams=AxisParams(axis="y",AxisLabelParams=AxisLabelParams(formatter="{value} very long units"))))
  expect_false(c$grid$containLabel);expect_identical(c$grid$outerBoundsContain,"all")
  expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$outerBoundsContain,"all")&&!g$containLabel},logical(1))))
  explicit<-list(grid=list(left=91,containLabel=TRUE,outerBoundsMode="none"))
- c<-vi_plot_option(Bars(d,x="x",y="y",grid=grid(left=91,containLabel=TRUE,outerBoundsMode="none")))
+ c<-vi_plot_option(Bars(d,x="x",y="y",GridParams=GridParams(left=91,containLabel=TRUE,outerBoundsMode="none")))
  expect_true(c$grid$containLabel);expect_identical(c$grid$outerBoundsMode,"none")
  expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$left,91)&&isTRUE(g$containLabel)&&identical(g$outerBoundsMode,"none")},logical(1))))
  designed<-vi_plot_option(vi_design_apply(.pe_family_engines$Bars(d,"x","y"),vi_design(mode="dark")))
@@ -131,7 +131,7 @@ test_that("merged title wrapping distinguishes semantic defaults from authored n
  # Generated responsive wrapping remains a default; no historical fixed pixel
  # measure is part of the replacement public API.
  expect_true(any(vapply(c$media,function(m)identical(m$option$title$textStyle$overflow,"break"),logical(1))))
- c<-PlotOption(Bars(d,x="x",y="y",title=title(textStyle=textStyle(width=144,overflow="truncate"))))
+ c<-PlotOption(Bars(d,x="x",y="y",TitleParams=TitleParams(TextStyleParams=TextStyleParams(width=144,overflow="truncate"))))
  root<-.vi_config_components(c$title)[[1L]]
  expect_equal(root$textStyle$width,144)
  for(m in c$media) {

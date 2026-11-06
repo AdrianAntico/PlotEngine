@@ -6,7 +6,7 @@ test_that('native arrays preserve exact element types and literal aliases', {
  expect_error(BrushParams(toolbox='invented'),'union/array/tuple')
  gradient<-AreaColorParams(type='linear',x=0,y=0,x2=1,y2=0,global=FALSE,ColorStopsParams=list(ColorStopsParams(offset=0,color='red'),ColorStopsParams(offset=1,color='blue')))
  expect_equal(.pe_native(gradient)$colorStops[[2]],list(color='blue',offset=1))
- expect_error(AreaColorParams(ColorStopsParams=list(TitleParams(text='wrong object'))),'structurally compatible|union/array/tuple')
+ expect_error(AreaColorParams(ColorStopsParams=list(TitleParams(text='wrong object'))),'structurally compatible|union/array/tuple|matching')
 })
 
 
@@ -78,7 +78,7 @@ test_that("source conditionals, intersections, dates and explicit clears preserv
  expect_identical(.pe_native(SeriesParams(type='bar', seriesLayoutBy="row"))$seriesLayoutBy,"row")
  expect_error(SeriesParams(type='bar', seriesLayoutBy="invented"))
  cb<-htmlwidgets::JS("function(p){return 4;}")
- expect_identical(.pe_native(SeriesParams(type='chord', symbolSize=cb))$symbolSize,cb)
+ expect_identical(.pe_native(SeriesParams(type='chord', symbolSizeJS=cb))$symbolSize,cb)
  expect_identical(.pe_native(TitleParams(coord=as.Date("2020-01-02")))$coord,"2020-01-02")
  expect_identical(.pe_native(TitleParams(coord=list(as.Date("2020-01-02"),NULL)))$coord,list("2020-01-02",NULL))
  expect_identical(.pe_native(TitleParams(text=NULL)),list(text=NULL))
@@ -137,7 +137,7 @@ test_that("upstream open values are portable and native callbacks are client Jav
  expect_null(.pe_native(c)$data[[1]][[2]])
  expect_error(SeriesParams(type='custom', data=list(list(Inf))))
  expect_error(SeriesParams(type='custom', data=list(new.env())))
- wrapped<-TooltipParams(formatter=htmlwidgets::JS('function(){return "value";}'))
+ wrapped<-TooltipParams(formatterJS=htmlwidgets::JS('function(){return "value";}'))
  expect_s3_class(.pe_native(GridParams(TooltipParams=wrapped))$tooltip$formatter,"JS_EVAL")
  expect_error(GridParams(tooltip=list(formatter="bad bag")),"typed nested")
  expect_error(TooltipParams(formatter=function(x)x))
@@ -154,7 +154,7 @@ test_that("GL arrays and positive geometry dimensions preserve supplied values",
 
 
 test_that("native browser expressions stay explicit and unsafe for data-only export", {
- value<-AreaColorParams(image=htmlwidgets::JS("document.createElement('canvas')"),`repeat`="repeat")
+ value<-ColorParams(imageJS=htmlwidgets::JS("document.createElement('canvas')"),`repeat`="repeat")
  c<-NativeChart(SeriesParams=SeriesParams(type='bar', id="host-bars",data=c(1,2)),AxisParams=list(AxisParams(axis="x",type="category",data=c("A","B")),AxisParams(axis="y",type="value")),ItemStyleParams=ItemStyleParams(ColorParams=value))
  changed<-Update(c,ItemStyleParams=ItemStyleParams(ColorParams=value))
  expect_s3_class(PlotOption(changed)$series[[1]]$itemStyle$color$image,"JS_EVAL")
@@ -165,9 +165,9 @@ test_that("native browser expressions stay explicit and unsafe for data-only exp
 
 
 test_that("native callback methods keep canonical property names", {
- expect_true("mapper"%in%names(formals(LinkParams)))
+ expect_true("mapperJS"%in%names(formals(LinkParams)))
  expect_false("targetAxisInfo"%in%names(formals(LinkParams)))
- expect_true(all(c("project","unproject","stream")%in%names(formals(ProjectionParams))))
+ expect_true(all(c("projectJS","unprojectJS","streamJS")%in%names(formals(ProjectionParams))))
  expect_false(any(c("point","outStream")%in%names(formals(ProjectionParams))))
  expect_false(any(c("ZRTextStyle","PathStyle","CallbackDataParamsStyle","TooltipPositionCallbackParamsStyle")%in%getNamespaceExports("PlotEngine")))
  cb<-htmlwidgets::JS("function(v){return v;}")
@@ -181,11 +181,11 @@ test_that("finite native mapped keys and supplied category values are typed", {
  expect_identical(.pe_native(axis)$data[[1]]$value,1.0000000000000002)
  legend<-LegendParams(ItemStyleParams=ItemStyleParams(color="inherit",borderWidth="auto"),LineStyleParams=LineStyleParams(width="auto",color="inherit"))
  expect_identical(.pe_native(legend)$itemStyle$borderWidth,"auto")
- formatter<-FormatterParams(year="{yyyy}",MonthParams=DayParams(day="{dd}"))
+ formatter<-FormatterParams(year="{yyyy}",MonthParams=MonthParams(day="{dd}"))
  expect_identical(.pe_native(AxisLabelParams(FormatterParams=formatter))$formatter$month$day,"{dd}")
  expect_error(FormatterParams(year=42))
- magic<-MagicTypeParams(OptionParams=list(line=SeriesParams(type='line', smooth=TRUE)),title=list(line="Lines"))
- expect_true(.pe_native(magic)$option$line$smooth)
+ magic<-MagicTypeParams(OptionParams=list(line=OptionParams(SeriesParams=SeriesParams(type='line', smooth=TRUE))),title=list(line="Lines"))
+ expect_true(.pe_native(magic)$option$line$series$smooth)
  expect_error(MagicTypeParams(title=list(invented="No")))
  cb<-htmlwidgets::JS("function(event){return false;}")
  expect_identical(.pe_native(EnterFromParams(onclickJS=cb))$onclick,cb)

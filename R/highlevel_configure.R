@@ -450,7 +450,7 @@
    resolved$option$toolbox$top<-top
    if(is.null(actual_native$grid$top)&&is.numeric(resolved$option$grid$top))resolved$option$grid$top<-max(resolved$option$grid$top,top+if(rows>=3L)80 else 44)
   }
-  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics))
+  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native))
   resolved
 }
 # Position-dependent fingerprint of the inputs that determine a derived option.

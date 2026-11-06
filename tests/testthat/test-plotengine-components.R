@@ -16,7 +16,7 @@ test_that('typed root components support independent native instances', {
 })
 
 test_that('ambiguous flattening keeps canonical typed native hierarchy', {
- expect_true(all(c('baseOption','options')%in%names(formals(Lines))))
+ expect_true(all(c('BaseOptionParams','OptionsParams')%in%names(formals(Lines))))
  expect_false('option'%in%names(formals(Lines)))
  d<-data.table::data.table(x=c('A','B'),a=c(1,2))
  c<-Lines(d,x='x',y='a',BaseOptionParams=BaseOptionParams(animation=FALSE),OptionsParams=list(OptionsParams(TitleParams=TitleParams(text='State'))),MediaParams=MediaParams(QueryParams=QueryParams(maxWidth=420),OptionParams=OptionParams(TitleParams=TitleParams(text='Narrow'))))
@@ -25,8 +25,8 @@ test_that('ambiguous flattening keeps canonical typed native hierarchy', {
  expect_equal(o$options[[1L]]$title$text,'State')
  expect_equal(o$media[[1L]]$query$maxWidth,420)
  expect_equal(o$media[[1L]]$option$title$text,'Narrow')
- expect_error(Lines(d,x='x',y='a',BaseOptionParams=list(title=list(text='Opaque'))),'requires baseOption|typed nested')
- expect_error(Lines(d,x='x',y='a',TextStyleParams=list(TextStyleParams(fontSize=18))),'textStyle')
+ expect_error(Lines(d,x='x',y='a',BaseOptionParams=list(title=list(text='Opaque'))),'matching BaseOptionParams')
+ expect_error(Lines(d,x='x',y='a',TextStyleParams=list(TextStyleParams(fontSize=18))),'TextStyleParams')
  expect_error(Lines(d,x='x',y='a',OptionsParams=list(OptionsParams(SeriesParams=list(SeriesParams(type='line', data=c(99,100)))))), 'cannot replace admitted')
 })
 

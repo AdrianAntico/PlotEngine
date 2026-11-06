@@ -572,7 +572,7 @@ relationships: Existing relationships model, domain, data-role or lifecycle argu
 id: Existing id model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 label: Existing label model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 source: Existing source model, domain, data-role or lifecycle argument; it is not renamed as configuration.
-target: Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.
+target: Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.
 x: Existing x model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 y: Existing y model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 value: Existing value model, domain, data-role or lifecycle argument; it is not renamed as configuration.
@@ -893,7 +893,7 @@ relationships: Existing relationships model, domain, data-role or lifecycle argu
 id: Existing id model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 label: Existing label model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 source: Existing source model, domain, data-role or lifecycle argument; it is not renamed as configuration.
-target: Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.
+target: Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.
 value: Existing value model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 group: Supplied grouping columns; group does not aggregate.
 display: Existing group/display arrangement, not a statistical transformation.
@@ -1020,7 +1020,7 @@ transitions: Existing transitions model, domain, data-role or lifecycle argument
 id: Existing id model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 label: Existing label model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 source: Existing source model, domain, data-role or lifecycle argument; it is not renamed as configuration.
-target: Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.
+target: Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.
 value: Existing value model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 x: Existing x model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 y: Existing y model, domain, data-role or lifecycle argument; it is not renamed as configuration.
@@ -1712,7 +1712,7 @@ def Sankey(data: object=None, source: str | Sequence[str] | float | None='source
 
 data: Prepared Polars (Python) or data.table (R) observations. Values are represented, never estimated or aggregated.
 source: Existing source model, domain, data-role or lifecycle argument; it is not renamed as configuration.
-target: Exact existing series id or unambiguous name; an explicit ordered collection enables per-target assignments without recycling.
+target: Omission applies to every existing series; an exact id or unambiguous name selects a subset. An explicit ordered collection enables per-target assignments without recycling.
 value: Existing value model, domain, data-role or lifecycle argument; it is not renamed as configuration.
 group: Supplied grouping columns; group does not aggregate.
 display: Existing group/display arrangement, not a statistical transformation.

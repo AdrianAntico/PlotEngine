@@ -102,3 +102,38 @@ def test_title_native_contexts_are_not_flattened_aliases():
     series=pe.PlotOption(gauge)['series'][0]
     changed=pe.Update(gauge,SeriesParams=pe.SeriesParams(target=series.get('id') or series['name'],TitleParams=pe.TitleParams(fontSize=24)))
     assert pe.PlotOption(changed)['series'][0]['title']['fontSize']==24
+
+
+def test_native_numeric_visualmap_preserves_supplied_schema_and_refuses_ineffective_update(tmp_path):
+    import struct
+    supplied=pl.DataFrame({'score':[10.,50.,90.],'x':[1.,2.,3.],'y':[-0.,1.0000000000000002,4.]})
+    mapping=pe.VisualMapParams(dimension=0,min=0,max=100,InRangeParams=pe.InRangeParams(symbolSize=[6,24],color=['#223344','#FFB454']))
+    chart=pe.Points(data=supplied,x='x',y='y',VisualMapParams=mapping)
+    option=pe.PlotOption(chart)
+    assert option['dataset'][0]['dimensions']==supplied.columns
+    assert option['series'][0]['encode']=={'x':'x','y':'y'}
+    for name in supplied.columns:
+        assert [struct.pack('>d',v) for v in option['dataset'][0]['source'][name]]==[struct.pack('>d',v) for v in supplied[name]]
+    updated=pe.Update(chart,VisualMapParams=pe.VisualMapParams(dimension=0,max=120))
+    assert pe.PlotOption(updated)['dataset']==option['dataset']
+    path=tmp_path/'visual.json';pe.Save(updated,path)
+    assert pe.PlotOption(pe.Open(path))==pe.PlotOption(updated)
+    ordinary=pe.Points(data=supplied,x='x',y='y')
+    with pytest.raises(ValueError,match='unencoded dimension'):
+        pe.Update(ordinary,VisualMapParams=pe.VisualMapParams(dimension=2))
+    with pytest.raises(ValueError,match='native integer'):
+        pe.Points(data=supplied,x='x',y='y',VisualMapParams=pe.VisualMapParams(dimension=.5))
+    with pytest.raises(ValueError,match='unencoded dimension'):
+        pe.Points(data=supplied,x='x',y='y',VisualMapParams=pe.VisualMapParams(dimension=3))
+
+
+def test_series_params_omitted_target_applies_all_without_guessing_identity():
+    chart=pe.Lines(data(),x='month',y=['actual','plan'],SeriesParams=pe.SeriesParams(LineStyleParams=pe.LineStyleParams(width=3)))
+    before=pe.PlotOption(chart)
+    assert all(s['lineStyle']['width']==3 for s in before['series'])
+    changed=pe.Update(chart,SeriesParams=pe.SeriesParams(LineStyleParams=pe.LineStyleParams(width=5)))
+    assert all(s['lineStyle']['width']==5 for s in pe.PlotOption(changed)['series'])
+    assert pe.PlotOption(changed)['dataset']==before['dataset']
+    assert [s['id'] for s in pe.PlotOption(changed)['series']]==[s['id'] for s in before['series']]
+    with pytest.raises(ValueError,match='explicit multiple'):
+        pe.Update(chart,SeriesParams=pe.SeriesParams(LineStyleParams=pe.LineStyleParams(width=pe.perTarget([2,4]))))
