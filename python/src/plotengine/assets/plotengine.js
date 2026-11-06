@@ -99,6 +99,17 @@ function spatialBoxPatch(source,width,height,live) {
   });
   return Object.keys(patch).length?patch:null;
 }
+function spatialRectanglePatch(source,width,height,live) {
+  var active=spatialMedia(source,width,height),base=source&&source.grid3D;
+  if(active.owned||!base||Array.isArray(base))return null;
+  var grid=Object.assign({},base,active.grid||{});
+  if(grid.width==null&&grid.height==null)return null;
+  var patch={};
+  ['left','right','top','bottom','width','height'].forEach(function(key){
+    if(grid[key]!=null&&live[key]!==grid[key])patch[key]=grid[key];
+  });
+  return patch;
+}
 // Dispose or merge, init, setOption, then chart.on.
 // Option strings are not evaluated. JavaScript functions arrive only as
 // htmlwidgets JS values already placed on the object.
@@ -531,6 +542,14 @@ var viDefinition={
       if(geometry){
         el._viSpatialFrame=null;plateKey="";
         chart.setOption({grid3D:geometry});
+      }
+      // A caller-sized native viewport is not an automatic spatial plate.
+      // Restore its effective authored rectangle after native media merging.
+      var authoredRectangle=spatialRectanglePatch(sourceOption,width,height,currentGrid.option);
+      if(authoredRectangle!==null){
+        el._viSpatialFrame=null;
+        if(Object.keys(authoredRectangle).length)chart.setOption({grid3D:authoredRectangle});
+        return;
       }
       if (!(width > 700)) {
         var spec = activeMedia;
