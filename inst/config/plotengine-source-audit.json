@@ -1,0 +1,1679 @@
+{
+  "contract": "Params/JS 2.0.0",
+  "scope": "Independent source/formal/type-name check only; no exhaustive runtime or browser claim.",
+  "source_schema_sha256": "b1ab152c7c41c5c9ea39b4473afc7c89fa3b21ebbcc7ca1cc3760e73d6f5b65d",
+  "constructors": 235,
+  "operations": 43,
+  "native_fields": 6220,
+  "rows": [
+    {
+      "name": "FXAAParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "SSAOParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "AmbientParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "AmbientCubemapParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "AnchorParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "AngleAxisParams",
+      "kind": "configuration",
+      "R_formals": 72,
+      "Python_formals": 72
+    },
+    {
+      "name": "AreaColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "AreaSelectStyleParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "AreaStyleParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "AriaParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "AtmosphereParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "AxisParams",
+      "kind": "configuration",
+      "R_formals": 96,
+      "Python_formals": 96
+    },
+    {
+      "name": "AxisLabelParams",
+      "kind": "configuration",
+      "R_formals": 68,
+      "Python_formals": 68
+    },
+    {
+      "name": "AxisLineParams",
+      "kind": "configuration",
+      "R_formals": 11,
+      "Python_formals": 11
+    },
+    {
+      "name": "AxisNameParams",
+      "kind": "configuration",
+      "R_formals": 53,
+      "Python_formals": 53
+    },
+    {
+      "name": "AxisPointerParams",
+      "kind": "configuration",
+      "R_formals": 31,
+      "Python_formals": 31
+    },
+    {
+      "name": "AxisTickParams",
+      "kind": "configuration",
+      "R_formals": 10,
+      "Python_formals": 10
+    },
+    {
+      "name": "BackgroundColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "BackgroundStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "BarParams",
+      "kind": "configuration",
+      "R_formals": 292,
+      "Python_formals": 292
+    },
+    {
+      "name": "BaseOptionParams",
+      "kind": "configuration",
+      "R_formals": 69,
+      "Python_formals": 69
+    },
+    {
+      "name": "BloomParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "BlurParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "BodyParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "BorderColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "BorderColorDojiParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "BreadcrumbParams",
+      "kind": "configuration",
+      "R_formals": 10,
+      "Python_formals": 10
+    },
+    {
+      "name": "BreakAreaParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "BreakLabelLayoutParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "BreaksParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "BrushParams",
+      "kind": "configuration",
+      "R_formals": 55,
+      "Python_formals": 55
+    },
+    {
+      "name": "BrushStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "CalendarParams",
+      "kind": "configuration",
+      "R_formals": 23,
+      "Python_formals": 23
+    },
+    {
+      "name": "CategoriesParams",
+      "kind": "configuration",
+      "R_formals": 13,
+      "Python_formals": 13
+    },
+    {
+      "name": "CategorySortInfoParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "CheckpointStyleParams",
+      "kind": "configuration",
+      "R_formals": 27,
+      "Python_formals": 27
+    },
+    {
+      "name": "ChildrenParams",
+      "kind": "configuration",
+      "R_formals": 111,
+      "Python_formals": 111
+    },
+    {
+      "name": "CircularParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "ClipPathParams",
+      "kind": "configuration",
+      "R_formals": 63,
+      "Python_formals": 63
+    },
+    {
+      "name": "ColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "Color0Params",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "ColorCorrectionParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "ColorLayerParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "ColorMaterialParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "ColorStopsParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "ConnectedBackgroundColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "ContentColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "ControlStyleParams",
+      "kind": "configuration",
+      "R_formals": 34,
+      "Python_formals": 34
+    },
+    {
+      "name": "ControllerParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "CornerParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "CrossStyleParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "DataParams",
+      "kind": "configuration",
+      "R_formals": 128,
+      "Python_formals": 128
+    },
+    {
+      "name": "DataBackgroundParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "DataViewParams",
+      "kind": "configuration",
+      "R_formals": 20,
+      "Python_formals": 20
+    },
+    {
+      "name": "DataZoomParams",
+      "kind": "configuration",
+      "R_formals": 84,
+      "Python_formals": 84
+    },
+    {
+      "name": "DatasetParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "DayParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "DayLabelParams",
+      "kind": "configuration",
+      "R_formals": 53,
+      "Python_formals": 53
+    },
+    {
+      "name": "DecalParams",
+      "kind": "configuration",
+      "R_formals": 30,
+      "Python_formals": 30
+    },
+    {
+      "name": "DecalsParams",
+      "kind": "configuration",
+      "R_formals": 12,
+      "Python_formals": 12
+    },
+    {
+      "name": "DefaultItemStyleColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "DepthOfFieldParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "DetailParams",
+      "kind": "configuration",
+      "R_formals": 55,
+      "Python_formals": 55
+    },
+    {
+      "name": "DimensionsParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "DividerLineStyleParams",
+      "kind": "configuration",
+      "R_formals": 13,
+      "Python_formals": 13
+    },
+    {
+      "name": "EdgeParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "EdgeLabelParams",
+      "kind": "configuration",
+      "R_formals": 54,
+      "Python_formals": 54
+    },
+    {
+      "name": "EdgesParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "EffectParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "ElementsParams",
+      "kind": "configuration",
+      "R_formals": 65,
+      "Python_formals": 65
+    },
+    {
+      "name": "EmphasisParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "EmptyCircleStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "EncodeParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "EndLabelParams",
+      "kind": "configuration",
+      "R_formals": 54,
+      "Python_formals": 54
+    },
+    {
+      "name": "EnterAnimationParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "EnterFromParams",
+      "kind": "configuration",
+      "R_formals": 128,
+      "Python_formals": 128
+    },
+    {
+      "name": "EquationParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "FeatureParams",
+      "kind": "configuration",
+      "R_formals": 15,
+      "Python_formals": 15
+    },
+    {
+      "name": "FillParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "FillerColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "FocusParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "ForceParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "ForceAtlas2Params",
+      "kind": "configuration",
+      "R_formals": 15,
+      "Python_formals": 15
+    },
+    {
+      "name": "FormatterParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "GeneralParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "GeoParams",
+      "kind": "configuration",
+      "R_formals": 65,
+      "Python_formals": 65
+    },
+    {
+      "name": "Geo3DParams",
+      "kind": "configuration",
+      "R_formals": 29,
+      "Python_formals": 29
+    },
+    {
+      "name": "GlobeParams",
+      "kind": "configuration",
+      "R_formals": 31,
+      "Python_formals": 31
+    },
+    {
+      "name": "GraphicParams",
+      "kind": "configuration",
+      "R_formals": 84,
+      "Python_formals": 84
+    },
+    {
+      "name": "GridParams",
+      "kind": "configuration",
+      "R_formals": 37,
+      "Python_formals": 37
+    },
+    {
+      "name": "Grid3DParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "GroundPlaneParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "HandleParams",
+      "kind": "configuration",
+      "R_formals": 13,
+      "Python_formals": 13
+    },
+    {
+      "name": "HandleLabelParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "HandleStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "HatchingMaterialParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "HighlightParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "HourParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "IconParams",
+      "kind": "configuration",
+      "R_formals": 15,
+      "Python_formals": 15
+    },
+    {
+      "name": "IconStyleParams",
+      "kind": "configuration",
+      "R_formals": 29,
+      "Python_formals": 29
+    },
+    {
+      "name": "InBrushParams",
+      "kind": "configuration",
+      "R_formals": 11,
+      "Python_formals": 11
+    },
+    {
+      "name": "InRangeParams",
+      "kind": "configuration",
+      "R_formals": 11,
+      "Python_formals": 11
+    },
+    {
+      "name": "InactiveColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "IndicatorParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "IndicatorStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "ItemStyleParams",
+      "kind": "configuration",
+      "R_formals": 33,
+      "Python_formals": 33
+    },
+    {
+      "name": "KeyframeAnimationParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "KeyframesParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "LabelParams",
+      "kind": "configuration",
+      "R_formals": 67,
+      "Python_formals": 67
+    },
+    {
+      "name": "LabelLayoutParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "LabelLineParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "LambertMaterialParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "LayersParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "LayoutRectParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "LeaveAnimationParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "LeaveToParams",
+      "kind": "configuration",
+      "R_formals": 128,
+      "Python_formals": 128
+    },
+    {
+      "name": "LeavesParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "LegendParams",
+      "kind": "configuration",
+      "R_formals": 78,
+      "Python_formals": 78
+    },
+    {
+      "name": "LevelsParams",
+      "kind": "configuration",
+      "R_formals": 25,
+      "Python_formals": 25
+    },
+    {
+      "name": "LightParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "LineParams",
+      "kind": "configuration",
+      "R_formals": 292,
+      "Python_formals": 292
+    },
+    {
+      "name": "LineStyleParams",
+      "kind": "configuration",
+      "R_formals": 19,
+      "Python_formals": 19
+    },
+    {
+      "name": "LinkParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "LinksParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "MagicTypeParams",
+      "kind": "configuration",
+      "R_formals": 12,
+      "Python_formals": 12
+    },
+    {
+      "name": "MainParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "Mapbox3DParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "Maptalks3DParams",
+      "kind": "configuration",
+      "R_formals": 12,
+      "Python_formals": 12
+    },
+    {
+      "name": "MarkAreaParams",
+      "kind": "configuration",
+      "R_formals": 33,
+      "Python_formals": 33
+    },
+    {
+      "name": "MarkLineParams",
+      "kind": "configuration",
+      "R_formals": 38,
+      "Python_formals": 38
+    },
+    {
+      "name": "MarkPointParams",
+      "kind": "configuration",
+      "R_formals": 42,
+      "Python_formals": 42
+    },
+    {
+      "name": "MarkerParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "MatrixParams",
+      "kind": "configuration",
+      "R_formals": 23,
+      "Python_formals": 23
+    },
+    {
+      "name": "MediaParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "MillisecondParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "MinorSplitLineParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "MinorTickParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "MinuteParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "MonthParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "MonthLabelParams",
+      "kind": "configuration",
+      "R_formals": 55,
+      "Python_formals": 55
+    },
+    {
+      "name": "MoveHandleStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "MultipleParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "NameTextStyleParams",
+      "kind": "configuration",
+      "R_formals": 42,
+      "Python_formals": 42
+    },
+    {
+      "name": "NameTruncateParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "NodesParams",
+      "kind": "configuration",
+      "R_formals": 29,
+      "Python_formals": 29
+    },
+    {
+      "name": "OptionParams",
+      "kind": "configuration",
+      "R_formals": 341,
+      "Python_formals": 341
+    },
+    {
+      "name": "OptionsParams",
+      "kind": "configuration",
+      "R_formals": 69,
+      "Python_formals": 69
+    },
+    {
+      "name": "OutOfBrushParams",
+      "kind": "configuration",
+      "R_formals": 11,
+      "Python_formals": 11
+    },
+    {
+      "name": "OutOfRangeParams",
+      "kind": "configuration",
+      "R_formals": 11,
+      "Python_formals": 11
+    },
+    {
+      "name": "OuterBoundsParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "PageIconColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "PageIconInactiveColorParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "PageIconsParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "PageTextStyleParams",
+      "kind": "configuration",
+      "R_formals": 51,
+      "Python_formals": 51
+    },
+    {
+      "name": "ParallelParams",
+      "kind": "configuration",
+      "R_formals": 30,
+      "Python_formals": 30
+    },
+    {
+      "name": "ParallelAxisParams",
+      "kind": "configuration",
+      "R_formals": 71,
+      "Python_formals": 71
+    },
+    {
+      "name": "ParallelAxisDefaultParams",
+      "kind": "configuration",
+      "R_formals": 71,
+      "Python_formals": 71
+    },
+    {
+      "name": "ParametricEquationParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "ParentOptionParams",
+      "kind": "configuration",
+      "R_formals": 65,
+      "Python_formals": 65
+    },
+    {
+      "name": "PiecesParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "PointerParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "PolarParams",
+      "kind": "configuration",
+      "R_formals": 15,
+      "Python_formals": 15
+    },
+    {
+      "name": "PositionParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "PostEffectParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "ProgressParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "ProjectionParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "QueryParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "RadarParams",
+      "kind": "configuration",
+      "R_formals": 31,
+      "Python_formals": 31
+    },
+    {
+      "name": "RadiusAxisParams",
+      "kind": "configuration",
+      "R_formals": 69,
+      "Python_formals": 69
+    },
+    {
+      "name": "RealisticMaterialParams",
+      "kind": "configuration",
+      "R_formals": 12,
+      "Python_formals": 12
+    },
+    {
+      "name": "RectParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "RegionsParams",
+      "kind": "configuration",
+      "R_formals": 10,
+      "Python_formals": 10
+    },
+    {
+      "name": "RestoreParams",
+      "kind": "configuration",
+      "R_formals": 9,
+      "Python_formals": 9
+    },
+    {
+      "name": "RichParams",
+      "kind": "configuration",
+      "R_formals": 50,
+      "Python_formals": 50
+    },
+    {
+      "name": "RippleEffectParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "SaveAsImageParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "ScaleLimitParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "ScreenSpaceAmbientOcclusionParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "ScreenSpaceReflectionParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "SecondParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "SelectParams",
+      "kind": "configuration",
+      "R_formals": 10,
+      "Python_formals": 10
+    },
+    {
+      "name": "SelectedDataBackgroundParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "SelectorParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "SelectorLabelParams",
+      "kind": "configuration",
+      "R_formals": 51,
+      "Python_formals": 51
+    },
+    {
+      "name": "SeparatorParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "SeriesParams",
+      "kind": "configuration",
+      "R_formals": 296,
+      "Python_formals": 296
+    },
+    {
+      "name": "SeriesDataIndicesParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "SeriesIndexParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "SeriesTargetsParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "ShadowStyleParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "ShapeParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "SingleParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "SingleAxisParams",
+      "kind": "configuration",
+      "R_formals": 80,
+      "Python_formals": 80
+    },
+    {
+      "name": "SizeParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "SourceParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "SplitAreaParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "SplitLineParams",
+      "kind": "configuration",
+      "R_formals": 8,
+      "Python_formals": 8
+    },
+    {
+      "name": "StackParams",
+      "kind": "configuration",
+      "R_formals": 292,
+      "Python_formals": 292
+    },
+    {
+      "name": "StateAnimationParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "StatesParams",
+      "kind": "configuration",
+      "R_formals": 66,
+      "Python_formals": 66
+    },
+    {
+      "name": "StrokeParams",
+      "kind": "configuration",
+      "R_formals": 22,
+      "Python_formals": 22
+    },
+    {
+      "name": "StyleParams",
+      "kind": "configuration",
+      "R_formals": 72,
+      "Python_formals": 72
+    },
+    {
+      "name": "SubtextStyleParams",
+      "kind": "configuration",
+      "R_formals": 51,
+      "Python_formals": 51
+    },
+    {
+      "name": "SvgElementParams",
+      "kind": "configuration",
+      "R_formals": 6,
+      "Python_formals": 6
+    },
+    {
+      "name": "TargetParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "TemporalSuperSamplingParams",
+      "kind": "configuration",
+      "R_formals": 1,
+      "Python_formals": 1
+    },
+    {
+      "name": "TextBackgroundColorParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "TextConfigParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "TextContentParams",
+      "kind": "configuration",
+      "R_formals": 62,
+      "Python_formals": 62
+    },
+    {
+      "name": "TextStyleParams",
+      "kind": "configuration",
+      "R_formals": 53,
+      "Python_formals": 53
+    },
+    {
+      "name": "ThumbnailParams",
+      "kind": "configuration",
+      "R_formals": 25,
+      "Python_formals": 25
+    },
+    {
+      "name": "TimelineParams",
+      "kind": "configuration",
+      "R_formals": 52,
+      "Python_formals": 52
+    },
+    {
+      "name": "TitleParams",
+      "kind": "configuration",
+      "R_formals": 106,
+      "Python_formals": 106
+    },
+    {
+      "name": "ToolboxParams",
+      "kind": "configuration",
+      "R_formals": 41,
+      "Python_formals": 41
+    },
+    {
+      "name": "TooltipParams",
+      "kind": "configuration",
+      "R_formals": 50,
+      "Python_formals": 50
+    },
+    {
+      "name": "TransformParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "UParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "UniversalTransitionParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "UpdateAnimationParams",
+      "kind": "configuration",
+      "R_formals": 4,
+      "Python_formals": 4
+    },
+    {
+      "name": "UpperLabelParams",
+      "kind": "configuration",
+      "R_formals": 54,
+      "Python_formals": 54
+    },
+    {
+      "name": "VParams",
+      "kind": "configuration",
+      "R_formals": 3,
+      "Python_formals": 3
+    },
+    {
+      "name": "ValueParams",
+      "kind": "configuration",
+      "R_formals": 7,
+      "Python_formals": 7
+    },
+    {
+      "name": "ViewControlParams",
+      "kind": "configuration",
+      "R_formals": 29,
+      "Python_formals": 29
+    },
+    {
+      "name": "VisualMapParams",
+      "kind": "configuration",
+      "R_formals": 85,
+      "Python_formals": 85
+    },
+    {
+      "name": "WindowStyleParams",
+      "kind": "configuration",
+      "R_formals": 18,
+      "Python_formals": 18
+    },
+    {
+      "name": "WireframeParams",
+      "kind": "configuration",
+      "R_formals": 2,
+      "Python_formals": 2
+    },
+    {
+      "name": "XParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "XAxisParams",
+      "kind": "configuration",
+      "R_formals": 73,
+      "Python_formals": 73
+    },
+    {
+      "name": "XAxis3DParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "YParams",
+      "kind": "configuration",
+      "R_formals": 16,
+      "Python_formals": 16
+    },
+    {
+      "name": "YAxisParams",
+      "kind": "configuration",
+      "R_formals": 73,
+      "Python_formals": 73
+    },
+    {
+      "name": "YAxis3DParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "YearParams",
+      "kind": "configuration",
+      "R_formals": 14,
+      "Python_formals": 14
+    },
+    {
+      "name": "YearLabelParams",
+      "kind": "configuration",
+      "R_formals": 54,
+      "Python_formals": 54
+    },
+    {
+      "name": "ZAxis3DParams",
+      "kind": "configuration",
+      "R_formals": 21,
+      "Python_formals": 21
+    },
+    {
+      "name": "AreaLayer",
+      "kind": "operation",
+      "R_formals": 87,
+      "Python_formals": 87
+    },
+    {
+      "name": "Areas",
+      "kind": "operation",
+      "R_formals": 135,
+      "Python_formals": 135
+    },
+    {
+      "name": "Bar3D",
+      "kind": "operation",
+      "R_formals": 114,
+      "Python_formals": 114
+    },
+    {
+      "name": "BarLayer",
+      "kind": "operation",
+      "R_formals": 81,
+      "Python_formals": 81
+    },
+    {
+      "name": "Bars",
+      "kind": "operation",
+      "R_formals": 129,
+      "Python_formals": 129
+    },
+    {
+      "name": "Boxes",
+      "kind": "operation",
+      "R_formals": 115,
+      "Python_formals": 115
+    },
+    {
+      "name": "BoxplotLayer",
+      "kind": "operation",
+      "R_formals": 61,
+      "Python_formals": 61
+    },
+    {
+      "name": "Calendar",
+      "kind": "operation",
+      "R_formals": 116,
+      "Python_formals": 116
+    },
+    {
+      "name": "Candles",
+      "kind": "operation",
+      "R_formals": 114,
+      "Python_formals": 114
+    },
+    {
+      "name": "CandlestickLayer",
+      "kind": "operation",
+      "R_formals": 65,
+      "Python_formals": 65
+    },
+    {
+      "name": "Chord",
+      "kind": "operation",
+      "R_formals": 122,
+      "Python_formals": 122
+    },
+    {
+      "name": "Diagnostics",
+      "kind": "operation",
+      "R_formals": 131,
+      "Python_formals": 131
+    },
+    {
+      "name": "Distribution",
+      "kind": "operation",
+      "R_formals": 134,
+      "Python_formals": 134
+    },
+    {
+      "name": "EffectScatterLayer",
+      "kind": "operation",
+      "R_formals": 81,
+      "Python_formals": 81
+    },
+    {
+      "name": "Forest",
+      "kind": "operation",
+      "R_formals": 121,
+      "Python_formals": 121
+    },
+    {
+      "name": "Funnel",
+      "kind": "operation",
+      "R_formals": 118,
+      "Python_formals": 118
+    },
+    {
+      "name": "Gauge",
+      "kind": "operation",
+      "R_formals": 122,
+      "Python_formals": 122
+    },
+    {
+      "name": "Heatmap",
+      "kind": "operation",
+      "R_formals": 116,
+      "Python_formals": 116
+    },
+    {
+      "name": "Histogram",
+      "kind": "operation",
+      "R_formals": 129,
+      "Python_formals": 129
+    },
+    {
+      "name": "LineLayer",
+      "kind": "operation",
+      "R_formals": 87,
+      "Python_formals": 87
+    },
+    {
+      "name": "Lines",
+      "kind": "operation",
+      "R_formals": 135,
+      "Python_formals": 135
+    },
+    {
+      "name": "NativeChart",
+      "kind": "operation",
+      "R_formals": 273,
+      "Python_formals": 273
+    },
+    {
+      "name": "Network",
+      "kind": "operation",
+      "R_formals": 156,
+      "Python_formals": 156
+    },
+    {
+      "name": "Parallel",
+      "kind": "operation",
+      "R_formals": 113,
+      "Python_formals": 113
+    },
+    {
+      "name": "Path3D",
+      "kind": "operation",
+      "R_formals": 99,
+      "Python_formals": 99
+    },
+    {
+      "name": "Pie",
+      "kind": "operation",
+      "R_formals": 131,
+      "Python_formals": 131
+    },
+    {
+      "name": "Points",
+      "kind": "operation",
+      "R_formals": 132,
+      "Python_formals": 132
+    },
+    {
+      "name": "Points3D",
+      "kind": "operation",
+      "R_formals": 103,
+      "Python_formals": 103
+    },
+    {
+      "name": "Radar",
+      "kind": "operation",
+      "R_formals": 116,
+      "Python_formals": 116
+    },
+    {
+      "name": "Sankey",
+      "kind": "operation",
+      "R_formals": 128,
+      "Python_formals": 128
+    },
+    {
+      "name": "ScatterLayer",
+      "kind": "operation",
+      "R_formals": 84,
+      "Python_formals": 84
+    },
+    {
+      "name": "Scene",
+      "kind": "operation",
+      "R_formals": 155,
+      "Python_formals": 155
+    },
+    {
+      "name": "Sunburst",
+      "kind": "operation",
+      "R_formals": 118,
+      "Python_formals": 118
+    },
+    {
+      "name": "Surface3D",
+      "kind": "operation",
+      "R_formals": 107,
+      "Python_formals": 107
+    },
+    {
+      "name": "SurfaceViews",
+      "kind": "operation",
+      "R_formals": 149,
+      "Python_formals": 149
+    },
+    {
+      "name": "Ternary",
+      "kind": "operation",
+      "R_formals": 134,
+      "Python_formals": 134
+    },
+    {
+      "name": "Theme",
+      "kind": "operation",
+      "R_formals": 271,
+      "Python_formals": 271
+    },
+    {
+      "name": "Transitions",
+      "kind": "operation",
+      "R_formals": 160,
+      "Python_formals": 160
+    },
+    {
+      "name": "Tree",
+      "kind": "operation",
+      "R_formals": 134,
+      "Python_formals": 134
+    },
+    {
+      "name": "Treemap",
+      "kind": "operation",
+      "R_formals": 134,
+      "Python_formals": 134
+    },
+    {
+      "name": "Update",
+      "kind": "operation",
+      "R_formals": 283,
+      "Python_formals": 282
+    },
+    {
+      "name": "Vectors",
+      "kind": "operation",
+      "R_formals": 121,
+      "Python_formals": 121
+    },
+    {
+      "name": "Vectors3D",
+      "kind": "operation",
+      "R_formals": 106,
+      "Python_formals": 106
+    }
+  ],
+  "errors": []
+}

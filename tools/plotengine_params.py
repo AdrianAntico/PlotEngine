@@ -178,7 +178,7 @@ def migrate(root):
   rparts.append(raw[start:]);rdefaults={part.split('=',1)[0].strip('`'):part.split('=',1)[1] if '=' in part else None for part in rparts}
   rfields=dict(fields)
   for k in rdefaults:
-   if k not in oldkeys and k not in rfields:rfields[k]={'native':k,'kind':'model'}
+   if k not in oldkeys and k not in rfields:rfields[k]={'native':k,'kind':'model','hosts':['R']}
   interface['operations'][name]=rfields
   formals=[]
   for key,field in rfields.items():

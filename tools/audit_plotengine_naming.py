@@ -7,6 +7,12 @@ def audit(write=True):
     schema=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))
     public=schema['public_api'];constructors=public['constructors'];nodes=schema['nodes']
     syntax=ast.parse((ROOT/'python/src/plotengine/styles.py').read_text(encoding='utf-8'))
+    if any(isinstance(n,ast.ClassDef) and n.name=='TitleParams' for n in syntax.body):
+        from audit_params_surface import check
+        source=check(ROOT,write=write)
+        record=json.loads((ROOT/'inst/config/plotengine-naming-audit.json').read_text(encoding='utf-8'))
+        record['source_verification']=source
+        return record
     classes={n.name:n for n in syntax.body if isinstance(n,ast.ClassDef)}
     r_source=(ROOT/'R/zzzz_plotengine_styles.R').read_text(encoding='utf-8')
     namespace=set(re.findall(r'^export\(([^)]+)\)',(ROOT/'NAMESPACE').read_text(encoding='utf-8'),re.M))

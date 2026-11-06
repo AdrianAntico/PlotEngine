@@ -3,10 +3,10 @@
 \alias{MinorTickParams}
 \title{MinorTickParams typed configuration}
 \description{MinorTickParams authors native minorTick configuration. Its Params arguments match typed constructors recursively; JS arguments are explicit callbacks. This value has no observations or execution authority.}
-\usage{MinorTickParams(`LineStyleParams` = .pe_missing, `length` = .pe_missing, `show` = .pe_missing, `splitNumber` = .pe_missing)}
+\usage{MinorTickParams(`length` = .pe_missing, `LineStyleParams` = .pe_missing, `show` = .pe_missing, `splitNumber` = .pe_missing)}
 \arguments{
-\item{LineStyleParams}{One LineStyleParams value. Authors the native lineStyle property. Raw configuration dictionaries and a different Params type refuse. Native declaration: LineStyleOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: MinorTickOption.}
 \item{length}{Authors the native length property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: MinorTickOption.}
+\item{LineStyleParams}{One LineStyleParams value. Authors the native lineStyle property. Raw configuration dictionaries and a different Params type refuse. Native declaration: LineStyleOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: MinorTickOption.}
 \item{show}{Authors the native show property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: boolean. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: MinorTickOption.}
 \item{splitNumber}{Authors the native splitNumber property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: MinorTickOption.}
 }
