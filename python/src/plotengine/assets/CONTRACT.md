@@ -1,3 +1,21 @@
+# PlotEngine public contracts and source-specific engine history
+
+The current R/Python authoring contract is the [README](README.md),
+[API reference](API.md) and [Params vocabulary](docs/PARAMS-REFERENCE.md).
+Typed arguments use their matching Params constructors; JavaScript arguments
+use explicit JS suffixes and retain Trust authorization. Obsolete `vi_*`
+spellings in the historical engine notes below identify their original source
+interfaces; they are not current PlotEngine usage instructions or exported
+compatibility aliases.
+
+Scientific-value, identity, trust and native-completion invariants remain
+binding. Source-specific capability statements must be read with their dated
+addenda: earlier statements that there is no player clock or GL loader are
+superseded by the later lifecycle contracts. The current pinned native engines
+are ECharts6.1.0 and GL2.1.0. A native completion is not an atomic browser-camera
+capture or compositor/offscreen qualification. The new public API does not
+broaden any analytical-estimation claim.
+
 ## Product Maturity 6.0 current lifecycle addendum
 
 This additive policy supersedes the earlier private-target/readback restriction
