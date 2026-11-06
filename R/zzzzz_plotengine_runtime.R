@@ -92,6 +92,13 @@
 }
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
+ if(!constructing&&inherits(chart,'vi_visualization')) {
+  dims<-.vi_chart_payload_columns(chart,before)
+  if(length(dims)) {
+   metadata<-before;metadata$dataset<-list(dimensions=as.list(dims))
+   .pe_validate_label_dimensions(metadata,patch)
+  }
+ }
  option<-.pe_typed_merge(before,patch,replace_merge)
  if(inherits(chart,'vi_visualization')) {
   callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)

@@ -259,8 +259,33 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         result._recipe=dict(chart._recipe)
         result._recipe['native']=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
         if 'series' in patch:
-            from .theme_application import authored_media_series_ink
+            from .theme_application import authored_media_series_ink,_label_theme_defaults
             result._option=authored_media_series_ink(result._option,result._recipe)
+            # Resolve defaults only for requested labels. Styling the entire
+            # option here would overwrite unrelated authored series leaves.
+            label_requests=[entry for entry in _series(patch) if isinstance(entry.get('label'),dict)]
+            if label_requests and result._recipe.get('design'):
+                definition=result._designs.inspect(result._recipe['design'])
+                entries=list(_series(result._option));media_defaults={}
+                for at,entry in enumerate(entries):
+                    request=next((p for p in label_requests if p.get('id')==entry.get('id')),None) if entry.get('id') else next((p for i,p in enumerate(_series(patch)) if i==at and isinstance(p.get('label'),dict)),None)
+                    if request is None or not isinstance(entry.get('label'),dict):continue
+                    defaults,media_defaults[at]=_label_theme_defaults(entry.get('type'),definition.get('native') or {},result._recipe.get('args') or {})
+                    label=merge(defaults,entry['label'])
+                    entries[at]=dict(entry,label=label)
+                    # The sparse live packet needs the same resolved label.
+                    # The retained recipe above keeps only authored intent.
+                    request['label']=label
+                result._option=dict(result._option,series=entries)
+                if media_defaults and 'media' not in result._recipe.get('native',{}) and isinstance(result._option.get('media'),list):
+                    branches=[]
+                    for branch in result._option['media']:
+                        option=branch.get('option') or {};nodes=[]
+                        for j,node in enumerate(_series(option)):
+                            at=next((i for i,s in enumerate(entries) if node.get('id') and node.get('id')==s.get('id')),j)
+                            nodes.append(dict(node,label=merge(media_defaults[at],node['label'])) if at in media_defaults and isinstance(node.get('label'),dict) else node)
+                        branches.append(dict(branch,option=dict(option,series=nodes)) if 'series' in option else branch)
+                    result._option=dict(result._option,media=branches)
             presentation_patch(before,result._option)
     count=lambda value:len(value) if isinstance(value,list) else 1 if isinstance(value,dict) else 0
     component_shape=any(key not in ('media','options') and spec.get('component_array') and key in patch and count(chart._option.get(key))!=count(result._option.get(key)) for key,spec in SCHEMA['nodes']['EChartsOption']['keys'].items())
@@ -316,7 +341,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
 
 def _construct(family,values):
     from .core import Chart
-    from .charts import _cartesian
+    from .charts import _cartesian,_native_label_dimensions
     values=_present(values);data=values.get('data');x=values.get('x');y=values.get('y',UNSET)
     if isinstance(data,Chart):raise TypeError(family+' constructs from supplied observations; use Update for an existing chart')
     if not isinstance(x,str) or not x:raise ValueError('x requires one supplied column')
@@ -354,7 +379,7 @@ def _construct(family,values):
             if 'dataset' in branch or any(set(s)&protected for s in _series(branch)):raise ValueError('Presentation mapping/data changed in a nested native option; supply explicit scientific replacement')
             validate_branches(branch)
     validate_branches(initial)
-    chart=_cartesian(data,x,ys,kind=kind,layers=encoded,native=initial,group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
+    chart=_cartesian(data,x,ys,kind=kind,layers=encoded,native=initial,_label_transport=_native_label_dimensions({k:v for k,v in values.items() if k not in ('data','replacement')}),group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
     axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
     # Native zero-based axes; scientific data is untouched and no new values are estimated.
     native_axes=[merge(deepcopy(base),dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64)) for i in range(count)]

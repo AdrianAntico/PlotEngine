@@ -3,7 +3,7 @@ test_that("Params match typed constructors and template dimensions", {
  g<-Bars(data=d,x="x",y="y",title="Revenue",TitleParams=TitleParams(TextStyleParams=TextStyleParams(fontSize=24)),DataZoomParams=list(DataZoomParams(type="inside"),DataZoomParams(type="slider")),LabelParams=LabelParams(formatter="{@y}"))
  expect_equal(PlotOption(g)$title$text,"Revenue")
  expect_error(Update(g,LabelParams=LabelParams(formatter="{@caption}")),"unencoded dimension")
- expect_error(Bars(data=d,x="x",y="y",LabelParams=LabelParams(formatter="{@[2]}")),"unencoded dimension")
+ expect_error(Bars(data=d,x="x",y="y",LabelParams=LabelParams(formatter="{@[3]}")),"unencoded dimension")
  expect_error(TitleParams(TextStyleParams=LineStyleParams(width=2)),"matching")
  expect_error(TooltipParams(formatter="{b}",formatterJS=JS("function(p){return p.name;}")),"mutually exclusive")
  expect_false("title"%in%getNamespaceExports("PlotEngine"))
@@ -111,4 +111,36 @@ test_that("conditional mapping admission does not relax scientific geometry", {
  expect_error(PlotEngine:::.vi_config_mapping_check(ordinary,changed,visual_mapping=TRUE),"cannot replace admitted")
  ordinary$series[[1L]]$type<-"custom";changed<-ordinary;changed$visualMap<-list(dimension=2)
  expect_error(PlotEngine:::.vi_config_mapping_check(ordinary,changed,visual_mapping=TRUE),"cannot replace admitted")
+})
+
+
+test_that("supplied label columns use native templates without a legacy role alias", {
+ d<-data.table::data.table(caption=c("First","Second"),x=c(1,2),y=c(-0,1.0000000000000002))
+ g<-Points(data=d,x="x",y="y",LabelParams=LabelParams(show=TRUE,formatter="{@caption}"))
+ expect_true("caption"%in%PlotEngine:::.vi_chart_payload_columns(g,PlotOption(g)))
+ f<-tempfile(fileext=".rds");Save(g,f);expect_equal(PlotOption(Open(f)),PlotOption(g),tolerance=0)
+ positioned<-Points(data=d,x="x",y="y",LabelParams=LabelParams(formatter="{@[0]}"))
+ expect_identical(PlotEngine:::.vi_chart_payload_columns(positioned,PlotOption(positioned)),names(d))
+ expect_error(Points(data=d,x="x",y="y",LabelParams=LabelParams(formatter="{@missing}")))
+})
+
+
+test_that("named target templates preserve native style and exact unmodified peers", {
+ d<-data.table::data.table(x=c("A","B"),a=c(-0,1.0000000000000002),b=c(3,4),caption=c("First","Second"))
+ g<-Lines(data=d,x="x",y=c("a","b"),SeriesParams=SeriesParams(target=c("a","b"),LabelParams=LabelParams(show=TRUE,formatter=perTarget(list(a="{@caption}")),color="#FF00AA",fontSize=23)))
+ before<-PlotOption(g)
+ expect_equal(before$series[[1L]]$label$formatter,"{@caption}")
+ expect_true(all(vapply(before$series,function(s)identical(s$label$color,"#FF00AA")&&identical(s$label$fontSize,23),logical(1))))
+ changed<-Update(g,SeriesParams=SeriesParams(target="a",LabelParams=LabelParams(fontSize=NULL)))
+ expect_null(PlotOption(changed)$series[[1L]]$label$fontSize)
+ expect_identical(PlotOption(changed)$series[[2L]],before$series[[2L]])
+ f<-tempfile(fileext=".rds");Save(changed,f)
+ expect_equal(PlotOption(Open(f)),PlotOption(changed),tolerance=0)
+})
+
+
+test_that("main label projection does not borrow independent annotation data", {
+ option<-list(series=list(list(label=list(formatter="{@main}"),markPoint=list(label=list(formatter="{@annotation}"),data=list(list(value=1))))))
+ refs<-PlotEngine:::.vi_label_transport_refs(option)
+ expect_identical(refs$named,"main");expect_false(refs$positional)
 })

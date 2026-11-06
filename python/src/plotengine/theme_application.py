@@ -246,3 +246,10 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                     branch['option'][key]=components(branch['option'][key],lambda node,i:merge(node,paint))
         return out
     return authored_media_series_ink(appearance(option),recipe)
+
+
+def _label_theme_defaults(kind,theme,choices=None):
+    """Resolve only metadata skeletons through the existing style compiler."""
+    node={'type':kind,'label':{}}
+    painted=apply_theme_appearance({'series':[node],'media':[{'option':{'series':[dict(node)]}}]},theme,choices)
+    return painted['series'][0].get('label',{}),painted['media'][0]['option']['series'][0].get('label',{})

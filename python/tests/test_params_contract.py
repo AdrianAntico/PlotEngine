@@ -63,7 +63,7 @@ def test_label_templates_require_encoded_dimensions():
     with pytest.raises(ValueError,match='unencoded dimension'):
         pe.Update(chart,LabelParams=pe.LabelParams(formatter='{@caption}'))
     with pytest.raises(ValueError,match='unencoded dimension'):
-        pe.Bars(data=data,x='x',y='y',LabelParams=pe.LabelParams(formatter='{@[2]}'))
+        pe.Bars(data=data,x='x',y='y',LabelParams=pe.LabelParams(formatter='{@[3]}'))
     pe.Update(chart,LabelParams=pe.LabelParams(formatter='{@[1]}'))
 
 
@@ -143,3 +143,35 @@ def test_group_display_caption_separator_is_unicode_not_a_lossy_placeholder():
     supplied=pl.DataFrame({'x':[1.,2.],'y':[3.,4.],'g':['A','B']})
     board=pe.Lines(data=supplied,x='x',y='y',group='g',display='grid',title='Supplied')
     assert [pe.PlotOption(c)['title']['text'] for c in board.charts]==['Supplied \u2014 A','Supplied \u2014 B']
+
+
+def test_supplied_label_columns_have_a_native_template_route(tmp_path):
+    data=pl.DataFrame({'caption':['First','Second'],'x':[1.,2.],'y':[-0.,1.0000000000000002]})
+    chart=pe.Points(data=data,x='x',y='y',LabelParams=pe.LabelParams(show=True,formatter='{@caption}'))
+    option=pe.PlotOption(chart)
+    assert option['dataset'][0]['source']['caption']==['First','Second']
+    assert option['series'][0]['label']['formatter']=='{@caption}'
+    path=tmp_path/'labels.json';pe.Save(chart,path)
+    assert pe.PlotOption(pe.Open(path))==option
+    positioned=pe.Points(data=data,x='x',y='y',LabelParams=pe.LabelParams(formatter='{@[0]}'))
+    assert pe.PlotOption(positioned)['dataset'][0]['dimensions']==data.columns
+    with pytest.raises(Exception):pe.Points(data=data,x='x',y='y',LabelParams=pe.LabelParams(formatter='{@missing}'))
+
+
+def test_named_target_label_columns_preserve_native_overrides_and_clearing(tmp_path):
+    supplied=data().with_columns(pl.Series('caption',['First','Second']))
+    chart=pe.Lines(supplied,x='month',y=['actual','plan'],SeriesParams=pe.SeriesParams(target=['actual','plan'],LabelParams=pe.LabelParams(show=True,formatter=pe.perTarget({'actual':'{@caption}'}),color='#FF00AA',fontSize=23)))
+    before=pe.PlotOption(chart)
+    assert before['series'][0]['label']['formatter']=='{@caption}'
+    assert all(s['label']['color']=='#FF00AA' and s['label']['fontSize']==23 for s in before['series'])
+    changed=pe.Update(chart,SeriesParams=pe.SeriesParams(target='actual',LabelParams=pe.LabelParams(fontSize=None)))
+    assert pe.PlotOption(changed)['series'][0]['label']['fontSize'] is None
+    assert pe.PlotOption(changed)['series'][1]==before['series'][1]
+    path=tmp_path/'labels-native.json';pe.Save(changed,path)
+    assert pe.PlotOption(pe.Open(path))==pe.PlotOption(changed)
+
+
+def test_main_label_transport_does_not_borrow_independent_mark_data():
+    from plotengine.charts import _native_label_dimensions
+    option={'series':[{'label':{'formatter':'{@main}'},'markPoint':{'label':{'formatter':'{@annotation}'},'data':[{'value':1}]}}]}
+    assert _native_label_dimensions(option)==(['main'],False)

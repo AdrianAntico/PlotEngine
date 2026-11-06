@@ -185,6 +185,38 @@ def _value_navigator(option, table, ys, settings, native, selected, horizontal):
     return attach_value_navigator(option, axis, native)
 
 
+def _native_label_dimensions(value):
+    """Declared template metadata only; never traverse supplied observations."""
+    import re
+    from collections.abc import Mapping
+    from ._configuration import Configuration,perTarget
+    names=[];positional=False
+    def formatter(v):
+        nonlocal positional
+        if isinstance(v,perTarget):return formatter(v.values)
+        if isinstance(v,str):
+            for ref in re.findall(r'\{@([^}]+)\}',v):
+                if re.fullmatch(r'\[\d+\]',ref):positional=True
+                elif ref not in names:names.append(ref)
+        elif isinstance(v,Mapping):
+            for item in v.values():formatter(item)
+        elif isinstance(v,(list,tuple)):
+            for item in v:formatter(item)
+    def visit(v,label=False):
+        if isinstance(v,Configuration):
+            if v._name in ('markPoint','markLine','markArea'):return
+            label=label or v._name in ('label','endLabel')
+            v=v._values
+        if isinstance(v,Mapping):
+            for key,item in v.items():
+                if key=='formatter' and label:formatter(item)
+                elif key not in ('data','source','nodes','edges','links','markPoint','markLine','markArea'):visit(item,label or key in ('label','endLabel'))
+        elif isinstance(v,(list,tuple)):
+            for item in v:visit(item,label)
+    visit(value)
+    return names,positional
+
+
 def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                layers: list[dict] | None = None, group: str | None = None,
                stacked: bool = False, horizontal: bool = False, keys: str | list[str] | None = None,
@@ -198,6 +230,9 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
     if isinstance(design,str) and registry is None:registry=designs()
     if layers is not None:_validate_layers(layers)
+    label_fields,label_positions=settings.pop('_label_transport',([],False))
+    native_fields,native_positions=_native_label_dimensions(native)
+    label_fields=list(dict.fromkeys(label_fields+native_fields));label_positions=label_positions or native_positions
     tooltip_fields=settings.pop('tooltip_fields',None)
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):
         raise VIError('VI_TOOLTIP: tooltip_fields requires nonempty column names')
@@ -238,7 +273,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     for l in ls:
         for role in l.get('native',{}).get('encode',{}).values():
             layer_columns.extend([role] if isinstance(role,str) else [v for v in role if isinstance(v,str)] if isinstance(role,(list,tuple)) else [])
-    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+layer_columns+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
+    cols=list(dict.fromkeys([XVar]+[l['y'] for l in ls]+layer_columns+label_fields+([group] if group else [])+list(tooltip_fields or [])+[n for n in (color_by,size_by,label_by) if n]))
     # Numeric native dimensions refer to the supplied table's ordered schema,
     # not the smaller x/y transport projection. Preserve that schema whenever
     # an authored visualMap names a numeric dimension (also in media options).
@@ -247,7 +282,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         maps=node.get('visualMap',[]);maps=[maps] if isinstance(maps,dict) else maps
         if any(isinstance(v,dict) and isinstance(v.get('dimension'),(int,float)) for v in maps or []):return True
         return any(numeric_visual_dimension(v) for key in ('baseOption','option') for v in [node.get(key)]) or any(numeric_visual_dimension(v) for key in ('media','options') for v in node.get(key,[]) or [])
-    if numeric_visual_dimension(native):cols=list(d.columns)
+    if numeric_visual_dimension(native) or label_positions:cols=list(d.columns)
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
     original=d;key_dimension='.vi_selection_key'

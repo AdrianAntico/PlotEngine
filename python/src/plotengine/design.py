@@ -1210,7 +1210,7 @@ class Theme:
         object.__setattr__(self, '_name', name)
         object.__setattr__(self, '_registry', DesignRegistry(registry.to_dict()))
     def __setattr__(self, name, value):
-        raise AttributeError('Theme is immutable; derive another with vi.theme(..., extends=theme)')
+        raise AttributeError('Theme is immutable; derive another with Theme(..., extends=theme)')
     @property
     def name(self): return self._name
     def inspect(self): return self._registry.inspect(self.name)

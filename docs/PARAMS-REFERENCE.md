@@ -258,6 +258,10 @@ Use installed R help (`?TitleParams`, `formals(Lines)`) or Python help/signature
 
 </details>
 
+## Supplied label columns
+
+`LabelParams(formatter="{@caption}", show=True)` (Python) or `LabelParams(formatter="{@caption}", show=TRUE)` (R) uses an existing supplied caption column at construction. Named references transport that column without estimating values; positional references retain the supplied column order. A sparse Update may reference only already transported dimensions. Use an explicit replacement chart to introduce another dimension. Native mark annotations keep their own supplied data contract.
+
 ## Ordinary versus typed versus JavaScript
 
 `Lines(data=DT, x="Month", y="Revenue", title="Revenue", TitleParams=TitleParams(subtext="Monthly", TextStyleParams=TextStyleParams(fontSize=24)))` keeps routine calls concise. A different TitleParams.text refuses instead of silently choosing a winner.
