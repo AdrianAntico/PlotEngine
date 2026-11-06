@@ -1,62 +1,3507 @@
 # PlotEngine themes
 
-Thirty-two maintained themes, shown on identical supplied observations and the same native three-panel composition. Themes change presentation; values and geometry remain supplied.
+## Themes
 
-[Visual atlas](README.md) / [Theme inheritance source: Python](inst/examples/plotengine/atlas/lifecycle/inheritance.py) / [R](inst/examples/plotengine/atlas/lifecycle/inheritance.R)
+<a id="themes"></a>
 
-## Inspect, derive, save and reuse
+All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.
 
-| <a href="man/figures/plotengine-atlas/inheritance-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/inheritance-minimal-python.png" alt="python: minimal" width="320"></a> | <a href="man/figures/plotengine-atlas/inheritance-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/inheritance-customized-python.png" alt="python: customized" width="320"></a> |
-| :---: | :---: |
-| <a href="man/figures/plotengine-atlas/inheritance-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/inheritance-minimal-r.png" alt="r: minimal" width="320"></a> | <a href="man/figures/plotengine-atlas/inheritance-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/inheritance-customized-r.png" alt="r: customized" width="320"></a> |
+### Studio
+
+![Installed studio theme - Python](man/figures/readme-14/theme-studio-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'studio',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme studio - python](man/figures/readme-14/theme-studio-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "studio"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme studio - r](man/figures/readme-14/theme-studio-r.png)
+
+</details>
+
+### Nocturne
+
+![Installed nocturne theme - Python](man/figures/readme-14/theme-nocturne-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'nocturne',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme nocturne - python](man/figures/readme-14/theme-nocturne-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "nocturne"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme nocturne - r](man/figures/readme-14/theme-nocturne-r.png)
+
+</details>
+
+### Editorial
+
+![Installed editorial theme - Python](man/figures/readme-14/theme-editorial-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'editorial',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme editorial - python](man/figures/readme-14/theme-editorial-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "editorial"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme editorial - r](man/figures/readme-14/theme-editorial-r.png)
+
+</details>
+
+### Aurora
+
+![Installed aurora theme - Python](man/figures/readme-14/theme-aurora-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'aurora',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme aurora - python](man/figures/readme-14/theme-aurora-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "aurora"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme aurora - r](man/figures/readme-14/theme-aurora-r.png)
+
+</details>
+
+### Copper
+
+![Installed copper theme - Python](man/figures/readme-14/theme-copper-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'copper',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme copper - python](man/figures/readme-14/theme-copper-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "copper"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme copper - r](man/figures/readme-14/theme-copper-r.png)
+
+</details>
+
+### Ink
+
+![Installed ink theme - Python](man/figures/readme-14/theme-ink-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'ink',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme ink - python](man/figures/readme-14/theme-ink-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "ink"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme ink - r](man/figures/readme-14/theme-ink-r.png)
+
+</details>
+
+### Laboratory
+
+![Installed laboratory theme - Python](man/figures/readme-14/theme-laboratory-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'laboratory',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme laboratory - python](man/figures/readme-14/theme-laboratory-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "laboratory"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme laboratory - r](man/figures/readme-14/theme-laboratory-r.png)
+
+</details>
+
+### Fieldnotes
+
+![Installed fieldnotes theme - Python](man/figures/readme-14/theme-fieldnotes-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'fieldnotes',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme fieldnotes - python](man/figures/readme-14/theme-fieldnotes-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "fieldnotes"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme fieldnotes - r](man/figures/readme-14/theme-fieldnotes-r.png)
+
+</details>
+
+### Blueprint
+
+![Installed blueprint theme - Python](man/figures/readme-14/theme-blueprint-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'blueprint',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme blueprint - python](man/figures/readme-14/theme-blueprint-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "blueprint"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme blueprint - r](man/figures/readme-14/theme-blueprint-r.png)
+
+</details>
+
+### Observatory
+
+![Installed observatory theme - Python](man/figures/readme-14/theme-observatory-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'observatory',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme observatory - python](man/figures/readme-14/theme-observatory-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "observatory"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme observatory - r](man/figures/readme-14/theme-observatory-r.png)
+
+</details>
+
+### Clinical
+
+![Installed clinical theme - Python](man/figures/readme-14/theme-clinical-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'clinical',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme clinical - python](man/figures/readme-14/theme-clinical-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "clinical"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme clinical - r](man/figures/readme-14/theme-clinical-r.png)
+
+</details>
+
+### Journal
+
+![Installed journal theme - Python](man/figures/readme-14/theme-journal-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'journal',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme journal - python](man/figures/readme-14/theme-journal-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "journal"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme journal - r](man/figures/readme-14/theme-journal-r.png)
+
+</details>
+
+### Gazette
+
+![Installed gazette theme - Python](man/figures/readme-14/theme-gazette-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'gazette',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme gazette - python](man/figures/readme-14/theme-gazette-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "gazette"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme gazette - r](man/figures/readme-14/theme-gazette-r.png)
+
+</details>
+
+### Folio
+
+![Installed folio theme - Python](man/figures/readme-14/theme-folio-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'folio',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme folio - python](man/figures/readme-14/theme-folio-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "folio"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme folio - r](man/figures/readme-14/theme-folio-r.png)
+
+</details>
+
+### Atlas
+
+![Installed atlas theme - Python](man/figures/readme-14/theme-atlas-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'atlas',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme atlas - python](man/figures/readme-14/theme-atlas-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "atlas"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme atlas - r](man/figures/readme-14/theme-atlas-r.png)
+
+</details>
+
+### Letterpress
+
+![Installed letterpress theme - Python](man/figures/readme-14/theme-letterpress-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'letterpress',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme letterpress - python](man/figures/readme-14/theme-letterpress-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "letterpress"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme letterpress - r](man/figures/readme-14/theme-letterpress-r.png)
+
+</details>
+
+### Contrast-Light
+
+![Installed contrast-light theme - Python](man/figures/readme-14/theme-contrast-light-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'contrast-light',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme contrast-light - python](man/figures/readme-14/theme-contrast-light-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "contrast-light"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme contrast-light - r](man/figures/readme-14/theme-contrast-light-r.png)
+
+</details>
+
+### Contrast-Dark
+
+![Installed contrast-dark theme - Python](man/figures/readme-14/theme-contrast-dark-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'contrast-dark',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme contrast-dark - python](man/figures/readme-14/theme-contrast-dark-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "contrast-dark"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme contrast-dark - r](man/figures/readme-14/theme-contrast-dark-r.png)
+
+</details>
+
+### Signal
+
+![Installed signal theme - Python](man/figures/readme-14/theme-signal-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'signal',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme signal - python](man/figures/readme-14/theme-signal-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "signal"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme signal - r](man/figures/readme-14/theme-signal-r.png)
+
+</details>
+
+### Vellum
+
+![Installed vellum theme - Python](man/figures/readme-14/theme-vellum-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'vellum',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme vellum - python](man/figures/readme-14/theme-vellum-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "vellum"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme vellum - r](man/figures/readme-14/theme-vellum-r.png)
+
+</details>
+
+### Swiss
+
+![Installed swiss theme - Python](man/figures/readme-14/theme-swiss-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'swiss',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme swiss - python](man/figures/readme-14/theme-swiss-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "swiss"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme swiss - r](man/figures/readme-14/theme-swiss-r.png)
+
+</details>
+
+### Graphite
+
+![Installed graphite theme - Python](man/figures/readme-14/theme-graphite-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'graphite',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme graphite - python](man/figures/readme-14/theme-graphite-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "graphite"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme graphite - r](man/figures/readme-14/theme-graphite-r.png)
+
+</details>
+
+### Silence
+
+![Installed silence theme - Python](man/figures/readme-14/theme-silence-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'silence',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme silence - python](man/figures/readme-14/theme-silence-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "silence"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme silence - r](man/figures/readme-14/theme-silence-r.png)
+
+</details>
+
+### Porcelain
+
+![Installed porcelain theme - Python](man/figures/readme-14/theme-porcelain-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'porcelain',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme porcelain - python](man/figures/readme-14/theme-porcelain-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "porcelain"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme porcelain - r](man/figures/readme-14/theme-porcelain-r.png)
+
+</details>
+
+### Linen
+
+![Installed linen theme - Python](man/figures/readme-14/theme-linen-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'linen',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme linen - python](man/figures/readme-14/theme-linen-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "linen"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme linen - r](man/figures/readme-14/theme-linen-r.png)
+
+</details>
+
+### Arctic
+
+![Installed arctic theme - Python](man/figures/readme-14/theme-arctic-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'arctic',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme arctic - python](man/figures/readme-14/theme-arctic-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "arctic"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme arctic - r](man/figures/readme-14/theme-arctic-r.png)
+
+</details>
+
+### Slate
+
+![Installed slate theme - Python](man/figures/readme-14/theme-slate-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'slate',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme slate - python](man/figures/readme-14/theme-slate-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "slate"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme slate - r](man/figures/readme-14/theme-slate-r.png)
+
+</details>
+
+### Velvet
+
+![Installed velvet theme - Python](man/figures/readme-14/theme-velvet-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'velvet',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme velvet - python](man/figures/readme-14/theme-velvet-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "velvet"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme velvet - r](man/figures/readme-14/theme-velvet-r.png)
+
+</details>
+
+### Ember
+
+![Installed ember theme - Python](man/figures/readme-14/theme-ember-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'ember',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme ember - python](man/figures/readme-14/theme-ember-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "ember"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme ember - r](man/figures/readme-14/theme-ember-r.png)
+
+</details>
+
+### Circuit
+
+![Installed circuit theme - Python](man/figures/readme-14/theme-circuit-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'circuit',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme circuit - python](man/figures/readme-14/theme-circuit-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "circuit"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme circuit - r](man/figures/readme-14/theme-circuit-r.png)
+
+</details>
+
+### Bauhaus
+
+![Installed bauhaus theme - Python](man/figures/readme-14/theme-bauhaus-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'bauhaus',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme bauhaus - python](man/figures/readme-14/theme-bauhaus-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "bauhaus"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme bauhaus - r](man/figures/readme-14/theme-bauhaus-r.png)
+
+</details>
+
+### Orchid
+
+![Installed orchid theme - Python](man/figures/readme-14/theme-orchid-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'orchid',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme orchid - python](man/figures/readme-14/theme-orchid-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "orchid"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme orchid - r](man/figures/readme-14/theme-orchid-r.png)
+
+</details>
+
+### Theme inheritance and targeted overrides
+
+Derive a value with `Theme("research", extends=Theme("studio"), ...)`, save it, reopen it, and reuse that value. Custom themes do not create global registrations. Exact named targets change one series while preserving supplied observations.
 
 ```python
 import plotengine as pe
+
 import polars as pl
+
 from pathlib import Path
+
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan','Feb','Mar','Apr','May','Jun'], 'Observed': [24.,32.,29.,45.,48.,58.], 'Comparison': [27.,29.,36.,39.,47.,52.]})
+data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0], 'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0]})
+
 print(data)
+
 base = pe.Theme(
     'studio',
 )
+
 research = pe.Theme(
     'research',
     extends=base,
-    lineStyle=pe.lineStyle(width=4),
+    lineStyle=pe.lineStyle(
+        width=4,
+    ),
     title=pe.title(
         fontSize=24,
         fontFamily='Georgia, serif',
     ),
 )
+
 print(research.inspect())
+
 with TemporaryDirectory() as directory:
     path = Path(directory) / 'research.json'
     pe.Save(research, path)
     restored = pe.Open(path)
+
 chart = pe.Lines(
     data,
     x='Month',
     y=['Observed', 'Comparison'],
     theme=base,
 )
+
 customized = pe.Lines(
     data,
     x='Month',
     y=['Observed', 'Comparison'],
     theme=restored,
 )
+
 customized = pe.Update(
     customized,
-    series=pe.series(target='Comparison',
+    series=pe.series(
+        target='Comparison',
         lineStyle=pe.lineStyle(
             type='dashed',
             width=2,
         ),
     ),
 )
+
+chart = pe.Display(
+    {'Inherited': chart, 'Targeted': customized},
+    columns=2,
+)
 ```
+
+![Inheritance and targeted override - python](man/figures/readme-14/theme-inheritance-python.png)
 
 ```r
 library(PlotEngine)
@@ -106,228 +3551,11 @@ customized <- Update(
     )
   )
 )
+
+chart <- Display(
+  list(Inherited=chart, "Targeted"=customized),
+  columns=2
+)
 ```
 
-## studio
-
-| <a href="man/figures/plotengine-atlas/studio-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/studio-theme-python.png" alt="studio, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/studio-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/studio-theme-r.png" alt="studio, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/studio.py) / [R source](inst/examples/plotengine/atlas/themes/studio.R)
-
-## nocturne
-
-| <a href="man/figures/plotengine-atlas/nocturne-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/nocturne-theme-python.png" alt="nocturne, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/nocturne-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/nocturne-theme-r.png" alt="nocturne, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/nocturne.py) / [R source](inst/examples/plotengine/atlas/themes/nocturne.R)
-
-## editorial
-
-| <a href="man/figures/plotengine-atlas/editorial-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/editorial-theme-python.png" alt="editorial, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/editorial-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/editorial-theme-r.png" alt="editorial, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/editorial.py) / [R source](inst/examples/plotengine/atlas/themes/editorial.R)
-
-## aurora
-
-| <a href="man/figures/plotengine-atlas/aurora-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/aurora-theme-python.png" alt="aurora, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/aurora-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/aurora-theme-r.png" alt="aurora, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/aurora.py) / [R source](inst/examples/plotengine/atlas/themes/aurora.R)
-
-## copper
-
-| <a href="man/figures/plotengine-atlas/copper-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/copper-theme-python.png" alt="copper, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/copper-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/copper-theme-r.png" alt="copper, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/copper.py) / [R source](inst/examples/plotengine/atlas/themes/copper.R)
-
-## ink
-
-| <a href="man/figures/plotengine-atlas/ink-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/ink-theme-python.png" alt="ink, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/ink-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/ink-theme-r.png" alt="ink, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/ink.py) / [R source](inst/examples/plotengine/atlas/themes/ink.R)
-
-## laboratory
-
-| <a href="man/figures/plotengine-atlas/laboratory-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/laboratory-theme-python.png" alt="laboratory, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/laboratory-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/laboratory-theme-r.png" alt="laboratory, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/laboratory.py) / [R source](inst/examples/plotengine/atlas/themes/laboratory.R)
-
-## fieldnotes
-
-| <a href="man/figures/plotengine-atlas/fieldnotes-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/fieldnotes-theme-python.png" alt="fieldnotes, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/fieldnotes-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/fieldnotes-theme-r.png" alt="fieldnotes, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/fieldnotes.py) / [R source](inst/examples/plotengine/atlas/themes/fieldnotes.R)
-
-## blueprint
-
-| <a href="man/figures/plotengine-atlas/blueprint-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/blueprint-theme-python.png" alt="blueprint, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/blueprint-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/blueprint-theme-r.png" alt="blueprint, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/blueprint.py) / [R source](inst/examples/plotengine/atlas/themes/blueprint.R)
-
-## observatory
-
-| <a href="man/figures/plotengine-atlas/observatory-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/observatory-theme-python.png" alt="observatory, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/observatory-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/observatory-theme-r.png" alt="observatory, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/observatory.py) / [R source](inst/examples/plotengine/atlas/themes/observatory.R)
-
-## clinical
-
-| <a href="man/figures/plotengine-atlas/clinical-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/clinical-theme-python.png" alt="clinical, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/clinical-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/clinical-theme-r.png" alt="clinical, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/clinical.py) / [R source](inst/examples/plotengine/atlas/themes/clinical.R)
-
-## journal
-
-| <a href="man/figures/plotengine-atlas/journal-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/journal-theme-python.png" alt="journal, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/journal-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/journal-theme-r.png" alt="journal, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/journal.py) / [R source](inst/examples/plotengine/atlas/themes/journal.R)
-
-## gazette
-
-| <a href="man/figures/plotengine-atlas/gazette-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/gazette-theme-python.png" alt="gazette, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/gazette-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/gazette-theme-r.png" alt="gazette, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/gazette.py) / [R source](inst/examples/plotengine/atlas/themes/gazette.R)
-
-## folio
-
-| <a href="man/figures/plotengine-atlas/folio-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/folio-theme-python.png" alt="folio, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/folio-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/folio-theme-r.png" alt="folio, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/folio.py) / [R source](inst/examples/plotengine/atlas/themes/folio.R)
-
-## atlas
-
-| <a href="man/figures/plotengine-atlas/atlas-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/atlas-theme-python.png" alt="atlas, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/atlas-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/atlas-theme-r.png" alt="atlas, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/atlas.py) / [R source](inst/examples/plotengine/atlas/themes/atlas.R)
-
-## letterpress
-
-| <a href="man/figures/plotengine-atlas/letterpress-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/letterpress-theme-python.png" alt="letterpress, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/letterpress-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/letterpress-theme-r.png" alt="letterpress, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/letterpress.py) / [R source](inst/examples/plotengine/atlas/themes/letterpress.R)
-
-## contrast-light
-
-| <a href="man/figures/plotengine-atlas/contrast-light-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/contrast-light-theme-python.png" alt="contrast-light, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/contrast-light-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/contrast-light-theme-r.png" alt="contrast-light, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/contrast-light.py) / [R source](inst/examples/plotengine/atlas/themes/contrast-light.R)
-
-## contrast-dark
-
-| <a href="man/figures/plotengine-atlas/contrast-dark-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/contrast-dark-theme-python.png" alt="contrast-dark, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/contrast-dark-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/contrast-dark-theme-r.png" alt="contrast-dark, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/contrast-dark.py) / [R source](inst/examples/plotengine/atlas/themes/contrast-dark.R)
-
-## signal
-
-| <a href="man/figures/plotengine-atlas/signal-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/signal-theme-python.png" alt="signal, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/signal-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/signal-theme-r.png" alt="signal, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/signal.py) / [R source](inst/examples/plotengine/atlas/themes/signal.R)
-
-## vellum
-
-| <a href="man/figures/plotengine-atlas/vellum-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/vellum-theme-python.png" alt="vellum, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/vellum-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/vellum-theme-r.png" alt="vellum, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/vellum.py) / [R source](inst/examples/plotengine/atlas/themes/vellum.R)
-
-## swiss
-
-| <a href="man/figures/plotengine-atlas/swiss-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/swiss-theme-python.png" alt="swiss, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/swiss-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/swiss-theme-r.png" alt="swiss, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/swiss.py) / [R source](inst/examples/plotengine/atlas/themes/swiss.R)
-
-## graphite
-
-| <a href="man/figures/plotengine-atlas/graphite-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/graphite-theme-python.png" alt="graphite, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/graphite-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/graphite-theme-r.png" alt="graphite, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/graphite.py) / [R source](inst/examples/plotengine/atlas/themes/graphite.R)
-
-## silence
-
-| <a href="man/figures/plotengine-atlas/silence-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/silence-theme-python.png" alt="silence, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/silence-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/silence-theme-r.png" alt="silence, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/silence.py) / [R source](inst/examples/plotengine/atlas/themes/silence.R)
-
-## porcelain
-
-| <a href="man/figures/plotengine-atlas/porcelain-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/porcelain-theme-python.png" alt="porcelain, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/porcelain-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/porcelain-theme-r.png" alt="porcelain, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/porcelain.py) / [R source](inst/examples/plotengine/atlas/themes/porcelain.R)
-
-## linen
-
-| <a href="man/figures/plotengine-atlas/linen-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/linen-theme-python.png" alt="linen, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/linen-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/linen-theme-r.png" alt="linen, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/linen.py) / [R source](inst/examples/plotengine/atlas/themes/linen.R)
-
-## arctic
-
-| <a href="man/figures/plotengine-atlas/arctic-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/arctic-theme-python.png" alt="arctic, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/arctic-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/arctic-theme-r.png" alt="arctic, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/arctic.py) / [R source](inst/examples/plotengine/atlas/themes/arctic.R)
-
-## slate
-
-| <a href="man/figures/plotengine-atlas/slate-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/slate-theme-python.png" alt="slate, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/slate-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/slate-theme-r.png" alt="slate, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/slate.py) / [R source](inst/examples/plotengine/atlas/themes/slate.R)
-
-## velvet
-
-| <a href="man/figures/plotengine-atlas/velvet-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/velvet-theme-python.png" alt="velvet, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/velvet-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/velvet-theme-r.png" alt="velvet, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/velvet.py) / [R source](inst/examples/plotengine/atlas/themes/velvet.R)
-
-## ember
-
-| <a href="man/figures/plotengine-atlas/ember-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/ember-theme-python.png" alt="ember, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/ember-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/ember-theme-r.png" alt="ember, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/ember.py) / [R source](inst/examples/plotengine/atlas/themes/ember.R)
-
-## circuit
-
-| <a href="man/figures/plotengine-atlas/circuit-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/circuit-theme-python.png" alt="circuit, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/circuit-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/circuit-theme-r.png" alt="circuit, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/circuit.py) / [R source](inst/examples/plotengine/atlas/themes/circuit.R)
-
-## bauhaus
-
-| <a href="man/figures/plotengine-atlas/bauhaus-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/bauhaus-theme-python.png" alt="bauhaus, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/bauhaus-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/bauhaus-theme-r.png" alt="bauhaus, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/bauhaus.py) / [R source](inst/examples/plotengine/atlas/themes/bauhaus.R)
-
-## orchid
-
-| <a href="man/figures/plotengine-atlas/orchid-theme-python.png"><img src="man/figures/plotengine-atlas/thumbs/orchid-theme-python.png" alt="orchid, installed Python" width="320"></a> | <a href="man/figures/plotengine-atlas/orchid-theme-r.png"><img src="man/figures/plotengine-atlas/thumbs/orchid-theme-r.png" alt="orchid, installed R" width="320"></a> |
-| :---: | :---: |
-
-[Python source](inst/examples/plotengine/atlas/themes/orchid.py) / [R source](inst/examples/plotengine/atlas/themes/orchid.R)
+![Inheritance and targeted override - r](man/figures/readme-14/theme-inheritance-r.png)

@@ -220,4 +220,5 @@ def main():
     (OUT/"MANIFEST.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
     print("Generated",len(rows),"bilingual independent current-API family programs")
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    raise SystemExit("Historical atlas authoring is retired. Use tools/execute_readme_m6.py and tools/build_readme_m6.py for the comprehensive current README.")

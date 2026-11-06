@@ -23,4 +23,5 @@ chart = pe.World(
             ),
         )
     ],
+    columns=1,
 )

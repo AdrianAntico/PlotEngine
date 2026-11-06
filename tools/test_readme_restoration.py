@@ -1,0 +1,27 @@
+"""Protect comprehensive original-to-current README teaching and correspondence."""
+from pathlib import Path
+import ast,json,re,unittest
+from build_readme_m6 import render
+ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readme'
+class RestorationTests(unittest.TestCase):
+ def test_original_coverage(self):
+  c=json.loads((EX/'COVERAGE.json').read_text(encoding='utf-8'));self.assertEqual(c['reference_commit'],'bb42b5f25b908d25706591798ade181985b570a1');self.assertEqual(len(c['examples']),266);self.assertEqual(len({(r['original_id'],r['language'])for r in c['examples']}),266)
+ def test_comprehensive_not_thumbnail_index(self):
+  t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertNotIn('width="320"',t);self.assertGreater(t.count('!['),325);self.assertEqual((ROOT/'README.md').read_text(encoding='utf-8'),t)
+ def test_current_programs_and_images(self):
+  import hashlib
+  m=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'));self.assertEqual(len(m['examples']),344);self.assertEqual(sum(bool(r['artifact'])for r in m['examples']),326)
+  for r in m['examples']:
+   p=ROOT/r['source'];self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(),r['source_sha256']);self.assertEqual(r['installed_returncode'],0)
+   if r['artifact']:self.assertEqual(hashlib.sha256((ROOT/r['artifact']).read_bytes()).hexdigest(),r['artifact_sha256'])
+ def test_no_retired_calls(self):
+  for r in json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples']:
+   text=(ROOT/r['source']).read_text(encoding='utf-8');self.assertNotRegex(text,r'\bvi_[a-z]+\s*\(|visualization_intelligence|\.customize\s*\(|\.save\s*\(|\.export\s*\(')
+ def test_all_families_and_themes(self):
+  records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
+  for r in records:
+   if r['language']=='python':calls|={n.func.attr for n in ast.walk(ast.parse((ROOT/r['source']).read_text(encoding='utf-8')))if isinstance(n,ast.Call)and isinstance(n.func,ast.Attribute)and isinstance(n.func.value,ast.Name)and n.func.value.id=='pe'}
+  families={n for n in json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))['public_api']['charts']if not n.endswith('Layer')};self.assertEqual(len(families),33);self.assertTrue(families<=calls)
+  themes=json.loads((ROOT/'inst/designs/theme-catalog.json').read_text(encoding='utf-8'));self.assertEqual(len(themes),32)
+  for theme in themes:self.assertEqual(sum(r['id']=='theme-'+theme for r in records),2)
+if __name__=='__main__':unittest.main()

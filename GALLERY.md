@@ -1,66 +1,42 @@
-# PlotEngine visual atlas
+# PlotEngine chart gallery
 
-Every chart below is an actual installed-package render. Inputs are explicitly illustrative. No estimate, forecast, aggregation or scientific confidence is inferred.
-
-[Opening gallery](README.md) / [Themes](THEMES.md) / [API workflows](docs/PUBLIC-API-WORKFLOWS.md)
+Full-sized installed charts and their matching independent programs. [The comprehensive README](README.md) teaches the full progression; this page is a direct 33-family index.
 
 <a id="areas"></a>
-
+<a id="areas-constructor"></a>
+<a id="areas-customize"></a>
 ## Areas
 
-An area is a line with a fill. The y values stay the values you supplied.
-
-[Constructor & defaults](#areas-constructor) / [Inspect & customize](#areas-customize) / [R source](inst/examples/plotengine/atlas/areas.R) / [Python source](inst/examples/plotengine/atlas/areas.py)
-
-<a id="areas-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/areas-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/areas-minimal-python.png" alt="Areas, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/areas-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/areas-minimal-r.png" alt="Areas, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="areas-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/areas-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/areas-customized-python.png" alt="Areas, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/areas-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/areas-customized-r.png" alt="Areas, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-sales = pl.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
-    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
-})
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
 print(sales)
+
 chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Areas))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Counter takings',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Areas - python](man/figures/readme-14/areas-single-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/areas-single-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -71,184 +47,112 @@ sales <- data.table(
   plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
 )
 print(sales)
-chart <- Areas(
+chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = "amount",
-  theme = "nocturne"
-)
-
-print(formals(Areas))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Counter takings",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Counter takings")
 )
 ```
+
+![Areas - r](man/figures/readme-14/areas-single-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/areas-single-minimal.R)
 
 </details>
 
 <a id="bar3d"></a>
-
+<a id="bar3d-constructor"></a>
+<a id="bar3d-customize"></a>
 ## Bar3D
 
-Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
-
-[Constructor & defaults](#bar3d-constructor) / [Inspect & customize](#bar3d-customize) / [R source](inst/examples/plotengine/atlas/bar3d.R) / [Python source](inst/examples/plotengine/atlas/bar3d.py)
-
-<a id="bar3d-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/bar3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-minimal-python.png" alt="Bar3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/bar3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-minimal-r.png" alt="Bar3D, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="bar3d-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/bar3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-customized-python.png" alt="Bar3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/bar3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/bar3d-customized-r.png" alt="Bar3D, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-bars3d = pl.DataFrame({"x": [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], "y": [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], "z": [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], "name": ["a", "b", "c", "d", "e", "f"]})
+
+bars3d = pl.DataFrame({'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], 'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], 'name': ['a', 'b', 'c', 'd', 'e', 'f']})
+
 print(bars3d)
+
 chart = pe.Bar3D(
     data=bars3d,
     x='x',
     y='y',
     z='z',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Bar3D))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Heights',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
-            alpha=32,
-            beta=35,
-            distance=260,
-            autoRotate=False,
-        ),
     ),
 )
 ```
 
+![Bar3D - python](man/figures/readme-14/bar3d-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/bar3d-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
 library(data.table)
 bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
 print(bars3d)
-chart <- Bar3D(
+chart <- PlotEngine::Bar3D(
   data = bars3d,
   x = "x",
   y = "y",
   z = "z",
-  theme = "studio"
-)
-
-print(formals(Bar3D))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Heights",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  grid3D = grid3D(
-    viewControl = viewControl(
-      alpha = 32,
-      beta = 35,
-      distance = 260,
-      autoRotate = FALSE
-    )
-  )
+  title = PlotEngine::title(text = "Heights")
 )
 ```
+
+![Bar3D - r](man/figures/readme-14/bar3d-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/bar3d-minimal.R)
 
 </details>
 
 <a id="bars"></a>
-
+<a id="bars-constructor"></a>
+<a id="bars-customize"></a>
 ## Bars
 
-Bars keep the supplied category order. Nothing is ranked unless you order the rows.
-
-[Constructor & defaults](#bars-constructor) / [Inspect & customize](#bars-customize) / [R source](inst/examples/plotengine/atlas/bars.R) / [Python source](inst/examples/plotengine/atlas/bars.py)
-
-<a id="bars-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/bars-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/bars-minimal-python.png" alt="Bars, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/bars-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/bars-minimal-r.png" alt="Bars, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="bars-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/bars-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/bars-customized-python.png" alt="Bars, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/bars-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/bars-customized-r.png" alt="Bars, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-sales = pl.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
-    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
-})
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
 print(sales)
+
 chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.Bars))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Counter takings',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Bars - python](man/figures/readme-14/bars-single-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/bars-single-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -259,64 +163,37 @@ sales <- data.table(
   plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
 )
 print(sales)
-chart <- Bars(
+chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  theme = "editorial"
-)
-
-print(formals(Bars))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Counter takings",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Counter takings")
 )
 ```
+
+![Bars - r](man/figures/readme-14/bars-single-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/bars-single-minimal.R)
 
 </details>
 
 <a id="boxes"></a>
-
+<a id="boxes-constructor"></a>
+<a id="boxes-customize"></a>
 ## Boxes
 
-Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
-
-[Constructor & defaults](#boxes-constructor) / [Inspect & customize](#boxes-customize) / [R source](inst/examples/plotengine/atlas/boxes.R) / [Python source](inst/examples/plotengine/atlas/boxes.py)
-
-<a id="boxes-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/boxes-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-minimal-python.png" alt="Boxes, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/boxes-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-minimal-r.png" alt="Boxes, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="boxes-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/boxes-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-customized-python.png" alt="Boxes, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/boxes-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/boxes-customized-r.png" alt="Boxes, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-boxes = pl.DataFrame({
-    "label": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"],
-    "lower": [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
-    "q1": [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
-    "median": [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
-    "q3": [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
-    "upper": [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
-})
+
+boxes = pl.DataFrame({'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'lower': [2.0, 2.0, 3.0, 8.0, 4.0, 1.0], 'q1': [3.5, 3.0, 4.0, 11.0, 9.0, 2.0], 'median': [4.5, 3.5, 5.5, 13.0, 14.0, 3.0], 'q3': [6.0, 4.5, 7.0, 16.0, 21.0, 5.0], 'upper': [9.0, 7.0, 11.0, 22.0, 36.0, 8.0]})
+
 print(boxes)
+
 chart = pe.Boxes(
     data=boxes,
     label='label',
@@ -325,26 +202,20 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    theme='aurora',
-)
-
-import inspect
-print(inspect.signature(pe.Boxes))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Summaries',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Boxes - python](man/figures/readme-14/boxes-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/boxes-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -358,7 +229,7 @@ boxes <- data.table(
   upper=c(9,7,11,22,36,8)
 )
 print(boxes)
-chart <- Boxes(
+chart <- PlotEngine::Boxes(
   data = boxes,
   label = "label",
   lower = "lower",
@@ -366,77 +237,51 @@ chart <- Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  theme = "aurora"
-)
-
-print(formals(Boxes))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Summaries",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Summaries")
 )
 ```
+
+![Boxes - r](man/figures/readme-14/boxes-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/boxes-minimal.R)
 
 </details>
 
 <a id="calendar"></a>
-
+<a id="calendar-constructor"></a>
+<a id="calendar-customize"></a>
 ## Calendar
 
-Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
-
-[Constructor & defaults](#calendar-constructor) / [Inspect & customize](#calendar-customize) / [R source](inst/examples/plotengine/atlas/calendar.R) / [Python source](inst/examples/plotengine/atlas/calendar.py)
-
-<a id="calendar-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/calendar-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-minimal-python.png" alt="Calendar, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/calendar-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-minimal-r.png" alt="Calendar, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="calendar-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/calendar-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-customized-python.png" alt="Calendar, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/calendar-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/calendar-customized-r.png" alt="Calendar, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-calendar_days = pl.DataFrame({"day": ["2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20", "2026-01-27"], "n": [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+
+calendar_days = pl.DataFrame({'day': ['2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14', '2026-01-20', '2026-01-27'], 'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+
 print(calendar_days)
+
 chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    theme='copper',
-)
-
-import inspect
-print(inspect.signature(pe.Calendar))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='January',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Calendar - python](man/figures/readme-14/calendar-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/calendar-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -446,86 +291,54 @@ calendar_days <- data.table(
   n=c(12,18,9,22,15,11)
 )
 print(calendar_days)
-chart <- Calendar(
+chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  theme = "copper"
-)
-
-print(formals(Calendar))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "January",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "January")
 )
 ```
+
+![Calendar - r](man/figures/readme-14/calendar-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/calendar-minimal.R)
 
 </details>
 
 <a id="candles"></a>
-
+<a id="candles-constructor"></a>
+<a id="candles-customize"></a>
 ## Candles
 
-Each category has one open, close, low, and high. The chart does not repair an incomplete session.
-
-[Constructor & defaults](#candles-constructor) / [Inspect & customize](#candles-customize) / [R source](inst/examples/plotengine/atlas/candles.R) / [Python source](inst/examples/plotengine/atlas/candles.py)
-
-<a id="candles-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/candles-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/candles-minimal-python.png" alt="Candles, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/candles-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/candles-minimal-r.png" alt="Candles, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="candles-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/candles-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/candles-customized-python.png" alt="Candles, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/candles-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/candles-customized-r.png" alt="Candles, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-candles = pl.DataFrame({
-    "day": ["d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10", "d11", "d12"],
-    "open": [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0],
-    "close": [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4],
-    "low": [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0],
-    "high": [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6],
-})
+
+candles = pl.DataFrame({'day': ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'], 'open': [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0], 'close': [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4], 'low': [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0], 'high': [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6]})
+
 print(candles)
+
 chart = pe.Candles(
     data=candles,
     x='day',
-    theme='ink',
-)
-
-import inspect
-print(inspect.signature(pe.Candles))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Sessions',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Candles - python](man/figures/readme-14/candles-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/candles-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -538,81 +351,57 @@ candles <- data.table(
   high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6)
 )
 print(candles)
-chart <- Candles(
+chart <- PlotEngine::Candles(
   data = candles,
   x = "day",
-  theme = "ink"
-)
-
-print(formals(Candles))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Sessions",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Sessions")
 )
 ```
+
+![Candles - r](man/figures/readme-14/candles-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/candles-minimal.R)
 
 </details>
 
 <a id="chord"></a>
-
+<a id="chord-constructor"></a>
+<a id="chord-customize"></a>
 ## Chord
 
-Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
-
-[Constructor & defaults](#chord-constructor) / [Inspect & customize](#chord-customize) / [R source](inst/examples/plotengine/atlas/chord.R) / [Python source](inst/examples/plotengine/atlas/chord.py)
-
-<a id="chord-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/chord-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/chord-minimal-python.png" alt="Chord, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/chord-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/chord-minimal-r.png" alt="Chord, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="chord-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/chord-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/chord-customized-python.png" alt="Chord, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/chord-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/chord-customized-r.png" alt="Chord, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
-links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
+nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+
+links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
 print(nodes)
+
 print(links)
+
 chart = pe.Chord(
-    data=nodes,
-    relationships=links,
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Chord))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
+    nodes,
+    links,
     title=pe.title(
         text='Route mass',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Chord - python](man/figures/readme-14/chord-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/chord-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -628,83 +417,54 @@ links <- data.table(
 )
 print(nodes)
 print(links)
-chart <- Chord(
-  data = nodes,
-  relationships = links,
-  theme = "nocturne"
-)
-
-print(formals(Chord))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Route mass",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+chart <- PlotEngine::Chord(
+  nodes,
+  links,
+  title = PlotEngine::title(text = "Route mass")
 )
 ```
+
+![Chord - r](man/figures/readme-14/chord-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/chord-minimal.R)
 
 </details>
 
 <a id="diagnostics"></a>
-
+<a id="diagnostics-constructor"></a>
+<a id="diagnostics-customize"></a>
 ## Diagnostics
 
-Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
-
-[Constructor & defaults](#diagnostics-constructor) / [Inspect & customize](#diagnostics-customize) / [R source](inst/examples/plotengine/atlas/diagnostics.R) / [Python source](inst/examples/plotengine/atlas/diagnostics.py)
-
-<a id="diagnostics-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/diagnostics-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-minimal-python.png" alt="Diagnostics, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/diagnostics-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-minimal-r.png" alt="Diagnostics, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="diagnostics-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/diagnostics-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-customized-python.png" alt="Diagnostics, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/diagnostics-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/diagnostics-customized-r.png" alt="Diagnostics, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-diag = pl.DataFrame({
-    "fitted": [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0],
-    "residual": [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6],
-})
+
+diag = pl.DataFrame({'fitted': [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0], 'residual': [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6]})
+
 print(diag)
+
 chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Diagnostics))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Residuals',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Diagnostics - python](man/figures/readme-14/diagnostics-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/diagnostics-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -714,82 +474,56 @@ diag <- data.table(
   residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6)
 )
 print(diag)
-chart <- Diagnostics(
+chart <- PlotEngine::Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  theme = "studio"
-)
-
-print(formals(Diagnostics))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Residuals",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Residuals")
 )
 ```
+
+![Diagnostics - r](man/figures/readme-14/diagnostics-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/diagnostics-minimal.R)
 
 </details>
 
 <a id="distribution"></a>
-
+<a id="distribution-constructor"></a>
+<a id="distribution-customize"></a>
 ## Distribution
 
-A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
-
-[Constructor & defaults](#distribution-constructor) / [Inspect & customize](#distribution-customize) / [R source](inst/examples/plotengine/atlas/distribution.R) / [Python source](inst/examples/plotengine/atlas/distribution.py)
-
-<a id="distribution-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/distribution-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-minimal-python.png" alt="Distribution, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/distribution-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-minimal-r.png" alt="Distribution, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="distribution-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/distribution-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-customized-python.png" alt="Distribution, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/distribution-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/distribution-customized-r.png" alt="Distribution, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-dens = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], "y": [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+
+dens = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], 'y': [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+
 print(dens)
+
 chart = pe.Distribution(
     data=dens,
     x='x',
     y='y',
     kind='density',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.Distribution))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Curve',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Distribution - python](man/figures/readme-14/distribution-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/distribution-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -799,96 +533,58 @@ dens <- data.table(
   y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04)
 )
 print(dens)
-chart <- Distribution(
+chart <- PlotEngine::Distribution(
   data = dens,
   x = "x",
   y = "y",
   kind = "density",
-  theme = "editorial"
-)
-
-print(formals(Distribution))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Curve",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Curve")
 )
 ```
+
+![Distribution - r](man/figures/readme-14/distribution-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/distribution-minimal.R)
 
 </details>
 
 <a id="forest"></a>
-
+<a id="forest-constructor"></a>
+<a id="forest-customize"></a>
 ## Forest
 
-Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
-
-[Constructor & defaults](#forest-constructor) / [Inspect & customize](#forest-customize) / [R source](inst/examples/plotengine/atlas/forest.R) / [Python source](inst/examples/plotengine/atlas/forest.py)
-
-<a id="forest-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/forest-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/forest-minimal-python.png" alt="Forest, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/forest-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/forest-minimal-r.png" alt="Forest, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="forest-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/forest-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/forest-customized-python.png" alt="Forest, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/forest-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/forest-customized-r.png" alt="Forest, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-forest = pl.DataFrame({
-    "label": ["Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022", "Ford 2023"],
-    "estimate": [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
-    "lower": [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
-    "upper": [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
-})
+
+forest = pl.DataFrame({'label': ['Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021', 'Ellis 2022', 'Ford 2023'], 'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5], 'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1], 'upper': [2.2, 1.5, 1.0, 0.5, 1.8, 1.1]})
+
 print(forest)
+
 chart = pe.Forest(
     data=forest,
     label='label',
     estimate='estimate',
     lower='lower',
     upper='upper',
-    theme='aurora',
-)
-
-import inspect
-print(inspect.signature(pe.Forest))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Supplied effects',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    axis=pe.axis(
-        axis='x',
-        index=0,
-        min=-1,
-        max=2.5,
-        scale=True,
     ),
 )
 ```
 
+![Forest - python](man/figures/readme-14/forest-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/forest-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -900,92 +596,57 @@ forest <- data.table(
   upper=c(2.2,1.5,1.0,0.5,1.8,1.1)
 )
 print(forest)
-chart <- Forest(
+chart <- PlotEngine::Forest(
   data = forest,
   label = "label",
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  theme = "aurora"
-)
-
-print(formals(Forest))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Supplied effects",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  axis = axis(
-    axis = 'x',
-    index = 0,
-    min = -1,
-    max = 2.5,
-    scale = TRUE
-  )
+  title = PlotEngine::title(text = "Supplied effects")
 )
 ```
+
+![Forest - r](man/figures/readme-14/forest-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/forest-minimal.R)
 
 </details>
 
 <a id="funnel"></a>
-
+<a id="funnel-constructor"></a>
+<a id="funnel-customize"></a>
 ## Funnel
 
-Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
-
-[Constructor & defaults](#funnel-constructor) / [Inspect & customize](#funnel-customize) / [R source](inst/examples/plotengine/atlas/funnel.R) / [Python source](inst/examples/plotengine/atlas/funnel.py)
-
-<a id="funnel-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/funnel-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-minimal-python.png" alt="Funnel, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/funnel-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-minimal-r.png" alt="Funnel, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="funnel-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/funnel-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-customized-python.png" alt="Funnel, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/funnel-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/funnel-customized-r.png" alt="Funnel, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-funnel_a = pl.DataFrame({"stage": ["Visit", "Inquire", "Propose", "Revise", "Commit"], "n": [120.0, 74.0, 41.0, 28.0, 16.0]})
+
+funnel_a = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [120.0, 74.0, 41.0, 28.0, 16.0]})
+
 print(funnel_a)
+
 chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    theme='copper',
-)
-
-import inspect
-print(inspect.signature(pe.Funnel))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Visits to commits',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
-    top=118,
-    bottom=28,
 )
 ```
 
+![Funnel - python](man/figures/readme-14/funnel-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/funnel-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -995,85 +656,57 @@ funnel_a <- data.table(
   n=c(120,74,41,28,16)
 )
 print(funnel_a)
-chart <- Funnel(
+chart <- PlotEngine::Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  theme = "copper"
-)
-
-print(formals(Funnel))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Visits to commits",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  top = 118,
-  bottom = 28
+  title = PlotEngine::title(text = "Visits to commits")
 )
 ```
+
+![Funnel - r](man/figures/readme-14/funnel-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/funnel-minimal.R)
 
 </details>
 
 <a id="gauge"></a>
-
+<a id="gauge-constructor"></a>
+<a id="gauge-customize"></a>
 ## Gauge
 
-One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
-
-[Constructor & defaults](#gauge-constructor) / [Inspect & customize](#gauge-customize) / [R source](inst/examples/plotengine/atlas/gauge.R) / [Python source](inst/examples/plotengine/atlas/gauge.py)
-
-<a id="gauge-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/gauge-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-minimal-python.png" alt="Gauge, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/gauge-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-minimal-r.png" alt="Gauge, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="gauge-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/gauge-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-customized-python.png" alt="Gauge, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/gauge-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/gauge-customized-r.png" alt="Gauge, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-gauge = pl.DataFrame({"name": ["Roaster"], "reading": [72.0]})
+
+gauge = pl.DataFrame({'name': ['Roaster'], 'reading': [72.0]})
+
 print(gauge)
+
 chart = pe.Gauge(
     data=gauge,
     value='reading',
     label='name',
     min=0,
     max=100,
-    theme='ink',
-)
-
-import inspect
-print(inspect.signature(pe.Gauge))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Roaster',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Gauge - python](man/figures/readme-14/gauge-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/gauge-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1083,88 +716,58 @@ gauge <- data.table(
   reading=72
 )
 print(gauge)
-chart <- Gauge(
+chart <- PlotEngine::Gauge(
   data = gauge,
   value = "reading",
   label = "name",
   min = 0,
   max = 100,
-  theme = "ink"
-)
-
-print(formals(Gauge))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Roaster",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Roaster")
 )
 ```
+
+![Gauge - r](man/figures/readme-14/gauge-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/gauge-minimal.R)
 
 </details>
 
 <a id="heatmap"></a>
-
+<a id="heatmap-constructor"></a>
+<a id="heatmap-customize"></a>
 ## Heatmap
 
-Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
-
-[Constructor & defaults](#heatmap-constructor) / [Inspect & customize](#heatmap-customize) / [R source](inst/examples/plotengine/atlas/heatmap.R) / [Python source](inst/examples/plotengine/atlas/heatmap.py)
-
-<a id="heatmap-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/heatmap-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-minimal-python.png" alt="Heatmap, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/heatmap-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-minimal-r.png" alt="Heatmap, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="heatmap-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/heatmap-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-customized-python.png" alt="Heatmap, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/heatmap-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/heatmap-customized-r.png" alt="Heatmap, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-heat = pl.DataFrame({
-    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    "y": ["Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Midday", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close", "Close", "Close"],
-    "value": [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0],
-})
+
+heat = pl.DataFrame({'x': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 'y': ['Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close'], 'value': [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0]})
+
 print(heat)
+
 chart = pe.Heatmap(
     data=heat,
     x='x',
     y='y',
     value='value',
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Heatmap))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Grid',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Heatmap - python](man/figures/readme-14/heatmap-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/heatmap-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1175,83 +778,57 @@ heat <- data.table(
   value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22)
 )
 print(heat)
-chart <- Heatmap(
+chart <- PlotEngine::Heatmap(
   data = heat,
   x = "x",
   y = "y",
   value = "value",
-  theme = "nocturne"
-)
-
-print(formals(Heatmap))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Grid",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Grid")
 )
 ```
+
+![Heatmap - r](man/figures/readme-14/heatmap-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/heatmap-minimal.R)
 
 </details>
 
 <a id="histogram"></a>
-
+<a id="histogram-constructor"></a>
+<a id="histogram-customize"></a>
 ## Histogram
 
-Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
-
-[Constructor & defaults](#histogram-constructor) / [Inspect & customize](#histogram-customize) / [R source](inst/examples/plotengine/atlas/histogram.R) / [Python source](inst/examples/plotengine/atlas/histogram.py)
-
-<a id="histogram-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/histogram-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-minimal-python.png" alt="Histogram, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/histogram-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-minimal-r.png" alt="Histogram, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="histogram-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/histogram-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-customized-python.png" alt="Histogram, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/histogram-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/histogram-customized-r.png" alt="Histogram, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-hist = pl.DataFrame({"lower": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], "upper": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], "count": [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+
+hist = pl.DataFrame({'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], 'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], 'count': [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+
 print(hist)
+
 chart = pe.Histogram(
     data=hist,
     lower='lower',
     upper='upper',
     count='count',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Histogram))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Counts',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Histogram - python](man/figures/readme-14/histogram-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/histogram-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1262,86 +839,56 @@ hist <- data.table(
   count=c(6,14,28,36,31,18,9,4)
 )
 print(hist)
-chart <- Histogram(
+chart <- PlotEngine::Histogram(
   data = hist,
   lower = "lower",
   upper = "upper",
   count = "count",
-  theme = "studio"
-)
-
-print(formals(Histogram))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Counts",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Counts")
 )
 ```
+
+![Histogram - r](man/figures/readme-14/histogram-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/histogram-minimal.R)
 
 </details>
 
 <a id="lines"></a>
-
+<a id="lines-constructor"></a>
+<a id="lines-customize"></a>
 ## Lines
 
-A line keeps every supplied point. A missing y stays missing.
-
-[Constructor & defaults](#lines-constructor) / [Inspect & customize](#lines-customize) / [R source](inst/examples/plotengine/atlas/lines.R) / [Python source](inst/examples/plotengine/atlas/lines.py)
-
-<a id="lines-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/lines-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/lines-minimal-python.png" alt="Lines, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/lines-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/lines-minimal-r.png" alt="Lines, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="lines-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/lines-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/lines-customized-python.png" alt="Lines, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/lines-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/lines-customized-r.png" alt="Lines, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-sales = pl.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "amount": [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0],
-    "plan": [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0],
-})
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
 print(sales)
+
 chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.Lines))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Counter takings',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Lines - python](man/figures/readme-14/lines-single-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/lines-single-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1352,82 +899,58 @@ sales <- data.table(
   plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
 )
 print(sales)
-chart <- Lines(
+chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  theme = "editorial"
-)
-
-print(formals(Lines))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Counter takings",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Counter takings")
 )
 ```
+
+![Lines - r](man/figures/readme-14/lines-single-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/lines-single-minimal.R)
 
 </details>
 
 <a id="network"></a>
-
+<a id="network-constructor"></a>
+<a id="network-customize"></a>
 ## Network
 
-Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
-
-[Constructor & defaults](#network-constructor) / [Inspect & customize](#network-customize) / [R source](inst/examples/plotengine/atlas/network.R) / [Python source](inst/examples/plotengine/atlas/network.py)
-
-<a id="network-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/network-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/network-minimal-python.png" alt="Network, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/network-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/network-minimal-r.png" alt="Network, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="network-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/network-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/network-customized-python.png" alt="Network, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/network-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/network-customized-r.png" alt="Network, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
-links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
+nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+
+links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
 print(nodes)
+
 print(links)
+
 chart = pe.Network(
-    data=nodes,
-    relationships=links,
-    theme='aurora',
-)
-
-import inspect
-print(inspect.signature(pe.Network))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
+    nodes,
+    links,
     title=pe.title(
         text='Cafe routes',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Network - python](man/figures/readme-14/network-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/network-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1443,86 +966,54 @@ links <- data.table(
 )
 print(nodes)
 print(links)
-chart <- Network(
-  data = nodes,
-  relationships = links,
-  theme = "aurora"
-)
-
-print(formals(Network))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Cafe routes",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+chart <- PlotEngine::Network(
+  nodes,
+  links,
+  title = PlotEngine::title(text = "Cafe routes")
 )
 ```
+
+![Network - r](man/figures/readme-14/network-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/network-minimal.R)
 
 </details>
 
 <a id="parallel"></a>
-
+<a id="parallel-constructor"></a>
+<a id="parallel-customize"></a>
 ## Parallel
 
-Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
-
-[Constructor & defaults](#parallel-constructor) / [Inspect & customize](#parallel-customize) / [R source](inst/examples/plotengine/atlas/parallel.R) / [Python source](inst/examples/plotengine/atlas/parallel.py)
-
-<a id="parallel-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/parallel-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-minimal-python.png" alt="Parallel, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/parallel-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-minimal-r.png" alt="Parallel, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="parallel-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/parallel-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-customized-python.png" alt="Parallel, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/parallel-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/parallel-customized-r.png" alt="Parallel, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-par = pl.DataFrame({
-    "id": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"],
-    "ticket": [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
-    "wait": [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
-    "remake": [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
-    "score": [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
-})
+
+par = pl.DataFrame({'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'], 'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0], 'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0], 'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0], 'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0]})
+
 print(par)
+
 chart = pe.Parallel(
     data=par,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    theme='copper',
-)
-
-import inspect
-print(inspect.signature(pe.Parallel))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Service measures',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Parallel - python](man/figures/readme-14/parallel-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/parallel-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1535,57 +1026,37 @@ par <- data.table(
   score=c(30,42,18,36,14,38,26,16)
 )
 print(par)
-chart <- Parallel(
+chart <- PlotEngine::Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  theme = "copper"
-)
-
-print(formals(Parallel))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Service measures",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Service measures")
 )
 ```
+
+![Parallel - r](man/figures/readme-14/parallel-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/parallel-minimal.R)
 
 </details>
 
 <a id="path3d"></a>
-
+<a id="path3d-constructor"></a>
+<a id="path3d-customize"></a>
 ## Path3D
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
-
-[Constructor & defaults](#path3d-constructor) / [Inspect & customize](#path3d-customize) / [R source](inst/examples/plotengine/atlas/path3d.R) / [Python source](inst/examples/plotengine/atlas/path3d.py)
-
-<a id="path3d-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/path3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-minimal-python.png" alt="Path3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/path3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-minimal-r.png" alt="Path3D, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="path3d-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/path3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-customized-python.png" alt="Path3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/path3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/path3d-customized-r.png" alt="Path3D, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-path_course = pl.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], "y": [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], "z": [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], "path": ["east", "east", "east", "east", "west", "west", "west"], "step": [3, 1, 2, 4, 2, 1, 3]})
+
+path_course = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], 'y': [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], 'z': [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], 'path': ['east', 'east', 'east', 'east', 'west', 'west', 'west'], 'step': [3, 1, 2, 4, 2, 1, 3]})
+
 print(path_course)
+
 chart = pe.Path3D(
     data=path_course,
     x='x',
@@ -1593,34 +1064,20 @@ chart = pe.Path3D(
     z='z',
     path='path',
     order='step',
-    theme='ink',
-)
-
-import inspect
-print(inspect.signature(pe.Path3D))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Paths',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
-            alpha=32,
-            beta=35,
-            distance=260,
-            autoRotate=False,
-        ),
     ),
 )
 ```
 
+![Path3D - python](man/figures/readme-14/path3d-advanced-python.png)
+
+[Executable source](inst/examples/plotengine/readme/path3d-advanced.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1633,92 +1090,58 @@ path_course <- data.table(
   step=c(3,1,2,4,2,1,3)
 )
 print(path_course)
-chart <- Path3D(
+chart <- PlotEngine::Path3D(
   data = path_course,
   x = "x",
   y = "y",
   z = "z",
   path = "path",
   order = "step",
-  theme = "ink"
-)
-
-print(formals(Path3D))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Paths",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  grid3D = grid3D(
-    viewControl = viewControl(
-      alpha = 32,
-      beta = 35,
-      distance = 260,
-      autoRotate = FALSE
-    )
-  )
+  title = PlotEngine::title(text = "Paths")
 )
 ```
+
+![Path3D - r](man/figures/readme-14/path3d-advanced-r.png)
+
+[Executable source](inst/examples/plotengine/readme/path3d-advanced.R)
 
 </details>
 
 <a id="pie"></a>
-
+<a id="pie-constructor"></a>
+<a id="pie-customize"></a>
 ## Pie
 
-Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
-
-[Constructor & defaults](#pie-constructor) / [Inspect & customize](#pie-customize) / [R source](inst/examples/plotengine/atlas/pie.R) / [Python source](inst/examples/plotengine/atlas/pie.py)
-
-<a id="pie-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/pie-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/pie-minimal-python.png" alt="Pie, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/pie-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/pie-minimal-r.png" alt="Pie, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="pie-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/pie-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/pie-customized-python.png" alt="Pie, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/pie-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/pie-customized-r.png" alt="Pie, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-pie = pl.DataFrame({"name": ["Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"], "n": [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+
+pie = pl.DataFrame({'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+
 print(pie)
+
 chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Pie))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Counter mix',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Pie - python](man/figures/readme-14/pie-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/pie-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1728,85 +1151,55 @@ pie <- data.table(
   n=c(86,54,41,63,22,14)
 )
 print(pie)
-chart <- Pie(
+chart <- PlotEngine::Pie(
   data = pie,
   label = "name",
   value = "n",
-  theme = "nocturne"
-)
-
-print(formals(Pie))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Counter mix",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Counter mix")
 )
 ```
+
+![Pie - r](man/figures/readme-14/pie-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/pie-minimal.R)
 
 </details>
 
 <a id="points"></a>
-
+<a id="points-constructor"></a>
+<a id="points-customize"></a>
 ## Points
 
-Points plot supplied coordinates. Color and size are columns, not computed scores.
-
-[Constructor & defaults](#points-constructor) / [Inspect & customize](#points-customize) / [R source](inst/examples/plotengine/atlas/points.R) / [Python source](inst/examples/plotengine/atlas/points.py)
-
-<a id="points-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/points-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/points-minimal-python.png" alt="Points, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/points-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/points-minimal-r.png" alt="Points, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="points-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/points-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/points-customized-python.png" alt="Points, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/points-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/points-customized-r.png" alt="Points, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-orders = pl.DataFrame({
-    "region": ["Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Market", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden"],
-    "amount": [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0],
-    "plan": [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0],
-})
+
+orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+
 print(orders)
+
 chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Points))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Tickets and plan',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Points - python](man/figures/readme-14/points-single-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/points-single-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1817,94 +1210,56 @@ orders <- data.table(
   plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
 )
 print(orders)
-chart <- Points(
+chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  theme = "studio"
-)
-
-print(formals(Points))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Tickets and plan",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Tickets and plan")
 )
 ```
+
+![Points - r](man/figures/readme-14/points-single-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/points-single-minimal.R)
 
 </details>
 
 <a id="points3d"></a>
-
+<a id="points3d-constructor"></a>
+<a id="points3d-customize"></a>
 ## Points3D
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
-
-[Constructor & defaults](#points3d-constructor) / [Inspect & customize](#points3d-customize) / [R source](inst/examples/plotengine/atlas/points3d.R) / [Python source](inst/examples/plotengine/atlas/points3d.py)
-
-<a id="points3d-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/points3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-minimal-python.png" alt="Points3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/points3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-minimal-r.png" alt="Points3D, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="points3d-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/points3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-customized-python.png" alt="Points3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/points3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/points3d-customized-r.png" alt="Points3D, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-surf = pl.DataFrame({
-    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
-    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
-    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
-})
+
+surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+
 print(surf)
+
 chart = pe.Points3D(
     data=surf,
     x='x',
     y='y',
     z='z',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.Points3D))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Points',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
-            alpha=32,
-            beta=35,
-            distance=260,
-            autoRotate=False,
-        ),
     ),
 )
 ```
 
+![Points3D - python](man/figures/readme-14/points3d-common-python.png)
+
+[Executable source](inst/examples/plotengine/readme/points3d-common.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -1915,91 +1270,57 @@ surf <- data.table(
   z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
 )
 print(surf)
-chart <- Points3D(
+chart <- PlotEngine::Points3D(
   data = surf,
   x = "x",
   y = "y",
   z = "z",
-  theme = "editorial"
-)
-
-print(formals(Points3D))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Points",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  grid3D = grid3D(
-    viewControl = viewControl(
-      alpha = 32,
-      beta = 35,
-      distance = 260,
-      autoRotate = FALSE
-    )
-  )
+  title = PlotEngine::title(text = "Points")
 )
 ```
+
+![Points3D - r](man/figures/readme-14/points3d-common-r.png)
+
+[Executable source](inst/examples/plotengine/readme/points3d-common.R)
 
 </details>
 
 <a id="radar"></a>
-
+<a id="radar-constructor"></a>
+<a id="radar-customize"></a>
 ## Radar
 
-One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
-
-[Constructor & defaults](#radar-constructor) / [Inspect & customize](#radar-customize) / [R source](inst/examples/plotengine/atlas/radar.R) / [Python source](inst/examples/plotengine/atlas/radar.py)
-
-<a id="radar-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/radar-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/radar-minimal-python.png" alt="Radar, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/radar-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/radar-minimal-r.png" alt="Radar, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="radar-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/radar-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/radar-customized-python.png" alt="Radar, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/radar-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/radar-customized-r.png" alt="Radar, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-radar = pl.DataFrame({"profile": ["Harbor", "Market"], "clarity": [8.0, 6.0], "coverage": [7.0, 9.0], "stability": [6.0, 7.0], "speed": [9.0, 5.0]})
+
+radar = pl.DataFrame({'profile': ['Harbor', 'Market'], 'clarity': [8.0, 6.0], 'coverage': [7.0, 9.0], 'stability': [6.0, 7.0], 'speed': [9.0, 5.0]})
+
 print(radar)
+
 chart = pe.Radar(
     data=radar,
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    theme='aurora',
-)
-
-import inspect
-print(inspect.signature(pe.Radar))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Profiles',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Radar - python](man/figures/readme-14/radar-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/radar-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2012,83 +1333,57 @@ radar <- data.table(
   speed=c(9,5)
 )
 print(radar)
-chart <- Radar(
+chart <- PlotEngine::Radar(
   data = radar,
   variables = c("clarity", "coverage", "stability", "speed"),
-  bounds = list(clarity = c(0, 10), coverage = c(0, 10), stability = c(0, 10), speed = c(0, 10)),
+  bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  theme = "aurora"
-)
-
-print(formals(Radar))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Profiles",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Profiles")
 )
 ```
+
+![Radar - r](man/figures/readme-14/radar-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/radar-minimal.R)
 
 </details>
 
 <a id="sankey"></a>
-
+<a id="sankey-constructor"></a>
+<a id="sankey-customize"></a>
 ## Sankey
 
-Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
-
-[Constructor & defaults](#sankey-constructor) / [Inspect & customize](#sankey-customize) / [R source](inst/examples/plotengine/atlas/sankey.R) / [Python source](inst/examples/plotengine/atlas/sankey.py)
-
-<a id="sankey-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/sankey-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-minimal-python.png" alt="Sankey, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/sankey-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-minimal-r.png" alt="Sankey, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="sankey-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/sankey-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-customized-python.png" alt="Sankey, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/sankey-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/sankey-customized-r.png" alt="Sankey, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
+links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
 print(links)
+
 chart = pe.Sankey(
     data=links,
     source='source',
     target='target',
     value='value',
-    theme='copper',
-)
-
-import inspect
-print(inspect.signature(pe.Sankey))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Crate flow',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Sankey - python](man/figures/readme-14/sankey-advanced-python.png)
+
+[Executable source](inst/examples/plotengine/readme/sankey-advanced.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2099,84 +1394,60 @@ links <- data.table(
   value=c(12,8,6,3,7,5,9)
 )
 print(links)
-chart <- Sankey(
+chart <- PlotEngine::Sankey(
   data = links,
   source = "source",
   target = "target",
   value = "value",
-  theme = "copper"
-)
-
-print(formals(Sankey))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Crate flow",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Crate flow")
 )
 ```
+
+![Sankey - r](man/figures/readme-14/sankey-advanced-r.png)
+
+[Executable source](inst/examples/plotengine/readme/sankey-advanced.R)
 
 </details>
 
 <a id="scene"></a>
-
+<a id="scene-constructor"></a>
+<a id="scene-customize"></a>
 ## Scene
 
-A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
-
-[Constructor & defaults](#scene-constructor) / [Inspect & customize](#scene-customize) / [R source](inst/examples/plotengine/atlas/scene.R) / [Python source](inst/examples/plotengine/atlas/scene.py)
-
-<a id="scene-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/scene-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/scene-minimal-python.png" alt="Scene, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/scene-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/scene-minimal-r.png" alt="Scene, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="scene-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/scene-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/scene-customized-python.png" alt="Scene, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/scene-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/scene-customized-r.png" alt="Scene, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-nodes = pl.DataFrame({"id": ["dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"], "label": ["Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"]})
-links = pl.DataFrame({"source": ["dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"], "target": ["storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"], "value": [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
+nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+
+links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+
 print(nodes)
+
 print(links)
+
 chart = pe.Scene(
-    data=nodes,
-    relationships=links,
+    nodes,
+    links,
     layout='layered',
-    theme='ink',
-)
-
-import inspect
-print(inspect.signature(pe.Scene))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Scene',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Scene - python](man/figures/readme-14/scene-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/scene-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2192,88 +1463,55 @@ links <- data.table(
 )
 print(nodes)
 print(links)
-chart <- Scene(
-  data = nodes,
-  relationships = links,
+chart <- PlotEngine::Scene(
+  nodes,
+  links,
   layout = "layered",
-  theme = "ink"
-)
-
-print(formals(Scene))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Scene",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Scene")
 )
 ```
+
+![Scene - r](man/figures/readme-14/scene-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/scene-minimal.R)
 
 </details>
 
 <a id="sunburst"></a>
-
+<a id="sunburst-constructor"></a>
+<a id="sunburst-customize"></a>
 ## Sunburst
 
-id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
-
-[Constructor & defaults](#sunburst-constructor) / [Inspect & customize](#sunburst-customize) / [R source](inst/examples/plotengine/atlas/sunburst.R) / [Python source](inst/examples/plotengine/atlas/sunburst.py)
-
-<a id="sunburst-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/sunburst-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-minimal-python.png" alt="Sunburst, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/sunburst-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-minimal-r.png" alt="Sunburst, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="sunburst-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/sunburst-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-customized-python.png" alt="Sunburst, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/sunburst-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/sunburst-customized-r.png" alt="Sunburst, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-tree = pl.DataFrame({
-    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
-    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
-    "value": [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
-    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
-})
+
+tree = pl.DataFrame({'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'], 'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0], 'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch']})
+
 print(tree)
+
 chart = pe.Sunburst(
     data=tree,
     roots=['root'],
     label='label',
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Sunburst))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Rings',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
-    center=['50%', '60%'],
-    radius=['12%', '64%'],
 )
 ```
 
+![Sunburst - python](man/figures/readme-14/sunburst-common-python.png)
+
+[Executable source](inst/examples/plotengine/readme/sunburst-common.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2285,96 +1523,56 @@ tree <- data.table(
   label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch")
 )
 print(tree)
-chart <- Sunburst(
+chart <- PlotEngine::Sunburst(
   data = tree,
   roots = c("root"),
   label = "label",
-  theme = "nocturne"
-)
-
-print(formals(Sunburst))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Rings",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  center = c('50%', '60%'),
-  radius = c('12%', '64%')
+  title = PlotEngine::title(text = "Rings")
 )
 ```
+
+![Sunburst - r](man/figures/readme-14/sunburst-common-r.png)
+
+[Executable source](inst/examples/plotengine/readme/sunburst-common.R)
 
 </details>
 
 <a id="surface3d"></a>
-
+<a id="surface3d-constructor"></a>
+<a id="surface3d-customize"></a>
 ## Surface3D
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
-
-[Constructor & defaults](#surface3d-constructor) / [Inspect & customize](#surface3d-customize) / [R source](inst/examples/plotengine/atlas/surface3d.R) / [Python source](inst/examples/plotengine/atlas/surface3d.py)
-
-<a id="surface3d-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/surface3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-minimal-python.png" alt="Surface3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/surface3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-minimal-r.png" alt="Surface3D, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="surface3d-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/surface3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-customized-python.png" alt="Surface3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/surface3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/surface3d-customized-r.png" alt="Surface3D, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-surf = pl.DataFrame({
-    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
-    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
-    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
-})
+
+surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+
 print(surf)
+
 chart = pe.Surface3D(
     data=surf,
     x='x',
     y='y',
     z='z',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Surface3D))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Brew temperature',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
-            alpha=32,
-            beta=35,
-            distance=260,
-            autoRotate=False,
-        ),
     ),
 )
 ```
 
+![Surface3D - python](man/figures/readme-14/surface-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/surface-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2385,92 +1583,54 @@ surf <- data.table(
   z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
 )
 print(surf)
-chart <- Surface3D(
+chart <- PlotEngine::Surface3D(
   data = surf,
   x = "x",
   y = "y",
   z = "z",
-  theme = "studio"
-)
-
-print(formals(Surface3D))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Brew temperature",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  grid3D = grid3D(
-    viewControl = viewControl(
-      alpha = 32,
-      beta = 35,
-      distance = 260,
-      autoRotate = FALSE
-    )
-  )
+  title = PlotEngine::title(text = "Brew temperature")
 )
 ```
+
+![Surface3D - r](man/figures/readme-14/surface-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/surface-minimal.R)
 
 </details>
 
 <a id="surfaceviews"></a>
-
+<a id="surfaceviews-constructor"></a>
+<a id="surfaceviews-customize"></a>
 ## SurfaceViews
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
-
-[Constructor & defaults](#surfaceviews-constructor) / [Inspect & customize](#surfaceviews-customize) / [R source](inst/examples/plotengine/atlas/surfaceviews.R) / [Python source](inst/examples/plotengine/atlas/surfaceviews.py)
-
-<a id="surfaceviews-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/surfaceviews-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-python.png" alt="SurfaceViews, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/surfaceviews-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-minimal-r.png" alt="SurfaceViews, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="surfaceviews-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/surfaceviews-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-customized-python.png" alt="SurfaceViews, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/surfaceviews-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/surfaceviews-customized-r.png" alt="SurfaceViews, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-surf = pl.DataFrame({
-    "x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
-    "y": [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0],
-    "z": [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0],
-})
+
+surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+
 print(surf)
+
 chart = pe.SurfaceViews(
     data=surf,
     x='x',
     y='y',
     z='z',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.SurfaceViews))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
-    title=pe.title(fontSize=24),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![SurfaceViews - python](man/figures/readme-14/surface-views-python.png)
+
+[Executable source](inst/examples/plotengine/readme/surface-views.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2481,80 +1641,56 @@ surf <- data.table(
   z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
 )
 print(surf)
-chart <- SurfaceViews(
+chart <- PlotEngine::SurfaceViews(
   data = surf,
   x = "x",
   y = "y",
-  z = "z",
-  theme = "editorial"
-)
-
-print(formals(SurfaceViews))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(fontSize = 24),
-  tooltip = tooltip(confine = TRUE)
+  z = "z"
 )
 ```
+
+![SurfaceViews - r](man/figures/readme-14/surface-views-r.png)
+
+[Executable source](inst/examples/plotengine/readme/surface-views.R)
 
 </details>
 
 <a id="ternary"></a>
-
+<a id="ternary-constructor"></a>
+<a id="ternary-customize"></a>
 ## Ternary
 
-a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
-
-[Constructor & defaults](#ternary-constructor) / [Inspect & customize](#ternary-customize) / [R source](inst/examples/plotengine/atlas/ternary.R) / [Python source](inst/examples/plotengine/atlas/ternary.py)
-
-<a id="ternary-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/ternary-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-minimal-python.png" alt="Ternary, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/ternary-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-minimal-r.png" alt="Ternary, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="ternary-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/ternary-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-customized-python.png" alt="Ternary, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/ternary-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/ternary-customized-r.png" alt="Ternary, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-tern = pl.DataFrame({"a": [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], "b": [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], "c": [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], "name": ["Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino"]})
+
+tern = pl.DataFrame({'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], 'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], 'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], 'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino']})
+
 print(tern)
+
 chart = pe.Ternary(
     data=tern,
     a='a',
     b='b',
     c='c',
-    theme='aurora',
-)
-
-import inspect
-print(inspect.signature(pe.Ternary))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Cup compositions',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Ternary - python](man/figures/readme-14/ternary-python.png)
+
+[Executable source](inst/examples/plotengine/readme/ternary.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2566,84 +1702,60 @@ tern <- data.table(
   name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino")
 )
 print(tern)
-chart <- Ternary(
+chart <- PlotEngine::Ternary(
   data = tern,
   a = "a",
   b = "b",
   c = "c",
-  theme = "aurora"
-)
-
-print(formals(Ternary))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Cup compositions",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Cup compositions")
 )
 ```
+
+![Ternary - r](man/figures/readme-14/ternary-r.png)
+
+[Executable source](inst/examples/plotengine/readme/ternary.R)
 
 </details>
 
 <a id="transitions"></a>
-
+<a id="transitions-constructor"></a>
+<a id="transitions-customize"></a>
 ## Transitions
 
-The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
-
-[Constructor & defaults](#transitions-constructor) / [Inspect & customize](#transitions-customize) / [R source](inst/examples/plotengine/atlas/transitions.R) / [Python source](inst/examples/plotengine/atlas/transitions.py)
-
-<a id="transitions-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/transitions-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-minimal-python.png" alt="Transitions, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/transitions-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-minimal-r.png" alt="Transitions, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="transitions-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/transitions-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-customized-python.png" alt="Transitions, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/transitions-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/transitions-customized-r.png" alt="Transitions, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-states = pl.DataFrame({"id": ["a", "b", "c", "d"], "label": ["Arrive", "Queue", "Serve", "Leave"]})
-trans = pl.DataFrame({"source": ["a", "b", "c", "b", "c"], "target": ["b", "c", "d", "b", "b"], "value": [8.0, 6.0, 5.0, 2.0, 1.0]})
+
+states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+
+trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+
 print(states)
+
 print(trans)
+
 chart = pe.Transitions(
-    data=states,
-    transitions=trans,
+    states,
+    trans,
     value='value',
-    theme='copper',
-)
-
-import inspect
-print(inspect.signature(pe.Transitions))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='States',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Transitions - python](man/figures/readme-14/transitions-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/transitions-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2659,90 +1771,59 @@ trans_r <- data.table(
 )
 print(states)
 print(trans_r)
-chart <- Transitions(
-  data = states,
-  transitions = trans_r,
-  source = "from",
-  target = "to",
+chart <- PlotEngine::Transitions(
+  states,
+  trans_r,
+  source="from",
+  target="to",
   value = "value",
-  theme = "copper"
-)
-
-print(formals(Transitions))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "States",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "States")
 )
 ```
+
+![Transitions - r](man/figures/readme-14/transitions-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/transitions-minimal.R)
 
 </details>
 
 <a id="tree"></a>
-
+<a id="tree-constructor"></a>
+<a id="tree-customize"></a>
 ## Tree
 
-id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
-
-[Constructor & defaults](#tree-constructor) / [Inspect & customize](#tree-customize) / [R source](inst/examples/plotengine/atlas/tree.R) / [Python source](inst/examples/plotengine/atlas/tree.py)
-
-<a id="tree-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/tree-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/tree-minimal-python.png" alt="Tree, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/tree-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/tree-minimal-r.png" alt="Tree, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="tree-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/tree-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/tree-customized-python.png" alt="Tree, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/tree-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/tree-customized-r.png" alt="Tree, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-org = pl.DataFrame({
-    "id": ["owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
-    "parent": [None, "owner", "owner", "drinks", "drinks", "food", "food"],
-    "label": ["Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station", "Pastry bench", "Lunch line"],
-    "value": [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
-})
+
+org = pl.DataFrame({'id': ['owner', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'], 'label': ['Owner', 'Drinks lead', 'Food lead', 'Espresso bar', 'Tea station', 'Pastry bench', 'Lunch line'], 'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0]})
+
 print(org)
+
 chart = pe.Tree(
     data=org,
     id='id',
     parent='parent',
     label='label',
     value='value',
-    theme='ink',
-)
-
-import inspect
-print(inspect.signature(pe.Tree))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Cafe roles',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Tree - python](man/figures/readme-14/tree-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/tree-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2754,88 +1835,57 @@ org <- data.table(
   value=c(1,1,1,4,2,3,5)
 )
 print(org)
-chart <- Tree(
+chart <- PlotEngine::Tree(
   data = org,
   id = "id",
   parent = "parent",
   label = "label",
   value = "value",
-  theme = "ink"
-)
-
-print(formals(Tree))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Cafe roles",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Cafe roles")
 )
 ```
+
+![Tree - r](man/figures/readme-14/tree-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/tree-minimal.R)
 
 </details>
 
 <a id="treemap"></a>
-
+<a id="treemap-constructor"></a>
+<a id="treemap-customize"></a>
 ## Treemap
 
-id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
-
-[Constructor & defaults](#treemap-constructor) / [Inspect & customize](#treemap-customize) / [R source](inst/examples/plotengine/atlas/treemap.R) / [Python source](inst/examples/plotengine/atlas/treemap.py)
-
-<a id="treemap-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/treemap-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-minimal-python.png" alt="Treemap, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/treemap-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-minimal-r.png" alt="Treemap, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="treemap-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/treemap-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-customized-python.png" alt="Treemap, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/treemap-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/treemap-customized-r.png" alt="Treemap, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-tree = pl.DataFrame({
-    "id": ["root", "drinks", "food", "espresso", "tea", "pastry", "lunch"],
-    "parent": [None, "root", "root", "drinks", "drinks", "food", "food"],
-    "value": [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
-    "label": ["Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch"],
-})
+
+tree = pl.DataFrame({'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'], 'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0], 'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch']})
+
 print(tree)
+
 chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    theme='nocturne',
-)
-
-import inspect
-print(inspect.signature(pe.Treemap))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Shelf area',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Treemap - python](man/figures/readme-14/treemap-minimal-python.png)
+
+[Executable source](inst/examples/plotengine/readme/treemap-minimal.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2847,83 +1897,57 @@ tree <- data.table(
   label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch")
 )
 print(tree)
-chart <- Treemap(
+chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  theme = "nocturne"
-)
-
-print(formals(Treemap))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Shelf area",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Shelf area")
 )
 ```
+
+![Treemap - r](man/figures/readme-14/treemap-minimal-r.png)
+
+[Executable source](inst/examples/plotengine/readme/treemap-minimal.R)
 
 </details>
 
 <a id="vectors"></a>
-
+<a id="vectors-constructor"></a>
+<a id="vectors-customize"></a>
 ## Vectors
 
-Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
-
-[Constructor & defaults](#vectors-constructor) / [Inspect & customize](#vectors-customize) / [R source](inst/examples/plotengine/atlas/vectors.R) / [Python source](inst/examples/plotengine/atlas/vectors.py)
-
-<a id="vectors-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/vectors-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-minimal-python.png" alt="Vectors, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-minimal-r.png" alt="Vectors, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="vectors-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/vectors-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-customized-python.png" alt="Vectors, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors-customized-r.png" alt="Vectors, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-plane = pl.DataFrame({"x": [0.0, 0.0, 1.0, 1.0], "y": [0.0, 1.0, 0.0, 1.0], "xend": [1.4, 0.8, 2.2, 1.6], "yend": [0.6, 2.0, 0.4, 1.8]})
+
+plane = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'xend': [1.4, 0.8, 2.2, 1.6], 'yend': [0.6, 2.0, 0.4, 1.8]})
+
 print(plane)
+
 chart = pe.Vectors(
     data=plane,
     x='x',
     y='y',
     xend='xend',
     yend='yend',
-    theme='studio',
-)
-
-import inspect
-print(inspect.signature(pe.Vectors))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Vectors',
-        fontSize=24,
     ),
-    tooltip=pe.tooltip(confine=True),
 )
 ```
 
+![Vectors - python](man/figures/readme-14/vectors-planar-python.png)
+
+[Executable source](inst/examples/plotengine/readme/vectors-planar.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -2935,59 +1959,39 @@ plane <- data.table(
   yend=c(0.6,2,0.4,1.8)
 )
 print(plane)
-chart <- Vectors(
+chart <- PlotEngine::Vectors(
   data = plane,
   x = "x",
   y = "y",
   xend = "xend",
   yend = "yend",
-  theme = "studio"
-)
-
-print(formals(Vectors))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Vectors",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE)
+  title = PlotEngine::title(text = "Vectors")
 )
 ```
+
+![Vectors - r](man/figures/readme-14/vectors-planar-r.png)
+
+[Executable source](inst/examples/plotengine/readme/vectors-planar.R)
 
 </details>
 
 <a id="vectors3d"></a>
-
+<a id="vectors3d-constructor"></a>
+<a id="vectors3d-customize"></a>
 ## Vectors3D
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
-
-[Constructor & defaults](#vectors3d-constructor) / [Inspect & customize](#vectors3d-customize) / [R source](inst/examples/plotengine/atlas/vectors3d.R) / [Python source](inst/examples/plotengine/atlas/vectors3d.py)
-
-<a id="vectors3d-constructor"></a>
-
-### Minimal constructor
-
-| <a href="man/figures/plotengine-atlas/vectors3d-minimal-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-minimal-python.png" alt="Vectors3D, installed Python defaults" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors3d-minimal-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-minimal-r.png" alt="Vectors3D, installed R defaults" width="320"></a> |
-| :---: | :---: |
-
-<a id="vectors3d-customize"></a>
-
-### Typed configuration and retained customization
-
-| <a href="man/figures/plotengine-atlas/vectors3d-customized-python.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-customized-python.png" alt="Vectors3D, installed Python customization" width="320"></a> | <a href="man/figures/plotengine-atlas/vectors3d-customized-r.png"><img src="man/figures/plotengine-atlas/thumbs/vectors3d-customized-r.png" alt="Vectors3D, installed R customization" width="320"></a> |
-| :---: | :---: |
-
-<details><summary>Python: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>Python / Polars</summary>
 
 ```python
 import polars as pl
+
 import plotengine as pe
-vecs = pl.DataFrame({"x": [0.0, 0.0, 0.0], "y": [0.0, 0.0, 0.0], "z": [0.0, 0.0, 0.0], "xend": [2.0, 1.0, 1.2], "yend": [1.0, 2.0, 0.4], "zend": [0.4, 0.2, 1.5]})
+
+vecs = pl.DataFrame({'x': [0.0, 0.0, 0.0], 'y': [0.0, 0.0, 0.0], 'z': [0.0, 0.0, 0.0], 'xend': [2.0, 1.0, 1.2], 'yend': [1.0, 2.0, 0.4], 'zend': [0.4, 0.2, 1.5]})
+
 print(vecs)
+
 chart = pe.Vectors3D(
     data=vecs,
     x='x',
@@ -2996,34 +2000,20 @@ chart = pe.Vectors3D(
     xend='xend',
     yend='yend',
     zend='zend',
-    theme='editorial',
-)
-
-import inspect
-print(inspect.signature(pe.Vectors3D))
-print(pe.PlotOption(chart))
-
-customized = pe.Update(
-    chart,
     title=pe.title(
         text='Vectors',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
-            alpha=32,
-            beta=35,
-            distance=260,
-            autoRotate=False,
-        ),
     ),
 )
 ```
 
+![Vectors3D - python](man/figures/readme-14/vectors3d-python.png)
+
+[Executable source](inst/examples/plotengine/readme/vectors3d.py)
+
 </details>
 
-<details><summary>R: complete data, creation, configuration inspection and typed Update</summary>
+<details>
+<summary>R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -3037,7 +2027,7 @@ vecs <- data.table(
   zend=c(0.4,0.2,1.5)
 )
 print(vecs)
-chart <- Vectors3D(
+chart <- PlotEngine::Vectors3D(
   data = vecs,
   x = "x",
   y = "y",
@@ -3045,28 +2035,12 @@ chart <- Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  theme = "editorial"
-)
-
-print(formals(Vectors3D))
-print(PlotOption(chart))
-
-customized <- Update(
-  chart,
-  title = title(
-    text = "Vectors",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
-  grid3D = grid3D(
-    viewControl = viewControl(
-      alpha = 32,
-      beta = 35,
-      distance = 260,
-      autoRotate = FALSE
-    )
-  )
+  title = PlotEngine::title(text = "Vectors")
 )
 ```
+
+![Vectors3D - r](man/figures/readme-14/vectors3d-r.png)
+
+[Executable source](inst/examples/plotengine/readme/vectors3d.R)
 
 </details>

@@ -15,3 +15,9 @@ inst/htmlwidgets/lib/vi-live/vi-live.js -text
 inst/examples/plotengine/atlas/** text eol=lf
 inst/examples/plotengine/atlas/**/*.R -text -eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 inst/examples/plotengine/atlas/**/*.py -text -eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Comprehensive README programs are bound to their exact executed bytes.
+inst/examples/plotengine/readme/** -text
+inst/examples/plotengine/readme/*.R whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+inst/examples/plotengine/readme/*.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+inst/examples/plotengine/readme/*.json text eol=lf

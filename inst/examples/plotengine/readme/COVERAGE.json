@@ -2520,8 +2520,8 @@
       "shape": "analytical",
       "original_source_sha256": "6fc3dad3b20003d0b79d311e06dfeab2b8493506054bf90df480f3f695de74e5",
       "source": "inst/examples/plotengine/readme/evolution-minimal.py",
-      "source_sha256": "0be13a8e4b4499b8be08882c183179819566e0b33a6910bfcec536887a97ec0a",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "02ca6fad14d94be9a015bffa5e2a765e6c28e21f0ebff68886742ed1dd392677",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "evolution-minimal",
@@ -2531,8 +2531,8 @@
       "shape": "analytical",
       "original_source_sha256": "cdd8cc2000b20b1ed89273ac2aaf49e28869e280a506a55fe709abd2ef7dd199",
       "source": "inst/examples/plotengine/readme/evolution-minimal.R",
-      "source_sha256": "12c030592bc6fa2a249f615ecee7d5651c1e5652d756649b75ad35a55e673ea3",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "6279d4f0676f369d9c1bb4827c9d903cf7f0489d12ac752d11f4c8b13ba70328",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "evolution-common",
@@ -2542,8 +2542,8 @@
       "shape": "analytical",
       "original_source_sha256": "445ecd20b056172c2dc986bfe7ae8dc9e6e29099bc7ccf6640f0ea99c3b74c1f",
       "source": "inst/examples/plotengine/readme/evolution-common.py",
-      "source_sha256": "ec0f2f2c409df073391d397de8e9ae93e5f538cb10ef51116e16c62df6521231",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "feb6265ac6f28bb5aa4583882ef3a2ba33743b5103ba192c9b96ff073f2b7e4c",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "evolution-common",
@@ -2553,8 +2553,8 @@
       "shape": "analytical",
       "original_source_sha256": "77572b947094fc09ca3eda0fbf29a67435b876fd3136a0ba3df1466f21f45319",
       "source": "inst/examples/plotengine/readme/evolution-common.R",
-      "source_sha256": "e3053cb7a60ba0fa4ccc97b648f2afd0ce1181bb308c46bd9b37c9a34d23332f",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "013caca1ae98c2ad1d64e9ea8db9b76b59e92ae5bc2aa23421c7ad491b7e61ad",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "evolution-advanced",
@@ -2564,8 +2564,8 @@
       "shape": "analytical",
       "original_source_sha256": "3f3b29b8474f7940b28dd919fcfa738c5993fa890135ebe274bfdcd36a9d2580",
       "source": "inst/examples/plotengine/readme/evolution-advanced.py",
-      "source_sha256": "e6d88368b908cf4fa1271bba9cd65f54f6793504342c4918371a2eac4ae3990d",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "8318214eeaa0ccb3c7e8c9b4ca31a258fbcd8d1ab3aa582d7d209ba20f432e47",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "evolution-advanced",
@@ -2575,8 +2575,8 @@
       "shape": "analytical",
       "original_source_sha256": "9754582417812ed5fbd98a6d283de49b627e1bda1e9a26a5b33aa68755f5eb15",
       "source": "inst/examples/plotengine/readme/evolution-advanced.R",
-      "source_sha256": "74a0bb32e6514149256c191dfacc9e92ce1fa646124fec6bc7200b7db1e6cdc1",
-      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry."
+      "source_sha256": "209ecc9356efd8efc60b69d7cd789222e91e53c04d5f1dd9a8ba32cd86a33383",
+      "disposition": "Single-view World replaces retired Evolution; R has no emphasize shortcut. Playback still walks the supplied registry. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "world-minimal",
@@ -2630,8 +2630,8 @@
       "shape": "analytical",
       "original_source_sha256": "123543c055af99df09df1d818f8330ff7947df1af2725855e0006aff652f84a1",
       "source": "inst/examples/plotengine/readme/world-advanced.py",
-      "source_sha256": "3bbda8b09ca85c614c3172181a01f1402df6687ab9439c5264ea1755bafe1830",
-      "disposition": "Migrated to the current typed API; supplied fixture and teaching intent retained."
+      "source_sha256": "d0ca6a1792ef0d551926dcda3e41462b6f6947806a998b2b92c50f0aed7627c3",
+      "disposition": "Migrated to the current typed API; supplied fixture and teaching intent retained. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "world-advanced",
@@ -2641,8 +2641,8 @@
       "shape": "analytical",
       "original_source_sha256": "3392ba10c598ca62a05f1fb2fce26d53fec3483acf095ffe620526cd7c5aef9c",
       "source": "inst/examples/plotengine/readme/world-advanced.R",
-      "source_sha256": "8086d7c850e6ea747456b38f3e8e0e9f901cf7dc226671a6d3ac2dada74cfd4d",
-      "disposition": "Migrated to the current typed API; supplied fixture and teaching intent retained."
+      "source_sha256": "8841cbd89a93e2009daa2cc35800428bc956ea6258074440c21aecb0e184c520",
+      "disposition": "Migrated to the current typed API; supplied fixture and teaching intent retained. Single-view World explicitly uses columns=1 to fill its panel."
     },
     {
       "original_id": "display-minimal",

@@ -18,7 +18,7 @@ notes under `inst/` are historical records.
 | `python/src/plotengine/assets/` | Packaged Python runtime assets and source-bound manifest |
 | `inst/config/`, `inst/schema/`, `inst/catalog/` | Configuration resources, schema and versioned capability catalog |
 | `inst/designs/` | Theme/design resources |
-| [Executable examples](inst/examples/), [Python examples](python/examples/) | Supplied-data demonstrations; README examples have an execution [manifest](inst/examples/plotengine/MANIFEST.json) |
+| [Executable examples](inst/examples/), [Python examples](python/examples/) | Supplied-data demonstrations; README examples have an execution [manifest](inst/examples/plotengine/readme/MANIFEST.json) |
 | [Layout guide](docs/MILESTONE-3-LAYOUTS.md), [live layout guide](docs/MILESTONE-3-LIVE-LAYOUTS.md) | Source-specific layout references and reproducible examples; current README takes precedence |
 | `man/figures/` | Referenced gallery and documentation images |
 | `tools/`, `python/tools/` | Development, resource-generation and qualification tools |
