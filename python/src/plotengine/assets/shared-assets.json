@@ -41,8 +41,8 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "f64b0d4bcc461a38d4a59628f207b7219d41c2c4db6fe0cdbf725978d8043289",
-      "source_sha256": "f64b0d4bcc461a38d4a59628f207b7219d41c2c4db6fe0cdbf725978d8043289",
+      "sha256": "110149c32dde923ce5d00958a02ecfc868a71edd8217cc6341cdcd3756ca6fff",
+      "source_sha256": "110149c32dde923ce5d00958a02ecfc868a71edd8217cc6341cdcd3756ca6fff",
       "source_normalization": "none"
     },
     "capabilities.json": {

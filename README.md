@@ -14203,7 +14203,7 @@ Both hosts provide the 33 family constructors, typed native components, immutabl
 
 - R and Python use matching Params constructor names. R examples qualify package calls with `PlotEngine::`; ordinary host utilities remain `base::`/`data.table::`.
 - Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
-- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts.
+- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts. For editable R charts, use a `.rds` path; other R suffixes select browser HTML.
 - Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
 - Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
 - Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.
@@ -14345,7 +14345,8 @@ All nested configuration constructors are documented in the [Params vocabulary a
 - Planar Vectors preserves supplied endpoints. Python uses independent native axis scales; author matching domains and grid proportions when equal-unit distances or geometric angles are required. It is not a general equal-aspect controller.
 - Native responsive camera-distance rules may reapply zoom at a breakpoint. Camera pose is not archived; 3D supplied-key linking is not currently implemented. Multi-grid native layouts remain caller-owned.
 - Native array clearing and field retirement must follow the typed public contract. A native finish is not proof of every compositor frame; queued updates may coalesce paints.
-- The original 200-update witness reached final native completion in 7.8913s on the 13.0 Windows host. This is a source-specific sample, not a general frame-rate guarantee.
+- The current 200 full-replacement R/Shiny witness reached genuine final native completion in 9.2172s (8.6406s server loop, with Rprof enabled), preserving the chart instance and final values. The earlier 13.0 sample was 7.8913s; the five-second target remains unmet. These are source-specific Windows samples, not a general frame-rate or causal regression estimate.
+- At 390px, a long 3D heading can intersect the existing Reset view control. Camera drag/reset and supplied scene values remain functional; general 3D header/control collision avoidance is not qualified.
 - Documentation execution does not replace independent product qualification. Runtime and scientific contracts are unchanged by this migration. [Engineering evidence and remaining bounds](validation/final-closure-13/README.md).
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)

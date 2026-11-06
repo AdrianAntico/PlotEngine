@@ -896,6 +896,16 @@ var viDefinition={
       } else {
         el._viSpatialFrame = null;
       }
+      // Native orbit damping otherwise reapplies the last drag after Reset.
+      // Retire only input momentum; retain authored auto-rotation and geometry.
+      var resetModel = chart.getModel().getComponent("grid3D", 0);
+      var resetControl = resetModel && chart.getViewOfComponentModel(resetModel)._control;
+      if (resetControl) {
+        if (resetControl.stopAllAnimation) resetControl.stopAllAnimation();
+        if (resetControl._rotateVelocity) resetControl._rotateVelocity.set(0, 0);
+        if (resetControl._panVelocity) resetControl._panVelocity.set(0, 0);
+        resetControl._zoomSpeed = 0;
+      }
       chart.setOption({grid3D: patch});
       syncSpatialCamera(view);
       plateKey = "";
