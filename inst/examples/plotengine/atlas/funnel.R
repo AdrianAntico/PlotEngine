@@ -17,11 +17,8 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  title = title(
-    text = "Visits to commits",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
+  TitleParams = TitleParams(text = "Visits to commits", TextStyleParams = TextStyleParams(fontSize = 24)),
+  TooltipParams = TooltipParams(confine = TRUE),
   top = 118,
   bottom = 28
 )

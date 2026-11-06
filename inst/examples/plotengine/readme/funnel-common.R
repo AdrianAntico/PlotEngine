@@ -9,5 +9,5 @@ chart <- PlotEngine::Funnel(
   data = funnel_a[order(-n)],
   label = "stage",
   value = "n",
-  title = PlotEngine::title(text = "Visits to commits")
+  TitleParams = PlotEngine::TitleParams(text = "Visits to commits")
 )

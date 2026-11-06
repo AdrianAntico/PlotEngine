@@ -11,7 +11,7 @@ chart <- PlotEngine::Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = PlotEngine::title(text = "Curve"),
+  TitleParams = PlotEngine::TitleParams(text = "Curve"),
   group = "series",
   display = "grid"
 )

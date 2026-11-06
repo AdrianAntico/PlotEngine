@@ -10,7 +10,5 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )

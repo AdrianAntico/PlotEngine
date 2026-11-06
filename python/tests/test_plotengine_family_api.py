@@ -19,11 +19,11 @@ def test_family(family,data,roles,native,tmp_path):
     frame=pl.DataFrame(data)
     fn=getattr(pe,family)
     assert all(v.kind not in (v.VAR_KEYWORD,v.VAR_POSITIONAL) for v in inspect.signature(fn).parameters.values())
-    chart=fn(frame,**roles,title=pe.title(text=family,fontSize=21))
+    chart=fn(frame,**roles,TitleParams=pe.TitleParams(text=family,TextStyleParams=pe.TextStyleParams(fontSize=21)))
     option=pe.PlotOption(chart)
     assert any(x['type']==native for x in option['series'])
     assert option['title']['text']=='%s'%family
-    changed=pe.Update(chart,title=pe.title(text=family+' changed'))
+    changed=pe.Update(chart,TitleParams=pe.TitleParams(text=family+' changed'))
     assert pe.PlotOption(changed)['series']==option['series']
     path=tmp_path/(family+'.json')
     pe.Save(changed,path)
@@ -85,7 +85,7 @@ def test_inapplicable_common_configuration_refuses_but_mixed_shared_style_works(
     line=pe.Lines(d,x='x',y='y');points=pe.Points(d,x='x',y='y')
     with pytest.raises(ValueError,match='not applicable'):pe.Update(line,roam=True)
     board=pe.Display([line,points])
-    edited=pe.Update(board,lineStyle=pe.lineStyle(width=8))
+    edited=pe.Update(board,LineStyleParams=pe.LineStyleParams(width=8))
     assert edited.charts[0]._option['series'][0]['lineStyle']['width']==8
     assert edited.charts[1]._option['series']==points._option['series']
     with pytest.raises(ValueError,match='not applicable'):pe.Update(board,roam=True)
@@ -119,10 +119,10 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
     assert group['children'][0]['shape']['width']==330
     assert compact['grid']['bottom']>group['children'][0]['shape']['height']
     assert fallback['graphic']['elements'][0]['bottom']=='auto'
-    changed=pe.Update(c,title=pe.title(text='Supplied bounds'))
+    changed=pe.Update(c,TitleParams=pe.TitleParams(text='Supplied bounds'))
     assert pe.PlotOption(changed)['grid']['right']>=width+40
     assert pe.PlotOption(changed)['series']==option['series']
-    explicit=pe.Update(c,grid=pe.grid(right=72))
+    explicit=pe.Update(c,GridParams=pe.GridParams(right=72))
     assert pe.PlotOption(explicit)['grid']['right']==72
     assert next(m['option']['grid']['right'] for m in pe.PlotOption(explicit)['media'] if not m.get('query'))==72
     path=tmp_path/(theme+'.json');pe.Save(changed,path)
@@ -135,8 +135,8 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
 def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_path):
     d=pl.DataFrame({'term':['A','B'],'estimate':[1.,2.],'lower':[.5,1.5],'upper':[1.5,2.5]})
     c=pe.Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
-    units=[pe.media(query=pe.query(maxWidth=600),option=pe.option(grid=pe.grid(right=18))),pe.media(option=pe.option(grid=pe.grid(right=500)))]
-    edited=pe.Update(c,media=units)
+    units=[pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=600),OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=18))),pe.MediaParams(OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=500)))]
+    edited=pe.Update(c,MediaParams=units)
     assert pe.PlotOption(edited)['media']==[u.native() for u in units]
     assert pe.PlotOption(edited)['series']==pe.PlotOption(c)['series']
     path=tmp_path/'media.json';pe.Save(edited,path)

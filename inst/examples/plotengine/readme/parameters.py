@@ -10,13 +10,13 @@ import inspect
 
 print(inspect.signature(pe.Lines))
 
-print(inspect.signature(pe.title))
+print(inspect.signature(pe.TitleParams))
 
 chart = pe.Lines(
     sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )

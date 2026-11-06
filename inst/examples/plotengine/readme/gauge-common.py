@@ -12,7 +12,7 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stations',
     ),
 )

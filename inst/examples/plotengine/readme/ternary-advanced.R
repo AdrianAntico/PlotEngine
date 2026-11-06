@@ -13,6 +13,6 @@ chart <- PlotEngine::Ternary(
   b = "b",
   c = "c",
   labels = c("Roast", "Water", "Milk"),
-  title = PlotEngine::title(text = "Compositions"),
+  TitleParams = PlotEngine::TitleParams(text = "Compositions"),
   theme = "editorial"
 )

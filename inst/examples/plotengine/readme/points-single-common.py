@@ -12,15 +12,15 @@ chart = pe.Points(
     y='plan',
     group='region',
     symbolSize=16,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Ticket',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )

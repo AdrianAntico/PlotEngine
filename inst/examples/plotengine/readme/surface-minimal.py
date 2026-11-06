@@ -11,7 +11,5 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
-        text='Brew temperature',
-    ),
+    title='Brew temperature',
 )

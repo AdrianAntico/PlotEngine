@@ -16,5 +16,5 @@ chart <- PlotEngine::Network(
   links,
   value = "value",
   layout = "circular",
-  title = PlotEngine::title(text = "Links")
+  TitleParams = PlotEngine::TitleParams(text = "Links")
 )

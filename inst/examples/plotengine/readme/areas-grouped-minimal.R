@@ -11,5 +11,5 @@ chart <- PlotEngine::Areas(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )

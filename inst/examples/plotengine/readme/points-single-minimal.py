@@ -10,7 +10,5 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title=pe.title(
-        text='Tickets and plan',
-    ),
+    title='Tickets and plan',
 )

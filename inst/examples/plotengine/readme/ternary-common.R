@@ -13,5 +13,5 @@ chart <- PlotEngine::Ternary(
   b = "b",
   c = "c",
   id = "name",
-  title = PlotEngine::title(text = "Compositions")
+  TitleParams = PlotEngine::TitleParams(text = "Compositions")
 )

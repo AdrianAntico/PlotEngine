@@ -12,7 +12,7 @@ chart <- PlotEngine::Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = PlotEngine::title(text = "Counts"),
+  TitleParams = PlotEngine::TitleParams(text = "Counts"),
   group = "site",
   display = "grid"
 )

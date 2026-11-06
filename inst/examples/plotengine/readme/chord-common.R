@@ -15,5 +15,5 @@ print(chord_edges)
 chart <- PlotEngine::Chord(
   chord_nodes,
   setnames(copy(chord_edges), "edge", "id"),
-  title = PlotEngine::title(text = "Exchanges")
+  TitleParams = PlotEngine::TitleParams(text = "Exchanges")
 )

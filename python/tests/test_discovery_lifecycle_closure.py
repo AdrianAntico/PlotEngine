@@ -33,7 +33,7 @@ def test_current_agent_guidance_uses_only_real_public_operations(tmp_path):
     assert route['signature']==str(inspect.signature(pe.Forest))
     d=pl.DataFrame({'term':['A'],'estimate':[1.0000000000000002],'lower':[-0.],'upper':[2.]})
     chart=getattr(pe,route['callable'])(d,label='term',estimate='estimate',lower='lower',upper='upper')
-    changed=pe.Update(chart,title=pe.title(text='Supplied bounds'))
+    changed=pe.Update(chart,TitleParams=pe.TitleParams(text='Supplied bounds'))
     pe.Save(changed,tmp_path/'discovered.json')
     assert pe.PlotOption(pe.Open(tmp_path/'discovered.json'))==pe.PlotOption(changed)
     for card in cards:

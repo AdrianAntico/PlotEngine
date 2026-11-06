@@ -18,7 +18,7 @@ chart <- Lines(
       y = "Volume",
       axis = 1L,
       id = "volume",
-      itemStyle = itemStyle(opacity = 0.65)
+      ItemStyleParams = ItemStyleParams(opacity = 0.65)
     )
   )
 )

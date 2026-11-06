@@ -13,9 +13,9 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    lineStyle=pe.lineStyle(width=3),
-    series=pe.series(target="Forecast",
-        lineStyle=pe.lineStyle(
+    LineStyleParams=pe.LineStyleParams(width=3),
+    SeriesParams=pe.SeriesParams(target="Forecast",
+        LineStyleParams=pe.LineStyleParams(
             width=5,
             type="dashed",
         ),

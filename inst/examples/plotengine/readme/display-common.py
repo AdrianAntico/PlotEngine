@@ -12,7 +12,7 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Takings',
             ),
         ),
@@ -20,7 +20,7 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='plan',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Plan',
             ),
         )

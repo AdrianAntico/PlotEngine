@@ -12,6 +12,6 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   interval = 1000,
-  views = list(PlotEngine::Points(data = evo, x = "x", y = "y", title = PlotEngine::title(text = "Counter positions"))),
+  views = list(PlotEngine::Points(data = evo, x = "x", y = "y", title = "Counter positions")),
   columns = 1
 )

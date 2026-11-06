@@ -11,5 +11,5 @@ chart <- PlotEngine::Sunburst(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Rings")
+  TitleParams = PlotEngine::TitleParams(text = "Rings")
 )

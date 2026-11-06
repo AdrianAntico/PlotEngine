@@ -12,6 +12,6 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   symbolSize = 16,
-  title = PlotEngine::title(text = "Tickets and plan"),
-  axis = list(PlotEngine::axis(axis = "x", name = "Ticket"), PlotEngine::axis(axis = "y", name = "Plan"))
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
 )

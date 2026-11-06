@@ -12,5 +12,5 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Tickets and plan")
+  title = "Tickets and plan"
 )

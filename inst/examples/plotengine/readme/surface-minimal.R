@@ -11,5 +11,5 @@ chart <- PlotEngine::Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Brew temperature")
+  title = "Brew temperature"
 )

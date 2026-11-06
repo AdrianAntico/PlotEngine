@@ -18,7 +18,7 @@ chart = pe.World(
             data=panel,
             x='region',
             y='amount',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Takings',
             ),
         )

@@ -15,7 +15,7 @@ chart = pe.Network(
     links,
     value='value',
     layout='circular',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Links',
     ),
 )

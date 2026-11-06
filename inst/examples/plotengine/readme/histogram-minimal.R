@@ -11,5 +11,5 @@ chart <- PlotEngine::Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = PlotEngine::title(text = "Counts")
+  title = "Counts"
 )

@@ -13,5 +13,5 @@ chart <- PlotEngine::World(
   base,
   time = "month",
   keys = "region",
-  views = list(PlotEngine::Lines(data = base, x = "region", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = base, x = "region", y = "plan", title = PlotEngine::title(text = "Plan")))
+  views = list(PlotEngine::Lines(data = base, x = "region", y = "amount", title = "Takings"), PlotEngine::Bars(data = base, x = "region", y = "plan", title = "Plan"))
 )

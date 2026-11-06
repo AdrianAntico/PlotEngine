@@ -10,7 +10,7 @@ chart = pe.Sunburst(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Rings',
     ),
 )

@@ -17,17 +17,13 @@ chart = pe.World(
             data=base,
             x='region',
             y='amount',
-            title=pe.title(
-                text='Takings',
-            ),
+            title='Takings',
         ),
         pe.Bars(
             data=base,
             x='region',
             y='plan',
-            title=pe.title(
-                text='Plan',
-            ),
+            title='Plan',
         )
     ],
 )

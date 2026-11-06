@@ -16,9 +16,6 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Counts',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
+    TitleParams=pe.TitleParams(text='Counts', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
 )

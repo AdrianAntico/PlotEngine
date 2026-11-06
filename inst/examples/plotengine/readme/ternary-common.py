@@ -12,7 +12,7 @@ chart = pe.Ternary(
     b='b',
     c='c',
     id='name',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Compositions',
     ),
 )

@@ -11,5 +11,5 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )

@@ -12,7 +12,5 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title=pe.title(
-        text='Supplied effects',
-    ),
+    title='Supplied effects',
 )

@@ -9,7 +9,7 @@ test_that('replacement Scene exposes the existing nested group and note engines'
  expect_equal(vapply(series[['vi-scene-groups']]$data,`[[`,'','viKey'),c('group:root','group:child'))
  expect_equal(series[['vi-scene-nodes']]$data[[1L]]$viGroup,'group:child')
  for(i in seq_len(2L))for(j in seq_len(4L))expect_identical(writeBin(series[['vi-scene-nodes']]$data[[i]]$value[[j]],raw(),size=8),writeBin(nodes[[c('x','y','width','height')[[j]]]][[i]],raw(),size=8))
- changed<-Update(c,title=title(text='Scene updated'))
+ changed<-Update(c,TitleParams=TitleParams(text='Scene updated'))
  expect_equal(PlotOption(changed)$series,o$series)
  f<-tempfile(fileext='.rds');Save(changed,f);expect_equal(PlotOption(Open(f)),PlotOption(changed))
  expect_error(Scene(nodes,edges,groups=data.frame(id='root',parent='missing')),'parent')

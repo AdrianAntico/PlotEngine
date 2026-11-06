@@ -11,7 +11,7 @@ chart = pe.Points3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Points',
     ),
 )

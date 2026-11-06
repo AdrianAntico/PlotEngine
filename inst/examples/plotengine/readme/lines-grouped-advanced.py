@@ -12,10 +12,10 @@ chart = pe.Lines(
     y='amount',
     group='region',
     theme='editorial',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
-    lineStyle=pe.lineStyle(
+    LineStyleParams=pe.LineStyleParams(
         width=4,
     ),
     smooth=True,

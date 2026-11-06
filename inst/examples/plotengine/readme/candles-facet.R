@@ -12,7 +12,7 @@ print(candles_book)
 chart <- PlotEngine::Candles(
   data = candles_book,
   x = "day",
-  title = PlotEngine::title(text = "Sessions"),
+  TitleParams = PlotEngine::TitleParams(text = "Sessions"),
   group = "book",
   display = "grid"
 )

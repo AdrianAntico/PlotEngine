@@ -19,7 +19,7 @@ class Configuration:
         object.__setattr__(self,'_name',name)
         object.__setattr__(self,'_values',MappingProxyType(_configuration(name,values)))
     def __setattr__(self,name,value):raise TypeError('PlotEngine configuration values are immutable')
-    def __repr__(self):return self._name+'('+', '.join(k+'='+repr(v) for k,v in self._values.items())+')'
+    def __repr__(self):return (self._name[0].upper()+self._name[1:]+'Params')+'('+', '.join(k+'='+repr(v) for k,v in self._values.items())+')'
     def native(self):
         rec=PUBLIC[self._name];out={}
         for k,v in self._values.items():
@@ -92,7 +92,7 @@ def _resolve_target(config,targets,at):
         # A selective nested object with no authored fields is omission.
         if isinstance(value,Configuration) and not value._values:continue
         values[key]=value
-    return type(config)(**values)
+    resolved=Configuration();resolved._initialize(config._name,values);return resolved
 
 
 NativeValue: TypeAlias = Union[str,float,bool,None,date,datetime,Configuration,'JS',Sequence['NativeValue'],Mapping[str,'NativeValue']]
@@ -259,3 +259,6 @@ def _configuration(name,values):
                 if key=='opacity' and actual=='number' and not 0<=value<=1:raise ValueError(name+'.opacity must be in [0,1]')
         out[key]=_freeze(value)
     return out
+
+# Ordinary public values deliberately exclude configuration and executable JS.
+OrdinaryValue: TypeAlias = Union[None,bool,int,float,str,date,datetime,Sequence["OrdinaryValue"],Mapping[str,"OrdinaryValue"]]

@@ -7,6 +7,6 @@ hist <- data.table(
 )
 print(hist)
 chart <- PlotEngine::Update(
-  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", title = PlotEngine::title(text = "Counts")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Bin"), PlotEngine::axis(axis = "y", name = "Count"))
+  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", TitleParams = PlotEngine::TitleParams(text = "Counts")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Bin"), PlotEngine::AxisParams(axis = "y", name = "Count"))
 )

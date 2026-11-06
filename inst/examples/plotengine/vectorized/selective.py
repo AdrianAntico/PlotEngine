@@ -17,9 +17,9 @@ chart = pe.Lines(
 )
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target=["Revenue", "Costs", "Profit"],
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width={"Costs": 2},
             type={"Revenue": "solid", "Profit": "dashed"},
         ),

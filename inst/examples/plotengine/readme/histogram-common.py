@@ -12,16 +12,16 @@ chart = pe.Update(
         lower='lower',
         upper='upper',
         count='count',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Counts',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Bin',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Count',
         )

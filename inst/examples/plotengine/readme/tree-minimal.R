@@ -13,5 +13,5 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles")
+  title = "Cafe roles"
 )

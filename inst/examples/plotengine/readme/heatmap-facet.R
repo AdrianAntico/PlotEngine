@@ -12,7 +12,7 @@ chart <- PlotEngine::Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = PlotEngine::title(text = "Grid"),
+  TitleParams = PlotEngine::TitleParams(text = "Grid"),
   group = "block",
   display = "grid"
 )

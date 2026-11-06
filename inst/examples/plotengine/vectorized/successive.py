@@ -17,27 +17,27 @@ chart = pe.Lines(
 )
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target="Revenue",
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=4,
         ),
     ),
 )
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target="Costs",
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=2,
         ),
     ),
 )
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target="Costs",
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             type="dashed",
         ),
     ),

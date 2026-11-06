@@ -12,5 +12,5 @@ chart <- PlotEngine::Areas(
   y = "amount",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )

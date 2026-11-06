@@ -1,0 +1,70 @@
+test_that("Params match typed constructors and template dimensions", {
+ d<-data.table::data.table(x=c("A","B"),y=c(1.0000000000000002,-0.0),caption=c("First","Second"))
+ g<-Bars(data=d,x="x",y="y",title="Revenue",TitleParams=TitleParams(TextStyleParams=TextStyleParams(fontSize=24)),DataZoomParams=list(DataZoomParams(type="inside"),DataZoomParams(type="slider")),LabelParams=LabelParams(formatter="{@y}"))
+ expect_equal(PlotOption(g)$title$text,"Revenue")
+ expect_error(Update(g,LabelParams=LabelParams(formatter="{@caption}")),"unencoded dimension")
+ expect_error(Bars(data=d,x="x",y="y",LabelParams=LabelParams(formatter="{@[2]}")),"unencoded dimension")
+ expect_error(TitleParams(TextStyleParams=LineStyleParams(width=2)),"matching")
+ expect_error(TooltipParams(formatter="{b}",formatterJS=JS("function(p){return p.name;}")),"mutually exclusive")
+ expect_false("title"%in%getNamespaceExports("PlotEngine"))
+ expect_true(all(c("TitleParams","SeriesParams","AxisParams")%in%getNamespaceExports("PlotEngine")))
+})
+
+test_that("relationship label roles retain their supplied defaults", {
+ nodes<-data.table::data.table(id=c("a","b"),label=c("First","Second"))
+ links<-data.table::data.table(source="a",target="b",value=2)
+ g<-Network(data=nodes,relationships=links)
+ expect_equal(PlotOption(g)$series[[1L]]$type,"graph")
+ expect_identical(formals(Network)$label,"label")
+ expect_identical(formals(Network)$LabelParams,formals(Network)$TitleParams)
+})
+
+test_that("normalized omission differs from explicit axis clearing", {
+ expect_length(PlotEngine:::.pe_native(AxisParams()),0L)
+ expect_error(AxisParams(axis=NULL),"axis selector")
+})
+
+test_that("explicit title metrics and legend placement outrank generated media", {
+ d<-data.table::data.table(x=1:4,a=c(-0,1.0000000000000002,3,6),b=c(.2,.3,.5,.7))
+ g<-Lines(data=d,x="x",y=c("a","b"),y_axis=c(0L,1L),TitleParams=TitleParams(TextStyleParams=TextStyleParams(fontSize=24)),LegendParams=LegendParams(top=NULL,bottom=8))
+ o<-PlotOption(g)
+ expect_equal(o$title$textStyle$fontSize,24)
+ expect_equal(o$legend$bottom,8)
+ for(branch in o$media) {
+  if(!is.null(branch$option$title$textStyle$fontSize))expect_equal(branch$option$title$textStyle$fontSize,24)
+  if(!is.null(branch$option$legend$bottom))expect_equal(branch$option$legend$bottom,8)
+ }
+ f<-tempfile(fileext=".rds");Save(g,f);expect_equal(PlotOption(Open(f)),o,tolerance=0)
+ custom<-Update(g,MediaParams=MediaParams(QueryParams=QueryParams(maxWidth=420),OptionParams=OptionParams(TitleParams=TitleParams(TextStyleParams=TextStyleParams(fontSize=18)),LegendParams=LegendParams(bottom=42))))
+ authored<-PlotOption(custom)$media[[1L]]$option
+ expect_equal(authored$title$textStyle$fontSize,18)
+ expect_equal(authored$legend$bottom,42)
+})
+
+test_that("retained title edits cannot be undone by a generated fallback", {
+ d<-data.table::data.table(x=1:3,y=c(1,2,3))
+ original<-Lines(data=d,x="x",y="y",title="Original")
+ changed<-Update(original,title="Changed")
+ o<-PlotOption(changed)
+ expect_equal(o$title$text,"Changed")
+ for(branch in o$media)expect_null(branch$option$title$text)
+ expect_equal(PlotOption(original)$title$text,"Original")
+})
+
+test_that("axis routing excludes ordinary native boolean flags", {
+ expect_error(AxisParams(axis="legacyMinMaxDontInverse"),"axis selector")
+ d<-data.table::data.table(x=1:2,y=3:4)
+ g<-Lines(data=d,x="x",y="y",legacyMinMaxDontInverseAxis=TRUE)
+ expect_true(PlotOption(g)$legacyMinMaxDontInverseAxis)
+})
+
+test_that("root and Gauge title contexts keep their native semantics", {
+ d<-data.table::data.table(x=1:2,y=3:4)
+ expect_error(Lines(data=d,x="x",y="y",TitleParams=TitleParams(fontSize=24)),"not applicable")
+ expect_equal(PlotEngine:::.pe_native(TitleParams(fontSize=24)),list(fontSize=24))
+ g<-Gauge(data=data.table::data.table(name="Supplied",value=50),label="name",value="value",min=0,max=100)
+ item<-PlotOption(g)$series[[1L]]
+ target<-if(!is.null(item$id))item$id else item$name
+ changed<-Update(g,SeriesParams=SeriesParams(target=target,TitleParams=TitleParams(fontSize=24)))
+ expect_equal(PlotOption(changed)$series[[1L]]$title$fontSize,24)
+})

@@ -7,14 +7,14 @@ sales <- data.table(
 )
 print(sales)
 chart <- NativeChart(
-  series=list(series(type="line", data=sales[["amount"]])),
-  axis=list(
-    axis(axis="x", type="category", data=sales[["month"]]),
-    axis(axis="y", type="value")
+  SeriesParams=list(SeriesParams(type="line", data=sales[["amount"]])),
+  AxisParams=list(
+    AxisParams(axis="x", type="category", data=sales[["month"]]),
+    AxisParams(axis="y", type="value")
   ),
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )
 chart <- Update(
   chart,
-  axis=axis(axis="y", name="Takings")
+  AxisParams=AxisParams(axis="y", name="Takings")
 )

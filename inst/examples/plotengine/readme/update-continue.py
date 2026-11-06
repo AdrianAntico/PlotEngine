@@ -17,7 +17,7 @@ revised = sales.with_columns(pl.col('amount') + 1)
 chart = pe.Update(
     chart,
     data=revised,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
 )

@@ -23,5 +23,5 @@ chart <- PlotEngine::Boxes(
   q3 = "q3",
   upper = "upper",
   outliers = outliers,
-  title = PlotEngine::title(text = "Summaries")
+  TitleParams = PlotEngine::TitleParams(text = "Summaries")
 )

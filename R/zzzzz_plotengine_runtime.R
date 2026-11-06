@@ -93,6 +93,14 @@
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  option<-.pe_typed_merge(before,patch,replace_merge)
+ if(inherits(chart,'vi_visualization')) {
+  callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
+  dimensions<-.vi_chart_payload_columns(chart,option,rows=callbacks,callbacks=callbacks)
+  if(length(dimensions)) {
+   metadata<-option;metadata$dataset<-list(dimensions=as.list(dimensions))
+   .pe_validate_label_dimensions(metadata,list(series=option$series))
+  }
+ }
  if(!constructing) {
   a<-.vi_config_components(before$series);b<-.vi_config_components(option$series)
   if(length(a)!=length(b)||any(vapply(seq_along(a),function(i)!identical(a[[i]]$id,b[[i]]$id),logical(1))))stop('UPDATE_IDENTITY: a presentation update cannot replace an existing native component id',call.=FALSE)
@@ -147,8 +155,10 @@
  # over a later explicit title measure or grid constraint.
  title_node<-patch$title
  title_layout<-is.list(title_node)&&any(c('top','bottom','left','right','width','height','overflow','padding','itemGap')%in%names(title_node))
- style_layout<-is.list(title_node$textStyle)&&any(c('width','height','overflow')%in%names(title_node$textStyle))
- if((title_layout||style_layout||'grid'%in%names(patch))&&!is.null(chart$specification$design_recipe))return(.vi_design_refresh(chart))
+ style_layout<-is.list(title_node$textStyle)&&any(c('width','height','overflow','fontSize','fontFamily','fontWeight','lineHeight')%in%names(title_node$textStyle))
+ legend_layout<-is.list(patch$legend)&&any(c('top','bottom','left','right','orient')%in%names(patch$legend))
+ if((title_layout||style_layout||legend_layout||'grid'%in%names(patch))&&!is.null(chart$specification$design_recipe))return(.vi_design_refresh(chart))
+ option<-.vi_root_header_media(option,chart$specification$design_base_native)
  if(multiple||changed_shape||length(replace_merge)).vi_resolution_store(chart) else .vi_resolution_store(chart,option=option)
 }
 .pe_layer <- function(family,values) {
@@ -170,6 +180,38 @@
  spec<-.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys[[key]]
  !is.null(spec)&&(is.null(value)||!length(spec$accepted_shapes)||.pe_shape_matches(value,spec$accepted_shapes,missing=key%in%c('data','coord')))
 }
+.pe_validate_label_dimensions <- function(option,patch) {
+ datasets<-.vi_config_components(option$dataset);ss<-.vi_config_components(option$series)
+ changes<-.vi_config_components(patch$series)
+ for(i in seq_len(min(length(ss),length(changes)))) {
+  original<-ss[[i]];index<-if(is.null(original$datasetIndex))1L else as.integer(original$datasetIndex)+1L
+  ds<-if(index>0L&&index<=length(datasets))datasets[[index]]else NULL
+  if(!is.null(original$datasetId)) {
+   hit<-which(vapply(datasets,function(d)identical(d$id,original$datasetId),logical(1)))
+   ds<-if(length(hit)==1L)datasets[[hit]]else NULL
+  }
+  dims<-original$dimensions;if(is.null(dims))dims<-ds$dimensions
+  if(!length(dims))next
+  dims<-vapply(dims,function(d)if(is.list(d))as.character(d$name)else as.character(d),character(1))
+  visit<-function(value) {
+   if(!is.list(value))return(invisible(NULL))
+   for(key in names(value)) {
+    item<-value[[key]]
+    if(identical(key,'formatter')&&is.character(item)&&length(item)==1L) {
+     refs<-regmatches(item,gregexpr('\\{@([^}]+)\\}',item,perl=TRUE))[[1L]]
+     for(token in refs) {
+      ref<-substr(token,3L,nchar(token)-1L)
+      positional<-grepl('^\\[[0-9]+\\]$',ref)&&as.integer(substr(ref,2L,nchar(ref)-1L))<length(dims)
+      if(!ref%in%dims&&!positional)stop(paste('Label formatter references an unencoded dimension:',ref),call.=FALSE)
+     }
+    }else if(key%in%c('label','endLabel','emphasis','blur','select'))visit(item)
+   }
+  }
+  visit(changes[[i]])
+ }
+ invisible(NULL)
+}
+
 .pe_patch <- function(option,values,components) {
  root<-common<-list();axes<-targeted<-list();ss<-.vi_config_components(option$series)
  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
@@ -261,6 +303,16 @@
   if(!is.null(original[[i]]$id))root[[key]][[i]]$id<-original[[i]]$id
   root[[key]][[i]]<-.vi_object_merge(root[[key]][[i]],.pe_native(config))
  }
+ # A local subtitle composes with retained scientific/source context. The
+ # existing mapping guard still refuses hiding, clearing or moving that context.
+ if(is.list(root$title)&&!is.null(root$title$subtext)&&is.character(root$title$subtext)&&length(root$title$subtext)==1L) {
+  prior<-.vi_config_components(option$title)
+  if(length(prior)==1L) {
+   required<-prior[[1L]]$subtext
+   if(is.character(required)&&length(required)==1L&&nzchar(required)&&!grepl(required,root$title$subtext,fixed=TRUE))root$title$subtext<-paste(root$title$subtext,required,sep="\n")
+  }
+ }
+ .pe_validate_label_dimensions(option,root)
  root
 }
 .pe_construction_key <- function(family,values) {
@@ -327,7 +379,7 @@
    child<-values;child$data<-subset;child$group<-NULL;child$display<-NULL
    fields<-if(inherits(values$title,'pe_configuration'))unclass(values$title) else list()
    base<-fields$text;fields$text<-if(is.character(base)&&length(base)==1L&&nzchar(base))paste(base,label,sep=' ? ') else label
-   child$title<-do.call(title,fields)
+   child$title<-.pe_configuration('title',fields)
    .pe_construct(family,child)
   }
   return(do.call(builder,args))
@@ -506,6 +558,7 @@ Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=list
 Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi_panel(chart,row=row,col=col,rowspan=rowspan,colspan=colspan,height=height)
 
 .pe_construct_family <- function(family,values) {
+ presentation<-values$`_params_presentation`;values$`_params_presentation`<-NULL
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
  data<-values$data
  if(inherits(data,c('vi_visualization','htmlwidget')))stop('Construct from supplied observations; use Update for retained charts',call.=FALSE)
@@ -571,6 +624,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  if(family%in%c('Points3D','Path3D','Vectors3D'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
  remaining<-values[setdiff(names(values),c(roles,'data'))]
+ if(length(presentation))remaining[names(presentation)]<-presentation
  # Scene consumes layout as supplied display placement, not a custom-series property.
  if(family=='Scene')remaining$layout<-NULL
  if(inherits(chart,c('vi_board','vi_tabs','vi_sections'))) {

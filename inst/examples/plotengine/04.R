@@ -13,20 +13,17 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  title = title(
-    text = "Supplied observations",
-    fontSize = 22
-  ),
-  lineStyle = lineStyle(
+  TitleParams = TitleParams(text = "Supplied observations", TextStyleParams = TextStyleParams(fontSize = 22)),
+  LineStyleParams = LineStyleParams(
     width = 3,
     type = "solid",
     shadowBlur = 6
   ),
-  legend = legend(
+  LegendParams = LegendParams(
     orient = "horizontal",
     itemGap = 28
   ),
-  tooltip = tooltip(
+  TooltipParams = TooltipParams(
     trigger = "axis",
     confine = TRUE
   )

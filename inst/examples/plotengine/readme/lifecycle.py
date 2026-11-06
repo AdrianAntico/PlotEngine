@@ -19,27 +19,27 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             start=0,
             end=60,
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             start=0,
             end=60,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -59,7 +59,7 @@ chart = pe.Open(
 
 chart = pe.Update(
     chart,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='After reopen',
     ),
 )

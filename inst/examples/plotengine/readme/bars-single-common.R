@@ -10,7 +10,7 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  label = PlotEngine::label(show = TRUE),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LabelParams = PlotEngine::LabelParams(show = TRUE),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )

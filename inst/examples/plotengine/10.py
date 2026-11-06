@@ -25,7 +25,7 @@ with TemporaryDirectory() as directory:
     reopened = pe.Open(directory / "chart.json")
     reopened = pe.Update(
         reopened,
-        lineStyle=pe.lineStyle(width=5),
+        LineStyleParams=pe.LineStyleParams(width=5),
     )
     html = pe.Export(reopened, directory / "html")
     print(html)

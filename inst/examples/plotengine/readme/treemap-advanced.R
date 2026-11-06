@@ -11,6 +11,6 @@ chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Tree"),
-  tooltip = PlotEngine::tooltip(formatter = "{b}: {c}")
+  TitleParams = PlotEngine::TitleParams(text = "Tree"),
+  TooltipParams = PlotEngine::TooltipParams(formatter = "{b}: {c}")
 )

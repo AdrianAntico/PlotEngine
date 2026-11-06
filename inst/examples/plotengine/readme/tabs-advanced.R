@@ -13,5 +13,5 @@ chart <- PlotEngine::Display(
 chart <- PlotEngine::Update(
   chart,
   view = 1,
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )

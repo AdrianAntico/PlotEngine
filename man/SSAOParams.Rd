@@ -1,0 +1,16 @@
+\encoding{UTF-8}
+\name{SSAOParams}
+\alias{SSAOParams}
+\title{SSAOParams typed configuration}
+\description{SSAOParams authors native SSAO configuration. Its Params arguments match typed constructors recursively; JS arguments are explicit callbacks. This value has no observations or execution authority.}
+\usage{SSAOParams(`enable` = .pe_missing, `intensity` = .pe_missing, `quality` = .pe_missing, `radius` = .pe_missing)}
+\arguments{
+\item{enable}{Whether to enable SSAO (screen space ambient occlusion). Not enabled by default. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: boolean. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: componentPostEffectMixinOption.postEffect.SSAO.}
+\item{intensity}{The intensity of SSAO (screen space ambient occlusion). The larger the value, the darker the color. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: componentPostEffectMixinOption.postEffect.SSAO.}
+\item{quality}{The quality of SSAO (screen space ambient occlusion). Supporting`'low'`, `'medium'`, `'high'`, `'ultra'` Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: string. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: componentPostEffectMixinOption.postEffect.SSAO.}
+\item{radius}{The radius of the SSAO (screen space ambient occlusion). The larger the radius, the more natural the effect, but you need to set a higher `'quality'`. The following example is the difference between a smaller and larger radius: ![](../../documents/asset/gl/img/geo-ssao-small-radius.png "Radius: 1") ![](../../documents/asset/gl/img/geo-ssao-large-radius.png "Radius: 10") Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: componentPostEffectMixinOption.postEffect.SSAO.}
+}
+\details{Native fields preserve their ECharts names after normalization. Multiple root components use documented ordered collections. SeriesParams targets exact identities; scalar leaves broadcast, positional assignments require complete coverage, and named assignments select exact targets. perTarget disambiguates native arrays/objects. Update preserves omission versus explicit clearing and the existing replacement contract. TitleParams.subtext prepends local text while retaining required scientific/source context; context visibility cannot be disabled.}
+\value{An immutable typed configuration value.}
+\examples{SSAOParams(enable=TRUE)}
+\seealso{\code{Update}, \code{Lines}}

@@ -12,10 +12,12 @@ base <- Theme(
 research <- Theme(
   "research",
   extends=base,
-  lineStyle=lineStyle(width=4),
-  title=title(
-    fontSize=24,
-    fontFamily="Georgia, serif"
+  LineStyleParams=LineStyleParams(width=4),
+  TitleParams=TitleParams(
+    TextStyleParams=TextStyleParams(
+      fontSize=24,
+      fontFamily="Georgia, serif"
+    )
   )
 )
 print(research)
@@ -38,8 +40,8 @@ customized <- Lines(
 )
 customized <- Update(
   customized,
-  series=series(target="Comparison",
-    lineStyle=lineStyle(
+  SeriesParams=SeriesParams(target="Comparison",
+    LineStyleParams=LineStyleParams(
       type="dashed",
       width=2
     )

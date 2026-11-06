@@ -22,12 +22,9 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Supplied effects',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    axis=pe.axis(
+    TitleParams=pe.TitleParams(text='Supplied effects', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
+    AxisParams=pe.AxisParams(
         axis='x',
         index=0,
         min=-1,

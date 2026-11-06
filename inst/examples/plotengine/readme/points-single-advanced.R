@@ -10,14 +10,14 @@ chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = PlotEngine::title(text = "Tickets and plan"),
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
   theme = "editorial",
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Ticket"), PlotEngine::axis(axis = "y", name = "Plan"))
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )

@@ -11,7 +11,7 @@ chart = pe.Calendar(
     date='day',
     value='n',
     date_range=['2026-01-01', '2026-01-31'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='January',
     ),
     theme='editorial',

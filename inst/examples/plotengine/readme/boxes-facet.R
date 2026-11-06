@@ -18,7 +18,7 @@ chart <- PlotEngine::Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = PlotEngine::title(text = "Summaries"),
+  TitleParams = PlotEngine::TitleParams(text = "Summaries"),
   group = "lab",
   display = "grid"
 )

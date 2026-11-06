@@ -10,12 +10,12 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE)
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE)
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )

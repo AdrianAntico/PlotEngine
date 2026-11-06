@@ -12,7 +12,7 @@ chart = pe.Bars(
     x='Category',
     y='Value',
     theme='studio',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Compare supplied categories',
         subtext='Illustrative supplied observations; no analytical result asserted',
     ),

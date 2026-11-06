@@ -8,7 +8,7 @@ def test_display_modes_keep_targeted_edit_and_archive(kind,tmp_path):
  a=pe.Lines(d,x='x',y='y');b=pe.Bars(d,x='x',y='y')
  c=pe.Display({'primary':a,'secondary':b},kind=kind)
  assert c.kind==kind and c.ids==['primary','secondary']
- edited=pe.Update(c,view='primary',title=pe.title(text='Edited'))
+ edited=pe.Update(c,view='primary',TitleParams=pe.TitleParams(text='Edited'))
  assert pe.PlotOption(edited.charts[0])['title']['text']=='Edited'
  assert edited.charts[1] is b
  path=tmp_path/(kind+'.json');pe.Save(edited,path);opened=pe.Open(path)

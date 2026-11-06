@@ -13,7 +13,5 @@ print(links)
 chart = pe.Network(
     nodes,
     links,
-    title=pe.title(
-        text='Cafe routes',
-    ),
+    title='Cafe routes',
 )

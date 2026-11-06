@@ -7,12 +7,12 @@ sales <- data.table(
 )
 print(sales)
 print(formals(Lines))
-print(formals(title))
+print(formals(TitleParams))
 chart <- Lines(
   sales,
   x="month",
   y="amount",
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )
 option <- PlotOption(
   chart

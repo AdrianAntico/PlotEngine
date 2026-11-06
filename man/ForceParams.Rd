@@ -1,0 +1,18 @@
+\encoding{UTF-8}
+\name{ForceParams}
+\alias{ForceParams}
+\title{ForceParams typed configuration}
+\description{ForceParams authors native force configuration. Its Params arguments match typed constructors recursively; JS arguments are explicit callbacks. This value has no observations or execution authority.}
+\usage{ForceParams(`edgeLength` = .pe_missing, `friction` = .pe_missing, `gravity` = .pe_missing, `initLayout` = .pe_missing, `layoutAnimation` = .pe_missing, `repulsion` = .pe_missing)}
+\arguments{
+\item{edgeLength}{Authors the native edgeLength property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: (number) | (number[]). Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+\item{friction}{Authors the native friction property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+\item{gravity}{Authors the native gravity property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: number. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+\item{initLayout}{Authors the native initLayout property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: ('circular') | ('none'). Declared literal alternatives: \{"string": ["circular", "none"]\}. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+\item{layoutAnimation}{Authors the native layoutAnimation property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: boolean. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+\item{repulsion}{Authors the native repulsion property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: (number) | (number[]). Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: GraphSeriesOption.force.}
+}
+\details{Native fields preserve their ECharts names after normalization. Multiple root components use documented ordered collections. SeriesParams targets exact identities; scalar leaves broadcast, positional assignments require complete coverage, and named assignments select exact targets. perTarget disambiguates native arrays/objects. Update preserves omission versus explicit clearing and the existing replacement contract. TitleParams.subtext prepends local text while retaining required scientific/source context; context visibility cannot be disabled.}
+\value{An immutable typed configuration value.}
+\examples{ForceParams(edgeLength=1)}
+\seealso{\code{Update}, \code{Lines}}

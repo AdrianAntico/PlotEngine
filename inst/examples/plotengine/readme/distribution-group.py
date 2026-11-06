@@ -12,7 +12,7 @@ chart = pe.Distribution(
     y='y',
     group='series',
     kind='density',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Curves',
     ),
 )

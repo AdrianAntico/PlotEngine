@@ -9,7 +9,7 @@ test_that('display modes preserve target styling and saved native values', {
  for(kind in c('board','tabs','sections')) {
   c<-Display(list(primary=a,secondary=b),kind=kind)
   expect_s3_class(c,paste0('vi_',kind))
-  changed<-Update(c,view=1L,title=title(text='Edited'))
+  changed<-Update(c,view=1L,TitleParams=TitleParams(text='Edited'))
   o<-read_first(changed);expect_equal(o$title$text,'Edited')
   f<-tempfile(fileext='.rds');Save(changed,f);expect_equal(read_first(Open(f)),o)
  }

@@ -12,7 +12,5 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
-        text='Cafe roles',
-    ),
+    title='Cafe roles',
 )

@@ -17,5 +17,5 @@ chart <- PlotEngine::Transitions(
   source="from",
   target="to",
   value = "value",
-  title = PlotEngine::title(text = "States")
+  title = "States"
 )

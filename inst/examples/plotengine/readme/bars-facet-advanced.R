@@ -12,7 +12,7 @@ chart <- PlotEngine::Bars(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )

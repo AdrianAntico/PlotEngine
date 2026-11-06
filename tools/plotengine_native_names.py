@@ -43,10 +43,9 @@ def project_native_names(schema,old,union_properties):
         for ref in native_nodes:names.setdefault(ref,key)
     schema['axis_targets']={
         (key[:-6]+'3D' if key.endswith('Axis3D') else key[:-4]):key
-        for key in nodes['EChartsOption']['keys'] if key.endswith('Axis') or key.endswith('Axis3D')}
-    # Preserve the existing title's documented shorthand fields, not old callables.
-    title=old['TitleStyle'];result['title']['properties'].update(title['properties'])
-    result['title']['mappings']=title['mappings']
+        for key,spec in nodes['EChartsOption']['keys'].items() if (key.endswith('Axis') or key.endswith('Axis3D')) and object_refs(spec,nodes)}
+    # Native title unions include root and Gauge title positions. Keep genuine
+    # fields in their native contexts; do not flatten typography into root titles.
     legacy={}
     for old_name,rec in old.items():
         node=rec['node'];leaf=node.rsplit('.',1)[-1]

@@ -10,5 +10,5 @@ chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = PlotEngine::title(text = "Tickets and plan")
+  title = "Tickets and plan"
 )

@@ -1,0 +1,64 @@
+"""Normalize explicit public Params/JS arguments into the existing native compiler.
+
+No observations are traversed here: model/domain arguments pass through unchanged.
+"""
+from collections.abc import Mapping
+from ._configuration import Configuration,SCHEMA,UNSET,perTarget,_native
+from .core import JS
+
+def _contains(value,types):
+    if isinstance(value,types):return True
+    if isinstance(value,perTarget):return _contains(value.values,types)
+    if isinstance(value,Mapping):return any(_contains(v,types) for v in value.values())
+    return isinstance(value,(list,tuple)) and any(_contains(v,types) for v in value)
+
+def _typed(value,name,field):
+    if value is None:return True
+    if isinstance(value,Configuration):return value._name==name
+    if isinstance(value,perTarget):return all(_typed(v,name,field) for v in (value.values.values() if isinstance(value.values,Mapping) else value.values))
+    if isinstance(value,(list,tuple)) and field.get('array'):return all(isinstance(v,Configuration) and v._name==name for v in value)
+    if isinstance(value,Mapping) and field.get('record'):return all(isinstance(k,str) and isinstance(v,Configuration) and v._name==name for k,v in value.items())
+    return False
+
+def _javascript(value):
+    if value is None or isinstance(value,JS):return True
+    if isinstance(value,perTarget):return _javascript(value.values)
+    if isinstance(value,Mapping):return all(_javascript(v) for v in value.values())
+    return isinstance(value,(list,tuple)) and all(_javascript(v) for v in value)
+
+def _config(name,fields):
+    obj=Configuration();obj._initialize(name,fields);return obj
+
+def _public_values(operation,values):
+    kind,name=operation.split(':',1)
+    interface=SCHEMA['public_api']['interface']['constructors' if kind=='config' else 'operations'][name]
+    out={};assigned={};presentation={};shortcut=UNSET
+    for key,value in values.items():
+        if value is UNSET:continue
+        public=key[:-1] if key.endswith('_') and key[:-1] in interface else key
+        field=interface.get(public)
+        if field is None:raise TypeError('Unknown public '+name+' argument '+key)
+        native=field['native'];mode=field['kind']
+        if mode=='model':out[native]=value;continue
+        if mode=='title':
+            if value is not None and not isinstance(value,str):raise TypeError('title requires a string; use TitleParams for typed configuration')
+            shortcut=value;continue
+        if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
+        if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
+        if mode=='ordinary' and _contains(value,(Configuration,JS)):raise TypeError(public+' is an ordinary value; use its Params or JS argument')
+        if native in assigned:raise ValueError(assigned[native]+' and '+public+' are mutually exclusive')
+        assigned[native]=public
+        if field.get('role_collision'):presentation[native]=value
+        else:out[native]=value
+    if shortcut is not UNSET:
+        existing=out.get('title',UNSET)
+        if existing is UNSET:out['title']=None if shortcut is None else _config('title',{'text':shortcut})
+        elif shortcut is None or existing is None:
+            if shortcut is not None or existing is not None:raise ValueError('title clear conflicts with TitleParams')
+        elif not isinstance(existing,Configuration):raise ValueError('title shortcut cannot compose with a TitleParams collection')
+        else:
+            fields=dict(existing._values)
+            if 'text' in fields and fields['text']!=shortcut:raise ValueError('title conflicts with TitleParams.text')
+            fields['text']=shortcut;out['title']=_config('title',fields)
+    if presentation:out['_params_presentation']=presentation
+    return out

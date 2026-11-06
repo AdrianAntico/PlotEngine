@@ -9,6 +9,6 @@ candles <- data.table(
 )
 print(candles)
 chart <- PlotEngine::Update(
-  PlotEngine::Candles(data = candles, x = "day", title = PlotEngine::title(text = "Sessions")),
-  axis = list(PlotEngine::axis(axis = "y", name = "Price"))
+  PlotEngine::Candles(data = candles, x = "day", TitleParams = PlotEngine::TitleParams(text = "Sessions")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Price"))
 )

@@ -20,9 +20,6 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Shelf area',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
+    TitleParams=pe.TitleParams(text='Shelf area', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
 )

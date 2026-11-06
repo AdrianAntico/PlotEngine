@@ -15,5 +15,5 @@ chart <- Lines(
   x="month",
   y="amount",
   theme=theme,
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )

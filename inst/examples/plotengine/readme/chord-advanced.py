@@ -13,7 +13,7 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Exchanges',
     ),
     theme='editorial',

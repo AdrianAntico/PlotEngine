@@ -12,6 +12,6 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   interval = 1500,
-  views = list(PlotEngine::Bars(data = evo, x = "x", y = "y", title = PlotEngine::title(text = "States"))),
+  views = list(PlotEngine::Bars(data = evo, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "States"))),
   columns = 1
 )

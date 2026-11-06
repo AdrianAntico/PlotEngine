@@ -16,9 +16,6 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Crate flow',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
+    TitleParams=pe.TitleParams(text='Crate flow', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
 )

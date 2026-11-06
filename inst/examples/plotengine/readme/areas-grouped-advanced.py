@@ -11,12 +11,12 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stacked counters',
     ),
     theme='ink',
     stack='total',
-    areaStyle=pe.areaStyle(
+    AreaStyleParams=pe.AreaStyleParams(
         opacity=0.45,
     ),
 )

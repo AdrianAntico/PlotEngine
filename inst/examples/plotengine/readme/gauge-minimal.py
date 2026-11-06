@@ -12,7 +12,5 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
-        text='Roaster',
-    ),
+    title='Roaster',
 )

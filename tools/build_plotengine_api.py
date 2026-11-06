@@ -6,6 +6,8 @@ import json,re,keyword,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 PATH=ROOT/'inst/schema/echarts-option-6.1.0.json'
 s=json.loads(PATH.read_text(encoding='utf-8'));nodes=s['nodes'];nodes={k:v for k,v in nodes.items() if not v.get('public_projection_of')};s['nodes']=nodes
+from extend_plotengine_native_public import apply_supported_public_fields
+apply_supported_public_fields(s,ROOT)
 # Public projections are generated from this same authority, not a second registry.
 preferred={'TitleOption':'TitleStyle','LineStyleOption':'LineStyle','ItemStyleOption':'ItemStyle','TooltipOption':'TooltipStyle','LegendComponentOption':'LegendStyle','DataZoomComponentOption':'DataZoomStyle','ToolboxComponentOption':'ToolboxStyle','GlobalTextStyleOption':'TextStyle'}
 preferred.update({k:v for k,v in {'Grid3DOption':'Grid3DStyle','componentViewControlMixinOption.viewControl':'ViewControlStyle','componentLightMixinOption.light':'LightStyle','componentPostEffectMixinOption.postEffect':'PostEffectStyle','componentShadingMixinOption.realisticMaterial':'RealisticMaterialStyle','componentShadingMixinOption.lambertMaterial':'LambertMaterialStyle'}.items() if k in nodes})
@@ -47,7 +49,9 @@ for node,rec in sorted(nodes.items()):
  if name in used:name=re.sub('[^A-Za-z0-9]','',node)+'Style'
  assert name not in used,(node,name)
  names[node]=name;used[name]=node
-flatten={k:'textStyle.'+k for k in nodes.get('TitleTextStyleOption',{}).get('keys',{}) if k not in nodes['TitleOption']['keys']}
+# Title typography is authored recursively through TextStyleParams. Do not
+# retain flattened convenience aliases on the title component.
+flatten={}
 public={}
 for node,name in names.items():
  props=dict(nodes[node]['keys']);extra={}

@@ -14,9 +14,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  title=title(text="Revised takings"),
-  axis=list(axis(axis="x",name="Month"),axis(axis="y",name="Takings")),
-  dataZoom=list(dataZoom(type="inside",start=0,end=60),dataZoom(type="slider",start=0,end=60))
+  TitleParams=TitleParams(text="Revised takings"),
+  AxisParams=list(AxisParams(axis="x",name="Month"),AxisParams(axis="y",name="Takings")),
+  DataZoomParams=list(DataZoomParams(type="inside",start=0,end=60),DataZoomParams(type="slider",start=0,end=60))
 )
 folder <- tempfile()
 dir.create(folder)
@@ -27,6 +27,6 @@ chart <- Open(
 )
 chart <- Update(
   chart,
-  title=title(text="After reopen")
+  TitleParams=TitleParams(text="After reopen")
 )
 Export(chart,file.path(folder,"amounts"))

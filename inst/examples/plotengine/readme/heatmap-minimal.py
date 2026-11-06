@@ -11,7 +11,5 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title=pe.title(
-        text='Grid',
-    ),
+    title='Grid',
 )

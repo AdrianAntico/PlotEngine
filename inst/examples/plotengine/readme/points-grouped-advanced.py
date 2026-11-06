@@ -11,16 +11,16 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
     theme='editorial',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,

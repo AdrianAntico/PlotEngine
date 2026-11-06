@@ -13,7 +13,7 @@ print(chord_edges)
 chart = pe.Chord(
     chord_nodes,
     chord_edges.rename({'edge': 'id'}),
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Exchanges',
     ),
 )

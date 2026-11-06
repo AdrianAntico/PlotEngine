@@ -11,10 +11,10 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='right',
         top='middle',

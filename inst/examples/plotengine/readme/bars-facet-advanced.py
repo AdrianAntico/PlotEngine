@@ -12,16 +12,16 @@ chart = pe.Bars(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,

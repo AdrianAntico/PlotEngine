@@ -14,5 +14,5 @@ print(links)
 chart <- PlotEngine::Network(
   nodes,
   links,
-  title = PlotEngine::title(text = "Cafe routes")
+  title = "Cafe routes"
 )

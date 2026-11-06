@@ -30,9 +30,9 @@ chart = pe.Lines(
 )
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target="Forecast",
-        lineStyle=pe.lineStyle(width=4),
+        LineStyleParams=pe.LineStyleParams(width=4),
     ),
 )
 pe.Save(chart, "revenue.json")
@@ -46,6 +46,8 @@ The observations above are illustrative supplied values, not an estimated foreca
 
 Use `Display([chart, other], columns=2)` for an automatic grid. Named charts support asymmetric and nested placement. `Update(..., view=...)` targets a panel without replacing unaffected charts. `World` binds supplied scientific states; it does not estimate or interpolate new results. `Live` connects the existing retained chart to the native browser lifecycle; `wait_painted` observes genuine native completion.
 
-Use `inspect.signature(pe.Lines)`, `help(pe.title)` and the typed nested constructors for discoverable customization. Copy a typed parameter name and call that same name, recursively: `grid3D=pe.grid3D(viewControl=pe.viewControl(alpha=32, beta=35, distance=260))`. For heading width/overflow use `title=pe.title(textStyle=pe.textStyle(width=180, overflow="truncate"))`; its native title context validates applicability. [Theme examples](../THEMES.md) demonstrate inspection, inheritance, portable save and reuse.
+Use `inspect.signature(pe.Lines)`, `help(pe.TitleParams)` and the typed nested constructors for discoverable customization. Copy a typed parameter name and call that same name, recursively: `Grid3DParams=pe.Grid3DParams(ViewControlParams=pe.ViewControlParams(alpha=32, beta=35, distance=260))`. For heading width/overflow use `TitleParams=pe.TitleParams(TextStyleParams=pe.TextStyleParams(width=180, overflow="truncate"))`; its native title context validates applicability. [Theme examples](../THEMES.md) demonstrate inspection, inheritance, portable save and reuse.
 
 From the repository, optional integrations can be installed with `python -m pip install "./python[pandas]"` or `python -m pip install "./python[notebook]"`. The core tabular runtime is Polars. Safe data-only export and interactive callback-bearing options have different contracts; saved files never grant JavaScript execution permission.
+
+Typed parameters and constructors share their PascalCase `Params` names recursively. Ordinary values stay simple, including `title="Revenue"`. JavaScript fields use explicit JS-suffixed arguments and still require Trust. See the [typed vocabulary](../docs/PARAMS-REFERENCE.md) and [source capability matrix](../docs/AUTOPLOTS-CAPABILITY-COVERAGE.md).

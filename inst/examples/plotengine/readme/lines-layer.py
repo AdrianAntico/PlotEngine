@@ -13,13 +13,13 @@ chart = pe.Lines(
     layers=[
         pe.LineLayer(
             y='plan',
-            lineStyle=pe.lineStyle(
+            LineStyleParams=pe.LineStyleParams(
                 type='dashed',
             ),
             name='Plan',
         )
     ],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
 )

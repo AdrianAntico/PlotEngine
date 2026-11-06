@@ -10,7 +10,7 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Visits to commits',
     ),
     sort='descending',

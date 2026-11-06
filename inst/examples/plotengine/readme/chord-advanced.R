@@ -14,6 +14,6 @@ print(links)
 chart <- PlotEngine::Chord(
   nodes,
   links,
-  title = PlotEngine::title(text = "Exchanges"),
+  TitleParams = PlotEngine::TitleParams(text = "Exchanges"),
   theme = "editorial"
 )

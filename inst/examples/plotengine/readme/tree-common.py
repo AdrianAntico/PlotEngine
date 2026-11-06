@@ -12,7 +12,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cafe roles',
     ),
     orient='TB',

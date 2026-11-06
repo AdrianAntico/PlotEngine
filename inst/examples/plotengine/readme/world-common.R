@@ -14,5 +14,5 @@ chart <- PlotEngine::World(
   keys = "region",
   scenario = "scenario",
   columns = 2,
-  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = panel, x = "region", y = "plan", title = PlotEngine::title(text = "Plan")))
+  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings")), PlotEngine::Bars(data = panel, x = "region", y = "plan", TitleParams = PlotEngine::TitleParams(text = "Plan")))
 )

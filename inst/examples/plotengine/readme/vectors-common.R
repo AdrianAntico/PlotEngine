@@ -14,5 +14,5 @@ chart <- Vectors(
   xend="xend",
   yend="yend",
   id="id",
-  title=title(text="Vectors")
+  TitleParams=TitleParams(text="Vectors")
 )

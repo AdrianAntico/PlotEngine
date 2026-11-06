@@ -19,6 +19,6 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  title = title(fontSize = 24),
-  tooltip = tooltip(confine = TRUE)
+  TitleParams = TitleParams(TextStyleParams = TextStyleParams(fontSize = 24)),
+  TooltipParams = TooltipParams(confine = TRUE)
 )

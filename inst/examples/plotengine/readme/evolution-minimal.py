@@ -17,9 +17,7 @@ chart = pe.World(
             data=evo,
             x='x',
             y='y',
-            title=pe.title(
-                text='Counter positions',
-            ),
+            title='Counter positions',
         )
     ],
     columns=1,

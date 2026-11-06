@@ -11,7 +11,7 @@ chart = pe.Sankey(
     source='source',
     target='target',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Crate flow',
     ),
 )

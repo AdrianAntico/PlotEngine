@@ -9,8 +9,8 @@ base <- Theme("nocturne")
 research <- Theme(
   "research",
   extends = base,
-  lineStyle = lineStyle(width = 4),
-  title = title(fontSize = 22)
+  LineStyleParams = LineStyleParams(width = 4),
+  TitleParams = TitleParams(TextStyleParams = TextStyleParams(fontSize = 22))
 )
 chart <- Lines(
   data,

@@ -493,6 +493,32 @@
   y
 }
 
+.vi_root_header_media <- function(option,authored) {
+  # Root authoring outranks generated responsive defaults. Keep that intent at
+  # the root instead of copying it into generated queries (which otherwise
+  # masquerade as caller-authored header layouts in the native fit lifecycle).
+  # An explicit media array remains the caller's complete query authority.
+  if(!is.list(authored)||'media'%in%names(authored)||!length(option$media))return(option)
+  drop<-function(value,own) {
+    if(!is.list(value)||is.null(names(value))||!is.list(own)||is.null(names(own)))return(value)
+    for(key in intersect(names(value),names(own))) {
+      if(is.list(value[[key]])&&!is.null(names(value[[key]]))&&is.list(own[[key]])&&!is.null(names(own[[key]]))) {
+        nested<-drop(value[[key]],own[[key]])
+        if(length(nested))value[key]<-list(nested)else value[key]<-NULL
+      }else value[key]<-NULL
+    }
+    value
+  }
+  option$media<-lapply(option$media,function(branch) {
+    for(key in intersect(c('title','legend'),names(authored)))if(is.list(branch$option[[key]])) {
+      part<-drop(branch$option[[key]],authored[[key]])
+      if(length(part))branch$option[key]<-list(part)else branch$option[key]<-NULL
+    }
+    branch
+  })
+  option
+}
+
 .vi_plot_option_compute <- function(x) {
   out <- if (is.null(x$specification$configuration)) .vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
   out <- .vi_grouped_layer_overrides(out,x)
@@ -510,6 +536,7 @@
   out <- .vi_lift_dark_text(out, native = if (is.list(config)) config$native else NULL, foreground = if (is.list(config)) config$foreground else NULL)
   # Serialized time instants use UTC. Native useUTC=FALSE remains explicit intent.
   if(is.null(out$useUTC)&&any(vapply(.vi_config_components(out$xAxis),function(a)identical(a$type,"time"),logical(1))))out$useUTC<-TRUE
+  out <- .vi_root_header_media(out,authored_native)
   .vi_relation_present(.vi_sunburst_present(out))
 }
 

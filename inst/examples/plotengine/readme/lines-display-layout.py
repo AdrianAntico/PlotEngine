@@ -11,7 +11,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     display={'type': 'grid', 'layout': ['Harbor Harbor', 'Market Garden'], 'widths': [2, 1], 'breakpoints': {700: ['Harbor', 'Market', 'Garden']}},

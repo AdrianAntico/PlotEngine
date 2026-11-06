@@ -552,7 +552,7 @@
     {
       "family": "points",
       "title": "Points",
-      "blurb": "Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.",
+      "blurb": "Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated.",
       "hero": "points-single-minimal",
       "examples": [
         {
@@ -2140,7 +2140,7 @@
             "vi_config_parameter"
           ],
           "shot": false,
-          "note": "Python inspect.signature and R formals show the installed Lines and title parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart."
+          "note": "Python inspect.signature and R formals show the installed Lines and TitleParams parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart."
         },
         {
           "id": "theme-installed",
@@ -2230,7 +2230,7 @@
             "customize"
           ],
           "shot": true,
-          "note": "NativeChart builds the line directly from typed series, axis, and title configuration. The examples supply the category labels and amounts from the same table, then use Update with axis(axis=\"y\", name=\"Takings\") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed."
+          "note": "NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis=\"y\", name=\"Takings\") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed."
         },
         {
           "id": "api-level-native",

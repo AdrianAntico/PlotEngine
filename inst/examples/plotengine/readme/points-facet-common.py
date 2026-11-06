@@ -12,11 +12,11 @@ chart = pe.Points(
     y='plan',
     group='region',
     display={'type': 'grid', 'columns': 2},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )

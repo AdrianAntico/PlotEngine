@@ -10,5 +10,5 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )

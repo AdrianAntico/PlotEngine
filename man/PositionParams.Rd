@@ -1,0 +1,18 @@
+\encoding{UTF-8}
+\name{PositionParams}
+\alias{PositionParams}
+\title{PositionParams typed configuration}
+\description{PositionParams authors native position configuration. Its Params arguments match typed constructors recursively; JS arguments are explicit callbacks. This value has no observations or execution authority.}
+\usage{PositionParams(`bottom` = .pe_missing, `height` = .pe_missing, `left` = .pe_missing, `right` = .pe_missing, `top` = .pe_missing, `width` = .pe_missing)}
+\arguments{
+\item{bottom}{Authors the native bottom property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+\item{height}{Authors the native height property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+\item{left}{Authors the native left property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+\item{right}{Authors the native right property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+\item{top}{Authors the native top property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+\item{width}{Authors the native width property. Ordinary value only; typed configurations and executable JS refuse in this argument. Native declaration: PositionSizeOption. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability. Native contexts: BoxLayoutOptionMixin, TooltipBoxLayoutOption.}
+}
+\details{Native fields preserve their ECharts names after normalization. Multiple root components use documented ordered collections. SeriesParams targets exact identities; scalar leaves broadcast, positional assignments require complete coverage, and named assignments select exact targets. perTarget disambiguates native arrays/objects. Update preserves omission versus explicit clearing and the existing replacement contract. TitleParams.subtext prepends local text while retaining required scientific/source context; context visibility cannot be disabled.}
+\value{An immutable typed configuration value.}
+\examples{PositionParams()}
+\seealso{\code{Update}, \code{Lines}}

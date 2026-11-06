@@ -12,16 +12,16 @@ chart = pe.Points(
     y='plan',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,

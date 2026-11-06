@@ -17,5 +17,5 @@ chart <- PlotEngine::Scene(
   scene_nodes,
   links,
   layout = "supplied",
-  title = PlotEngine::title(text = "Scene")
+  TitleParams = PlotEngine::TitleParams(text = "Scene")
 )

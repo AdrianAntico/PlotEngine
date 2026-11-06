@@ -10,12 +10,12 @@ chart = pe.Update(
     pe.Candles(
         data=candles,
         x='day',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Sessions',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Price',
         )

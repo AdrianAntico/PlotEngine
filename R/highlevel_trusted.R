@@ -36,11 +36,7 @@
   if(is.function(x))return(TRUE)
   is.list(x)&&any(vapply(x,.vi_chart_has_callback,logical(1)))
 }
-.vi_chart_payload <- function(chart,option=NULL,transport=c("auto","columns","rows")) {
-  transport<-match.arg(transport)
-  .vi_chart_structure(chart$prepared)
-  callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
-  rows<-identical(transport,"rows")||(identical(transport,"auto")&&callbacks)
+.vi_chart_payload_columns <- function(chart,option=NULL,rows=FALSE,callbacks=FALSE) {
   if(!is.null(option)) {
     if(!is.null(option$dataset))return(NULL)
     series<-.vi_config_components(option$series)
@@ -55,6 +51,15 @@
     extra<-c(unlist(Filter(is.character,dims),use.names=FALSE),a$color_by,a$size_by)
     columns<-if(!rows&&!callbacks&&!numeric_dimension&&is.character(refs))unique(c(refs,extra)) else names(chart$prepared$data)
   } else columns<-names(chart$prepared$data)
+  columns
+}
+.vi_chart_payload <- function(chart,option=NULL,transport=c("auto","columns","rows")) {
+  transport<-match.arg(transport)
+  .vi_chart_structure(chart$prepared)
+  callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
+  rows<-identical(transport,"rows")||(identical(transport,"auto")&&callbacks)
+  columns<-.vi_chart_payload_columns(chart,option,rows,callbacks)
+  if(is.null(columns))return(NULL)
   .vi_columns(chart$prepared$data,columns,"encode")
   if(rows) {
     table<-chart$prepared$data[,columns,with=FALSE]

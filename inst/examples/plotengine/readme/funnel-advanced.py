@@ -16,7 +16,7 @@ chart = pe.Display(
             data=funnel_a,
             label='stage',
             value='n',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Front',
             ),
         ),
@@ -24,7 +24,7 @@ chart = pe.Display(
             data=funnel_b,
             label='stage',
             value='n',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Patio',
             ),
         )

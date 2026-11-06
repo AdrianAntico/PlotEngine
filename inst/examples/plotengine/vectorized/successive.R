@@ -14,27 +14,27 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Revenue",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 4
     )
   )
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 2
     )
   )
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       type = "dashed"
     )
   )

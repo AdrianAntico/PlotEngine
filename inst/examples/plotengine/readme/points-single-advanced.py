@@ -10,33 +10,33 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Ticket',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )
@@ -45,7 +45,7 @@ chart = pe.Points(
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,

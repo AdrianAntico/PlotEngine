@@ -12,11 +12,11 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 3},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )

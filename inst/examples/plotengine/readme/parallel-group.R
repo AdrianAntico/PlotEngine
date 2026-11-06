@@ -14,5 +14,5 @@ chart <- PlotEngine::Parallel(
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
   group = "cohort",
-  title = PlotEngine::title(text = "Service measures")
+  TitleParams = PlotEngine::TitleParams(text = "Service measures")
 )

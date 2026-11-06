@@ -10,6 +10,6 @@ chart <- PlotEngine::Calendar(
   date = "day",
   value = "n",
   date_range = c("2026-01-01", "2026-01-31"),
-  title = PlotEngine::title(text = "January"),
+  TitleParams = PlotEngine::TitleParams(text = "January"),
   theme = "editorial"
 )

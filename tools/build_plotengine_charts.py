@@ -173,3 +173,7 @@ for name,formals in r_formals.items():
 
 from audit_plotengine_naming import audit as audit_naming
 audit_naming()
+
+# Public Params/JS projection shares this exact native authority.
+from plotengine_params import migrate
+migrate(ROOT)

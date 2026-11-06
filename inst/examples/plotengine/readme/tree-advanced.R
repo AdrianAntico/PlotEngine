@@ -13,6 +13,6 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles"),
+  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
   theme = "editorial"
 )

@@ -17,5 +17,5 @@ chart <- PlotEngine::Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  title = PlotEngine::title(text = "Vectors")
+  TitleParams = PlotEngine::TitleParams(text = "Vectors")
 )

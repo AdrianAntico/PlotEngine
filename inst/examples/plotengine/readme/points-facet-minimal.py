@@ -12,7 +12,5 @@ chart = pe.Points(
     y='plan',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Tickets and plan',
-    ),
+    title='Tickets and plan',
 )

@@ -11,6 +11,6 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Roaster"),
-  series = list(PlotEngine::series(axisLine = PlotEngine::axisLine(lineStyle = PlotEngine::lineStyle(width = 14))))
+  TitleParams = PlotEngine::TitleParams(text = "Roaster"),
+  SeriesParams = list(PlotEngine::SeriesParams(AxisLineParams = PlotEngine::AxisLineParams(LineStyleParams = PlotEngine::LineStyleParams(width = 14))))
 )

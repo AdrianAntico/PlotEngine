@@ -6,6 +6,6 @@ diag <- data.table(
 )
 print(diag)
 chart <- PlotEngine::Update(
-  PlotEngine::Diagnostics(data = diag, x = "fitted", y = "residual", kind = "residuals", title = PlotEngine::title(text = "Residuals")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Fitted"), PlotEngine::axis(axis = "y", name = "Residual"))
+  PlotEngine::Diagnostics(data = diag, x = "fitted", y = "residual", kind = "residuals", TitleParams = PlotEngine::TitleParams(text = "Residuals")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Fitted"), PlotEngine::AxisParams(axis = "y", name = "Residual"))
 )

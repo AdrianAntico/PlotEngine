@@ -16,7 +16,7 @@ chart = pe.World(
             data=guide_frame,
             x='x',
             y='y',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Position',
             ),
         )

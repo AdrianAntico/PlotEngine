@@ -18,7 +18,7 @@ chart = pe.Lines(
             y="Volume",
             axis=1,
             id="volume",
-            itemStyle=pe.itemStyle(opacity=0.65),
+            ItemStyleParams=pe.ItemStyleParams(opacity=0.65),
         ),
     ],
 )

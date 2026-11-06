@@ -14,9 +14,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = c("Revenue", "Costs", "Profit"),
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = c(Costs = 2),
       type = c(Revenue = "solid", Profit = "dashed")
     )
@@ -32,9 +32,9 @@ chart <- Open(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       opacity = 0.7
     )
   )

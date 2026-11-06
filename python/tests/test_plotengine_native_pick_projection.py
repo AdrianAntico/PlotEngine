@@ -23,7 +23,7 @@ def test_graphic_visibility_is_discoverable_and_typed():
     import inspect
     import pytest
     import plotengine as pe
-    for cls in (pe.children,pe.children,pe.graphic):
+    for cls in (pe.ChildrenParams,pe.ChildrenParams,pe.GraphicParams):
         assert {'ignore','silent','x','y'}.issubset(inspect.signature(cls).parameters)
         value=cls(ignore=True,silent=False,x=2,y=3)
         assert all(value.native()[k]==v for k,v in {'ignore':True,'silent':False,'x':2,'y':3}.items())
@@ -38,9 +38,9 @@ def test_recovered_graphic_event_fields_keep_explicit_callback_admission(tmp_pat
     with pytest.raises((TypeError,ValueError,RuntimeError)):
         pe.JS('function(){return null;}')
     with pytest.raises((TypeError,ValueError)):
-        pe.children(onclick='function(){return null;}')
+        pe.ChildrenParams(onclickJS='function(){return null;}')
     with pe.Trust(True):
-        group=pe.children(id='note',children=[],ignore=False,silent=False,onclick=pe.JS('function(){return null;}'))
-        graphic=pe.graphic(elements=[group])
-        chart=pe.Lines(pl.DataFrame({'x':[1.,2.],'y':[2.,3.]}),x='x',y='y',graphic=graphic)
+        group=pe.ChildrenParams(id='note',ChildrenParams=[],ignore=False,silent=False,onclickJS=pe.JS('function(){return null;}'))
+        graphic=pe.GraphicParams(ElementsParams=[group])
+        chart=pe.Lines(pl.DataFrame({'x':[1.,2.],'y':[2.,3.]}),x='x',y='y',GraphicParams=graphic)
         assert pe.PlotOption(chart)['graphic']['elements'][0]['ignore'] is False

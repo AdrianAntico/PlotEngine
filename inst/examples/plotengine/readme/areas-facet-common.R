@@ -12,6 +12,6 @@ chart <- PlotEngine::Areas(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 2),
-  title = PlotEngine::title(text = "Counter takings"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )

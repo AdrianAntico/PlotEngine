@@ -11,5 +11,5 @@ print(candles)
 chart <- PlotEngine::Candles(
   data = candles,
   x = "day",
-  title = PlotEngine::title(text = "Sessions")
+  title = "Sessions"
 )

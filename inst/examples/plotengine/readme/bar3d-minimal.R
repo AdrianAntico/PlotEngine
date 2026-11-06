@@ -7,5 +7,5 @@ chart <- PlotEngine::Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Heights")
+  title = "Heights"
 )

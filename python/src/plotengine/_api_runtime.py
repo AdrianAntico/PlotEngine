@@ -49,6 +49,26 @@ def _supports_native_property(kind,key,value):
     spec=SCHEMA['nodes'].get(SCHEMA['series_types'].get(kind),{}).get('keys',{}).get(key)
     return spec is not None and (value is None or not spec.get('accepted_shapes') or _shape_matches(value,spec['accepted_shapes'],missing=key in ('data','coord')))
 
+def _validate_label_dimensions(option, patch):
+    # Validate only declared metadata; never scan observations or infer encodings.
+    datasets=option.get('dataset',[])
+    if isinstance(datasets,dict):datasets=[datasets]
+    for original,changes in zip(_series(option),patch.get('series') or []):
+        index=original.get('datasetIndex',0)
+        dataset=next((d for d in datasets if d.get('id')==original.get('datasetId')),None) if 'datasetId' in original else (datasets[index] if isinstance(index,int) and 0<=index<len(datasets) else None)
+        dimensions=original.get('dimensions') or (dataset or {}).get('dimensions')
+        if not dimensions:continue
+        names=[d.get('name') if isinstance(d,dict) else d for d in dimensions]
+        def visit(value):
+            if not isinstance(value,dict):return
+            for key,item in value.items():
+                if key=='formatter' and isinstance(item,str):
+                    for ref in re.findall(r'\{@([^}]+)\}',item):
+                        valid=ref in names or (re.fullmatch(r'\[\d+\]',ref) and int(ref[1:-1])<len(names))
+                        if not valid:raise ValueError('Label formatter references an unencoded dimension: '+ref)
+                elif key in ('label','endLabel','emphasis','blur','select'):visit(item)
+        visit(changes)
+
 def _patch(option,values,components):
     values=_present(values);root={};common={};axes=[];targeted=[]
     for k,v in values.items():
@@ -123,6 +143,13 @@ def _patch(option,values,components):
         if index>=len(original):raise ValueError('axis index does not exist in supplied chart')
         result=root.setdefault(key,[{} for _ in original]);result[index]=merge(result[index],dict(id=original[index]['id']) if original[index].get('id') else {})
         result[index]=merge(result[index],config.native())
+    # Keep required supplied/source context visible when a local subtitle is authored.
+    authored=root.get('title');prior=option.get('title')
+    if isinstance(prior,list):prior=prior[0] if len(prior)==1 else None
+    if isinstance(authored,dict) and isinstance(prior,dict):
+        local=authored.get('subtext');required=prior.get('subtext')
+        if isinstance(local,str) and isinstance(required,str) and required and required not in local:authored['subtext']=local+'\n'+required
+    _validate_label_dimensions(option,root)
     return root
 
 def _nested_presentations(patch):
@@ -269,13 +296,12 @@ def _construct(family,values):
     if len(ids)!=len(set(ids)):raise ValueError('Layer ids must be unique')
     from .group_display import compose_groups
     def build_group(subset,**settings):
-        from .styles import title
         child=dict(values,data=subset,group=None,display=None)
         if 'title' in settings:
             prior=values.get('title');fields=dict(prior._values) if isinstance(prior,Configuration) else {}
             label=settings.pop('title');base=fields.get('text')
             fields['text']=str(base)+' ? '+str(label) if isinstance(base,str) and base else label
-            child['title']=title(**fields)
+            authored=Configuration();authored._initialize('title',fields);child['title']=authored
         child.update(settings)
         return _construct(family,child)
     composed=compose_groups(build_group,data,values.get('group'),values.get('display'),{},series=True,family=family)
@@ -434,7 +460,7 @@ def _construct_family(family,values):
     from inspect import signature
     from .core import Chart
     modules={'Network':'advanced','Scene':'advanced','Chord':'relationships','Transitions':'advanced','SurfaceViews':'scientific','Heatmap':'advanced','Candles':'advanced','Pie':'advanced','Sankey':'advanced','Boxes':'advanced','Diagnostics':'advanced','Distribution':'advanced','Forest':'advanced','Surface3D':'advanced','Points3D':'advanced','Path3D':'advanced','Vectors3D':'advanced','Tree':'native_families','Radar':'native_families','Calendar':'native_families','Bar3D':'native_families','Treemap':'remaining','Sunburst':'remaining','Parallel':'remaining','Funnel':'remaining','Gauge':'remaining','Histogram':'remaining','Vectors':'scientific','Ternary':'scientific'}
-    values=_present(values);data=values.get('data')
+    values=_present(values);presentation=values.pop('_params_presentation',{});data=values.get('data')
     if isinstance(data,Chart):raise TypeError(family+' creates a chart; use Update for retained charts')
     engine=getattr(import_module('.'+modules[family],__package__),family)
     accepted=signature(engine).parameters;accepts_settings=any(p.kind==p.VAR_KEYWORD for p in accepted.values());roles=SCHEMA['public_api']['family_roles'][family]
@@ -453,12 +479,13 @@ def _construct_family(family,values):
         if values.get('layout') is not None:args['layout']=values['layout']
     chart=engine(**args)
     from .experience import Composition
-    if isinstance(chart,Composition):return _update(chart,{k:v for k,v in values.items() if k not in roles and k!='data'})
+    if isinstance(chart,Composition):return _update(chart,dict({k:v for k,v in values.items() if k not in roles and k!='data'},**presentation))
     if chart._recipe and chart._recipe.get('design'):
         from .theme_application import apply_theme_appearance
         record=chart._designs.inspect(chart._recipe['design'])
         chart._option=apply_theme_appearance(chart._option,record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
     config_values={k:v for k,v in values.items() if k not in roles}
+    config_values.update(presentation)
     # Scene placement has already been consumed by its supplied-geometry engine.
     # It is not a native custom-series option.
     if family=='Scene':config_values.pop('layout',None)

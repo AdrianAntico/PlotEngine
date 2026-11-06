@@ -11,7 +11,7 @@ chart <- PlotEngine::Bars(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Stacked counters"),
+  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
   theme = "ink",
   stack = "total"
 )

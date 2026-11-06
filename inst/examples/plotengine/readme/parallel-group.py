@@ -11,7 +11,7 @@ chart = pe.Parallel(
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
     group='cohort',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Service measures',
     ),
 )

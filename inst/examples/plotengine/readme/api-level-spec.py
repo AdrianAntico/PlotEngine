@@ -7,14 +7,14 @@ sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul',
 print(sales)
 
 chart = pe.NativeChart(
-    series=[pe.series(type="line", data=sales["amount"].to_list())],
-    axis=[
-        pe.axis(axis="x", type="category", data=sales["month"].to_list()),
-        pe.axis(axis="y", type="value"),
+    SeriesParams=[pe.SeriesParams(type="line", data=sales["amount"].to_list())],
+    AxisParams=[
+        pe.AxisParams(axis="x", type="category", data=sales["month"].to_list()),
+        pe.AxisParams(axis="y", type="value"),
     ],
-    title=pe.title(text="Counter takings"),
+    TitleParams=pe.TitleParams(text="Counter takings"),
 )
 chart = pe.Update(
     chart,
-    axis=pe.axis(axis="y", name="Takings"),
+    AxisParams=pe.AxisParams(axis="y", name="Takings"),
 )

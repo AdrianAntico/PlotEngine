@@ -20,11 +20,8 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Rings',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
+    TitleParams=pe.TitleParams(text='Rings', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
     center=['50%', '60%'],
     radius=['12%', '64%'],
 )

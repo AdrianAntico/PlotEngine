@@ -10,10 +10,10 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y=['amount', 'plan'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,

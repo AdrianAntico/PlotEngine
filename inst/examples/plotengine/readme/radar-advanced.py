@@ -11,10 +11,10 @@ chart = pe.Radar(
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Profiles',
     ),
-    radar=pe.radar(
+    RadarParams=pe.RadarParams(
         radius='68%',
     ),
 )

@@ -12,13 +12,13 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    series=[
-        pe.series(
-            axisLine=pe.axisLine(
-                lineStyle=pe.lineStyle(
+    SeriesParams=[
+        pe.SeriesParams(
+            AxisLineParams=pe.AxisLineParams(
+                LineStyleParams=pe.LineStyleParams(
                     width=14,
                 ),
             ),

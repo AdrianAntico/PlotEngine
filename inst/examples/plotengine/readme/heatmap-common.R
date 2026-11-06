@@ -7,6 +7,6 @@ heat <- data.table(
 )
 print(heat)
 chart <- PlotEngine::Update(
-  PlotEngine::Heatmap(data = heat, x = "x", y = "y", value = "value", title = PlotEngine::title(text = "Grid")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Column"), PlotEngine::axis(axis = "y", name = "Row"))
+  PlotEngine::Heatmap(data = heat, x = "x", y = "y", value = "value", TitleParams = PlotEngine::TitleParams(text = "Grid")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Column"), PlotEngine::AxisParams(axis = "y", name = "Row"))
 )

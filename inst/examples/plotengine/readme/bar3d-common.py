@@ -12,7 +12,7 @@ chart = pe.Bar3D(
     y='y',
     z='z',
     id='name',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Heights',
     ),
 )

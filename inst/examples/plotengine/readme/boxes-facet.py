@@ -14,7 +14,7 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Summaries',
     ),
     group='lab',

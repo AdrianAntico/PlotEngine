@@ -11,7 +11,7 @@ funnel_b <- data.table(
 print(funnel_a)
 print(funnel_b)
 chart <- PlotEngine::Display(
-  list(PlotEngine::Funnel(data = funnel_a, label = "stage", value = "n", title = PlotEngine::title(text = "Front")), PlotEngine::Funnel(data = funnel_b, label = "stage", value = "n", title = PlotEngine::title(text = "Patio"))),
+  list(PlotEngine::Funnel(data = funnel_a, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Front")), PlotEngine::Funnel(data = funnel_b, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Patio"))),
   columns = 2,
   titles = c("Front", "Patio")
 )

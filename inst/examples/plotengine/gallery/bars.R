@@ -12,7 +12,7 @@ chart <- Bars(
   x = "Category",
   y = "Value",
   theme = "studio",
-  title = title(
+  TitleParams = TitleParams(
     text = "Compare supplied categories"
   )
 )

@@ -25,8 +25,8 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )

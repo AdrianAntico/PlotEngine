@@ -101,7 +101,7 @@ line = pe.Lines(
     y='value',
     keys='id',
     selection_group='atlas',
-    toolbox=pe.toolbox(show=False),
+    ToolboxParams=pe.ToolboxParams(show=False),
 )
 bars = pe.Bars(
     first,
@@ -109,7 +109,7 @@ bars = pe.Bars(
     y='comparison',
     keys='id',
     selection_group='atlas',
-    toolbox=pe.toolbox(show=False),
+    ToolboxParams=pe.ToolboxParams(show=False),
 )
 chart = pe.World(
     data,

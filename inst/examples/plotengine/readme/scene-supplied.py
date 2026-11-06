@@ -14,7 +14,7 @@ chart = pe.Scene(
     scene_nodes,
     links,
     layout='supplied',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Scene',
     ),
 )

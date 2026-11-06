@@ -12,7 +12,5 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )

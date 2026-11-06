@@ -14,5 +14,5 @@ print(links)
 chart <- PlotEngine::Chord(
   nodes,
   links,
-  title = PlotEngine::title(text = "Route mass")
+  title = "Route mass"
 )

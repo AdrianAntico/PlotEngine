@@ -7,6 +7,6 @@ chart <- PlotEngine::Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Heights"),
+  TitleParams = PlotEngine::TitleParams(text = "Heights"),
   theme = "editorial"
 )

@@ -13,7 +13,7 @@ chart = pe.Forest(
     lower='lower',
     upper='upper',
     reference=0,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Intervals',
     ),
 )

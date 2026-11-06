@@ -15,7 +15,7 @@ chart = pe.Heatmap(
     value='value',
     domain=[-1.0, 9.0],
     theme='aurora',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Read every supplied cell',
         subtext='Illustrative supplied observations; no analytical result asserted',
     ),

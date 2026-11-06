@@ -9,5 +9,5 @@ chart <- PlotEngine::Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix")
+  title = "Counter mix"
 )

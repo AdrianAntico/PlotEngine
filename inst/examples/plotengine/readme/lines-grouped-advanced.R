@@ -12,7 +12,7 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   theme = "editorial",
-  title = PlotEngine::title(text = "By counter"),
-  lineStyle = PlotEngine::lineStyle(width = 4),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
+  LineStyleParams = PlotEngine::LineStyleParams(width = 4),
   smooth = TRUE
 )

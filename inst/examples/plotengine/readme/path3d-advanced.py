@@ -13,7 +13,7 @@ chart = pe.Path3D(
     z='z',
     path='path',
     order='step',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Paths',
     ),
 )

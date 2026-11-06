@@ -19,6 +19,13 @@ def current_readme_api(text):
                 r'\bLiveSession\.select\b', r'\blive\.relayout\b',
                 r'\bselection_keys\b', r'\bdesigns?\s*=',
                 r'spec and NativeChart record', r'NativeChart and NativeChart']
+    schema_path=Path(__file__).resolve().parents[1]/'inst/schema/echarts-option-6.1.0.json'
+    if schema_path.exists():
+        constructors=json.loads(schema_path.read_text(encoding='utf-8'))['public_api']['constructors']
+        old='(?:'+'|'.join(re.escape(n) for n in sorted(constructors,key=len,reverse=True))+')'
+        patterns.extend([r'\b(?:pe\.|PlotEngine::)'+old+r'\b',
+                         r'\b(?:formals|inspect\.signature)\(\s*(?:pe\.|PlotEngine::)?'+old+r'\s*\)',
+                         r'\bformatter\s*=\s*(?:pe\.)?JS\s*\('])
     for pattern in patterns:
         match = re.search(pattern, text)
         if match:

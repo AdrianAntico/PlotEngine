@@ -11,5 +11,5 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Stations")
+  TitleParams = PlotEngine::TitleParams(text = "Stations")
 )

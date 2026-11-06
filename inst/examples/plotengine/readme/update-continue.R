@@ -15,5 +15,5 @@ revised <- copy(sales)[, amount := amount + 1]
 chart <- Update(
   chart,
   data=revised,
-  title=title(text="Revised takings")
+  TitleParams=TitleParams(text="Revised takings")
 )

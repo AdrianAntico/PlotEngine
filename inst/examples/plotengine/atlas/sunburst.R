@@ -19,11 +19,8 @@ print(PlotOption(chart))
 
 customized <- Update(
   chart,
-  title = title(
-    text = "Rings",
-    fontSize = 24
-  ),
-  tooltip = tooltip(confine = TRUE),
+  TitleParams = TitleParams(text = "Rings", TextStyleParams = TextStyleParams(fontSize = 24)),
+  TooltipParams = TooltipParams(confine = TRUE),
   center = c('50%', '60%'),
   radius = c('12%', '64%')
 )

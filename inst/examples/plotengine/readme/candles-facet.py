@@ -9,7 +9,7 @@ print(candles_book)
 chart = pe.Candles(
     data=candles_book,
     x='day',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Sessions',
     ),
     group='book',

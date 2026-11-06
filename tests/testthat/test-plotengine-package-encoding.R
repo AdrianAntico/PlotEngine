@@ -28,6 +28,6 @@ test_that("Forest generated heading metrics and reference caption follow the res
  o<-PlotOption(c)
  expect_gte(o$title$textStyle$lineHeight,o$title$textStyle$fontSize)
  expect_true(grepl("\u00b7 Reference 1",o$title$subtext,fixed=TRUE))
- explicit<-Update(c,title=title(textStyle=textStyle(lineHeight=42)))
+ explicit<-Update(c,TitleParams=TitleParams(TextStyleParams=TextStyleParams(lineHeight=42)))
  expect_identical(PlotOption(explicit)$title$textStyle$lineHeight,42)
 })

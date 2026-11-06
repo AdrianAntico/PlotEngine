@@ -21,6 +21,6 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   guide = list("heading" = "heading", "text" = "note", "xlim" = c("xmin", "xmax"), "ylim" = c("ymin", "ymax"), "point" = c("px", "py", "plabel")),
-  views = list(PlotEngine::Points(data = guide_frame, x = "x", y = "y", title = PlotEngine::title(text = "Position"))),
+  views = list(PlotEngine::Points(data = guide_frame, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "Position"))),
   columns = 1
 )

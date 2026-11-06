@@ -10,10 +10,10 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='January',
     ),
-    calendar=pe.calendar(
+    CalendarParams=pe.CalendarParams(
         cellSize=[18, 18],
     ),
 )

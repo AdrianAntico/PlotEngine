@@ -16,5 +16,5 @@ chart <- PlotEngine::Parallel(
   variables=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"),
   id="id",
   group="cohort",
-  title=PlotEngine::title(text="Cup profiles")
+  TitleParams=PlotEngine::TitleParams(text="Cup profiles")
 )

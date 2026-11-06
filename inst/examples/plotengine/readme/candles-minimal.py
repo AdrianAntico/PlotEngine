@@ -9,7 +9,5 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title=pe.title(
-        text='Sessions',
-    ),
+    title='Sessions',
 )

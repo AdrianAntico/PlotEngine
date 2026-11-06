@@ -10,7 +10,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -18,30 +18,30 @@ chart = pe.Lines(
 chart = pe.Update(
     chart,
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
         bottom=8,
         orient='horizontal',
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )

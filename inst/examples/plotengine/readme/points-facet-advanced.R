@@ -12,7 +12,7 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Tickets and plan"),
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )

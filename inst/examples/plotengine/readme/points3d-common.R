@@ -11,5 +11,5 @@ chart <- PlotEngine::Points3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Points")
+  TitleParams = PlotEngine::TitleParams(text = "Points")
 )

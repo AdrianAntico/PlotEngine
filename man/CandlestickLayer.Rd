@@ -1,123 +1,76 @@
+\encoding{UTF-8}
 \name{CandlestickLayer}
 \alias{CandlestickLayer}
-\title{CandlestickLayer}
-\description{Create a new CandlestickLayer representation from exact supplied observations.}
-\usage{CandlestickLayer(
-  `y`=.pe_missing,
-  `axis`=0L,
-  `id`=.pe_missing,
-  `name`=.pe_missing,
-  `blur`=.pe_missing,
-  `colorLayer`=.pe_missing,
-  `emphasis`=.pe_missing,
-  `itemStyle`=.pe_missing,
-  `label`=.pe_missing,
-  `labelLine`=.pe_missing,
-  `markArea`=.pe_missing,
-  `markLine`=.pe_missing,
-  `markPoint`=.pe_missing,
-  `select`=.pe_missing,
-  `stateAnimation`=.pe_missing,
-  `tooltip`=.pe_missing,
-  `animation`=.pe_missing,
-  `animationDelay`=.pe_missing,
-  `animationDelayUpdate`=.pe_missing,
-  `animationDuration`=.pe_missing,
-  `animationDurationUpdate`=.pe_missing,
-  `animationEasing`=.pe_missing,
-  `animationEasingUpdate`=.pe_missing,
-  `animationThreshold`=.pe_missing,
-  `barMaxWidth`=.pe_missing,
-  `barMinWidth`=.pe_missing,
-  `barWidth`=.pe_missing,
-  `blendMode`=.pe_missing,
-  `clip`=.pe_missing,
-  `color`=.pe_missing,
-  `colorBy`=.pe_missing,
-  `coord`=.pe_missing,
-  `coordinateSystem`=.pe_missing,
-  `coordinateSystemUsage`=.pe_missing,
-  `cursor`=.pe_missing,
-  `dataGroupId`=.pe_missing,
-  `hoverLayerThreshold`=.pe_missing,
-  `labelLayout`=.pe_missing,
-  `large`=.pe_missing,
-  `largeThreshold`=.pe_missing,
-  `layout`=.pe_missing,
-  `legendHoverLink`=.pe_missing,
-  `mainType`=.pe_missing,
-  `progressive`=.pe_missing,
-  `progressiveChunkMode`=.pe_missing,
-  `progressiveThreshold`=.pe_missing,
-  `selectedMap`=.pe_missing,
-  `selectedMode`=.pe_missing,
-  `seriesLayoutBy`=.pe_missing,
-  `silent`=.pe_missing,
-  `sourceHeader`=.pe_missing,
-  `universalTransition`=.pe_missing,
-  `xAxisId`=.pe_missing,
-  `yAxisId`=.pe_missing,
-  `z`=.pe_missing,
-  `zlevel`=.pe_missing
-)}
+\title{CandlestickLayer supplied-data operation}
+\description{Explicit supplied-data CandlestickLayer operation. Ordinary values stay simple; typed configuration uses matching Params constructors and callbacks use JS-suffixed arguments. No statistical estimation or implicit scientific transformation is performed.}
+\usage{CandlestickLayer(`y`=.pe_missing,`axis`=0L,`id`=.pe_missing,`name`=.pe_missing,`BlurParams`=.pe_missing,`ColorLayerParams`=.pe_missing,`EmphasisParams`=.pe_missing,`ItemStyleParams`=.pe_missing,`LabelParams`=.pe_missing,`LabelLineParams`=.pe_missing,`MarkAreaParams`=.pe_missing,`MarkLineParams`=.pe_missing,`MarkPointParams`=.pe_missing,`SelectParams`=.pe_missing,`StateAnimationParams`=.pe_missing,`TooltipParams`=.pe_missing,`animation`=.pe_missing,`animationDelay`=.pe_missing,`animationDelayJS`=.pe_missing,`animationDelayUpdate`=.pe_missing,`animationDelayUpdateJS`=.pe_missing,`animationDuration`=.pe_missing,`animationDurationJS`=.pe_missing,`animationDurationUpdate`=.pe_missing,`animationDurationUpdateJS`=.pe_missing,`animationEasing`=.pe_missing,`animationEasingJS`=.pe_missing,`animationEasingUpdate`=.pe_missing,`animationEasingUpdateJS`=.pe_missing,`animationThreshold`=.pe_missing,`barMaxWidth`=.pe_missing,`barMinWidth`=.pe_missing,`barWidth`=.pe_missing,`blendMode`=.pe_missing,`clip`=.pe_missing,`ColorParams`=.pe_missing,`color`=.pe_missing,`colorBy`=.pe_missing,`coord`=.pe_missing,`coordinateSystem`=.pe_missing,`coordinateSystemUsage`=.pe_missing,`cursor`=.pe_missing,`dataGroupId`=.pe_missing,`hoverLayerThreshold`=.pe_missing,`LabelLayoutParams`=.pe_missing,`labelLayoutJS`=.pe_missing,`large`=.pe_missing,`largeThreshold`=.pe_missing,`layout`=.pe_missing,`legendHoverLink`=.pe_missing,`mainType`=.pe_missing,`progressive`=.pe_missing,`progressiveChunkMode`=.pe_missing,`progressiveThreshold`=.pe_missing,`selectedMap`=.pe_missing,`selectedMode`=.pe_missing,`seriesLayoutBy`=.pe_missing,`silent`=.pe_missing,`sourceHeader`=.pe_missing,`UniversalTransitionParams`=.pe_missing,`universalTransition`=.pe_missing,`xAxisId`=.pe_missing,`yAxisId`=.pe_missing,`z`=.pe_missing,`zlevel`=.pe_missing)}
 \arguments{
-\item{y}{Ordered supplied column names: open, close, lowest, highest. No quartiles, bounds or values are calculated.}
-\item{axis}{Native zero-based value-axis index for this additional series.}
-\item{id}{Optional authored stable component identifier.}
-\item{name}{Literal name or stable target identity according to this constructor.}
-\item{blur}{Typed blur configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{colorLayer}{Typed colorLayer configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{emphasis}{Typed emphasis configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{itemStyle}{Typed itemStyle configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{label}{Typed label configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{labelLine}{Typed labelLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{markArea}{Typed markArea configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{markLine}{Typed markLine configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{markPoint}{Typed markPoint configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{select}{Typed select configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{stateAnimation}{Typed stateAnimation configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{tooltip}{Typed tooltip configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{animation}{Canonical native animation property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationDelay}{Canonical native animationDelay property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationDelayUpdate}{Canonical native animationDelayUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationDuration}{Canonical native animationDuration property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationDurationUpdate}{Canonical native animationDurationUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationEasing}{Canonical native animationEasing property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationEasingUpdate}{Canonical native animationEasingUpdate property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{animationThreshold}{Canonical native animationThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{barMaxWidth}{Canonical native barMaxWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{barMinWidth}{Canonical native barMinWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{barWidth}{Canonical native barWidth property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{blendMode}{Canonical native blendMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{clip}{Canonical native clip property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{color}{Typed color configuration. Consult its constructor help for every native property; omission inherits existing values and explicit NULL clears.}
-\item{colorBy}{Canonical native colorBy property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{coord}{Canonical native coord property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{coordinateSystem}{Canonical native coordinateSystem property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{coordinateSystemUsage}{Canonical native coordinateSystemUsage property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{cursor}{Canonical native cursor property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{dataGroupId}{Canonical native dataGroupId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{hoverLayerThreshold}{Canonical native hoverLayerThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{labelLayout}{Canonical native labelLayout property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{large}{Canonical native large property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{largeThreshold}{Canonical native largeThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{layout}{Canonical native layout property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{legendHoverLink}{Canonical native legendHoverLink property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{mainType}{Canonical native mainType property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{progressive}{Canonical native progressive property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{progressiveChunkMode}{Canonical native progressiveChunkMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{progressiveThreshold}{Canonical native progressiveThreshold property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{selectedMap}{Canonical native selectedMap property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{selectedMode}{Canonical native selectedMode property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{seriesLayoutBy}{Canonical native seriesLayoutBy property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{silent}{Canonical native silent property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{sourceHeader}{Canonical native sourceHeader property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{universalTransition}{Canonical native universalTransition property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{xAxisId}{Canonical native xAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{yAxisId}{Canonical native yAxisId property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{z}{Canonical native z property; accepted declaration and applicability come from the pinned ECharts authority.}
-\item{zlevel}{Canonical native zlevel property; accepted declaration and applicability come from the pinned ECharts authority.}
+\item{BlurParams}{One BlurParams value. Authors the native blur property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{ColorLayerParams}{One ColorLayerParams value or an ordered collection of ColorLayerParams values (an empty collection explicitly retires those native components). Authors the native colorLayer property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{ColorParams}{One ColorParams value or an ordered collection of ColorParams values (an empty collection explicitly retires those native components). Authors the native color property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{EmphasisParams}{One EmphasisParams value. Authors the native emphasis property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{ItemStyleParams}{One ItemStyleParams value. Authors the native itemStyle property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{LabelLayoutParams}{One LabelLayoutParams value. Authors the native labelLayout property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{LabelLineParams}{One LabelLineParams value. Authors the native labelLine property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{LabelParams}{One LabelParams value. Authors the native label property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{MarkAreaParams}{One MarkAreaParams value. Authors the native markArea property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{MarkLineParams}{One MarkLineParams value. Authors the native markLine property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{MarkPointParams}{One MarkPointParams value. Authors the native markPoint property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{SelectParams}{One SelectParams value. Authors the native select property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{StateAnimationParams}{One StateAnimationParams value. Authors the native stateAnimation property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{TooltipParams}{One TooltipParams value or an ordered collection of TooltipParams values (an empty collection explicitly retires those native components). Authors the native tooltip property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{UniversalTransitionParams}{One UniversalTransitionParams value. Authors the native universalTransition property. Raw configuration dictionaries and a different Params type refuse. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animation}{Authors the native animation property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDelay}{Authors the native animationDelay property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDelayJS}{Explicit JS(...) callback or native host expression for animationDelay. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDelayUpdate}{Authors the native animationDelayUpdate property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDelayUpdateJS}{Explicit JS(...) callback or native host expression for animationDelayUpdate. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDuration}{Authors the native animationDuration property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDurationJS}{Explicit JS(...) callback or native host expression for animationDuration. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDurationUpdate}{Authors the native animationDurationUpdate property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationDurationUpdateJS}{Explicit JS(...) callback or native host expression for animationDurationUpdate. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationEasing}{Authors the native animationEasing property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationEasingJS}{Explicit JS(...) callback or native host expression for animationEasing. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationEasingUpdate}{Authors the native animationEasingUpdate property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationEasingUpdateJS}{Explicit JS(...) callback or native host expression for animationEasingUpdate. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{animationThreshold}{Authors the native animationThreshold property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{axis}{Native axis selector (x, y, radius, angle, single, parallel or the supported 3D selector); defaults to y on AxisParams.}
+\item{barMaxWidth}{Authors the native barMaxWidth property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{barMinWidth}{Authors the native barMinWidth property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{barWidth}{Authors the native barWidth property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{blendMode}{Authors the native blendMode property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{clip}{Authors the native clip property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{color}{Authors the native color property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{colorBy}{Authors the native colorBy property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{coord}{Authors the native coord property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{coordinateSystem}{Authors the native coordinateSystem property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{coordinateSystemUsage}{Authors the native coordinateSystemUsage property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{cursor}{Authors the native cursor property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{dataGroupId}{Authors the native dataGroupId property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{hoverLayerThreshold}{Authors the native hoverLayerThreshold property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{id}{Existing id model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
+\item{labelLayoutJS}{Explicit JS(...) callback or native host expression for labelLayout. Mutually exclusive with its ordinary/Params alternative. Existing Trust authorization is required; naming grants no execution permission. Ordered/named callback assignments require an explicit multiple SeriesParams target. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{large}{Authors the native large property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{largeThreshold}{Authors the native largeThreshold property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{layout}{Authors the native layout property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{legendHoverLink}{Authors the native legendHoverLink property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{mainType}{Authors the native mainType property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{name}{Existing name model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
+\item{progressive}{Authors the native progressive property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{progressiveChunkMode}{Authors the native progressiveChunkMode property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{progressiveThreshold}{Authors the native progressiveThreshold property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{selectedMap}{Authors the native selectedMap property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{selectedMode}{Authors the native selectedMode property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{seriesLayoutBy}{Authors the native seriesLayoutBy property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{silent}{Authors the native silent property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{sourceHeader}{Authors the native sourceHeader property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{universalTransition}{Authors the native universalTransition property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{xAxisId}{Authors the native xAxisId property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{y}{Existing y model, domain, data-role or lifecycle argument; it is not renamed as configuration.}
+\item{yAxisId}{Authors the native yAxisId property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{z}{Authors the native z property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
+\item{zlevel}{Authors the native zlevel property. Ordinary value only; typed configurations and executable JS refuse in this argument. Omission inherits native/theme or retained values; explicit None/NULL clears. Arrays retain native ordering; no silent recycling. Enclosing native contexts validate applicability.}
 }
-\value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}
-\details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}
-\seealso{\code{title}, \code{lineStyle}, \code{axis}, \code{series}}
+\details{Omitted arguments preserve retained/default values; explicit NULL clears where the scientific contract permits it. Typed component collections retain native order and applicability. Configuration does not replace admitted observations, identities or native geometry. Use explicit data/replacement operations for scientific input changes. See the executable README examples for every supported family, layers, composition, themes and persistence.}
+\value{A retained chart, typed layer/theme value, or existing live receipt appropriate to this operation.}
+\seealso{\code{TitleParams}, \code{SeriesParams}, \code{AxisParams}}

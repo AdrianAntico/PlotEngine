@@ -11,5 +11,5 @@ chart <- PlotEngine::Sankey(
   source = "source",
   target = "target",
   value = "value",
-  title = PlotEngine::title(text = "Crate flow")
+  TitleParams = PlotEngine::TitleParams(text = "Crate flow")
 )

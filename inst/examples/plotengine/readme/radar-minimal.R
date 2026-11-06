@@ -13,5 +13,5 @@ chart <- PlotEngine::Radar(
   variables = c("clarity", "coverage", "stability", "speed"),
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  title = PlotEngine::title(text = "Profiles")
+  title = "Profiles"
 )

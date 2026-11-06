@@ -12,5 +12,5 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = "tabs",
-  title = PlotEngine::title(text = "Counter takings")
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
 )

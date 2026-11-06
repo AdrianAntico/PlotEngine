@@ -12,7 +12,7 @@ chart = pe.Vectors(
     y='y',
     xend='xend',
     yend='yend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
     theme='editorial',

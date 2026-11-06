@@ -16,13 +16,10 @@ print(pe.PlotOption(chart))
 
 customized = pe.Update(
     chart,
-    title=pe.title(
-        text='Heights',
-        fontSize=24,
-    ),
-    tooltip=pe.tooltip(confine=True),
-    grid3D=pe.grid3D(
-        viewControl=pe.viewControl(
+    TitleParams=pe.TitleParams(text='Heights', TextStyleParams=pe.TextStyleParams(fontSize=24)),
+    TooltipParams=pe.TooltipParams(confine=True),
+    Grid3DParams=pe.Grid3DParams(
+        ViewControlParams=pe.ViewControlParams(
             alpha=32,
             beta=35,
             distance=260,

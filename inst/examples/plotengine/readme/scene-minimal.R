@@ -15,5 +15,5 @@ chart <- PlotEngine::Scene(
   nodes,
   links,
   layout = "layered",
-  title = PlotEngine::title(text = "Scene")
+  title = "Scene"
 )

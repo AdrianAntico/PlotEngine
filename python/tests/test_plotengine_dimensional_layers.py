@@ -17,7 +17,7 @@ def test_supplied_dimensional_layers_survive_update_and_archive(constructor,colu
  assert pe.PlotOption(edited)['series'][1]['encode']['y']==columns
  path=tmp_path/(native+'.json');pe.Save(edited,path)
  assert pe.PlotOption(pe.Open(path))==pe.PlotOption(edited)
- styled=pe.Update(edited,series=pe.series(target='supplied',itemStyle=pe.itemStyle(borderWidth=3)))
+ styled=pe.Update(edited,SeriesParams=pe.SeriesParams(target='supplied',ItemStyleParams=pe.ItemStyleParams(borderWidth=3)))
  assert pe.PlotOption(styled)['series'][1]['itemStyle']['borderWidth']==3
  assert pe.PlotOption(styled)['dataset']==pe.PlotOption(edited)['dataset']
  with pytest.raises(ValueError,match='distinct supplied columns'):constructor(columns[:-1])
@@ -37,7 +37,7 @@ def test_grouped_dimensional_layers_keep_unique_stable_ids_and_exact_rows(constr
   for column in columns:
    assert [struct.pack('>d',x) for x in source[column]]==[struct.pack('>d',x) for x in rows[column].to_list()]
  target=next(s for s in option['series'] if s['type']==native)
- styled=pe.Update(c,series=pe.series(target=target['id'],itemStyle=pe.itemStyle(borderWidth=3)))
+ styled=pe.Update(c,SeriesParams=pe.SeriesParams(target=target['id'],ItemStyleParams=pe.ItemStyleParams(borderWidth=3)))
  assert pe.PlotOption(styled)['dataset']==option['dataset']
  assert [s['id'] for s in pe.PlotOption(styled)['series']]==[s['id'] for s in option['series']]
  reordered=pe.Update(c,data=d.reverse())

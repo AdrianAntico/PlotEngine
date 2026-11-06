@@ -11,6 +11,6 @@ chart <- PlotEngine::Lines(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   display = list("type" = "grid", "layout" = c("Harbor Harbor", "Market Garden"), "widths" = c(2, 1), "breakpoints" = list("700" = c("Harbor", "Market", "Garden")))
 )

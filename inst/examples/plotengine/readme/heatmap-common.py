@@ -12,16 +12,16 @@ chart = pe.Update(
         x='x',
         y='y',
         value='value',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Grid',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Column',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Row',
         )

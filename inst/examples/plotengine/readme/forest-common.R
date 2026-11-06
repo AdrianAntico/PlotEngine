@@ -14,5 +14,5 @@ chart <- PlotEngine::Forest(
   lower = "lower",
   upper = "upper",
   reference = 0,
-  title = PlotEngine::title(text = "Intervals")
+  TitleParams = PlotEngine::TitleParams(text = "Intervals")
 )

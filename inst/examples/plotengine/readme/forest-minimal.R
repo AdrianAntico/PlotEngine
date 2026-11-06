@@ -13,5 +13,5 @@ chart <- PlotEngine::Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = PlotEngine::title(text = "Supplied effects")
+  title = "Supplied effects"
 )

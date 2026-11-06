@@ -12,5 +12,5 @@ chart <- PlotEngine::Distribution(
   y = "y",
   group = "series",
   kind = "density",
-  title = PlotEngine::title(text = "Curves")
+  TitleParams = PlotEngine::TitleParams(text = "Curves")
 )

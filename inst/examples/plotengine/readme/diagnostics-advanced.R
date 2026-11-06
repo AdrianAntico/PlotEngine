@@ -9,6 +9,6 @@ chart <- PlotEngine::Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = PlotEngine::title(text = "Residuals"),
+  TitleParams = PlotEngine::TitleParams(text = "Residuals"),
   symbolSize = 16
 )

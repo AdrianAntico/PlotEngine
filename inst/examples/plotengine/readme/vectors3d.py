@@ -14,7 +14,7 @@ chart = pe.Vectors3D(
     xend='xend',
     yend='yend',
     zend='zend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )

@@ -10,28 +10,28 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
 )
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
         bottom=8,
         orient='horizontal',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )

@@ -11,5 +11,5 @@ chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Shelf area")
+  title = "Shelf area"
 )

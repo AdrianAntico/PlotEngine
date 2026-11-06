@@ -10,6 +10,6 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  title = PlotEngine::title(text = "Takings and plan"),
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )

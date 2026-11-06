@@ -11,7 +11,7 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Curve',
     ),
     group='series',

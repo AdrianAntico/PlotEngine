@@ -13,6 +13,6 @@ chart <- PlotEngine::Vectors(
   y = "y",
   xend = "xend",
   yend = "yend",
-  title = PlotEngine::title(text = "Vectors"),
+  TitleParams = PlotEngine::TitleParams(text = "Vectors"),
   theme = "editorial"
 )

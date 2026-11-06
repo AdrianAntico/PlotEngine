@@ -10,7 +10,7 @@ chart = pe.Pie(
     data=pie_desk,
     label='name',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
     group='desk',

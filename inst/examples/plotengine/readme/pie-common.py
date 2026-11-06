@@ -10,7 +10,7 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
     radius=['55%', '75%'],

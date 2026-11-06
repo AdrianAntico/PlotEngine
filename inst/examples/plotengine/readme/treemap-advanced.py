@@ -10,10 +10,10 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tree',
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         formatter='{b}: {c}',
     ),
 )

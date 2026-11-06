@@ -17,7 +17,7 @@ chart = pe.World(
             data=evo,
             x='x',
             y='y',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='States',
             ),
         )

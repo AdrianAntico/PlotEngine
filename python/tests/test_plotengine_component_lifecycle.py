@@ -5,17 +5,17 @@ import plotengine as pe
 def source():return pl.DataFrame({'x':['A','B'],'a':[1.0000000000000002,-0.],'b':[3.,4.]})
 
 def test_clear_replace_and_reintroduce_components_keep_science(tmp_path):
- c=pe.Lines(source(),x='x',y=['a','b'],legend=[pe.legend(id='first',data=['a']),pe.legend(id='second',data=['b'],orient='vertical')])
+ c=pe.Lines(source(),x='x',y=['a','b'],LegendParams=[pe.LegendParams(id='first',data=['a']),pe.LegendParams(id='second',data=['b'],orient='vertical')])
  before=pe.PlotOption(c)
- cleared=pe.Update(c,legend=None)
+ cleared=pe.Update(c,LegendParams=None)
  assert pe.PlotOption(cleared)['legend']==[]
  assert pe.PlotOption(cleared)['series']==before['series']
  assert pe.PlotOption(cleared)['dataset']==before['dataset']
- replaced=pe.Update(c,legend=[pe.legend(id='second',right=12)],replaceMerge=['legend'])
+ replaced=pe.Update(c,LegendParams=[pe.LegendParams(id='second',right=12)],replaceMerge=['legend'])
  assert len(pe.PlotOption(replaced)['legend'])==1
  assert pe.PlotOption(replaced)['legend'][0]['id']=='second'
  assert pe.PlotOption(replaced)['legend'][0]['orient']=='vertical'
- restored=pe.Update(cleared,legend=pe.legend(id='new',show=True))
+ restored=pe.Update(cleared,LegendParams=pe.LegendParams(id='new',show=True))
  assert pe.PlotOption(restored)['legend'][0]['id']=='new'
  for i,chart in enumerate((cleared,replaced,restored)):
   path=tmp_path/('case'+str(i)+'.json');pe.Save(chart,path)
@@ -30,12 +30,12 @@ def test_world_component_retirement_domains_and_saved_frames(tmp_path):
  d=pl.DataFrame({'t':[0.,0.,1.,1.],'id':['a','b','a','b'],'x':['A','B','A','B'],'y':[-0.,1.0000000000000002,2.,3.]})
  first=d.filter(pl.col('t')==0)
  w=pe.World(d,[pe.Lines(first,x='x',y='y'),pe.Points(first,x='x',y='y')],time='t',keys='id')
- changed=pe.Update(w,view=0,legend=None,axis=pe.axis(axis='y',min=-1,max=4))
+ changed=pe.Update(w,view=0,LegendParams=None,AxisParams=pe.AxisParams(axis='y',min=-1,max=4))
  assert changed.charts[1] is w.charts[1] and changed.charts[0]._frames is w.charts[0]._frames
  assert changed.charts[0]._option['legend']==[]
  axis=changed.charts[0]._option['yAxis'];axis=axis[0] if isinstance(axis,list) else axis
  assert axis['min']==-1 and axis['max']==4
- restored=pe.Update(changed,view=0,legend=pe.legend(show=True))
+ restored=pe.Update(changed,view=0,LegendParams=pe.LegendParams(show=True))
  assert pe.PlotOption(restored)[0]['legend'][0]['show'] is True
  p=tmp_path/'world-components.json';pe.Save(restored,p);opened=pe.Open(p)
  assert pe.PlotOption(opened)==pe.PlotOption(restored)
@@ -49,4 +49,4 @@ def test_live_empty_option_manager_collections_refuse_before_send():
   live._send=unexpected
   for kwargs in ({'media':None},{'media':[]},{'options':None},{'options':[]}):
    with pytest.raises(ValueError,match='UPDATE_OPTION_COLLECTION'):pe.Update(live,**kwargs)
- assert pe.PlotOption(pe.Update(c,media=[])).get('media')==[]
+ assert pe.PlotOption(pe.Update(c,MediaParams=[])).get('media')==[]

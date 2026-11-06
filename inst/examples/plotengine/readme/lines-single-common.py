@@ -10,18 +10,18 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    label=pe.label(
+    LabelParams=pe.LabelParams(
         show=True,
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )

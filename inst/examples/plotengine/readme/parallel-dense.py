@@ -13,7 +13,7 @@ chart = pe.Parallel(
     variables=['Bean density', 'Roast minutes', 'Crema depth', 'Cup acidity', 'Soluble yield percent'],
     id='id',
     group='cohort',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cup profiles',
     ),
 )

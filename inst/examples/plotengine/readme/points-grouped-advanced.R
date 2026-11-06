@@ -11,7 +11,7 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter"),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
   theme = "editorial",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )

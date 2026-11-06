@@ -11,7 +11,7 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter"),
-  legend = PlotEngine::legend(show = TRUE, left = "right", top = "middle", orient = "vertical"),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "right", top = "middle", orient = "vertical"),
   symbolSize = 16
 )

@@ -10,7 +10,7 @@ chart <- PlotEngine::Pie(
   data = pie_desk,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
   group = "desk",
   display = "grid",
   roseType = "area"

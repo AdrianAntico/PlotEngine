@@ -9,5 +9,5 @@ chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = PlotEngine::title(text = "January")
+  title = "January"
 )

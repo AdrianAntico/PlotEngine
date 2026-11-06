@@ -11,7 +11,7 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stacked counters',
     ),
     theme='ink',

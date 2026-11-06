@@ -10,6 +10,6 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  layers = list(PlotEngine::LineLayer(y = "plan", lineStyle = PlotEngine::lineStyle(type = "dashed"), name = "Plan")),
-  title = PlotEngine::title(text = "Takings and plan")
+  layers = list(PlotEngine::LineLayer(y = "plan", LineStyleParams = PlotEngine::LineStyleParams(type = "dashed"), name = "Plan")),
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan")
 )

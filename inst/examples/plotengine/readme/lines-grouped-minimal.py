@@ -11,7 +11,5 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
-        text='By counter',
-    ),
+    title='By counter',
 )

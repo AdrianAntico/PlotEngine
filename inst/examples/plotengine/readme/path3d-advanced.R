@@ -15,5 +15,5 @@ chart <- PlotEngine::Path3D(
   z = "z",
   path = "path",
   order = "step",
-  title = PlotEngine::title(text = "Paths")
+  TitleParams = PlotEngine::TitleParams(text = "Paths")
 )

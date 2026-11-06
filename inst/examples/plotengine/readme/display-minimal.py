@@ -12,17 +12,13 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            title=pe.title(
-                text='Takings',
-            ),
+            title='Takings',
         ),
         pe.Bars(
             data=sales,
             x='month',
             y='plan',
-            title=pe.title(
-                text='Plan',
-            ),
+            title='Plan',
         )
     ],
     columns=2,

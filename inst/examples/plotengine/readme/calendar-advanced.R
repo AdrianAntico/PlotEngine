@@ -9,6 +9,6 @@ chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = PlotEngine::title(text = "January"),
-  calendar = PlotEngine::calendar(cellSize = c(18, 18))
+  TitleParams = PlotEngine::TitleParams(text = "January"),
+  CalendarParams = PlotEngine::CalendarParams(cellSize = c(18, 18))
 )

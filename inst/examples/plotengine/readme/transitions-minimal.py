@@ -14,7 +14,5 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title=pe.title(
-        text='States',
-    ),
+    title='States',
 )

@@ -10,7 +10,5 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title=pe.title(
-        text='January',
-    ),
+    title='January',
 )

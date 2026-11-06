@@ -11,7 +11,7 @@ chart = pe.Ternary(
     a='a',
     b='b',
     c='c',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cup compositions',
     ),
 )

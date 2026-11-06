@@ -19,7 +19,7 @@ chart = pe.Boxes(
     q3='q3',
     upper='upper',
     outliers=outliers,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Summaries',
     ),
 )

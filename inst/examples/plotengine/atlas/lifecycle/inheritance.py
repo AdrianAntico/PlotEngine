@@ -11,11 +11,8 @@ base = pe.Theme(
 research = pe.Theme(
     'research',
     extends=base,
-    lineStyle=pe.lineStyle(width=4),
-    title=pe.title(
-        fontSize=24,
-        fontFamily='Georgia, serif',
-    ),
+    LineStyleParams=pe.LineStyleParams(width=4),
+    TitleParams=pe.TitleParams(TextStyleParams=pe.TextStyleParams(fontSize=24, fontFamily='Georgia, serif')),
 )
 print(research.inspect())
 with TemporaryDirectory() as directory:
@@ -36,8 +33,8 @@ customized = pe.Lines(
 )
 customized = pe.Update(
     customized,
-    series=pe.series(target='Comparison',
-        lineStyle=pe.lineStyle(
+    SeriesParams=pe.SeriesParams(target='Comparison',
+        LineStyleParams=pe.LineStyleParams(
             type='dashed',
             width=2,
         ),

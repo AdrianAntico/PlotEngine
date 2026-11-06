@@ -17,7 +17,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     theme=theme,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )

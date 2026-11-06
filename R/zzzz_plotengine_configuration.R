@@ -146,7 +146,8 @@ perTarget <- function(values) {
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
  if(name=='axis') {
-  selector<-values$axis;if(identical(selector,.pe_missing))selector<-'y'
+  selector<-if('axis'%in%names(values))values$axis else .pe_missing
+  if(identical(selector,.pe_missing))selector<-'y'
   native<-if(is.character(selector)&&length(selector)==1L).pe_authority()$axis_targets[[selector]] else NULL
   if(is.null(native))stop('axis selector must be one of ',paste(names(.pe_authority()$axis_targets),collapse=', '),call.=FALSE)
   properties<-.pe_authority()$public_api$constructors[[native]]$properties

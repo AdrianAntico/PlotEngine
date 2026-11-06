@@ -9,8 +9,8 @@ base = pe.Theme("nocturne")
 research = pe.Theme(
     "research",
     extends=base,
-    lineStyle=pe.lineStyle(width=4),
-    title=pe.title(fontSize=22),
+    LineStyleParams=pe.LineStyleParams(width=4),
+    TitleParams=pe.TitleParams(TextStyleParams=pe.TextStyleParams(fontSize=22)),
 )
 chart = pe.Lines(
     data,

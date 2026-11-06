@@ -12,16 +12,16 @@ chart = pe.Update(
         x='fitted',
         y='residual',
         kind='residuals',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Residuals',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Fitted',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Residual',
         )

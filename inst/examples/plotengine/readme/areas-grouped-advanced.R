@@ -11,8 +11,8 @@ chart <- PlotEngine::Areas(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Stacked counters"),
+  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
   theme = "ink",
   stack = "total",
-  areaStyle = PlotEngine::areaStyle(opacity = 0.45)
+  AreaStyleParams = PlotEngine::AreaStyleParams(opacity = 0.45)
 )

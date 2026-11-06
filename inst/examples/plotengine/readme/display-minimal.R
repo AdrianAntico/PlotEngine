@@ -7,7 +7,7 @@ sales <- data.table(
 )
 print(sales)
 chart <- PlotEngine::Display(
-  list(PlotEngine::Lines(data = sales, x = "month", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = sales, x = "month", y = "plan", title = PlotEngine::title(text = "Plan"))),
+  list(PlotEngine::Lines(data = sales, x = "month", y = "amount", title = "Takings"), PlotEngine::Bars(data = sales, x = "month", y = "plan", title = "Plan")),
   columns = 2,
   titles = c("Takings", "Plan")
 )
