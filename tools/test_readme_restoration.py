@@ -2,6 +2,7 @@
 from pathlib import Path
 import ast,json,re,unittest
 from build_readme_m6 import render
+from check_plotengine_docs import current_readme_api
 ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readme'
 class RestorationTests(unittest.TestCase):
  def test_original_coverage(self):
@@ -23,6 +24,16 @@ class RestorationTests(unittest.TestCase):
  def test_no_retired_calls(self):
   for r in json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples']:
    text=(ROOT/r['source']).read_text(encoding='utf-8');self.assertNotRegex(text,r'\bvi_[a-z]+\s*\(|visualization_intelligence|\.customize\s*\(|\.save\s*\(|\.export\s*\(')
+ def test_current_explanatory_content(self):
+  current_readme_api(render())
+  content=json.loads((EX/'CONTENT.json').read_text(encoding='utf-8'))
+  for category in content['categories']:current_readme_api(' '.join(category[:3]))
+  for family in content['families']:
+   current_readme_api(family['blurb'])
+   for example in family['examples']:
+    current_readme_api(example['title']+' '+example.get('note',''))
+  # Historical api labels stay in the original-source inventory, never teaching prose.
+  self.assertTrue(any('vi_update' in e.get('api',[]) for f in content['families'] for e in f['examples']))
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:

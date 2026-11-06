@@ -9,6 +9,22 @@ BAD=['\u00c3\u0192','\u00c3\u201a','\u00c2\u00b7','\u00e2\u20ac','\ufffd']
 def text_integrity(text):
     found=[p for p in BAD if p in text]
     if found:raise ValueError('Known mojibake: '+repr(found))
+def current_readme_api(text):
+    """Current README teaching must not leak historical API inventory labels.
+
+    Apply to the complete document (including fenced examples). Original-source
+    metadata is checked for correspondence separately, not treated as usage.
+    """
+    patterns = [r'\bvi_[A-Za-z0-9_]+', r'\bchart\.update\b',
+                r'\bLiveSession\.select\b', r'\blive\.relayout\b',
+                r'\bselection_keys\b', r'\bdesigns?\s*=',
+                r'spec and NativeChart record', r'NativeChart and NativeChart']
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            line = text.count('\n', 0, match.start()) + 1
+            raise ValueError(f'Obsolete README API instruction at line {line}: {match.group()}')
+
 def prose(text):
     return re.sub(r'^```[^\n]*\n.*?^```\s*$', '',text,flags=re.M|re.S)
 def anchors(text):
@@ -34,6 +50,7 @@ def check_documents(root=ROOT,files=CURRENT):
         path=root/relative
         try:
             text=path.read_text(encoding='utf-8');text_integrity(text);body=prose(text)
+            if relative=='README.md':current_readme_api(text)
             parser=Elements();parser.feed(body)
             if parser.stack:raise ValueError('Unclosed disclosure tags')
             links=parser.links+re.findall(r'!?\[[^]\n]*\]\(([^)\n]+)\)',body)

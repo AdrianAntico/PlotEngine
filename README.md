@@ -46,7 +46,7 @@ An area is a line with a fill. The y values stay the values you supplied.
 
 ![Points](man/figures/readme-14/points-single-minimal-python.png)
 
-Points plot supplied coordinates. Color and size are columns, not computed scores.
+Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.
 
 [Learn Points](#points)
 
@@ -62,7 +62,7 @@ Slice size is the supplied value. A hole makes a donut. A rose keeps one outer r
 
 ![Funnel](man/figures/readme-14/funnel-minimal-python.png)
 
-Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
+Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display.
 
 [Learn Funnel](#funnel)
 
@@ -150,7 +150,7 @@ Residuals, calibration, and ROC views plot the coordinates you supply. The kind 
 
 ![Surface, points, and paths](man/figures/readme-14/surface-minimal-python.png)
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
+Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections.
 
 [Learn Surface, points, and paths](#surface)
 
@@ -254,7 +254,7 @@ A world binds one supplied table to ordinary chart templates and returns a displ
 
 ![Display, tabs, and sections](man/figures/readme-14/display-minimal-python.png)
 
-Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.
+Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
 
 [Learn Display, tabs, and sections](#composition)
 
@@ -426,9 +426,9 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>The same chart as a specification</summary>
+<summary>The same chart with typed native configuration</summary>
 
-spec and NativeChart record the construction. NativeChart and NativeChart build the chart. Python uses the installed registry when designs is omitted. R passes designs=vi_designs() when the specification names a registry theme. The following Update is the same retained edit as the previous example.
+NativeChart builds the line directly from typed series, axis, and title configuration. The examples supply the category labels and amounts from the same table, then use Update with axis(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
 <details>
 <summary>Python / Polars</summary>
@@ -456,7 +456,7 @@ chart = pe.Update(
 )
 ```
 
-![The same chart as a specification - Python / Polars](man/figures/readme-14/api-level-spec-python.png)
+![The same chart with typed native configuration - Python / Polars](man/figures/readme-14/api-level-spec-python.png)
 
 [Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-spec.py)
 
@@ -488,7 +488,7 @@ chart <- Update(
 )
 ```
 
-![The same chart as a specification - R / data.table](man/figures/readme-14/api-level-spec-r.png)
+![The same chart with typed native configuration - R / data.table](man/figures/readme-14/api-level-spec-r.png)
 
 [Complete executable R / data.table](inst/examples/plotengine/readme/api-level-spec.R)
 
@@ -2836,7 +2836,7 @@ chart <- PlotEngine::Areas(
 
 ### Points
 
-Points plot supplied coordinates. Color and size are columns, not computed scores.
+Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.
 
 <details>
 <summary>Single series, minimal</summary>
@@ -3697,7 +3697,7 @@ chart <- PlotEngine::Pie(
 
 ### Funnel
 
-Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.
+Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display.
 
 <details>
 <summary>Supplied stage order</summary>
@@ -6176,7 +6176,7 @@ chart <- PlotEngine::Ternary(
 <details>
 <summary>Corner labels you choose</summary>
 
-labels names the three corners. Python theme= and R design= select the same installed design.
+labels names the three corners. Both examples select Editorial with theme="editorial" and retain the supplied components.
 
 <details>
 <summary>Python / Polars</summary>
@@ -6382,7 +6382,7 @@ chart <- Vectors(
 <details>
 <summary>An explicit theme</summary>
 
-Python names the installed design with theme=. R Vectors takes design= for that same name. Omitting either one applies nocturne.
+Both examples select the installed Editorial theme with theme="editorial". Omitting theme uses Nocturne in both R and Python.
 
 <details>
 <summary>Python / Polars</summary>
@@ -6451,7 +6451,7 @@ chart <- PlotEngine::Vectors(
 
 ### Surface, points, and paths
 
-Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.
+Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections.
 
 <details>
 <summary>Surface</summary>
@@ -6519,7 +6519,7 @@ chart <- PlotEngine::Surface3D(
 <details>
 <summary>Points in three dimensions</summary>
 
-Python Points3D applies nocturne when theme is omitted. R vi_points_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
+Points3D uses theme="nocturne" by default in both R and Python. The example plots the supplied x, y, and z columns without changing their values.
 
 <details>
 <summary>Python / Polars</summary>
@@ -6582,7 +6582,7 @@ chart <- PlotEngine::Points3D(
 <details>
 <summary>Named paths in a supplied order</summary>
 
-path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices. Python Path3D applies nocturne when theme is omitted. R vi_path_3d applies studio when design is omitted.
+path identifies each trajectory; order sorts its supplied vertices. Both examples name the path and step columns explicitly, so table row order does not determine the drawing order. Path3D defaults to theme="nocturne" in both languages.
 
 <details>
 <summary>Python / Polars</summary>
@@ -6651,7 +6651,7 @@ chart <- PlotEngine::Path3D(
 <details>
 <summary>3D vectors</summary>
 
-Python Vectors3D applies nocturne when theme is omitted. R vi_vectors_3d applies studio when design is omitted. Pass design="nocturne" on the R call for the same paper.
+Vectors3D draws each supplied origin and endpoint. Both languages default to theme="nocturne"; this example supplies x, y, z, xend, yend, and zend explicitly.
 
 <details>
 <summary>Python / Polars</summary>
@@ -7325,7 +7325,7 @@ chart <- PlotEngine::Chord(
 <details>
 <summary>An explicit theme</summary>
 
-Python names the installed design with theme=. R Chord takes design= for that same name. group and display are refused. Build each chord, then compose with Display.
+Both examples select Editorial with theme="editorial". The supplied nodes and links define this chord; compose separately constructed charts with Display for multiple views.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9090,7 +9090,7 @@ group and display on a constructor build series or one chart per group. Display 
 
 ### Display, tabs, and sections
 
-Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.
+Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
 
 <details>
 <summary>Two charts</summary>
@@ -9239,7 +9239,7 @@ chart <- PlotEngine::Display(
 <details>
 <summary>Stack the same two charts</summary>
 
-This edits placement on the retained display. The charts stay the same objects. A page that is already open changes through live.relayout or Update(..., session=), which needs that session.
+Update(board, layout=..., widths=None) in Python, or widths=NULL in R, replaces the retained placement with two rows and clears the previous column-width weights. This example edits a retained Display; it does not open a browser session or demonstrate live relayout.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9414,9 +9414,9 @@ Themes, parameter discovery, the editable archive, and replacing the table on a 
 The same chart object is what you customize, save, and reopen.
 
 <details>
-<summary>Create, customize, navigate, select, save, reopen, export</summary>
+<summary>Create, configure zoom, save, reopen, edit, and export</summary>
 
-Python LiveSession.select uses the tokens from selection_keys. R vi_select sends the supplied key, such as a month name, through a live proxy. The archive is the editable file. The HTML file is a snapshot.
+The examples retain month keys, configure zoom and axes with Update, then Save, Open, edit the reopened title, and Export browser HTML. They do not issue a programmatic selection command. The archive remains editable; HTML is a rendered snapshot.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9494,7 +9494,7 @@ pe.Export(
 )
 ```
 
-![Create, customize, navigate, select, save, reopen, export - Python / Polars](man/figures/readme-14/lifecycle-python.png)
+![Create, configure zoom, save, reopen, edit, and export - Python / Polars](man/figures/readme-14/lifecycle-python.png)
 
 [Complete executable Python / Polars](inst/examples/plotengine/readme/lifecycle.py)
 
@@ -9538,7 +9538,7 @@ chart <- Update(
 Export(chart,file.path(folder,"amounts"))
 ```
 
-![Create, customize, navigate, select, save, reopen, export - R / data.table](man/figures/readme-14/lifecycle-r.png)
+![Create, configure zoom, save, reopen, edit, and export - R / data.table](man/figures/readme-14/lifecycle-r.png)
 
 [Complete executable R / data.table](inst/examples/plotengine/readme/lifecycle.R)
 
@@ -9590,7 +9590,7 @@ print(formals(Update))
 <details>
 <summary>Read a parameter, then keep an unknown native property</summary>
 
-This is the pass-through for a name the basis tables do not list. Ordinary titles, labels, legends, and zoom use Update. Known ECharts fields use native with their real names, as in the chart examples.
+Python inspect.signature and R formals show the installed Lines and title parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9662,7 +9662,7 @@ option <- PlotOption(
 <details>
 <summary>Use an installed theme by name</summary>
 
-Omitting theme and design applies nocturne. Naming theme="nocturne" is the same installed design. R also accepts the older presets report, midnight, paper, and presentation when you pass them. Python raises VI_DESIGN for those four names. studio is one registry theme, not the default.
+Theme("nocturne") creates a reusable theme value in both languages. The example prints that value and passes it through theme=. Nocturne is also the default when theme is omitted; Studio is an explicitly selectable built-in theme.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9735,7 +9735,7 @@ chart <- Lines(
 <details>
 <summary>Replace the table and keep editing</summary>
 
-Python chart.update replaces the retained table and keeps the recipe. R vi_update does that through a live proxy. Without a session, build the chart again from the revised table. Adding 1 is part of this example. The chart does not add it.
+Update(chart, data=revised, title=...) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
 
 <details>
 <summary>Python / Polars</summary>
