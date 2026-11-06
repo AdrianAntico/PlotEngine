@@ -62,6 +62,7 @@ class RestorationTests(unittest.TestCase):
   for label in ('Plot types','Layers and composition','Themes and visual customization','Typed configuration constructors','Advanced native construction','Updates, interaction, and persistence'):
    self.assertIn(label,text)
   self.assertGreaterEqual(text.count('<details>'),5)
+  self.assertNotIn('`World / Evolution`',text)
  def test_authorized_api_migration_preserves_authored_native_values(self):
   proof=json.loads((EX/'API-MIGRATION.json').read_text(encoding='utf-8'))
   self.assertEqual(len(proof['programs']),344)

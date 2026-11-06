@@ -14296,7 +14296,7 @@ Expand a related family group; every constructor links to its independent exampl
 | --- | --- |
 | `LineLayer / BarLayer / AreaLayer / ScatterLayer / EffectScatterLayer / CandlestickLayer / BoxplotLayer` | Independent supplied layers and secondary-axis routing |
 | `Display` | Boards, tabs, sections, spans and responsive composition |
-| `World / Evolution` | Supplied-state playback and explanation |
+| `World` | Supplied-state playback and explanation |
 
 ### Themes and visual customization
 

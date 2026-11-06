@@ -118,7 +118,7 @@ def render():
   for name in names:add(['| [`'+name+'`](#'+family_anchor(name)+') | Supplied '+name+' observations and typed native configuration |'])
   add(['','</details>',''])
  for label,rows in [
-  ('Layers and composition',[('LineLayer / BarLayer / AreaLayer / ScatterLayer / EffectScatterLayer / CandlestickLayer / BoxplotLayer','Independent supplied layers and secondary-axis routing'),('Display','Boards, tabs, sections, spans and responsive composition'),('World / Evolution','Supplied-state playback and explanation')]),
+  ('Layers and composition',[('LineLayer / BarLayer / AreaLayer / ScatterLayer / EffectScatterLayer / CandlestickLayer / BoxplotLayer','Independent supplied layers and secondary-axis routing'),('Display','Boards, tabs, sections, spans and responsive composition'),('World','Supplied-state playback and explanation')]),
   ('Themes and visual customization',[('Theme','Built-in or inherited reusable theme values')]),
   ('Typed configuration constructors',[('TitleParams / TextStyleParams / SubtextStyleParams','Titles and typography'),('LegendParams / ToolboxParams / TooltipParams','Legends, native actions and readouts'),('AxisParams / GridParams / DataZoomParams / BrushParams','Axes, framing and exploration'),('SeriesParams / LineStyleParams / AreaStyleParams / ItemStyleParams / LabelParams','Exact series targets and native presentation'),('MarkLineParams / MarkPointParams / MarkAreaParams','Supplied annotations'),('VisualMapParams / InRangeParams / OutOfRangeParams','Conditional native color and marker size'),('Grid3DParams / ViewControlParams / LightParams / RealisticMaterialParams','3D camera, lighting and material configuration')]),
   ('Advanced native construction',[('NativeChart','Typed native expert construction')]),
