@@ -1,0 +1,2025 @@
+{
+  "qualification_scope": "Engineering verification for independent review; not Product-Ready certification or release approval.",
+  "implementation_commit": "4180cab0b102454c8d863b45f1ff86e57174c87a",
+  "implementation_parent": "e89a73358b97a18fb2f4534db75a5240cf546b0c",
+  "implementation_tree": "ec32d14fcb1d97db94c4a87765d539b604e00424",
+  "Python": {
+    "tests": 948,
+    "passed": 947,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_reason": "Optional pandas is not installed",
+    "seconds": 507.1639997959137
+  },
+  "R": {
+    "test_cases": 800,
+    "passed_expectations": 11435,
+    "failed_expectations": 0,
+    "errors": 0,
+    "skipped_cases": 13,
+    "skip_scope": "13 optional analytical/ecosystem package fixtures; producer packages not installed",
+    "seconds": 572.1489996910095
+  },
+  "source_audit": {
+    "constructors": 235,
+    "operations": 43,
+    "native_fields": 6220,
+    "errors": [],
+    "tier": "source/formals and declared native shape coverage, not exhaustive runtime coverage"
+  },
+  "AutoPlots_source_routes": {
+    "reference_commit": "fd94ec27898eaadb01b1351044cb1fab1591bae3",
+    "functions": 101,
+    "formals": 772,
+    "ordinary": 47,
+    "nested_Params": 676,
+    "upstream_or_helper": 49,
+    "unresolved_source_routes": 0,
+    "runtime_exhaustive": false
+  },
+  "documentation": {
+    "original_mappings": 266,
+    "installed_programs": 344,
+    "native_images": 326,
+    "themes": 32,
+    "families": 33,
+    "image_references": 391,
+    "installed_program_scope": "Source-specific 65a43f10, bf5b26ff and42ca47fb execution/capture bindings are retained in the example manifest. Final camera-only runtime delta is separately installed and verified; no claim all344 were reexecuted after that event-handler-only correction.",
+    "preview_widths": [
+      1280,
+      768,
+      390
+    ],
+    "loaded_images_each": 391,
+    "missing_fragment_targets": 0,
+    "horizontal_page_overflow": false,
+    "signed_in_GitHub_DOM_verified": false
+  },
+  "responsive": [
+    {
+      "id": "lines-single-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "lines-single-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "lines-single-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "lines-single-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "lines-single-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "lines-single-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "bars-single-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-single-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "candles-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "forest-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "parallel-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "surface-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "tree-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "areas-facet-common",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 3,
+      "stages": [
+        "render_finished",
+        "render_finished",
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "points-single-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "python",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "python",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "python",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "r",
+      "width": 768,
+      "scroll": 768,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "r",
+      "width": 390,
+      "scroll": 390,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    },
+    {
+      "id": "heatmap-minimal",
+      "language": "r",
+      "width": 1280,
+      "scroll": 1280,
+      "charts": 1,
+      "stages": [
+        "render_finished"
+      ],
+      "exactBits": true
+    }
+  ],
+  "World_browser": [
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "initial",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        false,
+        false
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            5,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            4,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "next",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            9,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            5,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "third",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            9,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            10,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            8,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            9,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "reverse",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            9,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            5,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "scenario",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "alternative-next",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            9,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            8,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            9,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "rewind",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            4,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            5,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            5,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            6,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "pause",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "width-390",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "python",
+      "source_sha256": "9839d154a0b015e761a31beef893359720f3a2476cb596bcb1c1a46b25d2f889",
+      "label": "width-1140",
+      "ids": [
+        "ec_1794000708544",
+        "ec_1794000708545"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "initial",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        false,
+        false
+      ],
+      "rows": [
+        [
+          [
+            "base",
+            0,
+            "A",
+            5,
+            4,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "base",
+            0,
+            "B",
+            8,
+            7,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "base",
+            0,
+            "C",
+            6,
+            7,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            4,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            7,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "next",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "base",
+            1,
+            "A",
+            7,
+            6,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "base",
+            1,
+            "B",
+            9,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "base",
+            1,
+            "C",
+            5,
+            6,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "third",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "base",
+            2,
+            "A",
+            9,
+            8,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "base",
+            2,
+            "B",
+            10,
+            9,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "base",
+            2,
+            "C",
+            7,
+            8,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            8,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            9,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "reverse",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "base",
+            1,
+            "A",
+            7,
+            6,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "base",
+            1,
+            "B",
+            9,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "base",
+            1,
+            "C",
+            5,
+            6,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            6,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "scenario",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            1,
+            "A",
+            6,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            1,
+            "B",
+            8,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            1,
+            "C",
+            7,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "alternative-next",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            2,
+            "A",
+            7,
+            8,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            2,
+            "B",
+            9,
+            8,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            2,
+            "C",
+            8,
+            9,
+            "Supplied position 2",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            8,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            8,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            9,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "rewind",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            0,
+            "A",
+            4,
+            5,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            0,
+            "B",
+            7,
+            6,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            0,
+            "C",
+            5,
+            6,
+            "Supplied position 0",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            5,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            6,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            6,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "pause",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            1,
+            "A",
+            6,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            1,
+            "B",
+            8,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            1,
+            "C",
+            7,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "width-390",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            1,
+            "A",
+            6,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            1,
+            "B",
+            8,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            1,
+            "C",
+            7,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    },
+    {
+      "language": "r",
+      "source_sha256": "eafc481d6b4313165d1712e4916004ba37156b6b2e0a413b1c1d1ea128a4bb8f",
+      "label": "width-1140",
+      "ids": [
+        "ec_1794000717545",
+        "ec_1794000717546"
+      ],
+      "roots": [
+        true,
+        true
+      ],
+      "rows": [
+        [
+          [
+            "alternative",
+            1,
+            "A",
+            6,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VA"
+          ],
+          [
+            "alternative",
+            1,
+            "B",
+            8,
+            7,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VB"
+          ],
+          [
+            "alternative",
+            1,
+            "C",
+            7,
+            8,
+            "Supplied position 1",
+            "Illustrative supplied observations; position is not calendar time.",
+            "node:19:character:character2:VC"
+          ]
+        ],
+        [
+          [
+            "A",
+            7,
+            "node:19:character:character2:VA"
+          ],
+          [
+            "B",
+            7,
+            "node:19:character:character2:VB"
+          ],
+          [
+            "C",
+            8,
+            "node:19:character:character2:VC"
+          ]
+        ]
+      ],
+      "overflow": false
+    }
+  ],
+  "camera_browser": [
+    {
+      "language": "python",
+      "rotated": {
+        "alpha": 27.924220370424287,
+        "beta": 26.249012916860245
+      },
+      "reset": {
+        "alpha": 24,
+        "beta": 40
+      },
+      "sameEngine": true,
+      "suppliedSeriesExact": true
+    },
+    {
+      "language": "r",
+      "rotated": {
+        "alpha": 27.864860763518827,
+        "beta": 25.96253401929483
+      },
+      "reset": {
+        "alpha": 24,
+        "beta": 40
+      },
+      "sameEngine": true,
+      "suppliedSeriesExact": true
+    }
+  ],
+  "benchmark_200": {
+    "source": "4180cab0b102454c8d863b45f1ff86e57174c87a",
+    "native_seconds": 9.107299999952316,
+    "server_seconds": 8.533722877502441,
+    "construction_seconds": 2.559999999999988,
+    "update_queue_seconds": 5.900000000000016,
+    "sameEngine": true,
+    "final_rows": [
+      [
+        "a",
+        1200
+      ],
+      [
+        "b",
+        1200.5
+      ],
+      [
+        "c",
+        1200.3333333333333
+      ]
+    ],
+    "workload": "original maintained200full replacements/3rows/Rprof enabled; ordered sample after suites stopped",
+    "target_under_5_seconds": false
+  },
+  "package_binding": {
+    "Python_modules": 34,
+    "Python_files": 54,
+    "canonical_asset_pairs": 14,
+    "R_source_files": 94,
+    "source_archive_sha256": "0f005f688c8c244d0135dba0ea46a5340b24da3c402067904c554d6f829a6e48",
+    "wheel_sha256": "168352f1f945937bc14b9153306d7ce684b6dae07e49e2551c1b9d207ab64ded",
+    "R_archive_sha256": "9673ea4796668e65b7327ee7419a34bc0803081335cc1e7bd0cb8863fdf9f6d6",
+    "scope": "Canonical Git blobs distinguished from archive checkout-EOL exports. Python .py text only permits CRLF-to-LF comparison; every exported package file/wheel/install is byte-exact. Declared native comparisons normalize CRLF in both operands only where specified. Clean no-system-site Python environment/sealed baseline dependencies; fresh own R library/reused Windows R4.5.2 dependencies. No cross-platform/closed R dependency claim."
+  },
+  "images": {
+    "camera-initial-python.png": "d4f28f56da8c366be2c48fac20a4a35359e8fd7f3c3f985361027153ab1e53a7",
+    "camera-initial-r.png": "d7884109a47a1d111a7e88c1377c8a6ac7327874e58594d822abb5fc4ba7ddc7",
+    "camera-restored-python.png": "467d2589e220f2638aea98defa20eb2ee0738c004b91d5aee3be7693c43e122d",
+    "camera-restored-r.png": "5f5fa907dbb1d0e83e3313b721337da928681fb2efac76d801df8c096e7535a6",
+    "camera-rotated-python.png": "f005d403c26965d4c72313a5b4d57e98867378b915c76cc5b6fd711e14178274",
+    "camera-rotated-r.png": "3430e4fd02d9df0b8425ae46f4360ade31f93f39d7a98fe5bcc61b6aa8fdc5c1",
+    "responsive-forest-minimal-python.png": "2b6c96dfb526ff7b9a6ebe1a0ef956a953e8b022d2ce11171737a485c3275294",
+    "responsive-parallel-minimal-r.png": "662955b5489c90f0282a93c806beb42aead669273561801510dfd61aaad51d17",
+    "responsive-tree-minimal-r.png": "c5967c2af0ff39ca5d6d15df30af7ac2e800ffafab59667cffe1f06b45ce87c4"
+  },
+  "independent_disposition": "pending"
+}
