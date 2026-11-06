@@ -147,6 +147,8 @@ test_that("narrow color bars, dark boards, and focus targets reflow without shri
   expect_null(light_surface$option$backgroundColor)
   expect_gte(light_surface$option$grid3D$left, 140)
   phone_surface <- media_at(dark_surface$option, 420)
-  expect_gte(phone_surface$option$grid3D$left, 96)
+  # The 12.0 native phone viewport uses balanced 24px insets, not the retired 96px gutter.
+  expect_equal(phone_surface$option$grid3D$left, 24)
+  expect_equal(phone_surface$option$grid3D$right, 24)
   expect_identical(phone_surface$option$visualMap$top, 42)
 })

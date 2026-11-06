@@ -208,7 +208,9 @@ test_that("narrow frames keep long names, quiet surfaces, and exact hover readin
     "x", "y", "z"
   )
   frame <- media_at(surface$option, 420)
-  expect_gte(frame$option$grid3D$left, 96)
+  # The 12.0 native phone viewport uses balanced 24px insets, not the retired 96px gutter.
+  expect_equal(frame$option$grid3D$left, 24)
+  expect_equal(frame$option$grid3D$right, 24)
   expect_gte(frame$option$grid3D$boxWidth, 64)
   expect_gte(frame$option$grid3D$bottom, 40)
   expect_identical(frame$option$visualMap$orient, "horizontal")
