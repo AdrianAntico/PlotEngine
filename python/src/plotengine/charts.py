@@ -231,7 +231,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if isinstance(design,str) and registry is None:registry=designs()
     if layers is not None:_validate_layers(layers)
     label_fields,label_positions=settings.pop('_label_transport',([],False))
-    native_fields,native_positions=_native_label_dimensions(native)
+    native_fields,native_positions=_native_label_dimensions([native,layers])
     label_fields=list(dict.fromkeys(label_fields+native_fields));label_positions=label_positions or native_positions
     tooltip_fields=settings.pop('tooltip_fields',None)
     if tooltip_fields is not None and (not isinstance(tooltip_fields,(list,tuple)) or not tooltip_fields or any(not isinstance(n,str) or not n for n in tooltip_fields)):

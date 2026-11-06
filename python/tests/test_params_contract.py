@@ -175,3 +175,13 @@ def test_main_label_transport_does_not_borrow_independent_mark_data():
     from plotengine.charts import _native_label_dimensions
     option={'series':[{'label':{'formatter':'{@main}'},'markPoint':{'label':{'formatter':'{@annotation}'},'data':[{'value':1}]}}]}
     assert _native_label_dimensions(option)==(['main'],False)
+
+
+def test_typed_layers_transport_their_declared_label_columns(tmp_path):
+    supplied=data().with_columns(pl.Series('caption',['First','Second']))
+    chart=pe.Lines(supplied,x='month',y='actual',layers=[pe.ScatterLayer(y='plan',LabelParams=pe.LabelParams(show=True,formatter='{@caption}'))])
+    option=pe.PlotOption(chart)
+    assert option['dataset'][0]['source']['caption']==['First','Second']
+    assert option['series'][1]['label']['formatter']=='{@caption}'
+    path=tmp_path/'layer-labels.json';pe.Save(chart,path)
+    assert pe.PlotOption(pe.Open(path))==option
