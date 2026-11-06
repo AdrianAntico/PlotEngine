@@ -57,6 +57,18 @@ class RestorationTests(unittest.TestCase):
   charts=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))['public_api']['charts']
   for name in charts:
    if not name.endswith('Layer'):self.assertIn('['+name+'](#'+family_anchor(name)+')',text)
+ def test_purposeful_public_api_index(self):
+  text=render().split('## Public API index',1)[1].split('## Limitations',1)[0]
+  for label in ('Plot types','Layers and composition','Themes and visual customization','Typed configuration constructors','Advanced native construction','Updates, interaction, and persistence'):
+   self.assertIn(label,text)
+  self.assertGreaterEqual(text.count('<details>'),5)
+ def test_authorized_api_migration_preserves_authored_native_values(self):
+  proof=json.loads((EX/'API-MIGRATION.json').read_text(encoding='utf-8'))
+  self.assertEqual(len(proof['programs']),344)
+  for row in proof['programs']:
+   self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
+   self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
+   self.assertEqual(hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest(),row['current_source_sha256'])
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:

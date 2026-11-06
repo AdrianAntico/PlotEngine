@@ -38,7 +38,7 @@ Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary fi
 | Preview | Preview |
 | --- | --- |
 | **[Lines](#lines)**<br>[![Lines](man/figures/readme-14/lines-single-minimal-python.png)](man/figures/readme-14/lines-single-minimal-python.png)<br>A line keeps every supplied point. A missing y stays missing. | **[Bars](#bars)**<br>[![Bars](man/figures/readme-14/bars-single-minimal-python.png)](man/figures/readme-14/bars-single-minimal-python.png)<br>Bars keep the supplied category order. Nothing is ranked unless you order the rows. |
-| **[Areas](#areas)**<br>[![Areas](man/figures/readme-14/areas-single-minimal-python.png)](man/figures/readme-14/areas-single-minimal-python.png)<br>An area is a line with a fill. The y values stay the values you supplied. | **[Points](#points)**<br>[![Points](man/figures/readme-14/points-single-minimal-python.png)](man/figures/readme-14/points-single-minimal-python.png)<br>Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated. |
+| **[Areas](#areas)**<br>[![Areas](man/figures/readme-14/areas-single-minimal-python.png)](man/figures/readme-14/areas-single-minimal-python.png)<br>An area is a line with a fill. The y values stay the values you supplied. | **[Points](#points)**<br>[![Points](man/figures/readme-14/points-single-minimal-python.png)](man/figures/readme-14/points-single-minimal-python.png)<br>Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated. |
 | **[Pie](#pie)**<br>[![Pie](man/figures/readme-14/pie-minimal-python.png)](man/figures/readme-14/pie-minimal-python.png)<br>Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you. | **[Funnel](#funnel)**<br>[![Funnel](man/figures/readme-14/funnel-minimal-python.png)](man/figures/readme-14/funnel-minimal-python.png)<br>Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display. |
 | **[Gauge](#gauge)**<br>[![Gauge](man/figures/readme-14/gauge-minimal-python.png)](man/figures/readme-14/gauge-minimal-python.png)<br>One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent. | [Explore Foundational visualizations](#foundational) |
 
@@ -149,9 +149,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -174,7 +172,7 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -187,10 +185,10 @@ chart <- PlotEngine::Lines(
 <a id="three-levels"></a>
 
 1. **Construct** a supplied-data chart with `Lines`, `Bars`, `Forest`, or another family. `group` and `display` arrange supplied series or independent panels; they do not aggregate.
-2. **Customize and continue** with typed parameters such as `title=title(...)`, `lineStyle=lineStyle(...)`, and `axis=axis(axis="y", ...)`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
+2. **Customize and continue** with typed parameters such as `TitleParams=TitleParams(...)`, `LineStyleParams=LineStyleParams(...)`, and `AxisParams=AxisParams(axis="y", ...)`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
 3. **Compose native configuration** with nested constructors or `NativeChart`. Native arrays remain arrays; incompatible fields and unsupported values refuse rather than being silently dropped. Python reserved words alone receive `_`, for example `global_`.
 
-The field and its typed constructor use the same native name. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
+Typed configuration parameters and their constructors share the same PascalCase `Params` name, recursively. Ordinary values keep native descriptive names; callbacks use explicit `JS`-suffixed arguments and still require Trust. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
 
 The same counter ledger, with more control each time.
 
@@ -215,7 +213,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -223,30 +221,30 @@ chart = pe.Lines(
 chart = pe.Update(
     chart,
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
         bottom=8,
         orient='horizontal',
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -276,14 +274,14 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
 )
 chart <- PlotEngine::Update(
   chart,
   theme = "editorial",
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -298,7 +296,7 @@ chart <- PlotEngine::Update(
 <details>
 <summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
 
-NativeChart builds the line directly from typed series, axis, and title configuration. The examples supply the category labels and amounts from the same table, then use Update with axis(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
+NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
 <details>
 <summary>Python / Polars</summary>
@@ -313,16 +311,16 @@ sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul',
 print(sales)
 
 chart = pe.NativeChart(
-    series=[pe.series(type="line", data=sales["amount"].to_list())],
-    axis=[
-        pe.axis(axis="x", type="category", data=sales["month"].to_list()),
-        pe.axis(axis="y", type="value"),
+    SeriesParams=[pe.SeriesParams(type="line", data=sales["amount"].to_list())],
+    AxisParams=[
+        pe.AxisParams(axis="x", type="category", data=sales["month"].to_list()),
+        pe.AxisParams(axis="y", type="value"),
     ],
-    title=pe.title(text="Counter takings"),
+    TitleParams=pe.TitleParams(text="Counter takings"),
 )
 chart = pe.Update(
     chart,
-    axis=pe.axis(axis="y", name="Takings"),
+    AxisParams=pe.AxisParams(axis="y", name="Takings"),
 )
 ```
 
@@ -345,16 +343,16 @@ sales <- data.table(
 )
 print(sales)
 chart <- NativeChart(
-  series=list(series(type="line", data=sales[["amount"]])),
-  axis=list(
-    axis(axis="x", type="category", data=sales[["month"]]),
-    axis(axis="y", type="value")
+  SeriesParams=list(SeriesParams(type="line", data=sales[["amount"]])),
+  AxisParams=list(
+    AxisParams(axis="x", type="category", data=sales[["month"]]),
+    AxisParams(axis="y", type="value")
   ),
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )
 chart <- Update(
   chart,
-  axis=axis(axis="y", name="Takings")
+  AxisParams=AxisParams(axis="y", name="Takings")
 )
 ```
 
@@ -387,28 +385,28 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
 )
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
         bottom=8,
         orient='horizontal',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -438,14 +436,14 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE)
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE)
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -492,9 +490,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -520,7 +516,7 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -551,18 +547,18 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    label=pe.label(
+    LabelParams=pe.LabelParams(
         show=True,
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -592,9 +588,9 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  label = PlotEngine::label(show = TRUE),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LabelParams = PlotEngine::LabelParams(show = TRUE),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -627,33 +623,33 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -662,7 +658,7 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -694,16 +690,16 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "editorial",
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -735,9 +731,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
-        text='By counter',
-    ),
+    title='By counter',
 )
 ```
 
@@ -764,7 +758,7 @@ chart <- PlotEngine::Lines(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )
 ```
 
@@ -797,10 +791,10 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y=['amount', 'plan'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -832,8 +826,8 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  title = PlotEngine::title(text = "Takings and plan"),
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -866,10 +860,10 @@ chart = pe.Lines(
     y='amount',
     group='region',
     theme='editorial',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
-    lineStyle=pe.lineStyle(
+    LineStyleParams=pe.LineStyleParams(
         width=4,
     ),
     smooth=True,
@@ -900,8 +894,8 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   theme = "editorial",
-  title = PlotEngine::title(text = "By counter"),
-  lineStyle = PlotEngine::lineStyle(width = 4),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
+  LineStyleParams = PlotEngine::LineStyleParams(width = 4),
   smooth = TRUE
 )
 ```
@@ -937,9 +931,7 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -967,7 +959,7 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -1000,11 +992,11 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 3},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -1036,8 +1028,8 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 3),
-  title = PlotEngine::title(text = "Counter takings"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -1070,16 +1062,16 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
@@ -1112,9 +1104,9 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )
 ```
 
@@ -1149,7 +1141,7 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display='tabs',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -1179,7 +1171,7 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = "tabs",
-  title = PlotEngine::title(text = "Counter takings")
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
 )
 ```
 
@@ -1212,7 +1204,7 @@ chart = pe.Lines(
     y='amount',
     group='region',
     display='sections',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -1242,7 +1234,7 @@ chart <- PlotEngine::Lines(
   y = "amount",
   group = "region",
   display = "sections",
-  title = PlotEngine::title(text = "Counter takings")
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
 )
 ```
 
@@ -1276,7 +1268,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     display={'type': 'grid', 'layout': ['Harbor Harbor', 'Market Garden'], 'widths': [2, 1], 'breakpoints': {700: ['Harbor', 'Market', 'Garden']}},
@@ -1306,7 +1298,7 @@ chart <- PlotEngine::Lines(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   display = list("type" = "grid", "layout" = c("Harbor Harbor", "Market Garden"), "widths" = c(2, 1), "breakpoints" = list("700" = c("Harbor", "Market", "Garden")))
 )
 ```
@@ -1343,13 +1335,13 @@ chart = pe.Lines(
     layers=[
         pe.LineLayer(
             y='plan',
-            lineStyle=pe.lineStyle(
+            LineStyleParams=pe.LineStyleParams(
                 type='dashed',
             ),
             name='Plan',
         )
     ],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
 )
@@ -1377,8 +1369,8 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  layers = list(PlotEngine::LineLayer(y = "plan", lineStyle = PlotEngine::lineStyle(type = "dashed"), name = "Plan")),
-  title = PlotEngine::title(text = "Takings and plan")
+  layers = list(PlotEngine::LineLayer(y = "plan", LineStyleParams = PlotEngine::LineStyleParams(type = "dashed"), name = "Plan")),
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan")
 )
 ```
 
@@ -1419,9 +1411,7 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -1447,7 +1437,7 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -1478,18 +1468,18 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    label=pe.label(
+    LabelParams=pe.LabelParams(
         show=True,
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -1519,9 +1509,9 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  label = PlotEngine::label(show = TRUE),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LabelParams = PlotEngine::LabelParams(show = TRUE),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -1554,33 +1544,33 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -1589,7 +1579,7 @@ chart = pe.Bars(
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -1621,16 +1611,16 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "editorial",
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -1662,9 +1652,7 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
-        text='By counter',
-    ),
+    title='By counter',
 )
 ```
 
@@ -1691,7 +1679,7 @@ chart <- PlotEngine::Bars(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )
 ```
 
@@ -1724,10 +1712,10 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y=['amount', 'plan'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -1759,8 +1747,8 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  title = PlotEngine::title(text = "Takings and plan"),
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -1792,7 +1780,7 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stacked counters',
     ),
     theme='ink',
@@ -1823,7 +1811,7 @@ chart <- PlotEngine::Bars(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Stacked counters"),
+  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
   theme = "ink",
   stack = "total"
 )
@@ -1860,9 +1848,7 @@ chart = pe.Bars(
     y='amount',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -1890,7 +1876,7 @@ chart <- PlotEngine::Bars(
   y = "amount",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -1923,11 +1909,11 @@ chart = pe.Bars(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 2},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -1959,8 +1945,8 @@ chart <- PlotEngine::Bars(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 2),
-  title = PlotEngine::title(text = "Counter takings"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -1993,16 +1979,16 @@ chart = pe.Bars(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
@@ -2035,9 +2021,9 @@ chart <- PlotEngine::Bars(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )
 ```
 
@@ -2078,9 +2064,7 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -2106,7 +2090,7 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -2137,18 +2121,18 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    label=pe.label(
+    LabelParams=pe.LabelParams(
         show=True,
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -2178,9 +2162,9 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
-  label = PlotEngine::label(show = TRUE),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  LabelParams = PlotEngine::LabelParams(show = TRUE),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -2213,33 +2197,33 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -2248,7 +2232,7 @@ chart = pe.Areas(
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -2280,16 +2264,16 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "editorial",
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Month"), PlotEngine::axis(axis = "y", name = "Takings"))
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -2321,9 +2305,7 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
-        text='By counter',
-    ),
+    title='By counter',
 )
 ```
 
@@ -2350,7 +2332,7 @@ chart <- PlotEngine::Areas(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )
 ```
 
@@ -2383,10 +2365,10 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y=['amount', 'plan'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Takings and plan',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -2418,8 +2400,8 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  title = PlotEngine::title(text = "Takings and plan"),
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -2451,12 +2433,12 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stacked counters',
     ),
     theme='ink',
     stack='total',
-    areaStyle=pe.areaStyle(
+    AreaStyleParams=pe.AreaStyleParams(
         opacity=0.45,
     ),
 )
@@ -2485,10 +2467,10 @@ chart <- PlotEngine::Areas(
   x = "month",
   y = "amount",
   group = "region",
-  title = PlotEngine::title(text = "Stacked counters"),
+  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
   theme = "ink",
   stack = "total",
-  areaStyle = PlotEngine::areaStyle(opacity = 0.45)
+  AreaStyleParams = PlotEngine::AreaStyleParams(opacity = 0.45)
 )
 ```
 
@@ -2523,9 +2505,7 @@ chart = pe.Areas(
     y='amount',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -2553,7 +2533,7 @@ chart <- PlotEngine::Areas(
   y = "amount",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -2586,11 +2566,11 @@ chart = pe.Areas(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 2},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -2622,8 +2602,8 @@ chart <- PlotEngine::Areas(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 2),
-  title = PlotEngine::title(text = "Counter takings"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -2656,16 +2636,16 @@ chart = pe.Areas(
     y='amount',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
@@ -2698,9 +2678,9 @@ chart <- PlotEngine::Areas(
   y = "amount",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Counter takings"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )
 ```
 
@@ -2717,7 +2697,7 @@ chart <- PlotEngine::Areas(
 
 ### Points
 
-Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.
+Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated.
 
 <details>
 <summary>Explore Points - 9 examples, from minimal to advanced</summary>
@@ -2741,9 +2721,7 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title=pe.title(
-        text='Tickets and plan',
-    ),
+    title='Tickets and plan',
 )
 ```
 
@@ -2769,7 +2747,7 @@ chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = PlotEngine::title(text = "Tickets and plan")
+  title = "Tickets and plan"
 )
 ```
 
@@ -2804,15 +2782,15 @@ chart = pe.Points(
     y='plan',
     group='region',
     symbolSize=16,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Ticket',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )
@@ -2844,8 +2822,8 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   symbolSize = 16,
-  title = PlotEngine::title(text = "Tickets and plan"),
-  axis = list(PlotEngine::axis(axis = "x", name = "Ticket"), PlotEngine::axis(axis = "y", name = "Plan"))
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
 )
 ```
 
@@ -2878,33 +2856,33 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
     theme='editorial',
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Ticket',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )
@@ -2913,7 +2891,7 @@ chart = pe.Points(
 
 chart = pe.Update(
     chart,
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='center',
         top=None,
@@ -2945,16 +2923,16 @@ chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = PlotEngine::title(text = "Tickets and plan"),
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
   theme = "editorial",
-  legend = PlotEngine::legend(itemGap = 28),
-  tooltip = PlotEngine::tooltip(confine = TRUE),
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38)),
-  axis = list(PlotEngine::axis(axis = "x", name = "Ticket"), PlotEngine::axis(axis = "y", name = "Plan"))
+  LegendParams = PlotEngine::LegendParams(itemGap = 28),
+  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
 )
 chart <- PlotEngine::Update(
   chart,
-  legend = PlotEngine::legend(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
 )
 ```
 
@@ -2986,9 +2964,7 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title=pe.title(
-        text='By counter',
-    ),
+    title='By counter',
 )
 ```
 
@@ -3015,7 +2991,7 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter")
+  title = "By counter"
 )
 ```
 
@@ -3049,10 +3025,10 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         show=True,
         left='right',
         top='middle',
@@ -3085,8 +3061,8 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter"),
-  legend = PlotEngine::legend(show = TRUE, left = "right", top = "middle", orient = "vertical"),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
+  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "right", top = "middle", orient = "vertical"),
   symbolSize = 16
 )
 ```
@@ -3119,16 +3095,16 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='By counter',
     ),
     theme='editorial',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
@@ -3160,9 +3136,9 @@ chart <- PlotEngine::Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = PlotEngine::title(text = "By counter"),
+  TitleParams = PlotEngine::TitleParams(text = "By counter"),
   theme = "editorial",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )
 ```
 
@@ -3197,9 +3173,7 @@ chart = pe.Points(
     y='plan',
     group='region',
     display='grid',
-    title=pe.title(
-        text='Tickets and plan',
-    ),
+    title='Tickets and plan',
 )
 ```
 
@@ -3227,7 +3201,7 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   display = "grid",
-  title = PlotEngine::title(text = "Tickets and plan")
+  title = "Tickets and plan"
 )
 ```
 
@@ -3260,11 +3234,11 @@ chart = pe.Points(
     y='plan',
     group='region',
     display={'type': 'grid', 'columns': 2},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Plan',
         )
@@ -3296,8 +3270,8 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   display = list("type" = "grid", "columns" = 2),
-  title = PlotEngine::title(text = "Tickets and plan"),
-  axis = list(PlotEngine::axis(axis = "y", name = "Plan"))
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Plan"))
 )
 ```
 
@@ -3330,16 +3304,16 @@ chart = pe.Points(
     y='plan',
     group='region',
     display={'type': 'grid', 'columns': 1, 'gap': 12},
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
     theme='aurora',
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             filterMode='none',
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             filterMode='none',
             bottom=38,
@@ -3372,9 +3346,9 @@ chart <- PlotEngine::Points(
   y = "plan",
   group = "region",
   display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  title = PlotEngine::title(text = "Tickets and plan"),
+  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
   theme = "aurora",
-  dataZoom = list(PlotEngine::dataZoom(type = "inside", filterMode = "none"), PlotEngine::dataZoom(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
 )
 ```
 
@@ -3415,9 +3389,7 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title=pe.title(
-        text='Counter mix',
-    ),
+    title='Counter mix',
 )
 ```
 
@@ -3442,7 +3414,7 @@ chart <- PlotEngine::Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix")
+  title = "Counter mix"
 )
 ```
 
@@ -3473,7 +3445,7 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
     radius=['55%', '75%'],
@@ -3501,7 +3473,7 @@ chart <- PlotEngine::Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
   radius = c("55%", "75%")
 )
 ```
@@ -3535,7 +3507,7 @@ chart = pe.Pie(
     data=pie_desk,
     label='name',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
     group='desk',
@@ -3566,7 +3538,7 @@ chart <- PlotEngine::Pie(
   data = pie_desk,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix"),
+  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
   group = "desk",
   display = "grid",
   roseType = "area"
@@ -3610,9 +3582,7 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title=pe.title(
-        text='Visits to commits',
-    ),
+    title='Visits to commits',
 )
 ```
 
@@ -3637,7 +3607,7 @@ chart <- PlotEngine::Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  title = PlotEngine::title(text = "Visits to commits")
+  title = "Visits to commits"
 )
 ```
 
@@ -3670,7 +3640,7 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Visits to commits',
     ),
     sort='descending',
@@ -3698,7 +3668,7 @@ chart <- PlotEngine::Funnel(
   data = funnel_a[order(-n)],
   label = "stage",
   value = "n",
-  title = PlotEngine::title(text = "Visits to commits")
+  TitleParams = PlotEngine::TitleParams(text = "Visits to commits")
 )
 ```
 
@@ -3735,7 +3705,7 @@ chart = pe.Display(
             data=funnel_a,
             label='stage',
             value='n',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Front',
             ),
         ),
@@ -3743,7 +3713,7 @@ chart = pe.Display(
             data=funnel_b,
             label='stage',
             value='n',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Patio',
             ),
         )
@@ -3776,7 +3746,7 @@ funnel_b <- data.table(
 print(funnel_a)
 print(funnel_b)
 chart <- PlotEngine::Display(
-  list(PlotEngine::Funnel(data = funnel_a, label = "stage", value = "n", title = PlotEngine::title(text = "Front")), PlotEngine::Funnel(data = funnel_b, label = "stage", value = "n", title = PlotEngine::title(text = "Patio"))),
+  list(PlotEngine::Funnel(data = funnel_a, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Front")), PlotEngine::Funnel(data = funnel_b, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Patio"))),
   columns = 2,
   titles = c("Front", "Patio")
 )
@@ -3821,9 +3791,7 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
-        text='Roaster',
-    ),
+    title='Roaster',
 )
 ```
 
@@ -3850,7 +3818,7 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Roaster")
+  title = "Roaster"
 )
 ```
 
@@ -3885,7 +3853,7 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Stations',
     ),
 )
@@ -3914,7 +3882,7 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Stations")
+  TitleParams = PlotEngine::TitleParams(text = "Stations")
 )
 ```
 
@@ -3947,13 +3915,13 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    series=[
-        pe.series(
-            axisLine=pe.axisLine(
-                lineStyle=pe.lineStyle(
+    SeriesParams=[
+        pe.SeriesParams(
+            AxisLineParams=pe.AxisLineParams(
+                LineStyleParams=pe.LineStyleParams(
                     width=14,
                 ),
             ),
@@ -3985,8 +3953,8 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Roaster"),
-  series = list(PlotEngine::series(axisLine = PlotEngine::axisLine(lineStyle = PlotEngine::lineStyle(width = 14))))
+  TitleParams = PlotEngine::TitleParams(text = "Roaster"),
+  SeriesParams = list(PlotEngine::SeriesParams(AxisLineParams = PlotEngine::AxisLineParams(LineStyleParams = PlotEngine::LineStyleParams(width = 14))))
 )
 ```
 
@@ -4038,9 +4006,7 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title=pe.title(
-        text='Counts',
-    ),
+    title='Counts',
 )
 ```
 
@@ -4067,7 +4033,7 @@ chart <- PlotEngine::Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = PlotEngine::title(text = "Counts")
+  title = "Counts"
 )
 ```
 
@@ -4100,16 +4066,16 @@ chart = pe.Update(
         lower='lower',
         upper='upper',
         count='count',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Counts',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Bin',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Count',
         )
@@ -4136,8 +4102,8 @@ hist <- data.table(
 )
 print(hist)
 chart <- PlotEngine::Update(
-  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", title = PlotEngine::title(text = "Counts")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Bin"), PlotEngine::axis(axis = "y", name = "Count"))
+  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", TitleParams = PlotEngine::TitleParams(text = "Counts")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Bin"), PlotEngine::AxisParams(axis = "y", name = "Count"))
 )
 ```
 
@@ -4171,7 +4137,7 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counts',
     ),
     group='site',
@@ -4203,7 +4169,7 @@ chart <- PlotEngine::Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = PlotEngine::title(text = "Counts"),
+  TitleParams = PlotEngine::TitleParams(text = "Counts"),
   group = "site",
   display = "grid"
 )
@@ -4247,9 +4213,7 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title=pe.title(
-        text='Curve',
-    ),
+    title='Curve',
 )
 ```
 
@@ -4275,7 +4239,7 @@ chart <- PlotEngine::Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = PlotEngine::title(text = "Curve")
+  title = "Curve"
 )
 ```
 
@@ -4310,7 +4274,7 @@ chart = pe.Distribution(
     y='y',
     group='series',
     kind='density',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Curves',
     ),
 )
@@ -4340,7 +4304,7 @@ chart <- PlotEngine::Distribution(
   y = "y",
   group = "series",
   kind = "density",
-  title = PlotEngine::title(text = "Curves")
+  TitleParams = PlotEngine::TitleParams(text = "Curves")
 )
 ```
 
@@ -4374,7 +4338,7 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Curve',
     ),
     group='series',
@@ -4405,7 +4369,7 @@ chart <- PlotEngine::Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = PlotEngine::title(text = "Curve"),
+  TitleParams = PlotEngine::TitleParams(text = "Curve"),
   group = "series",
   display = "grid"
 )
@@ -4452,9 +4416,7 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title=pe.title(
-        text='Summaries',
-    ),
+    title='Summaries',
 )
 ```
 
@@ -4487,7 +4449,7 @@ chart <- PlotEngine::Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = PlotEngine::title(text = "Summaries")
+  title = "Summaries"
 )
 ```
 
@@ -4529,7 +4491,7 @@ chart = pe.Boxes(
     q3='q3',
     upper='upper',
     outliers=outliers,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Summaries',
     ),
 )
@@ -4570,7 +4532,7 @@ chart <- PlotEngine::Boxes(
   q3 = "q3",
   upper = "upper",
   outliers = outliers,
-  title = PlotEngine::title(text = "Summaries")
+  TitleParams = PlotEngine::TitleParams(text = "Summaries")
 )
 ```
 
@@ -4607,7 +4569,7 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Summaries',
     ),
     group='lab',
@@ -4645,7 +4607,7 @@ chart <- PlotEngine::Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = PlotEngine::title(text = "Summaries"),
+  TitleParams = PlotEngine::TitleParams(text = "Summaries"),
   group = "lab",
   display = "grid"
 )
@@ -4692,9 +4654,7 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title=pe.title(
-        text='Supplied effects',
-    ),
+    title='Supplied effects',
 )
 ```
 
@@ -4723,7 +4683,7 @@ chart <- PlotEngine::Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = PlotEngine::title(text = "Supplied effects")
+  title = "Supplied effects"
 )
 ```
 
@@ -4757,7 +4717,7 @@ chart = pe.Forest(
     lower='lower',
     upper='upper',
     reference=0,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Intervals',
     ),
 )
@@ -4789,7 +4749,7 @@ chart <- PlotEngine::Forest(
   lower = "lower",
   upper = "upper",
   reference = 0,
-  title = PlotEngine::title(text = "Intervals")
+  TitleParams = PlotEngine::TitleParams(text = "Intervals")
 )
 ```
 
@@ -4824,7 +4784,7 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Intervals',
     ),
     group='set',
@@ -4858,7 +4818,7 @@ chart <- PlotEngine::Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = PlotEngine::title(text = "Intervals"),
+  TitleParams = PlotEngine::TitleParams(text = "Intervals"),
   group = "set",
   display = "grid"
 )
@@ -4901,9 +4861,7 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title=pe.title(
-        text='Residuals',
-    ),
+    title='Residuals',
 )
 ```
 
@@ -4928,7 +4886,7 @@ chart <- PlotEngine::Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = PlotEngine::title(text = "Residuals")
+  title = "Residuals"
 )
 ```
 
@@ -4961,16 +4919,16 @@ chart = pe.Update(
         x='fitted',
         y='residual',
         kind='residuals',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Residuals',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Fitted',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Residual',
         )
@@ -4996,8 +4954,8 @@ diag <- data.table(
 )
 print(diag)
 chart <- PlotEngine::Update(
-  PlotEngine::Diagnostics(data = diag, x = "fitted", y = "residual", kind = "residuals", title = PlotEngine::title(text = "Residuals")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Fitted"), PlotEngine::axis(axis = "y", name = "Residual"))
+  PlotEngine::Diagnostics(data = diag, x = "fitted", y = "residual", kind = "residuals", TitleParams = PlotEngine::TitleParams(text = "Residuals")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Fitted"), PlotEngine::AxisParams(axis = "y", name = "Residual"))
 )
 ```
 
@@ -5028,7 +4986,7 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Residuals',
     ),
     symbolSize=16,
@@ -5056,7 +5014,7 @@ chart <- PlotEngine::Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = PlotEngine::title(text = "Residuals"),
+  TitleParams = PlotEngine::TitleParams(text = "Residuals"),
   symbolSize = 16
 )
 ```
@@ -5109,9 +5067,7 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title=pe.title(
-        text='Grid',
-    ),
+    title='Grid',
 )
 ```
 
@@ -5138,7 +5094,7 @@ chart <- PlotEngine::Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = PlotEngine::title(text = "Grid")
+  title = "Grid"
 )
 ```
 
@@ -5171,16 +5127,16 @@ chart = pe.Update(
         x='x',
         y='y',
         value='value',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Grid',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Column',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Row',
         )
@@ -5207,8 +5163,8 @@ heat <- data.table(
 )
 print(heat)
 chart <- PlotEngine::Update(
-  PlotEngine::Heatmap(data = heat, x = "x", y = "y", value = "value", title = PlotEngine::title(text = "Grid")),
-  axis = list(PlotEngine::axis(axis = "x", name = "Column"), PlotEngine::axis(axis = "y", name = "Row"))
+  PlotEngine::Heatmap(data = heat, x = "x", y = "y", value = "value", TitleParams = PlotEngine::TitleParams(text = "Grid")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Column"), PlotEngine::AxisParams(axis = "y", name = "Row"))
 )
 ```
 
@@ -5242,7 +5198,7 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Grid',
     ),
     group='block',
@@ -5274,7 +5230,7 @@ chart <- PlotEngine::Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = PlotEngine::title(text = "Grid"),
+  TitleParams = PlotEngine::TitleParams(text = "Grid"),
   group = "block",
   display = "grid"
 )
@@ -5320,9 +5276,7 @@ chart = pe.Parallel(
     data=par,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    title=pe.title(
-        text='Service measures',
-    ),
+    title='Service measures',
 )
 ```
 
@@ -5350,7 +5304,7 @@ chart <- PlotEngine::Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = PlotEngine::title(text = "Service measures")
+  title = "Service measures"
 )
 ```
 
@@ -5382,7 +5336,7 @@ chart = pe.Parallel(
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
     group='cohort',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Service measures',
     ),
 )
@@ -5414,7 +5368,7 @@ chart <- PlotEngine::Parallel(
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
   group = "cohort",
-  title = PlotEngine::title(text = "Service measures")
+  TitleParams = PlotEngine::TitleParams(text = "Service measures")
 )
 ```
 
@@ -5450,7 +5404,7 @@ chart = pe.Parallel(
     variables=['Bean density', 'Roast minutes', 'Crema depth', 'Cup acidity', 'Soluble yield percent'],
     id='id',
     group='cohort',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cup profiles',
     ),
 )
@@ -5484,7 +5438,7 @@ chart <- PlotEngine::Parallel(
   variables=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"),
   id="id",
   group="cohort",
-  title=PlotEngine::title(text="Cup profiles")
+  TitleParams=PlotEngine::TitleParams(text="Cup profiles")
 )
 ```
 
@@ -5517,7 +5471,7 @@ chart = pe.Parallel(
     data=par_group,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Service measures',
     ),
     group='cohort',
@@ -5550,7 +5504,7 @@ chart <- PlotEngine::Parallel(
   data = par_group,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = PlotEngine::title(text = "Service measures"),
+  TitleParams = PlotEngine::TitleParams(text = "Service measures"),
   group = "cohort",
   display = "grid"
 )
@@ -5592,9 +5546,7 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title=pe.title(
-        text='Sessions',
-    ),
+    title='Sessions',
 )
 ```
 
@@ -5621,7 +5573,7 @@ print(candles)
 chart <- PlotEngine::Candles(
   data = candles,
   x = "day",
-  title = PlotEngine::title(text = "Sessions")
+  title = "Sessions"
 )
 ```
 
@@ -5652,12 +5604,12 @@ chart = pe.Update(
     pe.Candles(
         data=candles,
         x='day',
-        title=pe.title(
+        TitleParams=pe.TitleParams(
             text='Sessions',
         ),
     ),
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Price',
         )
@@ -5686,8 +5638,8 @@ candles <- data.table(
 )
 print(candles)
 chart <- PlotEngine::Update(
-  PlotEngine::Candles(data = candles, x = "day", title = PlotEngine::title(text = "Sessions")),
-  axis = list(PlotEngine::axis(axis = "y", name = "Price"))
+  PlotEngine::Candles(data = candles, x = "day", TitleParams = PlotEngine::TitleParams(text = "Sessions")),
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Price"))
 )
 ```
 
@@ -5719,7 +5671,7 @@ print(candles_book)
 chart = pe.Candles(
     data=candles_book,
     x='day',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Sessions',
     ),
     group='book',
@@ -5751,7 +5703,7 @@ print(candles_book)
 chart <- PlotEngine::Candles(
   data = candles_book,
   x = "day",
-  title = PlotEngine::title(text = "Sessions"),
+  TitleParams = PlotEngine::TitleParams(text = "Sessions"),
   group = "book",
   display = "grid"
 )
@@ -5795,9 +5747,7 @@ chart = pe.Radar(
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    title=pe.title(
-        text='Profiles',
-    ),
+    title='Profiles',
 )
 ```
 
@@ -5826,7 +5776,7 @@ chart <- PlotEngine::Radar(
   variables = c("clarity", "coverage", "stability", "speed"),
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  title = PlotEngine::title(text = "Profiles")
+  title = "Profiles"
 )
 ```
 
@@ -5858,7 +5808,7 @@ chart = pe.Radar(
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Profiles',
     ),
     theme='editorial',
@@ -5890,7 +5840,7 @@ chart <- PlotEngine::Radar(
   variables = c("clarity", "coverage", "stability", "speed"),
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  title = PlotEngine::title(text = "Profiles"),
+  TitleParams = PlotEngine::TitleParams(text = "Profiles"),
   theme = "editorial"
 )
 ```
@@ -5925,10 +5875,10 @@ chart = pe.Radar(
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Profiles',
     ),
-    radar=pe.radar(
+    RadarParams=pe.RadarParams(
         radius='68%',
     ),
 )
@@ -5959,8 +5909,8 @@ chart <- PlotEngine::Radar(
   variables = c("clarity", "coverage", "stability", "speed"),
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  title = PlotEngine::title(text = "Profiles"),
-  radar = PlotEngine::radar(radius = "68%")
+  TitleParams = PlotEngine::TitleParams(text = "Profiles"),
+  RadarParams = PlotEngine::RadarParams(radius = "68%")
 )
 ```
 
@@ -6004,7 +5954,7 @@ chart = pe.Ternary(
     a='a',
     b='b',
     c='c',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cup compositions',
     ),
 )
@@ -6034,7 +5984,7 @@ chart <- PlotEngine::Ternary(
   a = "a",
   b = "b",
   c = "c",
-  title = PlotEngine::title(text = "Cup compositions")
+  TitleParams = PlotEngine::TitleParams(text = "Cup compositions")
 )
 ```
 
@@ -6067,7 +6017,7 @@ chart = pe.Ternary(
     b='b',
     c='c',
     id='name',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Compositions',
     ),
 )
@@ -6098,7 +6048,7 @@ chart <- PlotEngine::Ternary(
   b = "b",
   c = "c",
   id = "name",
-  title = PlotEngine::title(text = "Compositions")
+  TitleParams = PlotEngine::TitleParams(text = "Compositions")
 )
 ```
 
@@ -6133,7 +6083,7 @@ chart = pe.Ternary(
     b='b',
     c='c',
     labels=['Roast', 'Water', 'Milk'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Compositions',
     ),
     theme='editorial',
@@ -6165,7 +6115,7 @@ chart <- PlotEngine::Ternary(
   b = "b",
   c = "c",
   labels = c("Roast", "Water", "Milk"),
-  title = PlotEngine::title(text = "Compositions"),
+  TitleParams = PlotEngine::TitleParams(text = "Compositions"),
   theme = "editorial"
 )
 ```
@@ -6210,7 +6160,7 @@ chart = pe.Vectors(
     y='y',
     xend='xend',
     yend='yend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )
@@ -6241,7 +6191,7 @@ chart <- PlotEngine::Vectors(
   y = "y",
   xend = "xend",
   yend = "yend",
-  title = PlotEngine::title(text = "Vectors")
+  TitleParams = PlotEngine::TitleParams(text = "Vectors")
 )
 ```
 
@@ -6277,7 +6227,7 @@ chart = pe.Vectors(
     xend='xend',
     yend='yend',
     id='id',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )
@@ -6309,7 +6259,7 @@ chart <- Vectors(
   xend="xend",
   yend="yend",
   id="id",
-  title=title(text="Vectors")
+  TitleParams=TitleParams(text="Vectors")
 )
 ```
 
@@ -6344,7 +6294,7 @@ chart = pe.Vectors(
     y='y',
     xend='xend',
     yend='yend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
     theme='editorial',
@@ -6376,7 +6326,7 @@ chart <- PlotEngine::Vectors(
   y = "y",
   xend = "xend",
   yend = "yend",
-  title = PlotEngine::title(text = "Vectors"),
+  TitleParams = PlotEngine::TitleParams(text = "Vectors"),
   theme = "editorial"
 )
 ```
@@ -6422,9 +6372,7 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
-        text='Brew temperature',
-    ),
+    title='Brew temperature',
 )
 ```
 
@@ -6451,7 +6399,7 @@ chart <- PlotEngine::Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Brew temperature")
+  title = "Brew temperature"
 )
 ```
 
@@ -6485,7 +6433,7 @@ chart = pe.Points3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Points',
     ),
 )
@@ -6514,7 +6462,7 @@ chart <- PlotEngine::Points3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Points")
+  TitleParams = PlotEngine::TitleParams(text = "Points")
 )
 ```
 
@@ -6550,7 +6498,7 @@ chart = pe.Path3D(
     z='z',
     path='path',
     order='step',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Paths',
     ),
 )
@@ -6583,7 +6531,7 @@ chart <- PlotEngine::Path3D(
   z = "z",
   path = "path",
   order = "step",
-  title = PlotEngine::title(text = "Paths")
+  TitleParams = PlotEngine::TitleParams(text = "Paths")
 )
 ```
 
@@ -6620,7 +6568,7 @@ chart = pe.Vectors3D(
     xend='xend',
     yend='yend',
     zend='zend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )
@@ -6655,7 +6603,7 @@ chart <- PlotEngine::Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  title = PlotEngine::title(text = "Vectors")
+  TitleParams = PlotEngine::TitleParams(text = "Vectors")
 )
 ```
 
@@ -6756,9 +6704,7 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
-        text='Heights',
-    ),
+    title='Heights',
 )
 ```
 
@@ -6781,7 +6727,7 @@ chart <- PlotEngine::Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Heights")
+  title = "Heights"
 )
 ```
 
@@ -6814,7 +6760,7 @@ chart = pe.Bar3D(
     y='y',
     z='z',
     id='name',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Heights',
     ),
 )
@@ -6840,7 +6786,7 @@ chart <- PlotEngine::Bar3D(
   y = "y",
   z = "z",
   id = "name",
-  title = PlotEngine::title(text = "Heights")
+  TitleParams = PlotEngine::TitleParams(text = "Heights")
 )
 ```
 
@@ -6874,7 +6820,7 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Heights',
     ),
     theme='editorial',
@@ -6900,7 +6846,7 @@ chart <- PlotEngine::Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Heights"),
+  TitleParams = PlotEngine::TitleParams(text = "Heights"),
   theme = "editorial"
 )
 ```
@@ -6958,9 +6904,7 @@ print(links)
 chart = pe.Network(
     nodes,
     links,
-    title=pe.title(
-        text='Cafe routes',
-    ),
+    title='Cafe routes',
 )
 ```
 
@@ -6990,7 +6934,7 @@ print(links)
 chart <- PlotEngine::Network(
   nodes,
   links,
-  title = PlotEngine::title(text = "Cafe routes")
+  title = "Cafe routes"
 )
 ```
 
@@ -7026,7 +6970,7 @@ chart = pe.Network(
     links,
     value='value',
     layout='circular',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Links',
     ),
 )
@@ -7060,7 +7004,7 @@ chart <- PlotEngine::Network(
   links,
   value = "value",
   layout = "circular",
-  title = PlotEngine::title(text = "Links")
+  TitleParams = PlotEngine::TitleParams(text = "Links")
 )
 ```
 
@@ -7094,7 +7038,7 @@ chart = pe.Sankey(
     source='source',
     target='target',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Crate flow',
     ),
 )
@@ -7123,7 +7067,7 @@ chart <- PlotEngine::Sankey(
   source = "source",
   target = "target",
   value = "value",
-  title = PlotEngine::title(text = "Crate flow")
+  TitleParams = PlotEngine::TitleParams(text = "Crate flow")
 )
 ```
 
@@ -7169,9 +7113,7 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title=pe.title(
-        text='Route mass',
-    ),
+    title='Route mass',
 )
 ```
 
@@ -7201,7 +7143,7 @@ print(links)
 chart <- PlotEngine::Chord(
   nodes,
   links,
-  title = PlotEngine::title(text = "Route mass")
+  title = "Route mass"
 )
 ```
 
@@ -7237,7 +7179,7 @@ print(chord_edges)
 chart = pe.Chord(
     chord_nodes,
     chord_edges.rename({'edge': 'id'}),
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Exchanges',
     ),
 )
@@ -7270,7 +7212,7 @@ print(chord_edges)
 chart <- PlotEngine::Chord(
   chord_nodes,
   setnames(copy(chord_edges), "edge", "id"),
-  title = PlotEngine::title(text = "Exchanges")
+  TitleParams = PlotEngine::TitleParams(text = "Exchanges")
 )
 ```
 
@@ -7306,7 +7248,7 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Exchanges',
     ),
     theme='editorial',
@@ -7339,7 +7281,7 @@ print(links)
 chart <- PlotEngine::Chord(
   nodes,
   links,
-  title = PlotEngine::title(text = "Exchanges"),
+  TitleParams = PlotEngine::TitleParams(text = "Exchanges"),
   theme = "editorial"
 )
 ```
@@ -7384,9 +7326,7 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
-        text='Shelf area',
-    ),
+    title='Shelf area',
 )
 ```
 
@@ -7413,7 +7353,7 @@ chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Shelf area")
+  title = "Shelf area"
 )
 ```
 
@@ -7444,7 +7384,7 @@ chart = pe.Sunburst(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Rings',
     ),
 )
@@ -7473,7 +7413,7 @@ chart <- PlotEngine::Sunburst(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Rings")
+  TitleParams = PlotEngine::TitleParams(text = "Rings")
 )
 ```
 
@@ -7504,10 +7444,10 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Tree',
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         formatter='{b}: {c}',
     ),
 )
@@ -7536,8 +7476,8 @@ chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Tree"),
-  tooltip = PlotEngine::tooltip(formatter = "{b}: {c}")
+  TitleParams = PlotEngine::TitleParams(text = "Tree"),
+  TooltipParams = PlotEngine::TooltipParams(formatter = "{b}: {c}")
 )
 ```
 
@@ -7582,9 +7522,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
-        text='Cafe roles',
-    ),
+    title='Cafe roles',
 )
 ```
 
@@ -7613,7 +7551,7 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles")
+  title = "Cafe roles"
 )
 ```
 
@@ -7646,7 +7584,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cafe roles',
     ),
     orient='TB',
@@ -7678,7 +7616,7 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles"),
+  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
   orient = "TB"
 )
 ```
@@ -7714,7 +7652,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cafe roles',
     ),
     theme='editorial',
@@ -7747,7 +7685,7 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles"),
+  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
   theme = "editorial"
 )
 ```
@@ -7795,9 +7733,7 @@ chart = pe.Scene(
     nodes,
     links,
     layout='layered',
-    title=pe.title(
-        text='Scene',
-    ),
+    title='Scene',
 )
 ```
 
@@ -7828,7 +7764,7 @@ chart <- PlotEngine::Scene(
   nodes,
   links,
   layout = "layered",
-  title = PlotEngine::title(text = "Scene")
+  title = "Scene"
 )
 ```
 
@@ -7865,7 +7801,7 @@ chart = pe.Scene(
     nodes,
     links,
     layout='circular',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Scene',
     ),
 )
@@ -7898,7 +7834,7 @@ chart <- PlotEngine::Scene(
   nodes,
   links,
   layout = "circular",
-  title = PlotEngine::title(text = "Scene")
+  TitleParams = PlotEngine::TitleParams(text = "Scene")
 )
 ```
 
@@ -7935,7 +7871,7 @@ chart = pe.Scene(
     nodes,
     links,
     layout='force',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Scene',
     ),
 )
@@ -7968,7 +7904,7 @@ chart <- PlotEngine::Scene(
   nodes,
   links,
   layout = "force",
-  title = PlotEngine::title(text = "Scene")
+  TitleParams = PlotEngine::TitleParams(text = "Scene")
 )
 ```
 
@@ -8005,7 +7941,7 @@ chart = pe.Scene(
     scene_nodes,
     links,
     layout='supplied',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Scene',
     ),
 )
@@ -8040,7 +7976,7 @@ chart <- PlotEngine::Scene(
   scene_nodes,
   links,
   layout = "supplied",
-  title = PlotEngine::title(text = "Scene")
+  TitleParams = PlotEngine::TitleParams(text = "Scene")
 )
 ```
 
@@ -8091,9 +8027,7 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title=pe.title(
-        text='January',
-    ),
+    title='January',
 )
 ```
 
@@ -8118,7 +8052,7 @@ chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = PlotEngine::title(text = "January")
+  title = "January"
 )
 ```
 
@@ -8152,7 +8086,7 @@ chart = pe.Calendar(
     date='day',
     value='n',
     date_range=['2026-01-01', '2026-01-31'],
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='January',
     ),
     theme='editorial',
@@ -8181,7 +8115,7 @@ chart <- PlotEngine::Calendar(
   date = "day",
   value = "n",
   date_range = c("2026-01-01", "2026-01-31"),
-  title = PlotEngine::title(text = "January"),
+  TitleParams = PlotEngine::TitleParams(text = "January"),
   theme = "editorial"
 )
 ```
@@ -8213,10 +8147,10 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='January',
     ),
-    calendar=pe.calendar(
+    CalendarParams=pe.CalendarParams(
         cellSize=[18, 18],
     ),
 )
@@ -8243,8 +8177,8 @@ chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = PlotEngine::title(text = "January"),
-  calendar = PlotEngine::calendar(cellSize = c(18, 18))
+  TitleParams = PlotEngine::TitleParams(text = "January"),
+  CalendarParams = PlotEngine::CalendarParams(cellSize = c(18, 18))
 )
 ```
 
@@ -8291,9 +8225,7 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title=pe.title(
-        text='States',
-    ),
+    title='States',
 )
 ```
 
@@ -8326,7 +8258,7 @@ chart <- PlotEngine::Transitions(
   source="from",
   target="to",
   value = "value",
-  title = PlotEngine::title(text = "States")
+  title = "States"
 )
 ```
 
@@ -8364,7 +8296,7 @@ chart = pe.Transitions(
     trans,
     value='value',
     display='board',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='States',
     ),
 )
@@ -8400,7 +8332,7 @@ chart <- PlotEngine::Transitions(
   target="to",
   value = "value",
   display = "board",
-  title = PlotEngine::title(text = "States")
+  TitleParams = PlotEngine::TitleParams(text = "States")
 )
 ```
 
@@ -8438,7 +8370,7 @@ chart = pe.Transitions(
     trans,
     value='value',
     focus='a',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='States',
     ),
 )
@@ -8474,7 +8406,7 @@ chart <- PlotEngine::Transitions(
   target="to",
   value = "value",
   focus = "a",
-  title = PlotEngine::title(text = "States")
+  TitleParams = PlotEngine::TitleParams(text = "States")
 )
 ```
 
@@ -8515,7 +8447,7 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='States',
     ),
 )
@@ -8619,9 +8551,7 @@ chart = pe.World(
             data=evo,
             x='x',
             y='y',
-            title=pe.title(
-                text='Counter positions',
-            ),
+            title='Counter positions',
         )
     ],
     columns=1,
@@ -8652,7 +8582,7 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   interval = 1000,
-  views = list(PlotEngine::Points(data = evo, x = "x", y = "y", title = PlotEngine::title(text = "Counter positions"))),
+  views = list(PlotEngine::Points(data = evo, x = "x", y = "y", title = "Counter positions")),
   columns = 1
 )
 ```
@@ -8691,7 +8621,7 @@ chart = pe.World(
             data=evo,
             x='x',
             y='y',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='States',
             ),
         )
@@ -8724,7 +8654,7 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   interval = 1500,
-  views = list(PlotEngine::Bars(data = evo, x = "x", y = "y", title = PlotEngine::title(text = "States"))),
+  views = list(PlotEngine::Bars(data = evo, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "States"))),
   columns = 1
 )
 ```
@@ -8766,7 +8696,7 @@ chart = pe.World(
             data=panel,
             x='region',
             y='amount',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Takings',
             ),
         )
@@ -8801,7 +8731,7 @@ chart <- PlotEngine::World(
   keys = "region",
   interval = 1000,
   scenario = "scenario",
-  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", title = PlotEngine::title(text = "Takings"))),
+  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings"))),
   columns = 1
 )
 ```
@@ -8852,17 +8782,13 @@ chart = pe.World(
             data=base,
             x='region',
             y='amount',
-            title=pe.title(
-                text='Takings',
-            ),
+            title='Takings',
         ),
         pe.Bars(
             data=base,
             x='region',
             y='plan',
-            title=pe.title(
-                text='Plan',
-            ),
+            title='Plan',
         )
     ],
 )
@@ -8893,7 +8819,7 @@ chart <- PlotEngine::World(
   base,
   time = "month",
   keys = "region",
-  views = list(PlotEngine::Lines(data = base, x = "region", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = base, x = "region", y = "plan", title = PlotEngine::title(text = "Plan")))
+  views = list(PlotEngine::Lines(data = base, x = "region", y = "amount", title = "Takings"), PlotEngine::Bars(data = base, x = "region", y = "plan", title = "Plan"))
 )
 ```
 
@@ -8931,7 +8857,7 @@ chart = pe.World(
             data=panel,
             x='region',
             y='amount',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Takings',
             ),
         ),
@@ -8939,7 +8865,7 @@ chart = pe.World(
             data=panel,
             x='region',
             y='plan',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Plan',
             ),
         )
@@ -8973,7 +8899,7 @@ chart <- PlotEngine::World(
   keys = "region",
   scenario = "scenario",
   columns = 2,
-  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = panel, x = "region", y = "plan", title = PlotEngine::title(text = "Plan")))
+  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings")), PlotEngine::Bars(data = panel, x = "region", y = "plan", TitleParams = PlotEngine::TitleParams(text = "Plan")))
 )
 ```
 
@@ -9012,7 +8938,7 @@ chart = pe.World(
             data=guide_frame,
             x='x',
             y='y',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Position',
             ),
         )
@@ -9054,7 +8980,7 @@ chart <- PlotEngine::World(
   time = "t",
   keys = "id",
   guide = list("heading" = "heading", "text" = "note", "xlim" = c("xmin", "xmax"), "ylim" = c("ymin", "ymax"), "point" = c("px", "py", "plabel")),
-  views = list(PlotEngine::Points(data = guide_frame, x = "x", y = "y", title = PlotEngine::title(text = "Position"))),
+  views = list(PlotEngine::Points(data = guide_frame, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "Position"))),
   columns = 1
 )
 ```
@@ -9107,17 +9033,13 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            title=pe.title(
-                text='Takings',
-            ),
+            title='Takings',
         ),
         pe.Bars(
             data=sales,
             x='month',
             y='plan',
-            title=pe.title(
-                text='Plan',
-            ),
+            title='Plan',
         )
     ],
     columns=2,
@@ -9144,7 +9066,7 @@ sales <- data.table(
 )
 print(sales)
 chart <- PlotEngine::Display(
-  list(PlotEngine::Lines(data = sales, x = "month", y = "amount", title = PlotEngine::title(text = "Takings")), PlotEngine::Bars(data = sales, x = "month", y = "plan", title = PlotEngine::title(text = "Plan"))),
+  list(PlotEngine::Lines(data = sales, x = "month", y = "amount", title = "Takings"), PlotEngine::Bars(data = sales, x = "month", y = "plan", title = "Plan")),
   columns = 2,
   titles = c("Takings", "Plan")
 )
@@ -9179,7 +9101,7 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Takings',
             ),
         ),
@@ -9187,7 +9109,7 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='plan',
-            title=pe.title(
+            TitleParams=pe.TitleParams(
                 text='Plan',
             ),
         )
@@ -9216,7 +9138,7 @@ sales <- data.table(
 )
 print(sales)
 chart <- PlotEngine::Display(
-  list("main" = PlotEngine::Lines(data = sales, x = "month", y = "amount", title = PlotEngine::title(text = "Takings")), "side" = PlotEngine::Bars(data = sales, x = "month", y = "plan", title = PlotEngine::title(text = "Plan"))),
+  list("main" = PlotEngine::Lines(data = sales, x = "month", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings")), "side" = PlotEngine::Bars(data = sales, x = "month", y = "plan", TitleParams = PlotEngine::TitleParams(text = "Plan"))),
   layout = c("main main side"),
   widths = c(1, 1, 1)
 )
@@ -9345,8 +9267,8 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -9379,7 +9301,7 @@ chart <- PlotEngine::Display(
 chart <- PlotEngine::Update(
   chart,
   view = 1,
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
 
@@ -9442,27 +9364,27 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
-    dataZoom=[
-        pe.dataZoom(
+    DataZoomParams=[
+        pe.DataZoomParams(
             type='inside',
             start=0,
             end=60,
         ),
-        pe.dataZoom(
+        pe.DataZoomParams(
             type='slider',
             start=0,
             end=60,
         )
     ],
-    axis=[
-        pe.axis(
+    AxisParams=[
+        pe.AxisParams(
             axis='x',
             name='Month',
         ),
-        pe.axis(
+        pe.AxisParams(
             axis='y',
             name='Takings',
         )
@@ -9482,7 +9404,7 @@ chart = pe.Open(
 
 chart = pe.Update(
     chart,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='After reopen',
     ),
 )
@@ -9519,9 +9441,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  title=title(text="Revised takings"),
-  axis=list(axis(axis="x",name="Month"),axis(axis="y",name="Takings")),
-  dataZoom=list(dataZoom(type="inside",start=0,end=60),dataZoom(type="slider",start=0,end=60))
+  TitleParams=TitleParams(text="Revised takings"),
+  AxisParams=list(AxisParams(axis="x",name="Month"),AxisParams(axis="y",name="Takings")),
+  DataZoomParams=list(DataZoomParams(type="inside",start=0,end=60),DataZoomParams(type="slider",start=0,end=60))
 )
 folder <- tempfile()
 dir.create(folder)
@@ -9532,7 +9454,7 @@ chart <- Open(
 )
 chart <- Update(
   chart,
-  title=title(text="After reopen")
+  TitleParams=TitleParams(text="After reopen")
 )
 Export(chart,file.path(folder,"amounts"))
 ```
@@ -9589,7 +9511,7 @@ print(formals(Update))
 <details>
 <summary><a id="example-parameters"></a>Read a parameter, then keep an unknown native property</summary>
 
-Python inspect.signature and R formals show the installed Lines and title parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart.
+Python inspect.signature and R formals show the installed Lines and TitleParams parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart.
 
 <details>
 <summary>Python / Polars</summary>
@@ -9607,13 +9529,13 @@ import inspect
 
 print(inspect.signature(pe.Lines))
 
-print(inspect.signature(pe.title))
+print(inspect.signature(pe.TitleParams))
 
 chart = pe.Lines(
     sales,
     x='month',
     y='amount',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -9640,12 +9562,12 @@ sales <- data.table(
 )
 print(sales)
 print(formals(Lines))
-print(formals(title))
+print(formals(TitleParams))
 chart <- Lines(
   sales,
   x="month",
   y="amount",
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )
 option <- PlotOption(
   chart
@@ -9686,7 +9608,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     theme=theme,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
 )
@@ -9719,7 +9641,7 @@ chart <- Lines(
   x="month",
   y="amount",
   theme=theme,
-  title=title(text="Counter takings")
+  TitleParams=TitleParams(text="Counter takings")
 )
 ```
 
@@ -9759,7 +9681,7 @@ revised = sales.with_columns(pl.col('amount') + 1)
 chart = pe.Update(
     chart,
     data=revised,
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
 )
@@ -9792,7 +9714,7 @@ revised <- copy(sales)[, amount := amount + 1]
 chart <- Update(
   chart,
   data=revised,
-  title=title(text="Revised takings")
+  TitleParams=TitleParams(text="Revised takings")
 )
 ```
 
@@ -9877,7 +9799,7 @@ option <- DataOnlyOption(
 <summary>Inspect signatures and configure one series or dozens</summary>
 
 
-Use ordinary IDE completion and explicit installed signatures: `inspect.signature(pe.Lines)`, `inspect.signature(pe.title)`, R `formals(Lines)` and `formals(title)`. Constructor help describes native applicability. The retired natural-language catalog and permissive unknown-field probe are not exported by PlotEngine. Their original demonstration is explicitly replaced with signature/export inspection.
+Use ordinary IDE completion and explicit installed signatures: `inspect.signature(pe.Lines)`, `inspect.signature(pe.TitleParams)`, R `formals(Lines)` and `formals(TitleParams)`. Constructor help describes native applicability. The retired natural-language catalog and permissive unknown-field probe are not exported by PlotEngine. Their original demonstration is explicitly replaced with signature/export inspection.
 
 [Typed parameter/native-path inventory](docs/NATIVE-NAME-CONFIGURATION.md) / [Full API guide](API.md). The naming inventory is a source/signature check, not proof of every native option combination.
 
@@ -9910,9 +9832,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Revenue',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=4,
         ),
     ),
@@ -9944,9 +9866,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Revenue",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 4
     )
   )
@@ -9987,9 +9909,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target=['Revenue', 'Costs', 'Profit'],
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=3,
         ),
     ),
@@ -10021,9 +9943,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = c("Revenue", "Costs", "Profit"),
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 3
     )
   )
@@ -10064,9 +9986,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target=['Revenue', 'Costs', 'Profit'],
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=[4, 2, 3],
             type={'Costs': 'dashed'},
             opacity=0.8,
@@ -10100,9 +10022,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = c("Revenue", "Costs", "Profit"),
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = c(4, 2, 3),
       type = c(Costs = "dashed"),
       opacity = 0.8
@@ -10145,9 +10067,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target=['Revenue', 'Costs', 'Profit'],
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width={'Costs': 2},
             type={'Revenue': 'solid', 'Profit': 'dashed'},
         ),
@@ -10180,9 +10102,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = c("Revenue", "Costs", "Profit"),
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = c(Costs = 2),
       type = c(Revenue = "solid", Profit = "dashed")
     )
@@ -10224,9 +10146,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Revenue',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=4,
         ),
     ),
@@ -10234,9 +10156,9 @@ chart = pe.Update(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Costs',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width=2,
         ),
     ),
@@ -10244,9 +10166,9 @@ chart = pe.Update(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Costs',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             type='dashed',
         ),
     ),
@@ -10278,27 +10200,27 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Revenue",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 4
     )
   )
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = 2
     )
   )
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       type = "dashed"
     )
   )
@@ -10339,9 +10261,9 @@ chart = pe.Lines(
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target=['Revenue', 'Costs', 'Profit'],
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             width={'Costs': 2},
             type={'Revenue': 'solid', 'Profit': 'dashed'},
         ),
@@ -10355,9 +10277,9 @@ with TemporaryDirectory() as directory:
 
 chart = pe.Update(
     chart,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Costs',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             opacity=0.7,
         ),
     ),
@@ -10389,9 +10311,9 @@ chart <- Lines(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = c("Revenue", "Costs", "Profit"),
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       width = c(Costs = 2),
       type = c(Revenue = "solid", Profit = "dashed")
     )
@@ -10407,9 +10329,9 @@ chart <- Open(
 )
 chart <- Update(
   chart,
-  series = series(
+  SeriesParams = SeriesParams(
     target = "Costs",
-    lineStyle = lineStyle(
+    LineStyleParams = LineStyleParams(
       opacity = 0.7
     )
   )
@@ -14086,12 +14008,14 @@ base = pe.Theme(
 research = pe.Theme(
     'research',
     extends=base,
-    lineStyle=pe.lineStyle(
+    LineStyleParams=pe.LineStyleParams(
         width=4,
     ),
-    title=pe.title(
-        fontSize=24,
-        fontFamily='Georgia, serif',
+    TitleParams=pe.TitleParams(
+        TextStyleParams=pe.TextStyleParams(
+            fontSize=24,
+            fontFamily='Georgia, serif',
+        ),
     ),
 )
 
@@ -14118,9 +14042,9 @@ customized = pe.Lines(
 
 customized = pe.Update(
     customized,
-    series=pe.series(
+    SeriesParams=pe.SeriesParams(
         target='Comparison',
-        lineStyle=pe.lineStyle(
+        LineStyleParams=pe.LineStyleParams(
             type='dashed',
             width=2,
         ),
@@ -14155,10 +14079,12 @@ base <- Theme(
 research <- Theme(
   "research",
   extends=base,
-  lineStyle=lineStyle(width=4),
-  title=title(
-    fontSize=24,
-    fontFamily="Georgia, serif"
+  LineStyleParams=LineStyleParams(width=4),
+  TitleParams=TitleParams(
+    TextStyleParams=TextStyleParams(
+      fontSize=24,
+      fontFamily="Georgia, serif"
+    )
   )
 )
 print(research)
@@ -14181,8 +14107,8 @@ customized <- Lines(
 )
 customized <- Update(
   customized,
-  series=series(target="Comparison",
-    lineStyle=lineStyle(
+  SeriesParams=SeriesParams(target="Comparison",
+    LineStyleParams=LineStyleParams(
       type="dashed",
       width=2
     )
@@ -14222,7 +14148,7 @@ chart = pe.Bars(data, x="id", y="value", keys="id")
 with pe.Live(chart) as live:
     print(live.url)
     live.wait_ready()
-    receipt = pe.Update(live, title=pe.title(text="Live supplied bars"))
+    receipt = pe.Update(live, title="Live supplied bars")
     live.wait_painted(receipt)
     observed = pe.Snapshot(live)
 ```
@@ -14254,7 +14180,7 @@ server <- function(input, output, session) {
   observeEvent(input$rename, {
     Update(
       live,
-      title=title(text="Live supplied bars")
+      title="Live supplied bars"
     )
   })
 }
@@ -14275,7 +14201,7 @@ app <- shinyApp(ui, server)
 
 Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:
 
-- R native constructors can shadow base functions. These examples qualify ambiguous calls with `PlotEngine::` and use `base::`/`data.table::` for host utilities.
+- R and Python use matching Params constructor names. R examples qualify package calls with `PlotEngine::`; ordinary host utilities remain `base::`/`data.table::`.
 - Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
 - R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts.
 - Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
@@ -14287,60 +14213,136 @@ Both hosts provide the 33 family constructors, typed native components, immutabl
 ## Public API index
 
 
-| Family / operation | Purpose |
+### Plot types
+
+Expand a related family group; every constructor links to its independent examples.
+
+<details>
+<summary>Foundational plots - Lines, Bars, Areas, Points, Pie, Funnel, Gauge</summary>
+
+| Family | Purpose |
 | --- | --- |
-| [`Areas`](#areas) | Supplied Areas observations and typed native configuration |
-| [`Bar3D`](#bar3d) | Supplied Bar3D observations and typed native configuration |
+| [`Lines`](#lines) | Supplied Lines observations and typed native configuration |
 | [`Bars`](#bars) | Supplied Bars observations and typed native configuration |
-| [`Boxes`](#boxes) | Supplied Boxes observations and typed native configuration |
-| [`Calendar`](#calendar) | Supplied Calendar observations and typed native configuration |
-| [`Candles`](#candles) | Supplied Candles observations and typed native configuration |
-| [`Chord`](#chord) | Supplied Chord observations and typed native configuration |
-| [`Diagnostics`](#diagnostics) | Supplied Diagnostics observations and typed native configuration |
-| [`Distribution`](#distribution) | Supplied Distribution observations and typed native configuration |
-| [`Forest`](#forest) | Supplied Forest observations and typed native configuration |
+| [`Areas`](#areas) | Supplied Areas observations and typed native configuration |
+| [`Points`](#points) | Supplied Points observations and typed native configuration |
+| [`Pie`](#pie) | Supplied Pie observations and typed native configuration |
 | [`Funnel`](#funnel) | Supplied Funnel observations and typed native configuration |
 | [`Gauge`](#gauge) | Supplied Gauge observations and typed native configuration |
-| [`Heatmap`](#heatmap) | Supplied Heatmap observations and typed native configuration |
+
+</details>
+
+<details>
+<summary>Statistical and supplied distributions - Histogram, Distribution, Boxes, Forest, Diagnostics</summary>
+
+| Family | Purpose |
+| --- | --- |
 | [`Histogram`](#histogram) | Supplied Histogram observations and typed native configuration |
-| [`Lines`](#lines) | Supplied Lines observations and typed native configuration |
-| [`Network`](#network) | Supplied Network observations and typed native configuration |
+| [`Distribution`](#distribution) | Supplied Distribution observations and typed native configuration |
+| [`Boxes`](#boxes) | Supplied Boxes observations and typed native configuration |
+| [`Forest`](#forest) | Supplied Forest observations and typed native configuration |
+| [`Diagnostics`](#diagnostics) | Supplied Diagnostics observations and typed native configuration |
+
+</details>
+
+<details>
+<summary>Scientific and multivariate plots - Heatmap, Parallel, Candles, Radar, Ternary, Vectors, Vectors3D, Surface3D, SurfaceViews, Bar3D, Points3D, Path3D</summary>
+
+| Family | Purpose |
+| --- | --- |
+| [`Heatmap`](#heatmap) | Supplied Heatmap observations and typed native configuration |
 | [`Parallel`](#parallel) | Supplied Parallel observations and typed native configuration |
-| [`Path3D`](#surface) | Supplied Path3D observations and typed native configuration |
-| [`Pie`](#pie) | Supplied Pie observations and typed native configuration |
-| [`Points`](#points) | Supplied Points observations and typed native configuration |
-| [`Points3D`](#surface) | Supplied Points3D observations and typed native configuration |
+| [`Candles`](#candles) | Supplied Candles observations and typed native configuration |
 | [`Radar`](#radar) | Supplied Radar observations and typed native configuration |
-| [`Sankey`](#network) | Supplied Sankey observations and typed native configuration |
-| [`Scene`](#scene) | Supplied Scene observations and typed native configuration |
-| [`Sunburst`](#hierarchy) | Supplied Sunburst observations and typed native configuration |
-| [`Surface3D`](#surface) | Supplied Surface3D observations and typed native configuration |
-| [`SurfaceViews`](#surface) | Supplied SurfaceViews observations and typed native configuration |
 | [`Ternary`](#ternary) | Supplied Ternary observations and typed native configuration |
-| [`Transitions`](#transitions) | Supplied Transitions observations and typed native configuration |
-| [`Tree`](#tree) | Supplied Tree observations and typed native configuration |
-| [`Treemap`](#hierarchy) | Supplied Treemap observations and typed native configuration |
 | [`Vectors`](#vectors) | Supplied Vectors observations and typed native configuration |
 | [`Vectors3D`](#surface) | Supplied Vectors3D observations and typed native configuration |
-| `LineLayer / BarLayer / AreaLayer / ScatterLayer` | Independent supplied layers and secondary-axis routing |
-| `Update` | Incremental targeted configuration, replacement, data and layout edits |
+| [`Surface3D`](#surface) | Supplied Surface3D observations and typed native configuration |
+| [`SurfaceViews`](#surface) | Supplied SurfaceViews observations and typed native configuration |
+| [`Bar3D`](#bar3d) | Supplied Bar3D observations and typed native configuration |
+| [`Points3D`](#surface) | Supplied Points3D observations and typed native configuration |
+| [`Path3D`](#surface) | Supplied Path3D observations and typed native configuration |
+
+</details>
+
+<details>
+<summary>Relationships and hierarchies - Network, Chord, Sankey, Treemap, Sunburst, Tree, Scene</summary>
+
+| Family | Purpose |
+| --- | --- |
+| [`Network`](#network) | Supplied Network observations and typed native configuration |
+| [`Chord`](#chord) | Supplied Chord observations and typed native configuration |
+| [`Sankey`](#network) | Supplied Sankey observations and typed native configuration |
+| [`Treemap`](#hierarchy) | Supplied Treemap observations and typed native configuration |
+| [`Sunburst`](#hierarchy) | Supplied Sunburst observations and typed native configuration |
+| [`Tree`](#tree) | Supplied Tree observations and typed native configuration |
+| [`Scene`](#scene) | Supplied Scene observations and typed native configuration |
+
+</details>
+
+<details>
+<summary>Temporal plots - Calendar, Transitions</summary>
+
+| Family | Purpose |
+| --- | --- |
+| [`Calendar`](#calendar) | Supplied Calendar observations and typed native configuration |
+| [`Transitions`](#transitions) | Supplied Transitions observations and typed native configuration |
+
+</details>
+
+### Layers and composition
+
+| Operation / configuration | Purpose |
+| --- | --- |
+| `LineLayer / BarLayer / AreaLayer / ScatterLayer / EffectScatterLayer / CandlestickLayer / BoxplotLayer` | Independent supplied layers and secondary-axis routing |
 | `Display` | Boards, tabs, sections, spans and responsive composition |
-| `World` | Supplied-state playback and explanation |
+| `World / Evolution` | Supplied-state playback and explanation |
+
+### Themes and visual customization
+
+| Operation / configuration | Purpose |
+| --- | --- |
 | `Theme` | Built-in or inherited reusable theme values |
+
+### Typed configuration constructors
+
+| Operation / configuration | Purpose |
+| --- | --- |
+| `TitleParams / TextStyleParams / SubtextStyleParams` | Titles and typography |
+| `LegendParams / ToolboxParams / TooltipParams` | Legends, native actions and readouts |
+| `AxisParams / GridParams / DataZoomParams / BrushParams` | Axes, framing and exploration |
+| `SeriesParams / LineStyleParams / AreaStyleParams / ItemStyleParams / LabelParams` | Exact series targets and native presentation |
+| `MarkLineParams / MarkPointParams / MarkAreaParams` | Supplied annotations |
+| `VisualMapParams / InRangeParams / OutOfRangeParams` | Conditional native color and marker size |
+| `Grid3DParams / ViewControlParams / LightParams / RealisticMaterialParams` | 3D camera, lighting and material configuration |
+
+### Advanced native construction
+
+| Operation / configuration | Purpose |
+| --- | --- |
+| `NativeChart` | Typed native expert construction |
+
+### Updates, interaction, and persistence
+
+| Operation / configuration | Purpose |
+| --- | --- |
+| `Update` | Incremental targeted configuration, replacement, data and layout edits |
 | `Save / Open / Export` | Editable archive and browser output |
 | `PlotOption` | Caller-isolated native option inspection |
 | `Live / State / Snapshot` | Mounted sessions and observed native state |
 | `Play / Pause / Step / Rewind / Seek` | Existing supplied playback controls |
 | `DataOnlyOption` | Explicit safe supplied-data representation |
-| `NativeChart` | Typed native expert construction |
 
-All nested configuration constructors are documented in the [native-name index](docs/NATIVE-NAME-CONFIGURATION.md). Exact installed signatures and IDE completion remain authoritative.
+
+All nested configuration constructors are documented in the [Params vocabulary and installed help](docs/PARAMS-REFERENCE.md). Exact installed signatures and IDE completion remain authoritative.
 
 ## Limitations
 
 
 - PlotEngine draws supplied values. It does not calculate a forecast, density, confidence interval, optimized allocation or scientific estimator. Illustrative examples are not producer qualifications.
-- The old column-driven `color_by` / `size_by` Points shortcut is not exposed by the replacement API. The changed example explicitly uses grouped color and fixed marker size. No hidden approximation is claimed.
+- Conditional color and marker size use native `VisualMapParams` and `InRangeParams`, not legacy column-style aliases. A numeric dimension refers to the transported schema; construction with an explicit numeric mapping preserves the supplied column order. A lightweight update cannot introduce an untransported dimension: use an explicit chart replacement. Native color-key, legend and grid positions must be coordinated when authored together.
+- Long native point labels at an axis endpoint can extend beyond the canvas; choose explicit AxisParams bounds or label alignment/width. Native moveOverlap is label-overlap handling, not a general viewport-containment guarantee.
+- Planar Vectors preserves supplied endpoints. Python uses independent native axis scales; author matching domains and grid proportions when equal-unit distances or geometric angles are required. It is not a general equal-aspect controller.
 - Native responsive camera-distance rules may reapply zoom at a breakpoint. Camera pose is not archived; 3D supplied-key linking is not currently implemented. Multi-grid native layouts remain caller-owned.
 - Native array clearing and field retirement must follow the typed public contract. A native finish is not proof of every compositor frame; queued updates may coalesce paints.
 - The original 200-update witness reached final native completion in 7.8913s on the 13.0 Windows host. This is a source-specific sample, not a general frame-rate guarantee.

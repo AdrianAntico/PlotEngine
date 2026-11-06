@@ -23,9 +23,7 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -51,7 +49,7 @@ chart <- PlotEngine::Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -83,9 +81,7 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
-        text='Heights',
-    ),
+    title='Heights',
 )
 ```
 
@@ -108,7 +104,7 @@ chart <- PlotEngine::Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Heights")
+  title = "Heights"
 )
 ```
 
@@ -139,9 +135,7 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -167,7 +161,7 @@ chart <- PlotEngine::Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -202,9 +196,7 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title=pe.title(
-        text='Summaries',
-    ),
+    title='Summaries',
 )
 ```
 
@@ -237,7 +229,7 @@ chart <- PlotEngine::Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = PlotEngine::title(text = "Summaries")
+  title = "Summaries"
 )
 ```
 
@@ -268,9 +260,7 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title=pe.title(
-        text='January',
-    ),
+    title='January',
 )
 ```
 
@@ -295,7 +285,7 @@ chart <- PlotEngine::Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = PlotEngine::title(text = "January")
+  title = "January"
 )
 ```
 
@@ -325,9 +315,7 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title=pe.title(
-        text='Sessions',
-    ),
+    title='Sessions',
 )
 ```
 
@@ -354,7 +342,7 @@ print(candles)
 chart <- PlotEngine::Candles(
   data = candles,
   x = "day",
-  title = PlotEngine::title(text = "Sessions")
+  title = "Sessions"
 )
 ```
 
@@ -388,9 +376,7 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title=pe.title(
-        text='Route mass',
-    ),
+    title='Route mass',
 )
 ```
 
@@ -420,7 +406,7 @@ print(links)
 chart <- PlotEngine::Chord(
   nodes,
   links,
-  title = PlotEngine::title(text = "Route mass")
+  title = "Route mass"
 )
 ```
 
@@ -451,9 +437,7 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title=pe.title(
-        text='Residuals',
-    ),
+    title='Residuals',
 )
 ```
 
@@ -478,7 +462,7 @@ chart <- PlotEngine::Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = PlotEngine::title(text = "Residuals")
+  title = "Residuals"
 )
 ```
 
@@ -510,9 +494,7 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title=pe.title(
-        text='Curve',
-    ),
+    title='Curve',
 )
 ```
 
@@ -538,7 +520,7 @@ chart <- PlotEngine::Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = PlotEngine::title(text = "Curve")
+  title = "Curve"
 )
 ```
 
@@ -571,9 +553,7 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title=pe.title(
-        text='Supplied effects',
-    ),
+    title='Supplied effects',
 )
 ```
 
@@ -602,7 +582,7 @@ chart <- PlotEngine::Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = PlotEngine::title(text = "Supplied effects")
+  title = "Supplied effects"
 )
 ```
 
@@ -633,9 +613,7 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title=pe.title(
-        text='Visits to commits',
-    ),
+    title='Visits to commits',
 )
 ```
 
@@ -660,7 +638,7 @@ chart <- PlotEngine::Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  title = PlotEngine::title(text = "Visits to commits")
+  title = "Visits to commits"
 )
 ```
 
@@ -693,9 +671,7 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title=pe.title(
-        text='Roaster',
-    ),
+    title='Roaster',
 )
 ```
 
@@ -722,7 +698,7 @@ chart <- PlotEngine::Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = PlotEngine::title(text = "Roaster")
+  title = "Roaster"
 )
 ```
 
@@ -754,9 +730,7 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title=pe.title(
-        text='Grid',
-    ),
+    title='Grid',
 )
 ```
 
@@ -783,7 +757,7 @@ chart <- PlotEngine::Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = PlotEngine::title(text = "Grid")
+  title = "Grid"
 )
 ```
 
@@ -815,9 +789,7 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title=pe.title(
-        text='Counts',
-    ),
+    title='Counts',
 )
 ```
 
@@ -844,7 +816,7 @@ chart <- PlotEngine::Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = PlotEngine::title(text = "Counts")
+  title = "Counts"
 )
 ```
 
@@ -875,9 +847,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title=pe.title(
-        text='Counter takings',
-    ),
+    title='Counter takings',
 )
 ```
 
@@ -903,7 +873,7 @@ chart <- PlotEngine::Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = PlotEngine::title(text = "Counter takings")
+  title = "Counter takings"
 )
 ```
 
@@ -937,9 +907,7 @@ print(links)
 chart = pe.Network(
     nodes,
     links,
-    title=pe.title(
-        text='Cafe routes',
-    ),
+    title='Cafe routes',
 )
 ```
 
@@ -969,7 +937,7 @@ print(links)
 chart <- PlotEngine::Network(
   nodes,
   links,
-  title = PlotEngine::title(text = "Cafe routes")
+  title = "Cafe routes"
 )
 ```
 
@@ -1000,9 +968,7 @@ chart = pe.Parallel(
     data=par,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    title=pe.title(
-        text='Service measures',
-    ),
+    title='Service measures',
 )
 ```
 
@@ -1030,7 +996,7 @@ chart <- PlotEngine::Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = PlotEngine::title(text = "Service measures")
+  title = "Service measures"
 )
 ```
 
@@ -1064,7 +1030,7 @@ chart = pe.Path3D(
     z='z',
     path='path',
     order='step',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Paths',
     ),
 )
@@ -1097,7 +1063,7 @@ chart <- PlotEngine::Path3D(
   z = "z",
   path = "path",
   order = "step",
-  title = PlotEngine::title(text = "Paths")
+  TitleParams = PlotEngine::TitleParams(text = "Paths")
 )
 ```
 
@@ -1128,9 +1094,7 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title=pe.title(
-        text='Counter mix',
-    ),
+    title='Counter mix',
 )
 ```
 
@@ -1155,7 +1119,7 @@ chart <- PlotEngine::Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = PlotEngine::title(text = "Counter mix")
+  title = "Counter mix"
 )
 ```
 
@@ -1186,9 +1150,7 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title=pe.title(
-        text='Tickets and plan',
-    ),
+    title='Tickets and plan',
 )
 ```
 
@@ -1214,7 +1176,7 @@ chart <- PlotEngine::Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = PlotEngine::title(text = "Tickets and plan")
+  title = "Tickets and plan"
 )
 ```
 
@@ -1246,7 +1208,7 @@ chart = pe.Points3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Points',
     ),
 )
@@ -1275,7 +1237,7 @@ chart <- PlotEngine::Points3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Points")
+  TitleParams = PlotEngine::TitleParams(text = "Points")
 )
 ```
 
@@ -1307,9 +1269,7 @@ chart = pe.Radar(
     variables=['clarity', 'coverage', 'stability', 'speed'],
     bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
     label='profile',
-    title=pe.title(
-        text='Profiles',
-    ),
+    title='Profiles',
 )
 ```
 
@@ -1338,7 +1298,7 @@ chart <- PlotEngine::Radar(
   variables = c("clarity", "coverage", "stability", "speed"),
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
-  title = PlotEngine::title(text = "Profiles")
+  title = "Profiles"
 )
 ```
 
@@ -1370,7 +1330,7 @@ chart = pe.Sankey(
     source='source',
     target='target',
     value='value',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Crate flow',
     ),
 )
@@ -1399,7 +1359,7 @@ chart <- PlotEngine::Sankey(
   source = "source",
   target = "target",
   value = "value",
-  title = PlotEngine::title(text = "Crate flow")
+  TitleParams = PlotEngine::TitleParams(text = "Crate flow")
 )
 ```
 
@@ -1434,9 +1394,7 @@ chart = pe.Scene(
     nodes,
     links,
     layout='layered',
-    title=pe.title(
-        text='Scene',
-    ),
+    title='Scene',
 )
 ```
 
@@ -1467,7 +1425,7 @@ chart <- PlotEngine::Scene(
   nodes,
   links,
   layout = "layered",
-  title = PlotEngine::title(text = "Scene")
+  title = "Scene"
 )
 ```
 
@@ -1498,7 +1456,7 @@ chart = pe.Sunburst(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Rings',
     ),
 )
@@ -1527,7 +1485,7 @@ chart <- PlotEngine::Sunburst(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Rings")
+  TitleParams = PlotEngine::TitleParams(text = "Rings")
 )
 ```
 
@@ -1559,9 +1517,7 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title=pe.title(
-        text='Brew temperature',
-    ),
+    title='Brew temperature',
 )
 ```
 
@@ -1588,7 +1544,7 @@ chart <- PlotEngine::Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = PlotEngine::title(text = "Brew temperature")
+  title = "Brew temperature"
 )
 ```
 
@@ -1677,7 +1633,7 @@ chart = pe.Ternary(
     a='a',
     b='b',
     c='c',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Cup compositions',
     ),
 )
@@ -1707,7 +1663,7 @@ chart <- PlotEngine::Ternary(
   a = "a",
   b = "b",
   c = "c",
-  title = PlotEngine::title(text = "Cup compositions")
+  TitleParams = PlotEngine::TitleParams(text = "Cup compositions")
 )
 ```
 
@@ -1742,9 +1698,7 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title=pe.title(
-        text='States',
-    ),
+    title='States',
 )
 ```
 
@@ -1777,7 +1731,7 @@ chart <- PlotEngine::Transitions(
   source="from",
   target="to",
   value = "value",
-  title = PlotEngine::title(text = "States")
+  title = "States"
 )
 ```
 
@@ -1810,9 +1764,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title=pe.title(
-        text='Cafe roles',
-    ),
+    title='Cafe roles',
 )
 ```
 
@@ -1841,7 +1793,7 @@ chart <- PlotEngine::Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = PlotEngine::title(text = "Cafe roles")
+  title = "Cafe roles"
 )
 ```
 
@@ -1872,9 +1824,7 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title=pe.title(
-        text='Shelf area',
-    ),
+    title='Shelf area',
 )
 ```
 
@@ -1901,7 +1851,7 @@ chart <- PlotEngine::Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = PlotEngine::title(text = "Shelf area")
+  title = "Shelf area"
 )
 ```
 
@@ -1934,7 +1884,7 @@ chart = pe.Vectors(
     y='y',
     xend='xend',
     yend='yend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )
@@ -1965,7 +1915,7 @@ chart <- PlotEngine::Vectors(
   y = "y",
   xend = "xend",
   yend = "yend",
-  title = PlotEngine::title(text = "Vectors")
+  TitleParams = PlotEngine::TitleParams(text = "Vectors")
 )
 ```
 
@@ -2000,7 +1950,7 @@ chart = pe.Vectors3D(
     xend='xend',
     yend='yend',
     zend='zend',
-    title=pe.title(
+    TitleParams=pe.TitleParams(
         text='Vectors',
     ),
 )
@@ -2035,7 +1985,7 @@ chart <- PlotEngine::Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  title = PlotEngine::title(text = "Vectors")
+  TitleParams = PlotEngine::TitleParams(text = "Vectors")
 )
 ```
 

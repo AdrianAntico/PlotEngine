@@ -3,8 +3,8 @@ from pathlib import Path
 import argparse,ast,hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readme'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def finalize(evidence,runtime_binding,execution_file=None):
- E=Path(evidence).resolve();execution=json.loads((Path(execution_file) if execution_file else E/'EXECUTION.json').read_text(encoding='utf-8'));binding=json.loads(Path(runtime_binding).read_text(encoding='utf-8'));captures=[]
+def finalize(evidence,runtime_binding,execution_file=None,baseline_runtime_binding=None):
+ E=Path(evidence).resolve();execution=json.loads((Path(execution_file) if execution_file else E/'EXECUTION.json').read_text(encoding='utf-8'));binding=json.loads(Path(runtime_binding).read_text(encoding='utf-8'));baseline=json.loads(Path(baseline_runtime_binding).read_text(encoding='utf-8')) if baseline_runtime_binding else binding;captures=[]
  for file in sorted(E.glob('CAPTURE-*.txt')):
   if not re.fullmatch(r'CAPTURE-\d{2}\.txt',file.name):continue
   raw=file.read_bytes();text=raw.decode('utf-16')if raw.startswith((b'\xff\xfe',b'\xfe\xff'))else raw.decode('utf-8')
@@ -24,7 +24,7 @@ def finalize(evidence,runtime_binding,execution_file=None):
   if r['returncode']:raise ValueError('Installed example failed: '+r['id'])
   source=EX/(r['id']+('.py'if r['language']=='python'else'.R'))
   if sha(source)!=r['source_sha256']:raise ValueError('Source/installed receipt mismatch: '+r['id'])
-  record=dict(id=r['id'],language=r['language'],source=source.relative_to(ROOT).as_posix(),source_sha256=sha(source),installed_returncode=0,runtime_binding=r.get('runtime_binding') or binding,artifact=None)
+  record=dict(id=r['id'],language=r['language'],source=source.relative_to(ROOT).as_posix(),source_sha256=sha(source),installed_returncode=0,runtime_binding=r.get('runtime_binding') or baseline,artifact=None)
   if r['image_required']:
    p=proof.pop((r['id'],r['language']),None)
    if not p or not p['exactResizeBits']or any(s!='render_finished'for s in p['stage']):raise ValueError('Native completion/data mismatch: '+r['id'])
@@ -34,7 +34,7 @@ def finalize(evidence,runtime_binding,execution_file=None):
   records.append(record)
  if proof:raise ValueError('Unmatched native image receipts')
  if len(records)!=344 or sum(bool(r['artifact'])for r in records)!=326:raise ValueError('Incomplete original/theme/configuration progression')
- manifest=dict(reference_commit='bb42b5f25b908d25706591798ade181985b570a1',runtime_source=binding['commit'],runtime_tree=binding['tree'],runtime_binding=binding,independent_programs=344,regenerated_images=326,reused_images=0,examples=records)
+ manifest=dict(reference_commit='bb42b5f25b908d25706591798ade181985b570a1',runtime_source=binding['commit'],runtime_tree=binding['tree'],runtime_binding=binding,capture_builds=sorted({r['runtime_binding']['commit'] for r in records}),qualification_scope='Each program pins its actual installed build; changed code paths are replayed, unchanged exports retain their original receipts. Runtime qualification is separate.',independent_programs=344,regenerated_images=326,reused_images=0,examples=records)
  (EX/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
  import build_readme_m6 as b
  text=b.render();(ROOT/'README.md').write_text(text,encoding='utf-8',newline='\n')
@@ -50,4 +50,4 @@ def finalize(evidence,runtime_binding,execution_file=None):
  (ROOT/'THEMES.md').write_text('# PlotEngine themes\n\n'+text[start:end].rstrip()+'\n',encoding='utf-8')
  return manifest
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--runtime-binding',type=Path,required=True);p.add_argument('--execution',type=Path);a=p.parse_args();m=finalize(a.evidence,a.runtime_binding,a.execution);print('Verified',m['independent_programs'],'programs and',m['regenerated_images'],'full-size installed images')
+ p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--runtime-binding',type=Path,required=True);p.add_argument('--execution',type=Path);p.add_argument('--baseline-runtime-binding',type=Path);a=p.parse_args();m=finalize(a.evidence,a.runtime_binding,a.execution,a.baseline_runtime_binding);print('Verified',m['independent_programs'],'programs and',m['regenerated_images'],'full-size installed images')
