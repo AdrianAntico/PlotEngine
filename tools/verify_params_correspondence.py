@@ -1,7 +1,7 @@
 """Verify public-API example migration without hiding authored-value changes.
 This is an AST correspondence proof, not native/browser rendering evidence.
 """
-import ast,json,argparse
+import ast,json,argparse,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 INTERFACE=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text())['public_api']['interface']
@@ -32,8 +32,8 @@ def verify(before):
  for item in manifest['examples']:
   if item['language']!='python':continue
   after=ROOT/item['source'];prior=before/after.name
-  equal=canonical(prior.read_text(encoding='utf-8'))==canonical(after.read_text(encoding='utf-8'))
-  rows.append({'source':item['source'],'authored_ast_equal_after_native_name_normalization':equal})
+  before_ast=canonical(prior.read_text(encoding='utf-8'));after_ast=canonical(after.read_text(encoding='utf-8'));equal=before_ast==after_ast
+  rows.append({'source':item['source'],'authored_ast_equal_after_native_name_normalization':equal,'prior_native_ast_sha256':hashlib.sha256(before_ast.encode()).hexdigest(),'current_native_ast_sha256':hashlib.sha256(after_ast.encode()).hexdigest()})
  return rows
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--before',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args();rows=verify(a.before);a.output.write_text(json.dumps(rows,indent=2)+'\n');print('AST equivalent',sum(x['authored_ast_equal_after_native_name_normalization'] for x in rows),'of',len(rows));raise SystemExit(any(not x['authored_ast_equal_after_native_name_normalization'] for x in rows))

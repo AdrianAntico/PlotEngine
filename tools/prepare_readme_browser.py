@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--url',required=True);p.add_argument('--batch-size',type=int,default=20);a=p.parse_args();E=a.evidence.resolve();rows=json.loads((E/'EXECUTION.json').read_text(encoding='utf-8'))
+p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,required=True);p.add_argument('--url',required=True);p.add_argument('--batch-size',type=int,default=20);p.add_argument('--execution',type=Path);a=p.parse_args();E=a.evidence.resolve();rows=json.loads((a.execution or E/'EXECUTION.json').read_text(encoding='utf-8'))
 if any(r['returncode']for r in rows):raise ValueError('Refuse failed installed examples')
 jobs=[]
 for r in rows:

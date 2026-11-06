@@ -10,7 +10,7 @@ data <- data.table(
 print(data)
 
 print(names(formals(Lines)))
-print(names(formals(lineStyle)))
-print(names(formals(axis)))
-print(names(formals(series)))
-# Interactive help: ?legend
+print(names(formals(LineStyleParams)))
+print(names(formals(AxisParams)))
+print(names(formals(SeriesParams)))
+# Interactive help: ?LegendParams

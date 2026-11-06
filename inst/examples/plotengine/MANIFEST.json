@@ -5,7 +5,8 @@
     "language": "r",
     "path": "01.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Constructors create new charts from supplied observations. No update session is needed."
   },
   {
     "workflow": 1,
@@ -13,7 +14,8 @@
     "language": "python",
     "path": "01.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Constructors create new charts from supplied observations. No update session is needed."
   },
   {
     "workflow": 2,
@@ -21,7 +23,8 @@
     "language": "r",
     "path": "02.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Each supplied Y column becomes an independently identifiable series."
   },
   {
     "workflow": 2,
@@ -29,7 +32,8 @@
     "language": "python",
     "path": "02.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Each supplied Y column becomes an independently identifiable series."
   },
   {
     "workflow": 3,
@@ -37,7 +41,8 @@
     "language": "r",
     "path": "03.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Native axis indexes are zero-based in both languages. Supplied frame positions remain one-based."
   },
   {
     "workflow": 3,
@@ -45,7 +50,8 @@
     "language": "python",
     "path": "03.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Native axis indexes are zero-based in both languages. Supplied frame positions remain one-based."
   },
   {
     "workflow": 4,
@@ -53,7 +59,8 @@
     "language": "r",
     "path": "04.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Canonical ECharts names remain exact. Only genuine Python keywords receive a trailing underscore: `global_` maps to native `global`. Omission inherits; `NULL`/`None` explicitly clears."
   },
   {
     "workflow": 4,
@@ -61,7 +68,8 @@
     "language": "python",
     "path": "04.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Canonical ECharts names remain exact. Only genuine Python keywords receive a trailing underscore: `global_` maps to native `global`. Omission inherits; `NULL`/`None` explicitly clears."
   },
   {
     "workflow": 5,
@@ -69,7 +77,8 @@
     "language": "r",
     "path": "05.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Use an exact authored id or unambiguous literal series name. Invalid targets refuse before live admission."
   },
   {
     "workflow": 5,
@@ -77,7 +86,8 @@
     "language": "python",
     "path": "05.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Use an exact authored id or unambiguous literal series name. Invalid targets refuse before live admission."
   },
   {
     "workflow": 6,
@@ -85,7 +95,8 @@
     "language": "r",
     "path": "06.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Typed layers retain explicit supplied columns, native axes and authored identities. They do not estimate new values."
   },
   {
     "workflow": 6,
@@ -93,23 +104,26 @@
     "language": "python",
     "path": "06.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Typed layers retain explicit supplied columns, native axes and authored identities. They do not estimate new values."
   },
   {
     "workflow": 7,
-    "title": "Discover available Style parameters",
+    "title": "Inspect available Params arguments",
     "language": "r",
     "path": "07.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Both levels expose actual callable signatures. Nested constructors provide their own named parameters, type hints and native-value documentation."
   },
   {
     "workflow": 7,
-    "title": "Discover available Style parameters",
+    "title": "Inspect available Params arguments",
     "language": "python",
     "path": "07.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Both levels expose actual callable signatures. Nested constructors provide their own named parameters, type hints and native-value documentation."
   },
   {
     "workflow": 8,
@@ -117,7 +131,8 @@
     "language": "r",
     "path": "08.R",
     "interactive": true,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "R sends are asynchronous: `State()` reports the actual browser acknowledgement. Python can wait for native paint. Style updates send presentation changes, not replacement observations. The same `Update()` edits a retained chart before saving."
   },
   {
     "workflow": 8,
@@ -125,7 +140,8 @@
     "language": "python",
     "path": "08.py",
     "interactive": true,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "R sends are asynchronous: `State()` reports the actual browser acknowledgement. Python can wait for native paint. Style updates send presentation changes, not replacement observations. The same `Update()` edits a retained chart before saving."
   },
   {
     "workflow": 9,
@@ -133,7 +149,8 @@
     "language": "r",
     "path": "09.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `display=\"grid\"` partitions a supplied group column."
   },
   {
     "workflow": 9,
@@ -141,7 +158,8 @@
     "language": "python",
     "path": "09.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `display=\"grid\"` partitions a supplied group column."
   },
   {
     "workflow": 10,
@@ -149,7 +167,8 @@
     "language": "r",
     "path": "10.R",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Editable R archives use `.rds`. Python retains its portable archive. Interactive HTML is distinct from an editable archive or callback-free `DataOnlyOption()` output."
   },
   {
     "workflow": 10,
@@ -157,7 +176,8 @@
     "language": "python",
     "path": "10.py",
     "interactive": false,
-    "verification": "pending current installed replay"
+    "verification": "pending current installed replay",
+    "note": "Editable R archives use `.rds`. Python retains its portable archive. Interactive HTML is distinct from an editable archive or callback-free `DataOnlyOption()` output."
   },
   {
     "gallery": "areas",

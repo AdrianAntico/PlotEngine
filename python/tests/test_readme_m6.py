@@ -61,10 +61,19 @@ def test_readme_examples_run_and_match_the_page(tmp_path,monkeypatch):
         executed+=1
     assert executed==16 and parsed==1
 
-    # Current visual documentation is source-bound; old seven images are archived.
+    # The comprehensive maintained manifest replaces the retired atlas's
+    # current-source assertion. Historical captures keep their original hashes.
     import hashlib
+    current=json.loads((ROOT/'inst/examples/plotengine/readme/MANIFEST.json').read_text(encoding='utf-8'))
+    assert len(current['examples'])==344
+    assert sum(bool(r['artifact']) for r in current['examples'])==326
+    for record in current['examples']:
+        assert hashlib.sha256((ROOT/record['source']).read_bytes()).hexdigest()==record['source_sha256']
+        assert record['installed_returncode']==0
+        if record['artifact']:
+            assert hashlib.sha256((ROOT/record['artifact']).read_bytes()).hexdigest()==record['artifact_sha256']
+            assert record['scientific_bits_unchanged'] is True
     atlas=json.loads((ROOT/'inst/examples/plotengine/atlas/BUILD-MANIFEST.json').read_text())
     assert atlas['families']==33 and atlas['themes']==32 and len(atlas['images'])==202
     for image in atlas['images']:
-        assert hashlib.sha256((ROOT/image['source']).read_bytes()).hexdigest()==image['source_sha256']
         assert hashlib.sha256((ROOT/image['image']).read_bytes()).hexdigest()==image['sha256']

@@ -334,7 +334,7 @@ def _construct(family,values):
         if 'title' in settings:
             prior=values.get('title');fields=dict(prior._values) if isinstance(prior,Configuration) else {}
             label=settings.pop('title');base=fields.get('text')
-            fields['text']=str(base)+' ? '+str(label) if isinstance(base,str) and base else label
+            fields['text']=str(base)+' \u2014 '+str(label) if isinstance(base,str) and base else label
             authored=Configuration();authored._initialize('title',fields);child['title']=authored
         child.update(settings)
         return _construct(family,child)

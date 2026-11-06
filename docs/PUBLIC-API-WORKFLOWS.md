@@ -1,14 +1,13 @@
 # PlotEngine public API workflows
 
-
-[Visual atlas](../README.md) ? [Families](../GALLERY.md) ? [Themes](../THEMES.md)
-
+[Visual atlas](../README.md) / [Families](../GALLERY.md) / [Themes](../THEMES.md)
 
 ## 1. Create an ordinary chart
 
 Constructors create new charts from supplied observations. No update session is needed.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -30,9 +29,12 @@ chart <- Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/01.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -55,13 +57,16 @@ chart = pe.Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/01.py)
+
 </details>
 
 ## 2. Plot multiple Y columns
 
 Each supplied Y column becomes an independently identifiable series.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -83,9 +88,12 @@ chart <- Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/02.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -108,13 +116,16 @@ chart = pe.Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/02.py)
+
 </details>
 
 ## 3. Assign series to different axes
 
 Native axis indexes are zero-based in both languages. Supplied frame positions remain one-based.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -133,7 +144,7 @@ chart <- Lines(
   x = "Month",
   y = c("Revenue", "Volume"),
   y_axis = c(0L, 1L),
-  axis = axis(
+  AxisParams = AxisParams(
     axis = "y",
     index = 1L,
     name = "Volume"
@@ -142,9 +153,12 @@ chart <- Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/03.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -163,7 +177,7 @@ chart = pe.Lines(
     x="Month",
     y=["Revenue", "Volume"],
     y_axis=[0, 1],
-    axis=pe.axis(
+    AxisParams=pe.AxisParams(
         axis="y",
         index=1,
         name="Volume",
@@ -172,13 +186,16 @@ chart = pe.Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/03.py)
+
 </details>
 
 ## 4. Style all applicable series
 
 Canonical ECharts names remain exact. Only genuine Python keywords receive a trailing underscore: `global_` maps to native `global`. Omission inherits; `NULL`/`None` explicitly clears.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -196,20 +213,17 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  title = title(
-    text = "Supplied observations",
-    fontSize = 22
-  ),
-  lineStyle = lineStyle(
+  TitleParams = TitleParams(text = "Supplied observations", TextStyleParams = TextStyleParams(fontSize = 22)),
+  LineStyleParams = LineStyleParams(
     width = 3,
     type = "solid",
     shadowBlur = 6
   ),
-  legend = legend(
+  LegendParams = LegendParams(
     orient = "horizontal",
     itemGap = 28
   ),
-  tooltip = tooltip(
+  TooltipParams = TooltipParams(
     trigger = "axis",
     confine = TRUE
   )
@@ -217,9 +231,12 @@ chart <- Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/04.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -237,20 +254,17 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    title=pe.title(
-        text="Supplied observations",
-        fontSize=22,
-    ),
-    lineStyle=pe.lineStyle(
+    TitleParams=pe.TitleParams(text='Supplied observations', TextStyleParams=pe.TextStyleParams(fontSize=22)),
+    LineStyleParams=pe.LineStyleParams(
         width=3,
         type="solid",
         shadowBlur=6,
     ),
-    legend=pe.legend(
+    LegendParams=pe.LegendParams(
         orient="horizontal",
         itemGap=28,
     ),
-    tooltip=pe.tooltip(
+    TooltipParams=pe.TooltipParams(
         trigger="axis",
         confine=True,
     ),
@@ -258,13 +272,16 @@ chart = pe.Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/04.py)
+
 </details>
 
 ## 5. Style one specific series
 
 Use an exact authored id or unambiguous literal series name. Invalid targets refuse before live admission.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -282,9 +299,9 @@ chart <- Lines(
   data,
   x = "Month",
   y = c("Revenue", "Forecast"),
-  lineStyle = lineStyle(width = 3),
-  series = series(target= "Forecast",
-    lineStyle = lineStyle(
+  LineStyleParams = LineStyleParams(width = 3),
+  SeriesParams = SeriesParams(target= "Forecast",
+    LineStyleParams = LineStyleParams(
       width = 5,
       type = "dashed"
     )
@@ -293,9 +310,12 @@ chart <- Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/05.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -313,9 +333,9 @@ chart = pe.Lines(
     data,
     x="Month",
     y=["Revenue", "Forecast"],
-    lineStyle=pe.lineStyle(width=3),
-    series=pe.series(target="Forecast",
-        lineStyle=pe.lineStyle(
+    LineStyleParams=pe.LineStyleParams(width=3),
+    SeriesParams=pe.SeriesParams(target="Forecast",
+        LineStyleParams=pe.LineStyleParams(
             width=5,
             type="dashed",
         ),
@@ -324,13 +344,16 @@ chart = pe.Lines(
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/05.py)
+
 </details>
 
 ## 6. Add layers of different types
 
 Typed layers retain explicit supplied columns, native axes and authored identities. They do not estimate new values.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -353,16 +376,19 @@ chart <- Lines(
       y = "Volume",
       axis = 1L,
       id = "volume",
-      itemStyle = itemStyle(opacity = 0.65)
+      ItemStyleParams = ItemStyleParams(opacity = 0.65)
     )
   )
 )
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/06.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -385,20 +411,23 @@ chart = pe.Lines(
             y="Volume",
             axis=1,
             id="volume",
-            itemStyle=pe.itemStyle(opacity=0.65),
+            ItemStyleParams=pe.ItemStyleParams(opacity=0.65),
         ),
     ],
 )
 chart
 ```
 
+[Executable source](../inst/examples/plotengine/06.py)
+
 </details>
 
-## 7. Discover available Style parameters
+## 7. Inspect available Params arguments
 
 Both levels expose actual callable signatures. Nested constructors provide their own named parameters, type hints and native-value documentation.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -413,15 +442,18 @@ data <- data.table(
 print(data)
 
 print(names(formals(Lines)))
-print(names(formals(lineStyle)))
-print(names(formals(axis)))
-print(names(formals(series)))
-# Interactive help: ?legend
+print(names(formals(LineStyleParams)))
+print(names(formals(AxisParams)))
+print(names(formals(SeriesParams)))
+# Interactive help: ?LegendParams
 ```
+
+[Executable source](../inst/examples/plotengine/07.R)
 
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -438,11 +470,13 @@ print(data)
 import inspect
 
 print(inspect.signature(pe.Lines))
-print(inspect.signature(pe.lineStyle))
-print(inspect.signature(pe.axis))
-print(inspect.signature(pe.series))
-# Interactive help: help(pe.legend)
+print(inspect.signature(pe.LineStyleParams))
+print(inspect.signature(pe.AxisParams))
+print(inspect.signature(pe.SeriesParams))
+# Interactive help: help(pe.LegendParams)
 ```
+
+[Executable source](../inst/examples/plotengine/07.py)
 
 </details>
 
@@ -450,7 +484,8 @@ print(inspect.signature(pe.series))
 
 R sends are asynchronous: `State()` reports the actual browser acknowledgement. Python can wait for native paint. Style updates send presentation changes, not replacement observations. The same `Update()` edits a retained chart before saving.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -483,8 +518,8 @@ server <- function(input, output, session) {
   observeEvent(input$change, {
     Update(
       live,
-      series = series(target= "Forecast",
-        lineStyle = lineStyle(width = 5)
+      SeriesParams = SeriesParams(target= "Forecast",
+        LineStyleParams = LineStyleParams(width = 5)
       )
     )
   })
@@ -493,9 +528,12 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
+[Executable source](../inst/examples/plotengine/08.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -523,13 +561,15 @@ with pe.Live(chart) as live:
     live.wait_ready(timeout=120)
     receipt = pe.Update(
         live,
-        series=pe.series(target="Forecast",
-            lineStyle=pe.lineStyle(width=5),
+        SeriesParams=pe.SeriesParams(target="Forecast",
+            LineStyleParams=pe.LineStyleParams(width=5),
         ),
     )
     live.wait_painted(receipt)
     input("Press Enter to close this live example")
 ```
+
+[Executable source](../inst/examples/plotengine/08.py)
 
 </details>
 
@@ -537,7 +577,8 @@ with pe.Live(chart) as live:
 
 For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `display="grid"` partitions a supplied group column.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -571,14 +612,17 @@ board <- Display(
 board <- Update(
   board,
   view = "support",
-  title = title(text = "Supplied volume")
+  TitleParams = TitleParams(text = "Supplied volume")
 )
 board
 ```
 
+[Executable source](../inst/examples/plotengine/09.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -613,10 +657,12 @@ board = pe.Display(
 board = pe.Update(
     board,
     view="support",
-    title=pe.title(text="Supplied volume"),
+    TitleParams=pe.TitleParams(text="Supplied volume"),
 )
 board
 ```
+
+[Executable source](../inst/examples/plotengine/09.py)
 
 </details>
 
@@ -624,7 +670,8 @@ board
 
 Editable R archives use `.rds`. Python retains its portable archive. Interactive HTML is distinct from an editable archive or callback-free `DataOnlyOption()` output.
 
-<details open><summary>R</summary>
+<details>
+<summary>R / data.table - complete independent program</summary>
 
 ```r
 library(PlotEngine)
@@ -649,16 +696,19 @@ Save(chart, archive)
 reopened <- Open(archive)
 reopened <- Update(
   reopened,
-  lineStyle = lineStyle(width = 5)
+  LineStyleParams = LineStyleParams(width = 5)
 )
 export_directory <- tempfile("plotengine-export-")
 Export(reopened, export_directory)
 print(export_directory)
 ```
 
+[Executable source](../inst/examples/plotengine/10.R)
+
 </details>
 
-<details><summary>Python</summary>
+<details>
+<summary>Python / Polars - complete independent program</summary>
 
 ```python
 import plotengine as pe
@@ -688,10 +738,12 @@ with TemporaryDirectory() as directory:
     reopened = pe.Open(directory / "chart.json")
     reopened = pe.Update(
         reopened,
-        lineStyle=pe.lineStyle(width=5),
+        LineStyleParams=pe.LineStyleParams(width=5),
     )
     html = pe.Export(reopened, directory / "html")
     print(html)
 ```
+
+[Executable source](../inst/examples/plotengine/10.py)
 
 </details>
