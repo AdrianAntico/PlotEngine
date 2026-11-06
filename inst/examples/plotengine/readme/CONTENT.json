@@ -1,0 +1,2254 @@
+{
+  "reference_commit": "bb42b5f25b908d25706591798ade181985b570a1",
+  "categories": [
+    [
+      "foundational",
+      "Foundational visualizations",
+      "Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.",
+      [
+        "lines",
+        "bars",
+        "areas",
+        "points",
+        "pie",
+        "funnel",
+        "gauge"
+      ]
+    ],
+    [
+      "statistical",
+      "Statistical and distribution visualizations",
+      "Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.",
+      [
+        "histogram",
+        "distribution",
+        "boxes",
+        "forest",
+        "diagnostics"
+      ]
+    ],
+    [
+      "scientific",
+      "Multivariate and scientific visualizations",
+      "Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.",
+      [
+        "heatmap",
+        "parallel",
+        "candles",
+        "radar",
+        "ternary",
+        "vectors",
+        "surface",
+        "bar3d"
+      ]
+    ],
+    [
+      "relationships",
+      "Relationships and hierarchies",
+      "Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.",
+      [
+        "network",
+        "chord",
+        "hierarchy",
+        "tree",
+        "scene"
+      ]
+    ],
+    [
+      "temporal",
+      "Temporal and dynamic visualization",
+      "Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.",
+      [
+        "calendar",
+        "transitions",
+        "evolution",
+        "world"
+      ]
+    ],
+    [
+      "composition",
+      "Composition and display",
+      "group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.",
+      [
+        "composition"
+      ]
+    ],
+    [
+      "advanced",
+      "Customization and advanced APIs",
+      "Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.",
+      [
+        "lifecycle"
+      ]
+    ]
+  ],
+  "families": [
+    {
+      "family": "lines",
+      "title": "Lines",
+      "blurb": "A line keeps every supplied point. A missing y stays missing.",
+      "hero": "lines-single-minimal",
+      "examples": [
+        {
+          "id": "lines-single-minimal",
+          "family": "lines",
+          "title": "Single series, minimal",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "lines",
+          "fixture": "sales",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-single-common",
+          "family": "lines",
+          "title": "Single series, labeled",
+          "level": "common",
+          "shape": "single",
+          "capability": "lines",
+          "fixture": "sales",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-single-advanced",
+          "family": "lines",
+          "title": "Theme, zoom, and a native legend gap",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "lines",
+          "fixture": "sales",
+          "api": [
+            "Lines",
+            "customize"
+          ],
+          "shot": true,
+          "note": "legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme."
+        },
+        {
+          "id": "lines-grouped-minimal",
+          "family": "lines",
+          "title": "Grouped series, minimal",
+          "level": "minimal",
+          "shape": "grouped",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-grouped-common",
+          "family": "lines",
+          "title": "Several measures, or a grouped legend",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "lines",
+          "fixture": "sales",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": "Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."
+        },
+        {
+          "id": "lines-grouped-advanced",
+          "family": "lines",
+          "title": "Grouped series, stacked or layered",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines",
+            "layer"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-facet-minimal",
+          "family": "lines",
+          "title": "One chart per counter",
+          "level": "minimal",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+        },
+        {
+          "id": "lines-facet-common",
+          "family": "lines",
+          "title": "Three columns of independent charts",
+          "level": "common",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-facet-advanced",
+          "family": "lines",
+          "title": "Independent charts, one column",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-display-tabs",
+          "family": "lines",
+          "title": "Independent charts in tabs",
+          "level": "common",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": "Each tab is its own chart, with its own zoom, legend, and toolbox."
+        },
+        {
+          "id": "lines-display-sections",
+          "family": "lines",
+          "title": "Independent charts in sections",
+          "level": "common",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "lines-display-layout",
+          "family": "lines",
+          "title": "Asymmetric responsive layout",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "lines",
+          "fixture": "sales_region",
+          "api": [
+            "Lines"
+          ],
+          "shot": true,
+          "note": "The layout names are the group levels. At 700px the span clears and the three charts stack."
+        },
+        {
+          "id": "lines-layer",
+          "family": "lines",
+          "title": "A second measure as a layer",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "lines",
+          "fixture": "sales",
+          "api": [
+            "Lines",
+            "layer",
+            "vi_layer"
+          ],
+          "shot": true,
+          "note": "A layer adds a measure. R refuses layers on a long grouped chart. Group the counters in the grouped example, or add the layer on one series as shown here."
+        }
+      ]
+    },
+    {
+      "family": "bars",
+      "title": "Bars",
+      "blurb": "Bars keep the supplied category order. Nothing is ranked unless you order the rows.",
+      "hero": "bars-single-minimal",
+      "examples": [
+        {
+          "id": "bars-single-minimal",
+          "family": "bars",
+          "title": "Single series, minimal",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "bars",
+          "fixture": "sales",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bars-single-common",
+          "family": "bars",
+          "title": "Single series, labeled",
+          "level": "common",
+          "shape": "single",
+          "capability": "bars",
+          "fixture": "sales",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bars-single-advanced",
+          "family": "bars",
+          "title": "Theme, zoom, and a native legend gap",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "bars",
+          "fixture": "sales",
+          "api": [
+            "Bars",
+            "customize"
+          ],
+          "shot": true,
+          "note": "legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme."
+        },
+        {
+          "id": "bars-grouped-minimal",
+          "family": "bars",
+          "title": "Grouped series, minimal",
+          "level": "minimal",
+          "shape": "grouped",
+          "capability": "bars",
+          "fixture": "sales_region",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bars-grouped-common",
+          "family": "bars",
+          "title": "Several measures, or a grouped legend",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "bars",
+          "fixture": "sales",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": "Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."
+        },
+        {
+          "id": "bars-grouped-advanced",
+          "family": "bars",
+          "title": "Grouped series, stacked or layered",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "bars",
+          "fixture": "sales_region",
+          "api": [
+            "Bars",
+            "layer"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bars-facet-minimal",
+          "family": "bars",
+          "title": "One chart per counter",
+          "level": "minimal",
+          "shape": "facet",
+          "capability": "bars",
+          "fixture": "sales_region",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+        },
+        {
+          "id": "bars-facet-common",
+          "family": "bars",
+          "title": "Two columns of independent charts",
+          "level": "common",
+          "shape": "facet",
+          "capability": "bars",
+          "fixture": "sales_region",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bars-facet-advanced",
+          "family": "bars",
+          "title": "Independent charts, one column",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "bars",
+          "fixture": "sales_region",
+          "api": [
+            "Bars"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "areas",
+      "title": "Areas",
+      "blurb": "An area is a line with a fill. The y values stay the values you supplied.",
+      "hero": "areas-single-minimal",
+      "examples": [
+        {
+          "id": "areas-single-minimal",
+          "family": "areas",
+          "title": "Single series, minimal",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "areas",
+          "fixture": "sales",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "areas-single-common",
+          "family": "areas",
+          "title": "Single series, labeled",
+          "level": "common",
+          "shape": "single",
+          "capability": "areas",
+          "fixture": "sales",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "areas-single-advanced",
+          "family": "areas",
+          "title": "Theme, zoom, and a native legend gap",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "areas",
+          "fixture": "sales",
+          "api": [
+            "Areas",
+            "customize"
+          ],
+          "shot": true,
+          "note": "legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme."
+        },
+        {
+          "id": "areas-grouped-minimal",
+          "family": "areas",
+          "title": "Grouped series, minimal",
+          "level": "minimal",
+          "shape": "grouped",
+          "capability": "areas",
+          "fixture": "sales_region",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "areas-grouped-common",
+          "family": "areas",
+          "title": "Several measures, or a grouped legend",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "areas",
+          "fixture": "sales",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": "Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."
+        },
+        {
+          "id": "areas-grouped-advanced",
+          "family": "areas",
+          "title": "Grouped series, stacked or layered",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "areas",
+          "fixture": "sales_region",
+          "api": [
+            "Areas",
+            "layer"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "areas-facet-minimal",
+          "family": "areas",
+          "title": "One chart per counter",
+          "level": "minimal",
+          "shape": "facet",
+          "capability": "areas",
+          "fixture": "sales_region",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+        },
+        {
+          "id": "areas-facet-common",
+          "family": "areas",
+          "title": "Two columns of independent charts",
+          "level": "common",
+          "shape": "facet",
+          "capability": "areas",
+          "fixture": "sales_region",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "areas-facet-advanced",
+          "family": "areas",
+          "title": "Independent charts, one column",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "areas",
+          "fixture": "sales_region",
+          "api": [
+            "Areas"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "points",
+      "title": "Points",
+      "blurb": "Points plot supplied coordinates. Color and size are columns, not computed scores.",
+      "hero": "points-single-minimal",
+      "examples": [
+        {
+          "id": "points-single-minimal",
+          "family": "points",
+          "title": "Single series, minimal",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "points-single-common",
+          "family": "points",
+          "title": "Single series, labeled",
+          "level": "common",
+          "shape": "single",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": "Changed public contract: column-driven color_by/size_by are not exposed by the replacement Points API. This example uses explicit grouping for color and a supplied fixed marker size; it does not claim data-driven size equivalence."
+        },
+        {
+          "id": "points-single-advanced",
+          "family": "points",
+          "title": "Theme, zoom, and a native legend gap",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points",
+            "customize"
+          ],
+          "shot": true,
+          "note": "legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme."
+        },
+        {
+          "id": "points-grouped-minimal",
+          "family": "points",
+          "title": "Grouped series, minimal",
+          "level": "minimal",
+          "shape": "grouped",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "points-grouped-common",
+          "family": "points",
+          "title": "Several measures, or a grouped legend",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": "Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does."
+        },
+        {
+          "id": "points-grouped-advanced",
+          "family": "points",
+          "title": "Grouped series, stacked or layered",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points",
+            "layer"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "points-facet-minimal",
+          "family": "points",
+          "title": "One chart per counter",
+          "level": "minimal",
+          "shape": "facet",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+        },
+        {
+          "id": "points-facet-common",
+          "family": "points",
+          "title": "Two columns of independent charts",
+          "level": "common",
+          "shape": "facet",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "points-facet-advanced",
+          "family": "points",
+          "title": "Independent charts, one column",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "points",
+          "fixture": "orders",
+          "api": [
+            "Points"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "pie",
+      "title": "Pie",
+      "blurb": "Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.",
+      "hero": "pie-minimal",
+      "examples": [
+        {
+          "id": "pie-minimal",
+          "family": "pie",
+          "title": "Slices",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "pie",
+          "fixture": "pie",
+          "api": [
+            "Pie"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "pie-common",
+          "family": "pie",
+          "title": "Donut",
+          "level": "common",
+          "shape": "single",
+          "capability": "pie",
+          "fixture": "pie",
+          "api": [
+            "Pie"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "pie-advanced",
+          "family": "pie",
+          "title": "Rose, one chart per desk",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "pie",
+          "fixture": "pie_desk",
+          "api": [
+            "Pie"
+          ],
+          "shot": true,
+          "note": "A pie keeps each group in its own chart. rose is area or radius. Slice names stay unique inside a desk."
+        }
+      ]
+    },
+    {
+      "family": "funnel",
+      "title": "Funnel",
+      "blurb": "Stage names are unique inside one funnel and the order stays as supplied unless you set sort. group and display build one funnel per group when the stages in that group are unique. Two separate stage lists still compose with Display.",
+      "hero": "funnel-minimal",
+      "examples": [
+        {
+          "id": "funnel-minimal",
+          "family": "funnel",
+          "title": "Supplied stage order",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "funnel",
+          "fixture": "funnel_a",
+          "api": [
+            "Funnel"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "funnel-common",
+          "family": "funnel",
+          "title": "Sort descending",
+          "level": "common",
+          "shape": "single",
+          "capability": "funnel",
+          "fixture": "funnel_a",
+          "api": [
+            "Funnel"
+          ],
+          "shot": true,
+          "note": "R orders the supplied stage rows explicitly before construction; native sorting after admission is protected as geometry. Values are unchanged."
+        },
+        {
+          "id": "funnel-advanced",
+          "family": "funnel",
+          "title": "Two funnels in one display",
+          "level": "advanced",
+          "shape": "composition",
+          "capability": "funnel",
+          "fixture": "funnel_a",
+          "api": [
+            "Funnel",
+            "Display"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "gauge",
+      "title": "Gauge",
+      "blurb": "One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.",
+      "hero": "gauge-minimal",
+      "examples": [
+        {
+          "id": "gauge-minimal",
+          "family": "gauge",
+          "title": "One reading",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "gauge",
+          "fixture": "gauge",
+          "api": [
+            "Gauge"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "gauge-common",
+          "family": "gauge",
+          "title": "Two readings become two gauges",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "gauge",
+          "fixture": "gauges",
+          "api": [
+            "Gauge"
+          ],
+          "shot": true,
+          "note": "Several rows return a display of one gauge each."
+        },
+        {
+          "id": "gauge-advanced",
+          "family": "gauge",
+          "title": "Native axis detail on one gauge",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "gauge",
+          "fixture": "gauge",
+          "api": [
+            "Gauge"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "histogram",
+      "title": "Histogram",
+      "blurb": "Bins are the lower, upper, and count you supply. The chart does not bin raw observations.",
+      "hero": "histogram-minimal",
+      "examples": [
+        {
+          "id": "histogram-minimal",
+          "family": "histogram",
+          "title": "Supplied bins",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "histogram",
+          "fixture": "hist",
+          "api": [
+            "Histogram"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "histogram-common",
+          "family": "histogram",
+          "title": "Title and axis names",
+          "level": "common",
+          "shape": "single",
+          "capability": "histogram",
+          "fixture": "hist",
+          "api": [
+            "Histogram"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "histogram-facet",
+          "family": "histogram",
+          "title": "One histogram per site",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "histogram",
+          "fixture": "hist_site",
+          "api": [
+            "Histogram"
+          ],
+          "shot": true,
+          "note": "Bins stay the supplied edges and counts. Each site is its own chart."
+        }
+      ]
+    },
+    {
+      "family": "boxes",
+      "title": "Boxes",
+      "blurb": "Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.",
+      "hero": "boxes-minimal",
+      "examples": [
+        {
+          "id": "boxes-minimal",
+          "family": "boxes",
+          "title": "Five supplied numbers",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "boxes",
+          "fixture": "boxes",
+          "api": [
+            "Boxes"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "boxes-common",
+          "family": "boxes",
+          "title": "Supplied outliers",
+          "level": "common",
+          "shape": "single",
+          "capability": "boxes",
+          "fixture": "boxes",
+          "api": [
+            "Boxes"
+          ],
+          "shot": true,
+          "note": "Each outlier row names a box label and a supplied value. Unmatched labels are refused."
+        },
+        {
+          "id": "boxes-facet",
+          "family": "boxes",
+          "title": "One panel per lab",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "boxes",
+          "fixture": "boxes_lab",
+          "api": [
+            "Boxes"
+          ],
+          "shot": true,
+          "note": "Each lab keeps the five numbers supplied for that lab. group and an outlier table together are refused."
+        }
+      ]
+    },
+    {
+      "family": "distribution",
+      "title": "Distribution",
+      "blurb": "A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display=\"grid\" builds one chart per series.",
+      "hero": "distribution-minimal",
+      "examples": [
+        {
+          "id": "distribution-minimal",
+          "family": "distribution",
+          "title": "One supplied curve",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "distribution",
+          "fixture": "dens",
+          "api": [
+            "Distribution"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "distribution-group",
+          "family": "distribution",
+          "title": "Overlaid curves",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "distribution",
+          "fixture": "dens_series",
+          "api": [
+            "Distribution"
+          ],
+          "shot": true,
+          "note": "Both languages overlay the supplied series. Nothing is smoothed or estimated."
+        },
+        {
+          "id": "distribution-facet",
+          "family": "distribution",
+          "title": "One curve per series",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "distribution",
+          "fixture": "dens_series",
+          "api": [
+            "Distribution"
+          ],
+          "shot": true,
+          "note": "display=\"grid\" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section."
+        }
+      ]
+    },
+    {
+      "family": "heatmap",
+      "title": "Heatmap",
+      "blurb": "Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.",
+      "hero": "heatmap-minimal",
+      "examples": [
+        {
+          "id": "heatmap-minimal",
+          "family": "heatmap",
+          "title": "Supplied cells",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "heatmap",
+          "fixture": "heat",
+          "api": [
+            "Heatmap"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "heatmap-common",
+          "family": "heatmap",
+          "title": "Axis names",
+          "level": "common",
+          "shape": "single",
+          "capability": "heatmap",
+          "fixture": "heat",
+          "api": [
+            "Heatmap"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "heatmap-facet",
+          "family": "heatmap",
+          "title": "One grid per block",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "heatmap",
+          "fixture": "heat_block",
+          "api": [
+            "Heatmap"
+          ],
+          "shot": true,
+          "note": "Each block is its own heatmap. Cell values are not rescaled across blocks."
+        }
+      ]
+    },
+    {
+      "family": "candles",
+      "title": "Candles",
+      "blurb": "Each category has one open, close, low, and high. The chart does not repair an incomplete session.",
+      "hero": "candles-minimal",
+      "examples": [
+        {
+          "id": "candles-minimal",
+          "family": "candles",
+          "title": "Supplied sessions",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "candles",
+          "fixture": "candles",
+          "api": [
+            "Candles"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "candles-common",
+          "family": "candles",
+          "title": "Named axis",
+          "level": "common",
+          "shape": "single",
+          "capability": "candles",
+          "fixture": "candles",
+          "api": [
+            "Candles"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "candles-facet",
+          "family": "candles",
+          "title": "One panel per book",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "candles",
+          "fixture": "candles_book",
+          "api": [
+            "Candles"
+          ],
+          "shot": true,
+          "note": "Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused."
+        }
+      ]
+    },
+    {
+      "family": "forest",
+      "title": "Forest",
+      "blurb": "Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.",
+      "hero": "forest-minimal",
+      "examples": [
+        {
+          "id": "forest-minimal",
+          "family": "forest",
+          "title": "Supplied intervals",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "forest",
+          "fixture": "forest",
+          "api": [
+            "Forest"
+          ],
+          "shot": true,
+          "note": "label names the study. estimate, lower, and upper are the supplied interval. Nothing is pooled."
+        },
+        {
+          "id": "forest-common",
+          "family": "forest",
+          "title": "A supplied reference",
+          "level": "common",
+          "shape": "single",
+          "capability": "forest",
+          "fixture": "forest",
+          "api": [
+            "Forest"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "forest-facet",
+          "family": "forest",
+          "title": "One forest per set",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "forest",
+          "fixture": "forest_study",
+          "api": [
+            "Forest"
+          ],
+          "shot": true,
+          "note": "Each set keeps the estimates and intervals supplied for that set."
+        }
+      ]
+    },
+    {
+      "family": "hierarchy",
+      "title": "Treemap and sunburst",
+      "blurb": "id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.",
+      "hero": "treemap-minimal",
+      "examples": [
+        {
+          "id": "treemap-minimal",
+          "family": "hierarchy",
+          "title": "Treemap",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "treemap",
+          "fixture": "tree",
+          "api": [
+            "Treemap"
+          ],
+          "shot": true,
+          "note": "Menu is 240. Drinks and Food are 90 and 80. Those children sum to 170, which is below the parent, and the chart still draws 240. Espresso and Tea are 40 and 28 under Drinks. Pastry and Lunch are 32 and 36 under Food."
+        },
+        {
+          "id": "sunburst-common",
+          "family": "hierarchy",
+          "title": "Sunburst",
+          "level": "common",
+          "shape": "single",
+          "capability": "sunburst",
+          "fixture": "tree",
+          "api": [
+            "Sunburst"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "treemap-advanced",
+          "family": "hierarchy",
+          "title": "Treemap with a native tooltip",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "treemap",
+          "fixture": "tree",
+          "api": [
+            "Treemap"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "parallel",
+      "title": "Parallel coordinates",
+      "blurb": "Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.",
+      "hero": "parallel-minimal",
+      "examples": [
+        {
+          "id": "parallel-minimal",
+          "family": "parallel",
+          "title": "Four axes",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "parallel",
+          "fixture": "par",
+          "api": [
+            "Parallel"
+          ],
+          "shot": true,
+          "note": "id names the observation. ticket, wait, remake, and score are supplied. A wait of 48 and a score of 30 stay on different scales."
+        },
+        {
+          "id": "parallel-group",
+          "family": "parallel",
+          "title": "One series per cohort",
+          "level": "common",
+          "shape": "grouped",
+          "capability": "parallel",
+          "fixture": "par_group",
+          "api": [
+            "Parallel"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "parallel-dense",
+          "family": "parallel",
+          "title": "Five axes, two cohorts",
+          "level": "advanced",
+          "shape": "grouped",
+          "capability": "parallel",
+          "fixture": "par_dense",
+          "api": [
+            "Parallel"
+          ],
+          "shot": true,
+          "note": "Readable parallel-axis names are supplied column names. Explicitly renaming the prepared columns changes labels only; every observation and value is retained."
+        },
+        {
+          "id": "parallel-facet",
+          "family": "parallel",
+          "title": "One panel per cohort",
+          "level": "advanced",
+          "shape": "facet",
+          "capability": "parallel",
+          "fixture": "par_group",
+          "api": [
+            "Parallel"
+          ],
+          "shot": true,
+          "note": "display=\"grid\" builds one chart per cohort. group without display keeps those cohorts as series on one chart."
+        }
+      ]
+    },
+    {
+      "family": "diagnostics",
+      "title": "Diagnostics",
+      "blurb": "Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.",
+      "hero": "diagnostics-minimal",
+      "examples": [
+        {
+          "id": "diagnostics-minimal",
+          "family": "diagnostics",
+          "title": "Residuals",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "diagnostics",
+          "fixture": "diag",
+          "api": [
+            "Diagnostics"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "diagnostics-common",
+          "family": "diagnostics",
+          "title": "Named residual axis",
+          "level": "common",
+          "shape": "single",
+          "capability": "diagnostics",
+          "fixture": "diag",
+          "api": [
+            "Diagnostics"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "diagnostics-advanced",
+          "family": "diagnostics",
+          "title": "Native point size",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "diagnostics",
+          "fixture": "diag",
+          "api": [
+            "Diagnostics"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "surface",
+      "title": "Surface, points, and paths",
+      "blurb": "Scientific geometry uses the coordinates you supply. Path identity and order are explicit. Omitting them in Python keeps one trajectory in row order. R vi_path_3d always names a path column. SurfaceViews composes the grid and two supplied sections in both languages.",
+      "hero": "surface-minimal",
+      "examples": [
+        {
+          "id": "surface-minimal",
+          "family": "surface",
+          "title": "Surface",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "surface3d",
+          "fixture": "surf",
+          "api": [
+            "Surface3D"
+          ],
+          "shot": true,
+          "note": "x is the minute, y is the station, and z is the supplied temperature. The ridge in the middle is in the table. A missing cell would stay a gap."
+        },
+        {
+          "id": "points3d-common",
+          "family": "surface",
+          "title": "Points in three dimensions",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "points3d",
+          "fixture": "surf",
+          "api": [
+            "Points3D"
+          ],
+          "shot": true,
+          "note": "Python Points3D applies nocturne when theme is omitted. R vi_points_3d applies studio when design is omitted. Pass design=\"nocturne\" on the R call for the same paper."
+        },
+        {
+          "id": "path3d-advanced",
+          "family": "surface",
+          "title": "Named paths in a supplied order",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "path3d",
+          "fixture": "path_course",
+          "api": [
+            "Path3D"
+          ],
+          "shot": true,
+          "note": "path names each trajectory. order sorts vertices inside that trajectory. The row order of the table is not the path order. Each path needs at least two vertices. Python Path3D applies nocturne when theme is omitted. R vi_path_3d applies studio when design is omitted."
+        },
+        {
+          "id": "vectors3d",
+          "family": "surface",
+          "title": "3D vectors",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "vectors3d",
+          "fixture": "vecs",
+          "api": [
+            "Vectors3D"
+          ],
+          "shot": true,
+          "note": "Python Vectors3D applies nocturne when theme is omitted. R vi_vectors_3d applies studio when design is omitted. Pass design=\"nocturne\" on the R call for the same paper."
+        },
+        {
+          "id": "surface-views",
+          "family": "surface",
+          "title": "Surface and two sections",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "surface-views",
+          "fixture": "surf",
+          "api": [
+            "SurfaceViews"
+          ],
+          "shot": true,
+          "note": "The board is the supplied grid plus the cuts at the first x and the first y. Absent cells stay gaps."
+        }
+      ]
+    },
+    {
+      "family": "vectors",
+      "title": "Planar vectors",
+      "blurb": "Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.",
+      "hero": "vectors-planar",
+      "examples": [
+        {
+          "id": "vectors-planar",
+          "family": "vectors",
+          "title": "Supplied endpoints",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "vectors",
+          "fixture": "plane",
+          "api": [
+            "Vectors"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "vectors-common",
+          "family": "vectors",
+          "title": "Named vectors",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "vectors",
+          "fixture": "plane",
+          "api": [
+            "Vectors"
+          ],
+          "shot": true,
+          "note": "id is a supplied name. It is not computed from the endpoints."
+        },
+        {
+          "id": "vectors-theme",
+          "family": "vectors",
+          "title": "An explicit theme",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "vectors",
+          "fixture": "plane",
+          "api": [
+            "Vectors"
+          ],
+          "shot": true,
+          "note": "Python names the installed design with theme=. R Vectors takes design= for that same name. Omitting either one applies nocturne."
+        }
+      ]
+    },
+    {
+      "family": "ternary",
+      "title": "Ternary",
+      "blurb": "a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.",
+      "hero": "ternary",
+      "examples": [
+        {
+          "id": "ternary",
+          "family": "ternary",
+          "title": "Supplied components",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "ternary",
+          "fixture": "tern",
+          "api": [
+            "Ternary"
+          ],
+          "shot": true,
+          "note": "a, b, and c are roast, water, and milk as supplied fractions. Each of these six rows sums to 1. The chart does not check or normalize that sum."
+        },
+        {
+          "id": "ternary-common",
+          "family": "ternary",
+          "title": "Named compositions",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "ternary",
+          "fixture": "tern",
+          "api": [
+            "Ternary"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "ternary-advanced",
+          "family": "ternary",
+          "title": "Corner labels you choose",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "ternary",
+          "fixture": "tern",
+          "api": [
+            "Ternary"
+          ],
+          "shot": true,
+          "note": "labels names the three corners. Python theme= and R design= select the same installed design."
+        }
+      ]
+    },
+    {
+      "family": "radar",
+      "title": "Radar",
+      "blurb": "One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.",
+      "hero": "radar-minimal",
+      "examples": [
+        {
+          "id": "radar-minimal",
+          "family": "radar",
+          "title": "Two profiles",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "radar",
+          "fixture": "radar",
+          "api": [
+            "Radar"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "radar-common",
+          "family": "radar",
+          "title": "A named theme",
+          "level": "common",
+          "shape": "single",
+          "capability": "radar",
+          "fixture": "radar",
+          "api": [
+            "Radar"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "radar-advanced",
+          "family": "radar",
+          "title": "A wider native radius",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "radar",
+          "fixture": "radar",
+          "api": [
+            "Radar"
+          ],
+          "shot": true,
+          "note": "At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display=\"grid\" when each group should be its own chart."
+        }
+      ]
+    },
+    {
+      "family": "bar3d",
+      "title": "Bar3D",
+      "blurb": "Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.",
+      "hero": "bar3d-minimal",
+      "examples": [
+        {
+          "id": "bar3d-minimal",
+          "family": "bar3d",
+          "title": "Supplied heights",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "bar3d",
+          "fixture": "bars3d",
+          "api": [
+            "Bar3D"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bar3d-common",
+          "family": "bar3d",
+          "title": "Named bars",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "bar3d",
+          "fixture": "bars3d",
+          "api": [
+            "Bar3D"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "bar3d-advanced",
+          "family": "bar3d",
+          "title": "An explicit theme",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "bar3d",
+          "fixture": "bars3d",
+          "api": [
+            "Bar3D"
+          ],
+          "shot": true,
+          "note": "The picture is a WebGL view. A static image export of the GL layer can be blank in some browsers; the page itself is the chart."
+        }
+      ]
+    },
+    {
+      "family": "network",
+      "title": "Network and Sankey",
+      "blurb": "Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.",
+      "hero": "network-minimal",
+      "examples": [
+        {
+          "id": "network-minimal",
+          "family": "network",
+          "title": "Supplied routes",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "network",
+          "fixture": "nodes",
+          "api": [
+            "Network"
+          ],
+          "shot": true,
+          "note": "The node id is the structural identity. source and target on a link must be those ids. value is the supplied crate count on that route."
+        },
+        {
+          "id": "network-common",
+          "family": "network",
+          "title": "Weights on a circle",
+          "level": "common",
+          "shape": "single",
+          "capability": "network",
+          "fixture": "nodes",
+          "api": [
+            "Network"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "sankey-advanced",
+          "family": "network",
+          "title": "Sankey",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "sankey",
+          "fixture": "links",
+          "api": [
+            "Sankey"
+          ],
+          "shot": true,
+          "note": "source, target, and value are the supplied flow. Dock sends 12 to Storage. Storage sends 8, 6, and 3 onward, which is 17. The chart draws each link and does not balance the node."
+        }
+      ]
+    },
+    {
+      "family": "chord",
+      "title": "Chord",
+      "blurb": "Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.",
+      "hero": "chord-minimal",
+      "examples": [
+        {
+          "id": "chord-minimal",
+          "family": "chord",
+          "title": "Supplied exchanges",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "chord",
+          "fixture": "nodes",
+          "api": [
+            "Chord"
+          ],
+          "shot": true,
+          "note": "Each ribbon is one supplied link value. The chart does not add those values into a node total. Every endpoint has to be a node id. A negative mass is refused."
+        },
+        {
+          "id": "chord-common",
+          "family": "chord",
+          "title": "Two masses between the same desks",
+          "level": "common",
+          "shape": "single",
+          "capability": "chord",
+          "fixture": "chord_edges",
+          "api": [
+            "Chord"
+          ],
+          "shot": true,
+          "note": "The replacement Chord uses the supplied relationship table id column. Rename edge to id explicitly; all repeated endpoint pairs and their masses remain separate."
+        },
+        {
+          "id": "chord-advanced",
+          "family": "chord",
+          "title": "An explicit theme",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "chord",
+          "fixture": "nodes",
+          "api": [
+            "Chord"
+          ],
+          "shot": true,
+          "note": "Python names the installed design with theme=. R Chord takes design= for that same name. group and display are refused. Build each chord, then compose with Display."
+        }
+      ]
+    },
+    {
+      "family": "calendar",
+      "title": "Calendar",
+      "blurb": "Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.",
+      "hero": "calendar-minimal",
+      "examples": [
+        {
+          "id": "calendar-minimal",
+          "family": "calendar",
+          "title": "Supplied days",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "calendar",
+          "fixture": "calendar_days",
+          "api": [
+            "Calendar"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "calendar-common",
+          "family": "calendar",
+          "title": "An explicit month",
+          "level": "common",
+          "shape": "single",
+          "capability": "calendar",
+          "fixture": "calendar_days",
+          "api": [
+            "Calendar"
+          ],
+          "shot": true,
+          "note": "date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty."
+        },
+        {
+          "id": "calendar-advanced",
+          "family": "calendar",
+          "title": "A native cell size",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "calendar",
+          "fixture": "calendar_days",
+          "api": [
+            "Calendar"
+          ],
+          "shot": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "family": "tree",
+      "title": "Tree",
+      "blurb": "id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.",
+      "hero": "tree-minimal",
+      "examples": [
+        {
+          "id": "tree-minimal",
+          "family": "tree",
+          "title": "Parent links",
+          "level": "minimal",
+          "shape": "single",
+          "capability": "tree",
+          "fixture": "org",
+          "api": [
+            "Tree"
+          ],
+          "shot": true,
+          "note": "Owner is 1. The espresso bar is 4 and the lunch line is 5. Those annotations are not added into the owner. A cycle or a parent that is not in the table is refused."
+        },
+        {
+          "id": "tree-common",
+          "family": "tree",
+          "title": "Top to bottom",
+          "level": "common",
+          "shape": "single",
+          "capability": "tree",
+          "fixture": "org",
+          "api": [
+            "Tree"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "tree-advanced",
+          "family": "tree",
+          "title": "Radial layout",
+          "level": "advanced",
+          "shape": "single",
+          "capability": "tree",
+          "fixture": "org",
+          "api": [
+            "Tree"
+          ],
+          "shot": true,
+          "note": "Python demonstrates radial native layout. The current R admission guard refuses changing radial geometry; the R example retains the supplied rectangular hierarchy with the same theme. This is a declared host limitation."
+        }
+      ]
+    },
+    {
+      "family": "scene",
+      "title": "Scene",
+      "blurb": "A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.",
+      "hero": "scene-minimal",
+      "examples": [
+        {
+          "id": "scene-minimal",
+          "family": "scene",
+          "title": "Layered ranks",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "scene",
+          "fixture": "nodes",
+          "api": [
+            "Scene"
+          ],
+          "shot": true,
+          "note": "Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters."
+        },
+        {
+          "id": "scene-common",
+          "family": "scene",
+          "title": "Circular layout",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "scene",
+          "fixture": "nodes",
+          "api": [
+            "Scene"
+          ],
+          "shot": true,
+          "note": "Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters."
+        },
+        {
+          "id": "scene-force",
+          "family": "scene",
+          "title": "Force layout",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "scene",
+          "fixture": "nodes",
+          "api": [
+            "Scene"
+          ],
+          "shot": true,
+          "note": "Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters."
+        },
+        {
+          "id": "scene-supplied",
+          "family": "scene",
+          "title": "Supplied coordinates",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "scene",
+          "fixture": "scene_nodes",
+          "api": [
+            "Scene"
+          ],
+          "shot": true,
+          "note": "Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters."
+        }
+      ]
+    },
+    {
+      "family": "transitions",
+      "title": "Transitions",
+      "blurb": "The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.",
+      "hero": "transitions-minimal",
+      "examples": [
+        {
+          "id": "transitions-minimal",
+          "family": "transitions",
+          "title": "One directed graph",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "transitions",
+          "fixture": "states",
+          "api": [
+            "Transitions",
+            "TransitionGraph"
+          ],
+          "shot": true,
+          "note": "Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display=\"single\"."
+        },
+        {
+          "id": "transitions-common",
+          "family": "transitions",
+          "title": "Board",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "transitions",
+          "fixture": "states",
+          "api": [
+            "TransitionBoard",
+            "Transitions"
+          ],
+          "shot": true,
+          "note": "display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views."
+        },
+        {
+          "id": "transitions-focus",
+          "family": "transitions",
+          "title": "Focus one state",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "transitions",
+          "fixture": "states",
+          "api": [
+            "Transitions"
+          ],
+          "shot": true,
+          "note": "focus must be a supplied state id. On a board, the same argument highlights that state in the views."
+        },
+        {
+          "id": "transitions-reopen",
+          "family": "transitions",
+          "title": "Save the graph and reopen it",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "transitions",
+          "fixture": "states",
+          "api": [
+            "Transitions",
+            "open_chart",
+            "vi_open"
+          ],
+          "shot": true,
+          "note": "The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot."
+        }
+      ]
+    },
+    {
+      "family": "evolution",
+      "title": "Evolution",
+      "blurb": "Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.",
+      "hero": "evolution-minimal",
+      "examples": [
+        {
+          "id": "evolution-minimal",
+          "family": "evolution",
+          "title": "Supplied states",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "evolution",
+          "fixture": "evo",
+          "api": [
+            "Evolution"
+          ],
+          "shot": true,
+          "note": "t is the supplied state, 0 through 3. id is Harbor, Market, or Garden. x and y are the supplied position in that state. The player does not insert a state between them."
+        },
+        {
+          "id": "evolution-common",
+          "family": "evolution",
+          "title": "A bar player with a slower interval",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "evolution",
+          "fixture": "evo",
+          "api": [
+            "Evolution"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "evolution-advanced",
+          "family": "evolution",
+          "title": "Emphasize values that differ from the previous state",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "evolution",
+          "fixture": "panel",
+          "api": [
+            "Evolution"
+          ],
+          "shot": true,
+          "note": "emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only."
+        }
+      ]
+    },
+    {
+      "family": "world",
+      "title": "World",
+      "blurb": "A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.",
+      "hero": "world-minimal",
+      "examples": [
+        {
+          "id": "world-minimal",
+          "family": "world",
+          "title": "Two views, one table",
+          "level": "minimal",
+          "shape": "analytical",
+          "capability": "world",
+          "fixture": "panel",
+          "api": [
+            "World"
+          ],
+          "shot": true,
+          "note": "This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios."
+        },
+        {
+          "id": "world-common",
+          "family": "world",
+          "title": "Two scenarios",
+          "level": "common",
+          "shape": "analytical",
+          "capability": "world",
+          "fixture": "panel",
+          "api": [
+            "World"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "world-advanced",
+          "family": "world",
+          "title": "A guide on a numeric view",
+          "level": "advanced",
+          "shape": "analytical",
+          "capability": "world",
+          "fixture": "guide_frame",
+          "api": [
+            "World"
+          ],
+          "shot": true,
+          "note": "The guide reads the first supplied observation of each state. It does not add a state."
+        }
+      ]
+    },
+    {
+      "family": "composition",
+      "title": "Display, tabs, and sections",
+      "blurb": "Display places charts you already built. Tabs and sections keep those same charts. relayout and vi_relayout change placement on the retained object. A running session can apply that placement without rebuilding the charts.",
+      "hero": "display-minimal",
+      "examples": [
+        {
+          "id": "display-minimal",
+          "family": "composition",
+          "title": "Two charts",
+          "level": "minimal",
+          "shape": "composition",
+          "capability": "display",
+          "fixture": "sales",
+          "api": [
+            "Display"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "display-common",
+          "family": "composition",
+          "title": "A named layout",
+          "level": "common",
+          "shape": "composition",
+          "capability": "display",
+          "fixture": "sales",
+          "api": [
+            "Display"
+          ],
+          "shot": true,
+          "note": ""
+        },
+        {
+          "id": "display-relayout",
+          "family": "composition",
+          "title": "Stack the same two charts",
+          "level": "advanced",
+          "shape": "composition",
+          "capability": "display",
+          "fixture": "sales",
+          "api": [
+            "Display",
+            "relayout",
+            "vi_relayout"
+          ],
+          "shot": true,
+          "note": "This edits placement on the retained display. The charts stay the same objects. A page that is already open changes through live.relayout or Update(..., session=), which needs that session."
+        },
+        {
+          "id": "tabs-advanced",
+          "family": "composition",
+          "title": "Tabs, then edit one view",
+          "level": "advanced",
+          "shape": "composition",
+          "capability": "display",
+          "fixture": "sales",
+          "api": [
+            "Tabs",
+            "Sections"
+          ],
+          "shot": true,
+          "note": "Python targets the stable panel title; R Update selects the corresponding panel with one-based view=1. Both edit the existing composed chart."
+        }
+      ]
+    },
+    {
+      "family": "lifecycle",
+      "title": "Lifecycle, discovery, parameters, and themes",
+      "blurb": "The same chart object is what you customize, save, and reopen.",
+      "hero": "lifecycle",
+      "examples": [
+        {
+          "id": "lifecycle",
+          "family": "lifecycle",
+          "title": "Create, customize, navigate, select, save, reopen, export",
+          "level": "advanced",
+          "shape": "workflow",
+          "capability": "lifecycle",
+          "fixture": "sales",
+          "api": [
+            "Lines",
+            "customize",
+            "navigate",
+            "selection_keys",
+            "save",
+            "open_chart",
+            "export",
+            "vi_save",
+            "vi_open",
+            "vi_navigate",
+            "vi_selection"
+          ],
+          "shot": true,
+          "note": "Python LiveSession.select uses the tokens from selection_keys. R vi_select sends the supplied key, such as a month name, through a live proxy. The archive is the editable file. The HTML file is a snapshot."
+        },
+        {
+          "id": "agent-discover",
+          "family": "discovery",
+          "title": "Ask what the library can draw",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "discovery",
+          "fixture": null,
+          "api": [
+            "discover",
+            "capabilities",
+            "vi_discover",
+            "vi_capabilities"
+          ],
+          "shot": false,
+          "note": ""
+        },
+        {
+          "id": "parameters",
+          "family": "parameters",
+          "title": "Read a parameter, then keep an unknown native property",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "config",
+          "fixture": "sales",
+          "api": [
+            "config_parameters",
+            "config_parameter",
+            "config_diagnose",
+            "vi_config_parameters",
+            "vi_config_parameter"
+          ],
+          "shot": false,
+          "note": "This is the pass-through for a name the basis tables do not list. Ordinary titles, labels, legends, and zoom use Update. Known ECharts fields use native with their real names, as in the chart examples."
+        },
+        {
+          "id": "theme-installed",
+          "family": "themes",
+          "title": "Use an installed theme by name",
+          "level": "common",
+          "shape": "single",
+          "capability": "theme",
+          "fixture": "sales",
+          "api": [
+            "theme",
+            "designs",
+            "Lines",
+            "vi_theme",
+            "vi_designs"
+          ],
+          "shot": true,
+          "note": "Omitting theme and design applies nocturne. Naming theme=\"nocturne\" is the same installed design. R also accepts the older presets report, midnight, paper, and presentation when you pass them. Python raises VI_DESIGN for those four names. studio is one registry theme, not the default."
+        },
+        {
+          "id": "update-continue",
+          "family": "lifecycle",
+          "title": "Replace the table and keep editing",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "update",
+          "fixture": "sales",
+          "api": [
+            "update",
+            "vi_update"
+          ],
+          "shot": true,
+          "note": "Python chart.update replaces the retained table and keeps the recipe. R vi_update does that through a live proxy. Without a session, build the chart again from the revised table. Adding 1 is part of this example. The chart does not add it."
+        },
+        {
+          "id": "data-only-interval",
+          "family": "lifecycle",
+          "title": "Data-only interval option",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "data_only",
+          "fixture": null,
+          "api": [
+            "data_only_option"
+          ],
+          "shot": false,
+          "note": "The option keeps the supplied estimates and endpoints. It does not add a tooltip formatter or a renderItem. R data_only_option requires a data.frame. The interactive Forest chart is a different object."
+        }
+      ]
+    },
+    {
+      "family": "levels",
+      "title": "Three levels of control",
+      "gallery": false,
+      "hero": "api-level-customize",
+      "blurb": "The same counter ledger, with more control each time.",
+      "examples": [
+        {
+          "id": "api-level-customize",
+          "family": "levels",
+          "title": "Retained labels, legend, zoom, and theme",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "customize",
+          "fixture": "sales",
+          "api": [
+            "Lines",
+            "customize",
+            "vi_customize"
+          ],
+          "shot": true,
+          "note": "Update and Update edit the retained chart. The series are not rebuilt from the table."
+        },
+        {
+          "id": "api-level-spec",
+          "family": "levels",
+          "title": "The same chart as a specification",
+          "level": "common",
+          "shape": "workflow",
+          "capability": "spec",
+          "fixture": "sales",
+          "api": [
+            "spec",
+            "from_spec",
+            "vi_spec",
+            "vi_spec_render",
+            "customize"
+          ],
+          "shot": true,
+          "note": "spec and NativeChart record the construction. NativeChart and NativeChart build the chart. Python uses the installed registry when designs is omitted. R passes designs=vi_designs() when the specification names a registry theme. The following Update is the same retained edit as the previous example."
+        },
+        {
+          "id": "api-level-native",
+          "family": "levels",
+          "title": "Native legend gap, then a retained legend move",
+          "level": "advanced",
+          "shape": "workflow",
+          "capability": "native",
+          "fixture": "sales",
+          "api": [
+            "Lines",
+            "customize",
+            "vi_customize"
+          ],
+          "shot": true,
+          "note": "legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line."
+        }
+      ]
+    }
+  ]
+}

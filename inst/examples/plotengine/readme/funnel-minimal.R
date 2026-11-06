@@ -1,0 +1,13 @@
+library(PlotEngine)
+library(data.table)
+funnel_a <- data.table(
+  stage=c("Visit","Inquire","Propose","Revise","Commit"),
+  n=c(120,74,41,28,16)
+)
+print(funnel_a)
+chart <- PlotEngine::Funnel(
+  data = funnel_a,
+  label = "stage",
+  value = "n",
+  title = PlotEngine::title(text = "Visits to commits")
+)
