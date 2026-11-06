@@ -67,3 +67,12 @@ test_that('live empty OptionManager collections refuse before transport', {
  expect_identical(proxy$sequence,before)
  expect_length(PlotOption(Update(c,MediaParams=list()))$media,0L)
 })
+
+
+test_that('editable R persistence refuses HTML with current public guidance', {
+ chart<-Lines(data.table::data.table(x=1:2,y=c(-0,1.0000000000000002)),x='x',y='y')
+ html<-tempfile(fileext='.html');Save(chart,html)
+ expect_error(Open(html),"Save(chart, 'chart.rds')",fixed=TRUE)
+ editable<-tempfile(fileext='.rds');Save(chart,editable)
+ expect_identical(Open(editable)$prepared$data,chart$prepared$data)
+})

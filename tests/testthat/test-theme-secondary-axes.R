@@ -34,11 +34,18 @@ test_that('dual-axis responsive legend spacing retains authored placement', {
  media<-vi_plot_option(z)$media
  expect_true(any(vapply(media,function(m)identical(m$option$legend$top,'auto')&&identical(m$option$legend$bottom,56),logical(1))))
  direct<-vi_design_apply(z,'journal',native=list(title=list(textStyle=list(fontSize=28,lineHeight=35))))
- for(m in vi_plot_option(direct)$media)if(!is.null(m$option$title$textStyle)) {
-  expect_equal(m$option$title$textStyle$fontSize,28);expect_equal(m$option$title$textStyle$lineHeight,35)
+ # Root-authored header values inherit through generated media; duplicating
+ # them into every branch would make later title edits stale.
+ o<-vi_plot_option(direct)
+ for(m in o$media) {
+  resolved<-.vi_object_merge(o,m$option)
+  expect_equal(resolved$title$textStyle$fontSize,28)
+  expect_equal(resolved$title$textStyle$lineHeight,35)
  }
  own<-.pe_family_engines$Lines(d,'x','y',layers=list(vi_layer('z','bar',axis='right')),theme='journal',native=list(legend=list(top=80,bottom='auto'),grid=list(bottom=140)))
- for(m in vi_plot_option(own)$media)if(!is.null(m$query$maxWidth)&&m$query$maxWidth<=700) {
-  expect_equal(m$option$legend$top,80);expect_equal(m$option$legend$bottom,'auto');expect_equal(m$option$grid$bottom,140)
+ o<-vi_plot_option(own)
+ for(m in o$media)if(!is.null(m$query$maxWidth)&&m$query$maxWidth<=700) {
+  resolved<-.vi_object_merge(o,m$option)
+  expect_equal(resolved$legend$top,80);expect_equal(resolved$legend$bottom,'auto');expect_equal(resolved$grid$bottom,140)
  }
 })

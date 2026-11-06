@@ -79,8 +79,8 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
 #' @return The same retained chart, player or display, ready for ordinary modification.
 vi_open <- function(file) {
  .vi_hl_text(file,"file",FALSE)
- if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with vi_save()",call.=FALSE)
- saved<-tryCatch(readRDS(file),error=function(e)stop("VI_OPEN: cannot read editable RDS; use vi_save(format='rds') for editable output. HTML exports are browser snapshots. Details: ",conditionMessage(e),call.=FALSE))
+ if(!file.exists(file)||dir.exists(file))stop("VI_OPEN: saved file not found; supply an editable RDS created with Save()",call.=FALSE)
+ saved<-tryCatch(readRDS(file),error=function(e)stop("VI_OPEN: cannot read editable RDS; use Save(chart, 'chart.rds') for editable output. HTML exports are browser snapshots. Details: ",conditionMessage(e),call.=FALSE))
  if(!is.list(saved)||!identical(saved$contract,"plotengine.saved")||!identical(saved$version,"1.0"))stop("VI_OPEN: unsupported saved visualization",call.=FALSE)
  x<-.vi_resolution_restore(.vi_resolution_strip(saved$visualization))
  if(!inherits(x,c("vi_visualization","vi_chart","vi_chart_layout","plotengine","vi_board","vi_tabs","vi_sections")))stop("VI_OPEN: invalid visualization",call.=FALSE)
