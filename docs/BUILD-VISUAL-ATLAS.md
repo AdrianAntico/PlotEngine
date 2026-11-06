@@ -30,6 +30,7 @@ python tools/build_readme_m6.py --check
 python tools/check_plotengine_docs.py
 python tools/test_plotengine_docs.py
 python tools/test_readme_restoration.py
+Rscript tools/check_readme_fixtures.R ABSOLUTE_SOURCE_ROOT
 ```
 
 Regeneration from the unchanged verified manifest is deterministic and needs no new renderer or repeated product regression campaign. A changed source or image requires fresh source-specific verification; missing/failed cases refuse. Theme inheritance and vectorized targeting are ordinary independent programs in the same manifest.

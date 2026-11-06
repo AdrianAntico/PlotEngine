@@ -6,6 +6,12 @@ ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readm
 class RestorationTests(unittest.TestCase):
  def test_original_coverage(self):
   c=json.loads((EX/'COVERAGE.json').read_text(encoding='utf-8'));self.assertEqual(c['reference_commit'],'bb42b5f25b908d25706591798ade181985b570a1');self.assertEqual(len(c['examples']),266);self.assertEqual(len({(r['original_id'],r['language'])for r in c['examples']}),266)
+ def test_original_prepared_tables(self):
+  import hashlib
+  for r in json.loads((EX/'COVERAGE.json').read_text(encoding='utf-8'))['examples']:
+   if r['language']!='python':continue
+   tables={n.targets[0].id:hashlib.sha256(ast.dump(n.value).encode()).hexdigest()for n in ast.parse((ROOT/r['source']).read_text(encoding='utf-8')).body if isinstance(n,ast.Assign)and isinstance(n.targets[0],ast.Name)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Attribute)and isinstance(n.value.func.value,ast.Name)and n.value.func.value.id=='pl'and n.value.func.attr=='DataFrame'}
+   for name,value in r['prepared_table_literal_sha256'].items():self.assertEqual(tables.get(name),value,(r['original_id'],name))
  def test_comprehensive_not_thumbnail_index(self):
   t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertNotIn('width="320"',t);self.assertGreater(t.count('!['),325);self.assertEqual((ROOT/'README.md').read_text(encoding='utf-8'),t)
  def test_current_programs_and_images(self):

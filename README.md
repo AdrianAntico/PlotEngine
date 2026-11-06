@@ -438,34 +438,21 @@ import polars as pl
 
 import plotengine as pe
 
-chart = pe.NativeChart(
-    series=[
-        pe.series(
-            type='line',
-            data=[42.0, 39.0, 48.0],
-        )
-    ],
-    axis=[
-        pe.axis(
-            axis='x',
-            type='category',
-            data=['Jan', 'Feb', 'Mar'],
-        ),
-        pe.axis(
-            axis='y',
-            type='value',
-        )
-    ],
-)
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
 
+print(sales)
+
+chart = pe.NativeChart(
+    series=[pe.series(type="line", data=sales["amount"].to_list())],
+    axis=[
+        pe.axis(axis="x", type="category", data=sales["month"].to_list()),
+        pe.axis(axis="y", type="value"),
+    ],
+    title=pe.title(text="Counter takings"),
+)
 chart = pe.Update(
     chart,
-    axis=[
-        pe.axis(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    axis=pe.axis(axis="y", name="Takings"),
 )
 ```
 
@@ -481,13 +468,23 @@ chart = pe.Update(
 ```r
 library(PlotEngine)
 library(data.table)
-chart <- PlotEngine::NativeChart(
-  series = list(PlotEngine::series(type = "line", data = c(42.0, 39.0, 48.0))),
-  axis = list(PlotEngine::axis(axis = "x", type = "category", data = c("Jan", "Feb", "Mar")), PlotEngine::axis(axis = "y", type = "value"))
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
 )
-chart <- PlotEngine::Update(
+print(sales)
+chart <- NativeChart(
+  series=list(series(type="line", data=sales[["amount"]])),
+  axis=list(
+    axis(axis="x", type="category", data=sales[["month"]]),
+    axis(axis="y", type="value")
+  ),
+  title=title(text="Counter takings")
+)
+chart <- Update(
   chart,
-  axis = list(PlotEngine::axis(axis = "y", name = "Takings"))
+  axis=axis(axis="y", name="Takings")
 )
 ```
 

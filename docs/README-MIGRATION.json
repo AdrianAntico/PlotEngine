@@ -1,0 +1,118 @@
+{
+  "original_commit": "bb42b5f25b908d25706591798ade181985b570a1",
+  "original_tree": "9f3104915b8c694e974057b9239e3b8601f7739c",
+  "runtime_base": "fba51406ca0672306bbe002522ea014b487ab6ff",
+  "original": {
+    "lines": 8183,
+    "image_references": 325,
+    "independent_examples": 266
+  },
+  "final": {
+    "lines": 14044,
+    "bytes": 375933,
+    "image_references": 391,
+    "independent_examples": 344,
+    "R_examples": 172,
+    "Python_examples": 172,
+    "regenerated_images": 326,
+    "reused_images": 0,
+    "families": 33,
+    "themes": 32
+  },
+  "original_coverage": 266,
+  "prepared_tables": {
+    "Python_literal_AST_tables": 147,
+    "R_strict_parse_AST_tables": 147,
+    "all_equal": true
+  },
+  "installed_tests": {
+    "independent_programs_passed": 344,
+    "independent_programs_failed": 0,
+    "affected_Python_tests_passed": 3,
+    "affected_R_expectations_passed": 32,
+    "restoration_tests_passed": 6,
+    "integrity_tests_passed": 4,
+    "R_literal_AST_checks": 147,
+    "Python_literal_AST_checks": 147,
+    "interactive_R_app_construction": "passed; connected live interactions not newly claimed"
+  },
+  "browser": {
+    "page": [
+      {
+        "name": "MIGRATED",
+        "width": 1280,
+        "scroll": 1265,
+        "images": 391,
+        "loaded": 391,
+        "emptyCells": 0
+      },
+      {
+        "name": "MIGRATED",
+        "width": 390,
+        "scroll": 375,
+        "images": 391,
+        "loaded": 391,
+        "emptyCells": 0
+      }
+    ],
+    "expanded": [
+      {
+        "width": 1280,
+        "id": "lines-single-common",
+        "codePresent": true,
+        "image": "man/figures/readme-14/lines-single-common-python.png",
+        "overflow": false
+      },
+      {
+        "width": 1280,
+        "id": "surface-minimal",
+        "codePresent": true,
+        "image": "man/figures/readme-14/surface-minimal-python.png",
+        "overflow": false
+      },
+      {
+        "width": 1280,
+        "id": "world-advanced",
+        "codePresent": true,
+        "image": "man/figures/readme-14/world-advanced-python.png",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "id": "lines-single-common",
+        "codePresent": true,
+        "image": "man/figures/readme-14/lines-single-common-python.png",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "id": "surface-minimal",
+        "codePresent": true,
+        "image": "man/figures/readme-14/surface-minimal-python.png",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "id": "world-advanced",
+        "codePresent": true,
+        "image": "man/figures/readme-14/world-advanced-python.png",
+        "overflow": false
+      }
+    ]
+  },
+  "GitHub_authenticated_DOM": {
+    "status": 404,
+    "url": "https://github.com/AdrianAntico/PlotEngine/blob/671ae6d9ebf244ddcc36e1f13c7d757c7bd7b272/README.md",
+    "title": "Page not found \u00b7 GitHub \u00b7 GitHub",
+    "readmeVisible": 0,
+    "signInVisible": 1
+  },
+  "production_source_changed": false,
+  "limitations": [
+    "Points color_by/size_by are not exposed; grouped color/fixed size are explicitly different.",
+    "R radial Tree admission remains unsupported; the same hierarchy is shown rectangular.",
+    "R World has no emphasize shortcut.",
+    "Retired catalog/spec/retained navigation methods are replaced or explicitly identified.",
+    "Signed-in GitHub rendering unavailable; local matching GFM previews verified."
+  ]
+}

@@ -5550,17 +5550,17 @@
       "id": "api-level-spec",
       "language": "python",
       "source": "inst/examples/plotengine/readme/api-level-spec.py",
-      "source_sha256": "f02720f85aecefa96e8a9779855ada41ab1f36adf56343aaa06c28ac598bcfa0",
+      "source_sha256": "faac31f6fce5a570d94a0c9e0f1aca62870c5931bce339148301ff027ef9287e",
       "installed_returncode": 0,
       "artifact": "man/figures/readme-14/api-level-spec-python.png",
-      "artifact_sha256": "a93ed57d5ee08c6fe105145e131bdce27e57267d1332f9d4c29b77edc884cbc9",
+      "artifact_sha256": "4e77f99044bedb8e9ba7dff42db1f6e878ddf51fd4ea04d99edae2bcde39f4fd",
       "capture_size": [
         1280,
         496
       ],
       "native_series_counts": [
         [
-          3
+          12
         ]
       ],
       "scientific_bits_unchanged": true,
@@ -5570,17 +5570,17 @@
       "id": "api-level-spec",
       "language": "r",
       "source": "inst/examples/plotengine/readme/api-level-spec.R",
-      "source_sha256": "1c7d83eefb4b2b253cebfd47fb7646891d41a80adaa97bf09c4fa864c3acc07f",
+      "source_sha256": "da6efd2a164056b1fe6595106ee10297f48b84f5a8131eb546f99c36598d1d2a",
       "installed_returncode": 0,
       "artifact": "man/figures/readme-14/api-level-spec-r.png",
-      "artifact_sha256": "cbbd980d1e19ef44cf56ea8097a3db1cd5c8580d2ca3269e09f7b2e07a9cad15",
+      "artifact_sha256": "cff4c8e69cc45326251783f8c1ad6a7e81de4d102e93049f9a691d846a959d10",
       "capture_size": [
         1280,
         476
       ],
       "native_series_counts": [
         [
-          3
+          12
         ]
       ],
       "scientific_bits_unchanged": true,
