@@ -1,0 +1,174 @@
+{
+  "accepted_source": "18f98a1afab932e1cce53656b868612b067fceac",
+  "runtime_source": "051682a78dde966ed3a109b6d2c1863a7e016256",
+  "baseline": "1a0566291aab095e677f3f5d9d9414ea57472e13",
+  "documentation_commit": "e2cc5e3077def57ff1de57b861d92408f1f05d05",
+  "Python": {
+    "passed": 931,
+    "skipped": 1,
+    "failed": 0,
+    "seconds": 486.97,
+    "optional_skip": "pandas is not installed"
+  },
+  "R": {
+    "tests": 786,
+    "expectations": 9813,
+    "passed": 9800,
+    "failed": 0,
+    "errors": 0,
+    "warnings": 0,
+    "skipped": 13
+  },
+  "bindings": {
+    "Python_exact_files": 53,
+    "R_source_archive_files": 93,
+    "installed_constructor_signatures_per_language": 235,
+    "typed_parameter_constructor_pairs": 3200,
+    "native_typed_fields": 3123,
+    "scope": "Signature/schema checks, not exhaustive runtime coverage of every native field"
+  },
+  "browser": {
+    "widths": [
+      1100,
+      390,
+      768,
+      1100,
+      390,
+      1100
+    ],
+    "native_3D_states": 36,
+    "families": [
+      "Points3D",
+      "Surface3D",
+      "Bar3D"
+    ],
+    "languages": [
+      "R",
+      "Python"
+    ],
+    "exact_bits_and_same_engine": true,
+    "caller_override_states": 12,
+    "tooltip_states": 12,
+    "tooltip_themes": [
+      "Nocturne",
+      "Studio",
+      "Editorial",
+      "Journal"
+    ],
+    "saved_linked_states": 3,
+    "live_vector_sizes": [
+      1420,
+      390,
+      768,
+      1100
+    ]
+  },
+  "benchmark": {
+    "updates": 200,
+    "rows_each": 3,
+    "engine_seconds": 7.3041,
+    "final_native_seconds": 7.891300000190735,
+    "same_engine": true,
+    "final_values": [
+      1200,
+      1200.5,
+      1200.3333333333333
+    ],
+    "scope": "One ordered local run; replacement batching may coalesce intermediate paints, not 200 distinct native finishes"
+  },
+  "documentation": {
+    "local_references": 961,
+    "integrity_tests": 4,
+    "installed_example_programs": 14,
+    "families": 33,
+    "themes": 32,
+    "local_preview_widths": [
+      1280,
+      390
+    ],
+    "authenticated_GitHub_DOM_verified": false,
+    "original_gallery_assets": "Original 200 PNGs and 2 GIFs retained; derived thumbnails are proportional and link to originals"
+  },
+  "evidence_manifest": [
+    {
+      "file": "FINAL-BINDING.json",
+      "sha256": "34c9a057043a6af8a9538cc7286a9c8950cece6b0d89c6c89ef0165696f377e6",
+      "bytes": 754349
+    },
+    {
+      "file": "FINAL-FULL-PYTHON.xml",
+      "sha256": "edbbd39d24c1d818dd40954e1b039ba26574e8a6c3c1aecdacf4ddb3ae226f02",
+      "bytes": 123336
+    },
+    {
+      "file": "FINAL-FULL-PYTHON.log",
+      "sha256": "98a44996093c07bed7752c6e2d85a794b0224dd9ef83e0e14698f9b693ea9826",
+      "bytes": 2196
+    },
+    {
+      "file": "FINAL-FULL-R.json",
+      "sha256": "aa5a896712f837e83c9e9d7e9a6dae03167cd24afa8f5700e0648ee26b69632a",
+      "bytes": 286
+    },
+    {
+      "file": "ACCEPTANCE-FULL-R.log",
+      "sha256": "f27a397c944735ca4560a6c82ffe67d05177cc1338e9264b742e6a9324e88d57",
+      "bytes": 74240
+    },
+    {
+      "file": "UTF8-EXAMPLES-VERIFIED.json",
+      "sha256": "f2e4ab816d3355383cbeecc0da37b62b9cafa3349b9baf3a6b8df0d96d871247",
+      "bytes": 2921
+    },
+    {
+      "file": "THREE-D-PUBLISHED-2.json",
+      "sha256": "8a015d11d69551ae4c92d246285cbd20c1ea60f3d10c7c0ba203211549ee32b8",
+      "bytes": 339014
+    },
+    {
+      "file": "OVERRIDES-FINAL-2.json",
+      "sha256": "b46eedda0de5231b3082b653d3a5830e237da12a3e0844546cf4cd77dc30f821",
+      "bytes": 12294
+    },
+    {
+      "file": "REOPEN-FINAL.json",
+      "sha256": "ae24534cfa7a2e28be4aa1660c7a86ae1c27f7adfcc352bb67665c4dd49f4542",
+      "bytes": 11848
+    },
+    {
+      "file": "TOOLTIP-FINAL.json",
+      "sha256": "c2ffe79eb5b2f0396a88b2df377e4d7a556e3d88dc5ea242caf005416e5e0f3b",
+      "bytes": 10014
+    },
+    {
+      "file": "LIVE-VECTOR.json",
+      "sha256": "c7421a873bdea938d2a98ae1316dc9638d29fdc5d8f984a3b3e6990619a31488",
+      "bytes": 32279
+    },
+    {
+      "file": "LIVE-THEME.json",
+      "sha256": "90517226f4203f0324fd51285f38887ebdc49f28d06935a4b31bbcd18b7ba748",
+      "bytes": 39817
+    },
+    {
+      "file": "BENCHMARK-200.json",
+      "sha256": "98e5027d1015b93b8463b6d32e0194e7345db7e4036245e7dd2d140820406748",
+      "bytes": 1848
+    },
+    {
+      "file": "PERFORMANCE-200-engine.json",
+      "sha256": "401aa5a8b67b1b2bc51b80f863ece145629c303de01f64119929c79a53ffc38f",
+      "bytes": 169
+    },
+    {
+      "file": "DOC-BROWSER.txt",
+      "sha256": "6f3cea2f798e1854ebe3c1880302eca065460ea18f39a01f96b8f06940927aa7",
+      "bytes": 126264
+    },
+    {
+      "file": "BEFORE-CAPTURE.json",
+      "sha256": "2ed02930e6681000ec9df34a7d41495da3d8402aa9c22c0c104ca48204261743",
+      "bytes": 122
+    }
+  ]
+}
