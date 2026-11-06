@@ -62,6 +62,43 @@ function boundedTooltips(option) {
   }
   return Object.assign({},option,{tooltip:Array.isArray(option.tooltip)?option.tooltip.map(one):one(option.tooltip)});
 }
+// Resolve existing native media queries without mutating their authored values.
+// A queryless default is active only when no query matches (ECharts semantics).
+function spatialMedia(source,width,height) {
+  var media=source&&source.media||[],matched=[],fallback=null;
+  var actual={width:width,height:height,aspectratio:width/height};
+  media.forEach(function(branch){
+    if(!branch||!branch.query){if(branch)fallback=branch;return;}
+    var yes=Object.keys(branch.query).every(function(key){
+      var m=/^(min|max)?(width|height|aspectratio)$/i.exec(key),value=Number(branch.query[key]);
+      if(!m||!isFinite(value))return false;
+      var current=actual[m[2].toLowerCase()];
+      return m[1]&&m[1].toLowerCase()==='min'?current>=value:m[1]&&m[1].toLowerCase()==='max'?current<=value:current===value;
+    });
+    if(yes)matched.push(branch);
+  });
+  if(!matched.length&&fallback)matched.push(fallback);
+  var out={grid:null,hasGraphic:false,hasVisual:false,owned:false};
+  matched.forEach(function(branch){
+    var option=branch.option||{};
+    if(Array.isArray(option.grid3D)){out.owned=true;return;}
+    if(option.grid3D&&typeof option.grid3D==='object')out.grid=Object.assign({},out.grid||{},option.grid3D);
+    if(Object.prototype.hasOwnProperty.call(option,'graphic')){out.graphic=option.graphic;out.hasGraphic=true;}
+    if(Object.prototype.hasOwnProperty.call(option,'visualMap')){out.visual=option.visualMap;out.hasVisual=true;}
+  });
+  return out;
+}
+function spatialBoxPatch(source,width,height,live) {
+  var active=spatialMedia(source,width,height);
+  if(active.owned)return null;
+  var base=source.grid3D,patch={};
+  if(!base||Array.isArray(base))return null;
+  ['boxWidth','boxDepth','boxHeight'].forEach(function(key){
+    var value=active.grid&&Object.prototype.hasOwnProperty.call(active.grid,key)?active.grid[key]:base[key];
+    if(typeof value==='number'&&isFinite(value)&&live[key]!==value)patch[key]=value;
+  });
+  return Object.keys(patch).length?patch:null;
+}
 // Dispose or merge, init, setOption, then chart.on.
 // Option strings are not evaluated. JavaScript functions arrive only as
 // htmlwidgets JS values already placed on the object.
@@ -389,26 +426,7 @@ var viDefinition={
     }
 
     function mergedMedia(width) {
-      var media = sourceOption && sourceOption.media || [];
-      var grid = null, graphic, visual, hasGraphic = false, hasVisual = false;
-      for (var i = 0; i < media.length; i++) {
-        var branch = media[i] || {};
-        var maxW = branch.query && Number(branch.query.maxWidth);
-        if (!isFinite(maxW) || width > maxW) continue;
-        var option = branch.option || {};
-        if (option.grid3D && typeof option.grid3D === "object" && !Array.isArray(option.grid3D)) {
-          grid = Object.assign({}, grid || {}, option.grid3D);
-        }
-        if (Object.prototype.hasOwnProperty.call(option, "graphic")) {
-          graphic = option.graphic;
-          hasGraphic = true;
-        }
-        if (Object.prototype.hasOwnProperty.call(option, "visualMap")) {
-          visual = option.visualMap;
-          hasVisual = true;
-        }
-      }
-      return {grid: grid, graphic: graphic, hasGraphic: hasGraphic, visual: visual, hasVisual: hasVisual};
+      return spatialMedia(sourceOption,width,chart.getHeight());
     }
 
     function applyVisualPatch(base, patch) {
@@ -502,8 +520,20 @@ var viDefinition={
         }
         return;
       }
+      // Native setOption for the generated viewport can retain active media
+      // box dimensions in its base option. Reassert only effective geometry
+      // from the existing retained recipe plus currently matching queries.
+      // Never replace the chart/series or write camera, domains or data here.
+      var activeMedia=mergedMedia(width);
+      if(activeMedia.owned)return;
+      var currentGrid=chart.getModel().getComponent("grid3D",0);
+      var geometry=currentGrid&&spatialBoxPatch(sourceOption,width,height,currentGrid.option);
+      if(geometry){
+        el._viSpatialFrame=null;plateKey="";
+        chart.setOption({grid3D:geometry});
+      }
       if (!(width > 700)) {
-        var spec = mergedMedia(width);
+        var spec = activeMedia;
         var update = {};
         var replace = [];
         var mediaGrid = spec.grid;
@@ -985,12 +1015,12 @@ var viDefinition={
         chart.setOption({tooltip:presented});
       }
       var next=Object.assign({},sourceOption), changed=false;
-      ['title','grid','legend','toolbox','media'].forEach(function(key){
+      ['title','grid','grid3D','legend','toolbox','media'].forEach(function(key){
         if (!Object.prototype.hasOwnProperty.call(patch,key)) return;
         changed=true;var old=singleComponent(next[key]),value=singleComponent(patch[key]);
         if (!old || !value) {next[key]=patch[key];return;}
         next[key]=Object.assign({},old,value);
-        ['textStyle','subtextStyle'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
+        ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
       if (changed) {sourceOption=next;captionKey='';fitCaption(beforeLayout);}
     }
