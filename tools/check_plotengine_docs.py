@@ -44,13 +44,50 @@ class Elements(HTMLParser):
     def handle_endtag(self,tag):
         if tag in ('details','summary'):
             if not self.stack or self.stack.pop()!=tag:raise ValueError('Malformed '+tag)
+class Disclosures(HTMLParser):
+    """Validate the supported GitHub details/summary subset without scripts or CSS."""
+    def __init__(self):
+        super().__init__();self.frames=[];self.in_summary=False;self.label='';self.count=0;self.maximum=0;self.ids=set()
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if 'id' in attrs:
+            if attrs['id'] in self.ids:raise ValueError('Duplicate explicit anchor: '+attrs['id'])
+            self.ids.add(attrs['id'])
+        if tag=='details':
+            if self.in_summary:raise ValueError('Disclosure inside summary')
+            if 'open' in attrs:raise ValueError('README disclosures must initially be collapsed')
+            self.frames.append(0);self.count+=1;self.maximum=max(self.maximum,len(self.frames))
+        elif tag=='summary':
+            if not self.frames or self.in_summary or self.frames[-1]:raise ValueError('Invalid or repeated summary')
+            self.frames[-1]+=1;self.in_summary=True;self.label=''
+    def handle_data(self,data):
+        if self.in_summary:self.label+=data
+    def handle_endtag(self,tag):
+        if tag=='summary':
+            if not self.in_summary or not self.label.strip():raise ValueError('Empty or unmatched summary')
+            self.in_summary=False
+        elif tag=='details':
+            if not self.frames or self.in_summary or self.frames.pop()!=1:raise ValueError('Disclosure needs exactly one summary')
+    def finish(self):
+        if self.frames or self.in_summary:raise ValueError('Unclosed disclosure')
+        if self.maximum>3:raise ValueError('README disclosure depth exceeds three')
+        return {'disclosures':self.count,'maximum_depth':self.maximum}
+
+def check_readme_disclosures(text):
+    parser=Disclosures();parser.feed(prose(text))
+    automatic=anchors(re.sub(r'<a\b[^>]*>','',text))
+    overlap=parser.ids & automatic
+    if overlap:raise ValueError('Explicit anchor duplicates heading: '+', '.join(sorted(overlap)))
+    return parser.finish()
+
 def check_documents(root=ROOT,files=CURRENT):
     root=Path(root);errors=[];count=0
     for relative in files:
         path=root/relative
         try:
             text=path.read_text(encoding='utf-8');text_integrity(text);body=prose(text)
-            if relative=='README.md':current_readme_api(text)
+            if relative=='README.md':
+                current_readme_api(text);check_readme_disclosures(text)
             parser=Elements();parser.feed(body)
             if parser.stack:raise ValueError('Unclosed disclosure tags')
             links=parser.links+re.findall(r'!?\[[^]\n]*\]\(([^)\n]+)\)',body)

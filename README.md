@@ -14,265 +14,127 @@ Regenerate with `python tools/build_readme_m6.py`. [Build and verification instr
 
 ## Chart gallery
 
-<a id="chart-gallery"></a>
 
 Each full-sized picture introduces a family. Follow its link to minimal, labeled, grouped, themed and advanced examples in this README. These are actual installed outputs, not decorative concepts.
 
-### Lines
+Find a family below, or expand one category for visual previews. Every preview links to its full-size image. Family links land on a labeled disclosure; individual examples and themes also have direct anchors. Browser Find can reveal text inside disclosures.
 
-![Lines](man/figures/readme-14/lines-single-minimal-python.png)
+| Visual category | Chart families and workflows |
+| --- | --- |
+| [Foundational visualizations](#gallery-foundational) | [Areas](#areas) / [Bars](#bars) / [Funnel](#funnel) / [Gauge](#gauge) / [Lines](#lines) / [Pie](#pie) / [Points](#points) |
+| [Statistical and distribution visualizations](#gallery-statistical) | [Boxes](#boxes) / [Diagnostics](#diagnostics) / [Distribution](#distribution) / [Forest](#forest) / [Histogram](#histogram) |
+| [Multivariate and scientific visualizations](#gallery-scientific) | [Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
+| [Relationships and hierarchies](#gallery-relationships) | [Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
+| [Temporal and dynamic visualization](#gallery-temporal) | [Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
+| [Composition and display](#gallery-composition) | [Display, tabs, and sections](#composition) |
+| [Customization and advanced APIs](#gallery-advanced) | [Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
 
-A line keeps every supplied point. A missing y stays missing.
+<a id="gallery-foundational"></a>
+<details>
+<summary>Foundational visualizations - visual previews</summary>
 
-[Learn Lines](#lines)
+Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.
 
-### Bars
+| Preview | Preview |
+| --- | --- |
+| **[Lines](#lines)**<br>[![Lines](man/figures/readme-14/lines-single-minimal-python.png)](man/figures/readme-14/lines-single-minimal-python.png)<br>A line keeps every supplied point. A missing y stays missing. | **[Bars](#bars)**<br>[![Bars](man/figures/readme-14/bars-single-minimal-python.png)](man/figures/readme-14/bars-single-minimal-python.png)<br>Bars keep the supplied category order. Nothing is ranked unless you order the rows. |
+| **[Areas](#areas)**<br>[![Areas](man/figures/readme-14/areas-single-minimal-python.png)](man/figures/readme-14/areas-single-minimal-python.png)<br>An area is a line with a fill. The y values stay the values you supplied. | **[Points](#points)**<br>[![Points](man/figures/readme-14/points-single-minimal-python.png)](man/figures/readme-14/points-single-minimal-python.png)<br>Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated. |
+| **[Pie](#pie)**<br>[![Pie](man/figures/readme-14/pie-minimal-python.png)](man/figures/readme-14/pie-minimal-python.png)<br>Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you. | **[Funnel](#funnel)**<br>[![Funnel](man/figures/readme-14/funnel-minimal-python.png)](man/figures/readme-14/funnel-minimal-python.png)<br>Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display. |
+| **[Gauge](#gauge)**<br>[![Gauge](man/figures/readme-14/gauge-minimal-python.png)](man/figures/readme-14/gauge-minimal-python.png)<br>One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent. | [Explore Foundational visualizations](#foundational) |
 
-![Bars](man/figures/readme-14/bars-single-minimal-python.png)
+</details>
 
-Bars keep the supplied category order. Nothing is ranked unless you order the rows.
+<a id="gallery-statistical"></a>
+<details>
+<summary>Statistical and distribution visualizations - visual previews</summary>
 
-[Learn Bars](#bars)
+Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.
 
-### Areas
+| Preview | Preview |
+| --- | --- |
+| **[Histogram](#histogram)**<br>[![Histogram](man/figures/readme-14/histogram-minimal-python.png)](man/figures/readme-14/histogram-minimal-python.png)<br>Bins are the lower, upper, and count you supply. The chart does not bin raw observations. | **[Distribution](#distribution)**<br>[![Distribution](man/figures/readme-14/distribution-minimal-python.png)](man/figures/readme-14/distribution-minimal-python.png)<br>A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series. |
+| **[Boxes](#boxes)**<br>[![Boxes](man/figures/readme-14/boxes-minimal-python.png)](man/figures/readme-14/boxes-minimal-python.png)<br>Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers. | **[Forest](#forest)**<br>[![Forest](man/figures/readme-14/forest-minimal-python.png)](man/figures/readme-14/forest-minimal-python.png)<br>Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated. |
+| **[Diagnostics](#diagnostics)**<br>[![Diagnostics](man/figures/readme-14/diagnostics-minimal-python.png)](man/figures/readme-14/diagnostics-minimal-python.png)<br>Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model. | [Explore Statistical and distribution visualizations](#statistical) |
 
-![Areas](man/figures/readme-14/areas-single-minimal-python.png)
+</details>
 
-An area is a line with a fill. The y values stay the values you supplied.
+<a id="gallery-scientific"></a>
+<details>
+<summary>Multivariate and scientific visualizations - visual previews</summary>
 
-[Learn Areas](#areas)
+Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.
 
-### Points
+| Preview | Preview |
+| --- | --- |
+| **[Heatmap](#heatmap)**<br>[![Heatmap](man/figures/readme-14/heatmap-minimal-python.png)](man/figures/readme-14/heatmap-minimal-python.png)<br>Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers. | **[Parallel coordinates](#parallel)**<br>[![Parallel coordinates](man/figures/readme-14/parallel-minimal-python.png)](man/figures/readme-14/parallel-minimal-python.png)<br>Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page. |
+| **[Candles](#candles)**<br>[![Candles](man/figures/readme-14/candles-minimal-python.png)](man/figures/readme-14/candles-minimal-python.png)<br>Each category has one open, close, low, and high. The chart does not repair an incomplete session. | **[Radar](#radar)**<br>[![Radar](man/figures/readme-14/radar-minimal-python.png)](man/figures/readme-14/radar-minimal-python.png)<br>One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized. |
+| **[Ternary](#ternary)**<br>[![Ternary](man/figures/readme-14/ternary-python.png)](man/figures/readme-14/ternary-python.png)<br>a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them. | **[Planar vectors](#vectors)**<br>[![Planar vectors](man/figures/readme-14/vectors-planar-python.png)](man/figures/readme-14/vectors-planar-python.png)<br>Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated. |
+| **[Surface, points, and paths](#surface)**<br>[![Surface, points, and paths](man/figures/readme-14/surface-minimal-python.png)](man/figures/readme-14/surface-minimal-python.png)<br>Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections. | **[Bar3D](#bar3d)**<br>[![Bar3D](man/figures/readme-14/bar3d-minimal-python.png)](man/figures/readme-14/bar3d-minimal-python.png)<br>Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned. |
 
-![Points](man/figures/readme-14/points-single-minimal-python.png)
+</details>
 
-Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.
+<a id="gallery-relationships"></a>
+<details>
+<summary>Relationships and hierarchies - visual previews</summary>
 
-[Learn Points](#points)
+Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.
 
-### Pie
+| Preview | Preview |
+| --- | --- |
+| **[Network and Sankey](#network)**<br>[![Network and Sankey](man/figures/readme-14/network-minimal-python.png)](man/figures/readme-14/network-minimal-python.png)<br>Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated. | **[Chord](#chord)**<br>[![Chord](man/figures/readme-14/chord-minimal-python.png)](man/figures/readme-14/chord-minimal-python.png)<br>Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total. |
+| **[Treemap and sunburst](#hierarchy)**<br>[![Treemap and sunburst](man/figures/readme-14/treemap-minimal-python.png)](man/figures/readme-14/treemap-minimal-python.png)<br>id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents. | **[Tree](#tree)**<br>[![Tree](man/figures/readme-14/tree-minimal-python.png)](man/figures/readme-14/tree-minimal-python.png)<br>id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial. |
+| **[Scene](#scene)**<br>[![Scene](man/figures/readme-14/scene-minimal-python.png)](man/figures/readme-14/scene-minimal-python.png)<br>A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. | [Explore Relationships and hierarchies](#relationships) |
 
-![Pie](man/figures/readme-14/pie-minimal-python.png)
+</details>
 
-Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
+<a id="gallery-temporal"></a>
+<details>
+<summary>Temporal and dynamic visualization - visual previews</summary>
 
-[Learn Pie](#pie)
+Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
 
-### Funnel
+| Preview | Preview |
+| --- | --- |
+| **[Calendar](#calendar)**<br>[![Calendar](man/figures/readme-14/calendar-minimal-python.png)](man/figures/readme-14/calendar-minimal-python.png)<br>Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day. | **[Transitions](#transitions)**<br>[![Transitions](man/figures/readme-14/transitions-minimal-python.png)](man/figures/readme-14/transitions-minimal-python.png)<br>The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart. |
+| **[Evolution](#evolution)**<br>[![Evolution](man/figures/readme-14/evolution-minimal-python.png)](man/figures/readme-14/evolution-minimal-python.png)<br>Playback walks supplied states. time and keys are required. The player does not interpolate a new observation. | **[World](#world)**<br>[![World](man/figures/readme-14/world-minimal-python.png)](man/figures/readme-14/world-minimal-python.png)<br>A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays. |
 
-![Funnel](man/figures/readme-14/funnel-minimal-python.png)
+</details>
 
-Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display.
+<a id="gallery-composition"></a>
+<details>
+<summary>Composition and display - visual previews</summary>
 
-[Learn Funnel](#funnel)
+group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
 
-### Gauge
+| Preview | Preview |
+| --- | --- |
+| **[Display, tabs, and sections](#composition)**<br>[![Display, tabs, and sections](man/figures/readme-14/display-minimal-python.png)](man/figures/readme-14/display-minimal-python.png)<br>Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition. | [Explore Composition and display](#composition) |
 
-![Gauge](man/figures/readme-14/gauge-minimal-python.png)
+</details>
 
-One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
+<a id="gallery-advanced"></a>
+<details>
+<summary>Customization and advanced APIs - visual previews</summary>
 
-[Learn Gauge](#gauge)
+Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
 
-### Histogram
+| Preview | Preview |
+| --- | --- |
+| **[Lifecycle, discovery, parameters, and themes](#lifecycle)**<br>[![Lifecycle, discovery, parameters, and themes](man/figures/readme-14/lifecycle-python.png)](man/figures/readme-14/lifecycle-python.png)<br>The same chart object is what you customize, save, and reopen. | [Explore Customization and advanced APIs](#advanced) |
 
-![Histogram](man/figures/readme-14/histogram-minimal-python.png)
-
-Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
-
-[Learn Histogram](#histogram)
-
-### Boxes
-
-![Boxes](man/figures/readme-14/boxes-minimal-python.png)
-
-Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
-
-[Learn Boxes](#boxes)
-
-### Distribution
-
-![Distribution](man/figures/readme-14/distribution-minimal-python.png)
-
-A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
-
-[Learn Distribution](#distribution)
-
-### Heatmap
-
-![Heatmap](man/figures/readme-14/heatmap-minimal-python.png)
-
-Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
-
-[Learn Heatmap](#heatmap)
-
-### Candles
-
-![Candles](man/figures/readme-14/candles-minimal-python.png)
-
-Each category has one open, close, low, and high. The chart does not repair an incomplete session.
-
-[Learn Candles](#candles)
-
-### Forest
-
-![Forest](man/figures/readme-14/forest-minimal-python.png)
-
-Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
-
-[Learn Forest](#forest)
-
-### Treemap and sunburst
-
-![Treemap and sunburst](man/figures/readme-14/treemap-minimal-python.png)
-
-id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
-
-[Learn Treemap and sunburst](#hierarchy)
-
-### Parallel coordinates
-
-![Parallel coordinates](man/figures/readme-14/parallel-minimal-python.png)
-
-Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
-
-[Learn Parallel coordinates](#parallel)
-
-### Diagnostics
-
-![Diagnostics](man/figures/readme-14/diagnostics-minimal-python.png)
-
-Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
-
-[Learn Diagnostics](#diagnostics)
-
-### Surface, points, and paths
-
-![Surface, points, and paths](man/figures/readme-14/surface-minimal-python.png)
-
-Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections.
-
-[Learn Surface, points, and paths](#surface)
-
-### Planar vectors
-
-![Planar vectors](man/figures/readme-14/vectors-planar-python.png)
-
-Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
-
-[Learn Planar vectors](#vectors)
-
-### Ternary
-
-![Ternary](man/figures/readme-14/ternary-python.png)
-
-a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
-
-[Learn Ternary](#ternary)
-
-### Radar
-
-![Radar](man/figures/readme-14/radar-minimal-python.png)
-
-One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
-
-[Learn Radar](#radar)
-
-### Bar3D
-
-![Bar3D](man/figures/readme-14/bar3d-minimal-python.png)
-
-Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
-
-[Learn Bar3D](#bar3d)
-
-### Network and Sankey
-
-![Network and Sankey](man/figures/readme-14/network-minimal-python.png)
-
-Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
-
-[Learn Network and Sankey](#network)
-
-### Chord
-
-![Chord](man/figures/readme-14/chord-minimal-python.png)
-
-Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
-
-[Learn Chord](#chord)
-
-### Calendar
-
-![Calendar](man/figures/readme-14/calendar-minimal-python.png)
-
-Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
-
-[Learn Calendar](#calendar)
-
-### Tree
-
-![Tree](man/figures/readme-14/tree-minimal-python.png)
-
-id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
-
-[Learn Tree](#tree)
-
-### Scene
-
-![Scene](man/figures/readme-14/scene-minimal-python.png)
-
-A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
-
-[Learn Scene](#scene)
-
-### Transitions
-
-![Transitions](man/figures/readme-14/transitions-minimal-python.png)
-
-The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
-
-[Learn Transitions](#transitions)
-
-### Evolution
-
-![Evolution](man/figures/readme-14/evolution-minimal-python.png)
-
-Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
-
-[Learn Evolution](#evolution)
-
-### World
-
-![World](man/figures/readme-14/world-minimal-python.png)
-
-A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
-
-[Learn World](#world)
-
-### Display, tabs, and sections
-
-![Display, tabs, and sections](man/figures/readme-14/display-minimal-python.png)
-
-Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
-
-[Learn Display, tabs, and sections](#composition)
-
-### Lifecycle, discovery, parameters, and themes
-
-![Lifecycle, discovery, parameters, and themes](man/figures/readme-14/lifecycle-python.png)
-
-The same chart object is what you customize, save, and reopen.
-
-[Learn Lifecycle, discovery, parameters, and themes](#lifecycle)
+</details>
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Start here
 
-<a id="start-here"></a>
 
 A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings. Omit `theme` to use Nocturne.
+
+![Start here - Python](man/figures/readme-14/lines-single-minimal-python.png)
+
+<details>
+<summary>Start here - Python / Polars</summary>
 
 ```python
 import polars as pl
@@ -293,7 +155,11 @@ chart = pe.Lines(
 )
 ```
 
-![Start here - Python](man/figures/readme-14/lines-single-minimal-python.png)
+
+</details>
+
+<details>
+<summary>Start here - R / data.table</summary>
 
 ```r
 library(PlotEngine)
@@ -314,6 +180,8 @@ chart <- PlotEngine::Lines(
 
 ![Start here - R](man/figures/readme-14/lines-single-minimal-r.png)
 
+</details>
+
 ## Three levels of control
 
 <a id="three-levels"></a>
@@ -324,8 +192,10 @@ chart <- PlotEngine::Lines(
 
 The field and its typed constructor use the same native name. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
 
+The same counter ledger, with more control each time.
+
 <details>
-<summary>Retained labels, legend, zoom, and theme</summary>
+<summary><a id="example-api-level-customize"></a>Retained labels, legend, zoom, and theme</summary>
 
 Update and Update edit the retained chart. The series are not rebuilt from the table.
 
@@ -426,7 +296,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>The same chart with typed native configuration</summary>
+<summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
 
 NativeChart builds the line directly from typed series, axis, and title configuration. The examples supply the category labels and amounts from the same table, then use Update with axis(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
@@ -497,7 +367,7 @@ chart <- Update(
 </details>
 
 <details>
-<summary>Native legend gap, then a retained legend move</summary>
+<summary><a id="example-api-level-native"></a>Native legend gap, then a retained legend move</summary>
 
 legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line.
 
@@ -595,14 +465,16 @@ Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary fi
 
 [Lines](#lines) / [Bars](#bars) / [Areas](#areas) / [Points](#points) / [Pie](#pie) / [Funnel](#funnel) / [Gauge](#gauge)
 
-<a id="lines"></a>
 
 ### Lines
 
 A line keeps every supplied point. A missing y stays missing.
 
 <details>
-<summary>Single series, minimal</summary>
+<summary>Explore Lines - 13 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-lines-single-minimal"></a>Single series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -661,7 +533,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Single series, labeled</summary>
+<summary><a id="example-lines-single-common"></a>Single series, labeled</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -735,7 +607,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Theme, zoom, and a native legend gap</summary>
+<summary><a id="example-lines-single-advanced"></a>Theme, zoom, and a native legend gap</summary>
 
 legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
@@ -844,7 +716,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Grouped series, minimal</summary>
+<summary><a id="example-lines-grouped-minimal"></a>Grouped series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -905,7 +777,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Several measures, or a grouped legend</summary>
+<summary><a id="example-lines-grouped-common"></a>Several measures, or a grouped legend</summary>
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
@@ -974,7 +846,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Grouped series, stacked or layered</summary>
+<summary><a id="example-lines-grouped-advanced"></a>Grouped series, stacked or layered</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1043,7 +915,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>One chart per counter</summary>
+<summary><a id="example-lines-facet-minimal"></a>One chart per counter</summary>
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
@@ -1108,7 +980,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Three columns of independent charts</summary>
+<summary><a id="example-lines-facet-common"></a>Three columns of independent charts</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1178,7 +1050,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Independent charts, one column</summary>
+<summary><a id="example-lines-facet-advanced"></a>Independent charts, one column</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1255,7 +1127,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Independent charts in tabs</summary>
+<summary><a id="example-lines-display-tabs"></a>Independent charts in tabs</summary>
 
 Each tab is its own chart, with its own zoom, legend, and toolbox.
 
@@ -1320,7 +1192,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Independent charts in sections</summary>
+<summary><a id="example-lines-display-sections"></a>Independent charts in sections</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1383,7 +1255,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>Asymmetric responsive layout</summary>
+<summary><a id="example-lines-display-layout"></a>Asymmetric responsive layout</summary>
 
 The layout names are the group levels. At 700px the span clears and the three charts stack.
 
@@ -1448,7 +1320,7 @@ chart <- PlotEngine::Lines(
 </details>
 
 <details>
-<summary>A second measure as a layer</summary>
+<summary><a id="example-lines-layer"></a>A second measure as a layer</summary>
 
 A layer adds a measure. R refuses layers on a long grouped chart. Group the counters in the grouped example, or add the layer on one series as shown here.
 
@@ -1518,14 +1390,18 @@ chart <- PlotEngine::Lines(
 
 </details>
 
-<a id="bars"></a>
+</details>
+
 
 ### Bars
 
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
 
 <details>
-<summary>Single series, minimal</summary>
+<summary>Explore Bars - 9 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-bars-single-minimal"></a>Single series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1584,7 +1460,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Single series, labeled</summary>
+<summary><a id="example-bars-single-common"></a>Single series, labeled</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1658,7 +1534,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Theme, zoom, and a native legend gap</summary>
+<summary><a id="example-bars-single-advanced"></a>Theme, zoom, and a native legend gap</summary>
 
 legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
@@ -1767,7 +1643,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Grouped series, minimal</summary>
+<summary><a id="example-bars-grouped-minimal"></a>Grouped series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1828,7 +1704,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Several measures, or a grouped legend</summary>
+<summary><a id="example-bars-grouped-common"></a>Several measures, or a grouped legend</summary>
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
@@ -1897,7 +1773,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Grouped series, stacked or layered</summary>
+<summary><a id="example-bars-grouped-advanced"></a>Grouped series, stacked or layered</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -1962,7 +1838,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>One chart per counter</summary>
+<summary><a id="example-bars-facet-minimal"></a>One chart per counter</summary>
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
@@ -2027,7 +1903,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Two columns of independent charts</summary>
+<summary><a id="example-bars-facet-common"></a>Two columns of independent charts</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2097,7 +1973,7 @@ chart <- PlotEngine::Bars(
 </details>
 
 <details>
-<summary>Independent charts, one column</summary>
+<summary><a id="example-bars-facet-advanced"></a>Independent charts, one column</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2173,14 +2049,18 @@ chart <- PlotEngine::Bars(
 
 </details>
 
-<a id="areas"></a>
+</details>
+
 
 ### Areas
 
 An area is a line with a fill. The y values stay the values you supplied.
 
 <details>
-<summary>Single series, minimal</summary>
+<summary>Explore Areas - 9 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-areas-single-minimal"></a>Single series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2239,7 +2119,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Single series, labeled</summary>
+<summary><a id="example-areas-single-common"></a>Single series, labeled</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2313,7 +2193,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Theme, zoom, and a native legend gap</summary>
+<summary><a id="example-areas-single-advanced"></a>Theme, zoom, and a native legend gap</summary>
 
 legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
@@ -2422,7 +2302,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Grouped series, minimal</summary>
+<summary><a id="example-areas-grouped-minimal"></a>Grouped series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2483,7 +2363,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Several measures, or a grouped legend</summary>
+<summary><a id="example-areas-grouped-common"></a>Several measures, or a grouped legend</summary>
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
@@ -2552,7 +2432,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Grouped series, stacked or layered</summary>
+<summary><a id="example-areas-grouped-advanced"></a>Grouped series, stacked or layered</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2621,7 +2501,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>One chart per counter</summary>
+<summary><a id="example-areas-facet-minimal"></a>One chart per counter</summary>
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
@@ -2686,7 +2566,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Two columns of independent charts</summary>
+<summary><a id="example-areas-facet-common"></a>Two columns of independent charts</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2756,7 +2636,7 @@ chart <- PlotEngine::Areas(
 </details>
 
 <details>
-<summary>Independent charts, one column</summary>
+<summary><a id="example-areas-facet-advanced"></a>Independent charts, one column</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2832,14 +2712,18 @@ chart <- PlotEngine::Areas(
 
 </details>
 
-<a id="points"></a>
+</details>
+
 
 ### Points
 
 Points plot supplied coordinates. The examples use group for series colors and typed symbolSize for marker sizing; no score is estimated.
 
 <details>
-<summary>Single series, minimal</summary>
+<summary>Explore Points - 9 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-points-single-minimal"></a>Single series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -2898,7 +2782,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Single series, labeled</summary>
+<summary><a id="example-points-single-common"></a>Single series, labeled</summary>
 
 Changed public contract: column-driven color_by/size_by are not exposed by the replacement Points API. This example uses explicit grouping for color and a supplied fixed marker size; it does not claim data-driven size equivalence.
 
@@ -2974,7 +2858,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Theme, zoom, and a native legend gap</summary>
+<summary><a id="example-points-single-advanced"></a>Theme, zoom, and a native legend gap</summary>
 
 legend.itemGap and tooltip.confine are ECharts fields. Update then moves the legend on the retained chart. An omitted theme is already nocturne; editorial is an explicit registry theme.
 
@@ -3083,7 +2967,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Grouped series, minimal</summary>
+<summary><a id="example-points-grouped-minimal"></a>Grouped series, minimal</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3144,7 +3028,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Several measures, or a grouped legend</summary>
+<summary><a id="example-points-grouped-common"></a>Several measures, or a grouped legend</summary>
 
 Python accepts several y columns in one argument. The R call uses the same y vector when the constructor does.
 
@@ -3216,7 +3100,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Grouped series, stacked or layered</summary>
+<summary><a id="example-points-grouped-advanced"></a>Grouped series, stacked or layered</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3291,7 +3175,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>One chart per counter</summary>
+<summary><a id="example-points-facet-minimal"></a>One chart per counter</summary>
 
 group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
 
@@ -3356,7 +3240,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Two columns of independent charts</summary>
+<summary><a id="example-points-facet-common"></a>Two columns of independent charts</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3426,7 +3310,7 @@ chart <- PlotEngine::Points(
 </details>
 
 <details>
-<summary>Independent charts, one column</summary>
+<summary><a id="example-points-facet-advanced"></a>Independent charts, one column</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3502,14 +3386,18 @@ chart <- PlotEngine::Points(
 
 </details>
 
-<a id="pie"></a>
+</details>
+
 
 ### Pie
 
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
 
 <details>
-<summary>Slices</summary>
+<summary>Explore Pie - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-pie-minimal"></a>Slices</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3567,7 +3455,7 @@ chart <- PlotEngine::Pie(
 </details>
 
 <details>
-<summary>Donut</summary>
+<summary><a id="example-pie-common"></a>Donut</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3627,7 +3515,7 @@ chart <- PlotEngine::Pie(
 </details>
 
 <details>
-<summary>Rose, one chart per desk</summary>
+<summary><a id="example-pie-advanced"></a>Rose, one chart per desk</summary>
 
 A pie keeps each group in its own chart. rose is area or radius. Slice names stay unique inside a desk.
 
@@ -3693,14 +3581,18 @@ chart <- PlotEngine::Pie(
 
 </details>
 
-<a id="funnel"></a>
+</details>
+
 
 ### Funnel
 
 Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display.
 
 <details>
-<summary>Supplied stage order</summary>
+<summary>Explore Funnel - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-funnel-minimal"></a>Supplied stage order</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3758,7 +3650,7 @@ chart <- PlotEngine::Funnel(
 </details>
 
 <details>
-<summary>Sort descending</summary>
+<summary><a id="example-funnel-common"></a>Sort descending</summary>
 
 R orders the supplied stage rows explicitly before construction; native sorting after admission is protected as geometry. Values are unchanged.
 
@@ -3819,7 +3711,7 @@ chart <- PlotEngine::Funnel(
 </details>
 
 <details>
-<summary>Two funnels in one display</summary>
+<summary><a id="example-funnel-advanced"></a>Two funnels in one display</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3898,14 +3790,18 @@ chart <- PlotEngine::Display(
 
 </details>
 
-<a id="gauge"></a>
+</details>
+
 
 ### Gauge
 
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
 
 <details>
-<summary>One reading</summary>
+<summary>Explore Gauge - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-gauge-minimal"></a>One reading</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -3967,7 +3863,7 @@ chart <- PlotEngine::Gauge(
 </details>
 
 <details>
-<summary>Two readings become two gauges</summary>
+<summary><a id="example-gauge-common"></a>Two readings become two gauges</summary>
 
 Several rows return a display of one gauge each.
 
@@ -4031,7 +3927,7 @@ chart <- PlotEngine::Gauge(
 </details>
 
 <details>
-<summary>Native axis detail on one gauge</summary>
+<summary><a id="example-gauge-advanced"></a>Native axis detail on one gauge</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4102,6 +3998,8 @@ chart <- PlotEngine::Gauge(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Statistical and distribution visualizations
@@ -4112,14 +4010,16 @@ Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are th
 
 [Histogram](#histogram) / [Distribution](#distribution) / [Boxes](#boxes) / [Forest](#forest) / [Diagnostics](#diagnostics)
 
-<a id="histogram"></a>
 
 ### Histogram
 
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
 
 <details>
-<summary>Supplied bins</summary>
+<summary>Explore Histogram - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-histogram-minimal"></a>Supplied bins</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4180,7 +4080,7 @@ chart <- PlotEngine::Histogram(
 </details>
 
 <details>
-<summary>Title and axis names</summary>
+<summary><a id="example-histogram-common"></a>Title and axis names</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4250,7 +4150,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>One histogram per site</summary>
+<summary><a id="example-histogram-facet"></a>One histogram per site</summary>
 
 Bins stay the supplied edges and counts. Each site is its own chart.
 
@@ -4317,14 +4217,18 @@ chart <- PlotEngine::Histogram(
 
 </details>
 
-<a id="distribution"></a>
+</details>
+
 
 ### Distribution
 
 A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
 <details>
-<summary>One supplied curve</summary>
+<summary>Explore Distribution - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-distribution-minimal"></a>One supplied curve</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4384,7 +4288,7 @@ chart <- PlotEngine::Distribution(
 </details>
 
 <details>
-<summary>Overlaid curves</summary>
+<summary><a id="example-distribution-group"></a>Overlaid curves</summary>
 
 Both languages overlay the supplied series. Nothing is smoothed or estimated.
 
@@ -4449,7 +4353,7 @@ chart <- PlotEngine::Distribution(
 </details>
 
 <details>
-<summary>One curve per series</summary>
+<summary><a id="example-distribution-facet"></a>One curve per series</summary>
 
 display="grid" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section.
 
@@ -4515,14 +4419,18 @@ chart <- PlotEngine::Distribution(
 
 </details>
 
-<a id="boxes"></a>
+</details>
+
 
 ### Boxes
 
 Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
 <details>
-<summary>Five supplied numbers</summary>
+<summary>Explore Boxes - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-boxes-minimal"></a>Five supplied numbers</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4592,7 +4500,7 @@ chart <- PlotEngine::Boxes(
 </details>
 
 <details>
-<summary>Supplied outliers</summary>
+<summary><a id="example-boxes-common"></a>Supplied outliers</summary>
 
 Each outlier row names a box label and a supplied value. Unmatched labels are refused.
 
@@ -4675,7 +4583,7 @@ chart <- PlotEngine::Boxes(
 </details>
 
 <details>
-<summary>One panel per lab</summary>
+<summary><a id="example-boxes-facet"></a>One panel per lab</summary>
 
 Each lab keeps the five numbers supplied for that lab. group and an outlier table together are refused.
 
@@ -4751,14 +4659,18 @@ chart <- PlotEngine::Boxes(
 
 </details>
 
-<a id="forest"></a>
+</details>
+
 
 ### Forest
 
 Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
 <details>
-<summary>Supplied intervals</summary>
+<summary>Explore Forest - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-forest-minimal"></a>Supplied intervals</summary>
 
 label names the study. estimate, lower, and upper are the supplied interval. Nothing is pooled.
 
@@ -4824,7 +4736,7 @@ chart <- PlotEngine::Forest(
 </details>
 
 <details>
-<summary>A supplied reference</summary>
+<summary><a id="example-forest-common"></a>A supplied reference</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -4890,7 +4802,7 @@ chart <- PlotEngine::Forest(
 </details>
 
 <details>
-<summary>One forest per set</summary>
+<summary><a id="example-forest-facet"></a>One forest per set</summary>
 
 Each set keeps the estimates and intervals supplied for that set.
 
@@ -4960,14 +4872,18 @@ chart <- PlotEngine::Forest(
 
 </details>
 
-<a id="diagnostics"></a>
+</details>
+
 
 ### Diagnostics
 
 Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
 
 <details>
-<summary>Residuals</summary>
+<summary>Explore Diagnostics - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-diagnostics-minimal"></a>Residuals</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5025,7 +4941,7 @@ chart <- PlotEngine::Diagnostics(
 </details>
 
 <details>
-<summary>Named residual axis</summary>
+<summary><a id="example-diagnostics-common"></a>Named residual axis</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5094,7 +5010,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Native point size</summary>
+<summary><a id="example-diagnostics-advanced"></a>Native point size</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5153,6 +5069,8 @@ chart <- PlotEngine::Diagnostics(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Multivariate and scientific visualizations
@@ -5163,14 +5081,16 @@ Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and
 
 [Heatmap](#heatmap) / [Parallel coordinates](#parallel) / [Candles](#candles) / [Radar](#radar) / [Ternary](#ternary) / [Planar vectors](#vectors) / [Surface, points, and paths](#surface) / [Bar3D](#bar3d)
 
-<a id="heatmap"></a>
 
 ### Heatmap
 
 Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
 
 <details>
-<summary>Supplied cells</summary>
+<summary>Explore Heatmap - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-heatmap-minimal"></a>Supplied cells</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5231,7 +5151,7 @@ chart <- PlotEngine::Heatmap(
 </details>
 
 <details>
-<summary>Axis names</summary>
+<summary><a id="example-heatmap-common"></a>Axis names</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5301,7 +5221,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>One grid per block</summary>
+<summary><a id="example-heatmap-facet"></a>One grid per block</summary>
 
 Each block is its own heatmap. Cell values are not rescaled across blocks.
 
@@ -5368,6 +5288,8 @@ chart <- PlotEngine::Heatmap(
 
 </details>
 
+</details>
+
 <a id="parallel"></a>
 
 ### Parallel coordinates
@@ -5375,7 +5297,10 @@ chart <- PlotEngine::Heatmap(
 Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
 <details>
-<summary>Four axes</summary>
+<summary>Explore Parallel coordinates - 4 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-parallel-minimal"></a>Four axes</summary>
 
 id names the observation. ticket, wait, remake, and score are supplied. A wait of 48 and a score of 30 stay on different scales.
 
@@ -5438,7 +5363,7 @@ chart <- PlotEngine::Parallel(
 </details>
 
 <details>
-<summary>One series per cohort</summary>
+<summary><a id="example-parallel-group"></a>One series per cohort</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5502,7 +5427,7 @@ chart <- PlotEngine::Parallel(
 </details>
 
 <details>
-<summary>Five axes, two cohorts</summary>
+<summary><a id="example-parallel-dense"></a>Five axes, two cohorts</summary>
 
 Readable parallel-axis names are supplied column names. Explicitly renaming the prepared columns changes labels only; every observation and value is retained.
 
@@ -5572,7 +5497,7 @@ chart <- PlotEngine::Parallel(
 </details>
 
 <details>
-<summary>One panel per cohort</summary>
+<summary><a id="example-parallel-facet"></a>One panel per cohort</summary>
 
 display="grid" builds one chart per cohort. group without display keeps those cohorts as series on one chart.
 
@@ -5639,14 +5564,18 @@ chart <- PlotEngine::Parallel(
 
 </details>
 
-<a id="candles"></a>
+</details>
+
 
 ### Candles
 
 Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
 <details>
-<summary>Supplied sessions</summary>
+<summary>Explore Candles - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-candles-minimal"></a>Supplied sessions</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5705,7 +5634,7 @@ chart <- PlotEngine::Candles(
 </details>
 
 <details>
-<summary>Named axis</summary>
+<summary><a id="example-candles-common"></a>Named axis</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5771,7 +5700,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>One panel per book</summary>
+<summary><a id="example-candles-facet"></a>One panel per book</summary>
 
 Each book keeps its own open, close, low, and high. A repeated day inside one book is still refused.
 
@@ -5836,14 +5765,18 @@ chart <- PlotEngine::Candles(
 
 </details>
 
-<a id="radar"></a>
+</details>
+
 
 ### Radar
 
 One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
 
 <details>
-<summary>Two profiles</summary>
+<summary>Explore Radar - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-radar-minimal"></a>Two profiles</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5906,7 +5839,7 @@ chart <- PlotEngine::Radar(
 </details>
 
 <details>
-<summary>A named theme</summary>
+<summary><a id="example-radar-common"></a>A named theme</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -5971,7 +5904,7 @@ chart <- PlotEngine::Radar(
 </details>
 
 <details>
-<summary>A wider native radius</summary>
+<summary><a id="example-radar-advanced"></a>A wider native radius</summary>
 
 At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display="grid" when each group should be its own chart.
 
@@ -6039,14 +5972,18 @@ chart <- PlotEngine::Radar(
 
 </details>
 
-<a id="ternary"></a>
+</details>
+
 
 ### Ternary
 
 a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
 
 <details>
-<summary>Supplied components</summary>
+<summary>Explore Ternary - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-ternary"></a>Supplied components</summary>
 
 a, b, and c are roast, water, and milk as supplied fractions. Each of these six rows sums to 1. The chart does not check or normalize that sum.
 
@@ -6110,7 +6047,7 @@ chart <- PlotEngine::Ternary(
 </details>
 
 <details>
-<summary>Named compositions</summary>
+<summary><a id="example-ternary-common"></a>Named compositions</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -6174,7 +6111,7 @@ chart <- PlotEngine::Ternary(
 </details>
 
 <details>
-<summary>Corner labels you choose</summary>
+<summary><a id="example-ternary-advanced"></a>Corner labels you choose</summary>
 
 labels names the three corners. Both examples select Editorial with theme="editorial" and retain the supplied components.
 
@@ -6241,6 +6178,8 @@ chart <- PlotEngine::Ternary(
 
 </details>
 
+</details>
+
 <a id="vectors"></a>
 
 ### Planar vectors
@@ -6248,7 +6187,10 @@ chart <- PlotEngine::Ternary(
 Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
 
 <details>
-<summary>Supplied endpoints</summary>
+<summary>Explore Planar vectors - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-vectors-planar"></a>Supplied endpoints</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -6312,7 +6254,7 @@ chart <- PlotEngine::Vectors(
 </details>
 
 <details>
-<summary>Named vectors</summary>
+<summary><a id="example-vectors-common"></a>Named vectors</summary>
 
 id is a supplied name. It is not computed from the endpoints.
 
@@ -6380,7 +6322,7 @@ chart <- Vectors(
 </details>
 
 <details>
-<summary>An explicit theme</summary>
+<summary><a id="example-vectors-theme"></a>An explicit theme</summary>
 
 Both examples select the installed Editorial theme with theme="editorial". Omitting theme uses Nocturne in both R and Python.
 
@@ -6447,6 +6389,8 @@ chart <- PlotEngine::Vectors(
 
 </details>
 
+</details>
+
 <a id="surface"></a>
 
 ### Surface, points, and paths
@@ -6454,7 +6398,10 @@ chart <- PlotEngine::Vectors(
 Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections.
 
 <details>
-<summary>Surface</summary>
+<summary>Explore Surface, points, and paths - 5 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-surface-minimal"></a>Surface</summary>
 
 x is the minute, y is the station, and z is the supplied temperature. The ridge in the middle is in the table. A missing cell would stay a gap.
 
@@ -6517,7 +6464,7 @@ chart <- PlotEngine::Surface3D(
 </details>
 
 <details>
-<summary>Points in three dimensions</summary>
+<summary><a id="example-points3d-common"></a>Points in three dimensions</summary>
 
 Points3D uses theme="nocturne" by default in both R and Python. The example plots the supplied x, y, and z columns without changing their values.
 
@@ -6580,7 +6527,7 @@ chart <- PlotEngine::Points3D(
 </details>
 
 <details>
-<summary>Named paths in a supplied order</summary>
+<summary><a id="example-path3d-advanced"></a>Named paths in a supplied order</summary>
 
 path identifies each trajectory; order sorts its supplied vertices. Both examples name the path and step columns explicitly, so table row order does not determine the drawing order. Path3D defaults to theme="nocturne" in both languages.
 
@@ -6649,7 +6596,7 @@ chart <- PlotEngine::Path3D(
 </details>
 
 <details>
-<summary>3D vectors</summary>
+<summary><a id="example-vectors3d"></a>3D vectors</summary>
 
 Vectors3D draws each supplied origin and endpoint. Both languages default to theme="nocturne"; this example supplies x, y, z, xend, yend, and zend explicitly.
 
@@ -6721,7 +6668,7 @@ chart <- PlotEngine::Vectors3D(
 </details>
 
 <details>
-<summary>Surface and two sections</summary>
+<summary><a id="example-surface-views"></a>Surface and two sections</summary>
 
 The board is the supplied grid plus the cuts at the first x and the first y. Absent cells stay gaps.
 
@@ -6779,14 +6726,18 @@ chart <- PlotEngine::SurfaceViews(
 
 </details>
 
-<a id="bar3d"></a>
+</details>
+
 
 ### Bar3D
 
 Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
 
 <details>
-<summary>Supplied heights</summary>
+<summary>Explore Bar3D - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-bar3d-minimal"></a>Supplied heights</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -6843,7 +6794,7 @@ chart <- PlotEngine::Bar3D(
 </details>
 
 <details>
-<summary>Named bars</summary>
+<summary><a id="example-bar3d-common"></a>Named bars</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -6902,7 +6853,7 @@ chart <- PlotEngine::Bar3D(
 </details>
 
 <details>
-<summary>An explicit theme</summary>
+<summary><a id="example-bar3d-advanced"></a>An explicit theme</summary>
 
 The picture is a WebGL view. A static image export of the GL layer can be blank in some browsers; the page itself is the chart.
 
@@ -6962,6 +6913,8 @@ chart <- PlotEngine::Bar3D(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Relationships and hierarchies
@@ -6979,7 +6932,10 @@ Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
 <details>
-<summary>Supplied routes</summary>
+<summary>Explore Network and Sankey - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-network-minimal"></a>Supplied routes</summary>
 
 The node id is the structural identity. source and target on a link must be those ids. value is the supplied crate count on that route.
 
@@ -7047,7 +7003,7 @@ chart <- PlotEngine::Network(
 </details>
 
 <details>
-<summary>Weights on a circle</summary>
+<summary><a id="example-network-common"></a>Weights on a circle</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -7117,7 +7073,7 @@ chart <- PlotEngine::Network(
 </details>
 
 <details>
-<summary>Sankey</summary>
+<summary><a id="example-sankey-advanced"></a>Sankey</summary>
 
 source, target, and value are the supplied flow. Dock sends 12 to Storage. Storage sends 8, 6, and 3 onward, which is 17. The chart draws each link and does not balance the node.
 
@@ -7179,14 +7135,18 @@ chart <- PlotEngine::Sankey(
 
 </details>
 
-<a id="chord"></a>
+</details>
+
 
 ### Chord
 
 Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
 
 <details>
-<summary>Supplied exchanges</summary>
+<summary>Explore Chord - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-chord-minimal"></a>Supplied exchanges</summary>
 
 Each ribbon is one supplied link value. The chart does not add those values into a node total. Every endpoint has to be a node id. A negative mass is refused.
 
@@ -7254,7 +7214,7 @@ chart <- PlotEngine::Chord(
 </details>
 
 <details>
-<summary>Two masses between the same desks</summary>
+<summary><a id="example-chord-common"></a>Two masses between the same desks</summary>
 
 The replacement Chord uses the supplied relationship table id column. Rename edge to id explicitly; all repeated endpoint pairs and their masses remain separate.
 
@@ -7323,7 +7283,7 @@ chart <- PlotEngine::Chord(
 </details>
 
 <details>
-<summary>An explicit theme</summary>
+<summary><a id="example-chord-advanced"></a>An explicit theme</summary>
 
 Both examples select Editorial with theme="editorial". The supplied nodes and links define this chord; compose separately constructed charts with Display for multiple views.
 
@@ -7392,6 +7352,8 @@ chart <- PlotEngine::Chord(
 
 </details>
 
+</details>
+
 <a id="hierarchy"></a>
 
 ### Treemap and sunburst
@@ -7399,7 +7361,10 @@ chart <- PlotEngine::Chord(
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
 <details>
-<summary>Treemap</summary>
+<summary>Explore Treemap and sunburst - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-treemap-minimal"></a>Treemap</summary>
 
 Menu is 240. Drinks and Food are 90 and 80. Those children sum to 170, which is below the parent, and the chart still draws 240. Espresso and Tea are 40 and 28 under Drinks. Pastry and Lunch are 32 and 36 under Food.
 
@@ -7461,7 +7426,7 @@ chart <- PlotEngine::Treemap(
 </details>
 
 <details>
-<summary>Sunburst</summary>
+<summary><a id="example-sunburst-common"></a>Sunburst</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -7521,7 +7486,7 @@ chart <- PlotEngine::Sunburst(
 </details>
 
 <details>
-<summary>Treemap with a native tooltip</summary>
+<summary><a id="example-treemap-advanced"></a>Treemap with a native tooltip</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -7584,14 +7549,18 @@ chart <- PlotEngine::Treemap(
 
 </details>
 
-<a id="tree"></a>
+</details>
+
 
 ### Tree
 
 id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
 <details>
-<summary>Parent links</summary>
+<summary>Explore Tree - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-tree-minimal"></a>Parent links</summary>
 
 Owner is 1. The espresso bar is 4 and the lunch line is 5. Those annotations are not added into the owner. A cycle or a parent that is not in the table is refused.
 
@@ -7657,7 +7626,7 @@ chart <- PlotEngine::Tree(
 </details>
 
 <details>
-<summary>Top to bottom</summary>
+<summary><a id="example-tree-common"></a>Top to bottom</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -7723,7 +7692,7 @@ chart <- PlotEngine::Tree(
 </details>
 
 <details>
-<summary>Radial layout</summary>
+<summary><a id="example-tree-advanced"></a>Radial layout</summary>
 
 Python demonstrates radial native layout. The current R admission guard refuses changing radial geometry; the R example retains the supplied rectangular hierarchy with the same theme. This is a declared host limitation.
 
@@ -7791,14 +7760,18 @@ chart <- PlotEngine::Tree(
 
 </details>
 
-<a id="scene"></a>
+</details>
+
 
 ### Scene
 
 A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
 
 <details>
-<summary>Layered ranks</summary>
+<summary>Explore Scene - 4 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-scene-minimal"></a>Layered ranks</summary>
 
 Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters.
 
@@ -7868,7 +7841,7 @@ chart <- PlotEngine::Scene(
 </details>
 
 <details>
-<summary>Circular layout</summary>
+<summary><a id="example-scene-common"></a>Circular layout</summary>
 
 Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters.
 
@@ -7938,7 +7911,7 @@ chart <- PlotEngine::Scene(
 </details>
 
 <details>
-<summary>Force layout</summary>
+<summary><a id="example-scene-force"></a>Force layout</summary>
 
 Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters.
 
@@ -8008,7 +7981,7 @@ chart <- PlotEngine::Scene(
 </details>
 
 <details>
-<summary>Supplied coordinates</summary>
+<summary><a id="example-scene-supplied"></a>Supplied coordinates</summary>
 
 Scene reads its supplied node/relationship schema; coordinates use the canonical x/y columns. These roles are not renamed through legacy value/x/y shortcut parameters.
 
@@ -8079,6 +8052,8 @@ chart <- PlotEngine::Scene(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Temporal and dynamic visualization
@@ -8089,14 +8064,16 @@ Calendars, transition graphs and boards, evolution players, and worlds. Playback
 
 [Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world)
 
-<a id="calendar"></a>
 
 ### Calendar
 
 Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
 
 <details>
-<summary>Supplied days</summary>
+<summary>Explore Calendar - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-calendar-minimal"></a>Supplied days</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -8154,7 +8131,7 @@ chart <- PlotEngine::Calendar(
 </details>
 
 <details>
-<summary>An explicit month</summary>
+<summary><a id="example-calendar-common"></a>An explicit month</summary>
 
 date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty.
 
@@ -8218,7 +8195,7 @@ chart <- PlotEngine::Calendar(
 </details>
 
 <details>
-<summary>A native cell size</summary>
+<summary><a id="example-calendar-advanced"></a>A native cell size</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -8279,14 +8256,18 @@ chart <- PlotEngine::Calendar(
 
 </details>
 
-<a id="transitions"></a>
+</details>
+
 
 ### Transitions
 
 The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
 <details>
-<summary>One directed graph</summary>
+<summary>Explore Transitions - 4 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-transitions-minimal"></a>One directed graph</summary>
 
 Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display="single".
 
@@ -8358,7 +8339,7 @@ chart <- PlotEngine::Transitions(
 </details>
 
 <details>
-<summary>Board</summary>
+<summary><a id="example-transitions-common"></a>Board</summary>
 
 display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views.
 
@@ -8432,7 +8413,7 @@ chart <- PlotEngine::Transitions(
 </details>
 
 <details>
-<summary>Focus one state</summary>
+<summary><a id="example-transitions-focus"></a>Focus one state</summary>
 
 focus must be a supplied state id. On a board, the same argument highlights that state in the views.
 
@@ -8506,7 +8487,7 @@ chart <- PlotEngine::Transitions(
 </details>
 
 <details>
-<summary>Save the graph and reopen it</summary>
+<summary><a id="example-transitions-reopen"></a>Save the graph and reopen it</summary>
 
 The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot.
 
@@ -8598,16 +8579,20 @@ chart <- Open(
 
 </details>
 
-<a id="evolution"></a>
+</details>
+
 
 ### Evolution
 
 Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
 
+<details>
+<summary>Explore Evolution - 3 examples, from minimal to advanced</summary>
+
 The retired `Evolution` constructor is represented by a single-view `World`. Supplied state, cadence and scenario roles remain explicit. No calendar or interpolation meaning is inferred.
 
 <details>
-<summary>Supplied states</summary>
+<summary><a id="example-evolution-minimal"></a>Supplied states</summary>
 
 t is the supplied state, 0 through 3. id is Harbor, Market, or Garden. x and y are the supplied position in that state. The player does not insert a state between them.
 
@@ -8681,7 +8666,7 @@ chart <- PlotEngine::World(
 </details>
 
 <details>
-<summary>A bar player with a slower interval</summary>
+<summary><a id="example-evolution-common"></a>A bar player with a slower interval</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -8753,7 +8738,7 @@ chart <- PlotEngine::World(
 </details>
 
 <details>
-<summary>Emphasize values that differ from the previous state</summary>
+<summary><a id="example-evolution-advanced"></a>Emphasize values that differ from the previous state</summary>
 
 emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only.
 
@@ -8829,14 +8814,18 @@ chart <- PlotEngine::World(
 
 </details>
 
-<a id="world"></a>
+</details>
+
 
 ### World
 
 A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
 
 <details>
-<summary>Two views, one table</summary>
+<summary>Explore World - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-world-minimal"></a>Two views, one table</summary>
 
 This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios.
 
@@ -8917,7 +8906,7 @@ chart <- PlotEngine::World(
 </details>
 
 <details>
-<summary>Two scenarios</summary>
+<summary><a id="example-world-common"></a>Two scenarios</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -8997,7 +8986,7 @@ chart <- PlotEngine::World(
 </details>
 
 <details>
-<summary>A guide on a numeric view</summary>
+<summary><a id="example-world-advanced"></a>A guide on a numeric view</summary>
 
 The guide reads the first supplied observation of each state. It does not add a state.
 
@@ -9078,6 +9067,8 @@ chart <- PlotEngine::World(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Composition and display
@@ -9093,7 +9084,10 @@ group and display on a constructor build series or one chart per group. Display 
 Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
 
 <details>
-<summary>Two charts</summary>
+<summary>Explore Display, tabs, and sections - 4 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-display-minimal"></a>Two charts</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -9165,7 +9159,7 @@ chart <- PlotEngine::Display(
 </details>
 
 <details>
-<summary>A named layout</summary>
+<summary><a id="example-display-common"></a>A named layout</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -9237,7 +9231,7 @@ chart <- PlotEngine::Display(
 </details>
 
 <details>
-<summary>Stack the same two charts</summary>
+<summary><a id="example-display-relayout"></a>Stack the same two charts</summary>
 
 Update(board, layout=..., widths=None) in Python, or widths=NULL in R, replaces the retained placement with two rows and clears the previous column-width weights. This example edits a retained Display; it does not open a browser session or demonstrate live relayout.
 
@@ -9316,7 +9310,7 @@ chart <- PlotEngine::Update(
 </details>
 
 <details>
-<summary>Tabs, then edit one view</summary>
+<summary><a id="example-tabs-advanced"></a>Tabs, then edit one view</summary>
 
 Python targets the stable panel title; R Update selects the corresponding panel with one-based view=1. Both edit the existing composed chart.
 
@@ -9397,6 +9391,8 @@ chart <- PlotEngine::Update(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Customization and advanced APIs
@@ -9405,16 +9401,19 @@ chart <- PlotEngine::Update(
 
 Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
 
-[Lifecycle, discovery, parameters, and themes](#lifecycle)
+[Lifecycle, discovery, parameters, and themes](#lifecycle-examples)
 
-<a id="lifecycle"></a>
+<a id="lifecycle-examples"></a>
 
 ### Lifecycle, discovery, parameters, and themes
 
 The same chart object is what you customize, save, and reopen.
 
 <details>
-<summary>Create, configure zoom, save, reopen, edit, and export</summary>
+<summary>Explore Lifecycle, discovery, parameters, and themes - 6 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-lifecycle"></a>Create, configure zoom, save, reopen, edit, and export</summary>
 
 The examples retain month keys, configure zoom and axes with Update, then Save, Open, edit the reopened title, and Export browser HTML. They do not issue a programmatic selection command. The archive remains editable; HTML is a rendered snapshot.
 
@@ -9547,7 +9546,7 @@ Export(chart,file.path(folder,"amounts"))
 </details>
 
 <details>
-<summary>Ask what the library can draw</summary>
+<summary><a id="example-agent-discover"></a>Ask what the library can draw</summary>
 
 <details>
 <summary>Python / Polars</summary>
@@ -9588,7 +9587,7 @@ print(formals(Update))
 </details>
 
 <details>
-<summary>Read a parameter, then keep an unknown native property</summary>
+<summary><a id="example-parameters"></a>Read a parameter, then keep an unknown native property</summary>
 
 Python inspect.signature and R formals show the installed Lines and title parameters. The examples construct a typed title and use PlotOption to inspect the resulting native option without modifying the chart.
 
@@ -9660,7 +9659,7 @@ option <- PlotOption(
 </details>
 
 <details>
-<summary>Use an installed theme by name</summary>
+<summary><a id="example-theme-installed"></a>Use an installed theme by name</summary>
 
 Theme("nocturne") creates a reusable theme value in both languages. The example prints that value and passes it through theme=. Nocturne is also the default when theme is omitted; Studio is an explicitly selectable built-in theme.
 
@@ -9733,7 +9732,7 @@ chart <- Lines(
 </details>
 
 <details>
-<summary>Replace the table and keep editing</summary>
+<summary><a id="example-update-continue"></a>Replace the table and keep editing</summary>
 
 Update(chart, data=revised, title=...) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
 
@@ -9806,7 +9805,7 @@ chart <- Update(
 </details>
 
 <details>
-<summary>Data-only interval option</summary>
+<summary><a id="example-data-only-interval"></a>Data-only interval option</summary>
 
 The option keeps the supplied estimates and endpoints. It does not add a tooltip formatter or a renderItem. R data_only_option requires a data.frame. The interactive Forest chart is a different object.
 
@@ -9867,11 +9866,16 @@ option <- DataOnlyOption(
 
 </details>
 
+</details>
+
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Parameter discovery
 
-<a id="parameter-discovery"></a>
+
+<details>
+<summary>Inspect signatures and configure one series or dozens</summary>
+
 
 Use ordinary IDE completion and explicit installed signatures: `inspect.signature(pe.Lines)`, `inspect.signature(pe.title)`, R `formals(Lines)` and `formals(title)`. Constructor help describes native applicability. The retired natural-language catalog and permissive unknown-field probe are not exported by PlotEngine. Their original demonstration is explicitly replaced with signature/export inspection.
 
@@ -9881,6 +9885,9 @@ Use ordinary IDE completion and explicit installed signatures: `inspect.signatur
 
 <details>
 <summary>Single-series customization</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -9914,6 +9921,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -9942,10 +9955,16 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
 </details>
 
 <details>
 <summary>Scalar broadcast</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -9979,6 +9998,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -10007,10 +10032,16 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
 </details>
 
 <details>
 <summary>Complete positional settings with mixed property modes</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -10046,6 +10077,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -10076,10 +10113,16 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
 </details>
 
 <details>
 <summary>Selective named settings</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -10114,6 +10157,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -10143,10 +10192,16 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
 </details>
 
 <details>
 <summary>Successive Updates retain earlier properties</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -10200,6 +10255,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -10246,10 +10307,16 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
 </details>
 
 <details>
 <summary>Named settings, save, reopen and continue</summary>
+
+<details>
+<summary>Python - complete vectorized configuration</summary>
 
 ```python
 import plotengine as pe
@@ -10299,6 +10366,12 @@ chart = pe.Update(
 print(pe.PlotOption(chart))
 ```
 
+
+</details>
+
+<details>
+<summary>R - complete vectorized configuration</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -10345,13 +10418,33 @@ chart <- Update(
 print(PlotOption(chart))
 ```
 
+
+</details>
+
+</details>
+
 </details>
 
 ## Themes
 
-<a id="themes"></a>
 
 All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.
+
+| Visual collection | Themes |
+| --- | --- |
+| [Signature collection](#theme-collection-signature) | [studio](#theme-studio) / [nocturne](#theme-nocturne) / [editorial](#theme-editorial) / [aurora](#theme-aurora) / [copper](#theme-copper) / [ink](#theme-ink) |
+| [Scientific and field notebooks](#theme-collection-scientific) | [laboratory](#theme-laboratory) / [fieldnotes](#theme-fieldnotes) / [blueprint](#theme-blueprint) / [observatory](#theme-observatory) / [clinical](#theme-clinical) / [atlas](#theme-atlas) |
+| [Publication and print](#theme-collection-publication) | [journal](#theme-journal) / [gazette](#theme-gazette) / [folio](#theme-folio) / [letterpress](#theme-letterpress) / [vellum](#theme-vellum) |
+| [Quiet and light](#theme-collection-light) | [silence](#theme-silence) / [porcelain](#theme-porcelain) / [linen](#theme-linen) / [arctic](#theme-arctic) / [contrast-light](#theme-contrast-light) |
+| [Dark and high contrast](#theme-collection-dark) | [graphite](#theme-graphite) / [slate](#theme-slate) / [velvet](#theme-velvet) / [ember](#theme-ember) / [circuit](#theme-circuit) / [contrast-dark](#theme-contrast-dark) |
+| [Expressive and graphic](#theme-collection-expressive) | [signal](#theme-signal) / [swiss](#theme-swiss) / [bauhaus](#theme-bauhaus) / [orchid](#theme-orchid) |
+
+<a id="theme-collection-signature"></a>
+<details>
+<summary>Signature collection - Studio, Nocturne, Editorial, Aurora, Copper, Ink</summary>
+
+<details>
+<summary><a id="theme-studio"></a>Studio - full-size preview and R/Python programs</summary>
 
 ### Studio
 
@@ -10460,6 +10553,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-nocturne"></a>Nocturne - full-size preview and R/Python programs</summary>
+
 ### Nocturne
 
 ![Installed nocturne theme - Python](man/figures/readme-14/theme-nocturne-python.png)
@@ -10566,6 +10664,11 @@ chart <- Display(
 ![Theme nocturne - r](man/figures/readme-14/theme-nocturne-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-editorial"></a>Editorial - full-size preview and R/Python programs</summary>
 
 ### Editorial
 
@@ -10674,6 +10777,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-aurora"></a>Aurora - full-size preview and R/Python programs</summary>
+
 ### Aurora
 
 ![Installed aurora theme - Python](man/figures/readme-14/theme-aurora-python.png)
@@ -10780,6 +10888,11 @@ chart <- Display(
 ![Theme aurora - r](man/figures/readme-14/theme-aurora-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-copper"></a>Copper - full-size preview and R/Python programs</summary>
 
 ### Copper
 
@@ -10888,6 +11001,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-ink"></a>Ink - full-size preview and R/Python programs</summary>
+
 ### Ink
 
 ![Installed ink theme - Python](man/figures/readme-14/theme-ink-python.png)
@@ -10994,6 +11112,17 @@ chart <- Display(
 ![Theme ink - r](man/figures/readme-14/theme-ink-r.png)
 
 </details>
+
+</details>
+
+</details>
+
+<a id="theme-collection-scientific"></a>
+<details>
+<summary>Scientific and field notebooks - Laboratory, Fieldnotes, Blueprint, Observatory, Clinical, Atlas</summary>
+
+<details>
+<summary><a id="theme-laboratory"></a>Laboratory - full-size preview and R/Python programs</summary>
 
 ### Laboratory
 
@@ -11102,6 +11231,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-fieldnotes"></a>Fieldnotes - full-size preview and R/Python programs</summary>
+
 ### Fieldnotes
 
 ![Installed fieldnotes theme - Python](man/figures/readme-14/theme-fieldnotes-python.png)
@@ -11208,6 +11342,11 @@ chart <- Display(
 ![Theme fieldnotes - r](man/figures/readme-14/theme-fieldnotes-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-blueprint"></a>Blueprint - full-size preview and R/Python programs</summary>
 
 ### Blueprint
 
@@ -11316,6 +11455,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-observatory"></a>Observatory - full-size preview and R/Python programs</summary>
+
 ### Observatory
 
 ![Installed observatory theme - Python](man/figures/readme-14/theme-observatory-python.png)
@@ -11422,6 +11566,11 @@ chart <- Display(
 ![Theme observatory - r](man/figures/readme-14/theme-observatory-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-clinical"></a>Clinical - full-size preview and R/Python programs</summary>
 
 ### Clinical
 
@@ -11530,326 +11679,10 @@ chart <- Display(
 
 </details>
 
-### Journal
-
-![Installed journal theme - Python](man/figures/readme-14/theme-journal-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'journal',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme journal - python](man/figures/readme-14/theme-journal-python.png)
-
 </details>
 
 <details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "journal"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme journal - r](man/figures/readme-14/theme-journal-r.png)
-
-</details>
-
-### Gazette
-
-![Installed gazette theme - Python](man/figures/readme-14/theme-gazette-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'gazette',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme gazette - python](man/figures/readme-14/theme-gazette-python.png)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "gazette"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme gazette - r](man/figures/readme-14/theme-gazette-r.png)
-
-</details>
-
-### Folio
-
-![Installed folio theme - Python](man/figures/readme-14/theme-folio-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'folio',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme folio - python](man/figures/readme-14/theme-folio-python.png)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "folio"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme folio - r](man/figures/readme-14/theme-folio-r.png)
-
-</details>
+<summary><a id="theme-atlas"></a>Atlas - full-size preview and R/Python programs</summary>
 
 ### Atlas
 
@@ -11958,6 +11791,353 @@ chart <- Display(
 
 </details>
 
+</details>
+
+</details>
+
+<a id="theme-collection-publication"></a>
+<details>
+<summary>Publication and print - Journal, Gazette, Folio, Letterpress, Vellum</summary>
+
+<details>
+<summary><a id="theme-journal"></a>Journal - full-size preview and R/Python programs</summary>
+
+### Journal
+
+![Installed journal theme - Python](man/figures/readme-14/theme-journal-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'journal',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme journal - python](man/figures/readme-14/theme-journal-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "journal"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme journal - r](man/figures/readme-14/theme-journal-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-gazette"></a>Gazette - full-size preview and R/Python programs</summary>
+
+### Gazette
+
+![Installed gazette theme - Python](man/figures/readme-14/theme-gazette-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'gazette',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme gazette - python](man/figures/readme-14/theme-gazette-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "gazette"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme gazette - r](man/figures/readme-14/theme-gazette-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-folio"></a>Folio - full-size preview and R/Python programs</summary>
+
+### Folio
+
+![Installed folio theme - Python](man/figures/readme-14/theme-folio-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'folio',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme folio - python](man/figures/readme-14/theme-folio-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "folio"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme folio - r](man/figures/readme-14/theme-folio-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-letterpress"></a>Letterpress - full-size preview and R/Python programs</summary>
+
 ### Letterpress
 
 ![Installed letterpress theme - Python](man/figures/readme-14/theme-letterpress-python.png)
@@ -12065,326 +12245,10 @@ chart <- Display(
 
 </details>
 
-### Contrast-Light
-
-![Installed contrast-light theme - Python](man/figures/readme-14/theme-contrast-light-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'contrast-light',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme contrast-light - python](man/figures/readme-14/theme-contrast-light-python.png)
-
 </details>
 
 <details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "contrast-light"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme contrast-light - r](man/figures/readme-14/theme-contrast-light-r.png)
-
-</details>
-
-### Contrast-Dark
-
-![Installed contrast-dark theme - Python](man/figures/readme-14/theme-contrast-dark-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'contrast-dark',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme contrast-dark - python](man/figures/readme-14/theme-contrast-dark-python.png)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "contrast-dark"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme contrast-dark - r](man/figures/readme-14/theme-contrast-dark-r.png)
-
-</details>
-
-### Signal
-
-![Installed signal theme - Python](man/figures/readme-14/theme-signal-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'signal',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme signal - python](man/figures/readme-14/theme-signal-python.png)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "signal"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme signal - r](man/figures/readme-14/theme-signal-r.png)
-
-</details>
+<summary><a id="theme-vellum"></a>Vellum - full-size preview and R/Python programs</summary>
 
 ### Vellum
 
@@ -12493,219 +12357,16 @@ chart <- Display(
 
 </details>
 
-### Swiss
-
-![Installed swiss theme - Python](man/figures/readme-14/theme-swiss-python.png)
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'swiss',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme swiss - python](man/figures/readme-14/theme-swiss-python.png)
+</details>
 
 </details>
 
+<a id="theme-collection-light"></a>
 <details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "swiss"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme swiss - r](man/figures/readme-14/theme-swiss-r.png)
-
-</details>
-
-### Graphite
-
-![Installed graphite theme - Python](man/figures/readme-14/theme-graphite-python.png)
+<summary>Quiet and light - Silence, Porcelain, Linen, Arctic, Contrast-Light</summary>
 
 <details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
-
-print(sales)
-
-theme = pe.Theme(
-    'graphite',
-)
-
-print(theme.inspect())
-
-main = pe.Areas(
-    sales,
-    x='month',
-    y=['amount', 'plan'],
-    theme=theme,
-    height=460,
-)
-
-bars = pe.Bars(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    height=460,
-)
-
-points = pe.Points(
-    sales,
-    x='amount',
-    y='plan',
-    theme=theme,
-    height=460,
-)
-
-chart = pe.Display(
-    {'main': main, 'bars': bars, 'points': points},
-    layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
-    row_height=460,
-)
-```
-
-![Theme graphite - python](man/figures/readme-14/theme-graphite-python.png)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-library(data.table)
-sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-theme <- Theme(
-  "graphite"
-)
-print(theme)
-main <- Areas(
-  sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
-)
-bars <- Bars(
-  sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
-)
-points <- Points(
-  sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
-)
-chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
-)
-```
-
-![Theme graphite - r](man/figures/readme-14/theme-graphite-r.png)
-
-</details>
+<summary><a id="theme-silence"></a>Silence - full-size preview and R/Python programs</summary>
 
 ### Silence
 
@@ -12814,6 +12475,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-porcelain"></a>Porcelain - full-size preview and R/Python programs</summary>
+
 ### Porcelain
 
 ![Installed porcelain theme - Python](man/figures/readme-14/theme-porcelain-python.png)
@@ -12920,6 +12586,11 @@ chart <- Display(
 ![Theme porcelain - r](man/figures/readme-14/theme-porcelain-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-linen"></a>Linen - full-size preview and R/Python programs</summary>
 
 ### Linen
 
@@ -13028,6 +12699,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-arctic"></a>Arctic - full-size preview and R/Python programs</summary>
+
 ### Arctic
 
 ![Installed arctic theme - Python](man/figures/readme-14/theme-arctic-python.png)
@@ -13134,6 +12810,241 @@ chart <- Display(
 ![Theme arctic - r](man/figures/readme-14/theme-arctic-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-contrast-light"></a>Contrast-Light - full-size preview and R/Python programs</summary>
+
+### Contrast-Light
+
+![Installed contrast-light theme - Python](man/figures/readme-14/theme-contrast-light-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'contrast-light',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme contrast-light - python](man/figures/readme-14/theme-contrast-light-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "contrast-light"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme contrast-light - r](man/figures/readme-14/theme-contrast-light-r.png)
+
+</details>
+
+</details>
+
+</details>
+
+<a id="theme-collection-dark"></a>
+<details>
+<summary>Dark and high contrast - Graphite, Slate, Velvet, Ember, Circuit, Contrast-Dark</summary>
+
+<details>
+<summary><a id="theme-graphite"></a>Graphite - full-size preview and R/Python programs</summary>
+
+### Graphite
+
+![Installed graphite theme - Python](man/figures/readme-14/theme-graphite-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'graphite',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme graphite - python](man/figures/readme-14/theme-graphite-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "graphite"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme graphite - r](man/figures/readme-14/theme-graphite-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-slate"></a>Slate - full-size preview and R/Python programs</summary>
 
 ### Slate
 
@@ -13242,6 +13153,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-velvet"></a>Velvet - full-size preview and R/Python programs</summary>
+
 ### Velvet
 
 ![Installed velvet theme - Python](man/figures/readme-14/theme-velvet-python.png)
@@ -13348,6 +13264,11 @@ chart <- Display(
 ![Theme velvet - r](man/figures/readme-14/theme-velvet-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-ember"></a>Ember - full-size preview and R/Python programs</summary>
 
 ### Ember
 
@@ -13456,6 +13377,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-circuit"></a>Circuit - full-size preview and R/Python programs</summary>
+
 ### Circuit
 
 ![Installed circuit theme - Python](man/figures/readme-14/theme-circuit-python.png)
@@ -13562,6 +13488,353 @@ chart <- Display(
 ![Theme circuit - r](man/figures/readme-14/theme-circuit-r.png)
 
 </details>
+
+</details>
+
+<details>
+<summary><a id="theme-contrast-dark"></a>Contrast-Dark - full-size preview and R/Python programs</summary>
+
+### Contrast-Dark
+
+![Installed contrast-dark theme - Python](man/figures/readme-14/theme-contrast-dark-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'contrast-dark',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme contrast-dark - python](man/figures/readme-14/theme-contrast-dark-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "contrast-dark"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme contrast-dark - r](man/figures/readme-14/theme-contrast-dark-r.png)
+
+</details>
+
+</details>
+
+</details>
+
+<a id="theme-collection-expressive"></a>
+<details>
+<summary>Expressive and graphic - Signal, Swiss, Bauhaus, Orchid</summary>
+
+<details>
+<summary><a id="theme-signal"></a>Signal - full-size preview and R/Python programs</summary>
+
+### Signal
+
+![Installed signal theme - Python](man/figures/readme-14/theme-signal-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'signal',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme signal - python](man/figures/readme-14/theme-signal-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "signal"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme signal - r](man/figures/readme-14/theme-signal-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-swiss"></a>Swiss - full-size preview and R/Python programs</summary>
+
+### Swiss
+
+![Installed swiss theme - Python](man/figures/readme-14/theme-swiss-python.png)
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+
+print(sales)
+
+theme = pe.Theme(
+    'swiss',
+)
+
+print(theme.inspect())
+
+main = pe.Areas(
+    sales,
+    x='month',
+    y=['amount', 'plan'],
+    theme=theme,
+    height=460,
+)
+
+bars = pe.Bars(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    height=460,
+)
+
+points = pe.Points(
+    sales,
+    x='amount',
+    y='plan',
+    theme=theme,
+    height=460,
+)
+
+chart = pe.Display(
+    {'main': main, 'bars': bars, 'points': points},
+    layout=['main main', 'bars points'],
+    breakpoints={700: ['main', 'bars', 'points']},
+    row_height=460,
+)
+```
+
+![Theme swiss - python](man/figures/readme-14/theme-swiss-python.png)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+library(data.table)
+sales <- data.table(
+  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
+  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
+  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+)
+print(sales)
+theme <- Theme(
+  "swiss"
+)
+print(theme)
+main <- Areas(
+  sales,
+  x="month",
+  y=c("amount","plan"),
+  theme=theme,
+  height=460
+)
+bars <- Bars(
+  sales,
+  x="month",
+  y="amount",
+  theme=theme,
+  height=460
+)
+points <- Points(
+  sales,
+  x="amount",
+  y="plan",
+  theme=theme,
+  height=460
+)
+chart <- Display(
+  list(main=main,bars=bars,points=points),
+  layout=c("main main","bars points"),
+  breakpoints=list("700"=c("main","bars","points")),
+  row_height=460
+)
+```
+
+![Theme swiss - r](man/figures/readme-14/theme-swiss-r.png)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="theme-bauhaus"></a>Bauhaus - full-size preview and R/Python programs</summary>
 
 ### Bauhaus
 
@@ -13670,6 +13943,11 @@ chart <- Display(
 
 </details>
 
+</details>
+
+<details>
+<summary><a id="theme-orchid"></a>Orchid - full-size preview and R/Python programs</summary>
+
 ### Orchid
 
 ![Installed orchid theme - Python](man/figures/readme-14/theme-orchid-python.png)
@@ -13777,9 +14055,16 @@ chart <- Display(
 
 </details>
 
+</details>
+
+</details>
+
 ### Theme inheritance and targeted overrides
 
 Derive a value with `Theme("research", extends=Theme("studio"), ...)`, save it, reopen it, and reuse that value. Custom themes do not create global registrations. Exact named targets change one series while preserving supplied observations.
+
+<details>
+<summary>Python / Polars - inherit, override, save and reuse</summary>
 
 ```python
 import plotengine as pe
@@ -13850,6 +14135,11 @@ chart = pe.Display(
 
 ![Inheritance and targeted override - python](man/figures/readme-14/theme-inheritance-python.png)
 
+</details>
+
+<details>
+<summary>R / data.table - inherit, override, save and reuse</summary>
+
 ```r
 library(PlotEngine)
 library(data.table)
@@ -13907,6 +14197,8 @@ chart <- Display(
 
 ![Inheritance and targeted override - r](man/figures/readme-14/theme-inheritance-r.png)
 
+</details>
+
 ## Save, reopen, and live updates
 
 <a id="lifecycle"></a>
@@ -13915,6 +14207,9 @@ chart <- Display(
 `Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture.
 
 For a running Python view, `Live(chart)` opens the existing local session; `Update(live, view=..., ...)` edits a targeted panel and `Snapshot(live)` reads the last observed native-painted state. R uses `Output`, `Render` and `Live` within Shiny. Those session operations need a connected browser; a noninteractive script cannot manufacture a paint acknowledgment.
+
+<details>
+<summary>Python - live session, targeted update and observed snapshot</summary>
 
 ```python
 import plotengine as pe
@@ -13932,9 +14227,14 @@ with pe.Live(chart) as live:
     observed = pe.Snapshot(live)
 ```
 
+</details>
+
 The interactive snippet is intentionally not auto-started during documentation regeneration. Its installed lifecycle is covered by the source-specific live acceptance record; the static programs are independently executed.
 
 The corresponding R session uses the existing Shiny host. This block builds an app; start it explicitly to exercise browser updates.
+
+<details>
+<summary>R - build a Shiny app with a live title update</summary>
 
 ```r
 library(PlotEngine)
@@ -13964,9 +14264,14 @@ app <- shinyApp(ui, server)
 ```
 
 
+</details>
+
 ## Language differences
 
-<a id="language-differences"></a>
+
+<details>
+<summary>R/Python host differences and supported boundaries</summary>
+
 
 Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:
 
@@ -13977,45 +14282,46 @@ Both hosts provide the 33 family constructors, typed native components, immutabl
 - Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
 - Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.
 
+</details>
+
 ## Public API index
 
-<a id="public-api-index"></a>
 
 | Family / operation | Purpose |
 | --- | --- |
-| `Areas` | Supplied Areas observations and typed native configuration |
-| `Bar3D` | Supplied Bar3D observations and typed native configuration |
-| `Bars` | Supplied Bars observations and typed native configuration |
-| `Boxes` | Supplied Boxes observations and typed native configuration |
-| `Calendar` | Supplied Calendar observations and typed native configuration |
-| `Candles` | Supplied Candles observations and typed native configuration |
-| `Chord` | Supplied Chord observations and typed native configuration |
-| `Diagnostics` | Supplied Diagnostics observations and typed native configuration |
-| `Distribution` | Supplied Distribution observations and typed native configuration |
-| `Forest` | Supplied Forest observations and typed native configuration |
-| `Funnel` | Supplied Funnel observations and typed native configuration |
-| `Gauge` | Supplied Gauge observations and typed native configuration |
-| `Heatmap` | Supplied Heatmap observations and typed native configuration |
-| `Histogram` | Supplied Histogram observations and typed native configuration |
-| `Lines` | Supplied Lines observations and typed native configuration |
-| `Network` | Supplied Network observations and typed native configuration |
-| `Parallel` | Supplied Parallel observations and typed native configuration |
-| `Path3D` | Supplied Path3D observations and typed native configuration |
-| `Pie` | Supplied Pie observations and typed native configuration |
-| `Points` | Supplied Points observations and typed native configuration |
-| `Points3D` | Supplied Points3D observations and typed native configuration |
-| `Radar` | Supplied Radar observations and typed native configuration |
-| `Sankey` | Supplied Sankey observations and typed native configuration |
-| `Scene` | Supplied Scene observations and typed native configuration |
-| `Sunburst` | Supplied Sunburst observations and typed native configuration |
-| `Surface3D` | Supplied Surface3D observations and typed native configuration |
-| `SurfaceViews` | Supplied SurfaceViews observations and typed native configuration |
-| `Ternary` | Supplied Ternary observations and typed native configuration |
-| `Transitions` | Supplied Transitions observations and typed native configuration |
-| `Tree` | Supplied Tree observations and typed native configuration |
-| `Treemap` | Supplied Treemap observations and typed native configuration |
-| `Vectors` | Supplied Vectors observations and typed native configuration |
-| `Vectors3D` | Supplied Vectors3D observations and typed native configuration |
+| [`Areas`](#areas) | Supplied Areas observations and typed native configuration |
+| [`Bar3D`](#bar3d) | Supplied Bar3D observations and typed native configuration |
+| [`Bars`](#bars) | Supplied Bars observations and typed native configuration |
+| [`Boxes`](#boxes) | Supplied Boxes observations and typed native configuration |
+| [`Calendar`](#calendar) | Supplied Calendar observations and typed native configuration |
+| [`Candles`](#candles) | Supplied Candles observations and typed native configuration |
+| [`Chord`](#chord) | Supplied Chord observations and typed native configuration |
+| [`Diagnostics`](#diagnostics) | Supplied Diagnostics observations and typed native configuration |
+| [`Distribution`](#distribution) | Supplied Distribution observations and typed native configuration |
+| [`Forest`](#forest) | Supplied Forest observations and typed native configuration |
+| [`Funnel`](#funnel) | Supplied Funnel observations and typed native configuration |
+| [`Gauge`](#gauge) | Supplied Gauge observations and typed native configuration |
+| [`Heatmap`](#heatmap) | Supplied Heatmap observations and typed native configuration |
+| [`Histogram`](#histogram) | Supplied Histogram observations and typed native configuration |
+| [`Lines`](#lines) | Supplied Lines observations and typed native configuration |
+| [`Network`](#network) | Supplied Network observations and typed native configuration |
+| [`Parallel`](#parallel) | Supplied Parallel observations and typed native configuration |
+| [`Path3D`](#surface) | Supplied Path3D observations and typed native configuration |
+| [`Pie`](#pie) | Supplied Pie observations and typed native configuration |
+| [`Points`](#points) | Supplied Points observations and typed native configuration |
+| [`Points3D`](#surface) | Supplied Points3D observations and typed native configuration |
+| [`Radar`](#radar) | Supplied Radar observations and typed native configuration |
+| [`Sankey`](#network) | Supplied Sankey observations and typed native configuration |
+| [`Scene`](#scene) | Supplied Scene observations and typed native configuration |
+| [`Sunburst`](#hierarchy) | Supplied Sunburst observations and typed native configuration |
+| [`Surface3D`](#surface) | Supplied Surface3D observations and typed native configuration |
+| [`SurfaceViews`](#surface) | Supplied SurfaceViews observations and typed native configuration |
+| [`Ternary`](#ternary) | Supplied Ternary observations and typed native configuration |
+| [`Transitions`](#transitions) | Supplied Transitions observations and typed native configuration |
+| [`Tree`](#tree) | Supplied Tree observations and typed native configuration |
+| [`Treemap`](#hierarchy) | Supplied Treemap observations and typed native configuration |
+| [`Vectors`](#vectors) | Supplied Vectors observations and typed native configuration |
+| [`Vectors3D`](#surface) | Supplied Vectors3D observations and typed native configuration |
 | `LineLayer / BarLayer / AreaLayer / ScatterLayer` | Independent supplied layers and secondary-axis routing |
 | `Update` | Incremental targeted configuration, replacement, data and layout edits |
 | `Display` | Boards, tabs, sections, spans and responsive composition |
@@ -14032,7 +14338,6 @@ All nested configuration constructors are documented in the [native-name index](
 
 ## Limitations
 
-<a id="limitations"></a>
 
 - PlotEngine draws supplied values. It does not calculate a forecast, density, confidence interval, optimized allocation or scientific estimator. Illustrative examples are not producer qualifications.
 - The old column-driven `color_by` / `size_by` Points shortcut is not exposed by the replacement API. The changed example explicitly uses grouped color and fixed marker size. No hidden approximation is claimed.

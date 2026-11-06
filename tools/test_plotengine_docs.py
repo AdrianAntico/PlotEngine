@@ -1,5 +1,5 @@
 import unittest
-from check_plotengine_docs import text_integrity,anchors,check_documents,current_readme_api
+from check_plotengine_docs import text_integrity,anchors,check_documents,current_readme_api,check_readme_disclosures
 class Integrity(unittest.TestCase):
  def test_refuses_known_corruption(self):
   for text in ['\u00c3\u0192\u00e2\u20ac\u0161\u00c3\u201a\u00c2\u00b7','\ufffd']:
@@ -16,5 +16,14 @@ class Integrity(unittest.TestCase):
     with self.assertRaises(ValueError):current_readme_api(text)
  def test_accepts_replacement_api(self):
   current_readme_api('R supports Update(chart, session=session). Use Update(chart, data=revised), Theme("nocturne"), and NativeChart.\n```r\nPoints3D(data, theme="editorial")\n```')
+ def test_disclosure_refusals(self):
+  for text in ['<details></details>', '<details><summary></summary></details>',
+               '<details><summary>A</summary><summary>B</summary></details>',
+               '<details open><summary>A</summary></details>',
+               '<details><summary>A</summary>',
+               '<a id="a"></a><a id="a"></a>',
+               '## A\n<a id="a"></a>',
+               '<details><summary>A</summary>'*4+'</details>'*4]:
+   with self.assertRaises(ValueError):check_readme_disclosures(text)
  def test_current_documents(self):check_documents()
 if __name__=='__main__':unittest.main()

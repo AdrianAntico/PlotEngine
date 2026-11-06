@@ -1,8 +1,8 @@
 """Protect comprehensive original-to-current README teaching and correspondence."""
 from pathlib import Path
-import ast,json,re,unittest
+import ast,json,re,unittest,collections,hashlib
 from build_readme_m6 import render
-from check_plotengine_docs import current_readme_api
+from check_plotengine_docs import current_readme_api,check_readme_disclosures
 ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readme'
 class RestorationTests(unittest.TestCase):
  def test_original_coverage(self):
@@ -34,6 +34,29 @@ class RestorationTests(unittest.TestCase):
     current_readme_api(example['title']+' '+example.get('note',''))
   # Historical api labels stay in the original-source inventory, never teaching prose.
   self.assertTrue(any('vi_update' in e.get('api',[]) for f in content['families'] for e in f['examples']))
+ def test_presentation_preserves_every_code_block_and_image(self):
+  baseline=json.loads((ROOT/'tools/readme-presentation-baseline.json').read_text(encoding='utf-8'));text=render()
+  def digest(values):return hashlib.sha256(json.dumps(sorted(collections.Counter(values).items()),ensure_ascii=False).encode()).hexdigest()
+  codes=[x.strip() for x in re.findall(r'^```[^\n]*\n.*?^```\s*$',text,re.M|re.S)]
+  images=re.findall(r'!\[([^]\n]*)\]\(([^)\n]+)\)',text)
+  self.assertEqual(len(codes),baseline['fenced_blocks']);self.assertEqual(digest(codes),baseline['code_multiset_sha256'])
+  self.assertEqual(len(images),baseline['image_references']);self.assertEqual(digest(images),baseline['image_multiset_sha256'])
+ def test_progressive_disclosure_and_visible_indexes(self):
+  from build_readme_m6 import THEME_GROUPS,family_anchor
+  text=render();stats=check_readme_disclosures(text);self.assertEqual(stats['maximum_depth'],3)
+  self.assertGreater(stats['disclosures'],400)
+  themes=json.loads((ROOT/'inst/designs/theme-catalog.json').read_text(encoding='utf-8'))
+  names=[n for _,_,ns in THEME_GROUPS for n in ns];self.assertEqual(set(names),set(themes));self.assertEqual(len(names),32)
+  for name in names:self.assertIn('['+name+'](#theme-'+name+')',text)
+  content=json.loads((EX/'CONTENT.json').read_text(encoding='utf-8'))
+  for family in content['families']:
+   self.assertTrue(family['blurb'] in text,family['family'])
+   for example in family['examples']:
+    if example.get('note'):self.assertTrue(example['note'] in text,example['id'])
+    self.assertIn('id="example-'+example['id']+'"',text)
+  charts=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))['public_api']['charts']
+  for name in charts:
+   if not name.endswith('Layer'):self.assertIn('['+name+'](#'+family_anchor(name)+')',text)
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:

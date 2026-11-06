@@ -23,53 +23,107 @@ def all_families():
 def image(id,language):return 'man/figures/readme-14/'+id+'-'+language+'.png'
 def block(code,language):return '```'+language+'\n'+code.strip()+'\n```\n'
 def example(e):
- s=['<details>','<summary>'+e['title']+'</summary>','']
+ s=['<details>','<summary><a id="example-'+e['id']+'"></a>'+e['title']+'</summary>','']
  if e.get('note'):s +=[e['note'],'']
  for language,label,ext in [('python','Python / Polars','py'),('r','R / data.table','R')]:
   s +=['<details>','<summary>'+label+'</summary>','',block(e[language],language)]
   if e['shot']:s+=['!['+e['title']+' - '+label+']('+image(e['id'],language)+')','']
   s+=['[Complete executable '+label+'](inst/examples/plotengine/readme/'+e['id']+'.'+ext+')','','</details>','']
  return '\n'.join(s+['</details>',''])
+THEME_GROUPS = [
+ ('signature', 'Signature collection', ['studio','nocturne','editorial','aurora','copper','ink']),
+ ('scientific', 'Scientific and field notebooks', ['laboratory','fieldnotes','blueprint','observatory','clinical','atlas']),
+ ('publication', 'Publication and print', ['journal','gazette','folio','letterpress','vellum']),
+ ('light', 'Quiet and light', ['silence','porcelain','linen','arctic','contrast-light']),
+ ('dark', 'Dark and high contrast', ['graphite','slate','velvet','ember','circuit','contrast-dark']),
+ ('expressive', 'Expressive and graphic', ['signal','swiss','bauhaus','orchid']),
+]
+
+def host_example(code,language,label,tail=()):
+ return ['<details>','<summary>'+label+'</summary>','',block(code,language),*tail,'','</details>','']
+
+def family_anchor(name):
+ return {'lifecycle':'lifecycle-examples','Treemap':'hierarchy','Sunburst':'hierarchy','Sankey':'network',
+         'Surface3D':'surface','Points3D':'surface','Path3D':'surface',
+         'Vectors3D':'surface','SurfaceViews':'surface'}.get(name,name.lower())
+
 def render():
  families=all_families();model=json.loads((EX/'CONTENT.json').read_text(encoding='utf-8'));by={f['family']:f for f in families};a=[];add=a.extend
  add(['# PlotEngine','','PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.','','A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.','','The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.','','This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/'+REFERENCE+'/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.','',''+NAV,'','Regenerate with `python tools/build_readme_m6.py`. [Build and verification instructions](docs/BUILD-VISUAL-ATLAS.md).','','## Chart gallery','','<a id="chart-gallery"></a>','','Each full-sized picture introduces a family. Follow its link to minimal, labeled, grouped, themed and advanced examples in this README. These are actual installed outputs, not decorative concepts.',''])
- for f in families:
-  if f.get('gallery')is False or not f.get('hero'):continue
-  e=next(e for e in f['examples']if e['id']==f['hero'])
-  if not e['shot']:continue
-  add(['### '+f['title'],'','!['+f['title']+']('+image(e['id'],'python')+')','',f['blurb'],'','[Learn '+f['title']+'](#'+f['family']+')',''])
- start=by['lines']['examples'][0]
- add([NAV,'','## Start here','','<a id="start-here"></a>','','A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings. Omit `theme` to use Nocturne.','',block(start['python'],'python'),'![Start here - Python]('+image(start['id'],'python')+')','',block(start['r'],'r'),'![Start here - R]('+image(start['id'],'r')+')','','## Three levels of control','','<a id="three-levels"></a>','','1. **Construct** a supplied-data chart with `Lines`, `Bars`, `Forest`, or another family. `group` and `display` arrange supplied series or independent panels; they do not aggregate.','2. **Customize and continue** with typed parameters such as `title=title(...)`, `lineStyle=lineStyle(...)`, and `axis=axis(axis="y", ...)`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.','3. **Compose native configuration** with nested constructors or `NativeChart`. Native arrays remain arrays; incompatible fields and unsupported values refuse rather than being silently dropped. Python reserved words alone receive `_`, for example `global_`.','','The field and its typed constructor use the same native name. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.',''])
- for e in by['levels']['examples']:add([example(e)])
+ chart_names=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))['public_api']['charts']
+ add(['Find a family below, or expand one category for visual previews. Every preview links to its full-size image. Family links land on a labeled disclosure; individual examples and themes also have direct anchors. Browser Find can reveal text inside disclosures.','','| Visual category | Chart families and workflows |','| --- | --- |'])
  for slug,title,description,members in model['categories']:
-  add(['## '+title,'','<a id="'+slug+'"></a>','',description.replace('Display, tabs, and sections','Display boards, tabs, and sections'),'', ' / '.join('['+by[n]['title']+'](#'+n+')'for n in members),''])
+  links=['['+n+'](#'+family_anchor(n)+')' for n in chart_names if not n.endswith('Layer') and family_anchor(n) in members]
+  links += ['['+by[n]['title']+'](#'+family_anchor(n)+')' for n in members if n in ['composition','lifecycle','world','evolution']]
+  add(['| ['+title+'](#gallery-'+slug+') | '+' / '.join(links)+' |'])
+ add([''])
+ for slug,title,description,members in model['categories']:
+  add(['<a id="gallery-'+slug+'"></a>','<details>','<summary>'+title+' - visual previews</summary>','',description,'','| Preview | Preview |','| --- | --- |'])
+  cells=[]
   for name in members:
    f=by[name]
-   if name!=slug:add(['<a id="'+name+'"></a>',''])
-   add(['### '+f['title'],'',f['blurb'],''])
+   if f.get('gallery')is False or not f.get('hero'):continue
+   e=next(e for e in f['examples']if e['id']==f['hero'])
+   if not e['shot']:continue
+   src=image(e['id'],'python')
+   cells.append('**['+f['title']+'](#'+f['family']+')**<br>[!['+f['title']+']('+src+')]('+src+')<br>'+f['blurb'])
+  for i in range(0,len(cells),2):add(['| '+' | '.join((cells[i:i+2]+['[Explore '+title+'](#'+slug+')'])[:2])+' |'])
+  add(['','</details>',''])
+ start=by['lines']['examples'][0]
+ add([NAV,'','## Start here','','<a id="start-here"></a>','','A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings. Omit `theme` to use Nocturne.','','![Start here - Python]('+image(start['id'],'python')+')','',*host_example(start['python'],'python','Start here - Python / Polars'),*host_example(start['r'],'r','Start here - R / data.table',['![Start here - R]('+image(start['id'],'r')+')']),'## Three levels of control','','<a id="three-levels"></a>','','1. **Construct** a supplied-data chart with `Lines`, `Bars`, `Forest`, or another family. `group` and `display` arrange supplied series or independent panels; they do not aggregate.','2. **Customize and continue** with typed parameters such as `title=title(...)`, `lineStyle=lineStyle(...)`, and `axis=axis(axis="y", ...)`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.','3. **Compose native configuration** with nested constructors or `NativeChart`. Native arrays remain arrays; incompatible fields and unsupported values refuse rather than being silently dropped. Python reserved words alone receive `_`, for example `global_`.','','The field and its typed constructor use the same native name. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.',''])
+ add([by['levels']['blurb'],''])
+ for e in by['levels']['examples']:add([example(e)])
+ for slug,title,description,members in model['categories']:
+  add(['## '+title,'','<a id="'+slug+'"></a>','',description.replace('Display, tabs, and sections','Display boards, tabs, and sections'),'', ' / '.join('['+by[n]['title']+'](#'+family_anchor(n)+')'for n in members),''])
+  for name in members:
+   f=by[name]
+   if name!=slug:add(['<a id="'+family_anchor(name)+'"></a>',''])
+   add(['### '+f['title'],'',f['blurb'],'','<details>','<summary>Explore '+f['title']+' - '+str(len(f['examples']))+' examples, from minimal to advanced</summary>',''])
    if name=='evolution':add(['The retired `Evolution` constructor is represented by a single-view `World`. Supplied state, cadence and scenario roles remain explicit. No calendar or interpolation meaning is inferred.',''])
    for e in f['examples']:add([example(e)])
+   add(['</details>',''])
   add([NAV,''])
  add(['## Parameter discovery','','<a id="parameter-discovery"></a>','','Use ordinary IDE completion and explicit installed signatures: `inspect.signature(pe.Lines)`, `inspect.signature(pe.title)`, R `formals(Lines)` and `formals(title)`. Constructor help describes native applicability. The retired natural-language catalog and permissive unknown-field probe are not exported by PlotEngine. Their original demonstration is explicitly replaced with signature/export inspection.','','[Typed parameter/native-path inventory](docs/NATIVE-NAME-CONFIGURATION.md) / [Full API guide](API.md). The naming inventory is a source/signature check, not proof of every native option combination.','','### Configure one series or dozens',''])
  for row in json.loads((ROOT/'inst/examples/plotengine/vectorized/MANIFEST.json').read_text(encoding='utf-8')):
   add(['<details>','<summary>'+row.get('title',row.get('slug',row['Python']))+'</summary>',''])
-  for lang,key in [('python','Python'),('r','R')]:add([block((EX/('vector-'+row[key])).read_text(encoding='utf-8'),lang)])
+  for lang,key in [('python','Python'),('r','R')]:add(host_example((EX/('vector-'+row[key])).read_text(encoding='utf-8'),lang,key+' - complete vectorized configuration'))
   add(['</details>',''])
  add(['## Themes','','<a id="themes"></a>','','All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.',''])
  themes=json.loads((ROOT/'inst/designs/theme-catalog.json').read_text(encoding='utf-8'))
- for theme in themes:
-  add(['### '+theme.title(),'', '![Installed '+theme+' theme - Python]('+image('theme-'+theme,'python')+')',''])
-  for language,ext in [('python','py'),('r','R')]:
-   code=(EX/('theme-'+theme+'.'+ext)).read_text(encoding='utf-8');add(['<details>','<summary>'+('Python / Polars'if language=='python'else'R / data.table')+'</summary>','',block(code,language),'![Theme '+theme+' - '+language+']('+image('theme-'+theme,language)+')','','</details>',''])
+ add(['| Visual collection | Themes |','| --- | --- |'])
+ for slug,label,names in THEME_GROUPS:
+  add(['| ['+label+'](#theme-collection-'+slug+') | '+' / '.join('['+name+'](#theme-'+name+')' for name in names)+' |'])
+ add([''])
+ for slug,label,names in THEME_GROUPS:
+  add(['<a id="theme-collection-'+slug+'"></a>','<details>','<summary>'+label+' - '+', '.join(n.title() for n in names)+'</summary>',''])
+  for theme in names:
+   add(['<details>','<summary><a id="theme-'+theme+'"></a>'+theme.title()+' - full-size preview and R/Python programs</summary>','','### '+theme.title(),'', '![Installed '+theme+' theme - Python]('+image('theme-'+theme,'python')+')',''])
+   for language,ext in [('python','py'),('r','R')]:
+    code=(EX/('theme-'+theme+'.'+ext)).read_text(encoding='utf-8')
+    add(host_example(code,language,'Python / Polars' if language=='python' else 'R / data.table',['![Theme '+theme+' - '+language+']('+image('theme-'+theme,language)+')']))
+   add(['</details>',''])
+  add(['</details>',''])
  add(['### Theme inheritance and targeted overrides','','Derive a value with `Theme("research", extends=Theme("studio"), ...)`, save it, reopen it, and reuse that value. Custom themes do not create global registrations. Exact named targets change one series while preserving supplied observations.',''])
- for lang,ext in [('python','py'),('r','R')]:add([block((EX/('theme-inheritance.'+ext)).read_text(encoding='utf-8'),lang),'![Inheritance and targeted override - '+lang+']('+image('theme-inheritance',lang)+')',''])
- add(['## Save, reopen, and live updates','','<a id="lifecycle"></a>','<a id="save-reopen"></a>','','`Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture.','','For a running Python view, `Live(chart)` opens the existing local session; `Update(live, view=..., ...)` edits a targeted panel and `Snapshot(live)` reads the last observed native-painted state. R uses `Output`, `Render` and `Live` within Shiny. Those session operations need a connected browser; a noninteractive script cannot manufacture a paint acknowledgment.','','```python\nimport plotengine as pe\nimport polars as pl\n\ndata = pl.DataFrame({"id": ["a", "b"], "value": [1.0, 2.0]})\nprint(data)\nchart = pe.Bars(data, x="id", y="value", keys="id")\n# Interactive session: keep this context open while the browser is connected.\nwith pe.Live(chart) as live:\n    print(live.url)\n    live.wait_ready()\n    receipt = pe.Update(live, title=pe.title(text="Live supplied bars"))\n    live.wait_painted(receipt)\n    observed = pe.Snapshot(live)\n```','','The interactive snippet is intentionally not auto-started during documentation regeneration. Its installed lifecycle is covered by the source-specific live acceptance record; the static programs are independently executed.','','The corresponding R session uses the existing Shiny host. This block builds an app; start it explicitly to exercise browser updates.','',block(R_LIVE,'r'),'','## Language differences','','<a id="language-differences"></a>','','Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:','','- R native constructors can shadow base functions. These examples qualify ambiguous calls with `PlotEngine::` and use `base::`/`data.table::` for host utilities.','- Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.','- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts.','- Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.','- Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.','- Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.','','## Public API index','','<a id="public-api-index"></a>','','| Family / operation | Purpose |','| --- | --- |'])
+ for lang,ext in [('python','py'),('r','R')]:add(host_example((EX/('theme-inheritance.'+ext)).read_text(encoding='utf-8'),lang,('Python / Polars' if lang=='python' else 'R / data.table')+' - inherit, override, save and reuse',['![Inheritance and targeted override - '+lang+']('+image('theme-inheritance',lang)+')']))
+ add(['## Save, reopen, and live updates','','<a id="lifecycle"></a>','<a id="save-reopen"></a>','','`Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture.','','For a running Python view, `Live(chart)` opens the existing local session; `Update(live, view=..., ...)` edits a targeted panel and `Snapshot(live)` reads the last observed native-painted state. R uses `Output`, `Render` and `Live` within Shiny. Those session operations need a connected browser; a noninteractive script cannot manufacture a paint acknowledgment.','','<details>','<summary>Python - live session, targeted update and observed snapshot</summary>','','```python\nimport plotengine as pe\nimport polars as pl\n\ndata = pl.DataFrame({"id": ["a", "b"], "value": [1.0, 2.0]})\nprint(data)\nchart = pe.Bars(data, x="id", y="value", keys="id")\n# Interactive session: keep this context open while the browser is connected.\nwith pe.Live(chart) as live:\n    print(live.url)\n    live.wait_ready()\n    receipt = pe.Update(live, title=pe.title(text="Live supplied bars"))\n    live.wait_painted(receipt)\n    observed = pe.Snapshot(live)\n```','','</details>','','The interactive snippet is intentionally not auto-started during documentation regeneration. Its installed lifecycle is covered by the source-specific live acceptance record; the static programs are independently executed.','','The corresponding R session uses the existing Shiny host. This block builds an app; start it explicitly to exercise browser updates.','',*host_example(R_LIVE,'r','R - build a Shiny app with a live title update'),'## Language differences','','<a id="language-differences"></a>','','Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:','','- R native constructors can shadow base functions. These examples qualify ambiguous calls with `PlotEngine::` and use `base::`/`data.table::` for host utilities.','- Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.','- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts.','- Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.','- Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.','- Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.','','## Public API index','','<a id="public-api-index"></a>','','| Family / operation | Purpose |','| --- | --- |'])
  chart_names=json.loads((ROOT/'inst/schema/echarts-option-6.1.0.json').read_text(encoding='utf-8'))['public_api']['charts']
  for name in chart_names:
-  if not name.endswith('Layer'):add(['| `'+name+'` | Supplied '+name+' observations and typed native configuration |'])
+  if not name.endswith('Layer'):add(['| [`'+name+'`](#'+family_anchor(name)+') | Supplied '+name+' observations and typed native configuration |'])
  for name,meaning in [('LineLayer / BarLayer / AreaLayer / ScatterLayer','Independent supplied layers and secondary-axis routing'),('Update','Incremental targeted configuration, replacement, data and layout edits'),('Display','Boards, tabs, sections, spans and responsive composition'),('World','Supplied-state playback and explanation'),('Theme','Built-in or inherited reusable theme values'),('Save / Open / Export','Editable archive and browser output'),('PlotOption','Caller-isolated native option inspection'),('Live / State / Snapshot','Mounted sessions and observed native state'),('Play / Pause / Step / Rewind / Seek','Existing supplied playback controls'),('DataOnlyOption','Explicit safe supplied-data representation'),('NativeChart','Typed native expert construction')]:add(['| `'+name+'` | '+meaning+' |'])
  add(['','All nested configuration constructors are documented in the [native-name index](docs/NATIVE-NAME-CONFIGURATION.md). Exact installed signatures and IDE completion remain authoritative.','','## Limitations','','<a id="limitations"></a>','','- PlotEngine draws supplied values. It does not calculate a forecast, density, confidence interval, optimized allocation or scientific estimator. Illustrative examples are not producer qualifications.','- The old column-driven `color_by` / `size_by` Points shortcut is not exposed by the replacement API. The changed example explicitly uses grouped color and fixed marker size. No hidden approximation is claimed.','- Native responsive camera-distance rules may reapply zoom at a breakpoint. Camera pose is not archived; 3D supplied-key linking is not currently implemented. Multi-grid native layouts remain caller-owned.','- Native array clearing and field retirement must follow the typed public contract. A native finish is not proof of every compositor frame; queued updates may coalesce paints.','- The original 200-update witness reached final native completion in 7.8913s on the 13.0 Windows host. This is a source-specific sample, not a general frame-rate guarantee.','- Documentation execution does not replace independent product qualification. Runtime and scientific contracts are unchanged by this migration. [Engineering evidence and remaining bounds](validation/final-closure-13/README.md).','',''+NAV,''])
- return '\n'.join(a).rstrip()+'\n'
+ text='\n'.join(a).rstrip()+'\n'
+ for heading,next_heading,label in [
+  ('Parameter discovery','Themes','Inspect signatures and configure one series or dozens'),
+  ('Language differences','Public API index','R/Python host differences and supported boundaries'),
+ ]:
+  start=text.index('## '+heading+'\n');end=text.index('## '+next_heading+'\n',start)
+  section=text[start:end];lines=section.splitlines();anchor=next(i for i,v in enumerate(lines) if v.startswith('<a id='))
+  lines.insert(anchor+1,'\n<details>\n<summary>'+label+'</summary>\n')
+  text=text[:start]+'\n'.join(lines)+'\n</details>\n\n'+text[end:]
+ # Avoid duplicating an automatic GitHub heading anchor with an explicit alias.
+ automatic={re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in re.findall(r'^#{1,6} (.+)$',text,re.M)}
+ text=re.sub(r'^<a id="([^"]+)"></a>\n',lambda m:'' if m[1] in automatic else m[0],text,flags=re.M)
+ return text
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');p.add_argument('--documents-only',action='store_true',help='Deterministic emission from verified example/image manifest');args=p.parse_args()

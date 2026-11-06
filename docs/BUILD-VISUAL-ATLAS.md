@@ -37,8 +37,25 @@ Regeneration from the unchanged verified manifest is deterministic and needs no 
 
 ## Rendered review
 
-Use a local GitHub-compatible Markdown renderer supporting tables, details, fenced code and ordinary images. Review original and migrated pages with the same CSS at desktop and phone widths. Inspect opening gallery, Start here, foundational examples, long scientific sections, themes and lifecycle. Full-size images remain responsive; code may scroll inside its own block. There are no thumbnail tables or empty gallery cells.
+Use a local GitHub-compatible Markdown renderer supporting tables, details, fenced code and ordinary images. Review original and migrated pages with the same CSS at desktop and phone widths. Inspect opening gallery, Start here, foundational examples, long scientific sections, themes and lifecycle. Full-size images remain responsive; code may scroll inside its own block. Category preview tables link directly to unchanged full-size images; there are no empty gallery cells.
 
 Authenticated GitHub DOM rendering is a separate check. Local preview success does not claim it. No private Markdown is sent to a remote rendering API as part of this workflow.
 
 The historical atlases and source-specific runtime qualification remain intact. This documentation workflow does not modify numerical engines, APIs, themes or the existing installed regressions.
+
+## README navigation and progressive disclosure
+
+The maintained generator groups gallery previews into seven visual categories and
+32 themes into six browsing collections. The family and theme indexes stay visible;
+examples, host programs, and technical workflows expand independently. The maximum
+nesting is three disclosures: family/example/language or collection/theme/language.
+Family links land on visible descriptions; theme and example anchors can reveal
+collapsed ancestors in supporting browsers. Browser Find provides another route.
+
+Presentation-only changes use `python tools/build_readme_m6.py`; do not rerun
+package execution or screenshot capture when the programs and assets are unchanged.
+The [presentation baseline](../tools/readme-presentation-baseline.json) binds all
+348 existing fenced blocks and 391 image references independently of ordering and
+surrounding disclosure markup. Restoration tests also retain the 266 mappings,
+344 programs, 326 unique images, 33 chart families and 32 themes. Run the generator
+check and both documentation test scripts above after changing presentation.
