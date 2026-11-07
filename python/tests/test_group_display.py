@@ -59,7 +59,7 @@ def test_grid_tabs_and_sections_are_independent_charts_in_appearance_order():
     assert grid.charts[1].data()["Revenue"].to_list() == [10, 20, 30, 40]
     assert grid.charts[2].data()["Revenue"].to_list() == [5, 6, 7, 8]
     assert grid.charts[1].data()["Date"].to_list() == [1, 2, 3, 4]
-    assert grid.charts[1].option["title"]["text"] == "East"
+    assert grid.titles[1] == "East" and grid.partitioned
     assert grid.charts[0] is not grid.charts[1]
     assert all(item["filterMode"] == "none" for chart in grid.charts for item in chart.option["dataZoom"])
     assert "auto-fit" in grid.to_html()
@@ -89,7 +89,8 @@ def test_advanced_layout_edits_native_options_and_nesting():
     )
     assert list(advanced.ids) == ["North", "East", "West"]
     assert advanced.inspect()["layout"]["breakpoints"]["700"] == ["North", "East", "West"]
-    assert advanced.charts[0].option["title"]["text"] == "Revenue \u2014 North"
+    assert advanced.charts[0].option["title"]["text"] == "Revenue"
+    assert advanced.partitioned and advanced.titles==["North","East","West"]
     assert advanced.charts[0].option["toolbox"]["show"] is False
     assert advanced.charts[2].option["toolbox"]["show"] is False
     assert advanced.charts[1].data()["Revenue"].to_list() == [10, 20, 30, 40]

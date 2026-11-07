@@ -60,6 +60,7 @@
  heights<-vapply(x$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
  css<-paste0(".vi-layout-frame{container-type:inline-size;width:100%;padding:12px;background:var(--vi-canvas,#f5f7fb);box-sizing:border-box;border-radius:16px;}",
  ".vi-layout-grid{display:grid;align-items:stretch;min-width:0;}",
+ ".vi-layout-cell.vi-partition{display:flex;flex-direction:column;}.vi-partition-header{flex:0 0 auto;margin:0;padding:12px 16px;border-bottom:1px solid var(--vi-border,#e5edf5);background:var(--vi-soft,#f3f6fa);color:var(--vi-ink,#18263b);font-family:var(--vi-font,system-ui,sans-serif);font-size:14px;font-weight:650;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;}.vi-partition-body{flex:1 1 auto;min-width:0;}",
  ".vi-layout-cell{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid var(--vi-border,#e5edf5);border-radius:14px;background:var(--vi-surface,#fff);}",
  ".vi-layout-viewport{position:relative;width:100%;min-width:0;}.vi-layout-viewport>.html-widget{position:absolute!important;inset:0;width:100%!important;height:100%!important;}",
  ".vi-layout-cell>.html-widget{position:absolute!important;inset:0;width:100%!important;height:100%!important;}",
@@ -73,6 +74,13 @@
   if(!is.null(ratio)){
    if(inherits(body,c("vi_board","vi_tabs","vi_sections"))) .vi_layout_error("apply aspect to a leaf chart")
    body<-htmltools::tags$div(class="vi-layout-viewport",style=paste0("aspect-ratio:",ratio,";"),body)
+  }
+  if(!is.null(x$partition_labels)) {
+   heading<-paste0(key,"-",opt$ids[i],"-group")
+   attrs$class<-paste(attrs$class,"vi-partition");attrs[["aria-label"]]<-NULL;attrs[["aria-labelledby"]]<-heading
+   attrs$style<-.vi_composition_style(list(p$widget))
+   body<-htmltools::tagList(htmltools::tags$h3(class="vi-partition-header",id=heading,dir="auto",x$partition_labels[[i]]),
+    htmltools::tags$div(class="vi-layout-viewport vi-partition-body",style=paste0("min-height:",if(is.null(ratio))heights[i] else 0,"px;"),body))
   }
   do.call(htmltools::tags$section,c(attrs,list(body)))
  })

@@ -1,17 +1,11 @@
-test_that('group display separator has explicit portable UTF-8 encoding', {
- collect<-function(x) {
-  if(is.character(x))return(x)
-  if(is.call(x)||is.pairlist(x)||is.expression(x))return(unlist(lapply(as.list(x),collect),use.names=FALSE))
-  character()
- }
- text<-collect(base::body(.vi_present_groups))
- separator<-text[grepl("\u2014",text,fixed=TRUE)]
- expect_identical(separator," \u2014 ")
- expect_identical(Encoding(separator),"UTF-8")
+test_that('group composition helper remains serializable without title rewriting', {
  restored<-unserialize(serialize(.vi_present_groups,NULL))
  expect_identical(base::body(restored),base::body(.vi_present_groups))
+ d<-data.table::data.table(x=1:2,y=1:2,g=c('\u6771\u4eac','Lab Y'))
+ c<-Lines(d,'x','y',group='g',title='Keep',DisplayParams=DisplayParams(type='grid'))
+ expect_identical(c$partition_labels,d$g)
+ expect_identical(PlotOption(c$panels[[1]]$chart)$title$text,'Keep')
 })
-
 
 test_that('graphic native Pick properties have explicit typed R formals', {
  for(fn in list(ChildrenParams,ElementsParams,GraphicParams)) {

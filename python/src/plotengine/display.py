@@ -96,7 +96,15 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
                 if ratio is not None:body='<div class="vi-layout-viewport" style="aspect-ratio:'+str(ratio)+'">'+body+'</div>'
                 if c.kind=='sections':children.append('<details open><summary>'+escape(title)+'</summary>'+body+'</details>')
                 elif c.kind=='tabs':children.append((panel,title,body))
-                else:children.append('<section data-vi-panel="'+c.ids[i]+'" aria-label="'+escape(title,quote=True)+'">'+body+'</section>')
+                else:
+                    if c.partitioned:
+                        from ._layout import height_hint
+                        heading=panel+'-group';minimum=0 if ratio is not None else (c.height if type(c.height) in (int,float) else height_hint(child))
+                        header='<h3 class="vi-partition-header" id="'+heading+'" dir="auto">'+escape(title)+'</h3>'
+                        body=header+'<div class="vi-layout-viewport vi-partition-body" style="min-height:'+str(minimum)+'px">'+body+'</div>'
+                        attrs=' class="vi-partition" aria-labelledby="'+heading+'" style="'+escape(_page_style(child),quote=True)+'"'
+                    else:attrs=' aria-label="'+escape(title,quote=True)+'"'
+                    children.append('<section data-vi-panel="'+c.ids[i]+'"'+attrs+'>'+body+'</section>')
             if c.kind=='tabs':
                 tabid='vi-tabs-'+str(group)
                 buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,_) in enumerate(children))
@@ -141,6 +149,7 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
 @media(max-width:650px){body{padding:10px}.vi-board{grid-template-columns:1fr;gap:12px}[role=tablist]{margin-bottom:12px}[role=tab]{padding:8px 12px}.vi-board>section{border-radius:12px}}
 @media(pointer:coarse){button,summary{min-height:44px;min-width:44px}}@media(prefers-reduced-motion:reduce){.vi-frame-controls button{transition:none}}
 """
+    css+='\n.vi-partition{display:flex;flex-direction:column}.vi-partition-header{flex:0 0 auto;margin:0;padding:12px 16px;border-bottom:1px solid var(--vi-border);background:var(--vi-soft);color:var(--vi-ink);font:650 14px/1.45 var(--vi-font);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.vi-partition-body{flex:1 1 auto;min-width:0}'
     css+='\n.vi-layout>section{position:relative}.vi-layout-viewport{position:relative;width:100%;min-width:0}.vi-layout-viewport>.plotengine{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.plotengine{position:absolute;inset:0;width:100%!important;height:100%!important}.vi-layout>section>.vi-layout-frame{height:auto;min-height:100%}'
     # Player controls are inserted before the chart. Absolute fill would cover them.
     css+='\n.vi-layout>section:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0}'

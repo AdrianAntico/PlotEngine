@@ -80,20 +80,13 @@ def compose_groups(build: Callable, data: Any, group: str | None, display: Any, 
     parts = table.partition_by(group, maintain_order=True)
     if not parts:
         raise VIError('VI_DISPLAY: group has no observed levels')
-    levels = [str(part[group][0]) for part in parts]
+    levels = [str(part[group].cast(pl.String)[0]) if isinstance(table.schema[group], (pl.Datetime,)) or table.schema[group]==pl.Date else str(part[group][0]) for part in parts]
     extra = spec['extra']
     ids = list(extra['ids']) if extra.get('ids') is not None else _ids(levels)
-    supplied = settings.get('title')
-    if bare_title is not None and supplied == bare_title:
-        supplied = None
     drop = {'group', 'display', 'data', 'dt'}
     charts = []
     for part, level in zip(parts, levels):
         kw = {k: v for k, v in settings.items() if k not in drop}
-        if isinstance(supplied, str) and supplied and supplied != level:
-            kw['title'] = f'{supplied} — {level}'
-        else:
-            kw['title'] = level
         charts.append(build(part, **kw))
     from .experience import Display, Sections, Tabs
     height = extra.get('height', settings.get('height', 460))
@@ -106,4 +99,4 @@ def compose_groups(build: Callable, data: Any, group: str | None, display: Any, 
     placement = {k: extra[k] for k in ('layout', 'widths', 'breakpoints', 'gap', 'min_column', 'row_height', 'aspects') if k in extra}
     # Display defaults to two columns. Omit that default so an unspecified grid flows.
     placement['columns'] = extra.get('columns')
-    return Display(*charts, titles=levels, ids=ids, height=height if extra.get('height') is not None else 'auto', **placement)
+    return Display(*charts, _partitioned=True, titles=levels, ids=ids, height=height if extra.get('height') is not None else 'auto', **placement)

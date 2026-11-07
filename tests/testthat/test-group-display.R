@@ -45,7 +45,7 @@ test_that("grid, tabs, and sections are independent charts in supplied order", {
   expect_identical(panel_revenue(grid, 1), c(1, 2, 3, 4))
   expect_identical(panel_revenue(grid, 2), c(10, 20, 30, 40))
   expect_identical(panel_revenue(grid, 3), c(5, 6, 7, 8))
-  expect_identical(panel_title(grid, 2), "East")
+  expect_identical(grid$partition_labels, c("North", "East", "West"))
   expect_identical(grid$panels[[2]]$chart$prepared$data$Date, 1:4)
   expect_false(identical(grid$panels[[1]]$widget$elementId, grid$panels[[2]]$widget$elementId))
   zooms <- lapply(grid$panels, function(p) vi_plot_option(p$chart)$dataZoom)
@@ -73,7 +73,7 @@ test_that("advanced layout, one-panel edits, native options, and nesting stay on
       breakpoints = list("700" = c("North", "East", "West")), widths = c(2, 1), aspects = list(East = 1.5)))
   expect_identical(vi_layout_inspect(advanced)$layout$ids, c("North", "East", "West"))
   expect_identical(advanced$layout_options$breakpoints[["700"]], c("North", "East", "West"))
-  expect_identical(panel_title(advanced, 1), "Revenue — North")
+  expect_identical(panel_title(advanced, 1), "Revenue")
   expect_false(vi_plot_option(advanced$panels[[1]]$chart)$toolbox$show)
   expect_false(vi_plot_option(advanced$panels[[3]]$chart)$toolbox$show)
   expect_identical(panel_revenue(advanced, 2), c(10, 20, 30, 40))
@@ -125,7 +125,7 @@ test_that("group order follows the single-chart series order, including factors 
   fac$Region <- factor(fac$Region, levels = c("West", "North", "East"))
   single <- .pe_family_engines$Lines(fac, "Date", "Revenue", group = "Region", display = "single")
   grid <- .pe_family_engines$Lines(fac, "Date", "Revenue", group = "Region", display = "grid")
-  expect_identical(series_names(single), vapply(seq_along(grid$panels), function(i) panel_title(grid, i), ""))
+  expect_identical(series_names(single), grid$partition_labels)
   expect_identical(series_names(single)[[1]], "West")
   expect_identical(panel_revenue(grid, 1), c(5, 6, 7, 8))
   mixed <- data.frame(
@@ -142,7 +142,7 @@ test_that("group order follows the single-chart series order, including factors 
   spaced <- data.frame(Date = c(1, 1), Revenue = c(4, 9), Region = c("North East", "West"), stringsAsFactors = FALSE)
   named <- .pe_family_engines$Lines(spaced, "Date", "Revenue", group = "Region", display = "grid")
   expect_identical(vi_layout_inspect(named)$layout$ids, c("North_East", "West"))
-  expect_identical(panel_title(named, 1), "North East")
+  expect_identical(named$partition_labels[[1]], "North East")
 })
 
 test_that("the other Cartesian families and the legacy facet partition use the same display choice", {

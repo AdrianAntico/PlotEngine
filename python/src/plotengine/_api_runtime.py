@@ -393,11 +393,6 @@ def _construct(family,values):
     from .group_display import compose_groups
     def build_group(subset,**settings):
         child=dict(values,data=subset,group=None,display=None)
-        if 'title' in settings:
-            prior=values.get('title');fields=dict(prior._values) if isinstance(prior,Configuration) else {}
-            label=settings.pop('title');base=fields.get('text')
-            fields['text']=str(base)+' \u2014 '+str(label) if isinstance(base,str) and base else label
-            authored=Configuration();authored._initialize('title',fields);child['title']=authored
         child.update(settings)
         return _construct(family,child)
     composed=compose_groups(build_group,data,values.get('group'),values.get('display'),{},series=True,family=family)
@@ -519,11 +514,11 @@ def _update(chart,values):
             values=dict(values,_applicable_types=values.get('_applicable_types') or types(chart))
             charts=[_update(child,dict(values,view=None)) for child in chart.charts]
             if all(a is b for a,b in zip(charts,chart.charts)):return chart
-            return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
+            return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,partitioned=chart.partitioned,**chart._placement_args)
         at,tail=chart._view_child(selector)
         child_values=dict(values,view=tail if tail else None)
         charts=list(chart.charts);charts[at]=_update(charts[at],child_values)
-        return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,**chart._placement_args)
+        return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,partitioned=chart.partitioned,**chart._placement_args)
     if not isinstance(chart,Chart):raise TypeError('Update requires an existing chart or mounted live handle')
     if placement:raise ValueError('Layout placement requires an existing composition')
     if values.get('view') is not None:raise ValueError('view targets a mounted composition; use an explicit chart leaf here')

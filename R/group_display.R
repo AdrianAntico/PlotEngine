@@ -100,6 +100,10 @@
   nums <- vapply(raw, function(v) as.numeric(if (length(v) > 1L) v[[1L]] else v)[[1L]], numeric(1))
   keys <- .vi_distinct_numeric_text(nums)
  }
+ if(inherits(col,"POSIXct")&&anyDuplicated(keys)) {
+  keys<-vapply(raw,function(v)paste0(format(v[[1L]],"%Y-%m-%dT%H:%M:%OS6%z")," [",sprintf("%.17g",as.numeric(v[[1L]]))," seconds since Unix epoch]"),"")
+ }
+ keys <- unname(keys)
  ids <- if (!is.null(spec$extra$ids)) spec$extra$ids else .vi_group_ids(keys)
  call_names <- names(match.call(definition = fn, call = sys.call(-1L)))
  skip <- unique(c("", "display", "group", "dt", "data", "title", "x", "y",
@@ -107,11 +111,10 @@
  role_alias <- c(ZVar="z", XEnd="xend", YEnd="yend")
  skip <- unique(c(skip, unname(role_alias[intersect(names(role_alias), roles)])))
  forward <- setdiff(call_names, skip)
- base <- if ("title" %in% call_names) parent$title else NULL
  charts <- lapply(seq_along(parts), function(i) {
   level <- keys[[i]]
-  title <- if (is.character(base) && length(base) == 1L && !is.na(base) && nzchar(base) && !identical(base, level)) paste0(base, " \u2014 ", level) else level
-  args <- list(title = title)
+  args <- list()
+  if ("title" %in% call_names) args$title <- parent$title
   args[[primary]] <- parts[[i]]$data
   for (role in roles) if (role %in% formals_names) args[[role]] <- parent[[role]]
   for (n in forward) args[[n]] <- parent[[n]]
@@ -134,5 +137,7 @@
  placement <- list(ids = ids, height = if (is.null(extra$height)) "auto" else extra$height)
  for (n in c("columns", "layout", "widths", "breakpoints", "gap", "min_column", "row_height", "aspects"))
   if (!is.null(extra[[n]])) placement[[n]] <- extra[[n]]
- do.call(.pe_display_engine, c(unname(charts), placement))
+ board <- do.call(.pe_display_engine, c(unname(charts), placement))
+ board$partition_labels <- keys
+ board
 }

@@ -140,10 +140,11 @@ def test_series_params_omitted_target_applies_all_without_guessing_identity():
         pe.Update(chart,SeriesParams=pe.SeriesParams(LineStyleParams=pe.LineStyleParams(width=pe.perTarget([2,4]))))
 
 
-def test_group_display_caption_separator_is_unicode_not_a_lossy_placeholder():
+def test_group_display_labels_do_not_rewrite_authored_titles():
     supplied=pl.DataFrame({'x':[1.,2.],'y':[3.,4.],'g':['A','B']})
     board=pe.Lines(data=supplied,x='x',y='y',group='g',DisplayParams=pe.DisplayParams(type='grid'),title='Supplied')
-    assert [pe.PlotOption(c)['title']['text'] for c in board.charts]==['Supplied \u2014 A','Supplied \u2014 B']
+    assert [pe.PlotOption(c)['title']['text'] for c in board.charts]==['Supplied','Supplied']
+    assert board.partitioned and board.titles==['A','B']
 
 
 def test_supplied_label_columns_have_a_native_template_route(tmp_path):
