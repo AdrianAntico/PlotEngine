@@ -76,3 +76,18 @@ records and row-diagram strings are data values, not new anonymous configuration
 interfaces. This change does not rename those or redesign their meaning.
 
 [API reference](../API.md) ? [README](../README.md)
+
+## Automatic group identification
+
+Partitioned grids display each actual group value in a theme-aware header strip
+outside the native chart. The header labels its panel semantically and wraps long
+or Unicode text. Tabs use the existing tab labels; sections use existing section
+headings. No extra headers appear on standalone Display or single-chart grouping.
+
+Authored TitleParams.text and TitleParams.subtext are passed unchanged to each
+child chart. Group names are never appended to either. Existing family-owned
+scientific/source captions retain the same behavior as an independent chart.
+Panel order and supplied observations are unchanged. Labels persist with the
+existing composition through targeted updates, layout changes, Save/Open and HTML
+export. Missing keys retain their existing explicit admission refusals;
+literal strings such as "NA" remain real group labels, never missing sentinels.

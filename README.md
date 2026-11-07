@@ -1348,7 +1348,7 @@ chart <- Lines(
 <details>
 <summary><a id="example-lines-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -2844,7 +2844,7 @@ chart <- Bars(
 <details>
 <summary><a id="example-bars-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -3890,7 +3890,7 @@ chart <- Areas(
 <details>
 <summary><a id="example-areas-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -4996,7 +4996,7 @@ chart <- Points(
 <details>
 <summary><a id="example-points-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
 
 <details>
 <summary>Python / Polars</summary>

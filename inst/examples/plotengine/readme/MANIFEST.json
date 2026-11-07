@@ -500,7 +500,8 @@
     ]
   },
   "capture_builds": [
-    "44598524267ff215c3e4168a7ca8799ede2f4f09"
+    "44598524267ff215c3e4168a7ca8799ede2f4f09",
+    "fb4c691d4fec9209e6b30549b737e35a911f1ceb"
   ],
   "qualification_scope": "Each program pins its actual installed build; changed code paths are replayed, unchanged exports retain their original receipts. Runtime qualification is separate.",
   "independent_programs": 344,
@@ -836,16 +837,16 @@
       "source_sha256": "a7995842637b7505e6df1200c030f9765e1e7d58bf457333fcc8957c90e060fc",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-minimal-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "3713ed310bbf2d0f76e45962c91d3bd115c0e487f6bc9c6a429dd5ab21fa8edc",
+      "artifact_sha256": "ac4d6d2736b1461663ee528a864272ae9332b0e9c7037a6bb915c1f1651fc472",
       "capture_size": [
         1280,
-        495
+        543
       ],
       "native_series_counts": [
         [
@@ -859,7 +860,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "596de5bb4ac5fa8b643242f2d817101b71cb0b7c722877baf5ddc65ea35cdfed",
         "installed_execution": true,
@@ -874,16 +875,16 @@
       "source_sha256": "fd4f7d84c6c11960e8c1ea6479f6c0d9410cc95d4ae160152e5cfc94585fc4ce",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-minimal-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "99774cc3f051c36f0b2dd6ccea878a5ac7de11d675ec725a9082c2879d513e78",
+      "artifact_sha256": "b33b69784bb763cc333064341082b2bd136bd50ab7524cd44a5209a368579c80",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -897,7 +898,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "5d18746b8bde6ece2c9771730485fbf0ef387513206b30645dbfc1f97a7726b8",
         "installed_execution": true,
@@ -912,16 +913,16 @@
       "source_sha256": "8835ade3e4b9d2f67c729c24d435a9d893af703c5a45705f7f6a7c5b1af46aab",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-common-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "9757975053f1e05dd8b6ba683b6ec952d87d10e94b7cc3ba33007c99f5c6b156",
+      "artifact_sha256": "45e8add660b484dbbf198c7fe92282a72a8e24ad4e3ab06f3c9786cfee1b206c",
       "capture_size": [
         1280,
-        495
+        543
       ],
       "native_series_counts": [
         [
@@ -935,7 +936,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "962116129fc982feb4b7e90ad5d60fe74438002fff24d98152140ad67a77183d",
         "installed_execution": true,
@@ -950,16 +951,16 @@
       "source_sha256": "40130ce3a32be01bee96394573b17fdf3c813365b10473bb62c4fe18ab71e7c7",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-common-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "decc617f798da7b4842ca514346514d01a8b57050be8329c8190fe76bcf5b156",
+      "artifact_sha256": "ddf47ebddaca73a4cccd8808609d29f3d7d858bcd1da00e36b4cfa3bd1a625bc",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -973,7 +974,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "25a4b346832f7c0bde3d1428fca7d97b3485942a6b84490091eb26030d88b23d",
         "installed_execution": true,
@@ -988,16 +989,16 @@
       "source_sha256": "e27c33ce6f11e34da6db93f05ccda61812ad63254ab36abbb310b7748bfffdc8",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-advanced-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "bb81c0c546a90a485d71fb4cdb8825c1049830d1c95ded9cadb22a8ecd8e5868",
+      "artifact_sha256": "2496ec7979c5458de29ae3d0a893e30ef8724fe5c8130e8e267b0b72405cc181",
       "capture_size": [
         1280,
-        1439
+        1581
       ],
       "native_series_counts": [
         [
@@ -1011,7 +1012,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "ad68c481f1c67b315a30fb0a29dc4b743a3b9363ba07b61bf248a07386aef009",
         "installed_execution": true,
@@ -1026,16 +1027,16 @@
       "source_sha256": "67e0d48aad8d9c0bc22f3e0d4ad2494aa2dd63429770560435e152f6dfdeeb30",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-facet-advanced-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "a5e4cd10d4e8afddf77d4a739ca4ff78a977b51936f554b63798c7fcb5f8f423",
+      "artifact_sha256": "7ce8a3fae41110dbee98115345fc7fef96982e9d2920fd0a300fc822b6e49506",
       "capture_size": [
         1280,
-        1445
+        1581
       ],
       "native_series_counts": [
         [
@@ -1049,7 +1050,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "aee9ce47fbe094eaa1ddffbe1b2e0132b1aba6546f722019d72246166f384c99",
         "installed_execution": true,
@@ -1064,13 +1065,13 @@
       "source_sha256": "23bb018eb5d5940357053bf850ddecad09af4e151a9ed196ea5797432b8775a4",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-tabs-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "688e025466449902d95cc8645acd7d83f7525fcea63ec620c9a1fc3c3fbbbb26",
+      "artifact_sha256": "75362f0109e4f5b8869be5a33c3fd4f929332fca405542bf94ccea139465b7a9",
       "capture_size": [
         1280,
         569
@@ -1081,7 +1082,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "39c1214436b2c5a405a9b8172246eadd7f8dcc5e3b77eb38cf84e716254a2aa6",
         "installed_execution": true,
@@ -1096,13 +1097,13 @@
       "source_sha256": "cbbd6c6e32a64af3635af656ea891143efbfbf58e740a9213d639a17526ee27e",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-tabs-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "1f3bbe5a320e3605889ff7508716c64dcf9e40ae3fff422147a10930c3f9eaf4",
+      "artifact_sha256": "d8750f9c47b5ba9d66063f088b494d3630956a187aca690dfd8fadd45ff5c3a3",
       "capture_size": [
         1280,
         537
@@ -1113,7 +1114,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "fe7f753202d22996bfdc6138b1a50f3d3e3fb038be2559c9b13c15a88a1ac1d8",
         "installed_execution": true,
@@ -1128,13 +1129,13 @@
       "source_sha256": "1fd8c8de2fe772b293680b43a01cde0bdbd7d9b7cb26bcdea30b1cfd3cb76559",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-sections-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "170052b3fe6793dc3f53800619d992f16eea3d6a179b3e052df3264a32724f9b",
+      "artifact_sha256": "cb229325845f6ad21a0abd4091627267e1c93773cb6026c1074771f8123562f9",
       "capture_size": [
         1280,
         1594
@@ -1151,7 +1152,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "0148a41faf724be490f84209e0468887fa6e61e5fd2b94bb74b71001c20317d8",
         "installed_execution": true,
@@ -1166,13 +1167,13 @@
       "source_sha256": "fe13131db8948a34db1e451e5b124c420e64f5ff8ceae6e302e3439df228ee12",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-sections-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "dae10e040f5f928d0462ac02542079c2b0408f8609d0942647dba9cfded4d7a0",
+      "artifact_sha256": "97a4e128358a1cecb5e8ead61ea9905e31b37534c01f53eb07ed9b126d8519b6",
       "capture_size": [
         1280,
         1670
@@ -1189,7 +1190,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "c5f8c38158207b052f0216b5c9532da35dea70c4a7b4404a655ebc2f8065e7ba",
         "installed_execution": true,
@@ -1204,16 +1205,16 @@
       "source_sha256": "a823a8a437d79cc151fdee6bf51231dd0673581a13354d7294d21a69f6cd46c9",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-layout-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "cd5f99cd68bad53e408b146cc3a6034f65580cc8ad1524a2e1a8a828826223ff",
+      "artifact_sha256": "1d9dc02e615a7512e8fc5b5787ae74a3d41191441365ed6092f2119d3ac87fbb",
       "capture_size": [
         1280,
-        973
+        1068
       ],
       "native_series_counts": [
         [
@@ -1227,7 +1228,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "0e25b77ed8b645d2fb724fde8fe0a14ae0a53440e9953fc3acbbf51551d33150",
         "installed_execution": true,
@@ -1242,16 +1243,16 @@
       "source_sha256": "7ad8afea663176d83a07d321dc48752cdefa2d414443d3afca014976fb2504d0",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/lines-display-layout-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "bddc1a44a8c0b41a1e88ad1a624910501d60e6bf80592ad2d5c9a9d07bf1ce1e",
+      "artifact_sha256": "6239a711af4e8d27829251aa89d431f61aa71d65f1b117e1cf634aac166432e0",
       "capture_size": [
         1280,
-        977
+        1068
       ],
       "native_series_counts": [
         [
@@ -1265,7 +1266,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "2b9ffc419e0a5d64993fba8f0ab292c4f8b2fa0c4b61046d52547140b7f8106e",
         "installed_execution": true,
@@ -1656,16 +1657,16 @@
       "source_sha256": "234168b75cf264ee1b27ad30d61d7f377e30d805984ef5765b86a366b050a07b",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-minimal-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "5a58bccf1b02c727ed1d48c185a0a145182786ceb03048d630f94f97c3bbb182",
+      "artifact_sha256": "b69e3aa55322518d9f1d6745cc8d3ebbe3f4348ec6207a90c6885585872efc39",
       "capture_size": [
         1280,
-        495
+        543
       ],
       "native_series_counts": [
         [
@@ -1679,7 +1680,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "bcb080877393ee4f9f6be2130a491a2b470e501b388e79d193468a475de0bca5",
         "installed_execution": true,
@@ -1694,16 +1695,16 @@
       "source_sha256": "6a6b6ca5a1e2073aafd70647fc8ba83de4daf37cd587bfade93c48fcfa9ea7c6",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-minimal-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "bbd6099b1608866563d362d30df823df55bf952bfa538807c1f4fa14eb1aa08a",
+      "artifact_sha256": "5a329b13d1b92554abbd911fa8c9ed668a8c48595c039347f549743e0d8023a4",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -1717,7 +1718,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "fbff9b743521c7edb928c667e47119803abd3de3d83d119894c8084342eb5195",
         "installed_execution": true,
@@ -1732,16 +1733,16 @@
       "source_sha256": "84bfc5ac0141a9e107612d0180ce65eca862d2f461dbcf68f5310a393f142b5f",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-common-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "56ffae621d9bfbd134184eb182b0fcd038460e337d874084aadbd3c087637410",
+      "artifact_sha256": "b28632f9f848eb9dc3ee633baf6ed49ab80d22289ce703b85099bcbeac3ee0f8",
       "capture_size": [
         1280,
-        973
+        1068
       ],
       "native_series_counts": [
         [
@@ -1755,7 +1756,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "383a487d1d3bad1b3bd3844289eebb290ee3770dece817715bc1d8fdae72cddd",
         "installed_execution": true,
@@ -1770,16 +1771,16 @@
       "source_sha256": "7cfc740bf5804ce604e0c3e6c55974763ba593759b50cb23a6cec7b5565977a0",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-common-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "6e26dfe710096501ed12fbaa95719548532611162fe14ae4020c03b37e40940a",
+      "artifact_sha256": "ae6977c9025743f0247a26d3a477df2cc036d62f5eaa18e4cca818428429ef4e",
       "capture_size": [
         1280,
-        977
+        1068
       ],
       "native_series_counts": [
         [
@@ -1793,7 +1794,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "8dbabaf2b500bb0b51bbdf99f5294f779dcc676a5ee0445715e0e0dc1bb0d5dc",
         "installed_execution": true,
@@ -1808,16 +1809,16 @@
       "source_sha256": "e5ca51a4a9c3b9274a3cd4747783b7a8b3f1170fd073f5bb293f17a4f7a43d0f",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-advanced-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "8c2bbd4dfc378484bc63da40e99a3c8d29c0f74ec2c2a087e0ff4b0e17d149c8",
+      "artifact_sha256": "9e3c37431e20624992e2bbe8b51a3b1518d62c7cc3089a21283b9d17c9a94a5c",
       "capture_size": [
         1280,
-        1439
+        1581
       ],
       "native_series_counts": [
         [
@@ -1831,7 +1832,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "aff9560aea7de3d443aeeb84a631152f5682261bf9d85fcd38bac50677215df9",
         "installed_execution": true,
@@ -1846,16 +1847,16 @@
       "source_sha256": "dd8a2a8ef0e453824f561300004c0884afa5b83dd60e9bd4770f6642c99c5830",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/bars-facet-advanced-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "1852a8d0d2a1a693b5527ea39cb25f3f032a19e5b736d0af7edb2f2dc2aa2b19",
+      "artifact_sha256": "6f8829bf0b2d2fb0d17464974e2ba4ca8fd3b9168ca6fd0ce4e098b8d6931fa7",
       "capture_size": [
         1280,
-        1445
+        1581
       ],
       "native_series_counts": [
         [
@@ -1869,7 +1870,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "3eb2306bdf48aa16f42ada621da4296ae42fa39ad491d8e1c8fe9c2974bb04b2",
         "installed_execution": true,
@@ -2206,16 +2207,16 @@
       "source_sha256": "be1f60b822f79963efc90117fb58f2d98bbe6ab9ee2ea49d1935b51b8775de69",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-minimal-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "cb4c025ab722701b9cc27d0ab4f2b3978e2a58a5c22ea82ad96a6484269cf141",
+      "artifact_sha256": "cef9d0ea4c046b7e64653819f185f2813970c8ea1963404e29db80349b9ae872",
       "capture_size": [
         1280,
-        495
+        543
       ],
       "native_series_counts": [
         [
@@ -2229,7 +2230,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "e5e47f4e9fa5c686516eb9f3bc1028386a0a8103dc1487491272c115ed3a1551",
         "installed_execution": true,
@@ -2244,16 +2245,16 @@
       "source_sha256": "93f0a2d2bef06a307e9120a9bc375e736aeb8719575753d03675d52346640d17",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-minimal-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "5e0a84c6db8c0209ef36a5a8c70b0c1e96ce622c8918d833e4d29d4bc746f7cc",
+      "artifact_sha256": "1616612af5562ad951c0af692b16a1581985ba14009dc19d5d56c244e314ed36",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -2267,7 +2268,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "92bf6c01566199804494e4d696773a45b9b9a4fb4b6ada7f35165cf045940648",
         "installed_execution": true,
@@ -2282,16 +2283,16 @@
       "source_sha256": "8d848d34f0363d406dddfcf9bda5c0df7ee9518ed1861599618d672fb6f33cc5",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-common-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "ea98b502fe0d0767dd545da0e80e961c9a982d4f02bb7000ea9b17341d6557d5",
+      "artifact_sha256": "4b7713005dac072488be84ef28100cc2686a9994c7cc3d644c7a7b4ab20be4d7",
       "capture_size": [
         1280,
-        973
+        1068
       ],
       "native_series_counts": [
         [
@@ -2305,7 +2306,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "8943ada39fe63f7ed3686e1f71f6ce781075a7aece08af94a62cc03829603b81",
         "installed_execution": true,
@@ -2320,16 +2321,16 @@
       "source_sha256": "6288712652285d6fe13676915433de23a2609599ca5a7f698d06843809558ae9",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-common-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "142ea4973e647e6b0bd9784ff3fee93f1e1f07ec219a975011dfe8fae7223d68",
+      "artifact_sha256": "68caf9bc86cf2bbd6e60bd9e53a6e1621f20341088bfa281c0ed913dcf9cbdfe",
       "capture_size": [
         1280,
-        977
+        1068
       ],
       "native_series_counts": [
         [
@@ -2343,7 +2344,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "51d11cc34db9a03202a901ae28ff34979893ada96fbfa7a12879d80ae9359cb6",
         "installed_execution": true,
@@ -2358,16 +2359,16 @@
       "source_sha256": "8c56e59f08a25d842927654ef9989f8ea75e5fbb500310b6fcfe9eb86d3ec156",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-advanced-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "bc929859a22d2ffbab8e18313fc306ad51b5b6916537bbd5533dc3d60cea7dc5",
+      "artifact_sha256": "ab1f00d2c12fbe3ac5157e0aa9543ce7d79f8a4e79071ef140271d53c024031c",
       "capture_size": [
         1280,
-        1439
+        1581
       ],
       "native_series_counts": [
         [
@@ -2381,7 +2382,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "e6f81859fdf4772905a3c8c9e52511c40f676edfde75bda54c19aec34ac5f3c5",
         "installed_execution": true,
@@ -2396,16 +2397,16 @@
       "source_sha256": "29cbd285edec590c2cf77722044c848590f122cf340ad9fb35d0e76f0e8a058c",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/areas-facet-advanced-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "e355a98ce8138f69f0090cd054fa29036c1dee2729f6080ae902c9de815b98e9",
+      "artifact_sha256": "320b64e55dc2a691036ab07471980ba481265f7b09d15125fdf0feb73092f3c7",
       "capture_size": [
         1280,
-        1445
+        1581
       ],
       "native_series_counts": [
         [
@@ -2419,7 +2420,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "7e71c0d743c469604d2a57263aa404afe4edc8adb3a8dcf89eccadfb39ae8b03",
         "installed_execution": true,
@@ -2762,16 +2763,16 @@
       "source_sha256": "624b20d05b7a4e0f09af2b2be76bd89e2c6b9b6d09f842a0d88135fb350c85fa",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-minimal-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "cbff5201c1243555dd47de771c1ffa649c4dba0bae6494a4a99c0f19274e67f7",
+      "artifact_sha256": "a84b64265caa7b4ae83aa2d1d12f0cf375b7fc5785621f2289cda29a818861ff",
       "capture_size": [
         1280,
-        495
+        543
       ],
       "native_series_counts": [
         [
@@ -2785,7 +2786,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "184e322257cabe8a9c15be1b19067c100115eb66401323d0aa2a77c610988fb5",
         "installed_execution": true,
@@ -2800,16 +2801,16 @@
       "source_sha256": "ac020578be69de783ca0ff64e0de09f10426a2e75d75045a239dda7977bea661",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-minimal-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "163e4901fbb34d98402ad297a9403019d49b3d7a795eaab2ee51b8fbde521a21",
+      "artifact_sha256": "17625f62dd9986ba6a1385d88780757106c36efbe0d3b3c1159e57ce67b62493",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -2823,7 +2824,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "1acd4003dea5710ddf05602b4486f86a991da0d92046fef9410ce0e4759fd3b6",
         "installed_execution": true,
@@ -2838,16 +2839,16 @@
       "source_sha256": "8c18951687ce24a89cdd34d447feaeef970c26084417f09888d47e0531330e34",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-common-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "57b3930500718506dd9d3333d7c61359e75d7c7983448b10f43b7ac22362a3ac",
+      "artifact_sha256": "818abc76a6ec876558b43b235254a3dd6a447f108059db4675e365662cfa3468",
       "capture_size": [
         1280,
-        973
+        1068
       ],
       "native_series_counts": [
         [
@@ -2861,7 +2862,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "6ab541857b96487775536b84d267a372ab03912434af0229916a20b41221052c",
         "installed_execution": true,
@@ -2876,16 +2877,16 @@
       "source_sha256": "84f07cd9880cab7b82e02c106dab6f7bb273212e9cba9ea9c67d41baaef2f604",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-common-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "f7b9ee678d978bd9f89cd23633ea16f5634afc78ce6d38414ef28ba7a46f9dc0",
+      "artifact_sha256": "9bd0e39fe0d39d1b9648df0819d6542bc8e5bcc2d14e52696eaa84bb9b0f9262",
       "capture_size": [
         1280,
-        977
+        1068
       ],
       "native_series_counts": [
         [
@@ -2899,7 +2900,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "3d071c3496c697abb41b9497d0f69a24b1e318f75aa085871c5a20f5959bddcd",
         "installed_execution": true,
@@ -2914,16 +2915,16 @@
       "source_sha256": "0aaaac7246a7babd7e0193393475354ad74a8a51577af1b6a964cfa37b0e4656",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-advanced-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "5a7e0b93218936bd34f630ecf048ce5cc20a16fa432ad69147157d337cd4cd7e",
+      "artifact_sha256": "110fcf744d41fa689812e039477c28b72e7fb4e97bddfb3d4c5e8c8f08375fb6",
       "capture_size": [
         1280,
-        1439
+        1581
       ],
       "native_series_counts": [
         [
@@ -2937,7 +2938,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "622fa6d13e3d3f243c48082b9681bd81fe28699e4c595ec9a8740553bb99372f",
         "installed_execution": true,
@@ -2952,16 +2953,16 @@
       "source_sha256": "eb8960bf2d36c0d206fa2173ad4871d4f32ae3934498a518eb0091155017e5db",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/points-facet-advanced-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "cde3146aa0c55be672625cf65ea4212a6fbaf1e41d7391146503b1ac1c91c856",
+      "artifact_sha256": "b56f5369f0d98742a7a8cd0afd58005646184e471712165f0dcaa8e857219d86",
       "capture_size": [
         1280,
-        1445
+        1581
       ],
       "native_series_counts": [
         [
@@ -2975,7 +2976,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "5fb5cc8838f7adf4aa631b5980c30d64286b53f871f7704c5e0aca713bdc9d48",
         "installed_execution": true,
@@ -3094,16 +3095,16 @@
       "source_sha256": "76ac38715ef9b4f52977aed91393c41dcd6c4721a16d1b9354e484b50aa35973",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/pie-advanced-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "20b9e7ceb20a6d315a578e9d54a5c8650030257960e14a1f7f4e6b55209788f0",
+      "artifact_sha256": "ceacefacb14408dd6f4c90edbd7d40e09148017adb0dc829ceaeda7968ca626f",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3114,7 +3115,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "295ec2eacec6056d1ad62e91e42c6a5712a02bb56258c7bda3cc32dfc390ce2c",
         "installed_execution": true,
@@ -3129,16 +3130,16 @@
       "source_sha256": "2665512f4d425e85b67f019c2f3feffe3f51f5dffa99a7415b95fe736423489f",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/pie-advanced-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "381b4ea54e0cbecfb1cecf31266423a1535e1f72b3a4a7969510c1ad9160db70",
+      "artifact_sha256": "ae66e8df3cb56cb3ca9d8fc1d7188cb1aa83a8b31fe6d717b8f0a3cc3366f8b1",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3149,7 +3150,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "0401b616af228e75c1b4ebce04e726e7b46a89c6710ea38226484eaccc299417",
         "installed_execution": true,
@@ -3592,16 +3593,16 @@
       "source_sha256": "9ebc3bc24a9655754dffadaec479328b344dbd21e27ff0b2e1e8a9e7f438d063",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/histogram-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "368acb5825c2378a42fd469c76ac0fa27f0f0513dc9716b5cee557bb5b79d476",
+      "artifact_sha256": "2b159ce0ec86685e22a10989be8c47323f69f261e66bc40425adf96836f7d691",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3612,7 +3613,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "5368a704f2d96019a1aa5692ddce77622de1b617a4ae8d5034441bd53c9a7617",
         "installed_execution": true,
@@ -3627,16 +3628,16 @@
       "source_sha256": "0e3d5e6097f672facd7d26637edb09d41b938db5a8e5058c5366c88d9ef330b4",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/histogram-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "854eef3fc609e1fc7c8a7a22c7b4a89df1f8b7c6737c53a8c8d683daf9aa0c20",
+      "artifact_sha256": "1e300f3203131c8d6889bba9628d58315040849a49091e6c4070b85e4c6fec98",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3647,7 +3648,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "f7f7ee107d07edc7d683a4a14157c185ac06b3fe7d1939aedb840a9f5f36bdaf",
         "installed_execution": true,
@@ -3768,16 +3769,16 @@
       "source_sha256": "95a3ca3fc0aace76e1710baebd4d2b61ff1d0c38e918f8e2218cfcce1f26cddc",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/boxes-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "868d5da18d4fc468cea51926266b38147cd4dc381174cffd870778ff8b85e6c3",
+      "artifact_sha256": "744a1301ec19f9998696be8d8ac01339cb8aee603badae03bfcdc48ccbc74bb6",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3788,7 +3789,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "ceb57696020633b114a15b8a96a7a4719f2db74e92f90ffa1d552094bcb84e6d",
         "installed_execution": true,
@@ -3803,16 +3804,16 @@
       "source_sha256": "387fc1eeacb0550ed7d41c050d4c957b2c12933c0545d52fdbcaf8489d028302",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/boxes-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "2733209f8aeb48f83101100ebf7ab8aa42e30cdec14561a05186f9a12bb6114b",
+      "artifact_sha256": "b83cfd911b21ab62398495a51e79f66ebaefd03baeb4febf5389fa0efa6457ef",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3823,7 +3824,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "38f51bfc984fc06c30a5c27b70c3d85c416dede1a63d9b3b7a7dd360cdcb6bc8",
         "installed_execution": true,
@@ -3944,16 +3945,16 @@
       "source_sha256": "2b20a14dd9eda69d651c97bf6bba8e8a60fc658fc993fb1d443697fbef051106",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/distribution-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "87bcac0038262732eb9cfedd1cbf758cefe7450c0ba26d09ca2ca8a7c4d23b12",
+      "artifact_sha256": "fd6865caaa1edd50e658e2c55b4db540f59d34cb2a8a84a9ad0074e72c3fc6d8",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3964,7 +3965,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "6bca64b9d3554b6bd27f13b35d4aa74d9c72ecb0655110cffea17043d86091be",
         "installed_execution": true,
@@ -3979,16 +3980,16 @@
       "source_sha256": "09a6d36032a44c5163addb30dbb1d2013aa3bcf3668b302439077767b3da6301",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/distribution-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "63bebb999ab971baff699f6147bed4ef961638f08622e92b9632a0b3d472cfa8",
+      "artifact_sha256": "233426720c8faa6684a0a745b8b819ed405c8b93e473ab55e49fcfdad9ebaa13",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -3999,7 +4000,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "281f164aaf3be091ac2c89f9d75bb540dc9f2876cb6ccedb65da99780cc8d3fd",
         "installed_execution": true,
@@ -4118,16 +4119,16 @@
       "source_sha256": "d2c493c76f8c99adf6d7dd9a06ee3bf4187e5e0f2e31f197261a6fc168114715",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/heatmap-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "238a86c20afe3817f42bef2777f917e3fa0705ed01b8d9179bacfd988ec13664",
+      "artifact_sha256": "ce58c52d81cbcea8642bbb4be3222918241ac2ea4cfeaec11a52db497bace16d",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4138,7 +4139,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "070e301db98e382e727efce30d5f574c46675ac2dddd0e357f574ce3717d5582",
         "installed_execution": true,
@@ -4153,16 +4154,16 @@
       "source_sha256": "497a48e113f64f8411c830c1dc2989830d1be6f01879dca727b9ccb9bf3fa754",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/heatmap-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "5822f1d3823d056338d5fc5d4045b851477c4c6cbb01a10efa86836ef073cec5",
+      "artifact_sha256": "1425ef2d5b49fda70c1e5b12e3ae7517d5f35f6151aa51dfb5d0e5ad453d196e",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4173,7 +4174,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "ab7b56593a83d85bf43792656d6d1ef892600ed273894e99e36640befed477b9",
         "installed_execution": true,
@@ -4292,16 +4293,16 @@
       "source_sha256": "c0925772a4fa6120aba60930c01ecee78d83e0ba52334fa1f7f76c8f98718885",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/candles-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "dc812af46103547c0ed2c30de0a69190db800cfba2ffdbcf0d346a0f0be66939",
+      "artifact_sha256": "74bc7739609b9d57182cc9fe8379b5014ee7c562fab0495e9f3d142c4bcfe880",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4312,7 +4313,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "b40156f03fb60f43626f5a43ba0a40d13a4947827699b7ddcfedc33df9a8771b",
         "installed_execution": true,
@@ -4327,16 +4328,16 @@
       "source_sha256": "2f649d7263a5dcf6fb122680827e0733fb7d553f7797668b7c8ead12c2fe2ed9",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/candles-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "42860d64da78264ed967bd88896ca7b0e6b9eda103fa64d5a9006cdd7c759fc8",
+      "artifact_sha256": "1b2fa75fe74f8e2ff8ab4a072ab939dfda0e0c4be072351e42120ba6b5d05918",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4347,7 +4348,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "404a0c0cb1736ed4a5a6aa1320b7809f190899f57a6d89970a723a337b115d6b",
         "installed_execution": true,
@@ -4469,16 +4470,16 @@
       "source_sha256": "251b144a6f8e55572d1c2e1dc366904c181157d8179006d21b0305bf764afb0d",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/forest-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "d20bbdfffd5235f08963d6fc3ff49db000cd761abddc8f3bb5b4d048c38499ff",
+      "artifact_sha256": "0834392cc7e781b5368e3f06a68e036bbc1af66d0b3555ebc49e5571f21a5af9",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4489,7 +4490,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "9ac7040bb8c2650c563c5e62f8bb7017f573c84966b5074aa1ea4f57939c5621",
         "installed_execution": true,
@@ -4504,16 +4505,16 @@
       "source_sha256": "62c43dfa9afbe069c15e0f37d8828004e1351e0183f874674b0e076e6987928f",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/forest-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "7338c1ca700361aa770e97569d9c212bb693d6196b7e6986c82c9d609c4cd52b",
+      "artifact_sha256": "bcac1b2ad3439f5213fc684918626720bdf0caacfb5dd39c7b5ec90e327e3c3b",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4526,7 +4527,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "8ab1210673fce31cef02bd092a94d4d20d52831d7a78fdb846a708c76f33ea3c",
         "installed_execution": true,
@@ -4857,16 +4858,16 @@
       "source_sha256": "23a47234c92aeb23d9cb88f74129327709f1fe60d6fa66bbb6b6e9d40f4579c1",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/parallel-facet-python.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "2eeb39acc0a0b111fe20798d9c06b5061ee5bf571ef3ae591a6280f6b1036ec8",
+      "artifact_sha256": "8af253b61d23c6b68bbe7741521c8dbee3b8e76f739c4bd4a4ccb5014ae9342a",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4877,7 +4878,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "efd5a44e036ac8ce69507261b1f8cb41f90c6cd6659a6174cd617c5602e86a93",
         "installed_execution": true,
@@ -4892,16 +4893,16 @@
       "source_sha256": "0439d382d41a67c1f52351f2014db425c868cd5e57e228e7896002aa09fcf78d",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
+        "tree": "2eb3858a0e6bfc183d99f3eb40b762d2d52c452c",
+        "wheel_sha256": "f7c7ed82017bb7447e8c948d486d95f48b2fc33c9e3ac0465d2bb0d8e7a775d6"
       },
       "artifact": "man/figures/readme-14/parallel-facet-r.png",
       "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "5685e069d8df6cd37606129ef0fe427e290c8caf17d6339f385e7c91ee4ae7ca",
+      "artifact_sha256": "f7120db362bb88eb24b1c7824978688aa0fed49820bcd881cb1eb4d8d908fe27",
       "capture_size": [
         1280,
-        497
+        543
       ],
       "native_series_counts": [
         [
@@ -4912,7 +4913,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified",
+      "capture_origin": "Actual installed partition-label capture; native engines and data bits preserved",
       "display_params_migration": {
         "prior_source_sha256": "89a58883fc1ad0aed293cd3b54b6ae1f5d8df43b3df351c4d765226e060fc3a4",
         "installed_execution": true,
