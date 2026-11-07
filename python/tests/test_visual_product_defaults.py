@@ -72,3 +72,27 @@ def test_supplied_scene_default_boxes_fit_coordinate_scale_without_moving_nodes(
     assert [r['value'][:2]for r in nodes]==[[0.,0.],[1.,0.],[2.,1.]]
     assert all(r['value'][2]<1 and r['value'][3]<1 for r in nodes)
     assert c._datasets['nodes'].equals(d)
+
+
+def test_invalid_line_width_guidance_includes_numeric_alternative():
+    with pytest.raises(ValueError,match='finite number'):
+        pe.LineStyleParams(width='thick')
+    assert pe.LineStyleParams(width=2.5).native()['width']==2.5
+
+
+def test_generated_family_header_yields_to_explicit_native_geometry():
+    d=pl.DataFrame({'stage':['A','B'],'value':[10.,5.]})
+    c=pe.Funnel(d,label='stage',value='value')
+    assert c._option['series'][0]['viHeaderAuto'] is True
+    own=pe.Update(c,SeriesParams=pe.SeriesParams(top=155))
+    assert own._option['series'][0]['viHeaderAuto'] is False
+    assert own._option['series'][0]['top']==155
+
+
+def test_hierarchy_label_paper_plate_respects_native_override():
+    d=pl.DataFrame({'id':['root','a','b'],'parent':[None,'root','root'],'value':[10.,6.,4.]})
+    c=pe.Sunburst(d,roots=['root'])
+    assert c._option['series'][0]['label']['backgroundColor']==c._option['backgroundColor']
+    own=pe.Update(c,LabelParams=pe.LabelParams(color='#123456',backgroundColor='#ffffff'))
+    assert own._option['series'][0]['label']['color']=='#123456'
+    assert own._option['series'][0]['label']['backgroundColor']=='#ffffff'

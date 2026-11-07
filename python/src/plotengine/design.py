@@ -972,7 +972,7 @@ def _partition_levels(kind, colors, paper, min_angle, roots):
             dict(colorSaturation=[0.35, 0.65], itemStyle=ring(1, 1)),
         ]
     # Upright names stay readable. Tangential rotation turned short labels into marks.
-    branch=lambda rotate, angle: dict(rotate=0, align='center', minAngle=angle, overflow='truncate', color='#ffffff', textBorderColor=paper, textBorderWidth=3)
+    branch=lambda rotate, angle: dict(rotate=0, align='center', minAngle=angle, overflow='truncate')
     inherit=lambda rotate, sat: dict(colorSaturation=sat, itemStyle=ring(1), label=branch(rotate, min_angle))
     if roots>1:
         return [
@@ -1056,11 +1056,13 @@ def paint_supplied_families(option: dict, colors, paper, ink, native=None) -> di
                 item=dict(item, levels=_partition_levels(kind, palette, paper, angle, roots))
                 changed=True
             label=dict(item.get('label') or {})
-            if 'textBorderColor' not in (authored.get('label') or {}):
-                label['textBorderColor']=paper
-                label.setdefault('textBorderWidth', 3)
-                item=dict(item, label=label)
-                changed=True
+            # Small hierarchical labels cross many fill colors. A native paper
+            # backplate keeps the theme's ink contrast predictable; explicit
+            # native label properties and levels remain authoritative.
+            for key,value in dict(color=ink,backgroundColor=paper,padding=[2,3],borderRadius=3,textBorderWidth=0).items():
+                if key not in (authored.get('label') or {}):label[key]=value
+            item=dict(item,label=label)
+            changed=True
             if kind=='treemap':
                 upper=dict(item.get('upperLabel') or {})
                 if 'color' not in (authored.get('upperLabel') or {}):

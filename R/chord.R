@@ -14,7 +14,7 @@ Chord <- function(nodes,relationships,id="id",label="label",source="source",targ
  nk<-.vi_entity_keys(n,id,"node")
  marks<-lapply(seq_along(ids),function(i)list(id=ids[[i]],name=n[[label]][[i]],viKey=nk[[i]]))
  links<-lapply(seq_len(nrow(e)),function(i)list(id=ek[[i]],viKey=ek[[i]],source=e[[source]][[i]],target=e[[target]][[i]],value=w[[i]],viLabel=if(is.null(role))paste(e[[source]][[i]],"->",e[[target]][[i]]) else as.character(e[[role]][[i]])))
- option<-list(tooltip=list(trigger="item",confine=TRUE,formatter=.vi_js("function(p){return VIGraphRelations.tooltip(p);} ")),series=list(list(id="vi:chord",type="chord",selectedMode="multiple",data=marks,links=links)))
+ option<-list(tooltip=list(trigger="item",confine=TRUE,formatter=.vi_js("function(p){return VIGraphRelations.tooltip(p);} ")),series=list(list(id="vi:chord",type="chord",viHeaderAuto=TRUE,selectedMode="multiple",data=marks,links=links)))
  metadata<-list(geometry=list(type="chord",angles="native display layout from supplied edge masses",node_totals="not asserted; node hover names only",input_order="retained"),supplied=list(nodes=data.table::copy(n),relationships=data.table::copy(e)))
  chart<-.vi_scientific_finish(option,list(),NULL,metadata)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))

@@ -14,6 +14,8 @@ from .charts import Bars, Lines, layer, _pick, _mapping_aliases
 def _chart(option, family, datasets, mapping=None, args=None, **settings):
     if 'group' in settings or 'display' in settings:
         raise VIError('VI_DISPLAY: ' + str(family) + ' does not partition by group. Build each chart, then compose them with Display.')
+    for series in option.get('series',[]):
+        if series.get('type') in ('funnel','treemap','sunburst','chord'):series['viHeaderAuto']=True
     registry=settings.pop('registry',None);d=settings.pop('design',None);native=settings.pop('native',None) or {}
     d,registry=_theme_design(settings.pop('theme',None),d,registry)
     if d is None:

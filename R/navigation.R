@@ -254,7 +254,7 @@
     is.finite(l$bottom)&&l$bottom>=0&&(is.null(l$top)||identical(l$top,"auto")),logical(1)))
   named_x<-any(vapply(.vi_config_components(option$xAxis),function(a)
     is.character(a$name)&&length(a$name)==1L&&nzchar(a$name)&&identical(a$nameLocation,"middle"),logical(1)))
-  floor_bottom<-if(bottom_legend&&named_x)120 else 96
+  floor_bottom<-if(bottom_legend&&named_x)80 else 96
   bump <- function(g) {
     if (!is.list(g) || is.null(names(g))) return(g)
     if (y_on && is.null(native_grid$right) && (is.null(g$right) || (is.numeric(g$right) && length(g$right) == 1L && g$right < 56))) g$right <- 56

@@ -34,7 +34,9 @@
   .vi_hl_named(options,"series_options")
   forbidden<-c(.vi_structural_series_fields(),"layout","min","max","sort")
   if(length(intersect(names(options),forbidden))) .vi_chart_stop("FAMILY_MAPPING","series_options","use explicit data/domain/layout arguments or native vi_chart()")
-  .vi_object_merge(c(list(type=type),base),options)
+  out<-.vi_object_merge(c(list(type=type),base),options)
+  if(type%in%c("funnel","treemap","sunburst")&&!any(c("top","bottom","left","right","width","height","center","radius")%in%names(options)))out$viHeaderAuto<-TRUE
+  out
 }
 .vi_family_root <- function(d,s,series,extra=list(),detail=NULL) {
   reserved<-c("series","dataset","xAxis","yAxis","visualMap","title")
@@ -205,7 +207,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
 .vi_sunburst_levels <- function(colors, paper, min_angle, roots=1L) {
   paper<-.vi_hierarchy_paper(paper)
   ring<-function(width) list(borderWidth=width, borderColor=paper)
-  branch<-function(rotate, angle=min_angle) list(rotate=0, align="center", minAngle=angle, overflow="truncate", color="#ffffff", textBorderColor=paper, textBorderWidth=3)
+  branch<-function(rotate, angle=min_angle) list(rotate=0, align="center", minAngle=angle, overflow="truncate")
   inherit<-function(rotate, sat) list(colorSaturation=vi_array(sat), itemStyle=ring(1), label=branch(rotate))
   if(roots>1L) {
     list(
@@ -311,7 +313,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     roots<-if(is.list(a$data)) length(a$data) else 1L
     a$levels<-if(identical(a$type,"treemap")) .vi_treemap_levels(colors, paper) else .vi_sunburst_levels(colors, paper, .vi_hierarchy_min_angle(a$data), roots)
   }
-  a$label<-.vi_object_merge(list(textBorderColor=paper, textBorderWidth=3), if(is.null(a$label)) list() else a$label)
+  a$label<-.vi_object_merge(list(color=fg,backgroundColor=paper,padding=list(2,3),borderRadius=3,textBorderWidth=0), if(is.null(a$label)) list() else a$label)
   stepped<-.vi_hierarchy_label_size(a$data)
   if(!is.null(user_size)) a$label$fontSize<-user_size
   else if(is.null(style_size)&&!is.null(stepped)&&(is.null(a$label$fontSize)||identical(a$label$fontSize, preset_size))) a$label$fontSize<-stepped
@@ -627,7 +629,6 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   axis_wrap<-function(labels) if(!.vi_needs_category_wrap(labels)) list() else list(axisLabel=list(formatter=.vi_category_wrap_formatter(),overflow="break",lineHeight=14))
   extra<-list(aria=list(decal=list(show=FALSE)),xAxis=list(vi_axis_spec("category",m$x,data=unname(xs),options=.vi_object_merge(list(nameLocation="middle",nameGap=34),axis_wrap(xs)))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys),options=.vi_object_merge(list(nameLocation="middle",nameRotate=90,nameGap=56),axis_wrap(ys)))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
   extra$grid<-list(viCategoryAuto=TRUE,top=85,bottom=140,left=70,right=35,containLabel=TRUE)
-  extra$tooltip<-list(trigger="item",confine=TRUE)
   extra$dataZoom<-c(.vi_nav_pair("x",id="vi-category-x"),.vi_nav_pair("y",id="vi-category-y"))
   extra$dataZoom<-lapply(extra$dataZoom,function(z) {
    n<-if(!is.null(z$xAxisIndex))length(xs) else length(ys)
@@ -637,6 +638,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
    z
   })
   option<-.vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
+  if(is.null(s$options$tooltip$confine))option$tooltip$confine<-TRUE
   # The color bar is a short strip under the category name. An explicit grid keeps its bottom.
   if(is.null(s$options$grid)&&(is.null(option$grid$bottom)||identical(option$grid$bottom,40))) option$grid$bottom<-140
   option

@@ -91,6 +91,13 @@
  option
 }
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
+ geometry<-c("top","bottom","left","right","width","height","center","radius")
+ if(is.list(patch$toolbox)&&any(c(geometry,"orient")%in%names(patch$toolbox)))patch$toolbox$viLayoutOwned<-TRUE
+ if(is.list(patch$series)&&length(patch$series)) {
+  parts<-.vi_config_components(patch$series)
+  for(i in seq_along(parts))if(any(geometry%in%names(parts[[i]])))parts[[i]]$viHeaderAuto<-FALSE
+  patch$series<-if(is.null(names(patch$series)))parts else parts[[1L]]
+ }
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
  if(!constructing&&inherits(chart,'vi_visualization')) {
   dims<-.vi_chart_payload_columns(chart,before)
@@ -143,6 +150,11 @@
   }
  }
  check_nested(patch)
+ if("media"%in%names(patch)) {
+  parts<-.vi_config_components(option$series)
+  for(i in seq_along(parts))parts[[i]]$viHeaderAuto<-FALSE
+  option$series<-parts
+ }
  if(inherits(chart,'vi_chart')) {
   chart$presentation_native<-.pe_typed_merge(chart$presentation_native,patch,replace_merge,intent=TRUE)
   if('grid'%in%names(patch))option<-.pe_forest_native_media(option,chart$presentation_native)

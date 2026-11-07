@@ -253,7 +253,9 @@ def _configuration(name,values):
                 if actual=='array' and key not in ('data','source','encode','dimensions') and any(isinstance(x,Mapping) and not isinstance(x,Configuration) for x in value):raise TypeError(name+'.'+key+' requires typed nested object constructors')
                 if not spec.get('any') and kinds and actual not in kinds:raise TypeError(name+'.'+key+' expects '+', '.join(sorted(kinds)))
                 domain=spec.get('value_domains',{}).get(actual)
-                if domain is not None and value not in domain:raise ValueError(name+'.'+key+' native accepted values: '+repr(domain))
+                if domain is not None and value not in domain:
+                    alternatives=['a finite number' if k=='number' else ('a '+k+' value' if values is None else repr(values)) for k,values in sorted(spec.get('value_domains',{}).items())]
+                    raise ValueError(name+'.'+key+' native accepted values: '+' or '.join(alternatives))
                 if spec.get('accepted_shapes') and not _shape_matches(value,spec['accepted_shapes'],missing=key in ('data','source','coord')):raise ValueError(name+'.'+key+' violates native union/array/tuple element types')
                 if actual=='number' and not math.isfinite(value):raise ValueError(name+'.'+key+' must be finite')
                 if key=='opacity' and actual=='number' and not 0<=value<=1:raise ValueError(name+'.opacity must be in [0,1]')

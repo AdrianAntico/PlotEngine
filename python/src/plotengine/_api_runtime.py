@@ -245,11 +245,23 @@ def _validate_visual_dimensions(option,patch):
 def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     from .basis import refuse as _refuse_native
     _refuse_native(patch)
+    geometry={'top','bottom','left','right','width','height','center','radius'}
+    parts=patch.get('series',[]);parts=parts if isinstance(parts,list) else [parts]
+    for part in parts:
+        if isinstance(part,dict) and geometry.intersection(part):part['viHeaderAuto']=False
+    if 'media' in patch:
+        base_parts=chart._option.get('series',[])
+        if not parts:parts=[{k:s[k] for k in ('id','type') if k in s} for s in base_parts];patch['series']=parts
+        for part in parts:
+            if isinstance(part,dict):part['viHeaderAuto']=False
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
     if 'dataZoom' in patch and isinstance(result._option.get('grid'),dict) and result._option['grid'].get('viCategoryAuto'):
         result._option['grid']=dict(result._option['grid'],viCategoryAuto=False)
         patch['grid']=dict(patch.get('grid') or {},viCategoryAuto=False)
+    if isinstance(patch.get('toolbox'),dict) and set(patch['toolbox']) & {'top','bottom','left','right','width','height','orient'}:
+        result._option['toolbox']=dict(result._option.get('toolbox') or {},viLayoutOwned=True)
+        patch['toolbox']=dict(patch['toolbox'],viLayoutOwned=True)
     if isinstance(patch.get('grid'),dict) and set(patch['grid']) & {'top','bottom','left','right','width','height'}:
         result._option['grid']=dict(result._option['grid'],viLayoutOwned=True)
         patch['grid']=dict(patch['grid'],viLayoutOwned=True)

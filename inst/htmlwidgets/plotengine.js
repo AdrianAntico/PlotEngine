@@ -1034,7 +1034,25 @@ var viDefinition={
       if(!generated.length)return; // explicit native zoom collections remain caller-owned
       var model=chart.getModel(),gm=model.getComponent('grid'),area=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
       if(!area||area.width<30||area.height<30)return;
-      var key=chart.getWidth()+':'+chart.getHeight()+':'+area.x+':'+area.y+':'+area.width+':'+area.height;
+      // The color key owns a real native rectangle, including its labels and
+      // handles. Place horizontal navigation above it, not on a fixed row that
+      // can intersect a calculable key in a different theme or host size.
+      var xBottom=76,vm=model.getComponent('visualMap'),vv=vm&&chart.getViewOfComponentModel(vm);
+      if(vv&&vm.get('show')!==false&&vm.get('orient')==='horizontal') {
+        var vr=vv.group.getBoundingRect().clone(),vt=vv.group.getComputedTransform();if(vt)vr.applyTransform(vt);
+        xBottom=Math.max(76,Math.ceil(chart.getHeight()-vr.y+24));
+      }
+      if(!rootGrid.viLayoutOwned&&generated.some(function(z){return z.type==='slider'&&z.xAxisIndex!=null;})) {
+        var xa=model.getComponent('xAxis'),xf=xa&&(Number(xa.get('axisLabel.fontSize'))||12);
+        var needsX=xa&&(xa.get('data')||[]).length>Math.max(2,Math.floor(area.width/Math.max(36,xf*2.8)));
+        var reserve=needsX?Math.max(Number(rootGrid.bottom)||0,xBottom+64):(Number(rootGrid.bottom)||140);
+        if(Number(gm.get('bottom'))!==reserve) {
+          if(typeof beforeLayout==='function')beforeLayout();
+          chart.setOption({grid:{bottom:reserve}});
+          model=chart.getModel();gm=model.getComponent('grid');area=gm.coordinateSystem.getRect();
+        }
+      }
+      var key=chart.getWidth()+':'+chart.getHeight()+':'+area.x+':'+area.y+':'+area.width+':'+area.height+':'+xBottom;
       if(el._viCategoryFitKey===key)return;
       var updates=[];
       ['x','y'].forEach(function(axis){
@@ -1048,7 +1066,7 @@ var viDefinition={
           var patch={id:z.id,disabled:!active,startValue:active?start:0,endValue:active?Math.min(n-1,start+capacity-1):Math.max(0,n-1)};
           if(z.type==='slider') {
             patch.show=active;
-            if(axis==='x'){patch.left=area.x;patch.width=area.width;patch.bottom=76;patch.height=18;}
+            if(axis==='x'){patch.left=area.x;patch.width=area.width;patch.bottom=xBottom;patch.height=18;}
             else{patch.top=area.y;patch.height=area.height;patch.right=8;patch.width=18;}
           }
           updates.push(patch);
@@ -1065,7 +1083,11 @@ var viDefinition={
       if (!chartLive() || !sourceOption) return;
       var width = chart.getWidth(), height = chart.getHeight();
       var title = singleComponent(sourceOption.title), grid = singleComponent(sourceOption.grid);
-      if (width < 80 || height < 80 || !title || !grid || grid.viLayoutOwned || !sourceOption.xAxis || !sourceOption.yAxis) return;
+      var cartesian=grid&&sourceOption.xAxis&&sourceOption.yAxis;
+      var families=sourceOption.series||[];
+      var inset=!cartesian&&families.length&&families.every(function(s){return s.viHeaderAuto===true&&['funnel','treemap','sunburst','chord'].includes(s.type);});
+      if(width<80||height<80||!title||(!cartesian&&!inset)||(cartesian&&grid.viLayoutOwned))return;
+      grid=grid||{};
       // Multiple/custom title layouts and rich text remain caller-owned.
       if ((title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
       if (title.left != null && ![0,12,18,20,24,'left'].includes(title.left)) return;
@@ -1085,7 +1107,7 @@ var viDefinition={
           Object.keys(l).every(function(k){return k==='top' ? l[k]==='auto' : (k==='bottom' && [12,50,56].includes(l[k])) || ['textStyle','pageTextStyle','icon','itemWidth','itemHeight','itemGap'].includes(k);}) &&
           (g.top===156 || t.itemSize===14 || t.itemGap===7);
         var scientific=(sourceOption.series || []).some(function(s){return s.id==='supplied-vectors';}) && Array.isArray(o.graphic) && (([420,700,980].includes(q.maxWidth) && [280,360,420].includes(g.width) && g.width===g.height && o.graphic.length>0 && o.graphic.every(function(v){return v.viGeometryPlate===true;})) || (q.maxWidth===980 && g.left===48 && g.right===36 && g.top===78 && g.bottom===58 && o.graphic.length===0));
-        var generated=scientific || chrome || w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        var generated=scientific || chrome || w===620 || w===268 || (inset&&w===240&&q.maxWidth===420) || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
@@ -1100,6 +1122,7 @@ var viDefinition={
         if (media.length) update.media=media.map(function(branch){
           var out=Object.assign({},branch), options=Object.assign({},branch.option || {});
           ['title','grid','legend','toolbox'].forEach(function(k){if(patch[k])options[k]=mergeHeader(options[k],patch[k]);});
+          if(patch.series){var prior=Array.isArray(options.series)?options.series:options.series?[options.series]:[];options.series=patch.series.map(function(p,i){return Object.assign({},prior[i]||{},p);});}
           out.option=options;return out;
         });
         // Header geometry is another real native paint, not the earlier
@@ -1123,13 +1146,20 @@ var viDefinition={
       }
       function textRects() {
         var model=chart.getModel().getComponent('title'), view=model && chart.getViewOfComponentModel(model), out=[];
-        if (view) view.group.traverse(function(node){if(node.type==='text')out.push({text:node.style.text,rect:rect(node)});});
+        if(view)view.group.traverse(function(node){if(node.type==='text') {
+          // A constrained Text box can span the full caption measure even when
+          // the heading is short. Measure its real native glyphs for placement.
+          var spans=typeof node.childrenRef==='function'?node.childrenRef().filter(function(n){return n.type==='tspan'&&!n.ignore;}):[];
+          var bounds=spans.map(rect),r=rect(node);
+          if(bounds.length){var x=Math.min.apply(null,bounds.map(function(b){return b.x;})),y=Math.min.apply(null,bounds.map(function(b){return b.y;}));r={x:x,y:y,width:Math.max.apply(null,bounds.map(function(b){return b.x+b.width;}))-x,height:Math.max.apply(null,bounds.map(function(b){return b.y+b.height;}))-y};}
+          out.push({text:node.style.text,rect:r});
+        }});
         return out;
       }
       var texts=textRects(), main=texts[0] && texts[0].rect;
       if (!main) return;
       var toolbox=singleComponent(sourceOption.toolbox), tool=null;
-      if (toolbox && toolbox.show!==false && [18,48,74,81,111].includes(toolbox.top) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
+      if (toolbox && !toolbox.viLayoutOwned && toolbox.show!==false && [18,48,74,81,111].includes(toolbox.top) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
         var model=chart.getModel().getComponent('toolbox'),view=model && chart.getViewOfComponentModel(model);
         tool=view && rect(view.group);
       }
@@ -1160,9 +1190,28 @@ var viDefinition={
       });
       var next={}, top=typeof grid.top==='number' ? grid.top : 72;
       if(tool && toolbox.top>=74) {
-        var toolTop=Math.max(toolbox.top,Math.ceil(bottom+12));
+        var heading=texts[0]&&texts[0].rect;
+        var inline=heading&&heading.x+heading.width+24<width-tool.width-20;
+        var toolTop=inline?Math.max(18,Math.ceil(heading.y+(heading.height-tool.height)/2)):Math.max(toolbox.top,Math.ceil(bottom+12));
         next.toolbox={top:toolTop};
         bottom=Math.max(bottom,toolTop+tool.height);
+      }
+      if(inset) {
+        var floor=Math.ceil(bottom+18),limit=height-24,lm=chart.getModel().getComponent('legend'),lv=lm&&chart.getViewOfComponentModel(lm);
+        if(lm&&lm.get('show')!==false&&lv){var lr=rect(lv.group);if(lr&&lr.y>height/2)limit=Math.min(limit,lr.y-20);}
+        var room=Math.max(40,limit-floor),outer=Math.max(20,Math.min((width-100)/2,room/2-14));
+        var patches=families.map(function(s){
+          var p={type:s.type};if(s.id!=null)p.id=s.id;
+          if(s.type==='funnel'||s.type==='treemap'){p.top=floor;p.bottom=Math.max(24,height-limit);}
+          else {
+            var r=s.radius,inner=Array.isArray(r)?r[0]:0,previous=Array.isArray(r)?r[1]:r;
+            var px=function(v){return typeof v==='string'&&v.indexOf('%')>=0?parseFloat(v)*Math.min(width,height)/200:Number(v)||0;};
+            var ratio=previous?Math.max(0,Math.min(.95,px(inner)/px(previous))):0;
+            p.center=[width/2,(floor+limit)/2];p.radius=[outer*ratio,outer];
+          }
+          return p;
+        });
+        patch.series=patches;if(next.toolbox)patch.toolbox=next.toolbox;applyHeader(patch);captionApplied=true;return;
       }
       // The existing default-header range excludes explicit large/custom insets.
       if (top>=64 && top<=200) next.grid={top:Math.max(top,Math.min(Math.ceil(bottom+clearance),Math.round(height*0.46)))};

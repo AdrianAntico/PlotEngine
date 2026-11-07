@@ -47,3 +47,30 @@ test_that("supplied Scene default dimensions follow coordinate scale", {
  expect_equal(vapply(nodes,function(n)n$value[[1]],0),d$x)
  expect_true(all(vapply(nodes,function(n)n$value[[3]]<1&&n$value[[4]]<1,logical(1))))
 })
+
+test_that("area fill defaults match native opacity and caller values stay highest", {
+ d<-data.table::data.table(x=c("a","b","c"),y=c(1,3,2))
+ c<-Areas(d,x="x",y="y");expect_equal(PlotOption(c)$series[[1]]$areaStyle$opacity,.7)
+ own<-Areas(d,x="x",y="y",AreaStyleParams=AreaStyleParams(opacity=.31))
+ expect_equal(PlotOption(own)$series[[1]]$areaStyle$opacity,.31)
+ f<-tempfile(fileext=".rds");Save(own,f);expect_equal(PlotOption(Open(f))$series[[1]]$areaStyle$opacity,.31)
+})
+
+test_that("generated radial/header fitting yields to explicit series geometry", {
+ d<-data.table::data.table(stage=c("A","B"),value=c(10,5))
+ c<-Funnel(d,label="stage",value="value")
+ expect_true(PlotOption(c)$series[[1]]$viHeaderAuto)
+ own<-Update(c,SeriesParams=SeriesParams(top=155))
+ expect_false(PlotOption(own)$series[[1]]$viHeaderAuto)
+ expect_equal(PlotOption(own)$series[[1]]$top,155)
+})
+
+test_that("hierarchy labels use theme paper plates and respect native overrides", {
+ d<-data.table::data.table(id=c("root","a","b"),parent=c(NA_character_,"root","root"),value=c(10,6,4))
+ c<-Sunburst(d,roots="root")
+ o<-PlotOption(c);expect_equal(o$series[[1]]$label$backgroundColor,o$backgroundColor)
+ expect_equal(o$series[[1]]$label$textBorderWidth,0)
+ own<-Update(c,LabelParams=LabelParams(color="#123456",backgroundColor="#ffffff"))
+ expect_equal(PlotOption(own)$series[[1]]$label$color,"#123456")
+ expect_equal(PlotOption(own)$series[[1]]$label$backgroundColor,"#ffffff")
+})

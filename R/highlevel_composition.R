@@ -108,7 +108,7 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
   for(i in seq_along(s$composition$series)) {
     p <- s$composition$series[[i]];q <- option$series[[i]];q$name <- p$name
     if(!is.null(p$native_y)) {q$type<-p$type;q$encode$y<-as.list(p$native_y)}
-    if(p$type=="area")q$areaStyle <- list(opacity=.22)
+    if(p$type=="area")q$areaStyle <- list(opacity=.7)
     if(!is.null(p$stack)){q$stack<-p$stack;q$stackStrategy<-"samesign"}
     if(!is.null(p$stackStrategy))q$stackStrategy<-p$stackStrategy
     if(q$type=="line")q$connectNulls<-FALSE
@@ -272,7 +272,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     # owned serializer rather than sending them through raw native-data admission.
     q<-vi_series_spec(native,name=g,encode=list(x=0L,y=1L),options=s$series_options)
     q$data<-points;q$yAxisIndex<-as.integer(axis)
-    if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.22)
+    if(s$type=="area"&&is.null(q$areaStyle))q$areaStyle<-list(opacity=.7)
     if(native=="line")q$connectNulls<-FALSE
     if(s$stack){q$stack<-if(is.null(s$stack_name))"supplied-groups" else s$stack_name;q$stackStrategy<-"samesign"}
     q
@@ -309,7 +309,7 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
         q<-vi_series_spec(kind,name=paste(groups[[i]],p$name,sep=" / "),encode=list(x=0L,y=if(length(dimensions)==1L)1L else as.list(seq_along(dimensions))),options=options)
         q$data<-points;q$yAxisIndex<-p$axis;q$dimensions<-as.list(c(s$x,dimensions))
         if(kind=="line")q$connectNulls<-FALSE
-        if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.22),if(is.null(q$areaStyle))list() else q$areaStyle)
+        if(p$type=="area")q$areaStyle<-.vi_object_merge(list(opacity=.7),if(is.null(q$areaStyle))list() else q$areaStyle)
         series<-c(series,list(q))
       }
       if(p$axis!=axis&&is.null(axes[[p$axis+1L]]$name))axes[[p$axis+1L]]<-vi_axis_spec("value",.vi_label_unit(d,p$y),position=if(p$axis==0L)"left" else "right")
