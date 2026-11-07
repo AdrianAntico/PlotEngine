@@ -1,18 +1,32 @@
 library(PlotEngine)
+
 library(data.table)
+
 org <- data.table(
-  id=c("owner","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"owner","owner","drinks","drinks","food","food"),
-  label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"),
-  value=c(1,1,1,4,2,3,5)
+  id = c("owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "owner", "owner", "drinks", "drinks", "food", "food"),
+  label = c(
+    "Owner",
+    "Drinks lead",
+    "Food lead",
+    "Espresso bar",
+    "Tea station",
+    "Pastry bench",
+    "Lunch line"
+  ),
+  value = c(1, 1, 1, 4, 2, 3, 5)
 )
+
 print(org)
-chart <- PlotEngine::Tree(
+
+chart <- Tree(
   data = org,
   id = "id",
   parent = "parent",
   label = "label",
   value = "value",
-  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
+  TitleParams = TitleParams(
+    text = "Cafe roles"
+  ),
   orient = "TB"
 )

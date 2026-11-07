@@ -1,0 +1,2068 @@
+{
+  "programs": [
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-minimal.py",
+      "before_sha256": "415bda9683e9f301657500be897325a35e3ba2d4f455554fd2e01e794d9114a5",
+      "after_sha256": "cffdc69fe1626015fe7ffc529727007c2e2f1c318a5b7c4d7e8688d01d868908",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-minimal.R",
+      "before_sha256": "8230eeaabe63c655eaada981035ee6d14443603517a8d16c2d16798cd9639f37",
+      "after_sha256": "dac5621272adb7ae6e377697182328798a9919c06e521798dd6fea5bca54470d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-common.py",
+      "before_sha256": "e94f92b6a59baabd30dd3d52951a1b80378ffac1ffc82ffe93ce631590bc1def",
+      "after_sha256": "fb98b18952b9cd913c2bdc4c7940903e6b38511d619ac40bdcc93fad8b4aec77",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-common.R",
+      "before_sha256": "4797b0bbf8d3bb2d310e4279f7a159bf1c8e28a0f2386f179ccf91fe8d064f81",
+      "after_sha256": "9f8898a44835d6a57449b9cef653c1d18efabbad8eda7722c4b2f8e0bf781daf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-advanced.py",
+      "before_sha256": "d3a7f53be5a6c80c87f5d9fa90d676153fb3f0b891532114c556ea94b20c1a89",
+      "after_sha256": "baacf9777d6471e74afec4d27a59ddd5bde8e7ee10d5f6f4c8299289d28763d2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-advanced.R",
+      "before_sha256": "b7745a377b7031e93cae12c8669428c0fd87bedfd321c883dc6958fac4b8ecad",
+      "after_sha256": "2df9ee939c2b514b0902ee206b2cc9fb184fdc155c5fd5de443d54c45fc72b58",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-minimal.py",
+      "before_sha256": "c8096bcfb3cba8cae6150f1705034a632dd54765300f0bf7ba8c7808f02c705e",
+      "after_sha256": "aeab04b6e052c32bcbc07af56f966c0f987cf2594bd92259c41713db4bc73b6b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-minimal.R",
+      "before_sha256": "89d1fcd427093a4494d5e4409655cef564b1310fbf8a34288df7b79f6076a253",
+      "after_sha256": "be153b8f4511ca0a829d585731a5aab5ccc162996c5df7e9139a532adcc1d686",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-common.py",
+      "before_sha256": "ecaffdf65769d0efc630d131266861d435233483d06e9f3bd525e16f0b93d5cb",
+      "after_sha256": "77f185ffe4355653b8f36d0e4e15229dea02e75d7d32da1b120635a5c4ab5f3e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-common.R",
+      "before_sha256": "c9a49e40dfe86048087f997a98a234e4657a8c30ef085b09513b6ed395522894",
+      "after_sha256": "8b7419f08c087c8e68d0ebf71fe7ad31d92c97da9279cf362be38adebabdab2f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-advanced.py",
+      "before_sha256": "ff44054910125cca9bb639c6bc73a790f91847f007b871c0ce8215da8a6d2531",
+      "after_sha256": "c46f6f92fb44b10818805d77b2c8b95346b9d1d1e26216b5d85ebd063c83305a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-advanced.R",
+      "before_sha256": "95fc1e94d47a95f22204ad9da9c29384c3adb472ce63d2ec2801981e5ed5f2cd",
+      "after_sha256": "e9a1bb391e504c13dbe70b821d7fd69c759b975fbb30d3ed72f7da186d5ba746",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.py",
+      "before_sha256": "4e1b7258b1fd3831c8a7f27415f6913d4c2c5993cf374adb979f726100338463",
+      "after_sha256": "c73df8e25f33efb261f36c2c85c5a503ea13c72ca1c4469f13bd0502b5baa8e8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.R",
+      "before_sha256": "e02160d98e18fd23a6721c0faf0e05aa1520ba10b161bc3b854b2fb925811041",
+      "after_sha256": "63d9bc0223b63f89eefc61535130b8d14ed068ca87810a5870f8baead91a2f75",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-common.py",
+      "before_sha256": "d255da8fe9d93054a5f7bfee4c9f771ff7d4aed14a1c44e83391a1c905b1246c",
+      "after_sha256": "0be97a9931d47e26c0ec0b0e7a4098c8560880878e13caec84672fd5d421a415",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-common.R",
+      "before_sha256": "2375d5bdf62aaa8ae0e1829cc9f794387ab2726647b41e30117a661c5e48ef5c",
+      "after_sha256": "7d33b4ffd5470d1f2a2d4336a12d25694f122c07ff21d2123e23a1dbc4b42d61",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-advanced.py",
+      "before_sha256": "04eb1cfefc59304eb1984a938b3ada933993bba33cc3a62534f6f03ec86c304b",
+      "after_sha256": "36eb6f485f5d67870c1e55a012beaa695b2d47c93ac8cd26a67a7e16be3b9acc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-advanced.R",
+      "before_sha256": "494ff378ade629a2b88cf424eb41f713faf4a53d15a8834021b1f57ee125f8b0",
+      "after_sha256": "78d3d3017b851c5bf99e005e0a802590d40357fef26716159ceeb931a782d298",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-tabs.py",
+      "before_sha256": "3f6b2b067a988ef909c47f49dff3e608bdbb56948744dc7e43080fdbc939cae5",
+      "after_sha256": "32b0a03ea56a08a596fe8f34ead157830ce16480f1a0dc8b11cc5f9fd520d4ea",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-tabs.R",
+      "before_sha256": "68e87753e1ee34eca85db82e24898e998c17a94dbbf4ef8f4c8c7e94636fc95f",
+      "after_sha256": "4aa031d739edc826d3727f001f2ce7f510f94e828677b9f918e3900d5d8e8bef",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-sections.py",
+      "before_sha256": "f7180407c69312723c4ccc400801a03eb8e566cca51b5cc7bb4b51fdb63e160b",
+      "after_sha256": "8dd8762ba794360079d6f8e72d230a2375e7f86a6fbd1c576fb2be389bacf069",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-sections.R",
+      "before_sha256": "929471d32e00d642696ae433a1a84203839b839057401fbf2201a95e60feefc2",
+      "after_sha256": "67a04e849c84e5344b3c893c4e9f72817779a846d1f4b9218cab715bff8f5ca6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-layout.py",
+      "before_sha256": "294356f6c47c580ab0836efdcf08cb00511ea9c01dde194b16cf0f90d2d82f08",
+      "after_sha256": "7f74b84043b4531cfbec8a0bff47b5836cccf52398815b01f2a2e05942b7f997",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-layout.R",
+      "before_sha256": "f4e6e54c56ce11389fed93b213db34ac018864309c9d5bfb7a4752529f91e2d0",
+      "after_sha256": "d90c82765bc5072ec01b99e0d0f05f46a3123aff33a513cf63a7fd3640949bea",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-layer.py",
+      "before_sha256": "3a7ee29121de5fad4ecaa3f808cfbcc95ee045959c6120297abb9af9228397f9",
+      "after_sha256": "c7fb061448fa4756375298a43156239af44b0910254b267befd5e41d5a3757d4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-layer.R",
+      "before_sha256": "53e8ec8fc2be9cd4b4c28f7dd9dfeed09769005a5703eb565164822b44a96235",
+      "after_sha256": "4c9346d2db2cf7eb7b2f458c2600552a0bbff24ff3b8f048132d12092ddbad18",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-minimal.py",
+      "before_sha256": "543df5b22ffbf00adb6f88e1c4887ecfdab69a0ef2f074723579fcbcea9f4ced",
+      "after_sha256": "e2578b8fff5d63b0258c0ed54c3103c15ae8a8875197a89788a09fb257c56aaf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-minimal.R",
+      "before_sha256": "952255321b7a5934d8c632c961c76ea5cc9935613655bf79802dcc3845beec90",
+      "after_sha256": "b12ce547ce621380e5403967796eba716be74fe3508e1266a8f1549fd01ddc9e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-common.py",
+      "before_sha256": "8f1f89e9a421231b8732753b3e9f6e17d2a6318ad451eaa217cc35483acc3fd5",
+      "after_sha256": "f77c6cea13897154b7c495bcf05182d84faea2cbbaea3a0b65ae711e7202cf7c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-common.R",
+      "before_sha256": "38287f26b92f9d0376df4313a5545247eb29d445b42aa204e5c39a999b76e483",
+      "after_sha256": "47626bd8bac383cf0cb532f2b60b56c55ad90754003be3186d424525e30cece9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-advanced.py",
+      "before_sha256": "4e7116a57ab19695bae23f3d23a9954ea5ae12e92d4996210c48e186e5ad209a",
+      "after_sha256": "7ce5008a56dac97eda40a51ed6f320f8c7b99fadfed62fa5f896744a6be1c2b3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-advanced.R",
+      "before_sha256": "523b6b5a939704fe224b738a36f6651de003801b42f6d8efa8260ab0b8f15d80",
+      "after_sha256": "285cf08c92bb00543180b6ff5cee891ae13321b75157d160940717cf3e02c655",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-minimal.py",
+      "before_sha256": "0a3ffa2cd5c2c98027aec6ea9f70a4abc579a80228df30b7aa5e2d5ceb9ace26",
+      "after_sha256": "34b0c498bb162b05e1d2a044cc55ca2ee5920111bb2761e42f4cbc17005d3471",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-minimal.R",
+      "before_sha256": "67b00c1c447c6cd7f217a430142814c390754121eefa7e91cd0e4fdd03896eba",
+      "after_sha256": "d3b16c66f95b7e90bb77b4d0733a9f597fc84b6f4b9bd7a1b9bbbd48a159d45c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-common.py",
+      "before_sha256": "5f04c2f90941f911185ce5530b7ee277cedadd22a7064cc446414776a4c20143",
+      "after_sha256": "946a4824b8b45295d433a46f73ac4ed71fef7ad7efc7fcdd136e0603f005d334",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-common.R",
+      "before_sha256": "e268f87449e0354a25370fe90a4f2ad17dd83f0b65f85d1ca477f410687b6ff7",
+      "after_sha256": "c3c40a348b4c15127ffe0d511eee529315bfbe7c707a2a94928e6ea7717bcc76",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-advanced.py",
+      "before_sha256": "7a2d8e5d508bc6fa00a92f99b5ca7380412e5de8497f1960373610c6922de86b",
+      "after_sha256": "a4c0cee5cb5922c56aaede4889fee5556b2fb3f89cb691cb55335c1f8683fee4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-advanced.R",
+      "before_sha256": "96efb40662502a7e6fcfec6ad89c7f82eda5e84edda53848629eadee69be9633",
+      "after_sha256": "d2719a753b551b368fdc379ace2e03ca5800c8b4dcbfb56029e5c0b1942ee02a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.py",
+      "before_sha256": "be9d137c7437e9aa27687cd33b535db0ad5de60c2e4ceb4fecb0b55ef696a5e7",
+      "after_sha256": "07168d2a8bbc1aa5c1ae092d5dd2086777ed7e561f3540167cfd107f89817c52",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.R",
+      "before_sha256": "6ae22b3a5a52a5c4794b4c5df86032efceacb5409f99d3c7bf1ec38a3c4eaaf9",
+      "after_sha256": "6ce9bb469f541378a5ea547451b739682892ea77ee586d6b2adb42d352490a7b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-common.py",
+      "before_sha256": "c7f1aa6bd65580a65b6e8f031db7e87049ef8d5cb5567ef97981f17ef0c30ecf",
+      "after_sha256": "b9cafeaf6ad3f2ac52aa0518383e73e0bbec8b73d397f1f58979fc57ac41fc00",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-common.R",
+      "before_sha256": "eacf0ab2a9e760fc83a946896abee83e8511836677036edbdc5729f2b6700076",
+      "after_sha256": "9895f2b3953c60808c0ff84c1eb7ec8d595dc0a1a4631108cb0eac3bd669eb71",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-advanced.py",
+      "before_sha256": "8667ec886fb547707e03756a1916c1dac2634045d004d696996044ee76b45dcb",
+      "after_sha256": "3f17c78c2ffb330cdaa460d7c294a73431324116879ae84eb338ec48f91b0834",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-advanced.R",
+      "before_sha256": "a7bbf687e81ffa61520489fdc95052f313bf46d1aa53ffc10517d26eb5e315b3",
+      "after_sha256": "0a7ffdc1f732fb8336883b6523c415249c71e0ff82b07f3396cd2ee7f9d1ffcf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-minimal.py",
+      "before_sha256": "b2688b26f0c6381923cb8bf75d09d095f164cb89d3f49e7ebc9a71031ce18d6b",
+      "after_sha256": "c0809e72321897ed4b0a530a4b89e74630eb07ae0f6ad9aedcee01f035cdb4a7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-minimal.R",
+      "before_sha256": "7c0048c766c74c3e6c7b7da09d5b6692891ffe3ff7e8897a80ac43e34c7c46d0",
+      "after_sha256": "efaaea0bc416e6da7fca878b2f18ab4b5e3138d4b9dbef6dd0ea16c93c1e465f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-common.py",
+      "before_sha256": "02ae4d1db3d9cc37677f6e500c269c0f2ef54c90d40b57e572cc0d5d6e645748",
+      "after_sha256": "5975d4b29c05a05773028c5a8eec32220e0835d5e6fb65845ebd1eb97ffcafa7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-common.R",
+      "before_sha256": "8e3b9378c77b0c2cf68f1901f6b245cc96fef3024dfa43911c85f2f0cb72e79a",
+      "after_sha256": "bd0e863fb3639ffa8a7bebf86c1ffd9b00354d8a64f0e2eb4a094019c6800c80",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-advanced.py",
+      "before_sha256": "83a1f05df5519c0caf8b5836e8385df8f7c010c048b0a13874ae0168adc80a0f",
+      "after_sha256": "da002fc586d3e67f57ae93a8de1e1afbe2a2b7ba9b4a596aa0f0e77298f6e82f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-advanced.R",
+      "before_sha256": "b8e135fc53bd5dd2c8bcaf30bd743a79c2c91880b0d5e91b690f1551a01a28ea",
+      "after_sha256": "f9b05c4fe8adffd61a0accc2600b11b766a80ce94c5dc6ad7167133138d10ebd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-minimal.py",
+      "before_sha256": "68ce90579f260281456794df86c7d11a16f7e28f1f4be6d47ea832f8c7db0d2c",
+      "after_sha256": "d352017e67e72423c7e9e106150b6cc33b5e44600b36fd8814516cc4c4caebb3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-minimal.R",
+      "before_sha256": "9466fd3fd5f8d12b88380b27a310529d8bea543677141b4d60e89c5e062f75d0",
+      "after_sha256": "6a0aff1989766798c9db70ddd5be8766fe4201901dad8ffaffff55645032af89",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-common.py",
+      "before_sha256": "79de04bf9040de7abe2a792c14a9b59707d89ea5b7f13e8c81b419d3d6cb6510",
+      "after_sha256": "ef3e798b917f9449b45ac24e6cd00b2e45a9814a49e078d069482f74784de9a9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-common.R",
+      "before_sha256": "6100ff75be12fca728f684d8497be8f78f28507986d0b7d03258567aaf4e7276",
+      "after_sha256": "c5178cf367a7e97639995122c2d3088e07f980204aad6b6668a245bdbaa201a1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-advanced.py",
+      "before_sha256": "f92764a52b48152123c7c2faf8b5553c616bfacdc0467653544d2f72711c6367",
+      "after_sha256": "7288bdb4940afb3b1da8d1ff0ffd1cb96ce5b55635a37c216c34e523f51b9fa3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-advanced.R",
+      "before_sha256": "e4a2622c031a3eaf74960038e9ec3920ae56fc22bbfb525a330d7c63c555d2c5",
+      "after_sha256": "e2bc2407d4a2e3ee4ddcaa64573c904cbc4490ce76dd1959948598b409e8ee35",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.py",
+      "before_sha256": "96ea97c49544ee4e36d08da17ee976f61cb20e673c4dde00949499fc31745ea7",
+      "after_sha256": "269474403460176924ffee6343909afd75545e73a1eccfda35cc17dfa8f84a40",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.R",
+      "before_sha256": "bea4f6208b9b35cbb6024b79d445bc813be7ffe8f564ca6b7da4d4c5cb8f97d4",
+      "after_sha256": "9b72a9199e5e841eb25992561fd539ebbc3d7b02208331e2cc0313448f7ac9ab",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-common.py",
+      "before_sha256": "a4fa5dc70b31b02e050808dac4afec41a13ef5d2b7f515bde093b5a7c98ac589",
+      "after_sha256": "598629dfc2b8046f925e373b7983807c94d609edce4775b616a832c90880016d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-common.R",
+      "before_sha256": "4d0750fb8d040d18c0dda86ae14c8f00868d4cbb4e1de37b24f0ce618f117d52",
+      "after_sha256": "c70ea6d47de1adb9e312922fdeb338f25cab7983fcd77173e9f161984f1a89c7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-advanced.py",
+      "before_sha256": "a014fd16c850eb98b06cbd38ef39afe081187060e5562d0e4c6c950e86bcd73a",
+      "after_sha256": "64a1e3a040c187e18ef9a1a3f16209bc28bc0f156d802cc2a83504138a38d900",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-advanced.R",
+      "before_sha256": "17f461e550452424c17adaabdf2078dcabdda8d8a44711d77448f62db518c10e",
+      "after_sha256": "a401396de32f0a09c6b14a38e05f91ff1120929448dc81d3bac78d1c15819062",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-minimal.py",
+      "before_sha256": "20b025d061af78e1509f857ca613ade045608428dee14ef389e5c217220d0651",
+      "after_sha256": "31193f29a69fd03fa6bddc5513f0201872c99098b7d87c4bc216cec7fcfb3484",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-minimal.R",
+      "before_sha256": "fa3c3b639ce884c3d998ccb39bd19dfd35a55b91c64f276963b52da70a9e712d",
+      "after_sha256": "3b4f7a0640efed022b0c3cc9e5d690d953e7f558616df12146d2ff903f9035d7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-common.py",
+      "before_sha256": "43f9a81b09c5fef948a13bc1187156f5f01c543e76b7b1589d8d4aa1601df482",
+      "after_sha256": "3faa316b87d781181248469012ea70ede961c19fc9011a94896b4318568a6532",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-common.R",
+      "before_sha256": "b7f570d2b588d8193155da35f46f584473de6ad6f1066f5e6d4fe1d47cd59ba7",
+      "after_sha256": "286e3385d6cc0498af1e2cc55d3e93d2f627fe97b89066bbd77c535c82e0ef09",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-advanced.py",
+      "before_sha256": "362b87546159add31f58e1012c81d99914300695f578fb440e0ee942c8797d64",
+      "after_sha256": "f990f47b1ca2c8f0c8308a9c9d7d56275bccacec0e6199d3ca83b9634b5475bb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-advanced.R",
+      "before_sha256": "887b3dc931b39d3028b50c62d163a139b3c652398201b600fdb5949d7a290dfe",
+      "after_sha256": "854476203d611e279edb1cb642777b691cbf93b371ebd41374a062a4459ddd07",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-minimal.py",
+      "before_sha256": "82be14ba3c3a5e6735fe72ffa5c37dcd9710ca5b8c3682e89dad22e7c82a14e6",
+      "after_sha256": "236f0dcbc4d7ff09ee2fd6d2259bba5f09a4152cacba57c9a21168f507a7276c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-minimal.R",
+      "before_sha256": "f997990a28700dcb0599c26b75cd3b5fc53049c29a76c6543135799c5d76d952",
+      "after_sha256": "d5f96cfa6441e65663b9444e03b4377003844b6200fdd4006cfd8863bc9305f1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-common.py",
+      "before_sha256": "06eefcee2ef2077dde5ffab9ad4c2ce7951c73d32a5da561dc057d039722ec7a",
+      "after_sha256": "3f8397f68863c168ef33d621f876bd1af33db550a3e308d81f3d31356d5a7fe8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-common.R",
+      "before_sha256": "dfa5350d84781443b551260fe1c03d7c0dc5b9b07fa77f741f101b1e4dbf23ce",
+      "after_sha256": "fcfe8890ee84cf3d5768b947c5022d032d86f6c6a8022fac6e87369ff1b277e4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-advanced.py",
+      "before_sha256": "7597050e6d65f00c26089ad5d1831a55ca4e572bd2a585276bee416b9620656b",
+      "after_sha256": "0be71043d3f21760822d61cf0fedc1065f280208e8f0353c9fdb4568f59dd17f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-advanced.R",
+      "before_sha256": "c1356c972d0e0cfe1f0f9e21607f3443ed05b74b3f851ea5d15d0113c9f91b29",
+      "after_sha256": "098af8b413a67ef6d98df00da8089172b3ed1ebf376c53713c76613757fce967",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.py",
+      "before_sha256": "bb50193052b2d9a30c034daeca5dbd480f896f931e83faea5fe9cce1110bcfb7",
+      "after_sha256": "ac9736f166c6bf20a0838752076c7d438aa91bd7e9467bf66e08013ad452db72",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.R",
+      "before_sha256": "fdd362b3238aa7ec7e1d34451996ccf0ae877ac3fadcca17a2b5b1bc3d72840a",
+      "after_sha256": "4790b226f0d5c85e3082d84029905b264d43ffeae2de1de1bb1f8f028b6c9fcc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-common.py",
+      "before_sha256": "8923e198f1200d8aacc37c4b081156cce324d762a72a590ddb6020c7f64f08b9",
+      "after_sha256": "f5c196dbaa7d137bff3fb6ad13b505ddfa0b336dc1d3ede9334fcbfd98877d93",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-common.R",
+      "before_sha256": "552fbc9d9d28a3ad6a7691f126ee61e3245ff9a452a77c1a76eca65801e13a28",
+      "after_sha256": "ebaf4a1077d00f07e7d0dd80ba5e4a7b6e6e27897d00732270fcd2eea7c825cc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-advanced.py",
+      "before_sha256": "dbd2ee64f2b575c731927d8dbb4fa7fb214b7cc4623f4dc21f6b74ed2e568cc8",
+      "after_sha256": "2c045d8336e081f0578be623eaae452536844c4a6ae1da6a526f84b0610274a9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-advanced.R",
+      "before_sha256": "b8ed64ae0d4d5564c26369bd617dc58fd8069442d09958db724190af19a39c15",
+      "after_sha256": "e58e988b23f07de8bf7a498342f477d8dcb51f9f91f0088ca39c2fc10122c9d7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-minimal.py",
+      "before_sha256": "e581ef2ca4d98a94fad0abd079dfced7e9d4edbbc08fea49b4c0a81249729102",
+      "after_sha256": "55241c7a15c23f6cc8b1bfa27076a0c558635bcfc75c9ff5c46d04c7d0a7b40e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-minimal.R",
+      "before_sha256": "716c047b68d63117638c5215c550ce64dc7ce212acca144d6474d0a7831c6727",
+      "after_sha256": "147faf7d4ef1dbcfb2629446714a23a646153e43fb886d1c9a1bb6ad4bbd7cb1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-common.py",
+      "before_sha256": "1f81450830fd3ba260771058a8fb247281f16183e01649b58cfed2572b94ef13",
+      "after_sha256": "18fac26785397b4fa81617823fef5fde6c729c893c48321ec81705d55d907416",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-common.R",
+      "before_sha256": "d8a2281392400a778149e2ae6f5ed1412823116e969280669de53f502d0b9e02",
+      "after_sha256": "4b61b228a5e99cfb7bccc4bdb70bd67bebf3cef85aa67038945bd529cdaa7202",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.py",
+      "before_sha256": "fee92a7c74e1ca5b231b40e83d1c3cb8f4c826b7fe0dd95c0db85bcfd606ad0d",
+      "after_sha256": "d9e9c2c442c9bfa2268dc34cf54fc0c09e77f2f43057c0b4afc6d9c836248cf9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.R",
+      "before_sha256": "a33cca3ff195f01c8b74569e5e1cc3a0d6304181e52b8fc2b8a73b42806a60f9",
+      "after_sha256": "6dc0595270e141583ed63f6eb0ef7159f1afb8c2ee5301e429bb1ac765295391",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-minimal.py",
+      "before_sha256": "359218bd705838791944914ce6b1601dd4a107d03ab20cf1546c00a577652268",
+      "after_sha256": "76d6d2fdac5f787a3c65aea73d7ba7a5ef81243c4e7c0ecec10eaa9eb0164d51",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-minimal.R",
+      "before_sha256": "e83f85e9cb4fd60d6a19e951c13be676810f0cf4bff551baad16c3c73010eeb1",
+      "after_sha256": "9134637f95ed37536ddc3b2596a95053b5dbe20d46316fe34016c357854e92f4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-common.py",
+      "before_sha256": "d2a2fb839cc4bcb44dd5e949836cf24f1d1fadb3dbd50ddb5d0f391c98c90e29",
+      "after_sha256": "458c90921f4dd9c6cf923aac5eee1c2d8ed3c937239dfe4d1b4d87f0110c5964",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-common.R",
+      "before_sha256": "7f4c50e2cecc2fe26dbc6e1b1862bfdb1d4b24f6d1d740e23a21da5fe77a4bc8",
+      "after_sha256": "284c48605b7e85f0b64caf25f6500cd74470a8dbd2d88d0bb8e44a5e48c1ca34",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-advanced.py",
+      "before_sha256": "e2bfefa8290ca4066264993e06501633d8dc0bc27da149e82088e7ba91360349",
+      "after_sha256": "d2278b5ba4d502d3004d226d85b880cc12fc6ab378ba8a2e07a489ba46a55469",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-advanced.R",
+      "before_sha256": "454a37bd3747b23bb65d8d76b4967f9358ed75becfc505319e96b0b5be73c2dc",
+      "after_sha256": "7eef665cfd0caec6ca5a901e21bc994d19968bb3839cc567dc4b58bce0e9cbf6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-minimal.py",
+      "before_sha256": "c1589c75093c1a6e680362e27c0520350dc79bb2fff69068c991842730e6e053",
+      "after_sha256": "f9282191bbabcc0e7ad16a9ce80359b7213fb0fc525f36331f9176400a948172",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-minimal.R",
+      "before_sha256": "33071aa9349c850d84c20a9fe1b6fe06f3aaeb9bf70ef6e5656101af9ebf6a90",
+      "after_sha256": "737279a247150ccda05af756eee969248c3631f6755906a843d3dc19f3f3efb6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-common.py",
+      "before_sha256": "f661af982ec1ae3081dacdbf277f72a83dafc20673fc74061bcba1e7e92a9d0f",
+      "after_sha256": "ba7d6518d5392c74ee8153f04b3674e075274b9829467e235c10ddb4a7624aec",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-common.R",
+      "before_sha256": "d2040c3c92f211f7fb86485f8236ff01c286e00c3ca03eba74bd26ecb5609894",
+      "after_sha256": "e77df4249793ae18bf50e1106a1c7d0fd47436f0b94c09931b0a49576c275d3f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-advanced.py",
+      "before_sha256": "d32477bfd9fda742291ec9c62fe3c86eb4f8577795a4db4e2d7cd7b59c04e62a",
+      "after_sha256": "83d886b59392ace0c3cbb2d35faa75bc1c93be89e6b4265c1ec9d09a909a111b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-advanced.R",
+      "before_sha256": "a61d28e850e729008bccec1d337fd88c66d4fc806c8d6c67f44a8f71b4568c5c",
+      "after_sha256": "077c7ebce939b6ed5f74528241d3d92d75795e5e6afb39e578ac4015a988f913",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-minimal.py",
+      "before_sha256": "f48de37a7ae66a49c9ab943fdb0524f920d298a8612ece9d8ff5475beed98632",
+      "after_sha256": "d1109bf68245b07457b32b5e2060647eecbb01a1b6d39b35198a9ad40ab91283",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-minimal.R",
+      "before_sha256": "356ddeca9ef2b5bac16935699efcad46bfc10bf04063f8b2df7537f1756563c9",
+      "after_sha256": "a806e849fcbb18cab81e6b52ce0557edd70bf010e73daf9710b077e519e36275",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-common.py",
+      "before_sha256": "acc18cb5a968becaf51c294b24941f27e44aa4dd8bd944e3023f4a55d6dabc9a",
+      "after_sha256": "e11fb19bbe524bb90567a2ccc045d88891265b2c26e002d5ab3efde3194d42b5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-common.R",
+      "before_sha256": "e11629031558b8ac295f77f1b15745025ddc710c95f9c98488ff6148b1de7f51",
+      "after_sha256": "44636b39bf19115955e9f19df08f26dd9695bf04f91f3055d79ebfa62646b704",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-facet.py",
+      "before_sha256": "59415fd0572c82e033b9dbcc3252205c4fa5a88b475443abd5e9b193edb022cf",
+      "after_sha256": "9d3b8adf3af2ba9c1b5cb5255d63998401a01da999599805557a36795bec5d07",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-facet.R",
+      "before_sha256": "6ca18bcaeab9d490f504be36245593c8ea5d1a8b1a891e28bf6eb04ee91fa475",
+      "after_sha256": "2ddfb29d4b48be5e586730947636870d99020808335f8fe542bc0e8b2dd75682",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-minimal.py",
+      "before_sha256": "e8849fa5f97ed6c978618b6902819e3793a94d87579eda7b5a31b9a1ca3cbeed",
+      "after_sha256": "842f6e1ce3ffccb41b0093043dd9ec916c5ea5960bedcf0d5aa64c168fd1d2e4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-minimal.R",
+      "before_sha256": "e7221aa17354cb3fdb17b3d8e0673f7e89ff6d6cf3273cde10237d83d41dbbfd",
+      "after_sha256": "f516249b917551a4ac5810f0044d8972095bf26b703f0367788e9f59a7dc85bf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-common.py",
+      "before_sha256": "edd23ce14cb089d5d174d30144b90ad74af81ed511f2f99945cf9543dff6be15",
+      "after_sha256": "dc48f750fc0611f30a6e700a611547ed4e28db6fba9fa68658c8cfe18ec277f8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-common.R",
+      "before_sha256": "c7ac26117d6f948865dfc39ace0ba8bc7f63bae7fbc498d5e14707b1ac95770c",
+      "after_sha256": "b78b87b4c85dc31d7b1732523ed0f77a2adf46b7e93dd8f5bf4e0033b1551dd5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-facet.py",
+      "before_sha256": "41ad713bfe1977220bd7fce6a416c8f9292107a006bb628c3a8ede181fb6ddcd",
+      "after_sha256": "44b2fc9c7154321a5ef9fa2f97fa10885b2c7a3e17be7fd3c9e8f596f5813a2c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-facet.R",
+      "before_sha256": "88e2dcbc9ec31f16134bba6151b4bb62cb2a36e6f1ff0dfc8211f2fe67fe4178",
+      "after_sha256": "b88a44e6ee71ac6a712dc42071b42ce711409b1aa70316c0d8e9ec1e4713e9f8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-minimal.py",
+      "before_sha256": "96af124b57f4ba007a2ad87eca807931c29c7a998c8c78fc43bd382437db543b",
+      "after_sha256": "0d4670f3d34198ddc082cec2c022a8cb4c938363469bf482c7b3d6de73f61d6d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-minimal.R",
+      "before_sha256": "86a50e6b7cf4473906fe9101feb9e739b522fbf7856e7a55b875a2b52d0aaeb6",
+      "after_sha256": "6a84d31cde2dd29bf27b51f44c978936e3556ff49972165e82b83cca03824f17",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-group.py",
+      "before_sha256": "f4d95359d03bbcd710da5c701f2b9cc4c73e09dc618fa22ba200cdec67dab41e",
+      "after_sha256": "3116f1ed0881fb776be93c82b4e09305dc0f358f2e80087aa256747d42b37da9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-group.R",
+      "before_sha256": "425d7edef0da15cf87361dec1a3bab4829bad8c8c952a8eb30ad29d49431c4a5",
+      "after_sha256": "bac4fde3e7b6a3f024d6f3e30f5b7e448e5b0eac29d332a73e99301fbcb638d2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-facet.py",
+      "before_sha256": "e7aa881dbf3fcdcbeed246a7db72b28c3d95993c236436c115c8b2000a933229",
+      "after_sha256": "88b5afacde59b6de44fddc14c0b4bd4ca9d6997afad70fb9368693dbc68d53b4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-facet.R",
+      "before_sha256": "ce4d76e05ee07e726d3e440dc279c6fbca37780b00325f7d927487eae368e344",
+      "after_sha256": "a6bbe7e78ecde3d8e2d71167fe1ccac719630cc957fee6d4dbf1d82fcda0d2f3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-minimal.py",
+      "before_sha256": "a368204d5866d55396dd8a0280e6ad3da8c8e2b8de5ab3ffe4b885bb28f795dd",
+      "after_sha256": "d93998e6343f473e420e9b58bf80357d1be4e8ac87b4a5e406ee031b9ca29ca7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-minimal.R",
+      "before_sha256": "78db0a05ab9ef6d8a61639d639b7f6a824ce4429c2ae210a821ce6b8e2eda658",
+      "after_sha256": "0e083e888681008b7dedd68d2bcc94ccc33a7c7b49636ed241ab7adb60f5d818",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-common.py",
+      "before_sha256": "34d81d738fe2365439252b2c761203728e1e6eb3ad615b5391106fed36d0fbc6",
+      "after_sha256": "8f871cda15113d088dab4469100ebf02422c881964cbd72c841859b1f6042601",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-common.R",
+      "before_sha256": "7e56279ba01130920b2c98c997eba14a1c93dacfc6658a1bc7fb6e9c4f5c02e2",
+      "after_sha256": "4eb6ca2920028928d6d2e43558b0fceadcd97c43fd7f9110e2f597243450281b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-facet.py",
+      "before_sha256": "3c0a3650a4b49789ddbc038bd3671f476c08f84a675dd8388104be97341c75c9",
+      "after_sha256": "850caf1c1427da7a3629360f339a4839d150de3fca01513696ae0cad47796e9a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-facet.R",
+      "before_sha256": "ca4882111568972f227b9e70c30a09bbf5a7149d37120782944c2928b1d4124a",
+      "after_sha256": "fa572b572f61f2c3b1954a79f0c6a1135505db3bb25eea996b99cfb16cebaccd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-minimal.py",
+      "before_sha256": "ca000407a735eacde0c738d2d06e228eec66289d0b9cb655dec77385bea73bf7",
+      "after_sha256": "23e72ae4d0199115499328d367489a12b5ed9622a7c7c451a2b31257a9ed72f4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-minimal.R",
+      "before_sha256": "2870f426f9f6c8b4faffea9f5576cea9b73bc5448244db88a07f49166bf8b606",
+      "after_sha256": "9b9f057b4733a8988d0f94d1b15ee1b6e4a3514476b730823bcf44356e3461ec",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-common.py",
+      "before_sha256": "c2c8d5fd9c20cffe603db4507c159a02b4101b2e7b244db9fec7a745abd7e4a1",
+      "after_sha256": "a76b9b0388fcb4d4217b29d53510af768226d15c98a63d5aafa2efbd2ee96404",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-common.R",
+      "before_sha256": "21d7c37ab6c470cfa900adda2ab730d3cf850bc95f901dd378efc546dbceeb8d",
+      "after_sha256": "29505a34afc27016722152f6b8599f481d7291e7aaa6eabc6da9525280972334",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-facet.py",
+      "before_sha256": "6d607c806d47046d9cbc67cdaf85e2ef38bae211be1cb4db0f999f3c060e2b17",
+      "after_sha256": "eb2f542a14fedcdc01976141eb452ef6d7c508b38b6fd76ad5e8090ac59b882c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-facet.R",
+      "before_sha256": "6e651a13777a7f932b22a84502d50fd44314f228dbd6269b995ff74516694864",
+      "after_sha256": "a4fd4aab831963384d135e4c2ae3171f7a4505b39ee050b363cb073b63596877",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-minimal.py",
+      "before_sha256": "a3a293bc18a9753e12cf760b8ef51a8b6e33ca7e3fec7f40f81dad8c62d3208e",
+      "after_sha256": "5136258c9726cef80c36107276b55d3ae38155ada09247652565e0aeb1c4cac5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-minimal.R",
+      "before_sha256": "caa67434b078839c8ce431f952169bef15c243433c36124802222d82eab81311",
+      "after_sha256": "0b9a2f12c96e1118ead2bc27cae2fb239584142516fcc684b9f3abdccdacc5b1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-common.py",
+      "before_sha256": "e974493bb9bc22ed4d66fade99265f5d958c821e0c0bc881e676520e92875f2e",
+      "after_sha256": "a26031e1d67c81f073a8e270c9880b2443587776ea3b88c487105d12ac6b738c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-common.R",
+      "before_sha256": "8e65ed27e7658be779f1d0a1c8f982b85c7ca16082c06c95ddc5bb2d4df77bf4",
+      "after_sha256": "7e54a544376006280d8efca96fd1f4e5db71bd9136d406b3c9150841dbdf661b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-facet.py",
+      "before_sha256": "1f8cb974fb55b4ce8f64f6bd5aebe1d41ac040bb7931a81db129b966f3052745",
+      "after_sha256": "23bfb899f6c3380164e11822c1671a9749d1958c4bfe8cfd6d400dac32217ced",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-facet.R",
+      "before_sha256": "04cdb4b3f8fe173d81a251c192920f81e96bf02980e4279fbc650a65f82505ff",
+      "after_sha256": "96d7f02984d4a34500062ce3ff6e4a561ca284974ca42404680108738dbc6971",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-minimal.py",
+      "before_sha256": "d7e48fa94d8a51dd41d8d5541663ac52eff9be87a1fe6c0dc66d668d892f7bb2",
+      "after_sha256": "0ef7461fd281f2b209a679f6b562fcd52642e00d2b79257625498f2dd070a7e2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-minimal.R",
+      "before_sha256": "fd8d9954674ff188ad0258be683084add09bf589e5106ac125d2b1278316bf99",
+      "after_sha256": "768441af72b21a8119ad70f0fa3c87f8407bc6b641e001a648a47271e1a2e34e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/sunburst-common.py",
+      "before_sha256": "55ba1c62db860f115a6549a31ab4cef824c9cfbfb979005c71bcfdaeb52380ab",
+      "after_sha256": "84fabe71eca4df70fe70805a75e6d2e2421e65073f6cf0d90dfe2ae5df974509",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/sunburst-common.R",
+      "before_sha256": "48e210fc311691a9aa63feef7581612fe6ae3e9685bcaddf0367f664d8207062",
+      "after_sha256": "7dd8a10dae53786d70ed15e43f7a0c07c28f6140efe718766c4bd82f42234dd8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-advanced.py",
+      "before_sha256": "4f79ea31af3721989bda7cc6d1ede8821d6f9d7a76ce4fafe984602d929ae151",
+      "after_sha256": "aadc667a042bb068bee8ba29595dbd7ce3acfae59dd5967206fb19ecb8ab0ba0",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-advanced.R",
+      "before_sha256": "558e5e2bc17bd98a0122d5bd9e98730dbfc97dd1ecd494c3536b80027721239f",
+      "after_sha256": "2b98b7d8f2f61183fe95e284a2068808faa6b9ef12e7736d1b6c416298e6674c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-minimal.py",
+      "before_sha256": "0bf62df3a76c65fd4ab1368189e4ec43648d84df6c728a4e435d725b0af9d129",
+      "after_sha256": "ea32a109ffe41a04397b78ff6d374c40137e976f28086a2393ab6a1094d0b102",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-minimal.R",
+      "before_sha256": "09ba383fd6255330ef08268179ffd627e07be73f0ad41b0183ddb69fe2bf2120",
+      "after_sha256": "264d83519bd06f2f5edb2c113e37b43e80e4401f496437fb67cb229eabe0a125",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-group.py",
+      "before_sha256": "25348d84e3f31b2047845143c5e119bdc13fbc626e9b4b2102c91e52d559e273",
+      "after_sha256": "f377381e0ae51e1dff05cea9c41294f22df1a24a370369db937f64ca284458e4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-group.R",
+      "before_sha256": "7ee8c369c6ed2ea985618ea9b1f96621ea6c1ba48078cf4958dc399c7b56c767",
+      "after_sha256": "d4f811c79471faf48222ea0f71edbd61400e73b1ec34057fca43562bc6ab4e2a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-dense.py",
+      "before_sha256": "5dcfc1ee139af9a1fb3f399779ada4ee09ac9d103b180dc2fa752a6251c1d8b8",
+      "after_sha256": "26adcb4da8f3189a41f3fe7970363611dec9d7dad797b3147a1d30101761ed83",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-dense.R",
+      "before_sha256": "fca72e43bf2b37e2343b8e486374794b2c0780feeace67065dd5c8c3a05db735",
+      "after_sha256": "fe2beb5544b391a18fad60e905b2d8e9a59f2891c887c02313725ae1297e083d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-facet.py",
+      "before_sha256": "ba9de4551418c76a63d0551676fd25c2f2ae0951622d5f2153263163446b3ab6",
+      "after_sha256": "8e7b4875bcb416cf4a74edac75e1cf6ef07a4b91dfa5d7df674355325cda5d7b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-facet.R",
+      "before_sha256": "d7f79e5fbc7574d40a248d70995e2b8a86d983e078260216fab4899eb3bc6c2a",
+      "after_sha256": "974ce4a817b590fd87560762cb28dbb67025be47890c49a9c4935026107270f5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-minimal.py",
+      "before_sha256": "37965a369ef6d209ecd89f31fe479d82e3fd06d4a2433d9d19496de00aafb352",
+      "after_sha256": "9513d136c743554f55d15bc4a4fa2e228a0c97719d0b26d209878f8eaf0131c7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-minimal.R",
+      "before_sha256": "d24824d2ab9aa391ea914cd4f8ab9f55ce561aa8f62a80b10105a9a981de1486",
+      "after_sha256": "f1763b7459c0f62abbd847493e1311f025e1c43b00c9729b05c8e53a72085ee8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-common.py",
+      "before_sha256": "f34e411fb08ad1aef80104616a35359c8ee9de7c9a70b04c32d283054bf89a3b",
+      "after_sha256": "5938250c3fee7547342ed75a7bdb3c57111b45d089586441349d236c1bcaaaa3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-common.R",
+      "before_sha256": "be7f3f46045286f5bdf07681bc63668081574b89775681ddfe72f2591bb948b5",
+      "after_sha256": "48b8b3b9ccc98fb7d213b9864cb61adc1cb1417c5f6a07d5f057fe2d8e1bce33",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-advanced.py",
+      "before_sha256": "a929266bc56aee8da550c33c030cd01b736072efd2f7189ecf47ff2639adea4f",
+      "after_sha256": "8144e5ac8fdbf7be2755b867f1ef66d2f3d45e7bcc9fed4a609bf572aa109d55",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-advanced.R",
+      "before_sha256": "92ac9451e7b21dc38aa92975507af038d6321a19cd7fc7dd24976f7e5d63f685",
+      "after_sha256": "4dcf1ecc6e8cbe40ac93afa9dd1f45898162acd67ae3bb1f12eafe4696c676c7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-minimal.py",
+      "before_sha256": "1bd01519dede9c97ef201b8b08e22969cc4621dd05efa6e33b77b607526b8b68",
+      "after_sha256": "d67ec2391ae173b792dd763d9bf24d9a147d018bdafaff08e3cab2c2dee7cf52",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-minimal.R",
+      "before_sha256": "eca3d9f70997f9cbf15a08655cada22fd7f2153fe348ff1fb820ca0239d6501a",
+      "after_sha256": "8b3a74bc698203aade180480ea42d5b9f3f2c82ba9c0c3098740aefec37a523b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points3d-common.py",
+      "before_sha256": "d67d99fc0cc5b89f123bcb0c90376c4ec36c0607075edea43b456934a6d2fe98",
+      "after_sha256": "62860dfe1d17b2e6f4d0ef47c1d597124ec8db7806e62fe8ec4be1978a72a371",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points3d-common.R",
+      "before_sha256": "6fa0058570eda905341e3aea3ca6362295a01782e1682c2fb55e5021d870a012",
+      "after_sha256": "187619f62b32d71bc6ad35f68b9767f2fea859a6d6b04308aacf540a4a74a4e5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/path3d-advanced.py",
+      "before_sha256": "eb49c36ccb6f8a958719087fb240692bb79f638d063712c061e1664c106c1d2b",
+      "after_sha256": "f8743793aa15b59bc23126094ff2dc492563839d5c0a5673cd5d0f2aea65b6c4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/path3d-advanced.R",
+      "before_sha256": "a024fedf09dd5bae31aec07d7c531a04480c47a52e70a950c742105582ec98f6",
+      "after_sha256": "27d40b9dbe92fd9e0a0eb2a994e2bf1ceb1ef8d85df38f60a07e34786c605d2f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors3d.py",
+      "before_sha256": "55a375c540b467d52e49cb90859a5ab1e9c9374ff2fb85204f84bb22d845af66",
+      "after_sha256": "33b78dfa2238b8618b7b921bbd085e9cf8014b627a940bdf432948687ed53914",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors3d.R",
+      "before_sha256": "644eb49f2062b6d5061fc013dd6aa407a8ab305ab1ccff1a4aac5891947df040",
+      "after_sha256": "b11300b799f992d4040df7ac225a2224e8802842403164a5f4f9163d27c7590b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-views.py",
+      "before_sha256": "051b23d597630dd7960c93cf05a47dda64c4a5c99698ce65347b933b605d665c",
+      "after_sha256": "c3e36e1f556e8570d3dfd507c327d8cfaa5787ae598e56cc8da5a255b4be54f5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-views.R",
+      "before_sha256": "a4166c5e53db11eefed562a7f428fb39a3303e8800fe6bfd85b81a3d28247409",
+      "after_sha256": "d6f407dc611c7fad1822997132393d4b82f48ba34152b4a9c7ebc5ca1c45c20e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-planar.py",
+      "before_sha256": "95a440e1321599459adf8507281f94ea8cab9d066eeeca825913fc06117e1714",
+      "after_sha256": "26412f249094f20e21d8df57f16f0848fa3f76f3d8c3668513e0736a6c432294",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-planar.R",
+      "before_sha256": "a6a318b6cc59106b22df0449c65be5a369844dbdb731c597a7928b3a44ede2e2",
+      "after_sha256": "ae66abb653cfd135d4826e849168b7c663134750d4f0e87e84c10315299c9df4",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-common.py",
+      "before_sha256": "15aaffc1cdce811fe69a47dc30f3954f93a3a341129c9bf868281ed14fb99f1f",
+      "after_sha256": "8cd65b78757648c9cc94609978f58a27a9419757a66af2333de528cf7c0523d8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-common.R",
+      "before_sha256": "e4d4819c370cf15231b1aace94950cd5570a4951594ca3cb521da1639f8430d3",
+      "after_sha256": "03948e9b5643a154f315bb8125e1d2e529e22bcd487f61016c3a55930a1feb72",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-theme.py",
+      "before_sha256": "d0381c3be57749b214411e9738c086bfb7b7480f27afaac0b9986458742b0f8a",
+      "after_sha256": "5296533c6b609de27913f2b255b9544e2f9ad3d2aef954dd08be3d627a8b6ed5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vectors-theme.R",
+      "before_sha256": "6c0f622e594ce1e27c30ef421663a3cd1c40a931ac72f478aeedc1d5f8ff35ce",
+      "after_sha256": "a6da6135d59c684f606999b10d44cd87db51848ed9538f2f69d20833a6f9ae6f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary.py",
+      "before_sha256": "c02f8533b600ea3bb011606af1575b8dafcc41e8f23b51c65634f38b3ede1036",
+      "after_sha256": "6b2cd190441c3ff92514db9724ba70d42ef87b8ab504cad1a8883dc0b969fcdb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary.R",
+      "before_sha256": "ac4d08f7fd33925c3c7e75bc38e71cd9fb695d7f61c34b19ceecd2fa7b527443",
+      "after_sha256": "38316a31e9cb3256b7fc38fcd81dff62d5d463fca5db74e75c7c48c23f4efb33",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary-common.py",
+      "before_sha256": "a5425631723ed4e8635340fd092d7ae9119f2b91e08a767bd036f097d7192c9f",
+      "after_sha256": "fc821ead3b67802f23d7993f282c3ddfa952b2a5366b225b28696a18cc30b7e8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary-common.R",
+      "before_sha256": "757271b8f7859a6baf7a4ca9d38aefc45cc28186ab05b57edda7abfdf532eada",
+      "after_sha256": "45db0d2eeea7dc5d0ff50f043dcdb7278d1802e6a9544b6d3e54a0ad11d77c3c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary-advanced.py",
+      "before_sha256": "504442067b60c18e23c0588fd419e56bcec6eb2f568880967b424d20e225053f",
+      "after_sha256": "1e07b04c5ce41e6480f15bd916a5bcb9a788337a3bca25c23f78ef69bb169f9d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/ternary-advanced.R",
+      "before_sha256": "f94cd97047eceff4aad1fc820521684db319a766c2455f2d54ba11cc54b57d1d",
+      "after_sha256": "eb90d9c0a36b813152bf9f9e1f389612498f967b7a7cd3c8ee6e4d9bc584e1e2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-minimal.py",
+      "before_sha256": "3a80ac94e518f197a02ff83baee7a019591c9894d2984b0a05ca88d201be23a5",
+      "after_sha256": "3e97f8019ead2af765177b6ef01ef69f64cdb127445ed287aa0cad011140536a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-minimal.R",
+      "before_sha256": "935d39c471dc2b93b2dfea83a04b781790a4f0b0cd4047f288b8091be1446b10",
+      "after_sha256": "85fd89acdf173c0495d99b9f7233fae6f4025b3a9203ea9e1109925022bfb296",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-common.py",
+      "before_sha256": "eda6b2b6487371e21bc38c3ba2c02f1c5b6e95fc7cd69cc413f9728d1779482b",
+      "after_sha256": "ead0139cea88ca1ca03eb8dfcd170f69d3e6027a00ac62e52bc8968443af5d9f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-common.R",
+      "before_sha256": "f7aec9337d164a02f69823bcff9a5f7b5487113f42f239dd80621e5734019db7",
+      "after_sha256": "ee1ff635a50630969db076e1b7c60b62d180ab7a8eff64e8618e8b37713cf7d8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-advanced.py",
+      "before_sha256": "3cc4d6f11ad606aaa1ab45dd4b6d24ac0881adea8d2d9b3a3d49126570418dc3",
+      "after_sha256": "18097e42e31a9ec5866bcc99307f074c9e4eab13a4e8d66678663621f881a3da",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-advanced.R",
+      "before_sha256": "097baf2a20123247e893cbc44b30e840f2d290dff43e079717cd24a5818e5f1a",
+      "after_sha256": "28b925972b9984945999ff8001a8b14107b00599e0523d573c76b302d1b52e3d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-minimal.py",
+      "before_sha256": "2f4e1f8d1b6dcdaa498edafd1d6b97aab54a5d5ed2d1831da3dea1127eef5e75",
+      "after_sha256": "912b9f0ef9154f826f282ffe92caa68e2b56e27a45c8bf6a1e937f3a3d8d02bc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-minimal.R",
+      "before_sha256": "095cdf1dd339b58cfe5b32b4b7dc975c7deab759468aa6471268326a5c393d16",
+      "after_sha256": "5407347ea8e3004ef708066c12ead113735e84f772e9850809727532c1f682fd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-common.py",
+      "before_sha256": "7f801eb5f89b3df516f8d1dec6bbe933f523279f8fad3dcf6d312c11ff9a8dc5",
+      "after_sha256": "0c0c0c4b29fb9faa3ec7bfbaaff8936d1d01c5428b2ed56a846b737a6816fad0",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-common.R",
+      "before_sha256": "6b3f519a080d3736e7aa7a3b72e55765fcb30f2f12e1f83c3c48db45c4798481",
+      "after_sha256": "08bfaad71e92e8404c002d6f2984c71bc0c4befc0dc18926909f36a730947aa7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-advanced.py",
+      "before_sha256": "1e6d3acc49eb4ab01f8abfe62361de79c97330f82d83304f6435a8311befac10",
+      "after_sha256": "9579d8836002c0070f31cf7c39e84253df6408da2dff6e710ad0028e6e441ede",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-advanced.R",
+      "before_sha256": "1aa67b45e77ba43c156bf4a39871190e64ea4b5f52adee8fb53d7791e9e4f51a",
+      "after_sha256": "e6920832a1c1260a019bde7d95026ad1d7e60968018f1bb7559af22e09118fbe",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-minimal.py",
+      "before_sha256": "100fad87931f579a5f9d14f63bf46df6166e20fddb2c78d76f516e58014fc8ad",
+      "after_sha256": "5c82e50087fca4445dbb64f4a130760772dcdca686f1312f2c0e21e78541bacf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-minimal.R",
+      "before_sha256": "1c46173eb1a6ec9b95ead02f7906f81b51be9eb80fa52c174286487f551b6311",
+      "after_sha256": "5038e624677199b42393519c26c82ef7f6859c9f1d976970801ab2caaf97b58c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-common.py",
+      "before_sha256": "a123b60040caa601e1e36e91905c6ffbcac64ff4c7ec3e6dbc5ff59e2790c7f2",
+      "after_sha256": "2c9b1de2df4e480d927487c1373e35171e0e7f662b7fa7d108c3988bd5925f98",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-common.R",
+      "before_sha256": "1facbca0b17bd1e30a22b1fb7e4dd1365d7bb994c44cafda1fcbb207219092a1",
+      "after_sha256": "dcf248dd09bfb7b8f6559d23baf6ad7e92067e9a9ada5750d19a0aa5cf2546dc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/sankey-advanced.py",
+      "before_sha256": "1a228d745463c2b65c8afb852ec63b1dee899426b9503091f3605359d10703ef",
+      "after_sha256": "8819aca1be4d5cfec403607163cd51f84b7676a5b136611820f9712df12335f1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/sankey-advanced.R",
+      "before_sha256": "0446174f6e9490e1c08df1c6f3431f5cabfe7dea7e28076ad5a4add386672a86",
+      "after_sha256": "25a0161c0e8c9d47fe4e2bf0d5f4efee3671de4a7d0cb4c168ebaf296eff8c3d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-minimal.py",
+      "before_sha256": "0a282e069185d67dbe18934e82b949001d124ac0dfc59592195513b0c3f2dfd6",
+      "after_sha256": "1a8991c98768fdd94b27d33ae5e319cef3f1b6ba1ae3f84d7a3702dcd2b96853",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-minimal.R",
+      "before_sha256": "81f2120feede200c9835a63acff8ec72919df0ced60ab206696f98fc4fde438f",
+      "after_sha256": "19ace367925d79482778ccb78e4af19f555e24846af1533018f7c778a93ab9cd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-common.py",
+      "before_sha256": "27935eb4eb48e1b4364aa689bd556df584aa1280c356c0894100b7fc200eb4d9",
+      "after_sha256": "9c76a7e3d92ccd0d0796391c7393dc6aad2b1299dc980ea759aca8e2694af6ba",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-common.R",
+      "before_sha256": "0e21f2e65c78e0849dd4c7ff7935825370ff304031e90de38c31e401a7f7f1f5",
+      "after_sha256": "d2eec691f317bcc298b8ac94cf6026075620360d2badef20ffad98cb7443fc02",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-advanced.py",
+      "before_sha256": "04c89284c1923f0f6b87b663704243ecba36f82dbc8905d3222f8880854d4932",
+      "after_sha256": "7796d56db44c60a7aa40aaad8c25468fa94134c23e5dc1aa5d07de8f307c2a83",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-advanced.R",
+      "before_sha256": "baf8314d348ded1622c83fc84c788cbea23b8066ceab9477f4d8adeaef2aa11a",
+      "after_sha256": "a61d4c460fe987d04f6061a136409fe107ca5da44cae5704d97ac27d44a2ff6e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-minimal.py",
+      "before_sha256": "673c432a923de6da97a1b78b3c3b97e748b39f199a484e79051e9b6595f140a6",
+      "after_sha256": "ba4afb4be2ebde79b1544d253fa65395f3a91d7c2534ff4fcadb06f0106850a6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-minimal.R",
+      "before_sha256": "b217969b8aaf051e4deac9a91578b52339df9fccb4276fa0053fb05816670a75",
+      "after_sha256": "bee1f768c85d0f974797440e0a00317dc44ab5e0ad7b15b5750dffccb7ac9295",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-common.py",
+      "before_sha256": "5cfe7893e8c15424b542b7f8e7b7fa9d9e547f798830564244a61212cf0f3e4f",
+      "after_sha256": "e7d2480fb4071c75bb533dfd7219dc465aae310776771ec6899c9f4726f3efd8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-common.R",
+      "before_sha256": "658c4e5233e4ac7c8b6d8bdabde427b1080b5c2210b67bb58eb6f30508cebc6d",
+      "after_sha256": "ed79a2f7283fe3a58da2ba3fb7a3ce33a7a93133dcb93791393ba7ff6725605a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-advanced.py",
+      "before_sha256": "5a8bd4ca22b26740109baf71018e230e594bc08b59983493c9231570b99a66e6",
+      "after_sha256": "462f5006f09b11539f1cf2213ba96fbb76f178df75a238fdfc98a54bd7f26fd9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-advanced.R",
+      "before_sha256": "d2347c740cc32bdc8b4b2dfe28348045168a7f7fe71a37f97b3952907a500450",
+      "after_sha256": "ae5a12165068df7d620cadf2b0eb537360eaa81babd07d5d873cae52f80f3cff",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-minimal.py",
+      "before_sha256": "4b70ec38c42e1009518c81957f68a8608c088b525ca29aa024ec68dc23a0b653",
+      "after_sha256": "f9c71d9c0d9d5d07cad52fd0449c8aaa5406459e0921d3ac1b6a482a4f91c749",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-minimal.R",
+      "before_sha256": "bccd68d5999051871de5a1c33811d67fa0cff94ee1e4b05cb4b39b49d6b18a38",
+      "after_sha256": "d00303caa41fe7d1a88a9144257a73769d8f4d6f7f5faec6dfd18c8baaca1210",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-common.py",
+      "before_sha256": "a4f6ba8a24d905d6fcdd6523b01f8e1d7829bee4a664786b094e88655c420571",
+      "after_sha256": "28bfe3501ba8b68690e62724e1226184e6eded359453cea360763cef3a7b0bc8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-common.R",
+      "before_sha256": "9704b6fcd7f30aa9916cf7ad295a26473f653801cfac248edb2afd2978f2e6bd",
+      "after_sha256": "6537bd9ad45fdc8eaa1dcf57aaf16b3b4667fc22903aa3f6fdb8efcb36ef8e2f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-advanced.py",
+      "before_sha256": "e7a11ca72cc728b51ae713727a2b62b6a623cc9145e215ee683dcbf98abcc98e",
+      "after_sha256": "35a5bb89e61d356a7c3219fb017635baec4da1630de6084f3f1465246fe1c5df",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-advanced.R",
+      "before_sha256": "56be5586c0b6ed1e02a00013558a2571ae3fa1bd6dbf5a33e3904bfe2c4bbc09",
+      "after_sha256": "1ab7db3025304e26ffa000a4988a3109fdddf5c83c7514c4afbd5d4c3c4c18d2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-minimal.py",
+      "before_sha256": "35de37c669edfc5581ffc1636017f2cc40987cd69897e5400d38464f93831a66",
+      "after_sha256": "c05b882ed68d032f4ed6de5923b8a6a1fb52d4d67a72bcbb52672c87ff6fa61f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-minimal.R",
+      "before_sha256": "b37256cbcc9dfbaa5155b2c4f340786091193aa407744b5f4b64b47d270e89b8",
+      "after_sha256": "51e4b072cb0dbcafe53408d875dc4853f45f7759a04e31aedd4c91f04f4d3002",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-common.py",
+      "before_sha256": "8dc54cb6ba7ce1752614ffc0316a31cc4a70f9f198107e2ec713248d42e36652",
+      "after_sha256": "4e551d138539c1f10dd3d1279c9a975ddb89fe80a1ffe9c6922b758f90b917c1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-common.R",
+      "before_sha256": "c820ee98016787f0b39524d9e14506ba42a97e8d642d6f46b6f6b226efb1a108",
+      "after_sha256": "949358ba4c1b0ee4538dc18ed7cbc4cc0fb5d09dea0d855dba73715f62083d35",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-force.py",
+      "before_sha256": "81aedf7b1bc19a1e8d4e0a70461e3a4e9997af7ebc8b28c8c382e424df4b68e2",
+      "after_sha256": "dc19c393d5cf3f9fd57f74451f67746487bb940384a7ce98539bfbe915c1aae3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-force.R",
+      "before_sha256": "7c1d0fe3a5058482d1c214f826b396a2b484ad9d3cc2da38bfed674841664852",
+      "after_sha256": "f61dadeafd0f25217238574376c0cc7e631402e471e4a895283e8f8fa7c4d586",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-supplied.py",
+      "before_sha256": "3369e333d783d6cca3747ce76732d8daa9e19cc583dd10a350a2103cf38afa14",
+      "after_sha256": "331af802dd97086de0922bc3a8a1349ff512ceda2813dec575eeb070173a7c79",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-supplied.R",
+      "before_sha256": "3e8ebc581bcc5361cdc7d9884cf06697841d7af00a3c819948483ef28bf9b8af",
+      "after_sha256": "70723fe8a23f77ae77ec9fbca580cc762c06b21ac13cab682ccf93a714a8172e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-minimal.py",
+      "before_sha256": "29f04973dce7ef9ca3715e8457f437dccd87a80b85fa1cf05dff1bd6988e0774",
+      "after_sha256": "8b2751b99299df7f179ad02a86db4fc531343e9451f3ddd3a8413b4f6fe92636",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-minimal.R",
+      "before_sha256": "1d3973f756fd4149eb6b8d02cf5fdc4c61db6a9e1e704aaf9915ba3b54dcea61",
+      "after_sha256": "9603b2cab06cdfe649adc85e98c3f5397f8fdfd0ace4b665819ce68e8af1cbbd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-common.py",
+      "before_sha256": "9c71e22a73fe517d86dc45e79e9b11f9fbe380d916ead4d1d27c253f94e5c9c5",
+      "after_sha256": "eae3f98e6d6be1e44ccd156747110ba71cb8b93c0efd7f15df917754cb7ef801",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-common.R",
+      "before_sha256": "fb387eaa6f528fa1bfe6968139010daf2f492b1fda065f4828685fb8a881e1ae",
+      "after_sha256": "ad0c0ded357e2cd1d153de4ba72bc2cb3c143e38e19a27a27f93c86eda8253fc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-focus.py",
+      "before_sha256": "ea31c1638197424223830e18de3187b8d2a464aa31bcb361543064c3125b5e06",
+      "after_sha256": "7836c9418f90aa23a674e43d4e3790b1605a4bfeefe9d5a5a74122ad9a1991d6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-focus.R",
+      "before_sha256": "e36f59be85be7c893206db071801c28ece4bc596fcbcdcaedb6b09ccaee67c0e",
+      "after_sha256": "96f7e95e2b62b0a7426a53b9e1eaaf2f0500a58652b5e30d8362157b6b8786c1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-reopen.py",
+      "before_sha256": "74119ac3d00017b3c03135f2a2616600089b6d200530ed140c4c4c72767de132",
+      "after_sha256": "0dd953c81b41cac3d325c9390c2546ee5d81732c92879a8c345d8fcb32a9f5f2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-reopen.R",
+      "before_sha256": "3da1e84b3423a73e9df1c4430e44c2b85004f40972454c0ed4766d8a425a9d18",
+      "after_sha256": "aa3242ffdb8ee94aafa9b6c235ee70fb25c1a8263637dcf2feb992f85e2d8d61",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-minimal.py",
+      "before_sha256": "1abde9e6d559bf34c74bdb129da42bc54d4ae16b795cb689ae08d80733875df5",
+      "after_sha256": "f62281814cc5837480e5cd99b60e30ad354ccc81c1874390e6d8385fe758b3b7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-minimal.R",
+      "before_sha256": "a7d33cf8a91b15f17b7fec3b973050845b57011865580481a5576e6aecc4bdb0",
+      "after_sha256": "953f82d3ccecba155d915d9f7c2f43191286655da7d26c8f92eeec334b4beafd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-common.py",
+      "before_sha256": "f39b51b122f46e7c8819e093297896dab1e10e9c17cf25ac4751a086b6ed1c4c",
+      "after_sha256": "51a9c82100078d5b9df5fca4ac2163302ade1e0cf041e38f7a0e988b58508f2e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-common.R",
+      "before_sha256": "caef2cdad06be1447772de50bc8eaed3c91c0d1dd71895573ca804e2c9399fc0",
+      "after_sha256": "a21b635fcafa3277c0bfa57dd75cd0e619be6be8836e003b2ca37f6f9fd1790f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-advanced.py",
+      "before_sha256": "092436963eca767d56c45fcf23c326f7dd285c59122b6d468fc4156c4a5785a2",
+      "after_sha256": "7be81bd6014e2e774523b132e0517538dfd8dc9ea75a92fbf2cb19c15129ef9b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-advanced.R",
+      "before_sha256": "1c6fe487b5adc4cac60628cf846d5db2f376d666b44a19328109b2345892a12e",
+      "after_sha256": "260771151035df29ea44979e0e395df3feccb49dbbf6c80a8db7566ab8602b00",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-minimal.py",
+      "before_sha256": "2cf6bc82fc3c9cf69b0d4a7a12e4a335ef0628bf050eec104a1e80ca0a7feb4b",
+      "after_sha256": "4ba0493aef990fcff51af742c3143e3825e062af485697cdf9bc2fb41e8bd4f5",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-minimal.R",
+      "before_sha256": "be3066ad888d5ed288c5fc5cc69b56cec78369bacc300678ff087cf8a9d3f969",
+      "after_sha256": "260cdeb3ef4d343bb0c9f4603fd09d8a0dea8511bd68bffec097c87516b3bc52",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-common.py",
+      "before_sha256": "446745459ef9723b2a8ae10e8a440a72ede2cf30c17ef8e8666bc8b25c1e155e",
+      "after_sha256": "909747cf215917290acdd5834eb23411dccf2e39ef1ecbfe5b28d7d0ca1b396a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-common.R",
+      "before_sha256": "8b58b3b2cd3fbc965cc2207dc20bad6e6b8e487a6e509a01c3e93cbcb44b2f61",
+      "after_sha256": "7a7dcf9e08ba49b6dc50eb0b8540a47342dfc5ac27ba59c6fb6b0f99f9b920f9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-advanced.py",
+      "before_sha256": "504423c0e4176807e8e6415f31aca17ed2c362ce7dcdcab382d1ac1ee3f807ce",
+      "after_sha256": "8d8542dfbf8e35ff7ef49e49e6600ff855ddbf8a1ffcb521fead9fb4ab656a54",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-advanced.R",
+      "before_sha256": "64aaeda2708c50bba79d5dc9b220b5ec429ec43b63cfb3124766a29e59bdf855",
+      "after_sha256": "4f2a8ff708c0becf4d1b17e1306956e6ac8b4501c47abe50a9ea91ec54b7060c",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-minimal.py",
+      "before_sha256": "d25ea197b07b7da1b2e2e32f7f63373c212e9a86bfd82c24138ab487d458c099",
+      "after_sha256": "146efa4fcbb4ce6f230f9ae9d0fdb8597a9d7bba6a5c3e96b778a4c311047243",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-minimal.R",
+      "before_sha256": "7761f9ec898693060871d1475db3ca371ebc7d989dd5084058c69179a25c3973",
+      "after_sha256": "87c4a6d6db108c02a522095a6e200b4f5d0a223951fce97e4f186017d1bb3ae1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-common.py",
+      "before_sha256": "6410f8cb2aaa0a20fc2fb16dc09f8f40eb409b1ede3de8e9402bd87e8bdf7cf3",
+      "after_sha256": "57ae6d922ae2304bb2a324e9a4b74169ff051357df9e2b0d9c2d56ea192cd508",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-common.R",
+      "before_sha256": "c3ea8ad6784c514a9413137893af4275ce1a16a8d214e1a31e2ece9fc890d2be",
+      "after_sha256": "98535233332ac3462d7c03d24d77f09e9fff2bec0fb9a95a945b8eab4e4607b9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-relayout.py",
+      "before_sha256": "bc884b38cf8f73d5461d9da5519f3cc8b31b3e69a3ddf13b5f215f278f43ec27",
+      "after_sha256": "ac041db65443cc8e00b2817d8fced5cc255995d750d7df8b4f1318a8a2aae60f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-relayout.R",
+      "before_sha256": "24f311c8628304807664bdd61deb71c3b6562408b69b9ffe80a49cbbbb4dda89",
+      "after_sha256": "b3a8c252f4b125c43571820e30f3c9c7a923091c31fe4fca43a03f8a048c513a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tabs-advanced.py",
+      "before_sha256": "75eb4e4e3d6642d515be87cd4d2049d913407b91466a7b3699aa34445e399459",
+      "after_sha256": "1bba5cf654f4a67b1097e27db2ed77c660e9b61643e0c9b81daa519079a225d8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tabs-advanced.R",
+      "before_sha256": "2ecc8bcac3e29868680662b28d30eabb6db6628004cebf7951f5fa585c6d2db6",
+      "after_sha256": "9caaf82908422011837f10b8e6aa737692dc9a2ff1d9df6df79979c07f0d55d7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lifecycle.py",
+      "before_sha256": "9b2c8b3f30a34f7c776a13ac3fc7038c7fa860487aaed2bcdc5ac2bb17dbcadc",
+      "after_sha256": "926d0468d18b085a0f6b1a83c7981d125ec6095446d2834f969ad11ccba6c946",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lifecycle.R",
+      "before_sha256": "7aded0134213a13eb93e9b819d535daf8ccd61ee407094c476d734291fe463ae",
+      "after_sha256": "ad45d76ff729fce3516bf5282dd7d47ecf9b54c97cf0b20d8ed1d25cc8dbd60f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/agent-discover.py",
+      "before_sha256": "12c3be091aedd591017dfa6768381859667b3fbd8802b57d79515fedb87ad1e7",
+      "after_sha256": "12c3be091aedd591017dfa6768381859667b3fbd8802b57d79515fedb87ad1e7",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/agent-discover.R",
+      "before_sha256": "81681883befc3dd2c25353c0ab010af1cd12d24fd7716a15d3910cb02146b2dc",
+      "after_sha256": "f6511eb5fb1ddef06f1101ca2fbafacfc03346dc00c0e1af33ae39876c23b6ac",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parameters.py",
+      "before_sha256": "9e266b8dc98a9e4baadb4bf378642cb7850d776f118cf7fffe41b2dfc77569e1",
+      "after_sha256": "2f4cb19ef1fbd2084bf8888e285c994306e4a6569d867546d732fcb2182fdad2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parameters.R",
+      "before_sha256": "23a843db7ebec841d6eea2aed05e433682b54f3fb914d8dc9e4c0bda70baf3ab",
+      "after_sha256": "f7890d1064c78e9baf79615e4b1231c03726b95d1d1c8c2b6029f0dc8660a708",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-installed.py",
+      "before_sha256": "62a2c4a47184d2735781147f8353c9a88db06bcb6a8c711b35bf1e194880dbde",
+      "after_sha256": "d5702c389623a9a5c73995281827614f4b457858400c93e9376d8b98ef7539c6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-installed.R",
+      "before_sha256": "b30cb2726ff40840f79f29e55c0351e7e2a1f949ad41723f2accbef25c86ffce",
+      "after_sha256": "3ecaee889162ac711472c1c3e23409ac91666db6e155383cbf486fca080e5249",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/update-continue.py",
+      "before_sha256": "db64115f2682f777fd8ecb0f53911e10133f9439de4438df7cca94285be33d9e",
+      "after_sha256": "813de9276f08623bc5834c35344ac401dfa30642c1e06dc094ae0f86f7bb5b28",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/update-continue.R",
+      "before_sha256": "84fe0af79b598a4ff616dc20dd819b0987a0d2cfa8ebf10d253cd4cce1479786",
+      "after_sha256": "a3621b31d4e3fe2380a2d4756526748cf14b2f8b7a2caa40230a372204bcbb04",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/data-only-interval.py",
+      "before_sha256": "e052492f390ab87e39489759eaa562e9d2ff17583c4d79abb8441ea31a45f2e3",
+      "after_sha256": "da9a25eda202a049cedc691df5cb65228db5813851b687e5bf572b81c011f1e0",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/data-only-interval.R",
+      "before_sha256": "71a031730e6770d1cfe4ecae2f8f0e92707cd1472ba46d45005c34b58e4d336f",
+      "after_sha256": "828cc70361d143705e4977a2895dffec9f7d332e3bceb013282760f1da64b9e8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-customize.py",
+      "before_sha256": "4b036aedbce5eae265deabff557cc0f420b50922d21bbb5fe2abaefcc7f6c8df",
+      "after_sha256": "13c0655eb5284bd131fa4264c083db0af114e03bb3899ef5ebcfc19f243274bd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-customize.R",
+      "before_sha256": "dfc2eeef7cc6f41702ac8accf20e0f0c60baa4e0ee1c8a034093055b2c1a7953",
+      "after_sha256": "987cea0ae9b17042e10588ee65e1990e30cafc75756e3a84385cbb19a75b7f47",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-spec.py",
+      "before_sha256": "b9092d0f587693b6209c7c337720659ace051034abce57e6778cccb538b7d78e",
+      "after_sha256": "a90b97ac90bd1a62cff39991f1fa972b909f564285257a0d2d0e3ff567c3cfdc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-spec.R",
+      "before_sha256": "5599da712ebaa79d9637809bd8153ce1f0095a4f030b79268b0ab1d993fa78fb",
+      "after_sha256": "e7ac409dee0d39e98ee3706405eef16231ab7d3a8822cc8083598efb1cee6666",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-native.py",
+      "before_sha256": "5844e36221f42888a344333bec3e37b729742fe2cfafcb142a9aa70da7a61e82",
+      "after_sha256": "c9fd342eff6cddda2c0f33ffbec341661d003f149dd5383a8f6f8edc15d94008",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-native.R",
+      "before_sha256": "03c13cc99dd5b7fdf1da71b9de4e8b8fc68defee2654ff4c13ff99c3ee184a8f",
+      "after_sha256": "8bea3ff37eac0b1400baba59a1340cc034d5c3ed4a38054f81164a09fa7f0c5d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-studio.py",
+      "before_sha256": "273661532ec1a1fbe99187ffa556f813ca9f8747515a859a316d3fa46d47c35f",
+      "after_sha256": "ac50047cb1a16676b656f58fcdc30656fde83b04087565a068d9246182911fb8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-studio.R",
+      "before_sha256": "d7b211f7c854c24c94d0f8ae497dc7fe6d854ad6e03aa099b3e6b38180670d59",
+      "after_sha256": "86447df864d3772076bc832365e942d020158da2e9fbbed3a8bfa95cc01ed71f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-nocturne.py",
+      "before_sha256": "205755e64daacaca5ed2e033225cb0069c252da5f47a07a2d13adcb374dd1963",
+      "after_sha256": "2cdf0f1882962969f9f08e0345899013950838fb2de379236d6429f8e060d09a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-nocturne.R",
+      "before_sha256": "253de6bbd37816fab160b41a487a0c03c1f26fc7cec7a06f68750157e89c219e",
+      "after_sha256": "a7e48fcbe3735b7165584be6a4d5cce801306c20b80886301953c43819fff129",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-editorial.py",
+      "before_sha256": "fb4ae82a8783159ed9ccc7b9f785c0ae74c0dc468786084efd3a8225a1bbff3c",
+      "after_sha256": "e43afbc24c4b5bbd7bf17911786f7112ecc1b80980bf6e1d0880a6087d98880a",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-editorial.R",
+      "before_sha256": "a31d507d0f3e212d26e34811ed7cbcc96001c56cdd015c20a29cb84248fb36b7",
+      "after_sha256": "67288e6cd637860c2f3a8eed9b72e3cb7316b6f7eca81613ce777d097abdb35b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-aurora.py",
+      "before_sha256": "57d04caa43c86755f6ed45c26778c1a87772bbb20808bb90860674d0c6357042",
+      "after_sha256": "9ae72881a9a8d4b1e77ac1235025b20e5fe2544778a79ee0007053aaad4f3126",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-aurora.R",
+      "before_sha256": "6e0ca3dd815d144ace10e09a98656de022eccf4c591629d69233774d84b8e79f",
+      "after_sha256": "985ffbea0db6c3d246fe8ed16fe7b89879b338c13f3941beb56dcfe253ec72bb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-copper.py",
+      "before_sha256": "bc602297e7148440fff43af576f82afaeab93a6ecf18344dd6123f4cead51026",
+      "after_sha256": "cf04429ef8925695e4c64d38e89dc3bd5ab13b049ee0c2cb1dc8c7eccfa9f9c3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-copper.R",
+      "before_sha256": "4690385a889f541c5892724a4ad4ec376e1d1f3a95d3116108c22e1df5a3628d",
+      "after_sha256": "d5d2be4f897f2cd8c0fe2b1d0d6e87c3a45f58f2e4dde7e22cf5c91b8c27fd5f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-ink.py",
+      "before_sha256": "fd1f98175cdb1b43c4a8e7411a626bb6a4c1ca6ddbc64489104db11cd2592dc6",
+      "after_sha256": "e64e6512087e2062f5f57553db573ee378c0780630491a083e86ad092a3f1209",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-ink.R",
+      "before_sha256": "78d60eda4cec724d5e01980c8f22bc5aae874efdb8aca77b18e2c95c272e013e",
+      "after_sha256": "cc2ec7afcbd91689b3af15c75a8ac5947610b136bc72823f08b3efe03eae3f5e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-laboratory.py",
+      "before_sha256": "69aa29b6e883c91cf20f77de3115ab67a91de6ee4797927356793e329cdea267",
+      "after_sha256": "11c314af72bc9a8bf51f58f74a58ff9f07620717bdb994ade8faeb67e2408465",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-laboratory.R",
+      "before_sha256": "fa4a164e3b3d62d5b6bc1f460265b2aec05a596072579bae45f8082e1f128d67",
+      "after_sha256": "d06e07d04ea265a09c65299107e15003c1c320dea31f2040c103d6a4a2da5537",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-fieldnotes.py",
+      "before_sha256": "4cd304b2f60cbcf89342699d25c8cadbca8ff87bf2b4142d22ffe4895809060e",
+      "after_sha256": "557270be4c5ccfce24ce309dc428413a09dc594b529792552eb47a64682332f1",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-fieldnotes.R",
+      "before_sha256": "e98a9f63d486cf9c3f13bd4da8c65223055015dddd09e20d239198ad908c6861",
+      "after_sha256": "ffebd7b4835441486d3f7aa685c387fdcba6ce1a459fcbfca36750d4cb3efa16",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-blueprint.py",
+      "before_sha256": "4ca95165f0927e6db5745aa12605a90a993cf67872cece0f2d7289b9842376fb",
+      "after_sha256": "242823148459768953e79c80a95924e207c630f8a1e7ea48b2cb92b84e815f0b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-blueprint.R",
+      "before_sha256": "64c22ba10ae3d1c3e520f16f8790acff61b14328d90b0028222c81031f9cc384",
+      "after_sha256": "958e93ef93d9da80186f2aed758459f008ab9d227bdd6ce66f331da212cd241f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-observatory.py",
+      "before_sha256": "135ac2af601f075c507b02d4cba83dc4f23fee2adf24141a259cc1cceaced2ea",
+      "after_sha256": "e5fae0ba6eea2b142031e1d9b6c11c6122631e8b435c531be802cb1ec4c981b9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-observatory.R",
+      "before_sha256": "4d825b1fc6eceb8f7a293cbc22247b2e0cd37aed1e53854b1e3a7e59aa324c59",
+      "after_sha256": "a690c5c374cec59531debd3fe6afeb2f0fd4d0a37c0a28f0584a73f50dda89ff",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-clinical.py",
+      "before_sha256": "220dcd49c7061a8cdcfc0b571dd8b2bf9fd55b9824631b763fb02db710e0cc81",
+      "after_sha256": "10a57ca37765a113a83bc34e731032add57fea37309f837f02205f719abaf6e6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-clinical.R",
+      "before_sha256": "d61cbe69d41786a109929e971027f469dc1f8af263a0e259a11cd567a3971cec",
+      "after_sha256": "1233072cd81dd316ecfcf7e97eea2bca013b4bb7f996df6e0761745e98d849ac",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-journal.py",
+      "before_sha256": "2def58157e916927fee65b6eae987b18d2b9f89dcb0546912f925e57eca580f1",
+      "after_sha256": "9e0d793be353e3e6135939be512cea8f393171485969619d22095f392fe1524e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-journal.R",
+      "before_sha256": "359f0b50bbbcc72430df70203694f3c771a99c111ecd248142e5507e6acf3b83",
+      "after_sha256": "8c9c208f8f29ce611e252ac6fc62444bef05fd74419f13d52775b784d77718af",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-gazette.py",
+      "before_sha256": "622f560472376907958d33b7fb40babf7518625a07dbf2c5bd6c7f221c754c1a",
+      "after_sha256": "a2ef0f77e31838222a31dd18d38d068ba9f4feb67a2d1ed51c96ba54f6854d7d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-gazette.R",
+      "before_sha256": "375d5af9952668cc3310f277bc51578359c80598d41f5040039b5a6a42779ab7",
+      "after_sha256": "3c4033641fa84b665af53bcd5c23b232b2679afcf62f351a46f1cfc80dee330b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-folio.py",
+      "before_sha256": "c6e147f3d29c2325f667fda1c0006a8e13803f74035d063f0e6299fa3e11eeab",
+      "after_sha256": "f5fc71b17fdae185c9873b0f65b743a43b127a5c315df2fdd9bd1e18a5b77ba6",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-folio.R",
+      "before_sha256": "1b50ac535abfa704e3c4677ae39da8af9c52b8ece4f96e12e745b2a6adf723ef",
+      "after_sha256": "59c3c7a5008e8a41f453194ec6165983a13d8528369389a9cb4b949e61266c23",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-atlas.py",
+      "before_sha256": "8ec0e65f8d54c589ed8e776b04d6dd248c1216c8ea6e02e91fc4e68eb078ed42",
+      "after_sha256": "bf8e88c8fafd82b2c5fdcc649dff6626ba39802d9436b2c72e2b86d62ecde8cc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-atlas.R",
+      "before_sha256": "f120ff26e10ed481855dbdf22984a602e8975d7cb1b9033b3e73e1128984166e",
+      "after_sha256": "03fe135e86fdd4330102370b10c7e4fc84eada44d562b165e906b6681197a6fd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-letterpress.py",
+      "before_sha256": "2b64659471f49fafaa48f5054df9f7cb4ac56527c8d9edc13b98ae1c8fad4754",
+      "after_sha256": "6616ba5545955992cac748b55a0bf1503e5a794daf26c28187d1b19e090dbc68",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-letterpress.R",
+      "before_sha256": "7932b61cd293a625f7b4153fcf4bc7b07907d21b4a1ddaf33adc0fd7ecae1e47",
+      "after_sha256": "2f20a3bccaf5124e1881aa2784065e4bc6ecb5bb9b51fcdbb436acab4fa84e9b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-contrast-light.py",
+      "before_sha256": "e4943bb9076ecfd7421dfab46dfd6d7ba88c74c4e51832ea0fa5d9c1e66b68d9",
+      "after_sha256": "b62203c666368e12d85de9d665d1e4c8e72dac2dc22c32e7d4152fb59bbe817e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-contrast-light.R",
+      "before_sha256": "8f0d9c70747d58573c65bed4772c2c18b0d618152bba6e1d0bec02af0af5cfef",
+      "after_sha256": "fc3e432fcbaa505b55ec6674763e7cc05ab0b776d9df67fb3b0924e78671cf36",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-contrast-dark.py",
+      "before_sha256": "4faabc5ec576075be79c442c31a7b8386e9ebaa863c96c80acb1c3932115db36",
+      "after_sha256": "c5717f9527404b23166bbc8478b1eeff019ed104284a67a1af7dee8079da0b77",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-contrast-dark.R",
+      "before_sha256": "bd8e5b880c953e78bc259b22f1b37868c708c0af46889320350d693f9ffd5e43",
+      "after_sha256": "e7021f8c4069b302be75c092af497db44e69594581235378e72b5857915e79ec",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-signal.py",
+      "before_sha256": "f5ffc5e9f4840ee65e6944f530547d6f19e432b46128120cfa2cccea7f8cc1f1",
+      "after_sha256": "ec17737af9bbf5288234d5916c38efe9f84b921f4b7b95afe2e7ee726acc53bd",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-signal.R",
+      "before_sha256": "d538fda5caba13b18fe33835b6aab758258cf693ec14e512cf289b3de32d35d5",
+      "after_sha256": "5d2062b805f80e24296d32cab44e7f8b1374d100ae19043eaac889167ac1f2cb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-vellum.py",
+      "before_sha256": "879b0779219901823a9f5bb29a4e3e0f8be677e138ca1a141b4b77e53d07e29b",
+      "after_sha256": "df35e9dfff392bf437c0f35e684b4d8e6cb2d24cc8425232645be3dff1ba24c2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-vellum.R",
+      "before_sha256": "b2b3ee88ecee9836c31ab7581f31951682c3478ef51948bb2da35530acaca396",
+      "after_sha256": "aa55b3d55a9de0f41d2321578178457011af6f58555229bb64c9619e45b63864",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-swiss.py",
+      "before_sha256": "a80b4c0abd8746ca0cd0a334205d92cfccc4eb4d2ed80804b115e96e6859d5a9",
+      "after_sha256": "8b0c9290d2d9d9b9fa06be368c97791810035a6b10645ab117007f92dd2951bc",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-swiss.R",
+      "before_sha256": "72710e3b6528f07b88c8abf512ff0332905ac1a7c662bf8b3893f2cfb7bec9b3",
+      "after_sha256": "ce5c72b80aba7b4ff09cb54c103a2b3ad11328aaac916bc08bf3bd1d4bc12197",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-graphite.py",
+      "before_sha256": "baa44f628aa5f9068aca5a7426fe9592c67ebb68d02ee7a05613d0fb4849b139",
+      "after_sha256": "a296f51e699939318eeb56b8d3965ef54e44e265d954f341672862135f5a5a5d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-graphite.R",
+      "before_sha256": "abc72a8727dbbce29acc70a19acef1b0654d56240ed88bc881cf9e24f1c6b3f2",
+      "after_sha256": "da3ff657b7877727269a7eaf74002ec38f1905bad8e38fc2248635405ec79b7b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-silence.py",
+      "before_sha256": "22243d03e80b5fd2c707e4046a514bb8b53598e3cd27f08883f25e390d0773e0",
+      "after_sha256": "41a74710f6e0540b0bae7ffb88e4f4eaf49eb617cbd6a642de111211632b4e83",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-silence.R",
+      "before_sha256": "8a8a89fea4fa88f556f666105a2e9b4ac7f86c949ff6034d1d481da42e6961df",
+      "after_sha256": "dcaecaca0ee061c82299c5957dc4207dbc60ab9f1966093e02c1a21b2cb69207",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-porcelain.py",
+      "before_sha256": "9f7b014b3fd3a7e5f167737370a08e72ddad2de6eb361bcc8d4add91e13b1f9f",
+      "after_sha256": "cc351de9dffb665f5cf98a3de39c27ee2f66cb8e82eba50e82fb2d7b86d9c712",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-porcelain.R",
+      "before_sha256": "13cd492b099cc457d5bf330c55e68bd40bfab1ae64e10a1271a96d64ad0ad8d6",
+      "after_sha256": "9d607bdb5707461d56b656568f869875a57bb7b7155186c62fcc3ee5fc937bfb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-linen.py",
+      "before_sha256": "15caec366fb3f38e547ae8074469847336cc5da3d8b5e5c6d45e20bee6e6c634",
+      "after_sha256": "fa4d81e279b7aeb4aa296850e9ac5c34bab8025ff80d41a8c448bad7864b9182",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-linen.R",
+      "before_sha256": "b5d8ff66945350269c31b9be5cd9031d11dc162f301aed98de23bbe4e23fcee4",
+      "after_sha256": "0cbe2a2574925a3b0d8f8c24c99a972b578e79b7dbd6862024d170c1390b5dd2",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-arctic.py",
+      "before_sha256": "d3606e4277102a266c172a8b71fe00c388e785c38bfc1d642a0b5fc23b33adc6",
+      "after_sha256": "2e6f1e1a376989cc120fb086110b266300b25375ab3d51c2984687bc02106263",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-arctic.R",
+      "before_sha256": "df8723098fcdaf0f086ac2b900093de18a016d57246436a9ceb7d6273c3aa229",
+      "after_sha256": "5d8803303143f5d31c0abc10e877bc5382099cbe4df45b9951e899444159d00e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-slate.py",
+      "before_sha256": "29982ce11aff10a167e958ee1d2cbdf851025a38418d1914d02b03d6577e405f",
+      "after_sha256": "6538b8a5108a24ea2d6b145dd0b7d4c1eccb50d9d43882ee2ae9494f0cac7d8d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-slate.R",
+      "before_sha256": "67fc4fcff96c5c9e4e1c40500b003453594e69512cccf537373ee6f86f701b02",
+      "after_sha256": "480d5a047f044551fa6676b414b4acf8f3f50ae4b58c42390e3c2b55b356a1fb",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-velvet.py",
+      "before_sha256": "a0c66c3f561794499d4e99cfccaee6d9d769bbe07ce49433d9ad6da2b1e96f19",
+      "after_sha256": "9374d6e70b8b06d550da29bfacf0fb49614d1229c514450afb5e83e57d17309b",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-velvet.R",
+      "before_sha256": "bbfeadc17ed7ddc63966ab09ed01016165a3f62b346617bed56d7e22431f9be7",
+      "after_sha256": "619f2c11100d3a1fa2d8c4478ccc58fa09a69c66fb3c2a1eeb43c12b413233b8",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-ember.py",
+      "before_sha256": "80feadb00cb209b51e61469cafbe962a4e63628c206ce0f812d536907cd66f99",
+      "after_sha256": "4e9d11369d1a469f783e1c5310df949a836b156cc4d0a87a6d27b843f69b3c69",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-ember.R",
+      "before_sha256": "b7eb2baef28c1a715538605bc486d7f723ca1ba4d2382a90291847e614e1aece",
+      "after_sha256": "39a3758cd28ee439ee0cbb9d3cc333f990a80cf948243b5c4d4a29ae84559dbf",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-circuit.py",
+      "before_sha256": "c06bfdf30a02daa86cdad7ac7517029cb15b7dc9a7c35816e26e0c5756ba7624",
+      "after_sha256": "8daea36845fd5fc8eba7529f220b74c602a5d8156bd75f7c46666601e6146e5f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-circuit.R",
+      "before_sha256": "ead7fa69111bd220455d4e7956e17faa2f1d34abde46ad5cbd7170ac478e5fea",
+      "after_sha256": "3bd81d180f5abe811fcef57a35ff1deb82b5c5128b90cde3c40f4fb02b594d2f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-bauhaus.py",
+      "before_sha256": "1ad191104ab144b3807cceaa6477996f238d080260fde6dbf9e985e06df83f72",
+      "after_sha256": "18b920e0c0be6c9d178551c3a79163b285ad74a73f277b715c46d1ce2cba306e",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-bauhaus.R",
+      "before_sha256": "af469b8fb7da1b7818938217a61c8fab1b517a5d0be2d5bb661d24769f4a3d35",
+      "after_sha256": "8ad744518b2bc17022db818fe1f36816849504aa826d44fc5115449b6eae7625",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-orchid.py",
+      "before_sha256": "ef7412ab22066d6018601f45da95ac1bf7f92a71946cbdb1c781fbdeda3e2a05",
+      "after_sha256": "809679221a8d6a2cb988ca6409fde001b7cb47ab1e99f4a52c44b4a4cd007d6f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-orchid.R",
+      "before_sha256": "5fc5d295c5e225a7a72be8b6734513e802b0a2896293922e691d174c524613db",
+      "after_sha256": "5db1d125daa408ca9f29e02615110e4a04fac79048913425f85f7293c92b387f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-inheritance.py",
+      "before_sha256": "d9772f5ca1852ac0bb09370042be37892b0f9e833bc49a1c4044126d1b29422e",
+      "after_sha256": "7731db21e75f349e06ce73c8f45a656b77806369310298a4f6ae17bf3eaf0b96",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/theme-inheritance.R",
+      "before_sha256": "516340790c4b87303aa387e2d83ce156412019eac8a2ae166844194691f89bc0",
+      "after_sha256": "7bae451fce1ab59104a364b82d4d6d96b94e9acb6d35ed79b0c0e3a01cafa776",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-broadcast.py",
+      "before_sha256": "0e53d80b7b5bbc8537e594c8a450651b418cd3eb447eaa6cd288d5d58f7acc40",
+      "after_sha256": "525976e7b5368258413a4495dd33a45b610d2c84565d1aa79d6021b3421500ae",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-broadcast.R",
+      "before_sha256": "62130d0ea8973fa9ef86866a96ac456e3b500b66bc9e67f463b15ddda76ab9db",
+      "after_sha256": "a6dc76d075a1b325af8b369629defbdc698beb0b899a5d260e0821fbcebd36c3",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-positional.py",
+      "before_sha256": "088e72839e870987a6bac0516e29b580f8ac6f4493fb849e59c79c54e8058be9",
+      "after_sha256": "136b3b05a49f4d1d054a59dda7b704725653557abacfbf8053de412a9b93054d",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-positional.R",
+      "before_sha256": "94f758a40d31fd1759cfb27590c86f157fad3b4f7a618d3a1ed41d3777755ce5",
+      "after_sha256": "6ac75757e4d866d45c9a68fbf6cfc567d36f8a51d460d7c9d1de0d3534ec84df",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-save-reopen.py",
+      "before_sha256": "beec5d838557b424255e43077168949eee2771e81bf17e80a04b34328927f26e",
+      "after_sha256": "44d1cfd86eda6f0eb0c72d2d1f15b5fd145e391aed606fbc8dc2a6e4df80f36f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-save-reopen.R",
+      "before_sha256": "536571b9c984f8a6a77a5cf54c1636a6d5e3f328fe4dcfdc6490466326b7837b",
+      "after_sha256": "3f674a407171ea8979c07aff384a132f477a62f177402830b0a196e7c8470a12",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-selective.py",
+      "before_sha256": "f0ef7d461cbd2263f8712be56d24c5cb352d1a9d53c4523f438f206b3edcca57",
+      "after_sha256": "daf565cc19587f64deea633d7f5f77ce2b043785c45f8b8434c06efe8121c906",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-selective.R",
+      "before_sha256": "efc588f129e73120ace7150f0013ab5c0dbf69f841e9665e8d9d14e82fe93a75",
+      "after_sha256": "c226101df77bd8a62d322efaeee99de5a95beaa4baf8656ed161c934f1ea47ea",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-single.py",
+      "before_sha256": "9d3bc79d4b750074c34fb45542f860c0b3024dfb35008d06d763e7ce209ce90a",
+      "after_sha256": "367890433b464bc26873c52a7efd5285103e1f127ffa86792df3f4afa49c747f",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-single.R",
+      "before_sha256": "1a7665ecb396a9696ed16dde734cbd5fb70f9737c49457ab9e7ce01621e4663c",
+      "after_sha256": "5d95e5dee9af7c4eabfa076679e55416983c3b3a0c663fefe4e542f52051eea9",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-successive.py",
+      "before_sha256": "5fa66f717c844102d077642d157d946d59b06495de4576f2b45fe48495a1d9cc",
+      "after_sha256": "590b417c69d5205e8ffbea72c24a27a4ef8c9ac859bb35b94ce06d3d14380268",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/vector-successive.R",
+      "before_sha256": "e6ce6129ae30396c8afc3200396eb7f0d196a6620295cb76941706ec1c6e09db",
+      "after_sha256": "7c445172b26b5a6b828aba399bc8edf73c62215dcfa187ecbbefd3d7105ab920",
+      "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
+    }
+  ]
+}

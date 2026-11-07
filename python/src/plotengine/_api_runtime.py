@@ -254,8 +254,17 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         if not parts:parts=[{k:s[k] for k in ('id','type') if k in s} for s in base_parts];patch['series']=parts
         for part in parts:
             if isinstance(part,dict):part['viHeaderAuto']=False
+    for key in ('xAxis','yAxis'):
+        parts=patch.get(key,[]);parts=parts if isinstance(parts,list) else [parts]
+        for part in parts:
+            if isinstance(part,dict) and (set(part) & {'nameGap','nameRotate','nameLocation','position','offset'} or isinstance(part.get('nameTextStyle'),dict) and set(part['nameTextStyle']) & {'align','verticalAlign','width','height','padding'}):part['viLayoutOwned']=True
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
+    if 'media' in patch and isinstance(result._option.get('grid'),dict):
+        media=patch.get('media') or []
+        if any(isinstance(m,dict) and isinstance(m.get('option'),dict) and any(k in m['option'] for k in ('grid','xAxis','yAxis')) for m in media):
+            result._option['grid']=dict(result._option['grid'],viLayoutOwned=True)
+            patch['grid']=dict(patch.get('grid') or {},viLayoutOwned=True)
     if 'dataZoom' in patch and isinstance(result._option.get('grid'),dict) and result._option['grid'].get('viCategoryAuto'):
         result._option['grid']=dict(result._option['grid'],viCategoryAuto=False)
         patch['grid']=dict(patch.get('grid') or {},viCategoryAuto=False)
@@ -411,8 +420,10 @@ def _construct(family,values):
     axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
     # Native zero-based axes; scientific data is untouched and no new values are estimated.
     axis_routes=[dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64) for i in range(count)]
-    if 'name' in base:
-        for route in axis_routes:route['name']=base['name']
+    columns=ys+[l.y[0] if isinstance(l.y,tuple) else l.y for l in layers]
+    for i,route in enumerate(axis_routes):
+        routed=list(dict.fromkeys(column for column,axis in zip(columns,axes) if axis==i))
+        route['name']=' / '.join(routed)
     native_axes=[merge(deepcopy(base),route) for route in axis_routes]
     # Routing is authored; resolved theme typography is not. Retaining a full
     # styled axis as native intent freezes Nocturne colors through light themes.

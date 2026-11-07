@@ -34,7 +34,7 @@ testthat::test_that("prepared constructors do not silently discard semantics", {
  interval <- list(uncertainty=list(list(id="u",target=vi_ref("a"),lower=vi_ref("lo"),upper=vi_ref("hi"),kind="prediction",level=.8)))
  testthat::expect_error(vi_plot(vi_prepare_data(d,interval),"x","a"),"UNSUPPORTED_UNCERTAINTY")
  one <- vi_plot(p,"x","a")
- testthat::expect_match(vi_plot_option(one)$title$subtext,"currentness: unknown",fixed=TRUE)
+ testthat::expect_null(vi_plot_option(one)$title$subtext)
  one$prepared$data$a[1] <- Inf
  testthat::expect_error(vi_widget(one),"NONFINITE_VALUE")
 })

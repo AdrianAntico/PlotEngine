@@ -1,14 +1,20 @@
 library(PlotEngine)
+
 library(data.table)
+
 pie <- data.table(
-  name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  n=c(86,54,41,63,22,14)
+  name = c("Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"),
+  n = c(86, 54, 41, 63, 22, 14)
 )
+
 print(pie)
-chart <- PlotEngine::Pie(
+
+chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
-  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
+  TitleParams = TitleParams(
+    text = "Counter mix"
+  ),
   radius = c("55%", "75%")
 )

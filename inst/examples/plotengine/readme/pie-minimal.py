@@ -2,7 +2,12 @@ import polars as pl
 
 import plotengine as pe
 
-pie = pl.DataFrame({'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+pie = pl.DataFrame(
+    {
+        'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'],
+        'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0],
+    },
+)
 
 print(pie)
 

@@ -1,11 +1,15 @@
 library(PlotEngine)
+
 library(data.table)
+
 gauge <- data.table(
-  name="Roaster",
-  reading=72
+  name = "Roaster",
+  reading = 72
 )
+
 print(gauge)
-chart <- PlotEngine::Gauge(
+
+chart <- Gauge(
   data = gauge,
   value = "reading",
   label = "name",

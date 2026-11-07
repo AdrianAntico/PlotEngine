@@ -2,7 +2,9 @@ import polars as pl
 
 import plotengine as pe
 
-gauge = pl.DataFrame({'name': ['Roaster'], 'reading': [72.0]})
+gauge = pl.DataFrame(
+    {'name': ['Roaster'], 'reading': [72.0]},
+)
 
 print(gauge)
 
@@ -22,6 +24,6 @@ chart = pe.Gauge(
                     width=14,
                 ),
             ),
-        )
+        ),
     ],
 )

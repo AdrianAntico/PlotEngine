@@ -92,6 +92,11 @@
 }
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  geometry<-c("top","bottom","left","right","width","height","center","radius")
+ for(key in intersect(c("xAxis","yAxis"),names(patch))) {
+  parts<-.vi_config_components(patch[[key]])
+  for(i in seq_along(parts))if(any(c("nameGap","nameRotate","nameLocation","position","offset")%in%names(parts[[i]]))||is.list(parts[[i]]$nameTextStyle)&&any(c("align","verticalAlign","width","height","padding")%in%names(parts[[i]]$nameTextStyle)))parts[[i]]$viLayoutOwned<-TRUE
+  patch[[key]]<-if(is.null(names(patch[[key]])))parts else parts[[1L]]
+ }
  if(is.list(patch$toolbox)&&any(c(geometry,"orient")%in%names(patch$toolbox)))patch$toolbox$viLayoutOwned<-TRUE
  if(is.list(patch$series)&&length(patch$series)) {
   parts<-.vi_config_components(patch$series)
@@ -99,6 +104,10 @@
   patch$series<-if(is.null(names(patch$series)))parts else parts[[1L]]
  }
  before<-if(inherits(chart,"vi_visualization"))vi_plot_option(chart) else chart$option
+ if("media"%in%names(patch)&&is.list(before$grid)&&any(vapply(patch$media,function(m)is.list(m$option)&&any(c("grid","xAxis","yAxis")%in%names(m$option)),logical(1)))) {
+  if(is.null(patch$grid))patch$grid<-list()
+  patch$grid$viLayoutOwned<-TRUE
+ }
  if(!constructing&&inherits(chart,'vi_visualization')) {
   dims<-.vi_chart_payload_columns(chart,before)
   if(length(dims)) {

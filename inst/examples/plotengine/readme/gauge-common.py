@@ -2,7 +2,9 @@ import polars as pl
 
 import plotengine as pe
 
-gauges = pl.DataFrame({'name': ['Roaster', 'Bar'], 'reading': [72.0, 64.0]})
+gauges = pl.DataFrame(
+    {'name': ['Roaster', 'Bar'], 'reading': [72.0, 64.0]},
+)
 
 print(gauges)
 

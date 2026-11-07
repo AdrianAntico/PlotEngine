@@ -2,9 +2,20 @@ import polars as pl
 
 import plotengine as pe
 
-states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
 
-trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
 
 print(states)
 

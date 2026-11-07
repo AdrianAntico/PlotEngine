@@ -117,7 +117,7 @@ vi_bars <- function(data,x,y,stack=FALSE,title=NULL,options=list(),controls=NULL
     .vi_same_units(d,s$y,allow_unknown=FALSE)
     for(i in seq_along(option$series)) {option$series[[i]]$stack <- "vi-signed-stack";option$series[[i]]$stackStrategy <- "samesign"}
   }
-  .vi_finish_option(option,d,if(s$stack)"Signed stack: positive and negative values accumulate separately; no normalization" else "Grouped supplied series; missing values remain gaps")
+  .vi_finish_option(option,d,if(s$stack)"Signed stack: positive and negative values accumulate separately; no normalization" else NULL)
 }
 #' Display a supplied distribution without fitting or binning
 #' @param data Envelope from vi_prepare_distribution().

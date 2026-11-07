@@ -252,7 +252,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if zoom is not None: validate_zoom(zoom)
     zoom_choice=None if zoom is None else zoom_mode(zoom)
     line_settings={k:settings.pop(k) for k in ('show_symbol','smooth','line_width') if k in settings}
-    if kind in ('line','area'):line_settings.setdefault('smooth',True)
+    if kind in ('line','area'):line_settings.setdefault('smooth',False)
     for name in ('show_symbol','smooth'):
         if name in line_settings and type(line_settings[name]) is not bool:raise VIError('VI_STYLE: '+name+' requires a boolean')
     if 'line_width' in line_settings:
@@ -324,7 +324,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
             src[key_dimension]=sub[key_dimension].to_list()
         sources.append(dict(id=f'vi:data:{gi}',dimensions=list(src),source=src))
         for j,l in enumerate(ls):
-            s=dict(id=f'vi:{group_token if group else gi}:{j}:{l["y"]}',name=(str(g)+' / ' if group else '')+(l.get('name') or l['y']),type='line' if l['type']=='area' else l['type'],
+            s=dict(id=f'vi:{group_token if group else gi}:{j}:{l["y"]}',name=(str(g) if group and j==0 and not l.get('name') else (str(g)+' / ' if group else '')+(l.get('name') or l['y'])),type='line' if l['type']=='area' else l['type'],
                    datasetIndex=gi,encode=dict(x=l['y'] if horizontal else XVar,y=XVar if horizontal else l['y']),
                    yAxisIndex=l.get('axis',0),showSymbol=l['type']=='scatter')
             if tooltip_fields is not None:s['encode']['tooltip']=list(tooltip_fields)

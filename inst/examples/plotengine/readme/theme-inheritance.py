@@ -6,7 +6,13 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0], 'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0],
+        'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0],
+    },
+)
 
 print(data)
 

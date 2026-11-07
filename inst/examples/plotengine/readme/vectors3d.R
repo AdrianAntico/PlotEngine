@@ -1,15 +1,19 @@
 library(PlotEngine)
+
 library(data.table)
+
 vecs <- data.table(
-  x=c(0,0,0),
-  y=c(0,0,0),
-  z=c(0,0,0),
-  xend=c(2,1,1.2),
-  yend=c(1,2,0.4),
-  zend=c(0.4,0.2,1.5)
+  x = c(0, 0, 0),
+  y = c(0, 0, 0),
+  z = c(0, 0, 0),
+  xend = c(2, 1, 1.2),
+  yend = c(1, 2, 0.4),
+  zend = c(0.4, 0.2, 1.5)
 )
+
 print(vecs)
-chart <- PlotEngine::Vectors3D(
+
+chart <- Vectors3D(
   data = vecs,
   x = "x",
   y = "y",
@@ -17,5 +21,7 @@ chart <- PlotEngine::Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  TitleParams = PlotEngine::TitleParams(text = "Vectors")
+  TitleParams = TitleParams(
+    text = "Vectors"
+  )
 )

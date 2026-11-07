@@ -1,12 +1,33 @@
 library(PlotEngine)
+
 library(data.table)
+
 hist <- data.table(
-  lower=c(0,10,20,30,40,50,60,70),
-  upper=c(10,20,30,40,50,60,70,80),
-  count=c(6,14,28,36,31,18,9,4)
+  lower = c(0, 10, 20, 30, 40, 50, 60, 70),
+  upper = c(10, 20, 30, 40, 50, 60, 70, 80),
+  count = c(6, 14, 28, 36, 31, 18, 9, 4)
 )
+
 print(hist)
-chart <- PlotEngine::Update(
-  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", TitleParams = PlotEngine::TitleParams(text = "Counts")),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Bin"), PlotEngine::AxisParams(axis = "y", name = "Count"))
+
+chart <- Update(
+  Histogram(
+    data = hist,
+    lower = "lower",
+    upper = "upper",
+    count = "count",
+    TitleParams = TitleParams(
+      text = "Counts"
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Bin"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Count"
+    )
+  )
 )

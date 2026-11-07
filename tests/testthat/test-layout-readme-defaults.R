@@ -1,0 +1,18 @@
+test_that("ordinary provenance and supplied group names remain meaningful", {
+ d<-data.table::data.table(x=c("a","b","a","b"),g=c("North","North","South","South"),y=c(1,2,3,4))
+ c<-Lines(d,x="x",y="y",group="g")
+ o<-PlotOption(c)
+ expect_equal(vapply(o$series,`[[`,"","name"),c("North","South"))
+ expect_true(all(!vapply(o$series,function(s)isTRUE(s$smooth),logical(1))))
+ expect_true(is.null(o$title$subtext)||!nzchar(o$title$subtext))
+ authored<-Lines(d,x="x",y="y",group="g",smooth=TRUE)
+ expect_true(all(vapply(PlotOption(authored)$series,function(s)isTRUE(s$smooth),logical(1))))
+ expect_identical(c$prepared$data,d)
+})
+test_that("missing placeholder removal preserves provided provenance", {
+ caption<-getFromNamespace(".vi_plot_caption","PlotEngine")
+ expect_null(caption(list(metadata=list())))
+ expect_identical(caption(list(metadata=list(source=list(id="owner")))),"Source: owner; currentness: unknown")
+ expect_identical(caption(list(metadata=list(currentness="stale"))),"Source: unspecified; currentness: stale")
+ expect_match(caption(list(metadata=list(currentness=list(status="stale")))),"inspect retained metadata")
+})

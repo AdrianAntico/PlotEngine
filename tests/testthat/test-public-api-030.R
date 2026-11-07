@@ -4,7 +4,7 @@ test_that("public creation is minimal and retains data and scientific context", 
   expect_s3_class(x,"vi_visualization");expect_identical(dt,before)
   o<-vi_plot_option(x);expect_equal(o$series[[1]]$type,"bar")
   expect_true(o$series[[1]]$label$show);expect_equal(o$series[[1]]$label$position,"outside")
-  expect_match(o$title$subtext,"Source: unspecified; currentness: unknown",fixed=TRUE)
+  expect_true(is.null(o$title$subtext)||!nzchar(o$title$subtext))
   expect_equal(o$yAxis[[1]]$nameGap,64)
   expect_s3_class(vi_widget(x),"htmlwidget")
   file<-tempfile(fileext=".rds");saveRDS(x,file)

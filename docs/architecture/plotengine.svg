@@ -1,0 +1,74 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1680' height='1080' viewBox='0 0 1680 1080' role='img' aria-labelledby='title desc'>
+<title id='title'>PlotEngine: prepared values to living visualizations</title><desc id='desc'>R data.table and Python Polars, typed Params, native configuration, themes, saved specifications and scientific metadata enter the existing PlotEngine abstraction. Thirty-three families, layers, composition, adaptive presentation, linked interactions, retained updates and persistence use native ECharts. Outputs are interactive HTML, scientific and 3D views, supplied-state Worlds and editable artifacts for consumers. No unrequested estimation or silent data modification. Explicit customization wins.</desc>
+<defs><linearGradient id='paper' x2='1' y2='1'><stop stop-color='#100c2a'/><stop offset='1' stop-color='#0b1930'/></linearGradient><linearGradient id='accent'><stop stop-color='#6aa8ff'/><stop offset='1' stop-color='#70e4d2'/></linearGradient><pattern id='dots' width='28' height='28' patternUnits='userSpaceOnUse'><circle cx='1' cy='1' r='1' fill='#afc9ff' opacity='.10'/></pattern><marker id='arrow' markerWidth='12' markerHeight='12' refX='8' refY='4' orient='auto'><path d='M0 0L8 4L0 8' fill='none' stroke='#74bedb' stroke-width='1.4'/></marker></defs>
+<rect width='1680' height='1080' rx='30' fill='url(#paper)'/><rect width='1680' height='1080' rx='30' fill='url(#dots)'/>
+<text x='48' y='65' font-family='Arial, Helvetica, sans-serif' font-size='44' font-weight='700' fill='#f0f5ff'>PLOTENGINE</text>
+<text x='48' y='105' font-family='Arial, Helvetica, sans-serif' font-size='28' font-weight='400' fill='#a9c6e9'>Prepared values. Intelligent presentation. Native power.</text>
+<rect x='1192' y='34' width='438' height='68' rx='34' fill='#1a2c47' stroke='#48749a'/>
+<text x='1225' y='77' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#b4eee5'>33 families  /  32 themes</text>
+<text x='48' y='181' font-family='Arial, Helvetica, sans-serif' font-size='22' font-weight='700' fill='#8cb9e6'>YOUR INPUTS</text>
+<text x='446' y='181' font-family='Arial, Helvetica, sans-serif' font-size='22' font-weight='700' fill='#8cb9e6'>ONE COHERENT ABSTRACTION</text>
+<text x='1252' y='181' font-family='Arial, Helvetica, sans-serif' font-size='22' font-weight='700' fill='#8cb9e6'>YOUR OUTPUTS</text>
+<rect x='48' y='211' width='342' height='174' rx='15' fill='#111e38' stroke='#314264'/><rect x='48' y='229' width='4' height='138' rx='2' fill='#82b7ff'/>
+<text x='70' y='250' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Prepared tables</text>
+<text x='70' y='288' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>R · data.table</text>
+<text x='70' y='319' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Python · Polars</text>
+<rect x='48' y='411' width='342' height='174' rx='15' fill='#111e38' stroke='#314264'/><rect x='48' y='429' width='4' height='138' rx='2' fill='#82b7ff'/>
+<text x='70' y='450' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Explicit intent</text>
+<text x='70' y='488' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Typed *Params</text>
+<text x='70' y='519' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Native ECharts options</text>
+<rect x='48' y='611' width='342' height='208' rx='15' fill='#111e38' stroke='#314264'/><rect x='48' y='629' width='4' height='172' rx='2' fill='#82b7ff'/>
+<text x='70' y='650' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Context &amp; state</text>
+<text x='70' y='688' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Themes · saved specs</text>
+<text x='70' y='719' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Scientific metadata</text>
+<text x='70' y='750' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Supplied qualifications</text>
+<rect x='442' y='207' width='758' height='650' rx='23' fill='#0f1930' stroke='#5f8ab6' stroke-width='2'/>
+<rect x='466' y='231' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='466' y='249' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='488' y='270' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Construct</text>
+<text x='488' y='308' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>33 chart families</text>
+<text x='488' y='339' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Independent typed layers</text>
+<rect x='832' y='231' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='832' y='249' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='854' y='270' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Compose</text>
+<text x='854' y='308' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Layouts · facets · panels</text>
+<text x='854' y='339' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Responsive compositions</text>
+<rect x='466' y='415' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='466' y='433' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='488' y='454' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Present</text>
+<text x='488' y='492' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Adaptive native geometry</text>
+<text x='488' y='523' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Themes · axes · controls</text>
+<rect x='832' y='415' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='832' y='433' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='854' y='454' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Explore</text>
+<text x='854' y='492' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Interactions</text>
+<text x='854' y='523' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Supported linked selection</text>
+<rect x='466' y='599' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='466' y='617' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='488' y='638' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Continue</text>
+<text x='488' y='676' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Retained &amp; live Update</text>
+<text x='488' y='707' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Stable chart identities</text>
+<rect x='832' y='599' width='344' height='158' rx='15' fill='#111e38' stroke='#314264'/><rect x='832' y='617' width='4' height='122' rx='2' fill='#70dfcc'/>
+<text x='854' y='638' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Preserve</text>
+<text x='854' y='676' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Scientific representation</text>
+<text x='854' y='707' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Save / Open</text>
+<rect x='466' y='786' width='710' height='47' rx='10' fill='#244460'/>
+<text x='490' y='817' font-family='Arial, Helvetica, sans-serif' font-size='24' font-weight='600' fill='#e4f4ff'>ECharts adapter  ·  native rendering &amp; paint</text>
+<rect x='1250' y='211' width='380' height='174' rx='15' fill='#111e38' stroke='#314264'/><rect x='1250' y='229' width='4' height='138' rx='2' fill='#82b7ff'/>
+<text x='1272' y='250' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Browser experiences</text>
+<text x='1272' y='288' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Interactive visualizations</text>
+<text x='1272' y='319' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Responsive / embedded HTML</text>
+<rect x='1250' y='411' width='380' height='174' rx='15' fill='#111e38' stroke='#314264'/><rect x='1250' y='429' width='4' height='138' rx='2' fill='#82b7ff'/>
+<text x='1272' y='450' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Scientific exploration</text>
+<text x='1272' y='488' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Scientific &amp; 3D views</text>
+<text x='1272' y='519' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Supplied-state Worlds</text>
+<rect x='1250' y='611' width='380' height='208' rx='15' fill='#111e38' stroke='#314264'/><rect x='1250' y='629' width='4' height='172' rx='2' fill='#82b7ff'/>
+<text x='1272' y='650' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='600' fill='#f0f5ff'>Reusable artifacts</text>
+<text x='1272' y='688' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>Editable saved charts</text>
+<text x='1272' y='719' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>HTML / specs for reporting</text>
+<text x='1272' y='750' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='400' fill='#c5d4ed'>and Studio consumers</text>
+<path d='M397 295H432' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<path d='M397 495H432' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<path d='M397 715H432' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<path d='M1206 295H1240' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<path d='M1206 495H1240' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<path d='M1206 715H1240' stroke='#74bedb' stroke-width='2' marker-end='url(#arrow)'/>
+<rect x='48' y='901' width='1582' height='126' rx='18' fill='#142f3c' stroke='#3d7275'/>
+<text x='73' y='942' font-family='Arial, Helvetica, sans-serif' font-size='22' font-weight='700' fill='#8ee6d3'>THE SCIENTIFIC BOUNDARY</text>
+<text x='73' y='987' font-family='Arial, Helvetica, sans-serif' font-size='27' font-weight='500' fill='#e6f4f2'>No unrequested estimation  ·  No silent data changes  ·  Explicit customization wins</text>
+</svg>

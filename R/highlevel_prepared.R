@@ -38,11 +38,16 @@
 .vi_plot_caption <- function(x) {
   source <- x$metadata$source
   id <- if (is.list(source)) source$id else NULL
-  if (!is.character(id) || length(id) != 1L || is.na(id)) id <- "unspecified"
   state <- x$metadata$currentness
   if (is.null(state) && is.list(source)) state <- source$currentness
-  if (is.null(state)) state <- "unknown"
-  if (!is.character(state) || length(state) != 1L || is.na(state)) state <- "inspect retained metadata"
+  valid_id <- is.character(id) && length(id)==1L && !is.na(id) && nzchar(id) && id!="unspecified"
+  valid_state <- is.character(state) && length(state)==1L && !is.na(state) && nzchar(state) && state!="unknown"
+  if (!is.null(state) && !is.character(state)) {state <- "inspect retained metadata"; valid_state <- TRUE}
+  # Unknown metadata stays in the retained representation. A generated placeholder
+  # is not scientific provenance and should not consume visible plot space.
+  if (!valid_id && !valid_state) return(NULL)
+  if (!valid_id) id <- "unspecified"
+  if (!valid_state) state <- "unknown"
   paste0("Source: ", id, "; currentness: ", state)
 }
 #' Construct a chart from an admitted prepared-data envelope
@@ -125,7 +130,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   option <- vi_cartesian_option(series, x_axis=vi_axis_spec(s$x_type, name=x_label,
     data=if(s$x_type=="category"&&is.factor(d$data[[s$x]]))unname(base::levels(d$data[[s$x]])) else NULL),
     y_axis=axes, title=s$title, options=s$options)
-  # Required provenance/currentness context remains visible, including unknown.
+  # Supplied provenance/currentness stays visible; absent metadata has no placeholder.
   if (is.null(option$title)) option$title <- list(text="")
   option$title$subtext <- .vi_plot_caption(d)
   option$title$subtextStyle <- list(fontSize=11,lineHeight=15,fontWeight="500")

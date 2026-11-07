@@ -19,7 +19,7 @@ test_that("appearance token projection rejects CSS injection and leaves native c
  d<-data.frame(x=1:3,y=c(2,4,3));c<-.pe_family_engines$Lines(data=d,x="x",y="y",theme="nocturne")
  # Nocturne places the toolbox at 74. This chart also publishes a one-line
  # provenance subtitle, and that caption moves the toolbox to 81.
- expect_identical(vi_plot_option(c)$title$subtext,"Source: unspecified; currentness: unknown")
+ expect_true(is.null(vi_plot_option(c)$title$subtext)||!nzchar(vi_plot_option(c)$title$subtext))
  expect_lte(vi_plot_option(c)$toolbox$top+vi_plot_option(c)$toolbox$itemSize,vi_plot_option(c)$grid$top)
  expect_equal(vi_plot_option(c)$toolbox$itemGap,12)
  expect_false(vi_plot_option(c)$xAxis$splitLine$show)

@@ -2,9 +2,19 @@ import polars as pl
 
 import plotengine as pe
 
-funnel_a = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_a = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [120.0, 74.0, 41.0, 28.0, 16.0],
+    },
+)
 
-funnel_b = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [90.0, 60.0, 33.0, 20.0, 11.0]})
+funnel_b = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [90.0, 60.0, 33.0, 20.0, 11.0],
+    },
+)
 
 print(funnel_a)
 
@@ -27,7 +37,7 @@ chart = pe.Display(
             TitleParams=pe.TitleParams(
                 text='Patio',
             ),
-        )
+        ),
     ],
     columns=2,
     titles=['Front', 'Patio'],
