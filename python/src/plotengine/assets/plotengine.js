@@ -1156,7 +1156,7 @@ var viDefinition={
         chart.setOption(update);
       }
       var key = width + ':' + height + ':' + JSON.stringify(title);
-      if (key === captionKey) return;
+      if (key === captionKey) {fitFooter();return;}
       captionKey = key;
       function rect(group) {
         if (!group) return null;
@@ -1259,6 +1259,17 @@ var viDefinition={
       function fitFooter() {
       if(cartesian && !grid.viCategoryAuto && !sourceOption.viEqualUnit && !families.some(function(s){return s.type==='heatmap';})) {
         var gm=chart.getModel().getComponent('grid'),gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
+        var endGutter=0;
+        chart.getModel().getSeries().forEach(function(series){
+          if(series.subType!=='line'||series.get('endLabel.show')!==true)return;
+          var view=chart.getViewOfSeriesModel(series),node=view&&view._endLabel;
+          if(node&&!node.ignore&&!node.invisible)endGutter=Math.max(endGutter,Math.ceil(node.getBoundingRect().width+(Number(series.get('endLabel.distance'))||0)+12));
+        });
+        var right=gm&&gm.get('right');
+        if(gr&&typeof right==='number'&&endGutter>right&&endGutter<width*.45) {
+          patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{right:endGutter});applyHeader(patch);
+          gr=gm.coordinateSystem.getRect();
+        }
         var controlTop=Infinity;
         if(gr)chart.getModel().queryComponents({mainType:'dataZoom'}).forEach(function(z){
           if(z.get('type')!=='slider'||z.get('show')===false||z.get('orient')==='vertical')return;
