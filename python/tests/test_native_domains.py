@@ -72,7 +72,7 @@ def test_new_native_theme_contrast_and_authored_priority():
 
 def test_flow_and_bubble_retained_values(tmp_path):
     d=pl.DataFrame({'x':[-0.,1.,0.,1.],'y':[0.,0.,1.,1.],'u':[1.0000000000000002]*4,'v':[.5]*4})
-    c=pe.FlowGL(d,'x','y','u','v');pe.Save(c,tmp_path/'flow.pe');o=pe.Open(tmp_path/'flow.pe')
+    c=pe.FlowGL(d,'x','y','u','v');pe.Export(c,tmp_path/'flow-html');assert (tmp_path/'flow-html/assets/echarts-gl.min.js').exists();pe.Save(c,tmp_path/'flow.pe');o=pe.Open(tmp_path/'flow.pe')
     assert o.data().equals(d)
     assert [list(x) for x in d.rows()]==o.option['series'][0]['data']
     m=pe.MapDefinition('local',GEO)

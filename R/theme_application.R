@@ -79,6 +79,7 @@
   profile<-theme[[s$type]]
   paint<-profile[intersect(names(profile),c("lineStyle","itemStyle","areaStyle","labelLine","select","blur","emphasis"))]
   if(is.null(paint))paint<-list()
+  if(identical(s$type,"flowGL"))paint$itemStyle<-list(color=if(length(theme$color))theme$color[[1L]] else ink,opacity=.85)
   if(identical(s$type,"map"))paint$label<-face
   if(is.null(s$areaStyle))paint$areaStyle<-NULL
   if(identical(s$type,"pie")&&!is.null(profile$label))paint$label<-profile$label

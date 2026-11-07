@@ -164,6 +164,7 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
+                if kind=='flowGL':paint=merge(paint,dict(itemStyle=dict(color=(theme.get('color') or [ink])[0],opacity=.85)))
                 if kind=='map':paint=merge(paint,dict(label=local_face))
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
                 if node.get('id')=='supplied-compositions':
