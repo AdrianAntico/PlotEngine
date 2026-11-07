@@ -71,8 +71,13 @@ def _validate_label_dimensions(option, patch):
 
 def _patch(option,values,components):
     values=_present(values);root={};common={};axes=[];targeted=[]
+    if 'aspect' in values:
+        if not any(s.get('id')=='supplied-vectors' for s in _series(option)):raise ValueError('aspect is supported by planar Vectors only')
+        if values['aspect'] not in ('equal','auto'):raise ValueError('Vectors.aspect requires equal or auto')
+        root['viEqualUnit']=values['aspect']=='equal'
+
     for k,v in values.items():
-        if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects'):continue
+        if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects','aspect'):continue
         if k=='axis':
             if v is None:raise ValueError('Clear an axis property using axis(axis=...,index=...,name=None), not an unspecified axis')
             axes.extend(_items(v,'axis'));continue
@@ -242,6 +247,11 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     _refuse_native(patch)
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
+    if result._option.get('viEqualUnit') is True:
+        for dim in ('xAxis','yAxis'):
+            axis=result._option.get(dim);axis=axis[0] if isinstance(axis,list) and axis else axis
+            if not isinstance(axis,dict) or axis.get('type')!='value':raise ValueError('Vectors equal aspect requires linear value axes; use aspect="auto" for independent scales')
+
     if chart._recipe and chart._recipe.get('family')=='Forest' and 'grid' in patch and 'media' not in patch:
         from .design import _interval_native_media
         authored=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)

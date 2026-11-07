@@ -69,19 +69,20 @@ def Ternary(dt: Any=None,a: str=None,b: str=None,c: str=None,*,data=None,id=None
     return chart
 
 
-def Vectors(dt: Any=None,x: str=None,y: str=None,xend: str=None,yend: str=None,*,data=None,id=None,title='Supplied vectors',group=None,display=None,metadata=None,**settings):
+def Vectors(dt: Any=None,x: str=None,y: str=None,xend: str=None,yend: str=None,*,data=None,id=None,title='Supplied vectors',group=None,display=None,metadata=None,aspect='equal',**settings):
     """Draw exact supplied Cartesian origins and endpoints; never integrate a field."""
-    dt=_pick(dt,data,'data');args=dict(x=x,y=y,xend=xend,yend=yend,id=id,title=title,metadata=metadata,**settings)
+    if aspect not in ('equal','auto'):raise ValueError('Vectors.aspect requires equal or auto')
+    dt=_pick(dt,data,'data');args=dict(x=x,y=y,xend=xend,yend=yend,id=id,title=title,metadata=metadata,aspect=aspect,**settings)
     grouped=_partition(lambda part,**kw:Vectors(data=part,**kw),dt,group,display,args,'Vectors')
     if grouped is not None:return grouped
     d,s=_coordinates(dt,[x,y,xend,yend]);names=transport(d,[id],text={id})[0][id] if id else list(range(1,d.height+1))
     items=[dict(id='vector-'+str(i+1),name=str(names[i]),coords=[[s[x][i],s[y][i]],[s[xend][i],s[yend][i]]]) for i in range(d.height)]
     xs=s[x]+s[xend];ys=s[y]+s[yend]
     tooltip=library_js("function(p){var d=p.data;var n=String(d.name).replace(/[&<>\"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});return n+'<br>Start: ('+d.coords[0].join(', ')+')<br>End: ('+d.coords[1].join(', ')+')';}")
-    option=dict(animation=False,grid=dict(left=28,right=28,top=96,bottom=52,containLabel=True),xAxis=dict(type='value',name=x,min=min(xs) if xs else 0,max=max(xs) if xs else 1,scale=True),yAxis=dict(type='value',name=y,min=min(ys) if ys else 0,max=max(ys) if ys else 1,scale=True),tooltip=dict(trigger='item'),series=[dict(id='supplied-vectors',name='Supplied vectors',type='lines',coordinateSystem='cartesian2d',polyline=False,large=False,symbol=['none','arrow'],symbolSize=8,lineStyle=dict(curveness=0),data=items,tooltip=dict(formatter=tooltip))])
+    option=dict(animation=False,viEqualUnit=aspect=='equal',grid=dict(left=28,right=28,top=96,bottom=52,containLabel=True),xAxis=dict(type='value',name=x,min=min(xs) if xs else 0,max=max(xs) if xs else 1,scale=True),yAxis=dict(type='value',name=y,min=min(ys) if ys else 0,max=max(ys) if ys else 1,scale=True),tooltip=dict(trigger='item'),series=[dict(id='supplied-vectors',name='Supplied vectors',type='lines',coordinateSystem='cartesian2d',polyline=False,large=False,symbol=['none','arrow'],symbolSize=8,lineStyle=dict(curveness=0),data=items,tooltip=dict(formatter=tooltip))])
     mapping=dict(x=x,y=y,xend=xend,yend=yend)
     if id is not None:mapping['id']=id
-    chart=_chart(option,'Vectors',{'data':d},mapping,args=dict(metadata=metadata),title=title,**settings)
+    chart=_chart(option,'Vectors',{'data':d},mapping,args=dict(metadata=metadata,aspect=aspect),title=title,**settings)
     chart._metadata.update(metadata or {});chart._metadata['geometry']=dict(type='supplied_vector_endpoints',mapping=mapping,input_rows=list(range(1,d.height+1)),identities=d[id].to_list() if id else None,interpolation='visual segment only; no analytical intermediate states')
     return chart
 

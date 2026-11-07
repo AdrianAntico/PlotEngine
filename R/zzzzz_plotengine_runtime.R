@@ -100,6 +100,11 @@
   }
  }
  option<-.pe_typed_merge(before,patch,replace_merge)
+ if(isTRUE(option$viEqualUnit))for(dim in c('xAxis','yAxis')) {
+  axis<-.vi_config_components(option[[dim]])
+  if(!length(axis)||!identical(axis[[1L]]$type,'value'))stop('Vectors equal aspect requires linear value axes; use aspect="auto" for independent scales',call.=FALSE)
+ }
+
  if(inherits(chart,'vi_visualization')) {
   callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
   dimensions<-.vi_chart_payload_columns(chart,option,rows=callbacks,callbacks=callbacks)
@@ -243,8 +248,14 @@
 
 .pe_patch <- function(option,values,components) {
  root<-common<-list();axes<-targeted<-list();ss<-.vi_config_components(option$series)
+ if('aspect'%in%names(values)&&!identical(values$aspect,.pe_missing)) {
+  if(!any(vapply(ss,function(s)identical(s$id,'supplied-vectors'),logical(1))))stop('aspect is supported by planar Vectors only',call.=FALSE)
+  if(!is.character(values$aspect)||length(values$aspect)!=1L||!values$aspect%in%c('equal','auto'))stop('Vectors.aspect requires equal or auto',call.=FALSE)
+  root$viEqualUnit<-identical(values$aspect,'equal')
+ }
+
  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
- for(k in setdiff(provided,c('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','replacement','replaceMerge','.pe_applicable_types','session','columns','widths','breakpoints','min_column','row_height','aspects'))) {
+ for(k in setdiff(provided,c('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','replacement','replaceMerge','.pe_applicable_types','session','columns','widths','breakpoints','min_column','row_height','aspects','aspect'))) {
   v<-values[[k]]
   if(k%in%c('axis','series')) {
    if(is.null(v))stop(k,' needs a typed target; clear an explicit leaf instead',call.=FALSE)
@@ -374,11 +385,16 @@
  series<-.vi_config_components(option$series)
  if(!is.null(option$dataset)||!length(series)||
     !all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))return(NULL)
- candidate<-.vi_resolution_store(candidate,option=option)
  if(inherits(values$title,"pe_configuration")&&"text"%in%names(values$title)) {
-  patch<-.pe_native(values$title)["text"]
-  candidate<-.pe_retained_patch(candidate,list(title=patch),constructing=TRUE)
+  # The exact cache key admitted every other configuration field already. A
+  # literal title cannot change mappings, component identity or geometry.
+  patch<-list(title=.pe_native(values$title)["text"])
+  option<-.pe_typed_merge(option,patch)
+  candidate$specification$configuration$native<-.pe_typed_merge(candidate$specification$configuration$native,patch,intent=TRUE)
+  candidate$specification$design_base_native<-.pe_typed_merge(candidate$specification$design_base_native,patch,intent=TRUE)
+  option<-.vi_root_header_media(option,candidate$specification$design_base_native)
  }
+ candidate<-.vi_resolution_store(candidate,option=option)
  .vi_design_cache_put(key,candidate)
 }
 .pe_construct <- function(family,values) {
@@ -433,6 +449,19 @@
  if(!is.null(recall_key))chart<-.vi_design_cache_put(recall_key,chart)
  .vi_public_chart(chart)
 }
+.pe_update_components <- local({
+ # The admitted configuration schema is immutable for this loaded namespace.
+ # Cache only its component definitions, never observations or chart options.
+ components <- NULL
+ function() {
+  if(is.null(components)) {
+   resolved <- list()
+   for(rec in .pe_authority()$public_api$charts)resolved <- modifyList(resolved,rec$components)
+   components <<- resolved
+  }
+  components
+ }
+})
 .pe_update <- function(chart,values) {
  sizes<-.pe_host_dimensions(values)
  placement<-values[intersect(names(values),c('columns','widths','breakpoints','min_column','row_height','aspects'))]
@@ -476,7 +505,6 @@
   for(k in names(sizes)){widget[k]<-list(sizes[[k]]);widget$x$size[k]<-list(sizes[[k]])}
   return(widget)
  }
- components<-list();for(rec in .pe_authority()$public_api$charts)components<-modifyList(components,rec$components)
  if(inherits(chart,'vi_proxy')) {
   if(is.null(chart$chart))stop('Update requires acknowledged retained live context',call.=FALSE)
   .vi_proxy_check(chart);.vi_frame_proxy_sync(chart)
@@ -489,6 +517,7 @@
   # Keep an explicit full replacement distinct from a lightweight style patch.
   for(key in c('media','options'))if(key%in%names(values)&&!identical(values[[key]],.pe_missing)&&!length(values[[key]]))
    stop('UPDATE_OPTION_COLLECTION: clearing native collections requires explicit Update(replacement=...)',call.=FALSE)
+  components<-.pe_update_components()
   transform<-function(node) {
    before<-PlotOption(node)
    if(inherits(node,'vi_visualization')) {
@@ -521,7 +550,13 @@
  if(!is.null(values$replacement)&&!identical(values$replacement,.pe_missing)) {
   if(!inherits(values$replacement,c('vi_visualization','vi_chart')))stop('Update.replacement requires a newly constructed retained chart',call.=FALSE)
   chart<-values$replacement
+  authored<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
+  # A freshly constructed replacement already has admitted configuration.
+  # Full live transport, callback admission and native completion still run in
+  # vi_update above; avoid resolving an identical retained recipe a second time.
+  if(!length(setdiff(authored,c('chart','replacement','view','timeout','session','.pe_applicable_types'))))return(chart)
  }
+ components<-.pe_update_components()
  if('data'%in%names(values)&&!identical(values$data,.pe_missing)) {
   if(is.null(values$data))stop('Update.data requires explicitly supplied observations',call.=FALSE)
   if(!inherits(chart,'vi_visualization'))stop('Update.data requires a retained supplied-data chart; use replacement for expert native charts',call.=FALSE)

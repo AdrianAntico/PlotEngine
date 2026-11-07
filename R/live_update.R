@@ -235,11 +235,11 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
           old <- keys[[1L]]; bytes <<- bytes-cache[[old]]$size
           rm(list=old,envir=cache); keys <<- keys[-1L]
         }
-        pure_theme<-identical(path,"x/widget/controls/registerTheme") && literal(v)
+        pure_literal<-literal(v)
         # The exact-value guard needs an owned snapshot even if the caller uses
         # by-reference attribute mutation. Objects/environments never qualify.
-        cache[[path]] <- list(value=if(pure_theme)data.table::copy(v) else v,json=fragment,size=size,
-          literal_theme=pure_theme)
+        cache[[path]] <- list(value=if(pure_literal)data.table::copy(v) else v,json=fragment,size=size,
+          literal_value=pure_literal)
         keys <<- c(keys,path); bytes <<- bytes+size
       }
       return(structure(fragment,class="json"))
@@ -255,20 +255,20 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   function(x) {
     # Callbacks and changed values always pass ordinary admission. Published
     # fragments cannot confer authorization on a later changed caller script.
-    publish <- function(value) {
+    publish <- function(value,path="x") {
+      # Only exact owned literals that already passed this publication boundary
+      # qualify. Observation/metadata paths never enter the fragment cache.
+      # Callbacks, classes and modified leaves always undergo fresh admission.
+      hit<-cache[[path]]
+      if(!is.null(hit)&&isTRUE(hit$literal_value)&&identical(value,hit$value))
+        return(structure(hit$json,class="json"))
       if(inherits(value,"JS_EVAL"))return(.vi_publish_javascript(.vi_authorize_handler(value)))
       if(is.list(value)&&!is.data.frame(value)&&!inherits(value,"POSIXlt")) {
-        out<-lapply(value,publish);mostattributes(out)<-attributes(value);return(out)
+        out<-lapply(seq_along(value),function(i)publish(value[[i]],paste0(path,"/",if(length(names(value)))names(value)[[i]] else i)))
+        mostattributes(out)<-attributes(value);return(out)
       }
       vi_reject_nonfinite(value);value
     }
-    # An exact previously published, script-free registration is already a
-    # validated JSON literal. Reuse its existing bounded fragment, not admission
-    # for callbacks or observations. Changed values/classes/attributes miss.
-    theme <- cache[["x/widget/controls/registerTheme"]]
-    if(is.list(x$widget)&&is.list(x$widget$controls)&&!is.null(theme)&&
-       isTRUE(theme$literal_theme)&&identical(x$widget$controls$registerTheme,theme$value))
-      x$widget$controls$registerTheme <- structure(theme$json,class="json")
     x <- publish(x)
     evals <- htmlwidgets::JSEvals(x)
     x <- fragments(x)

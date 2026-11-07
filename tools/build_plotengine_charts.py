@@ -32,7 +32,7 @@ families={
  'Calendar':('heatmap',{'date':None,'value':None,'date_range':None,'domain':None}),
  'Radar':('radar',{'variables':None,'bounds':None,'label':None}),
  'Forest':('custom',{'label':None,'estimate':None,'lower':None,'upper':None,'reference':None}),
- 'Vectors':('custom',{'x':None,'y':None,'xend':None,'yend':None,'id':None}),
+ 'Vectors':('custom',{'x':None,'y':None,'xend':None,'yend':None,'id':None,'aspect':'equal'}),
  'Ternary':('scatter',{'a':None,'b':None,'c':None,'id':None,'labels':None,'metadata':None}),
  'Surface3D':('surface',{'x':None,'y':None,'z':None}),
  'Points3D':('scatter3D',{'x':None,'y':None,'z':None}),
@@ -113,8 +113,8 @@ for family,rec in surfaces.items():
  r_formals[family]=rp
  exports.append(family)
 params=['chart: object','data: object = UNSET','replacement: object = UNSET','theme: str | object = UNSET','view: str | int | Sequence[int] | None = None','timeout: float = 10.0','replaceMerge: str | Sequence[str] | None = UNSET']
-layout_fields=['columns','widths','breakpoints','gap','min_column','row_height','aspects']
-layout_annotations={'columns':'int | None','widths':'Sequence[float] | None','breakpoints':'Mapping[str | int, Sequence[str]] | None','gap':'float','min_column':'int','row_height':'int','aspects':'Mapping[str, float] | None'}
+layout_fields=['aspect','columns','widths','breakpoints','gap','min_column','row_height','aspects']
+layout_annotations={'aspect':"Literal['equal', 'auto']",'columns':'int | None','widths':'Sequence[float] | None','breakpoints':'Mapping[str | int, Sequence[str]] | None','gap':'float','min_column':'int','row_height':'int','aspects':'Mapping[str, float] | None'}
 params.extend(k+': '+layout_annotations[k]+' = UNSET' for k in layout_fields)
 for k in all_components:params.append(k+': '+component_annotation(k)+' = UNSET')
 for k in all_props:
@@ -171,9 +171,9 @@ for name,formals in r_formals.items():
  rd+=['}','\\value{An editable retained chart/layer/theme, or the existing live operation receipt. R live sends queue work; only an actual browser acknowledgement proves completion.}','\\details{Native axes are zero-based. Frame positions remain one-based. Exact series ids or unambiguous names select individual series. Supplied scientific values, source metadata and identities remain with the retained engine. No callbacks are authorized by a saved file.}','\\seealso{\\code{title}, \\code{lineStyle}, \\code{axis}, \\code{series}}']
  (ROOT/'man'/(name+'.Rd')).write_text('\n'.join(rd)+'\n',encoding='utf-8',newline='\n')
 
-from audit_plotengine_naming import audit as audit_naming
-audit_naming()
-
+# Audit the finalized Params surface, not the temporary native projection.
 # Public Params/JS projection shares this exact native authority.
 from plotengine_params import migrate
 migrate(ROOT)
+from audit_plotengine_naming import audit as audit_naming
+audit_naming()

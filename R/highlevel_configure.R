@@ -481,16 +481,9 @@
 # Tuple rows are copied one level so a cell replacement cannot poison the cache.
 # Atomic cells stay copy-on-write.
 .vi_resolution_copy <- function(x) {
-  if (inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) || !is.list(x)) {
-    return(x)
-  }
-  if (.vi_cfg_is_tuple_grid(x)) {
-    return(lapply(x, function(row) if (is.list(row)) row[seq_along(row)] else row))
-  }
-  if (.vi_cfg_is_scalar_array(x)) return(x[seq_along(x)])
-  y <- lapply(x, .vi_resolution_copy)
-  if (!is.null(names(x))) names(y) <- names(x)
-  y
+  # Native duplicate preserves list/tuple attributes and caller isolation in C,
+  # avoiding repeated R-level scalar/tuple classification of every option leaf.
+  data.table::copy(x)
 }
 
 .vi_root_header_media <- function(option,authored) {

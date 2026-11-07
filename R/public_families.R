@@ -438,14 +438,14 @@ SurfaceViews <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,at_x=NULL,at_y=NU
  ),columns=2L,gap="0px",frame="instrument")
 }
 
-Vectors <- function(dt=NULL,XVar=NULL,YVar=NULL,XEnd=NULL,YEnd=NULL,id=NULL,title="Supplied vectors",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,xend=NULL,yend=NULL,group=NULL,display=NULL,theme=NULL) {
+Vectors <- function(dt=NULL,XVar=NULL,YVar=NULL,XEnd=NULL,YEnd=NULL,id=NULL,title="Supplied vectors",design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),data=NULL,x=NULL,y=NULL,xend=NULL,yend=NULL,group=NULL,display=NULL,theme=NULL,aspect="equal") {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
  mapped<-.vi_mapping_aliases(dt,XVar,YVar,data,x,y);dt<-mapped$dt;XVar<-mapped$XVar;YVar<-mapped$YVar
  XEnd<-.vi_role(XEnd,xend,"xend");YEnd<-.vi_role(YEnd,yend,"yend")
  presented<-.vi_present_groups(series=FALSE,roles=c("XVar","YVar","XEnd","YEnd"))
  if(!is.null(presented))return(presented)
- chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native)
+ chart<-vi_vector_field(dt,XVar,YVar,XEnd,YEnd,id=id,title=title,native=native,aspect=aspect)
  if(is.null(height)&&(is.data.frame(dt)||is.matrix(dt))&&nrow(dt)<=12L) height<-720
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }

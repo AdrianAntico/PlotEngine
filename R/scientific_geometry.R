@@ -58,7 +58,8 @@
 }
 vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
                             x_label=x,y_label=y,color="#1d4e89",width=1.5,
-                            arrow_size=8,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list()) {
+                            arrow_size=8,xlim=NULL,ylim=NULL,native=list(),controls=NULL,metadata=list(),aspect="equal") {
+  if(!is.character(aspect)||length(aspect)!=1L||!aspect%in%c("equal","auto"))stop("Vectors.aspect requires equal or auto",call.=FALSE)
   z <- .vi_scientific_input(data,c(x,y,xend,yend),metadata);d <- z$data
   if(!is.null(id)).vi_columns(d,id)
   if(!is.null(id)&&length(id)!=1L).vi_data_stop("GEOMETRY_ID","id","select one supplied identity column")
@@ -75,7 +76,9 @@ vi_vector_field <- function(data,x,y,xend,yend,id=NULL,title=NULL,
     mapping=list(x=x,y=y,xend=xend,yend=yend,id=id),input_rows=seq_len(nrow(d)),
     identities=if(is.null(id))NULL else data.table::copy(d[[id]]),
     interpolation="visual segment only; no analytical intermediate states")
-  chart<-.vi_scientific_finish(.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim),native,controls,m)
+  option<-.vi_scientific_option(list(s),title,x_label,y_label,xlim,ylim)
+  option$viEqualUnit<-identical(aspect,"equal")
+  chart<-.vi_scientific_finish(option,native,controls,m)
   if(!missing(color))chart$presentation_native<-.vi_object_merge(list(series=list(list(type="lines",lineStyle=list(color=color)))),native)
   chart
 }

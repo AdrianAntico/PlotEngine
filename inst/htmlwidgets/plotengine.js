@@ -280,6 +280,44 @@ var viDefinition={
       el.setAttribute("data-vi-connected", connected ? "true" : "false");
     }
 
+    function fitVectorAspect(beforeLayout) {
+      if(!chartLive() || !sourceOption || !sourceOption.grid || Array.isArray(sourceOption.grid))return;
+      var vectors=(sourceOption.series || []).some(function(s){return s && s.id==='supplied-vectors';});
+      if(!vectors || (sourceOption.viEqualUnit!==true && !el._viEqualUnitApplied))return;
+      // Resolve the authored rectangle first. Native containLabel and header
+      // fitting determine the available physical plot area, not the canvas.
+      var grid=Object.assign({width:'auto',height:'auto',outerBoundsMode:'auto'},sourceOption.grid);
+      var live=chart.getModel().getComponent('grid',0);
+      if(live && live.option.top!=null && el._viEqualUnitApplied!==true)grid.top=live.option.top;
+      function applyGrid(value) {
+        if(typeof beforeLayout==='function')beforeLayout();
+        if(initialPaint && initialPaint.chart===chart){
+          var receipt=initialPaint,owner=chart;receipt.finished=false;
+          function aspectFinished(){receipt.finished=true;owner.off('finished',aspectFinished);}
+          owner.on('finished',aspectFinished);
+        }
+        var update={grid:value};
+        if(sourceOption.media)update.media=sourceOption.media.map(function(branch){
+          var next=Object.assign({},branch),option=Object.assign({},branch.option || {});
+          option.grid=Object.assign({},option.grid || {},value);next.option=option;return next;
+        });
+        chart.setOption(update);
+      }
+      applyGrid(grid);
+      el._viEqualUnitApplied=false;
+      if(sourceOption.viEqualUnit!==true)return;
+      var model=chart.getModel().getComponent('grid',0),coord=model && model.coordinateSystem;
+      var xa=chart.getModel().getComponent('xAxis',0),ya=chart.getModel().getComponent('yAxis',0);
+      if(!coord || !xa || !ya || xa.axis.type!=='value' || ya.axis.type!=='value')return;
+      var xs=xa.axis.scale.getExtent(),ys=ya.axis.scale.getExtent(),dx=Math.abs(xs[1]-xs[0]),dy=Math.abs(ys[1]-ys[0]);
+      var rect=coord.getRect();
+      if(!(dx>0 && dy>0 && rect.width>0 && rect.height>0))return;
+      var w=Math.min(rect.width,rect.height*dx/dy),h=w*dy/dx;
+      applyGrid({left:rect.x+(rect.width-w)/2,top:rect.y+(rect.height-h)/2,
+        width:w,height:h,right:'auto',bottom:'auto',containLabel:false,outerBoundsMode:'none'});
+      el._viEqualUnitApplied=true;
+    }
+
     function resizeTo(widthPx, heightPx) {
       var w = Math.round(Number(widthPx) || 0);
       var h = Math.round(Number(heightPx) || 0);
@@ -294,6 +332,7 @@ var viDefinition={
         chart.resize({width: w, height: h});
       }
       fitCaption();
+      fitVectorAspect();
       layoutSpatialInstrument();
       ensureSpatialReset();
     }
@@ -393,7 +432,7 @@ var viDefinition={
 
     function chooseFrame(box, width, height, source) {
       var vp = box.viewport;
-      var top = (titleTextOf(source) ? 52 : 6) + (source.legend && source.legend.show ? 24 : 0);
+      var top = Math.max(titleTextOf(source) ? 52 : 6,(el._viSpatialHeaderBottom || 0)+16) + (source.legend && source.legend.show ? 24 : 0);
       var frameH = Math.max(240, height - top - 8);
       var scale = frameH / vp.height;
       if (!isFinite(scale) || scale <= 0) return null;
@@ -482,7 +521,16 @@ var viDefinition={
       chart.setOption({grid3D: patch});
     }
 
-    function layoutSpatialInstrument() {
+    function layoutSpatialInstrument(beforeLayout) {
+      function applySpatial(option,settings) {
+        if(typeof beforeLayout==='function')beforeLayout();
+        if(initialPaint && initialPaint.chart===chart){
+          var receipt=initialPaint,owner=chart;receipt.finished=false;
+          function spatialFinished(){receipt.finished=true;owner.off('finished',spatialFinished);}
+          owner.on('finished',spatialFinished);
+        }
+        chart.setOption(option,settings);
+      }
       if (!chartLive() || !sourceOption || !sourceOption.grid3D) return;
       if (sourceOption.viSpatialPlate !== true) {
         restoreAuthoredRectangle();
@@ -514,7 +562,7 @@ var viDefinition={
       if (height < 120) {
         if (el._viSpatialFrame) {
           var tiny = grid;
-          chart.setOption({
+          applySpatial({
             grid3D: {
               left: tiny.left != null ? tiny.left : 0,
               right: tiny.right != null ? tiny.right : "auto",
@@ -541,14 +589,14 @@ var viDefinition={
       var geometry=currentGrid&&spatialBoxPatch(sourceOption,width,height,currentGrid.option);
       if(geometry){
         el._viSpatialFrame=null;plateKey="";
-        chart.setOption({grid3D:geometry});
+        applySpatial({grid3D:geometry});
       }
       // A caller-sized native viewport is not an automatic spatial plate.
       // Restore its effective authored rectangle after native media merging.
       var authoredRectangle=spatialRectanglePatch(sourceOption,width,height,currentGrid.option);
       if(authoredRectangle!==null){
         el._viSpatialFrame=null;
-        if(Object.keys(authoredRectangle).length)chart.setOption({grid3D:authoredRectangle});
+        if(Object.keys(authoredRectangle).length)applySpatial({grid3D:authoredRectangle});
         return;
       }
       if (!(width > 700)) {
@@ -559,6 +607,7 @@ var viDefinition={
         var mediaLeft = mediaGrid && mediaNumber(mediaGrid.left);
         var mediaRight = mediaGrid && mediaNumber(mediaGrid.right);
         var mediaTop = mediaGrid && mediaNumber(mediaGrid.top);
+        if(mediaTop!=null)mediaTop=Math.max(mediaTop,(el._viSpatialHeaderBottom || 0)+16);
         var mediaBottom = mediaGrid && mediaNumber(mediaGrid.bottom);
         if (mediaLeft != null && mediaRight != null && mediaTop != null && mediaBottom != null) {
           var innerW = Math.round(width - mediaLeft - mediaRight);
@@ -596,7 +645,14 @@ var viDefinition={
           el._viSpatialFrame = null;
           el._viSpatialScaled = false;
           plateKey = "";
-          chart.setOption(update, replace.length ? {replaceMerge: replace} : {});
+          if(update.grid3D && sourceOption.media)update.media=sourceOption.media.map(function(branch){
+            var next=Object.assign({},branch),option=Object.assign({},branch.option || {});
+            option.grid3D=Object.assign({},option.grid3D || {},update.grid3D);
+            var header=el._viSpatialTitlePatch;
+            if(header){var title=Object.assign({},option.title || {});['textStyle','subtextStyle'].forEach(function(k){if(header[k])title[k]=Object.assign({},title[k] || {},header[k]);});option.title=title;}
+            next.option=option;return next;
+          });
+          applySpatial(update, replace.length ? {replaceMerge: replace} : {});
         }
         return;
       }
@@ -643,7 +699,7 @@ var viDefinition={
         el._viDistanceTries = (el._viDistanceTries || 0) + 1;
         el._viSpatialFrame = null;
         plateKey = "";
-        chart.setOption({grid3D: {viewControl: {distance: authoredDistance}}});
+        applySpatial({grid3D: {viewControl: {distance: authoredDistance}}});
         syncSpatialCamera({distance: authoredDistance});
         requestAnimationFrame(function() { layoutSpatialInstrument(); });
         return;
@@ -673,7 +729,7 @@ var viDefinition={
           }
           el._viSpatialFrame = frame;
           el._viMediaKey = "";
-          chart.setOption({
+          applySpatial({
             grid3D: {left: frame.x, top: frame.top, width: frame.w, height: frame.h, right: "auto", bottom: "auto"}
           });
           var fitted = projectBox(chart, sourceOption);
@@ -797,7 +853,7 @@ var viDefinition={
         }
         if (nextGraphic.length) update.graphic = nextGraphic;
         if (update.graphic || update.visualMap) {
-          chart.setOption(update, nextGraphic.length ? {replaceMerge: ["graphic"]} : {});
+          applySpatial(update, nextGraphic.length ? {replaceMerge: ["graphic"]} : {});
         }
       } finally {
         el._viPlateLock = false;
@@ -920,7 +976,49 @@ var viDefinition={
       return component;
     }
 
+    function fitSpatialHeader(beforeLayout) {
+      if (!chartLive() || !sourceOption || !sourceOption.grid3D) return;
+      var title=singleComponent(sourceOption.title);
+      if (!title || (title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
+      if (title.left!=null && ![0,12,18,20,24,'left'].includes(title.left)) return;
+      if (title.top!=null && (typeof title.top!=='number' || title.top>32)) return;
+      ensureSpatialReset();
+      var button=el.querySelector(':scope > .vi-spatial-reset'), width=chart.getWidth();
+      if (!button || width<120) return;
+      var key='spatial:'+width+':'+chart.getHeight()+':'+JSON.stringify(title);
+      if (key===captionKey) return;
+      captionKey=key;
+      var left=typeof title.left==='number'?title.left:24, style=title.textStyle || {}, sub=title.subtextStyle || {};
+      var measure=Math.max(64,Math.floor(width-left-button.getBoundingClientRect().width-36)), patch={};
+      if (typeof style.width!=='number' && (style.overflow==null || style.overflow==='break'))patch.textStyle={width:measure,overflow:'break'};
+      if (title.subtext && typeof sub.width!=='number' && (sub.overflow==null || sub.overflow==='break'))patch.subtextStyle={width:Math.max(64,width-left-24),overflow:'break'};
+      el._viSpatialTitlePatch=patch;
+      if (Object.keys(patch).length) {
+        if (typeof beforeLayout==='function')beforeLayout();
+        if(initialPaint && initialPaint.chart===chart) {
+          var receipt=initialPaint,owner=chart;receipt.finished=false;
+          function headerFinished(){receipt.finished=true;owner.off('finished',headerFinished);}
+          owner.on('finished',headerFinished);
+        }
+        var update={title:patch};
+        if(sourceOption.media)update.media=sourceOption.media.map(function(branch){
+          var result=Object.assign({},branch),option=Object.assign({},branch.option || {}),t=Object.assign({},option.title || {});
+          ['textStyle','subtextStyle'].forEach(function(k){if(patch[k])t[k]=Object.assign({},t[k] || {},patch[k]);});
+          option.title=t;result.option=option;return result;
+        });
+        chart.setOption(update);
+      }
+      var model=chart.getModel().getComponent('title'),view=model && chart.getViewOfComponentModel(model),bottom=0;
+      if(view)view.group.traverse(function(node){if(node.type==='text'){
+        if(node.getComputedTransform)node.getComputedTransform();
+        var r=node.getBoundingRect(),point=node.transformCoordToGlobal(r.x,r.y);bottom=Math.max(bottom,point[1]+r.height);
+      }});
+      el._viSpatialHeaderBottom=bottom;
+      plateKey='';
+    }
+
     function fitCaption(beforeLayout) {
+      if(sourceOption && sourceOption.grid3D){fitSpatialHeader(beforeLayout);return;}
       if (!chartLive() || !sourceOption) return;
       var width = chart.getWidth(), height = chart.getHeight();
       var title = singleComponent(sourceOption.title), grid = singleComponent(sourceOption.grid);
@@ -1044,14 +1142,14 @@ var viDefinition={
         chart.setOption({tooltip:presented});
       }
       var next=Object.assign({},sourceOption), changed=false;
-      ['title','grid','grid3D','legend','toolbox','media'].forEach(function(key){
+      ['title','grid','grid3D','legend','toolbox','media','viEqualUnit','xAxis','yAxis'].forEach(function(key){
         if (!Object.prototype.hasOwnProperty.call(patch,key)) return;
         changed=true;var old=singleComponent(next[key]),value=singleComponent(patch[key]);
         if (!old || !value) {next[key]=patch[key];return;}
         next[key]=Object.assign({},old,value);
         ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
-      if (changed) {sourceOption=next;captionKey='';fitCaption(beforeLayout);}
+      if (changed) {sourceOption=next;captionKey='';fitCaption(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
     function observe() {
@@ -1700,9 +1798,48 @@ var viDefinition={
       return copy;
     }
 
+    function containPointLabels(option) {
+      if(!option || !Array.isArray(option.series))return option;
+      function series(entry) {
+        if(!entry || !['scatter','effectScatter'].includes(entry.type))return entry;
+        var layout=entry.labelLayout;
+        if(layout!=null && (typeof layout!=='object' || Object.keys(layout).some(function(k){return k!=='hideOverlap';})))return entry;
+        var out=Object.assign({},entry),label=Object.assign({},entry.label || {});
+        // Native explicit width/overflow/layout remain caller owned. The default
+        // uses the native label manager and measures the full literal text.
+        if(label.width!=null || label.rich || label.rotate || (label.overflow!=null && label.overflow!=='break'))return entry;
+        if(label.overflow==null)label.overflow='break';
+        out.label=label;
+        // Native collision hiding remains available, but its supplied label
+        // columns must remain readable on ordinary native hover. An authored
+        // tooltip formatter or explicit tooltip encode stays authoritative.
+        var encode=entry.encode || {},tip=option.tooltip || {};
+        if(typeof label.formatter==='string' && encode.tooltip==null && tip.formatter==null && !(entry.tooltip && entry.tooltip.formatter!=null)) {
+          var fields=[],match,pattern=/\{@([^}]+)\}/g;
+          while((match=pattern.exec(label.formatter))!==null)fields.push(/^\[\d+\]$/.test(match[1])?Number(match[1].slice(1,-1)):match[1]);
+          if(fields.length)out.encode=Object.assign({},encode,{tooltip:[].concat(encode.x || [],encode.y || [],fields).filter(function(value,i,a){return a.indexOf(value)===i;})});
+        }
+        out.labelLayout=function(params) {
+          var margin=8,w=Math.max(16,chart.getWidth()-2*margin),h=chart.getHeight(),r=params.labelRect;
+          if(!r)return {};
+          var model=chart.getModel().getSeriesByIndex(params.seriesIndex),data=model && model.getData(params.dataType);
+          var mark=data && data.getItemGraphicEl(params.dataIndex),text=mark && mark.getTextContent();
+          var style=Object.assign({},text && text.style || {},{text:params.text,width:null,height:null,align:'left',verticalAlign:'top'});
+          var natural=new echarts.graphic.Text({style:style}).getBoundingRect(),measure=Math.min(natural.width,w);
+          style.width=measure;style.overflow='break';
+          var measured=new echarts.graphic.Text({style:style}).getBoundingRect();
+          return Object.assign({},layout || {},{x:Math.max(margin,Math.min(r.x,chart.getWidth()-margin-measured.width)),
+            y:Math.max(margin,Math.min(r.y,h-margin-measured.height)),
+            width:measure,align:'left',verticalAlign:'top'});
+        };
+        return out;
+      }
+      return Object.assign({},option,{series:option.series.map(series)});
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
-      shown = boundedTooltips(keepSpatialCamera(polishBars(shown, (controls && controls.theme) || "")));
+      shown = containPointLabels(boundedTooltips(keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""))));
       if (shown && Object.prototype.hasOwnProperty.call(shown, "viVisualMotion")) {
         var quiet = {};
         for (var key in shown) {
