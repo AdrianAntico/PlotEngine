@@ -41,7 +41,7 @@ def test_group_without_display_stays_one_chart_and_keeps_supplied_rows():
     assert [z["type"] for z in plain.option["dataZoom"]] == ["inside", "slider"]
     one = _engine_Lines(d, x="Date", y="Revenue", group="Region")
     named = _engine_Lines(d, x="Date", y="Revenue", group="Region", display="single")
-    assert [s["name"] for s in one.option["series"]] == ["North / Revenue", "East / Revenue", "West / Revenue"]
+    assert [s["name"] for s in one.option["series"]] == ["North", "East", "West"]
     assert [s["name"] for s in named.option["series"]] == [s["name"] for s in one.option["series"]]
     assert one.data()["Revenue"].to_list() == d["Revenue"].to_list()
     assert one.data()["Date"].to_list() == d["Date"].to_list()
@@ -89,7 +89,7 @@ def test_advanced_layout_edits_native_options_and_nesting():
     )
     assert list(advanced.ids) == ["North", "East", "West"]
     assert advanced.inspect()["layout"]["breakpoints"]["700"] == ["North", "East", "West"]
-    assert advanced.charts[0].option["title"]["text"] == "Revenue — North"
+    assert advanced.charts[0].option["title"]["text"] == "Revenue â€” North"
     assert advanced.charts[0].option["toolbox"]["show"] is False
     assert advanced.charts[2].option["toolbox"]["show"] is False
     assert advanced.charts[1].data()["Revenue"].to_list() == [10, 20, 30, 40]

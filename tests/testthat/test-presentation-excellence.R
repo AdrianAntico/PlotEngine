@@ -13,7 +13,7 @@ test_that("default bar readings stay short while supplied values stay exact", {
   expect_match(as.character(o$series[[1]]$labelLayout), "hideOverlap", fixed = TRUE)
   expect_match(as.character(o$series[[1]]$labelLayout), "shiftY", fixed = TRUE)
   expect_identical(o$series[[1]]$label$textBorderWidth, 3)
-  expect_identical(axis_of(o$yAxis)$boundaryGap, list(0, 0.18))
+  expect_identical(axis_of(o$yAxis)$boundaryGap, list(0, 0.08))
   expect_true(is.numeric(o$grid$top) && o$grid$top >= 64)
   expect_match(as.character(o$tooltip$valueFormatter), "maximumFractionDigits:6", fixed = TRUE)
   kept_chart <- vi_bar(

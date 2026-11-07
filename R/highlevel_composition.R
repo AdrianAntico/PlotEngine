@@ -121,7 +121,12 @@ vi_compose <- function(data,x,series,intervals=list(),x_type=c("category","value
     extra <- utils::head(glyph$series,-1L)
     extra <- lapply(extra,function(z){z$yAxisIndex<-axis;z})
     option$series <- c(option$series,extra)
-    meanings <- c(meanings,strsplit(glyph$title$subtext,"\n",fixed=TRUE)[[1L]][-1L])
+    detail <- glyph$title[["subtext", exact=TRUE]]
+    provenance <- .vi_plot_caption(d)
+    # Remove only actual duplicated provenance, never the first qualification.
+    if (!is.null(provenance) && startsWith(detail,paste0(provenance,"\n")))
+      detail <- substring(detail,nchar(provenance)+2L)
+    meanings <- c(meanings,strsplit(detail,"\n",fixed=TRUE)[[1L]])
   }
   names <- vapply(option$series,function(z)if(is.null(z$name))"" else z$name,"")
   if(anyDuplicated(names)) .vi_chart_stop("SERIES_IDENTITY","names","series and interval display names must be unique")

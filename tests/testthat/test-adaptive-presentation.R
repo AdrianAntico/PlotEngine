@@ -52,7 +52,7 @@ test_that("placement moves labels, wraps long names, and leaves explicit formatt
   dense <- data.frame(item = sprintf("i%02d", 1:20), value = seq_len(20))
   dense_option <- vi_plot_option(vi_bar(dense, "item", "value", legend = "none"))
   gap <- axis_of(dense_option$yAxis)$boundaryGap
-  expect_gt(gap[[2]], 0.18)
+  expect_equal(gap[[2]], 0.08)
   expect_lte(gap[[2]], 0.42)
   expect_match(as.character(dense_option$series[[1]]$labelLayout), "viShift", fixed = TRUE)
   long <- data.frame(

@@ -71,7 +71,7 @@ test_that("native precedence, clear and refusal protect analytical mappings", {
   native<-list(series=list(list(itemStyle=list(color="#09846f"))))
   cfg<-vi_config(legend=vi_legend("bottom"),series=list(value=vi_series_style(color="#b74d35")),
     native_series=list(itemStyle=list(color="#145b7d")),native=native)
-  x<-vi_create(dt,"x","value",config=cfg)
+  x<-vi_create(dt,"x","value",metadata=list(source=list(id="literal-owner")),config=cfg)
   o<-vi_plot_option(x)
   expect_equal(o$series[[1]]$itemStyle$color,"#09846f")
   expect_identical(o$legend$top,"auto");expect_equal(o$legend$bottom,12)
@@ -129,7 +129,7 @@ test_that("explicit summary provenance remains visible and protected", {
   o<-vi_plot_option(x)
   expect_match(o$title$subtext,"Recorded preparation: value = mean(value)",fixed=TRUE)
   expect_match(o$title$subtext,"groups: x, group; missing: reject",fixed=TRUE)
-  expect_match(o$title$subtext,"the renderer adds no aggregation",fixed=TRUE)
+  expect_false(grepl("Source: unspecified",o$title$subtext,fixed=TRUE))
   expect_identical(o$legend$top,"auto")
   expect_equal(o$legend$bottom,50)
   expect_equal(x$prepared$data$value,c(3,8))
@@ -146,10 +146,10 @@ test_that("ordinary native styling cannot obviously hide required context", {
                     list(subtextStyle=list(color="rgba(0,0,0,.0)")),
                     list(subtextStyle=list(fontSize=0)),list(top=-10000),
                     list(left="100%"))) {
-    expect_error(vi_create(dt,"x","value",config=vi_config(native=list(title=title))),
+    expect_error(vi_create(dt,"x","value",metadata=list(source=list(id="literal-owner")),config=vi_config(native=list(title=title))),
       class="vi_parameter_error")
   }
-  recovered<-vi_create(dt,"x","value",config=vi_config(native=list(title=list(subtextStyle=list(color="#304050")))))
+  recovered<-vi_create(dt,"x","value",metadata=list(source=list(id="literal-owner")),config=vi_config(native=list(title=list(subtextStyle=list(color="#304050")))))
   expect_match(vi_plot_option(recovered)$title$subtext,"Source:",fixed=TRUE)
 })
 

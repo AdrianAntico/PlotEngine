@@ -132,7 +132,9 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     y_axis=axes, title=s$title, options=s$options)
   # Supplied provenance/currentness stays visible; absent metadata has no placeholder.
   if (is.null(option$title)) option$title <- list(text="")
-  option$title$subtext <- .vi_plot_caption(d)
+  caption <- .vi_plot_caption(d)
+  # Keep the exact leaf: removing it permits R partial matching to subtextStyle.
+  option$title$subtext <- if (is.null(caption)) "" else caption
   option$title$subtextStyle <- list(fontSize=11,lineHeight=15,fontWeight="500")
   option$legend$top <- 44
   if (is.null(option$grid)) option$grid <- list(top=72,bottom=40,left=28,right=24,containLabel=TRUE)

@@ -26,7 +26,7 @@ testthat::test_that("supplied OHLC tuple, order, and gaps stay exact", {
   testthat::expect_identical(o$series[[1]]$data[[1]], list(0L, 11, 12, 10, 13))
   testthat::expect_false(isTRUE(o$aria$decal$show))
   testthat::expect_false(grepl("periods are not filled", o$title$subtext, fixed = TRUE))
-  testthat::expect_match(o$title$subtext, "Source:", fixed = TRUE)
+  testthat::expect_identical(o$title[["subtext",exact=TRUE]], "")
   testthat::expect_identical(as.character(o$xAxis[[1]]$data), c("2026-01-02", "2026-01-03"))
   testthat::expect_match(o$yAxis[[1]]$name, "USD", fixed = TRUE)
   testthat::expect_true(isTRUE(o$yAxis[[1]]$scale))

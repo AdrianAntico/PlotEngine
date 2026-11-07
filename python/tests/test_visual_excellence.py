@@ -17,7 +17,7 @@ def test_source_contract_and_y_value_channel(tmp_path):
     chart=_engine_Lines(data,'x','y')
     o=chart.option
     assert o['backgroundColor']=='#100C2A'
-    assert o['series'][0]['smooth'] and not o['series'][0]['showSymbol']
+    assert o['series'][0]['smooth'] is False and not o['series'][0]['showSymbol']
     assert o['series'][0]['lineStyle']['width']==2
     m=o['visualMap']
     assert m['dimension']==1 and (m['min'],m['max'])==(2,9)

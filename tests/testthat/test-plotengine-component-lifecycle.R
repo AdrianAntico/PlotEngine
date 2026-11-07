@@ -13,7 +13,9 @@ test_that('clear replace and reintroduce native components preserve scientific t
  expect_equal(.vi_config_components(PlotOption(restored)$legend)[[1L]]$id,'new')
  for(chart in list(cleared,replaced,restored)) {f<-tempfile(fileext='.rds');Save(chart,f);expect_equal(PlotOption(Open(f)),PlotOption(chart))}
  expect_error(Update(c,replaceMerge='notAComponent'),'canonical native')
- expect_error(Update(c,title=NULL),'source context')
+ expect_length(PlotOption(Update(c,title=NULL))$title,0L)
+ protected<-Lines(vi_prepare_data(d,list(source=list(id='supplied-owner'))),x='x',y='a')
+ expect_error(Update(protected,title=NULL),'source context')
 })
 
 
