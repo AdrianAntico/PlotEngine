@@ -1271,8 +1271,20 @@ var viDefinition={
             var view=chart.getViewOfComponentModel(axis);if(!view)return;
             view.group.traverse(function(node){
               if(node.type!=='text'||node.ignore||node.invisible||!node.style.text)return;
+              // Axis labels may still be animating from the previous width.
+              // Their native glyph extent is stable; place it at the native
+              // target axis anchor instead of reading an in-flight translation.
               var r=node.getBoundingRect().clone(),transform=node.getComputedTransform();
-              if(transform)r.applyTransform(transform);inkBottom=Math.max(inkBottom,r.y+r.height);
+              if(transform)r.applyTransform([transform[0],transform[1],transform[2],transform[3],0,0]);
+              var anchor=gr.y+gr.height+(Number(axis.get('offset'))||0);
+              if(node.anid==='name') {
+                if(axis.get('nameLocation')==='middle')anchor+=Number(axis.get('nameGap'))||0;
+              } else {
+                var labels=axis.get('axisLabel')||{},ticks=axis.get('axisTick')||{};
+                var distance=(Number(labels.margin)||0)+(ticks.show===true?(Number(ticks.length)||0):0);
+                anchor+=labels.inside===true?-distance:distance;
+              }
+              inkBottom=Math.max(inkBottom,anchor+r.y+r.height);
             });
           });
           var room=Math.min(Math.max(0,Math.ceil(inkBottom+8-controlTop)),Math.max(0,Math.floor(gr.height-80)));
