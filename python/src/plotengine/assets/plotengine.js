@@ -1104,12 +1104,12 @@ var viDefinition={
       var cartesian=grid&&sourceOption.xAxis&&sourceOption.yAxis;
       var families=sourceOption.series||[];
       var inset=!cartesian&&families.length&&families.every(function(s){return s.viHeaderAuto===true&&['funnel','treemap','sunburst','chord'].includes(s.type);});
-      if(width<80||height<80||!title||(!cartesian&&!inset)||(cartesian&&grid.viLayoutOwned))return;
+      if(width<80||height<80||(!cartesian&&!inset)||(cartesian&&grid.viLayoutOwned))return;
       grid=grid||{};
       // Multiple/custom title layouts and rich text remain caller-owned.
-      if ((title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
-      if (title.left != null && ![0,12,18,20,24,'left'].includes(title.left)) return;
-      if (title.top != null && (typeof title.top !== 'number' || title.top > 32)) return;
+      if (title && ((title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich))) return;
+      if (title && title.left != null && ![0,12,18,20,24,'left'].includes(title.left)) return;
+      if (title && title.top != null && (typeof title.top !== 'number' || title.top > 32)) return;
       var media=sourceOption.media || [];
       // Recognize only existing generated header/navigation queries. A custom
       // media header remains the author's layout, not a competing fit policy.
@@ -1129,6 +1129,7 @@ var viDefinition={
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
+      if (!title) {fitFooter();return;}
       function mergeHeader(base,patch) {
         var out=Object.assign({},base || {},patch || {});
         ['textStyle','subtextStyle'].forEach(function(k){if(patch && patch[k])out[k]=Object.assign({},(base || {})[k] || {},patch[k]);});
@@ -1175,7 +1176,7 @@ var viDefinition={
         return out;
       }
       var texts=textRects(), main=texts[0] && texts[0].rect;
-      if (!main) return;
+      if (!main) {fitFooter();return;}
       var toolbox=singleComponent(sourceOption.toolbox), tool=null;
       if (toolbox && !toolbox.viLayoutOwned && toolbox.show!==false && [18,48,74,81,111].includes(toolbox.top) && toolbox.right===20 && (toolbox.orient==null || toolbox.orient==='horizontal')) {
         var model=chart.getModel().getComponent('toolbox'),view=model && chart.getViewOfComponentModel(model);
@@ -1250,6 +1251,37 @@ var viDefinition={
           applyHeader(patch);
         }
       }
+
+      // Automatic Cartesian space follows the actual native bottom controls.
+      // Explicit grid geometry has already opted out above; category matrices
+      // and equal-unit scientific views keep their existing family fitting.
+      function fitFooter() {
+      if(cartesian && !grid.viCategoryAuto && !sourceOption.viEqualUnit && !families.some(function(s){return s.type==='heatmap';})) {
+        var gm=chart.getModel().getComponent('grid'),gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
+        var controlTop=Infinity;
+        if(gr)chart.getModel().queryComponents({mainType:'dataZoom'}).forEach(function(z){
+          if(z.get('type')!=='slider'||z.get('show')===false||z.get('orient')==='vertical')return;
+          var view=chart.getViewOfComponentModel(z),r=view&&rect(view.group);
+          if(r&&r.y>gr.y+gr.height/2)controlTop=Math.min(controlTop,r.y);
+        });
+        if(Number.isFinite(controlTop)) {
+          var inkBottom=0;
+          chart.getModel().queryComponents({mainType:'xAxis'}).forEach(function(axis){
+            if(axis.get('position')==='top')return;
+            var view=chart.getViewOfComponentModel(axis);if(!view)return;
+            view.group.traverse(function(node){
+              if(node.type!=='text'||node.ignore||node.invisible||!node.style.text)return;
+              var r=node.getBoundingRect().clone(),transform=node.getComputedTransform();
+              if(transform)r.applyTransform(transform);inkBottom=Math.max(inkBottom,r.y+r.height);
+            });
+          });
+          var room=Math.min(Math.max(0,Math.ceil(inkBottom+8-controlTop)),Math.max(0,Math.floor(gr.height-80)));
+          var baseBottom=Number(gm.get('bottom'));
+          if(room>0&&Number.isFinite(baseBottom)){patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{bottom:baseBottom+room});applyHeader(patch);}
+        }
+      }
+      }
+      fitFooter();
 
     }
 
