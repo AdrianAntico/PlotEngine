@@ -32,6 +32,6 @@ test_that("matrix and named variants use shared native family implementations", 
  d<-data.table::data.table(x=c('A','B','A','B'),y=c('p','p','q','q'),v=c(1,2,3,4),g=c('one','one','two','two'))
  c<-MatrixHeatmap(d,'x','y','v');expect_equal(c$option$series[[1]]$coordinateSystem,'matrix')
  for(n in c('GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines')) {
-  c<-get(n)(d,'x','v',group='g');expect_length(c$option$series,2L)
+  c<-get(n)(d,'x','v',group='g');expect_length(PlotOption(c)$series,2L)
  }
 })

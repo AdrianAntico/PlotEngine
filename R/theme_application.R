@@ -43,6 +43,7 @@
  if(!is.null(config$foreground))face$color<-config$foreground
  if(!is.null(config$font_size))face$fontSize<-config$font_size
  paper<-theme$backgroundColor;ink<-face$color
+ if(!is.null(option$matrix))patch$matrix<-list(x=list(label=face),y=list(label=face))
  if(!is.null(option$calendar))patch$calendar<-list(
   top=138,left=64,right=24,bottom=84,
   itemStyle=list(color=paper,borderColor=.vi_wash(ink,.16),borderWidth=1),
@@ -68,7 +69,7 @@
  for(key in intersect(c("dataZoom","visualMap"),names(option))) {
   if(key=="dataZoom"&&!is.null(config$zoom)&&.vi_zoom_off(config$zoom))next
   allowed<-if(key=="visualMap")"textStyle" else c("backgroundColor","borderColor","fillerColor","handleStyle","textStyle","dataBackground","selectedDataBackground")
-  if(key=="visualMap"&&!is.null(option$calendar))allowed<-c(allowed,"inRange")
+  if(key=="visualMap"&&(!is.null(option$calendar)||identical(option$visualMap$id,"pe-domain-values")))allowed<-c(allowed,"inRange")
   paint<-theme[[key]][intersect(names(theme[[key]]),allowed)]
   patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x)paint)
   if(!is.null(names(option[[key]])))patch[[key]]<-patch[[key]][[1L]]
@@ -78,6 +79,7 @@
   profile<-theme[[s$type]]
   paint<-profile[intersect(names(profile),c("lineStyle","itemStyle","areaStyle","labelLine","select","blur","emphasis"))]
   if(is.null(paint))paint<-list()
+  if(identical(s$type,"map"))paint$label<-face
   if(is.null(s$areaStyle))paint$areaStyle<-NULL
   if(identical(s$type,"pie")&&!is.null(profile$label))paint$label<-profile$label
   if(identical(s$type,"treemap"))paint$breadcrumb<-list(

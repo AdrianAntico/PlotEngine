@@ -1099,6 +1099,37 @@ var viDefinition={
         var margin=Math.ceil(edge[side]+total-maxTick);
         if(Math.abs(Number(gm.get(side))-margin)>.5){patch.grid[side]=margin;changed=true;}
       });
+      // Allocate the footer from the actual x-axis glyphs and native controls.
+      // This changes only an unowned Cartesian grid; the source data, controls,
+      // domains, axis names and caller-owned layout remain authoritative.
+      var floor=chart.getHeight()-12, hasFooter=false;
+      ['legend','visualMap','dataZoom'].forEach(function(kind) {
+        chart.getModel().queryComponents({mainType:kind}).forEach(function(component) {
+          if(component.get('show')===false || component.get('orient')==='vertical' ||
+             (kind==='dataZoom' && component.get('type')!=='slider'))return;
+          var view=chart.getViewOfComponentModel(component);if(!view)return;
+          var r=view.group.getBoundingRect().clone(),t=view.group.getComputedTransform();if(t)r.applyTransform(t);
+          if(r.width>1&&r.height>1&&r.y>chart.getHeight()/2){floor=Math.min(floor,r.y);hasFooter=true;}
+        });
+      });
+      if(hasFooter) {
+        var lower=0, ownsX=false;
+        chart.getModel().queryComponents({mainType:'xAxis'}).forEach(function(axis) {
+          if(axis.get('viLayoutOwned'))ownsX=true;
+          if(axis.get('show')===false||axis.get('position')==='top')return;
+          var view=chart.getViewOfComponentModel(axis);if(!view)return;
+          view.group.traverse(function(n) {
+            if(n.type!=='text'||n.ignore||n.invisible||!n.style.text)return;
+            var r=n.getBoundingRect().clone(),t=n.getComputedTransform();if(t)r.applyTransform(t);
+            lower=Math.max(lower,r.y+r.height);
+          });
+        });
+        var current=Number(gm.get('bottom')), original=Number(grid.bottom)||0;
+        var reserve=Math.max(original,Math.ceil(current+lower-floor+12));
+        if(!ownsX&&lower&&Number.isFinite(current)&&reserve<chart.getHeight()-gr.y-80&&Math.abs(current-reserve)>.5) {
+          patch.grid.bottom=reserve;changed=true;
+        }
+      }
       if(!changed)return;
       // Refuse to consume scientific plot geometry just to fill a tiny host.
       var left=patch.grid.left==null?Number(gm.get('left'))||0:patch.grid.left,right=patch.grid.right==null?Number(gm.get('right'))||0:patch.grid.right;

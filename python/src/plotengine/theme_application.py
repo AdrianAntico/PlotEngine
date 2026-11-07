@@ -99,12 +99,14 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
             if 'left' not in ((recipe.get('native') or {}).get('grid') or {}):
                 out['grid']=merge(out['grid'],dict(left=60))
         vm=out.get('visualMap')
-        if isinstance(vm,dict) and vm.get('id')=='vi-theme-value':
+        if isinstance(vm,dict) and vm.get('id') in ('vi-theme-value','pe-domain-values'):
             ramp=theme.get('visualMap',{}).get('inRange',{}).get('color')
             if ramp:out['visualMap']=merge(vm,dict(inRange=dict(color=ramp)))
         local_face={k:v for k,v in face.items() if not media or k!='fontSize'}
         paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
         from .design import _rgba
+        if 'matrix' in out:
+            out['matrix']=components(out['matrix'],lambda node,i:merge(node,dict(x=dict(label=local_face),y=dict(label=local_face))))
         if 'calendar' in out:
             out['calendar']=components(out['calendar'],lambda node,i:merge(node,dict(
                 top=138,left=64,right=24,bottom=84,
@@ -162,6 +164,7 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
+                if kind=='map':paint=merge(paint,dict(label=local_face))
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
                 if node.get('id')=='supplied-compositions':
                     # ECharts' implicit scatter label is the projected display y,

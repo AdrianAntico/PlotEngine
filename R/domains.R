@@ -38,6 +38,7 @@ MapDefinition <- function(name, geojson) {
  patch<-.pe_native(config)
  for(k in intersect(names(patch),c('type','data','datasetId','datasetIndex','encode','dimensions','coordinateSystem','map')))
   if(!identical(patch[[k]],base[[k]]))stop(paste('SeriesParams cannot replace constructor-owned',k),call.=FALSE)
+ for(k in names(patch))if(!.pe_supports_native_property(base$type,k,patch[[k]]))stop(paste('Option',k,'is incompatible with',base$type),call.=FALSE)
  .vi_presentation_merge(base,patch)
 }
 
@@ -46,10 +47,11 @@ MapDefinition <- function(name, geojson) {
  for(n in names(components)) {
   config<-components[[n]];if(is.null(config))next
   if(!inherits(config,'pe_configuration'))stop(paste(n,'requires its matching typed configuration'),call.=FALSE)
-  key<-attr(config,'pe_constructor');option[[key]]<-.pe_native(config)
+  key<-attr(config,'pe_constructor');if(!identical(key,n))stop(paste(n,'requires its matching typed configuration'),call.=FALSE);option[[key]]<-.pe_native(config)
  }
  if(!is.null(option$xAxis)&&!is.null(option$yAxis))option$grid<-list(top=75,bottom=65,left=65,right=30,containLabel=TRUE)
- chart<-vi_design_apply(vi_chart(option),theme)
+ chart<-vi_chart(option);chart$presentation_native<-option
+ chart<-vi_design_apply(chart,theme)
  chart$display<-list(width=width,height=height,renderer='canvas')
  chart$supplied_data<-data
  if(length(resources))chart$controls$register_maps<-resources
@@ -62,7 +64,7 @@ Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',heigh
  if(anyNA(d[[region]])||anyDuplicated(d[[region]])||!all(d[[region]]%in%known))stop('Supply one value per known region; no implicit aggregation',call.=FALSE)
  ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',showLegendSymbol=FALSE,label=list(show=TRUE),data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
  ss<-.pe_domain_series(ss,SeriesParams)
- vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10) else VisualMapParams
+ vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10) else VisualMapParams
  .pe_domain_finish(d,list(ss),list(geo=GeoParams,visualMap=vm,title=TitleParams),theme,width,height,list(resource))
 }
 
@@ -145,6 +147,6 @@ MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=46
  if(!is.character(xs)||!is.character(ys))stop('Matrix categories must be strings',call.=FALSE)
  ss<-.pe_domain_series(list(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y,value),with=FALSE])))),SeriesParams)
  matrix<-if(is.null(MatrixParams))get('MatrixParams',mode='function')(XParams=XParams(data=as.list(xs)),YParams=YParams(data=as.list(ys)),top=75,bottom=70,left=65,right=30) else MatrixParams
- vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10) else VisualMapParams
+ vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10) else VisualMapParams
  .pe_domain_finish(d,list(ss),list(matrix=matrix,visualMap=vm,title=TitleParams),theme,width,height)
 }

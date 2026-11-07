@@ -115,7 +115,7 @@ def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
     s=dict(type='map',id='regions',map=resource['id'],roam=True,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
            data=[dict(name=n,value=v) for n,v in d.select(region,value).iter_rows()])
     s=_series(s,SeriesParams)
-    vm=VisualMapParams or VM(min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10)
+    vm=VisualMapParams or VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10)
     return _finish(d,[s],_components(GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
@@ -236,5 +236,5 @@ def MatrixHeatmap(data: pl.DataFrame,x: str,y: str,value: str,*,
     if any(not isinstance(v,str) for v in xs+ys):raise ValueError('Matrix categories must be strings')
     series=_series(dict(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=[list(r) for r in d.select(x,y,value).iter_rows()]),SeriesParams)
     matrix=MatrixParams or MP(XParams=XParams(data=xs),YParams=YParams(data=ys),top=75,bottom=70,left=65,right=30)
-    vm=VisualMapParams or VM(min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10)
+    vm=VisualMapParams or VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10)
     return _finish(d,[series],_components(MatrixParams=matrix,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height)
