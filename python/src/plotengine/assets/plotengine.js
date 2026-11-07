@@ -1048,7 +1048,7 @@ var viDefinition={
           var patch={id:z.id,disabled:!active,startValue:active?start:0,endValue:active?Math.min(n-1,start+capacity-1):Math.max(0,n-1)};
           if(z.type==='slider') {
             patch.show=active;
-            if(axis==='x'){patch.left=area.x;patch.width=area.width;patch.bottom=34;patch.height=18;}
+            if(axis==='x'){patch.left=area.x;patch.width=area.width;patch.bottom=76;patch.height=18;}
             else{patch.top=area.y;patch.height=area.height;patch.right=8;patch.width=18;}
           }
           updates.push(patch);
