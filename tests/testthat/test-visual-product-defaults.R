@@ -111,3 +111,15 @@ test_that("authored category navigation survives save and reopen", {
  expect_equal(PlotOption(Open(f)),PlotOption(q))
  expect_identical(Open(f)$prepared$data$v,d$v)
 })
+
+
+test_that("public facet titles preserve the Unicode separator and caller punctuation", {
+ d<-data.table::data.table(x=c(1,2,1,2),y=c(-0,1.0000000000000002,3,4),g=c("A","A","B","B"))
+ for(title in c("Supplied","Why?")) {
+  c<-Lines(d,x="x",y="y",group="g",display="grid",title=title)
+  expect_equal(PlotOption(c$panels[[1]]$chart)$title$text,paste0(title," \u2014 A"))
+  expect_equal(PlotOption(c$panels[[2]]$chart)$title$text,paste0(title," \u2014 B"))
+  f<-tempfile(fileext=".rds");Save(c,f);r<-Open(f)
+  expect_equal(PlotOption(r$panels[[1]]$chart)$title$text,PlotOption(c$panels[[1]]$chart)$title$text)
+ }
+})

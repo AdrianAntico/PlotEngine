@@ -435,7 +435,7 @@
   attr(builder,'plotengine_group_builder')<-function(subset,label) {
    child<-values;child$data<-subset;child$group<-NULL;child$display<-NULL
    fields<-if(inherits(values$title,'pe_configuration'))unclass(values$title) else list()
-   base<-fields$text;fields$text<-if(is.character(base)&&length(base)==1L&&nzchar(base))paste(base,label,sep=' ? ') else label
+   base<-fields$text;fields$text<-if(is.character(base)&&length(base)==1L&&nzchar(base))paste(base,label,sep=' \u2014 ') else label
    child$title<-.pe_configuration('title',fields)
    .pe_construct(family,child)
   }
