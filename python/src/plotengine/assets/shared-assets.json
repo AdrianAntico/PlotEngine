@@ -1,5 +1,5 @@
 {
-  "source_sha": "5e76a9ba068a8e6bde6717640d8bdf00f335b64f",
+  "source_sha": "4b7c068c5020b7644cd627db099a755423b809b6",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -23,8 +23,8 @@
     },
     "vi-live.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
-      "sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
-      "source_sha256": "1be36f0e71cd6f560a870df4a06cc4a0f1cfa3ab0566544cd0070e1dcf83ad2c",
+      "sha256": "b281c7d89cd7f77b0e116aff91503c4fa3997a4f8d3bd3356c189882737757a4",
+      "source_sha256": "b281c7d89cd7f77b0e116aff91503c4fa3997a4f8d3bd3356c189882737757a4",
       "source_normalization": "none"
     },
     "vi-layout.js": {
@@ -41,8 +41,8 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "1dfe726bc7ae55268a141b29e0e34f896c73d34aa2a40b921616ad62b66c6166",
-      "source_sha256": "1dfe726bc7ae55268a141b29e0e34f896c73d34aa2a40b921616ad62b66c6166",
+      "sha256": "7f28c6f8c05a7bc29ad8883f4a1c4f206e69450af3982b09a4a69682b9bc5c10",
+      "source_sha256": "7f28c6f8c05a7bc29ad8883f4a1c4f206e69450af3982b09a4a69682b9bc5c10",
       "source_normalization": "none"
     },
     "capabilities.json": {
