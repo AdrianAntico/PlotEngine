@@ -204,8 +204,11 @@ testthat::test_that("current catalog discovers real implementations and retains 
 testthat::test_that("filled hierarchy labels do not cover cells and dark gauge labels use theme colors", {
  p<-vi_prepare_hierarchy(data.frame(id=c("root","a","b"),parent=c(NA,"root","root"),value=c(10,4,6)),roots="root",additive=TRUE)
  q<-vi_plot_option(vi_treemap(p))$series[[1]]
- testthat::expect_identical(q$label$backgroundColor,"#ffffff")
- testthat::expect_identical(q$label$textBorderWidth,0)
+ # Native Treemap labels occupy tile-sized boxes: an opaque background hides
+ # the palette. Outlined glyphs preserve readability and visible partition fills.
+ testthat::expect_null(q$label$backgroundColor)
+ testthat::expect_identical(q$label$textBorderColor,"#ffffff")
+ testthat::expect_identical(q$label$textBorderWidth,3)
  g<-vi_gauge(vi_prepare_data(data.frame(y=-10)),"y",-40,60,theme=vi_theme("midnight"))
  q<-vi_plot_option(g)$series[[1]]
  testthat::expect_identical(q$detail$color,"#e5e7eb")

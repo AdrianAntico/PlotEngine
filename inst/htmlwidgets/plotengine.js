@@ -1094,6 +1094,17 @@ var viDefinition={
       if(typeof beforeLayout==='function')beforeLayout();
       if(initialPaint&&initialPaint.chart===chart){var receipt=initialPaint,owner=chart;receipt.finished=false;function done(){receipt.finished=true;owner.off('finished',done);}owner.on('finished',done);}
       chart.setOption({dataZoom:updates});
+      // Native category reflow can leave the previous faded label raster even
+      // after its display list has returned to full opacity. Repaint that same
+      // native list; do not change data, animation, selection or chart identity.
+      // Re-arm the existing receipt before requesting the real native paint.
+      if(typeof beforeLayout==='function')beforeLayout();
+      if(initialPaint&&initialPaint.chart===chart) {
+        var redrawReceipt=initialPaint,redrawOwner=chart;redrawReceipt.finished=false;
+        function categoryRedrawn(){redrawReceipt.finished=true;redrawOwner.off('finished',categoryRedrawn);}
+        redrawOwner.on('finished',categoryRedrawn);
+      }
+      chart.getZr().refresh();
     }
 
     function fitCaption(beforeLayout) {
