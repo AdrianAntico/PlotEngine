@@ -1817,7 +1817,7 @@ var viDefinition={
         var out=Object.assign({},entry),label=Object.assign({},entry.label || {});
         // Native explicit width/overflow/layout remain caller owned. The default
         // uses the native label manager and measures the full literal text.
-        if(label.width!=null || label.rich || label.rotate || (label.overflow!=null && label.overflow!=='break'))return entry;
+        if(label.width!=null || label.rich || label.rotate || Array.isArray(label.position) || typeof label.position==='function' || (typeof label.position==='string' && !['top','bottom','left','right'].includes(label.position)) || (label.overflow!=null && label.overflow!=='break'))return entry;
         if(label.overflow==null)label.overflow='break';
         out.label=label;
         // Native collision hiding remains available, but its supplied label
@@ -1834,13 +1834,20 @@ var viDefinition={
           if(!r)return {};
           var model=chart.getModel().getSeriesByIndex(params.seriesIndex),data=model && model.getData(params.dataType);
           var mark=data && data.getItemGraphicEl(params.dataIndex),text=mark && mark.getTextContent();
+          // Scatter items are native symbol groups; the label belongs to the
+          // symbol path, not the group. Measure its actual themed font.
+          if(!text && mark && mark.traverse)mark.traverse(function(node){if(!text && node.getTextContent)text=node.getTextContent();});
+          var labelModel=data && data.getItemModel(params.dataIndex).getModel('label');
           var style=Object.assign({},text && text.style || {},{text:params.text,width:null,height:null,align:'left',verticalAlign:'top'});
+          if(!text && labelModel && labelModel.getFont)style.font=labelModel.getFont();
           var natural=new echarts.graphic.Text({style:style}).getBoundingRect(),measure=Math.min(Math.ceil(natural.width)+1,w);
           style.width=measure;style.overflow='break';
           var measured=new echarts.graphic.Text({style:style}).getBoundingRect();
           // Preserve the native anchor: a top label grows upward when it
           // wraps, rather than covering its own point and intercepting hover.
-          var align=params.align || 'left',vertical=params.verticalAlign || 'top';
+          var position=labelModel && labelModel.get('position');
+          var align=(labelModel && labelModel.get('align')) || (position==='top'||position==='bottom'?'center':position==='left'?'right':position==='right'?'left':params.align || 'left');
+          var vertical=(labelModel && labelModel.get('verticalAlign')) || (position==='top'?'bottom':position==='bottom'?'top':position==='left'||position==='right'?'middle':params.verticalAlign || 'top');
           var ax=align==='center'?.5:align==='right'?1:0,ay=vertical==='middle'?.5:vertical==='bottom'?1:0;
           var x=r.x+ax*r.width,y=r.y+ay*r.height;
           return Object.assign({},layout || {},{
