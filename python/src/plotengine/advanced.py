@@ -422,6 +422,7 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     # Native category windows keep every supplied cell; the shared resize
     # lifecycle fits visible counts to the actual mark area and themed font.
     from .navigation import nav_pair
+    option['grid']['viCategoryAuto']=True
     option['dataZoom']=nav_pair('x',ident='vi-category-x')+nav_pair('y',ident='vi-category-y')
     for z in option['dataZoom']:
         count=len(xs) if 'xAxisIndex' in z else len(ys)

@@ -27,5 +27,5 @@ test_that("density uses native curve geometry and explicit straight lines remain
 test_that("nonfinite supplied observations refuse while intentional missing rows remain gaps", {
  for(bad in c(NaN,Inf,-Inf))expect_error(Lines(data.table::data.table(x=0:1,y=c(1,bad)),x="x",y="y"),"NONFINITE")
  c<-Lines(data.table::data.table(x=0:1,y=c(1,NA_real_)),x="x",y="y")
- expect_true(is.na(PlotOption(c)$dataset[[1]]$source$y[[2]]))
+ expect_true(is.na(c$prepared$data$y[[2]]))
 })

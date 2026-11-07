@@ -50,3 +50,25 @@ def test_nonfinite_observations_refuse_without_becoming_gaps(bad):
 def test_public_persistence_help_explains_the_actual_boundary():
     assert 'Snapshot' in inspect.getdoc(pe.Save)
     assert 'index.html' in inspect.getdoc(pe.Export)
+
+
+def test_theme_update_does_not_treat_generated_axis_paint_as_authored():
+    d=pl.DataFrame({'x':['a','b'],'y':[1.,2.]})
+    dark=pe.Lines(d,x='x',y='y')
+    light=pe.Update(dark,theme='editorial')
+    fresh=pe.Lines(d,x='x',y='y',theme='editorial')
+    axes=lambda c: c._option['yAxis'][0] if isinstance(c._option['yAxis'],list) else c._option['yAxis']
+    assert axes(light)['axisLabel']['color']==axes(fresh)['axisLabel']['color']
+    assert axes(light)['nameTextStyle']['color']==axes(fresh)['nameTextStyle']['color']
+    authored=pe.Lines(d,x='x',y='y',AxisParams=pe.AxisParams(axis='y',AxisLabelParams=pe.AxisLabelParams(color='#123456')))
+    assert axes(pe.Update(authored,theme='editorial'))['axisLabel']['color']=='#123456'
+
+
+def test_supplied_scene_default_boxes_fit_coordinate_scale_without_moving_nodes():
+    d=pl.DataFrame({'id':['a','b','c'],'label':['Alpha','Beta','Gamma'],'x':[0.,1.,2.],'y':[0.,0.,1.]})
+    links=pl.DataFrame({'source':['a','b'],'target':['b','c']})
+    c=pe.Scene(d,links,layout='supplied')
+    nodes=next(x for x in c._option['series'] if x['name']=='Nodes')['data']
+    assert [r['value'][:2]for r in nodes]==[[0.,0.],[1.,0.],[2.,1.]]
+    assert all(r['value'][2]<1 and r['value'][3]<1 for r in nodes)
+    assert c._datasets['nodes'].equals(d)

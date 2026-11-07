@@ -561,6 +561,7 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
       is.na(title) || !nzchar(title))) {
     stop("`title` must be a non-empty string or NULL.", call. = FALSE)
   }
+  authored_style <- style
   supplied_style <- is.list(style) && !is.data.frame(style) && !is.null(names(style))
   label_explicit <- supplied_style && "label_color" %in% names(style)
   group_label_explicit <- supplied_style && "group_label" %in% names(style)
@@ -582,6 +583,15 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
   }
   layout_mode <- .vi_scene_layout_mode(layout, all_positioned)
   require_xy <- identical(layout_mode, "supplied")
+
+  if(require_xy) {
+    supplied_gap<-function(field,fallback) {
+      values<-sort(unique(vapply(node_rows,function(row).vi_scene_number(row,field,paste0("nodes$",field),TRUE),numeric(1))))
+      if(length(values)>1L)min(diff(values)) else fallback
+    }
+    if(!supplied_style||!"node_width"%in%names(authored_style))style$node_width<-supplied_gap("x",16/.65)*.65
+    if(!supplied_style||!"node_height"%in%names(authored_style))style$node_height<-supplied_gap("y",10/.55)*.55
+  }
 
   prepared <- vector("list", length(node_rows))
   node_ids <- character(length(node_rows))
@@ -844,12 +854,12 @@ vi_scene <- function(nodes, edges = NULL, groups = NULL, annotations = NULL,
     }
     if(!length(xs))xs<-c(0,1)
     if(!length(ys))ys<-c(0,1)
-    floor_pad <- max(style$node_width, style$node_height, 1)
+    floor_pad <- max(style$node_width, style$node_height, .Machine$double.eps)
     if (is.null(x_range)) {
-      x_range <- .vi_scene_limits(min(xs), max(xs), floor_pad)
+      x_range <- .vi_scene_limits(min(xs), max(xs), if(require_xy)style$node_width else floor_pad)
     }
     if (is.null(y_range)) {
-      y_range <- .vi_scene_limits(min(ys), max(ys), floor_pad)
+      y_range <- .vi_scene_limits(min(ys), max(ys), if(require_xy)style$node_height else floor_pad)
     }
   }
 

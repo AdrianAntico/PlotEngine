@@ -767,6 +767,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  components<-list();for(rec in authority$public_api$charts)components<-modifyList(components,rec$components)
  if(!is.null(values$dataset))option$dataset<-.pe_native(values$dataset)
  option<-.vi_presentation_merge(option,.pe_patch(option,configs,components))
+ if(!is.null(option$xAxis)&&!is.null(option$yAxis)&&is.null(option$grid))option$grid<-list(top=100,bottom=70,left=64,right=32,containLabel=TRUE)
  chart<-vi_chart(option,metadata=values$metadata)
  chart$display<-list(width=values$width,height=values$height,renderer=values$renderer)
  chart$presentation_native<-option

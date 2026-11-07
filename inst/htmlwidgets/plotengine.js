@@ -1028,7 +1028,9 @@ var viDefinition={
 
     function fitCategoryViewport(beforeLayout) {
       if(!chartLive()||!sourceOption)return;
-      var generated=(sourceOption.dataZoom||[]).filter(function(z){return z&&String(z.id||'').indexOf('vi-category-')===0;});
+      var rootGrid=singleComponent(sourceOption.grid);if(!rootGrid||rootGrid.viCategoryAuto!==true)return;
+      var pairs=sourceOption.dataZoom;
+      var generated=(Array.isArray(pairs)?pairs:pairs?[pairs]:[]).filter(function(z){return z&&String(z.id||'').indexOf('vi-category-')===0;});
       if(!generated.length)return; // explicit native zoom collections remain caller-owned
       var model=chart.getModel(),gm=model.getComponent('grid'),area=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
       if(!area||area.width<30||area.height<30)return;
@@ -1198,7 +1200,7 @@ var viDefinition={
         chart.setOption({tooltip:presented});
       }
       var next=Object.assign({},sourceOption), changed=false;
-      ['title','grid','grid3D','legend','toolbox','media','viEqualUnit','xAxis','yAxis'].forEach(function(key){
+      ['title','grid','grid3D','legend','toolbox','media','viEqualUnit','xAxis','yAxis','dataZoom'].forEach(function(key){
         if (!Object.prototype.hasOwnProperty.call(patch,key)) return;
         changed=true;var old=singleComponent(next[key]),value=singleComponent(patch[key]);
         if (!old || !value) {next[key]=patch[key];return;}

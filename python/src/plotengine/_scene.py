@@ -43,11 +43,18 @@ def scene(nodes,relationships,groups,annotations,*,id='id',label='label',source=
     node_rows=rows['nodes'];edge_rows=rows.get('relationships',[])
     mode='supplied' if layout=='none' else layout
     if mode is None:mode='supplied' if all(r.get(x or 'x') is not None and r.get(y or 'y') is not None for r in node_rows) else 'layered'
+    def supplied_gap(field, fallback):
+        values=sorted({_number(row,field,required=True) for row in node_rows})
+        return min((b-a for a,b in zip(values,values[1:])),default=fallback)
+    # A default box is presentation in the supplied coordinate system, not
+    # 48 arbitrary units over centers such as 0,1,2. Explicit boxes stay exact.
+    default_width=supplied_gap(x or 'x',48/.65)*.65 if mode=='supplied' else 48
+    default_height=supplied_gap(y or 'y',6/.55)*.55 if mode=='supplied' else 6
     marks={}
     for row in node_rows:
         key=_text(row,id,required=True)
         if key in marks:raise VIError('VI_SCENE: nodes require distinct ids')
-        name=_text(row,label,key);w=_number(row,'width',48);h=_number(row,'height',6)
+        name=_text(row,label,key);w=_number(row,'width',default_width);h=_number(row,'height',default_height)
         if mode=='layered' and row.get('width') is None:w=max(w,len(name)*3.6)
         if w<=0 or h<=0:raise VIError('VI_SCENE: node width and height must be positive')
         marks[key]=dict(id=key,label=name,x=_number(row,x or 'x',0,mode=='supplied'),y=_number(row,y or 'y',0,mode=='supplied'),width=w,height=h,group=_text(row,'group'),fill=_text(row,'fill','#1f4e79'),stroke=_text(row,'stroke','#143652'))
@@ -162,10 +169,10 @@ def scene(nodes,relationships,groups,annotations,*,id='id',label='label',source=
     extents += [[a-w/2,a+w/2,b-h/2,b+h/2] for a,b,w,h in boxes.values()]
     extents += [[n['value'][0],n['value'][0],n['value'][1],n['value'][1]] for n in notes]
     extents += [[min(e['value'][7::2]),max(e['value'][7::2]),min(e['value'][8::2]),max(e['value'][8::2])] for e in edge_data if len(e['value'])>=11]
-    def limits(lo,hi):
-        pad=48 if hi==lo else max((hi-lo)*.08,48*.25);return [lo-pad,hi+pad]
-    xlim=limits(min(e[0] for e in extents),max(e[1] for e in extents)) if extents else [-1,1]
-    ylim=limits(min(e[2] for e in extents),max(e[3] for e in extents)) if extents else [-1,1]
+    def limits(lo,hi,unit):
+        pad=unit if hi==lo else max((hi-lo)*.08,unit*.25);return [lo-pad,hi+pad]
+    xlim=limits(min(e[0] for e in extents),max(e[1] for e in extents),default_width) if extents else [-1,1]
+    ylim=limits(min(e[2] for e in extents),max(e[3] for e in extents),default_height) if extents else [-1,1]
     option=dict(grid=dict(left=24,right=24,top=48,bottom=24),xAxis=dict(type='value',min=xlim[0],max=xlim[1],show=False),yAxis=dict(type='value',min=ylim[0],max=ylim[1],show=False),tooltip=dict(trigger='item',confine=True,formatter='{b}'),series=rendered)
     args=dict(nodes={'data_ref':'nodes'},id=id,label=label,source=source,target=target,x=x,y=y,value=value,layout=layout,relationship_id=relationship_id,selection_group=selection_group)
     for name in ('relationships','groups','annotations'):

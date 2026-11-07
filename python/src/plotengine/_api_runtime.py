@@ -247,6 +247,9 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     _refuse_native(patch)
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
+    if 'dataZoom' in patch and isinstance(result._option.get('grid'),dict) and result._option['grid'].get('viCategoryAuto'):
+        result._option['grid']=dict(result._option['grid'],viCategoryAuto=False)
+        patch['grid']=dict(patch.get('grid') or {},viCategoryAuto=False)
     if isinstance(patch.get('grid'),dict) and set(patch['grid']) & {'top','bottom','left','right','width','height'}:
         result._option['grid']=dict(result._option['grid'],viLayoutOwned=True)
         patch['grid']=dict(patch['grid'],viLayoutOwned=True)
@@ -395,8 +398,11 @@ def _construct(family,values):
     chart=_cartesian(data,x,ys,kind=kind,layers=encoded,native=initial,_label_transport=_native_label_dimensions({k:v for k,v in values.items() if k not in ('data','replacement')}),group=values.get('group') or None,keys=values.get('keys') or None,selection_group=values.get('selection_group') or None,theme=values.get('theme','nocturne'),width=values.get('width','100%'),height=values.get('height',460))
     axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
     # Native zero-based axes; scientific data is untouched and no new values are estimated.
-    native_axes=[merge(deepcopy(base),dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64)) for i in range(count)]
-    patch={'yAxis':native_axes,'series':[]};span=len(axes)
+    axis_routes=[dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64) for i in range(count)]
+    native_axes=[merge(deepcopy(base),route) for route in axis_routes]
+    # Routing is authored; resolved theme typography is not. Retaining a full
+    # styled axis as native intent freezes Nocturne colors through light themes.
+    patch={'yAxis':axis_routes,'series':[]};span=len(axes)
     for i,s in enumerate(_series(chart._option)):
         j=i%span;entry={'id':s['id'],'yAxisIndex':axes[j]}
         if j>=len(ys) and layers[j-len(ys)].id is not None:entry['id']=s['id'] # Existing stable engine identity stays authoritative.
@@ -614,6 +620,8 @@ def _native_chart(values):
     if values.get('dataset',UNSET) is not UNSET and values['dataset'] is not None:
         option['dataset']=values['dataset'].native();configs.pop('dataset',None)
     patch=_patch(option,configs,components);option=native_overlay(option,patch,copy_on_write=True)
+    if 'xAxis' in option and 'yAxis' in option and 'grid' not in option:
+        option['grid']=dict(top=100,bottom=70,left=64,right=32,containLabel=True)
     design,registry=_theme_design(values.get('theme','nocturne'))
     from .spec import spec,from_spec
     from .core import trust_enabled

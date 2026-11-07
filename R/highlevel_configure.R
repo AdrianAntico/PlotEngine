@@ -487,6 +487,7 @@
 }
 
 .vi_root_header_media <- function(option,authored) {
+  if("dataZoom"%in%names(authored)&&is.list(option$grid)&&isTRUE(option$grid$viCategoryAuto))option$grid$viCategoryAuto<-FALSE
   if(is.list(authored$grid)&&any(c("top","bottom","left","right","width","height")%in%names(authored$grid))&&is.list(option$grid)&&!is.null(names(option$grid)))option$grid$viLayoutOwned<-TRUE
   # Root authoring outranks generated responsive defaults. Keep that intent at
   # the root instead of copying it into generated queries (which otherwise

@@ -6,7 +6,7 @@
 }
 .vi_plot_validate_spec <- function(d, s) {
   .vi_hl_named(s, "specification")
-  .vi_plot_columns(d, s$x); .vi_plot_columns(d, s$y)
+  .vi_plot_columns(d, s$x); .vi_plot_columns(d, if(!is.null(s$composition))unique(s$y) else s$y)
   if (length(s$x) != 1L) stop("x must name one column.", call. = FALSE)
   if (!is.character(s$type) || length(s$type) != length(s$y) || anyNA(s$type) ||
       any(!s$type %in% c("line", "bar", "scatter", "effectScatter")))
@@ -114,7 +114,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     at <- which(s$y_axis == i); us <- units[at]
     known <- Filter(Negate(is.null),us)
     unit <- if(length(known)==length(at)&&length(known)&&length(unique(unlist(known)))==1L)known[[1L]] else NULL
-    label <- paste0(paste(s$y[at], collapse=" / "), " (", if (is.null(unit)) "unit unspecified" else unit, ")")
+    label <- paste0(paste(unique(s$y[at]), collapse=" / "), " (", if (is.null(unit)) "unit unspecified" else unit, ")")
     vi_axis_spec("value", name=label, position=if (i == 0L) "left" else "right",
       options=c(if(!length(at))list(show=FALSE) else list(),if (i > 1L) list(offset=60*(i-1L)) else list()))
   })

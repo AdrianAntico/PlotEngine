@@ -17,6 +17,8 @@
     return(vi_prepare_plot_data(data,x,y,series=group,metadata=metadata,settings=settings))
   out<-.vi_chart_snapshot(data,metadata)
   .vi_columns(out$data,c(x,y,group),"mapping")
+  for(n in unique(c(x,y,group)))if(is.numeric(out$data[[n]])&&any(is.nan(out$data[[n]])|is.infinite(out$data[[n]])))
+    .vi_chart_stop("NONFINITE_VALUE",n,"NaN/Inf cannot be rendered; supply NA for an intentional gap or prepare a finite value upstream")
   if(length(x)!=1L||(!is.null(group)&&length(group)!=1L)) .vi_chart_stop("INVALID_MAPPING","x/group","select single coordinate and optional grouping columns")
   .vi_mapping_roles(out$metadata,x,y,group)
   out
