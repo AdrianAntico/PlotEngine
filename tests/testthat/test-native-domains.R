@@ -1,0 +1,28 @@
+test_that("native domains preserve supplied rows and typed coordinates", {
+ d<-data.table::data.table(a=c(0,90,180,270),r=c(1,3,2,4),g=c('A','B','C','D'))
+ for(fun in list(PolarLines,PolarBars,PolarScatter)) {
+  c<-fun(d,'a','r');expect_equal(c$option$series[[1]]$data[[2]],list(3,90))
+  file<-tempfile(fileext='.rds');Save(c,file);o<-Open(file)
+  expect_identical(o$supplied_data,d)
+  expect_equal(o$option$series,c$option$series)
+ }
+ expect_equal(PictorialBar(d,'g','r')$option$series[[1]]$type,'pictorialBar')
+ expect_equal(EffectScatter(d,'a','r')$option$series[[1]]$type,'effectScatter')
+ expect_error(PolarBars(d,'a','r',SeriesParams=SeriesParams(type='line')),'constructor-owned')
+ river<-data.table::data.table(x=c(0,0,1,1),v=c(1,2,2,3),g=c('A','B','A','B'))
+ expect_equal(ThemeRiver(river,'x','v','g')$option$series[[1]]$type,'themeRiver')
+ expect_error(ThemeRiver(river[-1],'x','v','g'),'complete')
+})
+
+test_that("map definitions remain local and portable", {
+ geo<-jsonlite::fromJSON(system.file('examples/plotengine/domains/regions.geojson',package='PlotEngine'),simplifyVector=FALSE)
+ m<-MapDefinition('local',geo)
+ d<-data.table::data.table(region=c('West','East','North'),v=c(1.0000000000000002,2,3),x=c(5,17,11),y=c(5,5,17))
+ for(c in list(Choropleth(d,'region','v',m),GeoPoints(d,'x','y',m),GeoRoutes(d,'x','y','x','y',m))) {
+  expect_equal(c$controls$register_maps[[1]]$geoJSON,geo)
+  file<-tempfile(fileext='.rds');Save(c,file);o<-Open(file)
+  expect_identical(o$supplied_data,d)
+  expect_equal(o$controls$register_maps,c$controls$register_maps)
+ }
+ expect_error(Choropleth(d[c(1,1)],'region','v',m),'one value')
+})

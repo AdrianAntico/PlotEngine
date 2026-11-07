@@ -193,9 +193,9 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
                 item=dict(item);item['render']=authorized_js(item['render'])
             changed.append(item)
         interactions['register_series']=changed if isinstance(series,list) else changed[0]
-    for key in ('renderer','group','connect','on','theme','init','register_theme','register_series'):
-        if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries'}.get(key,key)]=interactions[key]
-    if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
+    for key in ('renderer','group','connect','on','theme','init','register_theme','register_series','register_maps'):
+        if key in interactions:c._controls[{'register_theme':'registerTheme','register_series':'registerSeries','register_maps':'registerMaps'}.get(key,key)]=interactions[key]
+    if set(interactions)-{'renderer','group','connect','on','selection','theme','init','register_theme','register_series','register_maps'}:raise VIError('SPEC_INTERACTION: unsupported interaction; use native ECharts for advanced options')
     flags=(s.get('args') or {}).get('_fixed_size',[])
     if not isinstance(flags,list) or any(k not in ('width','height') for k in flags) or len(set(flags))!=len(flags):raise VIError('SPEC_LAYOUT: invalid authored host-size intent')
     c._fixed_size=tuple(flags)

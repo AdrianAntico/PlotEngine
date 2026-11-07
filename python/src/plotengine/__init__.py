@@ -7,3 +7,7 @@ from .lifecycle import Save, Open, Export, PlotOption, Live, State, Display, Tru
 from .core import JS
 __version__ = '0.1.0'
 __all__ = _styles + _api + ['Save','Open','Export','PlotOption','Live','State','Display','JS','Trust','World','Play','Pause','Step','Rewind','Seek','Snapshot','DataOnlyOption']
+
+from .domains import *
+from .domains import __all__ as _domains
+__all__ += _domains

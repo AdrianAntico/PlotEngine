@@ -1,0 +1,2 @@
+Synthetic three-region demonstration geometry authored for PlotEngine.
+CC0 1.0 Universal public-domain dedication. This is not a real geographic jurisdiction.

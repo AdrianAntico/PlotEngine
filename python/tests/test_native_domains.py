@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+import polars as pl
+import pytest
+import plotengine as pe
+
+ROOT=Path(__file__).resolve().parents[2]
+GEO=json.loads((ROOT/'inst/examples/plotengine/domains/regions.geojson').read_text())
+
+def charts():
+    m=pe.MapDefinition('Example',GEO)
+    d=pl.DataFrame({'region':['West','East','North'],'value':[1.0000000000000002,2.,3.], 'lon':[5.,17.,11.], 'lat':[5.,5.,17.]})
+    routes=pl.DataFrame({'x':[5.,17.],'y':[5.,5.],'tx':[17.,11.],'ty':[5.,17.]})
+    polar=pl.DataFrame({'a':[0.,90.,180.,270.],'r':[1.,3.,2.,4.]})
+    river=pl.DataFrame({'x':[0.,0.,1.,1.,2.,2.],'v':[1.,2.,2.,3.,1.,4.],'g':['A','B']*3})
+    return [pe.Choropleth(d,'region','value',map=m),pe.GeoPoints(d,'lon','lat',map=m),
+            pe.GeoRoutes(routes,'x','y','tx','ty',map=m),pe.ThemeRiver(river,'x','v','g'),
+            pe.PictorialBar(d,'region','value'),pe.EffectScatter(d,'lon','lat'),
+            pe.PolarLines(polar,'a','r'),pe.PolarBars(polar,'a','r'),pe.PolarScatter(polar,'a','r')]
+
+@pytest.mark.parametrize('index',range(9))
+def test_native_domain_lifecycle(index,tmp_path):
+    c=charts()[index];p=tmp_path/'chart.pe';pe.Save(c,p);o=pe.Open(p)
+    assert o.data().equals(c.data())
+    assert o.option['series']==c.option['series']
+    assert o.to_spec()==c.to_spec()
+    changed=pe.Update(o,TitleParams=pe.TitleParams(text='Updated'))
+    assert changed.data().equals(c.data())
+    assert changed.option['series']==c.option['series']
+    pe.Export(changed,tmp_path/'html')
+    assert (tmp_path/'html/index.html').exists()
+    assert 'registerMaps' in changed.to_html() if index<3 else True
+
+
+def test_resource_detachment_and_conflicting_names():
+    a=pe.MapDefinition('same',GEO);g=json.loads(json.dumps(GEO));g['features'][0]['properties']['name']='Other'
+    b=pe.MapDefinition('same',g);assert a['id']!=b['id']
+    g['features'].clear();assert len(b['geoJSON']['features'])==3
+
+
+def test_no_implicit_missing_or_aggregation():
+    d=pl.DataFrame({'x':[0,1,1],'v':[1.,2.,3.],'g':['A','A','B']})
+    with pytest.raises(ValueError,match='complete'):pe.ThemeRiver(d,'x','v','g')
+    with pytest.raises(ValueError,match='constructor-owned'):
+        pe.PolarBars(pl.DataFrame({'a':[0.],'r':[1.]}),'a','r',SeriesParams=pe.SeriesParams(type='line'))
+    m=pe.MapDefinition('local',GEO)
+    with pytest.raises(ValueError,match='longitude'):pe.GeoPoints(pl.DataFrame({'x':[181.],'y':[1.]}),'x','y',map=m)

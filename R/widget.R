@@ -65,7 +65,8 @@ vi_controls_for_widget <- function(controls) {
     connect = isTRUE(connect),
     update = if (identical(update, "merge") || identical(update, "reset")) update else "replace",
     replaceMerge = controls[["replace_merge"]],
-    registerSeries = controls[["register_series"]]
+    registerSeries = controls[["register_series"]],
+    registerMaps = controls[["register_maps"]]
   )
 }
 

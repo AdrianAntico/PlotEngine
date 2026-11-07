@@ -1,7 +1,7 @@
 # Adapt already-owned widget packets, never construct another rendering model.
 .vi_controls_from_widget <- function(w) {
  out<-vi_controls()
- keys<-c(renderer="renderer",theme="theme",on="on",register_theme="registerTheme",init="init",group="group",connect="connect",update="update",replace_merge="replaceMerge",register_series="registerSeries")
+ keys<-c(renderer="renderer",theme="theme",on="on",register_theme="registerTheme",init="init",group="group",connect="connect",update="update",replace_merge="replaceMerge",register_series="registerSeries",register_maps="registerMaps")
  for(n in names(keys))if(keys[[n]]%in%names(w))out[n]<-list(w[[keys[[n]]]])
  out
 }

@@ -1,0 +1,138 @@
+# Named supplied-data domains over the existing native chart lifecycle.
+
+MapDefinition <- function(name, geojson) {
+ if(!is.character(name)||length(name)!=1L||is.na(name)||!nzchar(name))stop('MapDefinition.name requires a nonempty string',call.=FALSE)
+ if(!is.list(geojson)||!identical(geojson$type,'FeatureCollection')||!length(geojson$features))stop('MapDefinition requires a GeoJSON FeatureCollection',call.=FALSE)
+ check<-function(v) {
+  if(is.numeric(v)||(is.list(v)&&length(v)&&all(vapply(v,is.numeric,logical(1)))&&all(lengths(v)==1L))) {
+   v<-unlist(v);if(length(v)<2L||any(!is.finite(v))||abs(v[1])>180||abs(v[2])>90)stop('Coordinates use geographic longitude/latitude',call.=FALSE)
+  } else {if(!is.list(v)||!length(v))stop('Invalid geographic coordinates',call.=FALSE);lapply(v,check)}
+ }
+ names<-vapply(geojson$features,function(f) {
+  if(!identical(f$type,'Feature')||!f$geometry$type%in%c('Polygon','MultiPolygon')||!is.character(f$properties$name)||length(f$properties$name)!=1L||!nzchar(f$properties$name))stop('Map features require named Polygon/MultiPolygon geometry',call.=FALSE)
+  check(f$geometry$coordinates);f$properties$name
+ },character(1))
+ if(anyDuplicated(names))stop('Map region names must be unique',call.=FALSE)
+ encoded<-jsonlite::toJSON(geojson,auto_unbox=TRUE,digits=NA,null='null')
+ list(name=name,id=paste0('pe-map-',digest::digest(encoded,algo='sha256',serialize=FALSE)),geoJSON=data.table::copy(geojson))
+}
+
+.pe_map_resource <- function(map) {
+ if(!is.list(map))stop('map requires MapDefinition(...)',call.=FALSE)
+ checked<-MapDefinition(map$name,map$geoJSON)
+ if(!identical(checked,map))stop('MapDefinition resource identity mismatch',call.=FALSE)
+ checked
+}
+
+.pe_domain_table <- function(data,columns,numeric=character()) {
+ if(!data.table::is.data.table(data))stop('data requires a data.table',call.=FALSE)
+ if(!all(columns%in%names(data)))stop('Choose existing supplied columns',call.=FALSE)
+ for(n in numeric)if(!is.numeric(data[[n]])||any(!is.finite(data[[n]])))stop(paste(n,'requires finite supplied numeric values'),call.=FALSE)
+ if(!nrow(data))stop('Supply at least one observation',call.=FALSE)
+ data.table::copy(data)
+}
+
+.pe_domain_series <- function(base,config) {
+ if(is.null(config))return(base)
+ if(!inherits(config,'pe_configuration')||!identical(attr(config,'pe_constructor'),'series'))stop('SeriesParams requires SeriesParams(...)',call.=FALSE)
+ patch<-.pe_native(config)
+ for(k in intersect(names(patch),c('type','data','datasetId','datasetIndex','encode','dimensions','coordinateSystem','map')))
+  if(!identical(patch[[k]],base[[k]]))stop(paste('SeriesParams cannot replace constructor-owned',k),call.=FALSE)
+ .vi_presentation_merge(base,patch)
+}
+
+.pe_domain_finish <- function(data,series,components,theme,width,height,resources=NULL) {
+ option<-list(series=series,dataset=list(dimensions=as.list(names(data)),source=unname(lapply(seq_len(nrow(data)),function(i)unname(as.list(data[i]))))))
+ for(n in names(components)) {
+  config<-components[[n]];if(is.null(config))next
+  if(!inherits(config,'pe_configuration'))stop(paste(n,'requires its matching typed configuration'),call.=FALSE)
+  key<-attr(config,'pe_constructor');option[[key]]<-.pe_native(config)
+ }
+ if(!is.null(option$xAxis)&&!is.null(option$yAxis))option$grid<-list(top=75,bottom=65,left=65,right=30,containLabel=TRUE)
+ chart<-vi_design_apply(vi_chart(option),theme)
+ chart$display<-list(width=width,height=height,renderer='canvas')
+ chart$supplied_data<-data
+ if(length(resources))chart$controls$register_maps<-resources
+ chart
+}
+
+Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(region,value),value);resource<-.pe_map_resource(map)
+ known<-vapply(resource$geoJSON$features,function(f)f$properties$name,character(1))
+ if(anyNA(d[[region]])||anyDuplicated(d[[region]])||!all(d[[region]]%in%known))stop('Supply one value per known region; no implicit aggregation',call.=FALSE)
+ ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10) else VisualMapParams
+ .pe_domain_finish(d,list(ss),list(geo=GeoParams,visualMap=vm,title=TitleParams),theme,width,height,list(resource))
+}
+
+GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL) {
+ cols<-c(longitude,latitude,value);d<-.pe_domain_table(data,cols,cols);resource<-.pe_map_resource(map)
+ if(any(abs(d[[longitude]])>180)||any(abs(d[[latitude]])>90))stop('Coordinates use geographic longitude/latitude',call.=FALSE)
+ ss<-list(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),value=unname(as.list(d[i,..cols])))))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ geo<-if(is.null(GeoParams))get('GeoParams',mode='function')(map=resource$id,roam=TRUE) else GeoParams
+ .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
+}
+
+GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL) {
+ cols<-c(from_longitude,from_latitude,to_longitude,to_latitude);d<-.pe_domain_table(data,cols,cols);resource<-.pe_map_resource(map)
+ for(i in seq_along(cols))if(any(abs(d[[cols[i]]])>c(180,90,180,90)[i]))stop('Routes require geographic longitude/latitude',call.=FALSE)
+ ss<-list(type='lines',id='routes',coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=9,lineStyle=list(width=2,opacity=.85,curveness=.15),data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),coords=list(unname(as.list(d[i,cols[1:2],with=FALSE])),unname(as.list(d[i,cols[3:4],with=FALSE]))))))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ geo<-if(is.null(GeoParams))get('GeoParams',mode='function')(map=resource$id,roam=TRUE) else GeoParams
+ .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
+}
+
+ThemeRiver <- function(data,x,value,group,theme='nocturne',width='100%',height=460,SeriesParams=NULL,SingleAxisParams=NULL,LegendParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(x,value,group),value)
+ if(any(d[[value]]<0))stop('ThemeRiver requires nonnegative magnitudes',call.=FALSE)
+ if(anyNA(d[[x]])||anyNA(d[[group]])||!is.character(d[[group]])||anyDuplicated(d[,c(x,group),with=FALSE]))stop('Unique nonmissing x/category observations required',call.=FALSE)
+ groups<-unique(d[[group]])
+ if(nrow(d)!=data.table::uniqueN(d[[x]])*length(groups))stop('Supply complete x/category states; missing magnitudes are not zeros',call.=FALSE)
+ ss<-list(type='themeRiver',id='river',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,value,group),with=FALSE]))))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ axis<-if(is.null(SingleAxisParams))get('SingleAxisParams',mode='function')(type='value',bottom=45,top=65) else SingleAxisParams
+ legend<-if(is.null(LegendParams))get('LegendParams',mode='function')(data=as.list(groups),top=8) else LegendParams
+ .pe_domain_finish(d,list(ss),list(singleAxis=axis,legend=legend,title=TitleParams),theme,width,height)
+}
+
+PictorialBar <- function(data,x,y,symbol='roundRect',symbolRepeat=TRUE,symbolSize=c(18,6),symbolMargin=2,symbolClip=TRUE,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(x,y),y)
+ ss<-list(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,symbolSize=as.list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=as.list(d[[y]]))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='category',data=as.list(d[[x]])) else XAxisParams
+ ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
+}
+
+EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(x,y),c(x,y))
+ ss<-list(type='effectScatter',id='effects',symbolSize=symbolSize,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y),with=FALSE]))))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='value') else XAxisParams
+ ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
+}
+
+.pe_polar_domain <- function(kind,data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams) {
+ d<-.pe_domain_table(data,c(angle,radius),c(angle,radius))
+ ss<-list(type=kind,id='polar',coordinateSystem='polar',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(radius,angle),with=FALSE]))))
+ ss<-.pe_domain_series(ss,SeriesParams)
+ polar<-if(is.null(PolarParams))get('PolarParams',mode='function')(radius='70%') else PolarParams
+ aa<-if(is.null(AngleAxisParams))get('AngleAxisParams',mode='function')(type='value',min=0,max=360) else AngleAxisParams
+ ra<-if(is.null(RadiusAxisParams))get('RadiusAxisParams',mode='function')(type='value') else RadiusAxisParams
+ .pe_domain_finish(d,list(ss),list(polar=polar,angleAxis=aa,radiusAxis=ra,title=TitleParams),theme,width,height)
+}
+
+PolarLines <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
+ .pe_polar_domain('line',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
+}
+
+PolarBars <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
+ .pe_polar_domain('bar',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
+}
+
+PolarScatter <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
+ .pe_polar_domain('scatter',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
+}
