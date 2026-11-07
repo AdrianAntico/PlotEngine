@@ -39,6 +39,9 @@ def _public_values(operation,values):
         field=interface.get(public)
         if field is None:raise TypeError('Unknown public '+name+' argument '+key)
         native=field['native'];mode=field['kind']
+        if mode=='display':
+            from .display_params import _display_value
+            out[native]=_display_value(value);continue
         if mode=='model':out[native]=value;continue
         if mode=='title':
             if value is not None and not isinstance(value,str):raise TypeError('title requires a string; use TitleParams for typed configuration')

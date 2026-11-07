@@ -24,5 +24,7 @@ chart <- Parallel(
     text = "Service measures"
   ),
   group = "cohort",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

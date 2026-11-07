@@ -23,5 +23,7 @@ chart <- Histogram(
     text = "Counts"
   ),
   group = "site",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

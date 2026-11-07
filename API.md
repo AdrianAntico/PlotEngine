@@ -50,3 +50,17 @@ Callback arguments use a `JS` suffix, such as `TooltipParams(formatterJS=JS(code
 `Choropleth`, `GeoPoints`, `GeoBubbles`, `GeoRoutes`, `ThemeRiver`, `PictorialBar`, `EffectScatter`, `MatrixHeatmap`, `PolarLines`, `PolarBars`, `PolarScatter`, `FlowGL`, `GroupedBars`, `StackedBars`, `StackedAreas`, `StepLines`, and `SmoothLines` have explicit R/Python signatures. `MapDefinition` is the local geographic-resource utility. [Actual visuals and independent programs](docs/NATIVE-DOMAINS.md) / [source-backed capability status](inst/examples/plotengine/domains/CAPABILITIES.json).
 
 These constructors retain the existing `Update`, `Display`, `Save`, `Open`, and `Export` lifecycle. Native-domain data replacement uses explicit full replacement; a presentation edit never silently resends observations. FlowGL is continuously animated, so a final paint or Snapshot acknowledgment is not synthesized or promised. Constructor-owned map identities and supplied matrix categories cannot be replaced by a style object.
+
+## Grouped chart display configuration
+
+Standalone `Display(charts, ...)` composes existing charts. Inside a chart constructor,
+use `DisplayParams=DisplayParams(type="grid", columns=1, gap=12)` in R or
+`DisplayParams=pe.DisplayParams(type="grid", columns=1, gap=12)` in Python.
+The explicit fields cover single/grid/tabs/sections, diagrams, widths, ids, spacing,
+responsive breakpoints, aspect ratios, panel height and the tab-strip label.
+`DisplayBreakpointParams(max_width=700, layout=...)` and
+`DisplayAspectParams(id="panel", ratio=1.5)` supply typed nested values.
+Raw `display` strings, anonymous display lists/dictionaries, misspelled fields and
+ineffective mode/field combinations refuse. Partitioning requires one supplied group
+column on supported families; unrelated relationships are never inferred.
+See [complete display parameters](docs/DISPLAY-PARAMS.md).

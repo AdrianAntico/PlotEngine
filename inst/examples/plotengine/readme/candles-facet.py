@@ -41,5 +41,7 @@ chart = pe.Candles(
         text='Sessions',
     ),
     group='book',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

@@ -34,6 +34,8 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Counter takings',
 )

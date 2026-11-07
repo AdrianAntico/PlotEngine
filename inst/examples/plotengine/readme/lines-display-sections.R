@@ -30,7 +30,9 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = "sections",
+  DisplayParams = DisplayParams(
+    type = "sections"
+  ),
   TitleParams = TitleParams(
     text = "Counter takings"
   )

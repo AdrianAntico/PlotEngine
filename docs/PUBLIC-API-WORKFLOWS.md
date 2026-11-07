@@ -575,7 +575,7 @@ with pe.Live(chart) as live:
 
 ## 9. Compose multiple charts
 
-For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `display="grid"` partitions a supplied group column.
+For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Display([a, b, c, d], columns=2)` in Python. Stable names and nested paths target one leaf. `group` with `DisplayParams=DisplayParams(type="grid")` partitions a supplied group column.
 
 <details>
 <summary>R / data.table - complete independent program</summary>

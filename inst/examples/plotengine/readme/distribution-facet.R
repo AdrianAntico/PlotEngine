@@ -32,5 +32,7 @@ chart <- Distribution(
     text = "Curve"
   ),
   group = "series",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

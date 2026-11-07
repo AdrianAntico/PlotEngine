@@ -9,7 +9,8 @@ def data():return pl.DataFrame({'month':['a','b'],'actual':[1.0000000000000002,-
 
 def test_complete_explicit_params_and_callback_signatures():
     interface=SCHEMA['public_api']['interface'];names=[n for n in pe.__all__ if n.endswith('Params')]
-    assert len(names)==235
+    assert len(interface['constructors'])==235
+    assert set(names)=={n[0].upper()+n[1:]+'Params' for n in interface['constructors']} | {'DisplayParams','DisplayBreakpointParams','DisplayAspectParams'}
     assert not any(n in pe.__all__ for n in interface['constructors'])
     for native,fields in interface['constructors'].items():
         name=native[0].upper()+native[1:]+'Params';constructor=getattr(pe,name)
@@ -141,7 +142,7 @@ def test_series_params_omitted_target_applies_all_without_guessing_identity():
 
 def test_group_display_caption_separator_is_unicode_not_a_lossy_placeholder():
     supplied=pl.DataFrame({'x':[1.,2.],'y':[3.,4.],'g':['A','B']})
-    board=pe.Lines(data=supplied,x='x',y='y',group='g',display='grid',title='Supplied')
+    board=pe.Lines(data=supplied,x='x',y='y',group='g',DisplayParams=pe.DisplayParams(type='grid'),title='Supplied')
     assert [pe.PlotOption(c)['title']['text'] for c in board.charts]==['Supplied \u2014 A','Supplied \u2014 B']
 
 

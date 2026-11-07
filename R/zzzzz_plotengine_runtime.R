@@ -662,6 +662,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  remap<-switch(family,Candles=c(open='Open',close='Close',low='Low',high='High'),Boxes=c(q1='q1',q3='q3'),NULL)
  if(length(remap))for(k in intersect(names(args),names(remap)))names(args)[names(args)==k]<-remap[[k]]
  accepted<-names(formals(engine))
+ if(!is.null(values$display)&&!identical(values$display,'single')&&!"display"%in%accepted)stop(family,' does not support constructor DisplayParams partitioning; compose charts with Display',call.=FALSE)
  # These GL engines use width for a line stroke. The public width is the host
  # dimension; .vi_public_finish applies it below. Typed lineStyle owns ink.
  host_fields<-c('group','display','theme','width','height')
@@ -687,7 +688,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
   if(!is.null(values$layout))args$layout<-values$layout
  }
  if(family=='Transitions') {
-  mode<-if(is.null(values$display))'single' else values$display
+  mode<-if(is.null(values$display))'single' else .vi_display_spec(values$display)$mode
   if(identical(mode,'single')) {
    if(!is.null(values$holding)||!is.null(values$populations))stop('Supplied holding/population views require a board display',call.=FALSE)
    engine<-.pe_transition_graph
@@ -709,10 +710,18 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
    }
    nodes<-copy_roles(nodes,c(id=values$id,label=values$label))
    edges<-copy_roles(edges,c(from=values$source,to=values$target,value=if(is.null(values$value))'value' else values$value))
-   args<-args[intersect(names(args),names(formals(engine)))];args$states<-nodes;args$transitions<-edges;args$display<-mode
+   args<-args[intersect(names(args),names(formals(engine)))];args$states<-nodes;args$transitions<-edges;args$display<-'grid'
   }
  }
  chart<-do.call(engine,args)
+ if(family=='Transitions'&&is.list(values$display)&&(!identical(values$display$type,'grid')||length(values$display)>1L)) {
+  spec<-.vi_display_spec(values$display);views<-lapply(chart$panels,function(p)p$chart)
+  extra<-spec$extra;label<-extra$label;extra$label<-NULL
+  if(is.null(extra$ids))extra$ids<-chart$layout_options$ids
+  if(is.null(extra$columns))extra$columns<-chart$columns
+  chart<-do.call(Display,c(list(charts=views,kind=if(spec$mode=='grid')'board' else spec$mode),extra))
+  if(!is.null(label))chart$label<-label
+ }
  if(family%in%c('Points3D','Path3D','Vectors3D','Chord'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
  remaining<-values[setdiff(names(values),c(roles,'data'))]

@@ -37,10 +37,15 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    display={
-        'type': 'grid',
-        'layout': ['Harbor Harbor', 'Market Garden'],
-        'widths': [2, 1],
-        'breakpoints': {700: ['Harbor', 'Market', 'Garden']},
-    },
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        layout=['Harbor Harbor', 'Market Garden'],
+        widths=[2, 1],
+        breakpoints=[
+            pe.DisplayBreakpointParams(
+                max_width=700,
+                layout=['Harbor', 'Market', 'Garden'],
+            ),
+        ],
+    ),
 )

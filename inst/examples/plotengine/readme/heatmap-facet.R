@@ -34,5 +34,7 @@ chart <- Heatmap(
     text = "Grid"
   ),
   group = "block",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

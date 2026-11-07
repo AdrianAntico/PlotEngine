@@ -34,5 +34,7 @@ chart = pe.Boxes(
         text='Summaries',
     ),
     group='lab',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

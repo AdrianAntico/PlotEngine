@@ -6,6 +6,7 @@ Use installed R help (`?TitleParams`, `formals(Lines)`) or Python help/signature
 
 ## Common configuration families
 
+- Grouped display: DisplayParams, DisplayBreakpointParams, DisplayAspectParams (host layout, not native ECharts options).
 - Titles/typography: TitleParams, TextStyleParams, SubtextStyleParams.
 - Legend/toolbox/tooltip: LegendParams, ToolboxParams, TooltipParams, FeatureParams.
 - Axes/navigation: AxisParams, AxisLabelParams, AxisLineParams, GridParams, DataZoomParams, BrushParams.
@@ -13,10 +14,12 @@ Use installed R help (`?TitleParams`, `formals(Lines)`) or Python help/signature
 - Conditional color: VisualMapParams, InRangeParams, OutOfRangeParams, ColorParams.
 - 3D: Grid3DParams, ViewControlParams, LightParams, PostEffectParams, RealisticMaterialParams, LambertMaterialParams, WireframeParams.
 
+See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the three host layout constructors.
+
 ## Full installed vocabulary
 
 <details>
-<summary>All 235 typed constructors, native contexts and installed help</summary>
+<summary>All 235 native typed constructors, native contexts and installed help</summary>
 
 | Constructor | Explicit parameters | Native authoring positions |
 | --- | --- | --- |

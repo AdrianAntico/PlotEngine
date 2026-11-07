@@ -25,5 +25,7 @@ chart <- Forest(
     text = "Intervals"
   ),
   group = "set",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

@@ -30,7 +30,7 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 1,
     gap = 12

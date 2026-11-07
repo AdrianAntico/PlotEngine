@@ -159,7 +159,7 @@ def test_other_families_and_legacy_facet_partition():
     assert not hasattr(vi, "Facet")
     assert "Facet" not in vi.__all__
     cards = _engine_discover("line chart", limit=5)
-    assert any("display=" in (card.get("workflow") or {}).get("layout", "") for card in cards)
+    assert any("DisplayParams=" in (card.get("workflow") or {}).get("layout", "") for card in cards)
 
 
 def test_partition_display_requires_one_group_and_one_known_layout():

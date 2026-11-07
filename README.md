@@ -13,7 +13,7 @@ PlotEngine draws a chart from a table you have already prepared. It is for R and
 
 A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.
 
-The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
+The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. Within grouped constructors, use `DisplayParams=DisplayParams(...)`; [typed display settings](docs/DISPLAY-PARAMS.md) expose grids, tabs, sections and responsive layouts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
 
 This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/bb42b5f25b908d25706591798ade181985b570a1/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.
 
@@ -51,7 +51,7 @@ Find a family below, or expand one category for visual previews. Every preview l
 | <a href="man/figures/readme-14/heatmap-minimal-python.png"><img src="man/figures/readme-14/heatmap-minimal-python.png" width="176" alt="Multivariate and scientific visualizations - full-size native chart"></a> | **[Multivariate and scientific visualizations](#gallery-scientific)**<br>Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.<br>[Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
 | <a href="man/figures/readme-14/network-minimal-python.png"><img src="man/figures/readme-14/network-minimal-python.png" width="176" alt="Relationships and hierarchies - full-size native chart"></a> | **[Relationships and hierarchies](#gallery-relationships)**<br>Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.<br>[Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
 | <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" width="176" alt="Temporal and dynamic visualization - full-size native chart"></a> | **[Temporal and dynamic visualization](#gallery-temporal)**<br>Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.<br>[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
-| <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" width="176" alt="Composition and display - full-size native chart"></a> | **[Composition and display](#gallery-composition)**<br>group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.<br>[Display, tabs, and sections](#composition) |
+| <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" width="176" alt="Composition and display - full-size native chart"></a> | **[Composition and display](#gallery-composition)**<br>group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.<br>[Display, tabs, and sections](#composition) |
 | <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" width="176" alt="Customization and advanced APIs - full-size native chart"></a> | **[Customization and advanced APIs](#gallery-advanced)**<br>Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.<br>[Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
 
 <a id="gallery-foundational"></a>
@@ -77,7 +77,7 @@ Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are th
 
 | Preview | Preview |
 | --- | --- |
-| **[Histogram](#histogram)**<br>[![Histogram](man/figures/readme-14/histogram-minimal-python.png)](man/figures/readme-14/histogram-minimal-python.png)<br>Bins are the lower, upper, and count you supply. The chart does not bin raw observations. | **[Distribution](#distribution)**<br>[![Distribution](man/figures/readme-14/distribution-minimal-python.png)](man/figures/readme-14/distribution-minimal-python.png)<br>A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series. |
+| **[Histogram](#histogram)**<br>[![Histogram](man/figures/readme-14/histogram-minimal-python.png)](man/figures/readme-14/histogram-minimal-python.png)<br>Bins are the lower, upper, and count you supply. The chart does not bin raw observations. | **[Distribution](#distribution)**<br>[![Distribution](man/figures/readme-14/distribution-minimal-python.png)](man/figures/readme-14/distribution-minimal-python.png)<br>A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. DisplayParams=DisplayParams(type="grid") builds one chart per series. |
 | **[Boxes](#boxes)**<br>[![Boxes](man/figures/readme-14/boxes-minimal-python.png)](man/figures/readme-14/boxes-minimal-python.png)<br>Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers. | **[Forest](#forest)**<br>[![Forest](man/figures/readme-14/forest-minimal-python.png)](man/figures/readme-14/forest-minimal-python.png)<br>Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated. |
 | **[Diagnostics](#diagnostics)**<br>[![Diagnostics](man/figures/readme-14/diagnostics-minimal-python.png)](man/figures/readme-14/diagnostics-minimal-python.png)<br>Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model. | [Explore Statistical and distribution visualizations](#statistical) |
 
@@ -129,7 +129,7 @@ Calendars, transition graphs and boards, evolution players, and worlds. Playback
 <details>
 <summary>Composition and display - visual previews</summary>
 
-group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
+group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
 
 | Preview | Preview |
 | --- | --- |
@@ -1348,7 +1348,7 @@ chart <- Lines(
 <details>
 <summary><a id="example-lines-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -1390,7 +1390,9 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Counter takings',
 )
 ```
@@ -1437,7 +1439,9 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Counter takings"
 )
 ```
@@ -1493,7 +1497,10 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 3},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=3,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -1543,7 +1550,7 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 3
   ),
@@ -1610,7 +1617,11 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 1, 'gap': 12},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=1,
+        gap=12,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -1671,7 +1682,7 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 1,
     gap = 12
@@ -1747,7 +1758,9 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display='tabs',
+    DisplayParams=pe.DisplayParams(
+        type='tabs',
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -1796,7 +1809,9 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = "tabs",
+  DisplayParams = DisplayParams(
+    type = "tabs"
+  ),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -1854,7 +1869,9 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display='sections',
+    DisplayParams=pe.DisplayParams(
+        type='sections',
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -1903,7 +1920,9 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  display = "sections",
+  DisplayParams = DisplayParams(
+    type = "sections"
+  ),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -1966,12 +1985,17 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    display={
-        'type': 'grid',
-        'layout': ['Harbor Harbor', 'Market Garden'],
-        'widths': [2, 1],
-        'breakpoints': {700: ['Harbor', 'Market', 'Garden']},
-    },
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        layout=['Harbor Harbor', 'Market Garden'],
+        widths=[2, 1],
+        breakpoints=[
+            pe.DisplayBreakpointParams(
+                max_width=700,
+                layout=['Harbor', 'Market', 'Garden'],
+            ),
+        ],
+    ),
 )
 ```
 
@@ -2020,12 +2044,15 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     layout = c("Harbor Harbor", "Market Garden"),
     widths = c(2, 1),
     breakpoints = list(
-      `700` = c("Harbor", "Market", "Garden")
+      DisplayBreakpointParams(
+        max_width = 700,
+        layout = c("Harbor", "Market", "Garden")
+      )
     )
   )
 )
@@ -2817,7 +2844,7 @@ chart <- Bars(
 <details>
 <summary><a id="example-bars-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -2859,7 +2886,9 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Counter takings',
 )
 ```
@@ -2906,7 +2935,9 @@ chart <- Bars(
   x = "month",
   y = "amount",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Counter takings"
 )
 ```
@@ -2962,7 +2993,10 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 2},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=2,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -3012,7 +3046,7 @@ chart <- Bars(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 2
   ),
@@ -3079,7 +3113,11 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 1, 'gap': 12},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=1,
+        gap=12,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -3140,7 +3178,7 @@ chart <- Bars(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 1,
     gap = 12
@@ -3852,7 +3890,7 @@ chart <- Areas(
 <details>
 <summary><a id="example-areas-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -3894,7 +3932,9 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Counter takings',
 )
 ```
@@ -3941,7 +3981,9 @@ chart <- Areas(
   x = "month",
   y = "amount",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Counter takings"
 )
 ```
@@ -3997,7 +4039,10 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 2},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=2,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -4047,7 +4092,7 @@ chart <- Areas(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 2
   ),
@@ -4114,7 +4159,11 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 1, 'gap': 12},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=1,
+        gap=12,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -4175,7 +4224,7 @@ chart <- Areas(
   x = "month",
   y = "amount",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 1,
     gap = 12
@@ -4947,7 +4996,7 @@ chart <- Points(
 <details>
 <summary><a id="example-points-facet-minimal"></a>One chart per counter</summary>
 
-group names the column. display="grid" builds one independent chart per observed level. It does not aggregate.
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate.
 
 <details>
 <summary>Python / Polars</summary>
@@ -4986,7 +5035,9 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Tickets and plan',
 )
 ```
@@ -5030,7 +5081,9 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Tickets and plan"
 )
 ```
@@ -5083,7 +5136,10 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    display={'type': 'grid', 'columns': 2},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=2,
+    ),
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
@@ -5130,7 +5186,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 2
   ),
@@ -5194,7 +5250,11 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    display={'type': 'grid', 'columns': 1, 'gap': 12},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=1,
+        gap=12,
+    ),
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
@@ -5252,7 +5312,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 1,
     gap = 12
@@ -5471,7 +5531,9 @@ chart = pe.Pie(
         text='Counter mix',
     ),
     group='desk',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     roseType='area',
 )
 ```
@@ -5512,7 +5574,9 @@ chart <- Pie(
     text = "Counter mix"
   ),
   group = "desk",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   roseType = "area"
 )
 ```
@@ -6259,7 +6323,9 @@ chart = pe.Histogram(
         text='Counts',
     ),
     group='site',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -6298,7 +6364,9 @@ chart <- Histogram(
     text = "Counts"
   ),
   group = "site",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -6317,7 +6385,7 @@ chart <- Histogram(
 
 ### Distribution <a href="man/figures/readme-14/distribution-minimal-python.png"><img src="man/figures/readme-14/distribution-minimal-python.png" align="right" width="160" alt="Distribution - open full-size rendered example"></a>
 
-A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
+A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. DisplayParams=DisplayParams(type="grid") builds one chart per series.
 
 <details>
 <summary>Explore Distribution - 3 examples, from minimal to advanced</summary>
@@ -6506,7 +6574,7 @@ chart <- Distribution(
 <details>
 <summary><a id="example-distribution-facet"></a>One curve per series</summary>
 
-display="grid" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section.
+DisplayParams=DisplayParams(type="grid") builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section.
 
 <details>
 <summary>Python / Polars</summary>
@@ -6550,7 +6618,9 @@ chart = pe.Distribution(
         text='Curve',
     ),
     group='series',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -6598,7 +6668,9 @@ chart <- Distribution(
     text = "Curve"
   ),
   group = "series",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -6850,7 +6922,9 @@ chart = pe.Boxes(
         text='Summaries',
     ),
     group='lab',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -6898,7 +6972,9 @@ chart <- Boxes(
     text = "Summaries"
   ),
   group = "lab",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -7126,7 +7202,9 @@ chart = pe.Forest(
         text='Intervals',
     ),
     group='set',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -7167,7 +7245,9 @@ chart <- Forest(
     text = "Intervals"
   ),
   group = "set",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -7783,7 +7863,9 @@ chart = pe.Heatmap(
         text='Grid',
     ),
     group='block',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -7833,7 +7915,9 @@ chart <- Heatmap(
     text = "Grid"
   ),
   group = "block",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -8171,7 +8255,7 @@ chart <- Parallel(
 <details>
 <summary><a id="example-parallel-facet"></a>One panel per cohort</summary>
 
-display="grid" builds one chart per cohort. group without display keeps those cohorts as series on one chart.
+DisplayParams=DisplayParams(type="grid") builds one chart per cohort. group without DisplayParams keeps those cohorts as series on one chart.
 
 <details>
 <summary>Python / Polars</summary>
@@ -8205,7 +8289,9 @@ chart = pe.Parallel(
         text='Service measures',
     ),
     group='cohort',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -8245,7 +8331,9 @@ chart <- Parallel(
     text = "Service measures"
   ),
   group = "cohort",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -8510,7 +8598,9 @@ chart = pe.Candles(
         text='Sessions',
     ),
     group='book',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )
 ```
 
@@ -8564,7 +8654,9 @@ chart <- Candles(
     text = "Sessions"
   ),
   group = "book",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )
 ```
 
@@ -8763,7 +8855,7 @@ chart <- Radar(
 <details>
 <summary><a id="example-radar-advanced"></a>A wider native radius</summary>
 
-At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display="grid" when each group should be its own chart.
+At least three distinct variables are required. group without DisplayParams is refused, because a radar is not a series split. Use DisplayParams=DisplayParams(type="grid") when each group should be its own chart.
 
 <details>
 <summary>Python / Polars</summary>
@@ -11850,7 +11942,7 @@ The single display is one directed graph, including a self-loop. The board displ
 <details>
 <summary><a id="example-transitions-minimal"></a>One directed graph</summary>
 
-Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display="single".
+Python source/target and R from/to name the supplied edge columns in these examples. Omitted DisplayParams selects the single directed graph; DisplayParams(type="grid") selects the existing state board.
 
 <details>
 <summary>Python / Polars</summary>
@@ -11970,7 +12062,9 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    display='board',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     TitleParams=pe.TitleParams(
         text='States',
     ),
@@ -12012,7 +12106,9 @@ chart <- Transitions(
   source = "from",
   target = "to",
   value = "value",
-  display = "board",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   TitleParams = TitleParams(
     text = "States"
   )
@@ -13061,7 +13157,7 @@ chart <- World(
 
 <a id="composition"></a>
 
-group and display on a constructor build series or one chart per group. Display boards, tabs, and sections place charts you already built, including different families.
+group and DisplayParams on a constructor build series or one chart per group. Display boards, tabs, and sections place charts you already built, including different families.
 
 [Display, tabs, and sections](#composition)
 

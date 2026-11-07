@@ -1,0 +1,546 @@
+{
+  "base": "3872a38ba19c24ad8176eb792cf30de7221dba23",
+  "scope": "Syntax-only display configuration migration; supplied values, other arguments and images unchanged.",
+  "changes": [
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-advanced.py",
+      "before_sha256": "e6f81859fdf4772905a3c8c9e52511c40f676edfde75bda54c19aec34ac5f3c5",
+      "after_sha256": "8c56e59f08a25d842927654ef9989f8ea75e5fbb500310b6fcfe9eb86d3ec156",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-advanced.R",
+      "before_sha256": "7e71c0d743c469604d2a57263aa404afe4edc8adb3a8dcf89eccadfb39ae8b03",
+      "after_sha256": "29cbd285edec590c2cf77722044c848590f122cf340ad9fb35d0e76f0e8a058c",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-common.py",
+      "before_sha256": "8943ada39fe63f7ed3686e1f71f6ce781075a7aece08af94a62cc03829603b81",
+      "after_sha256": "8d848d34f0363d406dddfcf9bda5c0df7ee9518ed1861599618d672fb6f33cc5",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-common.R",
+      "before_sha256": "51d11cc34db9a03202a901ae28ff34979893ada96fbfa7a12879d80ae9359cb6",
+      "after_sha256": "6288712652285d6fe13676915433de23a2609599ca5a7f698d06843809558ae9",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.py",
+      "before_sha256": "e5e47f4e9fa5c686516eb9f3bc1028386a0a8103dc1487491272c115ed3a1551",
+      "after_sha256": "be1f60b822f79963efc90117fb58f2d98bbe6ab9ee2ea49d1935b51b8775de69",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.R",
+      "before_sha256": "92bf6c01566199804494e4d696773a45b9b9a4fb4b6ada7f35165cf045940648",
+      "after_sha256": "93f0a2d2bef06a307e9120a9bc375e736aeb8719575753d03675d52346640d17",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-advanced.py",
+      "before_sha256": "aff9560aea7de3d443aeeb84a631152f5682261bf9d85fcd38bac50677215df9",
+      "after_sha256": "e5ca51a4a9c3b9274a3cd4747783b7a8b3f1170fd073f5bb293f17a4f7a43d0f",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-advanced.R",
+      "before_sha256": "3eb2306bdf48aa16f42ada621da4296ae42fa39ad491d8e1c8fe9c2974bb04b2",
+      "after_sha256": "dd8a2a8ef0e453824f561300004c0884afa5b83dd60e9bd4770f6642c99c5830",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-common.py",
+      "before_sha256": "383a487d1d3bad1b3bd3844289eebb290ee3770dece817715bc1d8fdae72cddd",
+      "after_sha256": "84bfc5ac0141a9e107612d0180ce65eca862d2f461dbcf68f5310a393f142b5f",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-common.R",
+      "before_sha256": "8dbabaf2b500bb0b51bbdf99f5294f779dcc676a5ee0445715e0e0dc1bb0d5dc",
+      "after_sha256": "7cfc740bf5804ce604e0c3e6c55974763ba593759b50cb23a6cec7b5565977a0",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.py",
+      "before_sha256": "bcb080877393ee4f9f6be2130a491a2b470e501b388e79d193468a475de0bca5",
+      "after_sha256": "234168b75cf264ee1b27ad30d61d7f377e30d805984ef5765b86a366b050a07b",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.R",
+      "before_sha256": "fbff9b743521c7edb928c667e47119803abd3de3d83d119894c8084342eb5195",
+      "after_sha256": "6a6b6ca5a1e2073aafd70647fc8ba83de4daf37cd587bfade93c48fcfa9ea7c6",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-facet.py",
+      "before_sha256": "ceb57696020633b114a15b8a96a7a4719f2db74e92f90ffa1d552094bcb84e6d",
+      "after_sha256": "95a3ca3fc0aace76e1710baebd4d2b61ff1d0c38e918f8e2218cfcce1f26cddc",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-facet.R",
+      "before_sha256": "38f51bfc984fc06c30a5c27b70c3d85c416dede1a63d9b3b7a7dd360cdcb6bc8",
+      "after_sha256": "387fc1eeacb0550ed7d41c050d4c957b2c12933c0545d52fdbcaf8489d028302",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-facet.py",
+      "before_sha256": "b40156f03fb60f43626f5a43ba0a40d13a4947827699b7ddcfedc33df9a8771b",
+      "after_sha256": "c0925772a4fa6120aba60930c01ecee78d83e0ba52334fa1f7f76c8f98718885",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-facet.R",
+      "before_sha256": "404a0c0cb1736ed4a5a6aa1320b7809f190899f57a6d89970a723a337b115d6b",
+      "after_sha256": "2f649d7263a5dcf6fb122680827e0733fb7d553f7797668b7c8ead12c2fe2ed9",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-facet.py",
+      "before_sha256": "6bca64b9d3554b6bd27f13b35d4aa74d9c72ecb0655110cffea17043d86091be",
+      "after_sha256": "2b20a14dd9eda69d651c97bf6bba8e8a60fc658fc993fb1d443697fbef051106",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-facet.R",
+      "before_sha256": "281f164aaf3be091ac2c89f9d75bb540dc9f2876cb6ccedb65da99780cc8d3fd",
+      "after_sha256": "09a6d36032a44c5163addb30dbb1d2013aa3bcf3668b302439077767b3da6301",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-facet.py",
+      "before_sha256": "9ac7040bb8c2650c563c5e62f8bb7017f573c84966b5074aa1ea4f57939c5621",
+      "after_sha256": "251b144a6f8e55572d1c2e1dc366904c181157d8179006d21b0305bf764afb0d",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-facet.R",
+      "before_sha256": "8ab1210673fce31cef02bd092a94d4d20d52831d7a78fdb846a708c76f33ea3c",
+      "after_sha256": "62c43dfa9afbe069c15e0f37d8828004e1351e0183f874674b0e076e6987928f",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-facet.py",
+      "before_sha256": "070e301db98e382e727efce30d5f574c46675ac2dddd0e357f574ce3717d5582",
+      "after_sha256": "d2c493c76f8c99adf6d7dd9a06ee3bf4187e5e0f2e31f197261a6fc168114715",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-facet.R",
+      "before_sha256": "ab7b56593a83d85bf43792656d6d1ef892600ed273894e99e36640befed477b9",
+      "after_sha256": "497a48e113f64f8411c830c1dc2989830d1be6f01879dca727b9ccb9bf3fa754",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-facet.py",
+      "before_sha256": "5368a704f2d96019a1aa5692ddce77622de1b617a4ae8d5034441bd53c9a7617",
+      "after_sha256": "9ebc3bc24a9655754dffadaec479328b344dbd21e27ff0b2e1e8a9e7f438d063",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-facet.R",
+      "before_sha256": "f7f7ee107d07edc7d683a4a14157c185ac06b3fe7d1939aedb840a9f5f36bdaf",
+      "after_sha256": "0e3d5e6097f672facd7d26637edb09d41b938db5a8e5058c5366c88d9ef330b4",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-layout.py",
+      "before_sha256": "0e25b77ed8b645d2fb724fde8fe0a14ae0a53440e9953fc3acbbf51551d33150",
+      "after_sha256": "a823a8a437d79cc151fdee6bf51231dd0673581a13354d7294d21a69f6cd46c9",
+      "resolved_display": {
+        "type": "grid",
+        "layout": [
+          "Harbor Harbor",
+          "Market Garden"
+        ],
+        "widths": [
+          2,
+          1
+        ],
+        "breakpoints": {
+          "700": [
+            "Harbor",
+            "Market",
+            "Garden"
+          ]
+        }
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0,
+      "formatting_followup": "Multiline typed breakpoint; same Python AST / same R arguments, final installed execution passes"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-layout.R",
+      "before_sha256": "2b9ffc419e0a5d64993fba8f0ab292c4f8b2fa0c4b61046d52547140b7f8106e",
+      "after_sha256": "7ad8afea663176d83a07d321dc48752cdefa2d414443d3afca014976fb2504d0",
+      "resolved_display": {
+        "type": "grid",
+        "layout": [
+          "Harbor Harbor",
+          "Market Garden"
+        ],
+        "widths": [
+          2,
+          1
+        ],
+        "breakpoints": {
+          "700": [
+            "Harbor",
+            "Market",
+            "Garden"
+          ]
+        }
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0,
+      "formatting_followup": "Multiline typed breakpoint; same Python AST / same R arguments, final installed execution passes"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-sections.py",
+      "before_sha256": "0148a41faf724be490f84209e0468887fa6e61e5fd2b94bb74b71001c20317d8",
+      "after_sha256": "1fd8c8de2fe772b293680b43a01cde0bdbd7d9b7cb26bcdea30b1cfd3cb76559",
+      "resolved_display": {
+        "type": "sections"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-sections.R",
+      "before_sha256": "c5f8c38158207b052f0216b5c9532da35dea70c4a7b4404a655ebc2f8065e7ba",
+      "after_sha256": "fe13131db8948a34db1e451e5b124c420e64f5ff8ceae6e302e3439df228ee12",
+      "resolved_display": {
+        "type": "sections"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-tabs.py",
+      "before_sha256": "39c1214436b2c5a405a9b8172246eadd7f8dcc5e3b77eb38cf84e716254a2aa6",
+      "after_sha256": "23bb018eb5d5940357053bf850ddecad09af4e151a9ed196ea5797432b8775a4",
+      "resolved_display": {
+        "type": "tabs"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-display-tabs.R",
+      "before_sha256": "fe7f753202d22996bfdc6138b1a50f3d3e3fb038be2559c9b13c15a88a1ac1d8",
+      "after_sha256": "cbbd6c6e32a64af3635af656ea891143efbfbf58e740a9213d639a17526ee27e",
+      "resolved_display": {
+        "type": "tabs"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-advanced.py",
+      "before_sha256": "ad68c481f1c67b315a30fb0a29dc4b743a3b9363ba07b61bf248a07386aef009",
+      "after_sha256": "e27c33ce6f11e34da6db93f05ccda61812ad63254ab36abbb310b7748bfffdc8",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-advanced.R",
+      "before_sha256": "aee9ce47fbe094eaa1ddffbe1b2e0132b1aba6546f722019d72246166f384c99",
+      "after_sha256": "67e0d48aad8d9c0bc22f3e0d4ad2494aa2dd63429770560435e152f6dfdeeb30",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-common.py",
+      "before_sha256": "962116129fc982feb4b7e90ad5d60fe74438002fff24d98152140ad67a77183d",
+      "after_sha256": "8835ade3e4b9d2f67c729c24d435a9d893af703c5a45705f7f6a7c5b1af46aab",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 3
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-common.R",
+      "before_sha256": "25a4b346832f7c0bde3d1428fca7d97b3485942a6b84490091eb26030d88b23d",
+      "after_sha256": "40130ce3a32be01bee96394573b17fdf3c813365b10473bb62c4fe18ab71e7c7",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 3
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.py",
+      "before_sha256": "596de5bb4ac5fa8b643242f2d817101b71cb0b7c722877baf5ddc65ea35cdfed",
+      "after_sha256": "a7995842637b7505e6df1200c030f9765e1e7d58bf457333fcc8957c90e060fc",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.R",
+      "before_sha256": "5d18746b8bde6ece2c9771730485fbf0ef387513206b30645dbfc1f97a7726b8",
+      "after_sha256": "fd4f7d84c6c11960e8c1ea6479f6c0d9410cc95d4ae160152e5cfc94585fc4ce",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-facet.py",
+      "before_sha256": "efd5a44e036ac8ce69507261b1f8cb41f90c6cd6659a6174cd617c5602e86a93",
+      "after_sha256": "23a47234c92aeb23d9cb88f74129327709f1fe60d6fa66bbb6b6e9d40f4579c1",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-facet.R",
+      "before_sha256": "89a58883fc1ad0aed293cd3b54b6ae1f5d8df43b3df351c4d765226e060fc3a4",
+      "after_sha256": "0439d382d41a67c1f52351f2014db425c868cd5e57e228e7896002aa09fcf78d",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.py",
+      "before_sha256": "295ec2eacec6056d1ad62e91e42c6a5712a02bb56258c7bda3cc32dfc390ce2c",
+      "after_sha256": "76ac38715ef9b4f52977aed91393c41dcd6c4721a16d1b9354e484b50aa35973",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.R",
+      "before_sha256": "0401b616af228e75c1b4ebce04e726e7b46a89c6710ea38226484eaccc299417",
+      "after_sha256": "2665512f4d425e85b67f019c2f3feffe3f51f5dffa99a7415b95fe736423489f",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-advanced.py",
+      "before_sha256": "622fa6d13e3d3f243c48082b9681bd81fe28699e4c595ec9a8740553bb99372f",
+      "after_sha256": "0aaaac7246a7babd7e0193393475354ad74a8a51577af1b6a964cfa37b0e4656",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-advanced.R",
+      "before_sha256": "5fb5cc8838f7adf4aa631b5980c30d64286b53f871f7704c5e0aca713bdc9d48",
+      "after_sha256": "eb8960bf2d36c0d206fa2173ad4871d4f32ae3934498a518eb0091155017e5db",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 1,
+        "gap": 12
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-common.py",
+      "before_sha256": "6ab541857b96487775536b84d267a372ab03912434af0229916a20b41221052c",
+      "after_sha256": "8c18951687ce24a89cdd34d447feaeef970c26084417f09888d47e0531330e34",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-common.R",
+      "before_sha256": "3d071c3496c697abb41b9497d0f69a24b1e318f75aa085871c5a20f5959bddcd",
+      "after_sha256": "84f07cd9880cab7b82e02c106dab6f7bb273212e9cba9ea9c67d41baaef2f604",
+      "resolved_display": {
+        "type": "grid",
+        "columns": 2
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.py",
+      "before_sha256": "184e322257cabe8a9c15be1b19067c100115eb66401323d0aa2a77c610988fb5",
+      "after_sha256": "624b20d05b7a4e0f09af2b2be76bd89e2c6b9b6d09f842a0d88135fb350c85fa",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.R",
+      "before_sha256": "1acd4003dea5710ddf05602b4486f86a991da0d92046fef9410ce0e4759fd3b6",
+      "after_sha256": "ac020578be69de783ca0ff64e0de09f10426a2e75d75045a239dda7977bea661",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-common.py",
+      "before_sha256": "eae3f98e6d6be1e44ccd156747110ba71cb8b93c0efd7f15df917754cb7ef801",
+      "after_sha256": "11fd73d77b5115b36a5c120a08e78f2c54f2e539726d05586cc62955ab1a9f30",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "normalized_ast_equal": true,
+      "installed_returncode": 0
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-common.R",
+      "before_sha256": "ad0c0ded357e2cd1d153de4ba72bc2cb3c143e38e19a27a27f93c86eda8253fc",
+      "after_sha256": "b9a4e9e9132e9a6633505553a3f212fc4df14894ebd0a0c02e2af05987af7a62",
+      "resolved_display": {
+        "type": "grid"
+      },
+      "outside_display_expression_equal": true,
+      "installed_returncode": 0
+    }
+  ],
+  "executed_programs": 48,
+  "screenshots_regenerated": 0,
+  "prior_presentation_code_sha256": "945aeca3efdfcbcd9312268a106878d64b177898e649260c4fc7190f51eea39e",
+  "current_presentation_code_sha256": "f6794ce2da72e8a5fc525b41967dc8302d7d0ab0a430431413a86c4503ef6a9a"
+}

@@ -34,7 +34,10 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    display={'type': 'grid', 'columns': 2},
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=2,
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),

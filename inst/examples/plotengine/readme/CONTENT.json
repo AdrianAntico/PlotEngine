@@ -68,7 +68,7 @@
     [
       "composition",
       "Composition and display",
-      "group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.",
+      "group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.",
       [
         "composition"
       ]
@@ -187,7 +187,7 @@
             "Lines"
           ],
           "shot": true,
-          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+          "note": "group names the column. DisplayParams=DisplayParams(type=\"grid\") builds one independent chart per observed level. It does not aggregate."
         },
         {
           "id": "lines-facet-common",
@@ -381,7 +381,7 @@
             "Bars"
           ],
           "shot": true,
-          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+          "note": "group names the column. DisplayParams=DisplayParams(type=\"grid\") builds one independent chart per observed level. It does not aggregate."
         },
         {
           "id": "bars-facet-common",
@@ -517,7 +517,7 @@
             "Areas"
           ],
           "shot": true,
-          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+          "note": "group names the column. DisplayParams=DisplayParams(type=\"grid\") builds one independent chart per observed level. It does not aggregate."
         },
         {
           "id": "areas-facet-common",
@@ -653,7 +653,7 @@
             "Points"
           ],
           "shot": true,
-          "note": "group names the column. display=\"grid\" builds one independent chart per observed level. It does not aggregate."
+          "note": "group names the column. DisplayParams=DisplayParams(type=\"grid\") builds one independent chart per observed level. It does not aggregate."
         },
         {
           "id": "points-facet-common",
@@ -939,7 +939,7 @@
     {
       "family": "distribution",
       "title": "Distribution",
-      "blurb": "A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display=\"grid\" builds one chart per series.",
+      "blurb": "A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. DisplayParams=DisplayParams(type=\"grid\") builds one chart per series.",
       "hero": "distribution-minimal",
       "examples": [
         {
@@ -982,7 +982,7 @@
             "Distribution"
           ],
           "shot": true,
-          "note": "display=\"grid\" builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section."
+          "note": "DisplayParams=DisplayParams(type=\"grid\") builds one independent chart per series. A second measure on one curve uses layers on Lines, shown in the Lines section."
         }
       ]
     },
@@ -1246,7 +1246,7 @@
             "Parallel"
           ],
           "shot": true,
-          "note": "display=\"grid\" builds one chart per cohort. group without display keeps those cohorts as series on one chart."
+          "note": "DisplayParams=DisplayParams(type=\"grid\") builds one chart per cohort. group without DisplayParams keeps those cohorts as series on one chart."
         }
       ]
     },
@@ -1524,7 +1524,7 @@
             "Radar"
           ],
           "shot": true,
-          "note": "At least three distinct variables are required. group without display is refused, because a radar is not a series split. Use display=\"grid\" when each group should be its own chart."
+          "note": "At least three distinct variables are required. group without DisplayParams is refused, because a radar is not a series split. Use DisplayParams=DisplayParams(type=\"grid\") when each group should be its own chart."
         }
       ]
     },
@@ -1861,7 +1861,7 @@
             "TransitionGraph"
           ],
           "shot": true,
-          "note": "Python column names are source and target. R's single graph reads from and to. The R default display is the board, so this call passes display=\"single\"."
+          "note": "Python source/target and R from/to name the supplied edge columns in these examples. Omitted DisplayParams selects the single directed graph; DisplayParams(type=\"grid\") selects the existing state board."
         },
         {
           "id": "transitions-common",

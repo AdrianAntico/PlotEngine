@@ -35,5 +35,7 @@ chart = pe.Histogram(
         text='Counts',
     ),
     group='site',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

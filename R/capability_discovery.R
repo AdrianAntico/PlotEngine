@@ -38,7 +38,7 @@ vi_discover <- function(intent=NULL, limit=5L, include_unavailable=FALSE,
     if(!is.null(roles)||!is.null(interactions)||!is.null(input_kind)||!is.null(data_refs))
       stop("Supply an explicit intent when filtering roles, interactions, input_kind or data_refs",call.=FALSE)
     out<-catalog$discovery_contract$agent_start
-    out$layout<-"Display(main=a,side=b,layout=c(\'main main side\'),breakpoints=list(\'900\'=c(\'main side\'))); vi_relayout/vi_edit_view/vi_layout_inspect; Lines(data,x,y,group=,display=\'grid\'|\'tabs\'|\'sections\'|layout list); Display() composes charts the caller already built"
+    out$layout<-"Display(charts=list(main=a,side=b),layout=c(\"main main side\")); Update(display, columns=2); Update(display, view=1, TitleParams=TitleParams(text=\"Title\")); Lines(data,x,y,group=,DisplayParams=DisplayParams(type=\"grid\")); Display composes independently built charts"
     out$world<-"vi_world(data, ..., time=, keys=, scenario=) returns an ordinary editable board"
     out$guide<-"vi_world(..., guide=list(heading=column,text=column,xlim=c(min_column,max_column),ylim=c(min_column,max_column),point=c(x_column,y_column,text_column))); first supplied observation per state provides reversible presentation only"
     out$experience_choices<-catalog$discovery_contract$experience_choices

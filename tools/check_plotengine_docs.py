@@ -4,7 +4,7 @@ import argparse,html,json,re,unicodedata
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-CURRENT=['README.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md','docs/NATIVE-DOMAINS.md']
+CURRENT=['README.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md','docs/NATIVE-DOMAINS.md','docs/DISPLAY-PARAMS.md']
 BAD=['\u00c3\u0192','\u00c3\u201a','\u00c2\u00b7','\u00e2\u20ac','\ufffd']
 def text_integrity(text):
     found=[p for p in BAD if p in text]
@@ -15,7 +15,7 @@ def current_readme_api(text):
     Apply to the complete document (including fenced examples). Original-source
     metadata is checked for correspondence separately, not treated as usage.
     """
-    patterns = [r'\bvi_[A-Za-z0-9_]+', r'\bchart\.update\b',
+    patterns = [r'\bdisplay\s*=\s*(?:list\(|\{|[\"\'])', r'\bvi_[A-Za-z0-9_]+', r'\bchart\.update\b',
                 r'\bLiveSession\.select\b', r'\blive\.relayout\b',
                 r'\bselection_keys\b', r'\bdesigns?\s*=',
                 r'spec and NativeChart record', r'NativeChart and NativeChart']

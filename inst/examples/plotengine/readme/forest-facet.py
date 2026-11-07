@@ -27,5 +27,7 @@ chart = pe.Forest(
         text='Intervals',
     ),
     group='set',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

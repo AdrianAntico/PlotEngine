@@ -26,5 +26,7 @@ chart = pe.Parallel(
         text='Service measures',
     ),
     group='cohort',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

@@ -567,6 +567,9 @@ def _construct_family(family,values):
     if isinstance(data,Chart):raise TypeError(family+' creates a chart; use Update for retained charts')
     engine=getattr(import_module('.'+modules[family],__package__),family)
     accepted=signature(engine).parameters;accepts_settings=any(p.kind==p.VAR_KEYWORD for p in accepted.values());roles=SCHEMA['public_api']['family_roles'][family]
+    display=values.get('display')
+    if display not in (None,'single') and 'display' not in accepted:
+        raise ValueError(family+' does not support constructor DisplayParams partitioning; compose charts with Display')
     args={k:values[k] for k in roles if values.get(k) is not None}
     if family=='Candles':args={dict(open='Open',close='Close',low='Low',high='High').get(k,k):v for k,v in args.items()}
     if family=='Boxes':args={dict(q1='q1',q3='q3').get(k,k):v for k,v in args.items()}
@@ -578,9 +581,15 @@ def _construct_family(family,values):
     else:args['data']=data
     if family in ('Network','Scene') and values.get('layout') is not None:args['layout']=values['layout']
     if family=='Transitions':
-        args['display']=values.get('display') or 'single'
+        args['display']='grid' if isinstance(display,dict) else display or 'single'
         if values.get('layout') is not None:args['layout']=values['layout']
     chart=engine(**args)
+    if family=='Transitions' and isinstance(display,dict) and (display.get('type')!='grid' or len(display)>1):
+        from .lifecycle import Display
+        config=dict(display);mode=config.pop('type');label=config.pop('label',None)
+        config.setdefault('ids',list(chart.ids));config.setdefault('height',chart.height);config.setdefault('columns',chart.columns)
+        chart=Display(list(chart.charts),kind='board' if mode=='grid' else mode,titles=chart.titles,**config)
+        if label is not None:chart.label=label
     from .experience import Composition
     if isinstance(chart,Composition):return _update(chart,dict({k:v for k,v in values.items() if k not in roles and k!='data'},**presentation))
     if chart._recipe and chart._recipe.get('design'):

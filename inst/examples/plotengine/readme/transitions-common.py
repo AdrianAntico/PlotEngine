@@ -25,7 +25,9 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    display='board',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     TitleParams=pe.TitleParams(
         text='States',
     ),

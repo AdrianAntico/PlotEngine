@@ -27,7 +27,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     columns = 2
   ),

@@ -34,7 +34,9 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    display='sections',
+    DisplayParams=pe.DisplayParams(
+        type='sections',
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),

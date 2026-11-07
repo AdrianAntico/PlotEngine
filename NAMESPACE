@@ -393,3 +393,7 @@ export(StepLines)
 export(SmoothLines)
 export(GeoBubbles)
 export(FlowGL)
+
+export(DisplayParams)
+export(DisplayBreakpointParams)
+export(DisplayAspectParams)

@@ -64,6 +64,7 @@ def annotation(field,old,public):
   if field.get('array'):value+=' | Sequence['+n+']'
   if field.get('record'):value+=' | Mapping[str, '+n+']'
   return ast.parse(value+' | None',mode='eval').body
+ if field['kind']=='display':return ast.parse('DisplayParams | None',mode='eval').body
  if field['kind']=='title':return ast.parse('str | None',mode='eval').body
  if field['kind']=='js':return ast.parse('JS | Sequence[JS | None] | Mapping[str, JS | None] | perTarget | None',mode='eval').body
  return ordinary_annotation(old,set(public)) or ast.Name(id='object')
@@ -129,6 +130,10 @@ def migrate(root, *, constructors=True):
  # Chart operations preserve their model/data/layer formals; only presentation fields change.
  api_path=root/'python/src/plotengine/api.py';api=ast.parse(api_path.read_text(encoding='utf-8'))
  rsource=(root/'R/zzzzz_plotengine_api.R').read_text(encoding='utf-8');newr=[]
+ for fn in [n for n in api.body if isinstance(n,ast.FunctionDef)]:
+  for arg in fn.args.args+fn.args.kwonlyargs:
+   if arg.arg=='DisplayParams':arg.arg='display';arg.annotation=ast.Name(id='object')
+ rsource=rsource.replace('`DisplayParams`=NULL','`display`=NULL')
  for fn in [n for n in api.body if isinstance(n,ast.FunctionDef)]:
   name=fn.name
   if name in s['public_api']['charts']:
@@ -201,6 +206,9 @@ def migrate(root, *, constructors=True):
  for name in pub:text=text.replace('export('+name+')','export('+params_name(name)+')')
  ns.write_text(text,encoding='utf-8',newline='\n')
  coverage=root/'inst/config/plotengine-coverage-1.0.0.json';c=json.loads(coverage.read_text(encoding='utf-8'));c['source_schema_sha256']=hashlib.sha256(path.read_bytes()).hexdigest();c['public_interface']='Params/JS 2.0.0; runtime verification pending';coverage.write_text(json.dumps(c,indent=2)+'\n',encoding='utf-8',newline='\n')
+ from project_display_params import project
+ project(root)
+ s=json.loads(path.read_text(encoding='utf-8'))
  from plotengine_params_help import emit_help
  emit_help(root,s)
  print('Projected',len(pub),'Params constructors and',len(interface['operations']),'explicit operations')

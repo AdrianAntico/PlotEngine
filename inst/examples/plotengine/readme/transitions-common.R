@@ -23,7 +23,9 @@ chart <- Transitions(
   source = "from",
   target = "to",
   value = "value",
-  display = "board",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   TitleParams = TitleParams(
     text = "States"
   )

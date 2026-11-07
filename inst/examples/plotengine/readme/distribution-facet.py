@@ -36,5 +36,7 @@ chart = pe.Distribution(
         text='Curve',
     ),
     group='series',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

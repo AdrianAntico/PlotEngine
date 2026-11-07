@@ -33,12 +33,15 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  display = list(
+  DisplayParams = DisplayParams(
     type = "grid",
     layout = c("Harbor Harbor", "Market Garden"),
     widths = c(2, 1),
     breakpoints = list(
-      `700` = c("Harbor", "Market", "Garden")
+      DisplayBreakpointParams(
+        max_width = 700,
+        layout = c("Harbor", "Market", "Garden")
+      )
     )
   )
 )

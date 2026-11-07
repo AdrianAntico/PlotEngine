@@ -24,6 +24,7 @@
   value<-values[[key]];if(identical(value,.pe_missing))next
   field<-fields[[key]];if(is.null(field))stop('Unknown public ',name,' argument ',key,call.=FALSE)
   native<-field$native;mode<-field$kind
+  if(mode=='display'){out[native]<-list(.pe_display_value(value));next}
   if(mode=='model'){out[native]<-list(value);next}
   if(mode=='title') {
    if(!is.null(value)&&(!is.character(value)||length(value)!=1L||inherits(value,'JS_EVAL')))stop('title requires a string; use TitleParams',call.=FALSE)

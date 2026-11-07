@@ -72,7 +72,7 @@ def test_public_group_composition_world_and_targeted_updates(tmp_path):
     import polars as pl
     from plotengine.experience import Composition
     d=pl.DataFrame({'x':['Jan','Feb','Jan','Feb'],'y':[1.,2.,3.,4.],'g':['A','A','B','B']})
-    grid=pe.Lines(d,x='x',y='y',group='g',display='grid',LineStyleParams=pe.LineStyleParams(width=4))
+    grid=pe.Lines(d,x='x',y='y',group='g',DisplayParams=pe.DisplayParams(type='grid'),LineStyleParams=pe.LineStyleParams(width=4))
     assert isinstance(grid,Composition) and len(grid.charts)==2
     assert all(pe.PlotOption(c)['series'][0]['lineStyle']['width']==4 for c in grid.charts)
     nested=pe.Display({'groups':grid,'single':pe.Bars(d.filter(pl.col('g')=='A'),x='x',y='y')})
@@ -252,7 +252,7 @@ def test_grouped_multiple_measures_keep_independent_axes_and_exact_data(tmp_path
     import polars as pl
     d=pl.DataFrame({'x':['a','b','a','b'],'y':[-0.,1.+2**-52,3.,4.],'z':[10.,20.,30.,40.],'g':['A','A','B','B']})
     for display in (None,'single'):
-        chart=pe.Lines(d,x='x',y=['y','z'],y_axis=[0,1],group='g',display=display)
+        chart=pe.Lines(d,x='x',y=['y','z'],y_axis=[0,1],group='g',DisplayParams=pe.DisplayParams(type=display) if display else None)
         option=pe.PlotOption(chart)
         assert len(option['series'])==4 and len(option['yAxis'])==2
         assert [s['yAxisIndex'] for s in option['series']]==[0,1,0,1]

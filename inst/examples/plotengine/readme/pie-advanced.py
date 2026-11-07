@@ -29,6 +29,8 @@ chart = pe.Pie(
         text='Counter mix',
     ),
     group='desk',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     roseType='area',
 )

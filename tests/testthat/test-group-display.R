@@ -165,7 +165,7 @@ test_that("the other Cartesian families and the legacy facet partition use the s
   expect_equal(sum(lengths(values)), 6)
   expect_false("Facet" %in% getNamespaceExports("PlotEngine"))
   expect_false("vi_facet" %in% getNamespaceExports("PlotEngine"))
-  expect_match(vi_discover()$layout, "display='grid'", fixed = TRUE)
+  expect_match(vi_discover()$layout, "DisplayParams=DisplayParams", fixed = TRUE)
 })
 
 test_that("a partitioning display names one group and one known layout", {

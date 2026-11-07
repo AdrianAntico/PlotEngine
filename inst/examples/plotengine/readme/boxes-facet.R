@@ -32,5 +32,7 @@ chart <- Boxes(
     text = "Summaries"
   ),
   group = "lab",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

@@ -27,6 +27,8 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Tickets and plan"
 )

@@ -44,15 +44,15 @@ GeoBubbles(data,longitude,latitude,value,map,symbolSize=c(8,40),theme='nocturne'
 
 FlowGL(data,x,y,u,v,particleDensity=32L,particleSpeed=1,theme='nocturne',width='100\%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL)
 
-GroupedBars(data,x,y,group=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,barGap='10\%',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
+GroupedBars(data,x,y,group=NULL,DisplayParams=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,barGap='10\%',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
 
-StackedBars(data,x,y,group=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,stack='supplied',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
+StackedBars(data,x,y,group=NULL,DisplayParams=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,stack='supplied',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
 
-StackedAreas(data,x,y,group=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,stack='supplied',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
+StackedAreas(data,x,y,group=NULL,DisplayParams=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,stack='supplied',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
 
-StepLines(data,x,y,group=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,step='end',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
+StepLines(data,x,y,group=NULL,DisplayParams=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,step='end',SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
 
-SmoothLines(data,x,y,group=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,smooth=TRUE,SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
+SmoothLines(data,x,y,group=NULL,DisplayParams=NULL,keys=NULL,selection_group=NULL,theme='nocturne',width='100\%',height=460,smooth=TRUE,SeriesParams=NULL,TitleParams=NULL,LegendParams=NULL,AxisParams=NULL)
 }
 \title{Discoverable supplied-data native visualization domains}
 \description{Named chart constructors reuse the installed native ECharts renderer, themes, typed configuration and retained lifecycle. No aggregation, geographic inference, correlation, density estimation, missing-cell replacement or statistical fitting is performed.}
@@ -64,6 +64,8 @@ GroupedBars, StackedBars, StackedAreas, StepLines and SmoothLines delegate to th
 
 Use matching typed Params for customization, Update for presentation edits, Save/Open for editable persistence and Export for HTML. Source tables in new native domains are retained as supplied_data; existing delegated variants retain the established table representation. Native geographic selection is not a promise of linked observation identity across arbitrary maps.}
 \arguments{
+\item{DisplayParams}{Typed grouped-chart configuration from DisplayParams().}
+
 \item{name, geojson}{Descriptive resource name and a supplied local GeoJSON FeatureCollection.}
 \item{data}{Caller-prepared data.table, without implicit aggregation or estimation.}
 \item{x, y, value, region, group, angle, radius, longitude, latitude, from_longitude, from_latitude, to_longitude, to_latitude, u, v}{Names of supplied columns in their declared coordinate, category, magnitude or vector roles.}

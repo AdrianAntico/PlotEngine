@@ -30,6 +30,8 @@ chart <- Areas(
   x = "month",
   y = "amount",
   group = "region",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   title = "Counter takings"
 )

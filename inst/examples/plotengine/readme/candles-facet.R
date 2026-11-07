@@ -38,5 +38,7 @@ chart <- Candles(
     text = "Sessions"
   ),
   group = "book",
-  display = "grid"
+  DisplayParams = DisplayParams(
+    type = "grid"
+  )
 )

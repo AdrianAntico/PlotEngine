@@ -31,6 +31,8 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
     title='Tickets and plan',
 )

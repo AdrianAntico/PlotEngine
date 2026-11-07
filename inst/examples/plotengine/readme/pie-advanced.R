@@ -24,6 +24,8 @@ chart <- Pie(
     text = "Counter mix"
   ),
   group = "desk",
-  display = "grid",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
   roseType = "area"
 )

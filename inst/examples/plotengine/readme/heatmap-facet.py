@@ -37,5 +37,7 @@ chart = pe.Heatmap(
         text='Grid',
     ),
     group='block',
-    display='grid',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
 )

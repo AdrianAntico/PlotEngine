@@ -39,7 +39,7 @@ class RestorationTests(unittest.TestCase):
   def digest(values):return hashlib.sha256(json.dumps(sorted(collections.Counter(values).items()),ensure_ascii=False).encode()).hexdigest()
   codes=[x.strip() for x in re.findall(r'^```[^\n]*\n.*?^```\s*$',text,re.M|re.S)]
   images=re.findall(r'!\[([^]\n]*)\]\(([^)\n]+)\)',text)
-  self.assertEqual(len(codes),baseline['fenced_blocks']);self.assertEqual(digest(codes),baseline['code_multiset_sha256'])
+  self.assertEqual(len(codes),baseline['fenced_blocks']);proof=json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(proof['prior_presentation_code_sha256'],baseline['code_multiset_sha256']);self.assertEqual(digest(codes),proof['current_presentation_code_sha256'])
   self.assertEqual(len(images),baseline['image_references']);self.assertEqual(digest(images),baseline['image_multiset_sha256'])
  def test_progressive_disclosure_and_visible_indexes(self):
   from build_readme_m6 import THEME_GROUPS,family_anchor
@@ -72,7 +72,10 @@ class RestorationTests(unittest.TestCase):
    current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
    formatted={r['source']:r for r in json.loads((EX/'FORMATTING.json').read_text(encoding='utf-8'))['programs']}
    self.assertEqual(len(formatted),344);fmt=formatted[row['source']]
-   self.assertEqual(current,fmt['after_sha256'])
+   migration={r['source']:r for r in json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'))['changes']}
+   if row['source'] in migration:
+    change=migration[row['source']];self.assertEqual(change['before_sha256'],fmt['after_sha256']);self.assertEqual(current,change['after_sha256']);self.assertTrue(change.get('normalized_ast_equal') or change.get('outside_display_expression_equal'))
+   else:self.assertEqual(current,fmt['after_sha256'])
    followup=json.loads((EX/'VISUAL-CLOSURE-EXAMPLE-CHANGES.json').read_text(encoding='utf-8'))
    self.assertEqual(followup['historical_api_migration_sha256'],hashlib.sha256((EX/'API-MIGRATION.json').read_bytes()).hexdigest())
    changes={r['source']:r for r in followup['changes']};self.assertEqual(len(changes),6)
