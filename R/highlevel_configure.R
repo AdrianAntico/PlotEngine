@@ -263,11 +263,18 @@
       patch$label$textBorderColor<-if(is.character(bg)&&length(bg)==1L&&!is.na(bg)&&nzchar(bg))bg else "#ffffff"
     }
     if(item$type%in%c("treemap","sunburst")) {
-      if(is.null(prior$label$backgroundColor))patch$label$backgroundColor<-bg
       if(is.null(prior$label$color))patch$label$color<-fg
-      if(is.null(prior$label$padding))patch$label$padding<-list(2,3)
-      if(is.null(prior$label$borderRadius))patch$label$borderRadius<-3
-      if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-0
+      if(identical(item$type,"treemap")) {
+        # Treemap gives the label its full tile dimensions. An opaque label
+        # background therefore hides the supplied partition's palette fill.
+        if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
+        if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3
+      } else {
+        if(is.null(prior$label$backgroundColor))patch$label$backgroundColor<-bg
+        if(is.null(prior$label$padding))patch$label$padding<-list(2,3)
+        if(is.null(prior$label$borderRadius))patch$label$borderRadius<-3
+        if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-0
+      }
     }
     if(item$type%in%c("treemap","sunburst")&&is.null(prior$levels)) {
       roots<-if(is.list(item$data)) length(item$data) else 1L
@@ -360,8 +367,8 @@
   if(length(chart$specification$selection$keys)&&!identical(chart$specification$selection$mode,"none"))
     for(i in seq_along(quick$series))if(identical(series[[i]]$type,"line")&&is.null(series[[i]]$areaStyle)&&is.null(series[[i]]$showSymbol)&&is.null(config$native_series$showSymbol))quick$series[[i]]$showSymbol<-TRUE
   # Names sit on the last supplied point when a few lines share one panel.
-  # The existing narrow layout rule hides them. Outer bounds already contain
-  # the desktop labels, so this does not reserve a second right margin.
+  # Native endpoint labels use the renderer's measured gutter; caller-authored
+  # grid geometry remains authoritative.
   # Explicit endLabel and labels=FALSE win. A same-length native series list
   # can replace one name; a shorter list is a structural replacement.
   line_n<-sum(vapply(series,function(s)identical(s$type,"line")&&is.null(s$areaStyle),logical(1)))

@@ -968,7 +968,7 @@
             "Distribution"
           ],
           "shot": true,
-          "note": "Both languages overlay the supplied series. Nothing is smoothed or estimated."
+          "note": "Both languages overlay the supplied series. Native monotone curves draw between the supplied points. No density values are estimated or observations added."
         },
         {
           "id": "distribution-facet",
@@ -1724,7 +1724,7 @@
             "Calendar"
           ],
           "shot": true,
-          "note": ""
+          "note": "ECharts resolves fixed opposite edges before cellSize. Clear the generated right/bottom and width/height constraints to author actual 18-pixel cells; the supplied dates and values stay unchanged."
         }
       ]
     },

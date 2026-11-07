@@ -16,5 +16,6 @@ chart = pe.Radar(
     ),
     RadarParams=pe.RadarParams(
         radius='68%',
+        center=['50%','45%'],
     ),
 )

@@ -8,6 +8,14 @@ async page=>{const jobs=CASES;const rows=[];for(const job of jobs){
  await page.waitForFunction(()=>[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).every(e=>Math.abs(echarts.getInstanceByDom(e).getWidth()-e.getBoundingClientRect().width)<2&&PlotEngine.state(e.id)?.stage==='render_finished'));
  const proof=await page.evaluate(()=>{if(JSON.stringify(__captureBits())!==__captureInitial)throw Error('capture resize changed data or engines');if(document.documentElement.scrollWidth>innerWidth+1)throw Error('capture has horizontal overflow');return {viewport:[innerWidth,innerHeight],scroll:document.documentElement.scrollWidth,stage:[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).map(e=>PlotEngine.state(e.id).stage)};});
  await page.waitForFunction(()=>[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).every(e=>{const c=echarts.getInstanceByDom(e);return PlotEngine.state(e.id)?.stage==='render_finished'&&c.getZr().animation.isFinished();}));
+ if(job.id==='calendar-advanced'){proof.calendarCells=await page.evaluate(()=>[...document.querySelectorAll('[_echarts_instance_]')].map(e=>{const c=echarts.getInstanceByDom(e),m=c.getModel().getComponent('calendar');return m&&[m.coordinateSystem.getCellWidth(),m.coordinateSystem.getCellHeight()];}));if(proof.calendarCells.some(v=>!v||v[0]!==18||v[1]!==18))throw Error('explicit native calendar cell size not rendered');}
+ proof.nativeReading=await page.evaluate(()=>[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).map(e=>{
+  const c=echarts.getInstanceByDom(e),m=c.getModel(),g=m.getComponent('grid');let endpoints=0;
+  const rect=n=>{let r=n.getBoundingRect().clone(),t=n.getComputedTransform();if(t)r.applyTransform(t);return r;};
+  if(g&&!g.get('viLayoutOwned'))m.getSeries().forEach(s=>{if(s.subType==='line'&&s.get('endLabel.show')){const n=c.getViewOfSeriesModel(s)._endLabel;if(n&&!n.ignore&&!n.invisible){const r=rect(n);if(r.x<0||r.x+r.width>c.getWidth()+.5)throw Error('endpoint label clipped: '+s.name);endpoints++;}}});
+  for(const series of m.getSeries())if(series.subType==='treemap'&&series.get('label.backgroundColor'))throw Error('generated Treemap label plate hides native tile');
+  return {endpointsInside:endpoints};
+ }));
  const themeGlyphs=job.theme_builtin?await page.evaluate(NATIVE_THEME_PROBE):null;
  if(themeGlyphs&&themeGlyphs.some(c=>c.text.some(t=>!t.pass)))throw Error('rendered theme glyph contrast '+JSON.stringify({id:job.id,language:job.language,failed:themeGlyphs.flatMap(c=>c.text.filter(t=>!t.pass))}));
  proof.themeGlyphs=themeGlyphs;

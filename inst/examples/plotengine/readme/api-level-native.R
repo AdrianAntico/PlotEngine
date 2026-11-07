@@ -17,5 +17,9 @@ chart <- PlotEngine::Lines(
 chart <- PlotEngine::Update(
   chart,
   LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
+  DataZoomParams = list(
+    PlotEngine::DataZoomParams(type = "inside", filterMode = "none"),
+    PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)
+  ),
   AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )

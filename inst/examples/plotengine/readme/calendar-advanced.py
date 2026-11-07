@@ -15,5 +15,9 @@ chart = pe.Calendar(
     ),
     CalendarParams=pe.CalendarParams(
         cellSize=[18, 18],
+        right=None,
+        bottom=None,
+        width=None,
+        height=None,
     ),
 )

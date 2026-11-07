@@ -30,6 +30,10 @@ chart = pe.Update(
         bottom=8,
         orient='horizontal',
     ),
+    DataZoomParams=[
+        pe.DataZoomParams(type='inside',filterMode='none'),
+        pe.DataZoomParams(type='slider',filterMode='none',bottom=38),
+    ],
     AxisParams=[
         pe.AxisParams(
             axis='y',

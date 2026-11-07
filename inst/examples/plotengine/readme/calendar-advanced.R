@@ -10,5 +10,11 @@ chart <- PlotEngine::Calendar(
   date = "day",
   value = "n",
   TitleParams = PlotEngine::TitleParams(text = "January"),
-  CalendarParams = PlotEngine::CalendarParams(cellSize = c(18, 18))
+  CalendarParams = PlotEngine::CalendarParams(
+    cellSize = c(18, 18),
+    right = NULL,
+    bottom = NULL,
+    width = NULL,
+    height = NULL
+  )
 )
