@@ -442,13 +442,17 @@
   else if(is.null(authored_media)&&length(quick$media))resolved$option$media<-ordinary$media
   resolved$option<-.vi_nav_paint_option(resolved$option,.vi_nav_tone(resolved$option))
   resolved$option<-.vi_nav_overlay_zoom(resolved$option,config$native)
-  # Reserve caption/control ink only when neither placement was authored.
-  caption<-resolved$option$title$subtext
-  if(is.null(actual_native$toolbox$top)&&is.null(actual_native$media)&&is.list(resolved$option$toolbox)&&!isFALSE(resolved$option$toolbox$show)&&is.character(caption)&&length(caption)==1L&&!is.na(caption)) {
-   rows<-max(1L,ceiling(nchar(caption)/42))
-   top<-max(if(is.numeric(resolved$option$toolbox$top))resolved$option$toolbox$top else 74,66+rows*15)
-   resolved$option$toolbox$top<-top
-   if(is.null(actual_native$grid$top)&&is.numeric(resolved$option$grid$top))resolved$option$grid$top<-max(resolved$option$grid$top,top+if(rows>=3L)80 else 44)
+  # Plain Cartesian headers are measured by the shared native lifecycle at
+  # the actual host width. Character-count estimates previously left a 68px
+  # plot below a two-line caption on desktop. Custom/rich layouts stay authored.
+  title<-resolved$option$title
+  measured_header<-length(base$grid)&&length(base$xAxis)&&length(base$yAxis)&&
+    is.null(actual_native$grid$top)&&is.null(actual_native$media)&&
+    is.null(actual_native$title$textStyle$rich)&&is.null(actual_native$title$subtextStyle$rich)&&
+    is.null(actual_native$title$textStyle$width)&&is.null(actual_native$title$subtextStyle$width)
+  if(measured_header&&is.list(resolved$option$grid)&&!is.null(names(resolved$option$grid))) {
+    resolved$option$grid$top<-100
+    if(is.null(actual_native$toolbox$top)&&is.list(resolved$option$toolbox))resolved$option$toolbox$top<-74
   }
   .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native))
   resolved

@@ -73,8 +73,7 @@ Heatmap <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,title=NULL,domain=NULL
  if(!is.null(cell_border_color)).vi_hl_text(cell_border_color,"cell_border_color",FALSE)
  count<-if(inherits(dt,"vi_prepared_data"))nrow(dt$data) else nrow(dt)
  if(is.null(height)){tab<-if(is.data.frame(dt))dt else dt$data;height<-max(480,min(760,280+length(unique(tab[[YVar]]))*26))}
- chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain,labels=if(is.null(labels))count<=100L else isTRUE(labels),series_options=list(itemStyle=Filter(Negate(is.null),list(borderWidth=cell_border_width,borderColor=cell_border_color)),emphasis=list(itemStyle=list(borderWidth=2,borderColor="#94a3b8"))))
- native<-.vi_presentation_merge(list(grid=list(top=85,bottom=110,left=70,right=35,containLabel=TRUE),tooltip=list(trigger="item",confine=TRUE),visualMap=list(orient="horizontal",left="center",bottom=18,itemWidth=14,itemHeight=150)),native)
+ chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain,options=list(grid=list(top=85,bottom=140,left=70,right=35,containLabel=TRUE),tooltip=list(trigger="item",confine=TRUE),visualMap=list(orient="horizontal",left="center",bottom=18,itemWidth=14,itemHeight=150)),labels=if(is.null(labels))count<=100L else isTRUE(labels),series_options=list(itemStyle=Filter(Negate(is.null),list(borderWidth=cell_border_width,borderColor=cell_border_color)),emphasis=list(itemStyle=list(borderWidth=2,borderColor="#94a3b8"))))
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
 
@@ -225,7 +224,7 @@ Boxes <- function(dt=NULL,LabelVar=NULL,Lower=NULL,Q1=NULL,Median=NULL,Q3=NULL,U
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
 
-Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=48,node_height=6,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL,theme=NULL) {
+Scene <- function(nodes,relationships=NULL,groups=NULL,annotations=NULL,title=NULL,layout=NULL,route="orthogonal",selection="multiple",node_width=NULL,node_height=NULL,design=NULL,registry=NULL,palette=NULL,legend=NULL,zoom=NULL,labels=NULL,font_size=NULL,font_family=NULL,padding=NULL,background=NULL,foreground=NULL,tooltip_digits=NULL,tooltip_formatter=NULL,description=NULL,on_click=NULL,on_hover=NULL,x_formatter=NULL,y_formatter=NULL,secondary_formatter=NULL,label_overlap=NULL,label_width=NULL,width=NULL,height=NULL,native=list(),relationship_id=NULL,theme=NULL) {
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
  if(!is.null(relationship_id)&&is.data.frame(relationships)){.vi_columns(relationships,relationship_id);relationships<-data.table::copy(relationships);relationships$id<-relationships[[relationship_id]]}

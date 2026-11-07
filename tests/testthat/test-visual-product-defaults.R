@@ -29,3 +29,21 @@ test_that("nonfinite supplied observations refuse while intentional missing rows
  c<-Lines(data.table::data.table(x=0:1,y=c(1,NA_real_)),x="x",y="y")
  expect_true(is.na(c$prepared$data$y[[2]]))
 })
+
+test_that("generated Heatmap layout does not masquerade as authored geometry", {
+ d<-data.table::data.table(x=rep(c("a","b"),2),y=rep(c("u","v"),each=2),value=1:4)
+ c<-Heatmap(d,x="x",y="y",value="value")
+ expect_false(isTRUE(PlotOption(c)$grid$viLayoutOwned))
+ own<-Heatmap(d,x="x",y="y",value="value",GridParams=GridParams(top=91))
+ expect_true(PlotOption(own)$grid$viLayoutOwned)
+ expect_equal(PlotOption(own)$grid$top,91)
+})
+
+test_that("supplied Scene default dimensions follow coordinate scale", {
+ d<-data.table::data.table(id=c("a","b","c"),label=c("Alpha","Beta","Gamma"),x=c(0,1,2),y=c(0,0,1))
+ e<-data.table::data.table(source=c("a","b"),target=c("b","c"))
+ c<-Scene(d,e,layout="supplied");ss<-PlotOption(c)$series
+ nodes<-ss[[which(vapply(ss,function(s)identical(s$name,"Nodes"),logical(1)))]]$data
+ expect_equal(vapply(nodes,function(n)n$value[[1]],0),d$x)
+ expect_true(all(vapply(nodes,function(n)n$value[[3]]<1&&n$value[[4]]<1,logical(1))))
+})
