@@ -26,16 +26,3 @@ def test_secondary_axis_names_follow_routed_measures():
     c=pe.Lines(d,x='x',y=['amount','rate'],y_axis=[0,1])
     assert [a['name'] for a in c.option['yAxis']]==['amount','rate']
     assert c.data().equals(d)
-
-def test_explicit_heading_font_survives_generated_breakpoints_and_reopen(tmp_path):
-    d=pl.DataFrame({'x':['a','b'],'y':[-0.,1.0000000000000002]})
-    c=pe.Lines(d,x='x',y='y')
-    c=pe.Update(c,TitleParams=pe.TitleParams(TextStyleParams=pe.TextStyleParams(fontSize=27)))
-    assert 'media' not in c.to_spec().get('native',{})
-    branches=[m for m in c.option.get('media',[]) if set(m.get('option',{}))=={'title'}]
-    assert branches and all(m['option']['title']['textStyle']['fontSize']==27 for m in branches)
-    path=tmp_path/'heading.pe'
-    pe.Save(c,path)
-    restored=pe.Open(path)
-    assert restored.option['title']['textStyle']['fontSize']==27
-    assert restored.data().equals(d)

@@ -265,14 +265,6 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         if any(isinstance(m,dict) and isinstance(m.get('option'),dict) and any(k in m['option'] for k in ('grid','xAxis','yAxis')) for m in media):
             result._option['grid']=dict(result._option['grid'],viLayoutOwned=True)
             patch['grid']=dict(patch.get('grid') or {},viLayoutOwned=True)
-    title_patch=patch.get('title')
-    if isinstance(title_patch,dict) and 'fontSize' in (title_patch.get('textStyle') or {}) and not (chart._recipe or {}).get('native',{}).get('media'):
-        media=deepcopy(result._option.get('media') or [])
-        for branch in media:
-            o=branch.get('option') or {};q=branch.get('query') or {};t=o.get('title') or {}
-            if set(o)=={'title'} and q.get('maxWidth') in (700,420) and isinstance(t.get('textStyle'),dict) and 'fontSize' in t['textStyle']:
-                t['textStyle']['fontSize']=title_patch['textStyle']['fontSize']
-        if media:result._option['media']=media
     if 'dataZoom' in patch and isinstance(result._option.get('grid'),dict) and result._option['grid'].get('viCategoryAuto'):
         result._option['grid']=dict(result._option['grid'],viCategoryAuto=False)
         patch['grid']=dict(patch.get('grid') or {},viCategoryAuto=False)

@@ -429,12 +429,6 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         # layout shifts crowded endpoints and the reserved gutter contains them.
     # Ordinary responsive heading sizes match the existing R theme breakpoints.
     # Authored title fonts or native media remain entirely caller-owned.
-    native_title=(native or {}).get('title') or {}
-    if not isinstance(native_title,list) and not (native or {}).get('media') and 'fontSize' not in (native_title.get('textStyle') or {}):
-        font=(option.get('title') or {}).get('textStyle',{}).get('fontSize',32)
-        if isinstance(font,(int,float)):
-            for threshold,cap in ((700,24),(420,20)):
-                option.setdefault('media',[]).append(dict(query=dict(maxWidth=threshold),option=dict(title=dict(textStyle=dict(fontSize=min(font,cap))))))
     option.update(dataset=sources,series=series)
     has_color=_install_point_channels(option,d,color_by=color_by,size_by=size_by,color_limits=color_limits,size_limits=size_limits,size_range=size_range,color_scale=color_scale,colors=(selected or {}).get('colors') or ['#2458a6'],paper=paper,native=native) if color_by or size_by else False
     # One ungrouped line owns a Y-value visual channel; no data is resampled.
