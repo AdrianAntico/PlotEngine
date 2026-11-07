@@ -133,3 +133,21 @@ def test_authored_category_windows_replay_without_generic_slider_reposition(tmp_
     assert pe.PlotOption(q)['grid']['viCategoryAuto'] is False
     own=pe.Update(c,DataZoomParams=[pe.DataZoomParams(id='vi-category-y-slider',type='slider',startValue=1,endValue=1,top=160,bottom=80,show=True)])
     assert next(z for z in pe.PlotOption(own)['dataZoom'] if z['id']=='vi-category-y-slider')['top']==160
+
+
+def test_treemap_ink_does_not_cover_native_tile_rectangles(tmp_path):
+    d=pl.DataFrame({'id':['root','a','b'],'parent':[None,'root','root'],'value':[10.,6.,4.]})
+    c=pe.Treemap(d,roots=['root'])
+    label=c._option['series'][0]['label']
+    assert 'backgroundColor' not in label
+    assert label['textBorderWidth']==3
+    assert label['textBorderColor']==c._option['backgroundColor']
+    own=pe.Update(c,LabelParams=pe.LabelParams(backgroundColor='#123456',textBorderWidth=0))
+    assert own._option['series'][0]['label']['backgroundColor']=='#123456'
+    pe.Save(c,tmp_path/'tree.json'); r=pe.Open(tmp_path/'tree.json')
+    assert r._option==c._option and r._datasets['data'].equals(d)
+
+def test_gauge_supplied_name_uses_theme_ink():
+    d=pl.DataFrame({'name':['Supplied'],'value':[72.]})
+    c=pe.Gauge(d,label='name',value='value',min=0,max=100)
+    assert c._option['series'][0]['title']['color']==c._option['series'][0]['detail']['color']

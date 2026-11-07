@@ -1125,7 +1125,8 @@ var viDefinition={
           Object.keys(l).every(function(k){return k==='top' ? l[k]==='auto' : (k==='bottom' && [12,50,56].includes(l[k])) || ['textStyle','pageTextStyle','icon','itemWidth','itemHeight','itemGap'].includes(k);}) &&
           (g.top===156 || t.itemSize===14 || t.itemGap===7);
         var scientific=(sourceOption.series || []).some(function(s){return s.id==='supplied-vectors';}) && Array.isArray(o.graphic) && (([420,700,980].includes(q.maxWidth) && [280,360,420].includes(g.width) && g.width===g.height && o.graphic.length>0 && o.graphic.every(function(v){return v.viGeometryPlate===true;})) || (q.maxWidth===980 && g.left===48 && g.right===36 && g.top===78 && g.bottom===58 && o.graphic.length===0));
-        var generated=scientific || chrome || w===620 || w===268 || (inset&&w===240&&q.maxWidth===420) || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        var histogram=families.some(function(s){return s.id==='vi:histogram';}) && q.maxWidth===420 && w===240 && g.top===108 && g.bottom===64 && Object.keys(o).every(function(k){return ['title','series','grid'].includes(k);}) && Array.isArray(o.series) && o.series.length===1 && Object.keys(o.series[0]).length===0;
+        var generated=histogram || scientific || chrome || w===620 || w===268 || (inset&&w===240&&q.maxWidth===420) || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
@@ -1287,7 +1288,7 @@ var viDefinition={
               inkBottom=Math.max(inkBottom,anchor+r.y+r.height);
             });
           });
-          var room=Math.min(Math.max(0,Math.ceil(inkBottom+8-controlTop)),Math.max(0,Math.floor(gr.height-80)));
+          var room=Math.min(Math.max(0,Math.ceil(inkBottom+12-controlTop)),Math.max(0,Math.floor(gr.height-80)));
           var baseBottom=Number(gm.get('bottom'));
           if(room>0&&Number.isFinite(baseBottom)){patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{bottom:baseBottom+room});applyHeader(patch);}
         }

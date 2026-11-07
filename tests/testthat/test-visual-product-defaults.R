@@ -123,3 +123,16 @@ test_that("public facet titles preserve the Unicode separator and caller punctua
   expect_equal(PlotOption(r$panels[[1]]$chart)$title$text,PlotOption(c$panels[[1]]$chart)$title$text)
  }
 })
+
+
+test_that("treemap ink does not cover native tile rectangles", {
+ d<-data.table::data.table(id=c("root","a","b"),parent=c(NA_character_,"root","root"),value=c(10,6,4))
+ c<-Treemap(d,roots="root");o<-PlotOption(c);label<-o$series[[1]]$label
+ expect_null(label$backgroundColor)
+ expect_equal(label$textBorderWidth,3)
+ expect_equal(label$textBorderColor,o$backgroundColor)
+ own<-Update(c,LabelParams=LabelParams(backgroundColor="#123456",textBorderWidth=0))
+ expect_equal(PlotOption(own)$series[[1]]$label$backgroundColor,"#123456")
+ f<-tempfile(fileext=".rds");Save(c,f);expect_equal(PlotOption(Open(f)),o)
+ expect_identical(Open(f)$prepared$data$value,d$value)
+})

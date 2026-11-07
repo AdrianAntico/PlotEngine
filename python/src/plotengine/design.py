@@ -1043,7 +1043,10 @@ def paint_supplied_families(option: dict, colors, paper, ink, native=None) -> di
                 axis_label=dict(item.get('axisLabel') or {})
                 if 'color' not in (authored.get('axisLabel') or {}):
                     axis_label['color']=ink
-                item=dict(item, progress=progress, axisLine=axis, detail=detail, anchor=anchor, pointer=pointer, axisLabel=axis_label)
+                gauge_title=dict(item.get('title') or {})
+                if 'color' not in (authored.get('title') or {}):
+                    gauge_title['color']=ink
+                item=dict(item, progress=progress, axisLine=axis, detail=detail, anchor=anchor, pointer=pointer, axisLabel=axis_label, title=gauge_title)
                 changed=True
         elif kind=='custom' and item.get('id')=='vi:histogram':
             if 'color' not in (authored.get('itemStyle') or {}):
@@ -1059,7 +1062,8 @@ def paint_supplied_families(option: dict, colors, paper, ink, native=None) -> di
             # Small hierarchical labels cross many fill colors. A native paper
             # backplate keeps the theme's ink contrast predictable; explicit
             # native label properties and levels remain authoritative.
-            for key,value in dict(color=ink,backgroundColor=paper,padding=[2,3],borderRadius=3,textBorderWidth=0).items():
+            defaults=(dict(color=ink,textBorderColor=paper,textBorderWidth=3) if kind=='treemap' else dict(color=ink,backgroundColor=paper,padding=[2,3],borderRadius=3,textBorderWidth=0))
+            for key,value in defaults.items():
                 if key not in (authored.get('label') or {}):label[key]=value
             item=dict(item,label=label)
             changed=True

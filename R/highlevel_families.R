@@ -313,7 +313,8 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
     roots<-if(is.list(a$data)) length(a$data) else 1L
     a$levels<-if(identical(a$type,"treemap")) .vi_treemap_levels(colors, paper) else .vi_sunburst_levels(colors, paper, .vi_hierarchy_min_angle(a$data), roots)
   }
-  a$label<-.vi_object_merge(list(color=fg,backgroundColor=paper,padding=list(2,3),borderRadius=3,textBorderWidth=0), if(is.null(a$label)) list() else a$label)
+  hierarchy_ink<-if(identical(a$type,"treemap")) list(color=fg,textBorderColor=paper,textBorderWidth=3) else list(color=fg,backgroundColor=paper,padding=list(2,3),borderRadius=3,textBorderWidth=0)
+  a$label<-.vi_object_merge(hierarchy_ink, if(is.null(a$label)) list() else a$label)
   stepped<-.vi_hierarchy_label_size(a$data)
   if(!is.null(user_size)) a$label$fontSize<-user_size
   else if(is.null(style_size)&&!is.null(stepped)&&(is.null(a$label$fontSize)||identical(a$label$fontSize, preset_size))) a$label$fontSize<-stepped
