@@ -341,6 +341,7 @@ var viDefinition={
         chart.resize({width: w, height: h});
       }
       fitCaption();
+      fitCartesianAxes();
       fitCategoryViewport(null,categoryRanges);
       fitVectorAspect();
       layoutSpatialInstrument();
@@ -1039,6 +1040,65 @@ var viDefinition={
       });
       return out;
     }
+    function fitCartesianAxes(beforeLayout) {
+      if(!chartLive()||!sourceOption||sourceOption.viEqualUnit)return;
+      var grid=singleComponent(sourceOption.grid);
+      if(!grid||grid.viLayoutOwned||!sourceOption.xAxis||!sourceOption.yAxis)return;
+      var axes=chart.getModel().queryComponents({mainType:'yAxis'});
+      if(axes.some(function(a){return a.get('viLayoutOwned')===true;}))return;
+      var gm=chart.getModel().getComponent('grid'),gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
+      if(!gr||chart.getWidth()<160||gr.height<60)return;
+      var sides={left:[],right:[]};
+      axes.forEach(function(axis){
+        if(axis.get('show')===false)return;
+        var labels=axis.get('axisLabel')||{},view=chart.getViewOfComponentModel(axis),tick=0,thick=0;
+        if(!view)return;
+        view.group.traverse(function(n){
+          if(n.type!=='text'||n.ignore||n.invisible||!n.style.text)return;
+          var r=n.getBoundingRect().clone(),t=n.getComputedTransform();
+          if(t)r.applyTransform([t[0],t[1],t[2],t[3],0,0]);
+          if(n.anid==='name'){if(axis.get('nameLocation')==='middle')thick=Math.max(thick,r.width);}
+          else if(labels.inside!==true)tick=Math.max(tick,r.width);
+        });
+        var ticks=axis.get('axisTick')||{},space=tick+(labels.inside===true?0:Number(labels.margin)||0)+(ticks.show===true?Number(ticks.length)||0:0);
+        var side=axis.get('position')==='right'?'right':'left';
+        sides[side].push({axis:axis,tick:space,thick:thick});
+      });
+      var patch={grid:{},yAxis:[]},changed=false;
+      ['left','right'].forEach(function(side){
+        var parts=sides[side],offset=0,total=0,maxTick=0;
+        parts.forEach(function(v,i){
+          var gap=v.thick?12:0,owned=v.axis.option;
+          var next={};if(owned.id!=null)next.id=owned.id;
+          else next.id=v.axis.id;
+          if(v.thick){next.nameGap=Math.ceil(v.tick+gap);if(Math.abs(Number(v.axis.get('nameGap'))-next.nameGap)>.5)changed=true;}
+          next.offset=Math.ceil(offset);if(Math.abs((Number(v.axis.get('offset'))||0)-next.offset)>.5)changed=true;
+          patch.yAxis[v.axis.componentIndex]=next;
+          total=offset+v.tick+v.thick+gap;maxTick=Math.max(maxTick,v.tick);offset=total+12;
+        });
+        var margin=Math.ceil(16+total-maxTick);
+        if(parts.length&&Math.abs(Number(gm.get(side))-margin)>.5){patch.grid[side]=margin;changed=true;}
+      });
+      if(!changed)return;
+      // Refuse to consume scientific plot geometry just to fill a tiny host.
+      var left=patch.grid.left==null?Number(gm.get('left'))||0:patch.grid.left,right=patch.grid.right==null?Number(gm.get('right'))||0:patch.grid.right;
+      if(left+right>chart.getWidth()-80)return;
+      for(var i=0;i<axes.length;i++)if(!patch.yAxis[i])patch.yAxis[i]={};
+      if(typeof beforeLayout==='function')beforeLayout();
+      if(initialPaint&&initialPaint.chart===chart){var receipt=initialPaint,owner=chart;receipt.finished=false;function axesFinished(){receipt.finished=true;owner.off('finished',axesFinished);}owner.on('finished',axesFinished);}
+      var header=el._viHeaderPatch||{},update=Object.assign({},header,patch);
+      update.grid=Object.assign({},header.grid||{},patch.grid);
+      var media=sourceOption.media||[];
+      if(media.length)update.media=media.map(function(branch){
+        var out=Object.assign({},branch),o=Object.assign({},branch.option||{});
+        ['title','legend','toolbox'].forEach(function(k){if(header[k])o[k]=Object.assign({},o[k]||{},header[k]);});
+        o.grid=Object.assign({},o.grid||{},header.grid||{},patch.grid);
+        var old=Array.isArray(o.yAxis)?o.yAxis:o.yAxis?[o.yAxis]:[];
+        o.yAxis=patch.yAxis.map(function(v,i){return Object.assign({},old[i]||{},v);});out.option=o;return out;
+      });
+      chart.setOption(update);
+    }
+
     function fitCategoryViewport(beforeLayout,retainedRanges) {
       if(!chartLive()||!sourceOption)return;
       var rootGrid=singleComponent(sourceOption.grid);if(!rootGrid||rootGrid.viCategoryAuto!==true)return;
@@ -1235,7 +1295,7 @@ var viDefinition={
         patch.series=patches;if(next.toolbox)patch.toolbox=next.toolbox;applyHeader(patch);captionApplied=true;return;
       }
       // The existing default-header range excludes explicit large/custom insets.
-      if (top>=64 && top<=200) next.grid={top:Math.max(top,Math.min(Math.ceil(bottom+clearance),Math.round(height*0.46)))};
+      if (top>=64 && top<=200) next.grid={top:Math.max(64,Math.min(Math.ceil(bottom+clearance),Math.round(height*0.46)))};
       var legend=singleComponent(sourceOption.legend);
       if (legend && (legend.top===44 || legend.top===62)) next.legend={top:Math.max(legend.top,Math.ceil(bottom+8))};
       captionApplied=true;
@@ -1266,8 +1326,10 @@ var viDefinition={
           if(node&&!node.ignore&&!node.invisible)endGutter=Math.max(endGutter,Math.ceil(node.getBoundingRect().width+(Number(series.get('endLabel.distance'))||0)+12));
         });
         var right=gm&&gm.get('right');
-        if(gr&&typeof right==='number'&&endGutter>right&&endGutter<width*.45) {
-          patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{right:endGutter});applyHeader(patch);
+        var hasRightAxis=chart.getModel().queryComponents({mainType:'yAxis'}).some(function(a){return a.get('position')==='right'&&a.get('show')!==false;});
+        var endpointRight=Math.max(24,endGutter,hasRightAxis&&typeof right==='number'?right:0);
+        if(gr&&typeof right==='number'&&endGutter>0&&Math.abs(endpointRight-right)>.5&&endGutter<width*.45) {
+          patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{right:endpointRight});applyHeader(patch);
           gr=gm.coordinateSystem.getRect();
         }
         var controlTop=Infinity;
@@ -1331,7 +1393,7 @@ var viDefinition={
         next[key]=Object.assign({},old,value);
         ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
-      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
+      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCartesianAxes(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
     function observe() {

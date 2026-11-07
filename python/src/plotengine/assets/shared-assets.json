@@ -1,5 +1,5 @@
 {
-  "source_sha": "0ef0d904ed8af4e3827d43719ff722a76fd38eab",
+  "source_sha": "1eef39e8fafd714d0fa6bac5fc474df6e3e5123a",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -41,8 +41,8 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "4c76004c2508c6ad2ec0b83aa2315e98e15764484af61ad15feff2604b85a679",
-      "source_sha256": "4c76004c2508c6ad2ec0b83aa2315e98e15764484af61ad15feff2604b85a679",
+      "sha256": "b5ae50d561579a9d9bffb802ef8ba7e34a02632651b7b4ad9707d1d9d3fa88ba",
+      "source_sha256": "b5ae50d561579a9d9bffb802ef8ba7e34a02632651b7b4ad9707d1d9d3fa88ba",
       "source_normalization": "none"
     },
     "capabilities.json": {
