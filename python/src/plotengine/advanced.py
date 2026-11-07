@@ -388,7 +388,18 @@ def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=N
     else:
         extra={}
         if 'show_symbol' not in forwarded:extra['show_symbol']=False
-        if 'smooth' not in forwarded:extra['smooth']=True
+        if 'smooth' not in forwarded:
+            d=frame(dt)
+            parts=d.partition_by(group,maintain_order=True) if isinstance(group,str) and group in d.columns else [d]
+            def ordered(part):
+                if x not in part.columns or not part[x].dtype.is_numeric():return False
+                previous=None
+                for value in part[x]:
+                    if value is None:previous=None;continue
+                    if not math.isfinite(value) or previous is not None and value<=previous:return False
+                    previous=value
+                return True
+            extra['smooth']=all(ordered(part) for part in parts)
         if 'line_width' not in forwarded:extra['line_width']=2.5
         c=Lines(dt, x, y, title=title, **extra, **forwarded)
     return _mark_distribution(c, kind, native)

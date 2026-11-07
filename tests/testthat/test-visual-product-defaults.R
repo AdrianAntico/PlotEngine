@@ -68,9 +68,22 @@ test_that("generated radial/header fitting yields to explicit series geometry", 
 test_that("hierarchy labels use theme paper plates and respect native overrides", {
  d<-data.table::data.table(id=c("root","a","b"),parent=c(NA_character_,"root","root"),value=c(10,6,4))
  c<-Sunburst(d,roots="root")
+ expect_equal(c$display$height,520)
+ expect_equal(Sunburst(d,roots="root",height=420)$display$height,420)
  o<-PlotOption(c);expect_equal(o$series[[1]]$label$backgroundColor,o$backgroundColor)
  expect_equal(o$series[[1]]$label$textBorderWidth,0)
  own<-Update(c,LabelParams=LabelParams(color="#123456",backgroundColor="#ffffff"))
  expect_equal(PlotOption(own)$series[[1]]$label$color,"#123456")
  expect_equal(PlotOption(own)$series[[1]]$label$backgroundColor,"#ffffff")
+})
+
+test_that("density smoothing requires ordered supplied coordinates", {
+ for(xs in list(c(0,2,1,3),c(0,1,1,2))) {
+  d<-data.table::data.table(x=xs,y=c(0,.5,.25,0));c<-Distribution(d,x="x",y="y",kind="density")
+  expect_false(PlotOption(c)$series[[1]]$smooth)
+  expect_identical(c$prepared$data$x,d$x)
+ }
+ d<-data.table::data.table(x=rep(0:3,2),y=rep(c(0,.5,.25,0),2),g=rep(c("a","b"),each=4))
+ c<-Distribution(d,x="x",y="y",kind="density",group="g")
+ expect_true(all(vapply(PlotOption(c)$series,function(s)identical(s$smoothMonotone,"x"),logical(1))))
 })

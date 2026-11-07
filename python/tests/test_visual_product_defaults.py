@@ -93,6 +93,16 @@ def test_hierarchy_label_paper_plate_respects_native_override():
     d=pl.DataFrame({'id':['root','a','b'],'parent':[None,'root','root'],'value':[10.,6.,4.]})
     c=pe.Sunburst(d,roots=['root'])
     assert c._option['series'][0]['label']['backgroundColor']==c._option['backgroundColor']
+    assert c.height==520
+    assert pe.Sunburst(d,roots=['root'],height=420).height==420
     own=pe.Update(c,LabelParams=pe.LabelParams(color='#123456',backgroundColor='#ffffff'))
     assert own._option['series'][0]['label']['color']=='#123456'
     assert own._option['series'][0]['label']['backgroundColor']=='#ffffff'
+
+
+def test_density_default_does_not_smooth_unsorted_or_repeated_coordinates():
+    for xs in ([0.,2.,1.,3.],[0.,1.,1.,2.]):
+        d=pl.DataFrame({'x':xs,'density':[0.,.5,.25,0.]})
+        c=pe.Distribution(d,x='x',y='density',kind='density')
+        assert c._option['series'][0]['smooth'] is False
+        assert c._datasets['data'].equals(d)

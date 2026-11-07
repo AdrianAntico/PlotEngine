@@ -159,16 +159,26 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   vi_plot_option(out);out
 })
 # A supplied density uses native monotone path geometry; no observations are estimated.
+.vi_density_order <- function(x) {
+ is.numeric(x)&&length(x)>1L&&all(is.na(x)|is.finite(x))&&all(is.na(diff(x))|diff(x)>0)
+}
 .vi_density_presentation <- function(out, options) {
-  series <- if(is.list(options)) options$series else NULL
-  first <- if(!is.list(series)) NULL else if(is.null(names(series))) series[[1L]] else series
-  patch <- list()
-  if(is.null(first$areaStyle)) patch$areaStyle <- list(opacity=0.28)
-  if(is.null(first$showSymbol)) patch$showSymbol <- FALSE
-  if(is.null(first$smoothMonotone)) patch$smoothMonotone <- "x"
-  if(is.null(first$lineStyle$width)) patch$lineStyle <- list(width=2.5)
-  if(!length(patch)) return(out)
-  vi_customize(out, native=list(series=list(patch)))
+ if(inherits(out,"vi_tabs")){out$widgets<-lapply(out$widgets,function(w).vi_density_presentation(w,options));return(out)}
+ if(inherits(out,c("vi_board","vi_sections")))return(.vi_display_map(out,function(w).vi_density_presentation(w,options)))
+ if(!inherits(out,"vi_visualization"))return(out)
+ series<-if(is.list(options))options$series else NULL
+ authored<-.vi_config_components(series);ss<-.vi_config_components(vi_plot_option(out)$series)
+ patches<-lapply(seq_along(ss),function(i){
+  first<-if(length(authored)>=i)authored[[i]] else list();s<-ss[[i]]
+  patch<-Filter(Negate(is.null),list(type=s$type,id=s$id,name=s$name))
+  if(!identical(s$type,"line"))return(patch)
+  if(is.null(first$areaStyle))patch$areaStyle<-list(opacity=.30)
+  if(is.null(first$showSymbol))patch$showSymbol<-FALSE
+  if(is.null(first$smoothMonotone))patch$smoothMonotone<-"x"
+  if(is.null(first$lineStyle$width))patch$lineStyle<-list(width=2.5)
+  patch
+ })
+ vi_customize(out,native=list(series=patches))
 }
 # Quantile pairs are points. The size is presentation; the coordinates stay supplied.
 .vi_qq_presentation <- function(out, options) {

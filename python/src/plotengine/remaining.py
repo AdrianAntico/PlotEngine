@@ -525,6 +525,7 @@ def _depth(ids, parents) -> int:
 
 
 def _hierarchy_chart(kind, d, ids, parents, values, names, children, roots, label, title, settings):
+    if kind=='sunburst' and settings.get('height') is None:settings['height']=max(520,min(760,360+len(ids)*12))
     n=len(ids)
     depth=_depth(ids, parents)
     formatter='{b}' if kind=='sunburst' and n>60 else '{b}\n{c}'

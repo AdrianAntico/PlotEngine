@@ -10,8 +10,12 @@ Distribution <- function(dt=NULL,x=NULL,y=NULL,kind=c("density","histogram","qq"
  settings<-Filter(Negate(is.null),mget(.vi_public_settings,envir=environment(),inherits=FALSE))
  args<-c(list(dt=dt,XVar=x,YVar=y,title=title,group=group,display=display),settings)
  fn<-.pe_family_engines[[switch(kind,density="Lines",qq="Points",histogram="Bars")]]
- if(kind=="density")args$smooth<-TRUE
+ if(kind=="density") {
+  tab<-if(inherits(dt,"vi_prepared_data"))dt$data else dt
+  parts<-if(is.character(group)&&length(group)==1L&&group%in%names(tab))split(seq_len(nrow(tab)),tab[[group]]) else list(seq_len(nrow(tab)))
+  args$smooth<-all(vapply(parts,function(i).vi_density_order(tab[[x]][i]),logical(1)))
+ }
  out<-do.call(fn,args)
- if(kind=="density"&&inherits(out,"vi_visualization")&&length(vi_plot_option(out)$series)==1L)out<-.vi_density_presentation(out,native)
+ if(kind=="density")out<-.vi_density_presentation(out,native)
  out
 }

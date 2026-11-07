@@ -386,6 +386,7 @@ Sunburst <- function(nodes=NULL,roots=NULL,label=NULL,title=NULL,additive=TRUE,d
   if(is.null(roots)) stop("VI_HIERARCHY: supply explicit roots equal to the parentless ids",call.=FALSE)
   nodes<-vi_prepare_hierarchy(nodes,roots=roots,additive=additive)
  }
+ if(is.null(height))height<-max(520,min(760,360+nrow(nodes$data)*12))
  chart<-vi_sunburst(nodes,label=label,title=title)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }
