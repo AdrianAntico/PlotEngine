@@ -89,7 +89,7 @@ def test_advanced_layout_edits_native_options_and_nesting():
     )
     assert list(advanced.ids) == ["North", "East", "West"]
     assert advanced.inspect()["layout"]["breakpoints"]["700"] == ["North", "East", "West"]
-    assert advanced.charts[0].option["title"]["text"] == "Revenue â€” North"
+    assert advanced.charts[0].option["title"]["text"] == "Revenue \u2014 North"
     assert advanced.charts[0].option["toolbox"]["show"] is False
     assert advanced.charts[2].option["toolbox"]["show"] is False
     assert advanced.charts[1].data()["Revenue"].to_list() == [10, 20, 30, 40]
