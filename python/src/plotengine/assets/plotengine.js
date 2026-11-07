@@ -1543,6 +1543,17 @@ var viDefinition={
     }
 
     /* vi-series-start */
+    function registerMaps(controls) {
+      var resources = controls && controls.registerMaps;
+      if (!Array.isArray(resources)) return;
+      resources.forEach(function(resource) {
+        if (!resource || typeof resource.id !== "string" || !resource.geoJSON ||
+            resource.geoJSON.type !== "FeatureCollection") throw new Error("PE_MAP: invalid local resource");
+        // Content-addressed names prevent same-name chart resources colliding.
+        if (!echarts.getMap(resource.id)) echarts.registerMap(resource.id, resource.geoJSON);
+      });
+    }
+
     function registerPainters(controls) {
       var series = controls && controls.registerSeries;
       var registered = 0;
@@ -2387,6 +2398,7 @@ var viDefinition={
         el._viPlateFinished = false;
         var controls = (x && x.controls) || {};
         // Named painters are page-global. Register before merge, reset, and init.
+        registerMaps(controls);
         registeredSeries = registerPainters(controls);
         var mode = updateMode(controls);
         if(mode==='merge')finishMotion();
