@@ -405,6 +405,10 @@ chart = pe.Update(
         bottom=8,
         orient='horizontal',
     ),
+    DataZoomParams=[
+        pe.DataZoomParams(type='inside',filterMode='none'),
+        pe.DataZoomParams(type='slider',filterMode='none',bottom=38),
+    ],
     AxisParams=[
         pe.AxisParams(
             axis='y',
@@ -443,6 +447,10 @@ chart <- PlotEngine::Lines(
 chart <- PlotEngine::Update(
   chart,
   LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
+  DataZoomParams = list(
+    PlotEngine::DataZoomParams(type = "inside", filterMode = "none"),
+    PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)
+  ),
   AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
 )
 ```
@@ -4254,7 +4262,7 @@ chart <- PlotEngine::Distribution(
 <details>
 <summary><a id="example-distribution-group"></a>Overlaid curves</summary>
 
-Both languages overlay the supplied series. Nothing is smoothed or estimated.
+Both languages overlay the supplied series. Native monotone curves draw between the supplied points. No density values are estimated or observations added.
 
 <details>
 <summary>Python / Polars</summary>
@@ -5880,6 +5888,7 @@ chart = pe.Radar(
     ),
     RadarParams=pe.RadarParams(
         radius='68%',
+        center=['50%','45%'],
     ),
 )
 ```
@@ -5910,7 +5919,7 @@ chart <- PlotEngine::Radar(
   bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
   label = "profile",
   TitleParams = PlotEngine::TitleParams(text = "Profiles"),
-  RadarParams = PlotEngine::RadarParams(radius = "68%")
+  RadarParams = PlotEngine::RadarParams(radius = "68%", center = c("50%", "45%"))
 )
 ```
 
@@ -8131,6 +8140,8 @@ chart <- PlotEngine::Calendar(
 <details>
 <summary><a id="example-calendar-advanced"></a>A native cell size</summary>
 
+ECharts resolves fixed opposite edges before cellSize. Clear the generated right/bottom and width/height constraints to author actual 18-pixel cells; the supplied dates and values stay unchanged.
+
 <details>
 <summary>Python / Polars</summary>
 
@@ -8152,6 +8163,10 @@ chart = pe.Calendar(
     ),
     CalendarParams=pe.CalendarParams(
         cellSize=[18, 18],
+        right=None,
+        bottom=None,
+        width=None,
+        height=None,
     ),
 )
 ```
@@ -8178,7 +8193,13 @@ chart <- PlotEngine::Calendar(
   date = "day",
   value = "n",
   TitleParams = PlotEngine::TitleParams(text = "January"),
-  CalendarParams = PlotEngine::CalendarParams(cellSize = c(18, 18))
+  CalendarParams = PlotEngine::CalendarParams(
+    cellSize = c(18, 18),
+    right = NULL,
+    bottom = NULL,
+    width = NULL,
+    height = NULL
+  )
 )
 ```
 
@@ -14344,8 +14365,9 @@ All nested configuration constructors are documented in the [Params vocabulary a
 - Default outside point labels wrap and stay inside the chart canvas; the native tooltip exposes the full supplied label text. Native overlap hiding remains active for dense labels. Explicit rich, rotated, inside, custom-position or custom-layout labels remain caller-owned.
 - Planar Vectors defaults to equal physical x/y units on linear axes in R and Python. Use `aspect="auto"` for independent scaling. Resizing and domain updates fit the existing native plot rectangle without changing supplied endpoints or domains; explicit native styling remains authoritative.
 - Native responsive camera-distance rules may reapply zoom at a breakpoint. Camera pose is not archived; 3D supplied-key linking is not currently implemented. Multi-grid native layouts remain caller-owned.
+- Save/Open preserves authored native zoom windows. Snapshot records the last observed state; transient pointer pan, atomic camera/zoom changes and active-tab/focus state are not promised archive inputs.
 - Native array clearing and field retirement must follow the typed public contract. A native finish is not proof of every compositor frame; queued updates may coalesce paints.
-- The original 200 full-replacement R/Shiny workload reached genuine final native completion in 4.637s (4.0567s server loop, Rprof enabled), versus the preserved 9.1073s baseline. All 200 revisions applied in order with exact supplied values and one retained chart instance. This source-specific Windows sample is not a general frame-rate guarantee; paints may coalesce.
+- The original 200 full-replacement R/Shiny workload retained all 200 ordered revisions, exact supplied values and one chart instance. Three final-source Windows samples reached genuine final native completion in 6.5979, 5.9408 and 6.0902s; an unmodified repeat measured 4.7103, 4.7011 and 4.6976s. The repeat met the five-second target, but the earlier samples did not. Rprof was enabled; host/run variation is not a demonstrated product optimization. Native paints may coalesce, so this is not 200 separately painted frames or a general frame-rate guarantee.
 - Default single plain 3D titles wrap beside Reset and reserve scene space at narrow widths. Physical camera drag/Reset is verified across Points3D, Path3D and Surface3D. Explicit multi-title, rich and custom layouts remain caller-owned; extremely short or dense scenes are not generally qualified.
 - Documentation execution does not replace independent product qualification. Runtime and scientific contracts are unchanged by this migration. [Current focused closure evidence and bounds](validation/final-closure/README.md).
 
