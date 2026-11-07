@@ -114,7 +114,7 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
     at <- which(s$y_axis == i); us <- units[at]
     known <- Filter(Negate(is.null),us)
     unit <- if(length(known)==length(at)&&length(known)&&length(unique(unlist(known)))==1L)known[[1L]] else NULL
-    label <- paste0(paste(unique(s$y[at]), collapse=" / "), if (is.null(unit)) "" else paste0(" (",unit,")"))
+    label <- if(!length(at))NULL else paste0(paste(unique(s$y[at]), collapse=" / "), if (is.null(unit)) "" else paste0(" (",unit,")"))
     vi_axis_spec("value", name=label, position=if (i == 0L) "left" else "right",
       options=c(if(!length(at))list(show=FALSE) else list(),if (i > 1L) list(offset=60*(i-1L)) else list()))
   })

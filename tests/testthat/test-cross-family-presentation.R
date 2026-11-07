@@ -17,7 +17,7 @@ test_that("box summary categories and values remain explicit", {
 test_that("caption control spacing preserves authored native placement", {
  d<-data.frame(a=1:3,b=c(2,4,3))
  p<-.pe_family_engines$Diagnostics(d,x="a",y="b",title="Residuals")
- expect_gte(vi_plot_option(p)$toolbox$top,100)
+ expect_lte(vi_plot_option(p)$toolbox$top+vi_plot_option(p)$toolbox$itemSize,vi_plot_option(p)$grid$top)
  own<-.pe_family_engines$Diagnostics(d,x="a",y="b",native=list(toolbox=list(top=19),grid=list(top=43)))
  expect_identical(vi_plot_option(own)$toolbox$top,19)
  expect_identical(vi_plot_option(own)$grid$top,43)

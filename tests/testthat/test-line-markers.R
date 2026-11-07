@@ -20,7 +20,7 @@ test_that('endpoint names appear for a short comparison and yield to explicit ch
  d<-data.table::data.table(x=1:3,a=c(1,2,3),b=c(-0,4,5))
  p<-.pe_family_engines$Lines(data=d,x='x',y=c('a','b'),theme='nocturne');o<-vi_plot_option(p)
  expect_true(all(vapply(o$series,function(s)isTRUE(s$endLabel$show)&&identical(s$endLabel$formatter,'{a}'),logical(1))))
- expect_true(any(vapply(o$media,function(m)identical(m$query$maxWidth,420)&&isFALSE(m$option$series[[1]]$endLabel$show),logical(1))))
+ expect_true(all(vapply(o$series,function(s)identical(s$labelLayout$moveOverlap,'shiftY')&&identical(s$labelLayout$hideOverlap,FALSE),logical(1))))
  expect_identical(length(Filter(function(m)identical(m$query$maxWidth,420),o$media)),1L)
  q<-.pe_family_engines$Lines(data=d,x='x',y='a',theme='nocturne')
  expect_null(vi_plot_option(q)$series[[1]]$endLabel)

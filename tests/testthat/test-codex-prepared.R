@@ -36,7 +36,7 @@ testthat::test_that("prepared constructors do not silently discard semantics", {
  one <- vi_plot(p,"x","a")
  testthat::expect_match(vi_plot_option(one)$title$subtext,"currentness: unknown",fixed=TRUE)
  one$prepared$data$a[1] <- Inf
- testthat::expect_error(vi_widget(one),"cannot be JSON numbers")
+ testthat::expect_error(vi_widget(one),"NONFINITE_VALUE")
 })
 
 testthat::test_that("mapped x semantics and mutable specifications are revalidated", {

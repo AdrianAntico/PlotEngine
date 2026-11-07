@@ -29,7 +29,7 @@ test_that("full live payload remains authoritative without duplicate admission",
  expect_error(vi_update(p,chart=bad),"VI_CALLBACK")
  expect_identical(sent,0L);expect_equal(p$sequence,0)
  bad<-good;bad$prepared$data$y<-Inf
- expect_error(vi_update(p,chart=bad),"cannot be JSON")
+ expect_error(vi_update(p,chart=bad),"NONFINITE_VALUE")
  expect_identical(sent,0L)
 })
 

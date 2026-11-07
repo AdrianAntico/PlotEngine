@@ -38,6 +38,8 @@ test_that("the shared renderer mounts without requiring htmlwidgets", {
 test_that("the python gallery page is generated from Polars and Pandas", {
   python <- Sys.which("python")
   skip_if(python == "", "python not on PATH")
+  modules<-system2(python,c("-c",shQuote("import polars,pandas")),stdout=FALSE,stderr=FALSE)
+  skip_if(modules!=0L,"optional Python gallery dependencies polars/pandas are not installed")
   script <- system.file("examples/cross-language/render_gallery.py", package = "PlotEngine")
   expect_true(nzchar(script))
   source_text <- paste(readLines(script, warn = FALSE), collapse = "\n")

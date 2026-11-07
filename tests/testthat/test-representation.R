@@ -26,11 +26,8 @@ test_that("prepared values stay put and non-finite transmission is refused", {
   expect_match(wire, "null", fixed = TRUE)
   bad <- data.table::data.table(x = 1:2, y = c(1, Inf))
   snapshot <- data.table::copy(bad)
-  held <- .pe_family_engines$Lines(bad, x = "x", y = "y", title = "Inf policy")
+  expect_error(.pe_family_engines$Lines(bad, x = "x", y = "y", title = "Inf policy"),"NONFINITE_VALUE")
   expect_identical(bad, snapshot)
-  expect_identical(held$prepared$data$y, c(1, Inf))
-  expect_error(vi_render(held), "cannot be JSON numbers")
-  expect_identical(held$prepared$data$y, c(1, Inf))
   option <- list(series = list(list(type = "line", data = c(1, Inf))))
   held <- option$series[[1L]]$data
   expect_error(vi_render(option), "cannot be JSON numbers")

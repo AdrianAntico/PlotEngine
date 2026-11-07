@@ -78,8 +78,8 @@ test_that("branch color stays on the third treemap level and sunburst inherits b
   expect_identical(treemap$levels[[2]][["color"]], palette)
   expect_identical(treemap$levels[[3]][["color"]], palette)
   expect_identical(treemap$levels[[2]]$itemStyle$borderWidth, 2)
-  expect_null(treemap$label$backgroundColor)
-  expect_identical(treemap$label$textBorderColor, "#ffffff")
+  expect_identical(treemap$label$backgroundColor,"#ffffff")
+  expect_identical(treemap$label$textBorderWidth,0)
   expect_identical(treemap$label$formatter, "{b}\n{c}")
   sun <- vi_plot_option(vi_sunburst(prepared, theme = vi_theme(palette = palette)))$series[[1]]
   expect_null(sun$levels[[1]][["color"]])

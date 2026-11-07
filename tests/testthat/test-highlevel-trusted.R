@@ -49,8 +49,8 @@ test_that("column transport preserves array boundaries, native types and legacy 
 
 test_that("transport refuses unsupported numbers while the chart API avoids scientific validation", {
   d<-data.table::data.table(x=1:2,a=c(2,Inf))
-  z<-vi_line(d,"x","a")
-  expect_error(vi_widget(z),"cannot be JSON numbers")
+  expect_error(vi_line(d,"x","a"),"NONFINITE_VALUE")
+  expect_identical(d$a,c(2,Inf))
   d$a<-c(2,4)
   testthat::local_mocked_bindings(vi_validate_data=function(...)stop("analytical validation should not be called"),.package="PlotEngine")
   z<-vi_create(d,"x","a")

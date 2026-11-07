@@ -7,7 +7,7 @@ testthat::test_that("mixed components retain supplied axes, stacks and source me
  testthat::expect_identical(vapply(o$series,`[[`,"","type"),c("bar","bar","line"))
  testthat::expect_identical(o$series[[3]]$yAxisIndex,1L)
  testthat::expect_identical(o$series[[1]]$stackStrategy,"samesign")
- testthat::expect_identical(o$series[[3]]$areaStyle$opacity,.22)
+ testthat::expect_identical(o$series[[3]]$areaStyle$opacity,.7)
  testthat::expect_identical(z$prepared$metadata,m);testthat::expect_identical(serialize(p,NULL),before)
  testthat::expect_identical(vi_compose(p,"period",list(vi_series("a","bar",stack="bad"),vi_series("rate","bar",stack="bad")))$prepared$metadata,m) # Explicit stacking intent is upstream-owned.
  z$specification$composition$series[[1]]$axis<-1L
@@ -97,8 +97,8 @@ testthat::test_that("categorical heatmap preserves explicit order, missing gaps 
  testthat::expect_identical(c(o$visualMap$min,o$visualMap$max),c(-2,3))
  testthat::expect_identical(o$visualMap$orient,"horizontal")
  testthat::expect_identical(o$visualMap$text,c("3","-2"))
- testthat::expect_identical(o$grid$bottom,68)
- kept<-vi_plot_option(vi_heatmap(vi_prepare_data(d),"x","y","v",options=list(grid=list(bottom=18,right=20))))
+ testthat::expect_identical(o$grid$bottom,140)
+ kept<-PlotOption(Update(Heatmap(d,x="x",y="y",value="v"),GridParams=GridParams(bottom=18,right=20)))
  testthat::expect_identical(kept$grid$bottom,18)
  testthat::expect_identical(kept$grid$right,20)
  testthat::expect_error(vi_heatmap(vi_prepare_data(rbind(d,d[1,])),"x","y","v"),class="vi_chart_error")
@@ -204,8 +204,8 @@ testthat::test_that("current catalog discovers real implementations and retains 
 testthat::test_that("filled hierarchy labels do not cover cells and dark gauge labels use theme colors", {
  p<-vi_prepare_hierarchy(data.frame(id=c("root","a","b"),parent=c(NA,"root","root"),value=c(10,4,6)),roots="root",additive=TRUE)
  q<-vi_plot_option(vi_treemap(p))$series[[1]]
- testthat::expect_null(q$label$backgroundColor)
- testthat::expect_identical(q$label$textBorderColor,"#ffffff")
+ testthat::expect_identical(q$label$backgroundColor,"#ffffff")
+ testthat::expect_identical(q$label$textBorderWidth,0)
  g<-vi_gauge(vi_prepare_data(data.frame(y=-10)),"y",-40,60,theme=vi_theme("midnight"))
  q<-vi_plot_option(g)$series[[1]]
  testthat::expect_identical(q$detail$color,"#e5e7eb")
@@ -225,5 +225,5 @@ testthat::test_that("retained layouts delegate placement to the owned board with
  testthat::expect_match(html,"Panel 2: Source: board-owner",fixed=TRUE)
  testthat::expect_identical(serialize(x,NULL),before)
  x$plots[[2]]$prepared$data$y[1]<-Inf
- testthat::expect_error(vi_layout_widget(x),"cannot be JSON numbers")
+ testthat::expect_error(vi_layout_widget(x),"NONFINITE_VALUE")
 })

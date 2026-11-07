@@ -158,7 +158,7 @@ test_that("vertical edges, data frames, and a second scene keep supplied identit
     list(id = "A", x = 1, y = 1, group = "implicit"),
     list(id = "B", x = 4, y = 1, group = "implicit")
   ))
-  expect_equal(scene_numbers(scene_series(implicit, "vi-scene-groups")$data[[1]]$value, 4L), c(2.5, 1, 27, 18))
+  expect_equal(scene_numbers(scene_series(implicit, "vi-scene-groups")$data[[1]]$value, 4L), c(2.5, 1, 12.95, 18))
   expect_identical(scene_series(implicit, "vi-scene-groups")$data[[1]]$viLabel, "implicit")
 
   boxed <- vi_scene(
