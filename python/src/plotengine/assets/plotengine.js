@@ -343,6 +343,7 @@ var viDefinition={
       fitCaption();
       fitCartesianAxes();
       fitCategoryViewport(null,categoryRanges);
+      fitCaption();
       fitVectorAspect();
       layoutSpatialInstrument();
       ensureSpatialReset();
@@ -1099,37 +1100,6 @@ var viDefinition={
         var margin=Math.ceil(edge[side]+total-maxTick);
         if(Math.abs(Number(gm.get(side))-margin)>.5){patch.grid[side]=margin;changed=true;}
       });
-      // Allocate the footer from the actual x-axis glyphs and native controls.
-      // This changes only an unowned Cartesian grid; the source data, controls,
-      // domains, axis names and caller-owned layout remain authoritative.
-      var floor=chart.getHeight()-12, hasFooter=false;
-      ['legend','visualMap','dataZoom'].forEach(function(kind) {
-        chart.getModel().queryComponents({mainType:kind}).forEach(function(component) {
-          if(component.get('show')===false || component.get('orient')==='vertical' ||
-             (kind==='dataZoom' && component.get('type')!=='slider'))return;
-          var view=chart.getViewOfComponentModel(component);if(!view)return;
-          var r=view.group.getBoundingRect().clone(),t=view.group.getComputedTransform();if(t)r.applyTransform(t);
-          if(r.width>1&&r.height>1&&r.y>chart.getHeight()/2){floor=Math.min(floor,r.y);hasFooter=true;}
-        });
-      });
-      if(hasFooter) {
-        var lower=0, ownsX=false;
-        chart.getModel().queryComponents({mainType:'xAxis'}).forEach(function(axis) {
-          if(axis.get('viLayoutOwned'))ownsX=true;
-          if(axis.get('show')===false||axis.get('position')==='top')return;
-          var view=chart.getViewOfComponentModel(axis);if(!view)return;
-          view.group.traverse(function(n) {
-            if(n.type!=='text'||n.ignore||n.invisible||!n.style.text)return;
-            var r=n.getBoundingRect().clone(),t=n.getComputedTransform();if(t)r.applyTransform(t);
-            lower=Math.max(lower,r.y+r.height);
-          });
-        });
-        var current=Number(gm.get('bottom')), original=Number(grid.bottom)||0;
-        var reserve=Math.max(original,Math.ceil(current+lower-floor+12));
-        if(!ownsX&&lower&&Number.isFinite(current)&&reserve<chart.getHeight()-gr.y-80&&Math.abs(current-reserve)>.5) {
-          patch.grid.bottom=reserve;changed=true;
-        }
-      }
       if(!changed)return;
       // Refuse to consume scientific plot geometry just to fill a tiny host.
       var left=patch.grid.left==null?Number(gm.get('left'))||0:patch.grid.left,right=patch.grid.right==null?Number(gm.get('right'))||0:patch.grid.right;
@@ -1170,6 +1140,7 @@ var viDefinition={
         var xa=model.getComponent('xAxis'),xf=xa&&(Number(xa.get('axisLabel.fontSize'))||12);
         var needsX=xa&&(xa.get('data')||[]).length>Math.max(2,Math.floor(area.width/Math.max(36,xf*2.8)));
         var reserve=needsX?Math.max(Number(rootGrid.bottom)||0,xBottom+64):(Number(rootGrid.bottom)||140);
+        reserve=Math.max(reserve,Number(el._viHeaderPatch&&el._viHeaderPatch.grid&&el._viHeaderPatch.grid.bottom)||0);
         if(Number(gm.get('bottom'))!==reserve) {
           if(typeof beforeLayout==='function')beforeLayout();
           chart.setOption({grid:{bottom:reserve}});
@@ -1376,7 +1347,7 @@ var viDefinition={
       // Explicit grid geometry has already opted out above; category matrices
       // and equal-unit scientific views keep their existing family fitting.
       function fitFooter() {
-      if(cartesian && !grid.viCategoryAuto && !sourceOption.viEqualUnit && !families.some(function(s){return s.type==='heatmap';})) {
+      if(cartesian && !sourceOption.viEqualUnit) {
         var gm=chart.getModel().getComponent('grid'),gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
         var endGutter=0;
         chart.getModel().getSeries().forEach(function(series){
@@ -1392,10 +1363,13 @@ var viDefinition={
           gr=gm.coordinateSystem.getRect();
         }
         var controlTop=Infinity;
-        if(gr)chart.getModel().queryComponents({mainType:'dataZoom'}).forEach(function(z){
-          if(z.get('type')!=='slider'||z.get('show')===false||z.get('orient')==='vertical')return;
-          var view=chart.getViewOfComponentModel(z),r=view&&rect(view.group);
-          if(r&&r.y>gr.y+gr.height/2)controlTop=Math.min(controlTop,r.y);
+        if(gr)['legend','visualMap','dataZoom'].forEach(function(kind) {
+          chart.getModel().queryComponents({mainType:kind}).forEach(function(z) {
+            if(z.get('show')===false||z.get('orient')==='vertical'||
+               (kind==='dataZoom'&&z.get('type')!=='slider'))return;
+            var view=chart.getViewOfComponentModel(z),r=view&&rect(view.group);
+            if(r&&r.width>1&&r.height>1&&r.y>gr.y+gr.height/2)controlTop=Math.min(controlTop,r.y);
+          });
         });
         if(Number.isFinite(controlTop)) {
           var inkBottom=0;
@@ -1452,7 +1426,7 @@ var viDefinition={
         next[key]=Object.assign({},old,value);
         ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
-      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCartesianAxes(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
+      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCartesianAxes(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitCaption(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
     function observe() {
