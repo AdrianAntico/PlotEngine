@@ -6,14 +6,16 @@ test_that('Heatmap continuous color cells use untextured native contrast default
   o<-vi_plot_option(p)
   expect_true(o$aria$enabled)
   expect_false(o$aria$decal$show)
-  expect_null(o$series[[1]]$label$color)
+  expect_equal(o$series[[1]]$label$color,o$textStyle$color)
+  expect_equal(o$series[[1]]$label$backgroundColor,o$backgroundColor)
   expect_equal(o$series[[1]]$label$textBorderWidth,0)
   expect_equal(o$yAxis$nameGap,64)
   expect_identical(lapply(p$prepared$data,serialize,NULL),lapply(d,serialize,NULL))
   path<-tempfile(fileext='.rds');vi_save(p,path);q<-vi_open(path)
   expect_equal(vi_plot_option(q),o)
   z<-vi_customize(q,theme='aurora');oz<-vi_plot_option(z)
-  expect_false(oz$aria$decal$show);expect_null(oz$series[[1]]$label$color)
+  expect_false(oz$aria$decal$show);expect_equal(oz$series[[1]]$label$color,oz$textStyle$color)
+  expect_equal(oz$series[[1]]$label$backgroundColor,oz$backgroundColor)
  }
 })
 test_that('native Heatmap theme styling keeps per-cell ink and authored overrides', {

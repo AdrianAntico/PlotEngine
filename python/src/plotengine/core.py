@@ -502,7 +502,7 @@ class Chart:
                     out['legend']['top']='auto'
         authored=merge(self._recipe.get('native',{}) if self._recipe else {},native or {})
         if 'xAxis' in out and 'yAxis' in out and out.get('toolbox',{}).get('show') is not False:
-            if 'dataZoom' not in authored:
+            if 'dataZoom' not in authored and (not self._recipe or self._recipe.get('family')!='Heatmap'):
                 for z in out.get('dataZoom') or []:
                     if z.get('type')=='slider' and 'yAxisIndex' in z:z.update(top=126,bottom=96)
             if 'media' not in authored:

@@ -182,6 +182,7 @@ test_that("ordinary charts match the schema resolver and clear a heatmap label s
   expect_s3_class(.pe_family_engines$Bars(dt, x = "g", y = "y", title = "Bar"), "vi_visualization")
   heat <- data.table::data.table(x = rep(letters[1:4], each = 4), y = rep(letters[1:4], 4), z = 1:16)
   option <- vi_plot_option(.pe_family_engines$Heatmap(heat, XVar = "x", YVar = "y", ZVar = "z", title = "Heat"))
-  expect_null(option$series[[1L]]$label$color)
+  expect_equal(option$series[[1L]]$label$color,option$textStyle$color)
+  expect_equal(option$series[[1L]]$label$backgroundColor,option$backgroundColor)
   expect_false(inherits(option$series[[1L]]$label$color, "vi_null"))
 })

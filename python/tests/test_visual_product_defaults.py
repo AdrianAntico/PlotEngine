@@ -121,3 +121,15 @@ def test_heatmap_readings_use_theme_paper_and_explicit_labels_win(tmp_path):
         path=tmp_path/(theme+'.json');pe.Save(own,path)
         assert pe.PlotOption(pe.Open(path))==pe.PlotOption(own)
         assert own.data().equals(d)
+
+
+def test_authored_category_windows_replay_without_generic_slider_reposition(tmp_path):
+    d=pl.DataFrame({'x':['A','B','A','B'],'y':['r1','r1','r2','r2'],'v':[-0.,1.0000000000000002,3.,4.]})
+    c=pe.Heatmap(d,x='x',y='y',value='v')
+    units=[pe.DataZoomParams(id='vi-category-'+a+'-'+kind,startValue=1,endValue=1)for a in ('x','y')for kind in ('inside','slider')]
+    q=pe.Update(c,DataZoomParams=units)
+    path=tmp_path/'window.json';pe.Save(q,path);r=pe.Open(path)
+    assert pe.PlotOption(r)==pe.PlotOption(q) and r.data().equals(d)
+    assert pe.PlotOption(q)['grid']['viCategoryAuto'] is False
+    own=pe.Update(c,DataZoomParams=[pe.DataZoomParams(id='vi-category-y-slider',type='slider',startValue=1,endValue=1,top=160,bottom=80,show=True)])
+    assert next(z for z in pe.PlotOption(own)['dataZoom'] if z['id']=='vi-category-y-slider')['top']==160

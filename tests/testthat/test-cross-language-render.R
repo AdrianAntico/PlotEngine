@@ -71,6 +71,8 @@ test_that("current Python gallery programs execute through the installed public 
  skip_if(!nzchar(python),"Python interpreter unavailable")
  root<-normalizePath(testthat::test_path("../.."),winslash="/",mustWork=TRUE)
  program<-file.path(root,"inst/examples/plotengine/gallery/composition.py")
+ if(!file.exists(program))program<-system.file("examples/plotengine/gallery/composition.py",package="PlotEngine")
+ expect_true(nzchar(program)&&file.exists(program))
  driver<-tempfile(fileext=".py");out<-tempfile(fileext=".html");log<-tempfile()
  writeLines(c("import runpy,sys,plotengine as pe", "ns=runpy.run_path(sys.argv[1])", "pe.Export(ns['chart'],sys.argv[2])"),driver,useBytes=TRUE)
  status<-system2(python,c("-X","utf8",shQuote(driver),shQuote(program),shQuote(out)),stdout=log,stderr=log)

@@ -101,3 +101,13 @@ test_that("heatmap readings retain contrast and explicit label intent", {
   f<-tempfile(fileext=".rds");Save(own,f);expect_equal(PlotOption(Open(f)),PlotOption(own))
  }
 })
+
+
+test_that("authored category navigation survives save and reopen", {
+ d<-data.table::data.table(x=c("A","B","A","B"),y=c("r1","r1","r2","r2"),v=c(-0,1.0000000000000002,3,4))
+ c<-Heatmap(d,x="x",y="y",value="v")
+ units<-unlist(lapply(c("x","y"),function(a)lapply(c("inside","slider"),function(k)DataZoomParams(id=paste0("vi-category-",a,"-",k),startValue=1,endValue=1))),recursive=FALSE)
+ q<-Update(c,DataZoomParams=units);f<-tempfile(fileext=".rds");Save(q,f)
+ expect_equal(PlotOption(Open(f)),PlotOption(q))
+ expect_identical(Open(f)$prepared$data$v,d$v)
+})

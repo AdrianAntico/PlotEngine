@@ -7,6 +7,7 @@ async page=>{const jobs=CASES;const rows=[];for(const job of jobs){
  const height=Math.max(320,Math.min(3200,initial.height));await page.setViewportSize({width:1280,height});
  await page.waitForFunction(()=>[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).every(e=>Math.abs(echarts.getInstanceByDom(e).getWidth()-e.getBoundingClientRect().width)<2&&PlotEngine.state(e.id)?.stage==='render_finished'));
  const proof=await page.evaluate(()=>{if(JSON.stringify(__captureBits())!==__captureInitial)throw Error('capture resize changed data or engines');if(document.documentElement.scrollWidth>innerWidth+1)throw Error('capture has horizontal overflow');return {viewport:[innerWidth,innerHeight],scroll:document.documentElement.scrollWidth,stage:[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).map(e=>PlotEngine.state(e.id).stage)};});
+ await page.waitForFunction(()=>[...document.querySelectorAll('[_echarts_instance_]')].filter(e=>e.getBoundingClientRect().width>2).every(e=>{const c=echarts.getInstanceByDom(e);return PlotEngine.state(e.id)?.stage==='render_finished'&&c.getZr().animation.isFinished();}));
  const themeGlyphs=job.theme_builtin?await page.evaluate(NATIVE_THEME_PROBE):null;
  if(themeGlyphs&&themeGlyphs.some(c=>c.text.some(t=>!t.pass)))throw Error('rendered theme glyph contrast '+JSON.stringify({id:job.id,language:job.language,failed:themeGlyphs.flatMap(c=>c.text.filter(t=>!t.pass))}));
  proof.themeGlyphs=themeGlyphs;
