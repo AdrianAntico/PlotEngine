@@ -626,7 +626,8 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   ends<-.vi_endpoint_text(dom[1],dom[2])
   axis_wrap<-function(labels) if(!.vi_needs_category_wrap(labels)) list() else list(axisLabel=list(formatter=.vi_category_wrap_formatter(),overflow="break",lineHeight=14))
   extra<-list(aria=list(decal=list(show=FALSE)),xAxis=list(vi_axis_spec("category",m$x,data=unname(xs),options=.vi_object_merge(list(nameLocation="middle",nameGap=34),axis_wrap(xs)))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys),options=.vi_object_merge(list(nameLocation="middle",nameRotate=90,nameGap=56),axis_wrap(ys)))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
-  extra$grid<-list(viCategoryAuto=TRUE)
+  extra$grid<-list(viCategoryAuto=TRUE,top=85,bottom=140,left=70,right=35,containLabel=TRUE)
+  extra$tooltip<-list(trigger="item",confine=TRUE)
   extra$dataZoom<-c(.vi_nav_pair("x",id="vi-category-x"),.vi_nav_pair("y",id="vi-category-y"))
   extra$dataZoom<-lapply(extra$dataZoom,function(z) {
    n<-if(!is.null(z$xAxisIndex))length(xs) else length(ys)

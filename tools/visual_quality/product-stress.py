@@ -1,6 +1,6 @@
 # Prepared-observation visual quality fixtures; no scientific estimation.
 from pathlib import Path
-import sys,json,hashlib
+import sys,json,hashlib,struct
 import polars as pl
 import plotengine as pe
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
@@ -13,5 +13,5 @@ for rows,cols in [(4,7),(150,7),(150,200)]:
     pe.Save(c,out/(name+'.json'));opened=pe.Open(out/(name+'.json'))
     assert opened._datasets['data'].equals(d)
     pe.Export(opened,out/name,overwrite=True)
-    records.append({'id':name,'rows':rows,'columns':cols,'height':c.height,'source_rows':d.height,'values_sha256':hashlib.sha256(d['value'].to_numpy().tobytes()).hexdigest()})
+    records.append({'id':name,'rows':rows,'columns':cols,'height':c.height,'source_rows':d.height,'values_sha256':hashlib.sha256(b''.join(struct.pack('<d',v) for v in d['value'])).hexdigest()})
 (out/'SOURCE.json').write_text(json.dumps(records,indent=2))
