@@ -416,13 +416,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     named=[s for s in series if s['type']=='line' and 'areaStyle' not in s]
     if 2<=len(named)<=6 and settings.get('labels') is not False and not horizontal:
         for s in named:
-            if 'endLabel' not in s:s['endLabel']=dict(show=True,formatter='{a}',distance=8)
+            if 'endLabel' not in s:
+                s['endLabel']=dict(show=True,formatter='{a}',distance=8)
+                s.setdefault('labelLayout',dict(moveOverlap='shiftY',hideOverlap=False))
         grid=option.get('grid')
         if isinstance(grid,dict) and 'right' not in ((native or {}).get('grid') or {}):
             current=grid.get('right')
             grid['right']=max(current,120) if isinstance(current,(int,float)) and not isinstance(current,bool) else 120
-        if 'media' not in (native or {}):
-            option['media']=list(option.get('media') or [])+[dict(query=dict(maxWidth=420),option=dict(grid=dict(right=28),series=[dict(endLabel=dict(show=False)) for _ in series]))]
+        # Keep supplied series names readable on phones as well; native label
+        # layout shifts crowded endpoints and the reserved gutter contains them.
     option.update(dataset=sources,series=series)
     has_color=_install_point_channels(option,d,color_by=color_by,size_by=size_by,color_limits=color_limits,size_limits=size_limits,size_range=size_range,color_scale=color_scale,colors=(selected or {}).get('colors') or ['#2458a6'],paper=paper,native=native) if color_by or size_by else False
     # One ungrouped line owns a Y-value visual channel; no data is resampled.

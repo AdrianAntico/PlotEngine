@@ -42,7 +42,8 @@ def scalar(value: Any, *, text: bool = False) -> Any:
             raise VIError("VI_INTEGER: value exceeds JavaScript safe integers; use an explicit string identity/category")
         return str(value) if text else value
     if isinstance(value, float):
-        # NaN and infinity remain in the prepared series. JSON refuses them.
+        # Nonfinite observations are not interchangeable with intentional gaps.
+        if not math.isfinite(value):raise VIError("VI_NONFINITE: NaN/Inf cannot be rendered; supply None for an intentional missing observation or prepare a finite value upstream")
         return value
     if isinstance(value, Decimal):
         if text:

@@ -37,9 +37,9 @@ out<-lapply(components,function(p) {
     components<-.vi_create_components(components)
     y<-vapply(components,`[[`,"","y")
   }
-  if(!is.character(y)||!is.null(dim(y))||!length(y)||anyNA(y)||any(!nzchar(y))||anyDuplicated(y))
-    .vi_parameter_error("y","requires distinct output column names",
-      "Use y='revenue' or y=c('revenue','conversion'); aggregation uses statistic output names")
+  if(!is.character(y)||!is.null(dim(y))||!length(y)||anyNA(y)||any(!nzchar(y))||(anyDuplicated(y)&&is.null(components)))
+    .vi_parameter_error("y",paste0("requires nonempty distinct output column names; repeated: ",paste(unique(y[duplicated(y)]),collapse=", ")),
+      "Select existing supplied columns; use typed layers for independent series sharing a column")
   if(!is.character(type)||!is.null(dim(type))||!length(type)||anyNA(type)||
       any(!type%in%c("bar","line","area","scatter"))||!length(type)%in%c(1L,length(y)))
     .vi_parameter_error("type","requires one chart type or one per y column",
@@ -49,7 +49,7 @@ out<-lapply(components,function(p) {
   if(!is.null(group)&&(length(y)!=1L||length(intervals)||(!is.null(y_axis)&&length(y_axis)!=1L)))
     .vi_parameter_error("group","requires one measure with one common native axis and no interval components",
       "Use vi_grouped() for explicit grouped stacks, or prepare wide components for mixed axes/intervals")
-  prepared<-.vi_chart_input(data,x,y,group,metadata,data_settings)
+  prepared<-.vi_chart_input(data,x,unique(y),group,metadata,data_settings)
   if(is.null(x_type)) {
     v<-prepared$data[[x]]
     x_type<-if(inherits(v,c("Date","POSIXct")))"time" else if(is.character(v)||is.factor(v))"category" else "value"

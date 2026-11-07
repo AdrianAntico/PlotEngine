@@ -158,13 +158,14 @@ vi_distribution <- function(data,kind=c("histogram","density","qq"),group=NULL,t
   }
   vi_plot_option(out);out
 })
-# A supplied density is a filled curve. Symbols stay quiet. Nothing is smoothed.
+# A supplied density uses native monotone path geometry; no observations are estimated.
 .vi_density_presentation <- function(out, options) {
   series <- if(is.list(options)) options$series else NULL
   first <- if(!is.list(series)) NULL else if(is.null(names(series))) series[[1L]] else series
   patch <- list()
   if(is.null(first$areaStyle)) patch$areaStyle <- list(opacity=0.28)
   if(is.null(first$showSymbol)) patch$showSymbol <- FALSE
+  if(is.null(first$smoothMonotone)) patch$smoothMonotone <- "x"
   if(is.null(first$lineStyle$width)) patch$lineStyle <- list(width=2.5)
   if(!length(patch)) return(out)
   vi_customize(out, native=list(series=list(patch)))

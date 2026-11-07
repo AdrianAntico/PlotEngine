@@ -1,0 +1,52 @@
+"""Product regressions from measured default-presentation failures."""
+import math
+import inspect
+import pytest
+import polars as pl
+import plotengine as pe
+
+def test_layer_style_is_local_when_observation_column_is_shared(tmp_path):
+    data=pl.DataFrame({'x':['Jan','Feb','Mar'],'amount':[10.,20.,15.]})
+    c=pe.Bars(data,x='x',y='amount',layers=[pe.LineLayer(y='amount',name='amount line',LineStyleParams=pe.LineStyleParams(width=40))])
+    assert 'lineStyle' not in c._option['series'][0]
+    assert c._option['series'][1]['lineStyle']['width']==40
+    with pytest.raises(ValueError,match='not applicable to bar'):
+        pe.Update(c,SeriesParams=pe.SeriesParams(target='amount',LineStyleParams=pe.LineStyleParams(width=4)))
+    edited=pe.Update(c,SeriesParams=pe.SeriesParams(target='amount line',LineStyleParams=pe.LineStyleParams(width=4)))
+    pe.Save(edited,tmp_path/'chart.json'); reopened=pe.Open(tmp_path/'chart.json')
+    assert 'lineStyle' not in reopened._option['series'][0]
+    assert reopened._option['series'][1]['lineStyle']['width']==4
+    assert reopened._datasets['data'].equals(data)
+
+def test_matrix_auto_height_windows_preserve_all_supplied_cells():
+    d=pl.DataFrame({'x':[f'C{x}' for y in range(150) for x in range(200)],'y':[f'R{y}' for y in range(150) for x in range(200)],'value':[float(y*200+x)for y in range(150)for x in range(200)]})
+    c=pe.Heatmap(d,x='x',y='y',value='value')
+    assert c.height==760
+    assert len(c._option['series'][0]['data'])==30000
+    assert {z['id'] for z in c._option['dataZoom']}=={'vi-category-x-inside','vi-category-x-slider','vi-category-y-inside','vi-category-y-slider'}
+    assert all(z['filterMode']=='none' for z in c._option['dataZoom'])
+    assert c._datasets['data'].equals(d)
+    explicit=pe.Heatmap(d,x='x',y='y',value='value',height=520,GridParams=pe.GridParams(top=90))
+    assert explicit.height==520 and explicit._option['grid']['top']==90
+    assert explicit._option['grid']['viLayoutOwned'] is True
+
+def test_density_native_curve_and_explicit_straight_line():
+    d=pl.DataFrame({'x':[0.,1.,2.,3.,4.],'density':[0.,.5,None,.3,0.]})
+    c=pe.Distribution(d,x='x',y='density',kind='density')
+    s=c._option['series'][0]
+    assert s['smooth'] is True and s['smoothMonotone']=='x'
+    assert not s.get('connectNulls',False)
+    assert c._datasets['data'].equals(d)
+    straight=pe.Distribution(d,x='x',y='density',kind='density',SeriesParams=pe.SeriesParams(smooth=False))
+    assert straight._option['series'][0]['smooth'] is False
+
+@pytest.mark.parametrize('bad',[float('nan'),float('inf'),-float('inf')])
+def test_nonfinite_observations_refuse_without_becoming_gaps(bad):
+    with pytest.raises(ValueError,match='VI_NONFINITE'):
+        pe.Lines(pl.DataFrame({'x':[0.,1.],'y':[1.,bad]}),x='x',y='y')
+    gap=pe.Lines(pl.DataFrame({'x':[0.,1.],'y':[1.,None]}),x='x',y='y')
+    assert gap._option['dataset'][0]['source']['y']==[1.,None]
+
+def test_public_persistence_help_explains_the_actual_boundary():
+    assert 'Snapshot' in inspect.getdoc(pe.Save)
+    assert 'index.html' in inspect.getdoc(pe.Export)

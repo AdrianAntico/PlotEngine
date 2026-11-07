@@ -3,6 +3,12 @@ from pathlib import Path
 from typing import Literal
 
 def Save(chart, path: str | Path, overwrite: bool=False):
+    """Save an editable chart, composition or Theme to a portable local archive.
+
+    Existing destinations require overwrite=True. Open(path) restores supplied
+    tables and authored settings. For acknowledged live state use Snapshot(live)
+    first; camera pose and callback execution trust are not archived.
+    """
     return chart.save(path,overwrite=overwrite)
 
 def Open(path: str | Path):
@@ -15,6 +21,13 @@ def Open(path: str | Path):
     return open_chart(path)
 
 def Export(chart, path: str | Path, overwrite: bool=False):
+    """Export a retained chart or composition as a self-contained browser folder.
+
+    The folder contains index.html and local native assets. Existing destinations
+    refuse unless overwrite=True. Interactive callbacks retain their explicit
+    authorization contract; this is not a data-only or static-image export.
+    Use Save for editable persistence and Open to continue authoring.
+    """
     return chart.export(path,overwrite=overwrite)
 
 def PlotOption(chart):

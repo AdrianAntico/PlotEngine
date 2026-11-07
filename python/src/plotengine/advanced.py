@@ -328,10 +328,11 @@ def _strip_generated_end_labels(option: dict, native: dict) -> None:
 
 
 def _present_density(option: dict, native: dict, colors: list) -> None:
-    """A translucent wash under the supplied curve. The coordinates are not smoothed."""
+    """A translucent wash and native monotone drawing of supplied coordinates."""
     user=_native_series(native)
     for i,series in enumerate(option.get('series') or []):
         if series.get('type')!='line':continue
+        if _native_at(user, i, 'smoothMonotone') is None:series['smoothMonotone']='x'
         color=colors[i%len(colors)]
         if _native_at(user, i, 'lineStyle', 'color') is None and _native_at(user, i, 'itemStyle', 'color') is None:
             series.setdefault('lineStyle', {})['color']=color
@@ -385,7 +386,7 @@ def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=N
     else:
         extra={}
         if 'show_symbol' not in forwarded:extra['show_symbol']=False
-        if 'smooth' not in forwarded:extra['smooth']=False
+        if 'smooth' not in forwarded:extra['smooth']=True
         if 'line_width' not in forwarded:extra['line_width']=2.5
         c=Lines(dt, x, y, title=title, **extra, **forwarded)
     return _mark_distribution(c, kind, native)
@@ -412,12 +413,22 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
         return presented
     d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar]);xs=list(dict.fromkeys(s[XVar]));ys=list(dict.fromkeys(s[YVar]));xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
     rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
-    option=dict(xAxis=dict(type='category',data=xs,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,splitArea=dict(show=False)),
-                grid=dict(top=85,bottom=110,left=70,right=35,containLabel=True),tooltip=dict(trigger='item',confine=True),
+    option=dict(xAxis=dict(type='category',data=xs,name=XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,name=YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False)),
+                grid=dict(top=85,bottom=140,left=70,right=44,containLabel=True),tooltip=dict(trigger='item',confine=True),
                 visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=True,orient='horizontal',left='center',bottom=18,itemWidth=14,itemHeight=150),
                 series=[dict(type='heatmap',id='vi:heatmap',data=rows,label=dict(show=len(rows)<=100,formatter='{@[2]}'),labelLayout=dict(hideOverlap=True),
                              itemStyle=dict(borderWidth=cell_border_width,**(dict(borderColor=cell_border_color)if cell_border_color else {})),
                              emphasis=dict(itemStyle=dict(borderWidth=2,borderColor='#94a3b8'),focus='self'))])
+    # Native category windows keep every supplied cell; the shared resize
+    # lifecycle fits visible counts to the actual mark area and themed font.
+    from .navigation import nav_pair
+    option['dataZoom']=nav_pair('x',ident='vi-category-x')+nav_pair('y',ident='vi-category-y')
+    for z in option['dataZoom']:
+        count=len(xs) if 'xAxisIndex' in z else len(ys)
+        z.update(startValue=0,endValue=max(0,min(count,20)-1),rangeMode=['value','value'],disabled=True)
+        z.pop('start',None);z.pop('end',None)
+        if z['type']=='slider':z['show']=False
+    if 'height' not in settings:settings['height']=max(480,min(760,280+len(ys)*26))
     return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
 
 

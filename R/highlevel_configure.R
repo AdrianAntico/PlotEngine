@@ -364,9 +364,9 @@
   line_n<-sum(vapply(series,function(s)identical(s$type,"line")&&is.null(s$areaStyle),logical(1)))
   if(line_n>=2L&&line_n<=6L&&!isFALSE(config$labels$show)) {
     for(i in seq_along(quick$series))if(identical(series[[i]]$type,"line")&&is.null(series[[i]]$areaStyle)&&is.null(series[[i]]$endLabel)&&is.null(quick$series[[i]]$endLabel))
-      quick$series[[i]]$endLabel<-list(show=TRUE,formatter="{a}",distance=8)
+      {quick$series[[i]]$endLabel<-list(show=TRUE,formatter="{a}",distance=8);if(is.null(series[[i]]$labelLayout))quick$series[[i]]$labelLayout<-list(moveOverlap="shiftY",hideOverlap=FALSE)}
     if(is.null(actual_native$media)) {
-      hide<-lapply(quick$series,function(s)list(endLabel=list(show=FALSE)))
+      hide<-lapply(quick$series,function(s)list(endLabel=list(show=TRUE),labelLayout=list(moveOverlap="shiftY",hideOverlap=FALSE)))
       hit<-FALSE
       if(length(ordinary$media))for(i in seq_along(ordinary$media))if(identical(ordinary$media[[i]]$query$maxWidth,420)) {
         ordinary$media[[i]]$option$series<-hide
@@ -487,6 +487,7 @@
 }
 
 .vi_root_header_media <- function(option,authored) {
+  if(is.list(authored$grid)&&any(c("top","bottom","left","right","width","height")%in%names(authored$grid))&&is.list(option$grid)&&!is.null(names(option$grid)))option$grid$viLayoutOwned<-TRUE
   # Root authoring outranks generated responsive defaults. Keep that intent at
   # the root instead of copying it into generated queries (which otherwise
   # masquerade as caller-authored header layouts in the native fit lifecycle).

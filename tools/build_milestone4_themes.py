@@ -95,7 +95,7 @@ def refine(entries, descriptions):
   font=nt['textStyle']['fontFamily']; muted=mix(paper,ink,.72); rule=mix(paper,ink,.14)
   high=cat=='high-contrast'; editorial=cat=='editorial'; minimal=cat=='minimalist'; scientific=cat=='scientific'
   d['fill']='flat' if high or editorial or minimal or scientific else 'gradient'
-  nt.setdefault('toolbox',{})['top']=74
+  nt.setdefault('toolbox',{}).update(top=74,padding=4)
   nt['textStyle'].update(fontSize=14)
   d['font_size']=14
   heading=nt.setdefault('title',{}); heading.update(left=24,top=22,itemGap=8)
@@ -123,7 +123,7 @@ def refine(entries, descriptions):
    heading['subtextStyle'].update(color='#9BAAC2',fontSize=14)
    for axis in ('xAxis','yAxis','categoryAxis','valueAxis','timeAxis','logAxis'):
     a=nt[axis];a['axisLabel'].update(fontSize=14,color='#ABD5FF')
-    a['nameTextStyle'].update(fontSize=20,fontWeight=700,color=ink,textShadowColor='#5298FF',textShadowBlur=8)
+    a['nameTextStyle'].update(fontSize=14,fontWeight=600,color=ink,textShadowBlur=0)
     a['splitLine']['lineStyle'].update(color='#363448',width=1)
    line['lineStyle'].update(width=2,shadowColor='#DEEAFC',shadowBlur=10,shadowOffsetX=2,shadowOffsetY=2)
    nt['visualMap']['inRange']=dict(color=['#DEEAFC','#91C1FF','#1474FF'])

@@ -221,7 +221,7 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 span=base_count+len(recipe.get('layers') or [])
                 layer_index=(i%span)-base_count if span and recipe.get('family') in ('Lines','Bars','Areas','Points') else None
                 for j,layer in enumerate(recipe.get('layers') or []):
-                    if layer_index==j or node.get('name') in (layer.get('name'),layer.get('y')):
+                    if layer_index==j or (layer_index is None and node.get('name') in (layer.get('name'),layer.get('y'))):
                         if layer.get('line_width') is not None:paint.setdefault('lineStyle',{})['width']=layer['line_width']
                         own=layer.get('options') or {}
                         paint=merge(paint,{k:v for k,v in own.items() if k in ('lineStyle','itemStyle','label','select','blur','emphasis')})

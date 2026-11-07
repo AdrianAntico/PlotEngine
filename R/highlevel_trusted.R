@@ -25,6 +25,7 @@
   supported<-is.null(attr(v,"class"))||identical(class(v),"factor")||identical(class(v),c("ordered","factor"))||identical(class(v),"Date")||identical(class(v),c("IDate","Date"))||identical(class(v),c("POSIXct","POSIXt"))
   if(inherits(v,"integer64")||!supported||is.list(v)||!is.null(dim(v))||!typeof(v)%in%c("double","integer","logical","character"))
     .vi_chart_stop("UNSUPPORTED_TYPE",n,"requires a supported atomic visualization column; integer64 needs an explicit lossless representation")
+  if(is.numeric(v)&&any(is.nan(v)|is.infinite(v))) .vi_chart_stop("NONFINITE_VALUE",n,"NaN/Inf cannot be rendered; supply NA for an intentional missing observation or prepare a finite value upstream")
   v<-data.table::copy(v) # Own only transported columns, not another complete dataset.
   if(is.factor(v))v<-as.character(v)
   # htmlwidgets unboxes singleton atomics. Preserve zero/singleton arrays only;

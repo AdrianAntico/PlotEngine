@@ -625,9 +625,17 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
   q<-.vi_family_series("heatmap",p$series_options,list(name=m$value,data=rows,label=heat_label,labelLayout=heat_layout))
   ends<-.vi_endpoint_text(dom[1],dom[2])
   axis_wrap<-function(labels) if(!.vi_needs_category_wrap(labels)) list() else list(axisLabel=list(formatter=.vi_category_wrap_formatter(),overflow="break",lineHeight=14))
-  extra<-list(aria=list(decal=list(show=FALSE)),xAxis=list(vi_axis_spec("category",m$x,data=unname(xs),options=axis_wrap(xs))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys),options=.vi_object_merge(list(nameGap=64),axis_wrap(ys)))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
+  extra<-list(aria=list(decal=list(show=FALSE)),xAxis=list(vi_axis_spec("category",m$x,data=unname(xs),options=.vi_object_merge(list(nameLocation="middle",nameGap=34),axis_wrap(xs)))),yAxis=list(vi_axis_spec("category",m$y,data=unname(ys),options=.vi_object_merge(list(nameLocation="middle",nameRotate=90,nameGap=56),axis_wrap(ys)))),visualMap=list(min=dom[1],max=dom[2],dimension=2L,orient="horizontal",left="center",bottom=8,itemWidth=12,itemHeight=180,text=ends,textGap=10,textStyle=list(color="#5c6b80",fontSize=11),inRange=list(color=unname(p$colors))))
+  extra$dataZoom<-c(.vi_nav_pair("x",id="vi-category-x"),.vi_nav_pair("y",id="vi-category-y"))
+  extra$dataZoom<-lapply(extra$dataZoom,function(z) {
+   n<-if(!is.null(z$xAxisIndex))length(xs) else length(ys)
+   z$start<-NULL;z$end<-NULL;z$startValue<-0L;z$endValue<-max(0L,min(n,20L)-1L)
+   z$rangeMode<-list("value","value");z$disabled<-TRUE
+   if(identical(z$type,"slider"))z$show<-FALSE
+   z
+  })
   option<-.vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
   # The color bar is a short strip under the category name. An explicit grid keeps its bottom.
-  if(is.null(s$options$grid)&&(is.null(option$grid$bottom)||identical(option$grid$bottom,40))) option$grid$bottom<-68
+  if(is.null(s$options$grid)&&(is.null(option$grid$bottom)||identical(option$grid$bottom,40))) option$grid$bottom<-140
   option
 }

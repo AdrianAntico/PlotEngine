@@ -247,6 +247,9 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     _refuse_native(patch)
     result=copy(chart)
     result._option=_replacement_overlay(chart._option,patch,replace_merge)
+    if isinstance(patch.get('grid'),dict) and set(patch['grid']) & {'top','bottom','left','right','width','height'}:
+        result._option['grid']=dict(result._option['grid'],viLayoutOwned=True)
+        patch['grid']=dict(patch['grid'],viLayoutOwned=True)
     if result._option.get('viEqualUnit') is True:
         for dim in ('xAxis','yAxis'):
             axis=result._option.get(dim);axis=axis[0] if isinstance(axis,list) and axis else axis

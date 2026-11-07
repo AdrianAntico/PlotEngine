@@ -87,7 +87,7 @@ def mapped_arguments(args,fields,public):
   emitted[name]=field
  return ast.arguments(posonlyargs=[],args=pos,vararg=None,kwonlyargs=kw,kw_defaults=kwdefaults,kwarg=None,defaults=defaults)
 
-def migrate(root):
+def migrate(root, *, constructors=True):
  root=Path(root);path=root/'inst/schema/echarts-option-6.1.0.json';s=json.loads(path.read_text(encoding='utf-8'));pub=s['public_api']['constructors']
  interface={'version':'2.0.0','rule':'Typed configuration parameters match PascalCase Params constructors; JavaScript values use explicit JS arguments.','constructors':{},'operations':{}}
  styles_path=root/'python/src/plotengine/styles.py';tree=ast.parse(styles_path.read_text(encoding='utf-8'))
@@ -96,6 +96,9 @@ def migrate(root):
  for name,rec in pub.items():
   fields=spec_fields(s,name,rec['properties'],rec.get('components',{}),rec.get('targets',[]))
   interface['constructors'][name]=fields
+  if not constructors:
+   if params_name(name) not in class_nodes:raise ValueError("Missing finalized Params constructor: "+params_name(name))
+   continue
   old=class_nodes[name];init=next((n for n in old.body if isinstance(n,ast.FunctionDef) and n.name=='__init__'),None)
   if init is None:
    init=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='_init_'+name)
@@ -116,12 +119,13 @@ def migrate(root):
   else:body=[ast.Expr(ast.Constant(doc)),init]
   newclasses.append(ast.ClassDef(name=params_name(name),bases=[ast.Name(id='Configuration')],keywords=[],body=body,decorator_list=[]))
   r.append(params_name(name)+' <- function('+','.join('`'+k+'`=.pe_missing' for k in fields)+') .pe_configuration('+json.dumps(name)+',.pe_public_values('+json.dumps('config:'+name)+',as.list(environment())))')
- imports=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom,ast.Try))]
- imports.append(ast.parse('from ._public_parameters import _public_values').body[0])
- imports.append(ast.parse('from ._configuration import OrdinaryValue').body[0])
- newtree=ast.Module(body=imports+newclasses+[ast.Assign(targets=[ast.Name(id='__all__',ctx=ast.Store())],value=ast.Constant(value='PLACEHOLDER'))],type_ignores=[])
- code=ast.unparse(ast.fix_missing_locations(newtree)).replace("'PLACEHOLDER'",repr([params_name(n) for n in pub]+['perTarget']))
- styles_path.write_text(code+'\n',encoding='utf-8',newline='\n');(root/'R/zzzz_plotengine_styles.R').write_text('\n'.join(r)+'\n',encoding='utf-8',newline='\n')
+ if constructors:
+  imports=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom,ast.Try))]
+  imports.append(ast.parse('from ._public_parameters import _public_values').body[0])
+  imports.append(ast.parse('from ._configuration import OrdinaryValue').body[0])
+  newtree=ast.Module(body=imports+newclasses+[ast.Assign(targets=[ast.Name(id='__all__',ctx=ast.Store())],value=ast.Constant(value='PLACEHOLDER'))],type_ignores=[])
+  code=ast.unparse(ast.fix_missing_locations(newtree)).replace("'PLACEHOLDER'",repr([params_name(n) for n in pub]+['perTarget']))
+  styles_path.write_text(code+'\n',encoding='utf-8',newline='\n');(root/'R/zzzz_plotengine_styles.R').write_text('\n'.join(r)+'\n',encoding='utf-8',newline='\n')
  # Chart operations preserve their model/data/layer formals; only presentation fields change.
  api_path=root/'python/src/plotengine/api.py';api=ast.parse(api_path.read_text(encoding='utf-8'))
  rsource=(root/'R/zzzzz_plotengine_api.R').read_text(encoding='utf-8');newr=[]

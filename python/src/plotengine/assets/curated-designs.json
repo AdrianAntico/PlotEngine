@@ -81,7 +81,8 @@
                 "opacity": 1
               }
             },
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -396,7 +397,8 @@
               "opacity": 1
             }
           },
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -706,7 +708,8 @@
             },
             "itemSize": 17,
             "itemGap": 12,
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -736,16 +739,15 @@
             "nameTextStyle": {
               "color": "#DEEAFC",
               "fontFamily": "Segoe UI, system-ui, sans-serif",
-              "fontSize": 20,
-              "fontWeight": 700,
+              "fontSize": 14,
+              "fontWeight": 600,
               "padding": [
                 0,
                 0,
                 0,
                 0
               ],
-              "textShadowColor": "#5298FF",
-              "textShadowBlur": 8
+              "textShadowBlur": 0
             }
           },
           "yAxis": {
@@ -777,16 +779,15 @@
             "nameTextStyle": {
               "color": "#DEEAFC",
               "fontFamily": "Segoe UI, system-ui, sans-serif",
-              "fontSize": 20,
-              "fontWeight": 700,
+              "fontSize": 14,
+              "fontWeight": 600,
               "padding": [
                 0,
                 0,
                 0,
                 0
               ],
-              "textShadowColor": "#5298FF",
-              "textShadowBlur": 8
+              "textShadowBlur": 0
             }
           },
           "aria": {
@@ -903,16 +904,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           }
         },
         "valueAxis": {
@@ -944,16 +944,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           }
         },
         "line": {
@@ -1052,7 +1051,8 @@
           },
           "itemSize": 17,
           "itemGap": 12,
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -1082,16 +1082,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           }
         },
         "yAxis": {
@@ -1123,16 +1122,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           }
         },
         "dataZoom": {
@@ -1191,16 +1189,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           },
           "axisLabel": {
             "color": "#ABD5FF",
@@ -1229,16 +1226,15 @@
           "nameTextStyle": {
             "color": "#DEEAFC",
             "fontFamily": "Segoe UI, system-ui, sans-serif",
-            "fontSize": 20,
-            "fontWeight": 700,
+            "fontSize": 14,
+            "fontWeight": 600,
             "padding": [
               0,
               0,
               0,
               0
             ],
-            "textShadowColor": "#5298FF",
-            "textShadowBlur": 8
+            "textShadowBlur": 0
           },
           "axisLabel": {
             "color": "#ABD5FF",
@@ -1349,7 +1345,8 @@
                 "opacity": 1
               }
             },
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -1662,7 +1659,8 @@
               "opacity": 1
             }
           },
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -1951,7 +1949,8 @@
                 "opacity": 1
               }
             },
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -2265,7 +2264,8 @@
               "opacity": 1
             }
           },
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -2553,7 +2553,8 @@
                 "opacity": 1
               }
             },
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -2866,7 +2867,8 @@
               "opacity": 1
             }
           },
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -3154,7 +3156,8 @@
                 "opacity": 1
               }
             },
-            "top": 74
+            "top": 74,
+            "padding": 4
           },
           "xAxis": {
             "axisLine": {
@@ -3467,7 +3470,8 @@
               "opacity": 1
             }
           },
-          "top": 74
+          "top": 74,
+          "padding": 4
         },
         "xAxis": {
           "axisLine": {
@@ -3853,7 +3857,8 @@
               "iconStyle": {
                 "borderColor": "#006783"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -4183,7 +4188,8 @@
             "iconStyle": {
               "borderColor": "#006783"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFFFFF",
@@ -4504,7 +4510,8 @@
               "iconStyle": {
                 "borderColor": "#3E663D"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -4834,7 +4841,8 @@
             "iconStyle": {
               "borderColor": "#3E663D"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F4F2E7",
@@ -5155,7 +5163,8 @@
               "iconStyle": {
                 "borderColor": "#85DFFF"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -5485,7 +5494,8 @@
             "iconStyle": {
               "borderColor": "#85DFFF"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#102F50",
@@ -5806,7 +5816,8 @@
               "iconStyle": {
                 "borderColor": "#B3B4FF"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -6136,7 +6147,8 @@
             "iconStyle": {
               "borderColor": "#B3B4FF"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#141422",
@@ -6457,7 +6469,8 @@
               "iconStyle": {
                 "borderColor": "#006D77"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -6787,7 +6800,8 @@
             "iconStyle": {
               "borderColor": "#006D77"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F3FAFA",
@@ -7108,7 +7122,8 @@
               "iconStyle": {
                 "borderColor": "#8D3038"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -7438,7 +7453,8 @@
             "iconStyle": {
               "borderColor": "#8D3038"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFFDF7",
@@ -7759,7 +7775,8 @@
               "iconStyle": {
                 "borderColor": "#283B45"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -8089,7 +8106,8 @@
             "iconStyle": {
               "borderColor": "#283B45"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F0EFE9",
@@ -8410,7 +8428,8 @@
               "iconStyle": {
                 "borderColor": "#8D426A"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -8740,7 +8759,8 @@
             "iconStyle": {
               "borderColor": "#8D426A"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FAF4EF",
@@ -9061,7 +9081,8 @@
               "iconStyle": {
                 "borderColor": "#2B6B58"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -9391,7 +9412,8 @@
             "iconStyle": {
               "borderColor": "#2B6B58"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#EEF3EC",
@@ -9712,7 +9734,8 @@
               "iconStyle": {
                 "borderColor": "#5E4630"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -10042,7 +10065,8 @@
             "iconStyle": {
               "borderColor": "#5E4630"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F7F1DE",
@@ -10363,7 +10387,8 @@
               "iconStyle": {
                 "borderColor": "#003F77"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -10693,7 +10718,8 @@
             "iconStyle": {
               "borderColor": "#003F77"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFFFFF",
@@ -11014,7 +11040,8 @@
               "iconStyle": {
                 "borderColor": "#6FDFFF"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -11344,7 +11371,8 @@
             "iconStyle": {
               "borderColor": "#6FDFFF"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#000000",
@@ -11665,7 +11693,8 @@
               "iconStyle": {
                 "borderColor": "#FFD35C"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -11995,7 +12024,8 @@
             "iconStyle": {
               "borderColor": "#FFD35C"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#171C22",
@@ -12316,7 +12346,8 @@
               "iconStyle": {
                 "borderColor": "#4A625E"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -12646,7 +12677,8 @@
             "iconStyle": {
               "borderColor": "#4A625E"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFFEFA",
@@ -12967,7 +12999,8 @@
               "iconStyle": {
                 "borderColor": "#C52E32"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -13297,7 +13330,8 @@
             "iconStyle": {
               "borderColor": "#C52E32"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFFFFF",
@@ -13618,7 +13652,8 @@
               "iconStyle": {
                 "borderColor": "#414C60"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -13948,7 +13983,8 @@
             "iconStyle": {
               "borderColor": "#414C60"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#EFF0F2",
@@ -14269,7 +14305,8 @@
               "iconStyle": {
                 "borderColor": "#CBD5DF"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -14599,7 +14636,8 @@
             "iconStyle": {
               "borderColor": "#CBD5DF"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#15181B",
@@ -14920,7 +14958,8 @@
               "iconStyle": {
                 "borderColor": "#385EA0"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -15250,7 +15289,8 @@
             "iconStyle": {
               "borderColor": "#385EA0"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F3F6FF",
@@ -15571,7 +15611,8 @@
               "iconStyle": {
                 "borderColor": "#687839"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -15901,7 +15942,8 @@
             "iconStyle": {
               "borderColor": "#687839"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F7F5ED",
@@ -16222,7 +16264,8 @@
               "iconStyle": {
                 "borderColor": "#146A96"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -16552,7 +16595,8 @@
             "iconStyle": {
               "borderColor": "#146A96"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#EFF9FC",
@@ -16873,7 +16917,8 @@
               "iconStyle": {
                 "borderColor": "#8DC8FF"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -17203,7 +17248,8 @@
             "iconStyle": {
               "borderColor": "#8DC8FF"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#222B36",
@@ -17524,7 +17570,8 @@
               "iconStyle": {
                 "borderColor": "#E6AFE5"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -17854,7 +17901,8 @@
             "iconStyle": {
               "borderColor": "#E6AFE5"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#2B1B30",
@@ -18175,7 +18223,8 @@
               "iconStyle": {
                 "borderColor": "#FFAD84"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -18505,7 +18554,8 @@
             "iconStyle": {
               "borderColor": "#FFAD84"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#281D21",
@@ -18826,7 +18876,8 @@
               "iconStyle": {
                 "borderColor": "#81E5B0"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -19156,7 +19207,8 @@
             "iconStyle": {
               "borderColor": "#81E5B0"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#0E2723",
@@ -19477,7 +19529,8 @@
               "iconStyle": {
                 "borderColor": "#B32D35"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -19807,7 +19860,8 @@
             "iconStyle": {
               "borderColor": "#B32D35"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#FFF6E5",
@@ -20128,7 +20182,8 @@
               "iconStyle": {
                 "borderColor": "#8539A1"
               }
-            }
+            },
+            "padding": 4
           },
           "aria": {
             "enabled": true,
@@ -20458,7 +20513,8 @@
             "iconStyle": {
               "borderColor": "#8539A1"
             }
-          }
+          },
+          "padding": 4
         },
         "dataZoom": {
           "backgroundColor": "#F8EFFC",
