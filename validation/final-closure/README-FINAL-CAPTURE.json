@@ -1,0 +1,338 @@
+[
+  {
+    "id": "surface-minimal",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/surface-minimal-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\surface-minimal-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018110450",
+        "series": [
+          16
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "surface-minimal",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/surface-minimal-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\surface-minimal-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018110874",
+        "series": [
+          16
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "points3d-common",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/points3d-common-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\points3d-common-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018111377",
+        "series": [
+          16
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "points3d-common",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/points3d-common-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\points3d-common-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018111767",
+        "series": [
+          16
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "path3d-advanced",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/path3d-advanced-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\path3d-advanced-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018112215",
+        "series": [
+          4,
+          3,
+          2,
+          2
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "path3d-advanced",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/path3d-advanced-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\path3d-advanced-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018112646",
+        "series": [
+          4,
+          3,
+          2,
+          2
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors3d",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors3d-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors3d-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018113088",
+        "series": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors3d",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors3d-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors3d-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018113478",
+        "series": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-planar",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-planar-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-planar-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018113946",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-planar",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-planar-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-planar-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018114241",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-common",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-common-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-common-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018114656",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-common",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-common-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-common-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018114941",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-theme",
+    "language": "python",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-theme-python/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-theme-python.png",
+    "viewport": [
+      1280,
+      676
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018115341",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  },
+  {
+    "id": "vectors-theme",
+    "language": "r",
+    "url": "http://127.0.0.1:58871/readme-font/html-final/vectors-theme-r/index.html",
+    "image": "C:\\Users\\Bizon\\.codex\\workspaces\\plotengine\\definitive-product-ready\\man\\figures\\readme-14\\vectors-theme-r.png",
+    "viewport": [
+      1280,
+      656
+    ],
+    "scroll": 1280,
+    "stage": [
+      "render_finished"
+    ],
+    "native": [
+      {
+        "engine": "ec_1794018115634",
+        "series": [
+          4
+        ]
+      }
+    ],
+    "exactResizeBits": true
+  }
+]

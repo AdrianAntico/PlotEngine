@@ -1,3 +1,5 @@
+> Historical source-specific report. The four targeted findings are superseded by the [focused final closure](../final-closure/README.md); original results below remain unchanged.
+
 # PlotEngine Params API: engineering candidate for independent review
 
 Runtime/source: **4180cab0b102454c8d863b45f1ff86e57174c87a**, tree **ec32d14fcb1d97db94c4a87765d539b604e00424**; parent **e89a73358b97a18fb2f4534db75a5240cf546b0c**. This branch preserves the complete predecessor ancestry. Later delivery-only commits in this directory or README do not change that qualified runtime. Main/release integration requires independent acceptance and explicit authorization.

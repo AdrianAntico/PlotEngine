@@ -13,9 +13,10 @@
   "capture_builds": [
     "42ca47fb29ec4a9bc852d40aa5c57c54619ff5cd",
     "65a43f10c7c333a3d09076257c6db84dfa179171",
-    "bf5b26ffd0bb681361bdf056a51d9010c760986f"
+    "bf5b26ffd0bb681361bdf056a51d9010c760986f",
+    "7886983f2f6a0142cea737106c901430a7413cbf"
   ],
-  "qualification_scope": "Each program pins its actual installed build; changed code paths are replayed, unchanged exports retain their original receipts. Runtime qualification is separate.",
+  "qualification_scope": "Mixed source-specific captures: each example retains its installed runtime binding. Fourteen affected scientific/3D images refreshed at 7886983f2f6a0142cea737106c901430a7413cbf. Unchanged examples retain their prior execution evidence.",
   "independent_programs": 344,
   "regenerated_images": 326,
   "reused_images": 0,
@@ -4613,15 +4614,15 @@
       "source_sha256": "1bd01519dede9c97ef201b8b08e22969cc4621dd05efa6e33b77b607526b8b68",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/surface-minimal-python.png",
-      "artifact_sha256": "ac77c28c9cf0b28e3bbdfde24af285facc8330e18bb5ae3ea8c21158845bd713",
+      "artifact_sha256": "f653c4bba90762c1990e58c6485149c2ff5e97db41073b4ff9193560de320d0a",
       "capture_size": [
         1280,
         676
@@ -4641,15 +4642,15 @@
       "source_sha256": "eca3d9f70997f9cbf15a08655cada22fd7f2153fe348ff1fb820ca0239d6501a",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/surface-minimal-r.png",
-      "artifact_sha256": "51fb06b788e1f5ae255fac1a141cec162fae19b79504272e59af3eb9f56f449d",
+      "artifact_sha256": "de3cb5f891ce731d625d2f3eaf5dd5fd768e9dadbc3cced6e93add9353068a5f",
       "capture_size": [
         1280,
         656
@@ -4669,15 +4670,15 @@
       "source_sha256": "d67d99fc0cc5b89f123bcb0c90376c4ec36c0607075edea43b456934a6d2fe98",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/points3d-common-python.png",
-      "artifact_sha256": "71c289dbc2348e03a74cb0fcd9f773a78ecd9dd2e9dade51d98d071d1b8772c2",
+      "artifact_sha256": "1ea46981adccbb85d8acaa0f4c294a392dea374388da73c19b1f22a01dc7588b",
       "capture_size": [
         1280,
         676
@@ -4697,15 +4698,15 @@
       "source_sha256": "6fa0058570eda905341e3aea3ca6362295a01782e1682c2fb55e5021d870a012",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/points3d-common-r.png",
-      "artifact_sha256": "8043c65a104897a680c5ca051e11c81de8c9241b0c2118b36127cddf0574b03e",
+      "artifact_sha256": "861f049ed47b550f2d3a99c6077958ddbf7ac573b13c9ef539e31b8dd8e0e688",
       "capture_size": [
         1280,
         656
@@ -4725,15 +4726,15 @@
       "source_sha256": "eb49c36ccb6f8a958719087fb240692bb79f638d063712c061e1664c106c1d2b",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/path3d-advanced-python.png",
-      "artifact_sha256": "ce072d8c2b7fdea1ea87ea63cb2ac4daa5c29f7e1fd2924db2d712c4a96d59b6",
+      "artifact_sha256": "e3b3525640401c38a9ea914ca51a31e90d694cfa33aa11f1e881cf5b5414fb01",
       "capture_size": [
         1280,
         676
@@ -4756,15 +4757,15 @@
       "source_sha256": "a024fedf09dd5bae31aec07d7c531a04480c47a52e70a950c742105582ec98f6",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/path3d-advanced-r.png",
-      "artifact_sha256": "3fef50b7c70acf370a43b3ac0964740d8165489fe08caa5d23cd41300691d90a",
+      "artifact_sha256": "7eb07da8493bcf31c4ff873b889479a9264eeb24cb8d912a208e50977cb2655c",
       "capture_size": [
         1280,
         656
@@ -4787,15 +4788,15 @@
       "source_sha256": "55a375c540b467d52e49cb90859a5ab1e9c9374ff2fb85204f84bb22d845af66",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors3d-python.png",
-      "artifact_sha256": "537ff20295ec6a071958f3b36b85869910ba7c2f2a2c12395d14685093525062",
+      "artifact_sha256": "61b47259acb73db124233dd7fdd6068cdccc201be1b08a7a067b20455f6ad9d0",
       "capture_size": [
         1280,
         676
@@ -4819,15 +4820,15 @@
       "source_sha256": "644eb49f2062b6d5061fc013dd6aa407a8ab305ab1ccff1a4aac5891947df040",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors3d-r.png",
-      "artifact_sha256": "fdc632a921725cb51993a8bbc74ac8922a6433411b21a73edfdbbd754d6aea07",
+      "artifact_sha256": "8218dfcf10baf868b4ef86408b11b7fb8a37ba6131654ed9e01acb738cde85ec",
       "capture_size": [
         1280,
         656
@@ -4919,15 +4920,15 @@
       "source_sha256": "95a440e1321599459adf8507281f94ea8cab9d066eeeca825913fc06117e1714",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-planar-python.png",
-      "artifact_sha256": "994dbf75855c044c3b6f95ab3091f27f9808b55f521168e28a4d6b542be0d796",
+      "artifact_sha256": "1e516de9460bf10ee68cd40eec562e01fe997c55c6da4a3b5962f2335928d07c",
       "capture_size": [
         1280,
         676
@@ -4947,15 +4948,15 @@
       "source_sha256": "a6a318b6cc59106b22df0449c65be5a369844dbdb731c597a7928b3a44ede2e2",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-planar-r.png",
-      "artifact_sha256": "59a937db4a776058ad200ca9d7e2116c52b0f35450844d6a999bf1d0cce46d71",
+      "artifact_sha256": "cffb42e3276a1ee23270dfed7576700b576db4c5e84e37d8e92690c0a47aa9e1",
       "capture_size": [
         1280,
         656
@@ -4975,15 +4976,15 @@
       "source_sha256": "15aaffc1cdce811fe69a47dc30f3954f93a3a341129c9bf868281ed14fb99f1f",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-common-python.png",
-      "artifact_sha256": "994dbf75855c044c3b6f95ab3091f27f9808b55f521168e28a4d6b542be0d796",
+      "artifact_sha256": "1e516de9460bf10ee68cd40eec562e01fe997c55c6da4a3b5962f2335928d07c",
       "capture_size": [
         1280,
         676
@@ -5003,15 +5004,15 @@
       "source_sha256": "e4d4819c370cf15231b1aace94950cd5570a4951594ca3cb521da1639f8430d3",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-common-r.png",
-      "artifact_sha256": "6677023176014c921be63b66b8448497fe5e3d56ca59e79f0f2988fbed844d81",
+      "artifact_sha256": "bacd06c602b55bf97c4a8d9e2831b7ff4acf6a788109d93014bf565bd2573be1",
       "capture_size": [
         1280,
         656
@@ -5031,15 +5032,15 @@
       "source_sha256": "d0381c3be57749b214411e9738c086bfb7b7480f27afaac0b9986458742b0f8a",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-theme-python.png",
-      "artifact_sha256": "14e5a1c3b0ef0d97a2275fd9470e9ffa387be47e2af6897cfcc3dc07ccf2852b",
+      "artifact_sha256": "d9c769a0012805b6a92372301c5da9be83c10c4dea9dd3947c8a48a37f2b8be3",
       "capture_size": [
         1280,
         676
@@ -5059,15 +5060,15 @@
       "source_sha256": "6c0f622e594ce1e27c30ef421663a3cd1c40a931ac72f478aeedc1d5f8ff35ce",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "65a43f10c7c333a3d09076257c6db84dfa179171",
-        "tree": "305fbb84cb547557f4e4595a594671550c1be314",
-        "source_archive_sha256": "a6dbe68cb048cc983120bf6b6d8f2c87519426ed4b6834a2fc14b51762905460",
-        "r_archive_sha256": "9d2cff69eba7f93a67da5677c72d442a2d1d72e593215a53401bbfc424b8cfad",
-        "python_wheel_sha256": "301ddf667dacf4494a0e0ba89d31e95d52f950cfb630f7bcf7d3cd8110e27d5e",
-        "qualification": "fresh own-package installs; established isolated dependencies reused; Windows R4.5.2"
+        "commit": "7886983f2f6a0142cea737106c901430a7413cbf",
+        "tree": "80c30ad346ff643c1789607590138815e6993924",
+        "source_archive_sha256": "9af16a34b8e6481110550825515f1255cc8dcfa3c6c683df3c7279e581e19ab6",
+        "r_archive_sha256": "78f28ad9a6d13fb5f246a5e575e7551d2a8159d423142e31a6bdbf422b8ebc5e",
+        "python_wheel_sha256": "edcbffd4ec3abec4039aa8ef6eb3f2ce8c6cbd9cc8af9837c3f43e4cdd9a89d7",
+        "qualification": "fresh own-package installs; established dependencies reused; Windows R4.5.2"
       },
       "artifact": "man/figures/readme-14/vectors-theme-r.png",
-      "artifact_sha256": "ee55e43d8910426ae771e1cca70109e3c74ebaf0fa2b6b5c5d900986ad637504",
+      "artifact_sha256": "c4ea074041ce04338806cc91633739511052950052709f997c0d87fb9b0c4acc",
       "capture_size": [
         1280,
         656
