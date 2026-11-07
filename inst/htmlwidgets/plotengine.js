@@ -332,13 +332,16 @@ var viDefinition={
       if (!chartLive() || w <= 0 || h <= 0) {
         return;
       }
+      // Responsive native media may restore its authored initial zoom values.
+      // Carry only this synchronous native readback through the existing resize.
+      var categoryRanges=readCategoryRanges();
       if (w !== appliedWidth || h !== appliedHeight) {
         appliedWidth = w;
         appliedHeight = h;
         chart.resize({width: w, height: h});
       }
       fitCaption();
-      fitCategoryViewport();
+      fitCategoryViewport(null,categoryRanges);
       fitVectorAspect();
       layoutSpatialInstrument();
       ensureSpatialReset();
@@ -1026,7 +1029,17 @@ var viDefinition={
       plateKey='';
     }
 
-    function fitCategoryViewport(beforeLayout) {
+    function readCategoryRanges() {
+      var g=sourceOption&&singleComponent(sourceOption.grid);
+      if(!chartLive()||!g||g.viCategoryAuto!==true)return null;
+      var out={};chart.getModel().queryComponents({mainType:'dataZoom'}).forEach(function(z){
+        if(String(z.id||'').indexOf('vi-category-')!==0)return;
+        var range=typeof z.getValueRange==='function'?z.getValueRange():[z.get('startValue'),z.get('endValue')];
+        if(range&&range.length===2)out[z.id]=range.slice();
+      });
+      return out;
+    }
+    function fitCategoryViewport(beforeLayout,retainedRanges) {
       if(!chartLive()||!sourceOption)return;
       var rootGrid=singleComponent(sourceOption.grid);if(!rootGrid||rootGrid.viCategoryAuto!==true)return;
       var pairs=sourceOption.dataZoom;
@@ -1061,7 +1074,12 @@ var viDefinition={
         var capacity=Math.max(2,Math.floor((axis==='x'?area.width:area.height)/Math.max(axis==='x'?36:22,font*(axis==='x'?2.8:1.7))));
         var active=n>capacity;
         generated.filter(function(z){return z[axis+'AxisIndex']!=null;}).forEach(function(z){
-          var cm=model.queryComponents({mainType:'dataZoom',id:z.id})[0],start=cm?Number(cm.get('startValue')):0;
+          var cm=model.queryComponents({mainType:'dataZoom',id:z.id})[0];
+          var range=retainedRanges&&retainedRanges[z.id];if(!range&&cm)range=typeof cm.getValueRange==='function'?cm.getValueRange():[cm.get('startValue'),cm.get('endValue')];
+          var start=range?Number(range[0]):0;
+          // An actively panned final window stays at the final supplied category.
+          // An untouched full domain still anchors at its first category.
+          if(range&&start>0&&Number(range[1])>=n-1)start=n-capacity;
           start=isFinite(start)?Math.max(0,Math.min(start,n-capacity)):0;
           var patch={id:z.id,disabled:!active,startValue:active?start:0,endValue:active?Math.min(n-1,start+capacity-1):Math.max(0,n-1)};
           if(z.type==='slider') {
@@ -1235,7 +1253,7 @@ var viDefinition={
 
     }
 
-    function fitHeaderPatch(patch,beforeLayout) {
+    function fitHeaderPatch(patch,beforeLayout,categoryRanges) {
       if (!sourceOption || !patch) return;
       // This existing post-patch presentation hook also keeps tooltip defaults
       // aligned with retained native intent. Never inherit our generated class
@@ -1257,7 +1275,7 @@ var viDefinition={
         next[key]=Object.assign({},old,value);
         ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
-      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCategoryViewport(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
+      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
     function observe() {
@@ -2342,6 +2360,7 @@ var viDefinition={
       dispose: dispose,
       finishMotion: finishMotion,
       fitHeader: fitHeaderPatch,
+      getCategoryRanges: readCategoryRanges,
       getSuppliedOption: function(){return sourceOption;},
       takeInitialPaint: function(){var receipt=initialPaint;initialPaint=null;return receipt;},
       getChart: function() {

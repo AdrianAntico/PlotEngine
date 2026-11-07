@@ -360,8 +360,9 @@
         if(x.metadata_known || ['series','dataset'].some(function(k){return Object.prototype.hasOwnProperty.call(x.option,k);})){s.metadata=null;s.metadata_status='updating';s.status='applying';s.stage='applying';}
         // Cancel old paint attribution before settling an opt-in visual glide.
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
+        var categoryRanges=x.option&&!Object.prototype.hasOwnProperty.call(x.option,'dataZoom')&&t.widget.getCategoryRanges?t.widget.getCategoryRanges():null;
         complete=watch(t,s);t.chart.setOption(nativePatch,x.settings || {});
-        if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);});
+        if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);},categoryRanges);
         if(root.PlotEngine.assessPaint && x.option){
           var paint=root.PlotEngine.assessPaint(t.chart,x.option);
           if(!paint.ok || !paint.empty){
