@@ -10,14 +10,8 @@ par_group = pl.DataFrame(
         'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
         'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
         'cohort': [
-            'Weekday',
-            'Weekday',
-            'Weekday',
-            'Weekday',
-            'Weekend',
-            'Weekend',
-            'Weekend',
-            'Weekend',
+            'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend',
+            'Weekend', 'Weekend', 'Weekend',
         ],
     },
 )

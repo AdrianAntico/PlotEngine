@@ -4,11 +4,7 @@ library(data.table)
 
 forest <- data.table(
   label = c(
-    "Adams 2019",
-    "Berg 2020",
-    "Chen 2021",
-    "Diaz 2021",
-    "Ellis 2022",
+    "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022",
     "Ford 2023"
   ),
   estimate = c(1.4, 0.8, 0.3, -0.2, 1.1, 0.5),

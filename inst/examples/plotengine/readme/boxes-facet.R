@@ -4,13 +4,7 @@ library(data.table)
 
 boxes_lab <- data.table(
   label = c(
-    "Espresso",
-    "Tea",
-    "Pastry",
-    "Lunch",
-    "Espresso",
-    "Tea",
-    "Pastry",
+    "Espresso", "Tea", "Pastry", "Lunch", "Espresso", "Tea", "Pastry",
     "Lunch"
   ),
   lower = c(2, 2, 3, 8, 2.2, 1.8, 3.4, 7.5),
@@ -19,14 +13,8 @@ boxes_lab <- data.table(
   q3 = c(6, 4.5, 7, 16, 6.4, 4.6, 7.4, 15.2),
   upper = c(9, 7, 11, 22, 9.2, 6.8, 11.5, 21),
   lab = c(
-    "Morning",
-    "Morning",
-    "Morning",
-    "Morning",
-    "Evening",
-    "Evening",
-    "Evening",
-    "Evening"
+    "Morning", "Morning", "Morning", "Morning", "Evening", "Evening",
+    "Evening", "Evening"
   )
 )
 

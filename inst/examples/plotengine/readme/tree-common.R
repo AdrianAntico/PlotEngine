@@ -6,13 +6,8 @@ org <- data.table(
   id = c("owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
   parent = c(NA, "owner", "owner", "drinks", "drinks", "food", "food"),
   label = c(
-    "Owner",
-    "Drinks lead",
-    "Food lead",
-    "Espresso bar",
-    "Tea station",
-    "Pastry bench",
-    "Lunch line"
+    "Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station",
+    "Pastry bench", "Lunch line"
   ),
   value = c(1, 1, 1, 4, 2, 3, 5)
 )

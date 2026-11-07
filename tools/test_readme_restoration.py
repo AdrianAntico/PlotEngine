@@ -91,6 +91,9 @@ class RestorationTests(unittest.TestCase):
   self.assertEqual((ROOT/'docs/architecture/plotengine.svg').read_text(encoding='utf-8'),build_architecture_hero.render())
   self.assertTrue((ROOT/'man/figures/plotengine-architecture.png').is_file())
   self.assertIn('align="right"',render())
+  self.assertLess(len(render().encode('utf-8')),500*1024,'GitHub truncates README content above 500 KiB')
+  for code in re.findall(r'^```[^\n]*\n(.*?)^```',render(),re.M|re.S):
+   self.assertLessEqual(max(map(len,code.splitlines()),default=0),96)
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:

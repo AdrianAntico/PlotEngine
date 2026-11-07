@@ -23,6 +23,14 @@ def py_expr(n,level=0):
     if isinstance(n,(ast.List,ast.Tuple,ast.Set)):
         if len(pad+flat)<=72:return flat
         left,right=('(',')')if isinstance(n,ast.Tuple)else('{','}')if isinstance(n,ast.Set)else('[',']')
+        if all(isinstance(v,(ast.Constant,ast.UnaryOp)) for v in n.elts):
+            rows=[];row=pad+'    '
+            for v in n.elts:
+                piece=ast.unparse(v)+', '
+                if len(row+piece)>76 and row.strip():rows.append(row.rstrip());row=pad+'    '
+                row+=piece
+            if row.strip():rows.append(row.rstrip())
+            return left+'\n'+'\n'.join(rows)+'\n'+pad+right
         return left+'\n'+'\n'.join(pad+'    '+py_expr(v,level+4)+','for v in n.elts)+'\n'+pad+right
     if isinstance(n,ast.Dict):
         if len(pad+flat)<=72:return flat

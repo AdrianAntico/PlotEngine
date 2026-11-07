@@ -20,6 +20,17 @@ fmt<-function(x,indent=0L) {
  if(head%in%c("library","print","c","seq","seq_len","seq_along","rep","length","is.null")&&nchar(pad)+nchar(flat)<=72L)return(flat)
  values<-as.list(x)[-1L];names<-names(values)
  if(!length(values))return(flat)
+ if(head=="c"&&is.null(names)&&all(vapply(values,function(v)is.atomic(v)&&length(v)==1L,logical(1)))) {
+  rows<-character();row<-paste0(pad,"  ")
+  for(i in seq_along(values)) {
+   piece<-paste0(fmt(values[[i]],0L),if(i<length(values))", "else"")
+   if(nchar(paste0(row,piece))>76L&&nzchar(trimws(row))){rows<-c(rows,trimws(row,which="right"));row<-paste0(pad,"  ")}
+   row<-paste0(row,piece)
+  }
+  if(nzchar(trimws(row)))rows<-c(rows,trimws(row,which="right"))
+  return(paste0("c(\n",paste(rows,collapse="\n"),"\n",pad,")"))
+ }
+
  rendered<-vapply(seq_along(values),function(i)paste0(pad,"  ",if(!is.null(names)&&nzchar(names[[i]]))paste0(paste(deparse(as.name(names[[i]]),backtick=TRUE),collapse="")," = ")else"",fmt(values[[i]],indent+2L)),"")
  paste0(paste(deparse(x[[1L]]),collapse=""),"(\n",paste(rendered,collapse=",\n"),"\n",pad,")")
 }

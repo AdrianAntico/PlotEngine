@@ -5,11 +5,41 @@ ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readm
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def finalize(evidence,runtime_binding,execution_file=None,baseline_runtime_binding=None):
  E=Path(evidence).resolve();execution=json.loads((Path(execution_file) if execution_file else E/'EXECUTION.json').read_text(encoding='utf-8'));binding=json.loads(Path(runtime_binding).read_text(encoding='utf-8'));baseline=json.loads(Path(baseline_runtime_binding).read_text(encoding='utf-8')) if baseline_runtime_binding else binding;captures=[]
- for file in sorted(E.glob('CAPTURE-*.txt')):
-  if not re.fullmatch(r'CAPTURE-\d{2}\.txt',file.name):continue
-  raw=file.read_bytes();text=raw.decode('utf-16')if raw.startswith((b'\xff\xfe',b'\xfe\xff'))else raw.decode('utf-8')
-  if '### Result'not in text:raise ValueError('Failed native capture: '+file.name)
-  captures+=json.loads(text.split('### Result',1)[1].split('### Ran',1)[0])
+ def receipt(file):
+  raw=Path(file).read_bytes();text=raw.decode('utf-16')if raw.startswith((b'\xff\xfe',b'\xfe\xff'))else raw.decode('utf-8')
+  if '### Result'not in text or '### Error' in text:raise ValueError('Failed native capture: '+str(file))
+  return json.loads(text.split('### Result',1)[1].split('### Ran',1)[0])
+ index=E/'CAPTURE-INDEX.json'
+ if index.exists():
+  # Source-only formatting can reuse a capture only after the current installed
+  # program recreates the exact native payload and identical renderer bytes.
+  from html.parser import HTMLParser
+  class Payload(HTMLParser):
+   def __init__(self):super().__init__();self.active=False;self.parts=[];self.values=[]
+   def handle_starttag(self,tag,attrs):
+    if tag=='script':self.active=True;self.parts=[]
+   def handle_data(self,data):
+    if self.active:self.parts.append(data)
+   def handle_endtag(self,tag):
+    if tag=='script'and self.active:
+     self.active=False
+     try:self.values.append(json.loads(''.join(self.parts)))
+     except (ValueError,TypeError):pass
+  def native(file):
+   p=Payload();p.feed(Path(file).read_text(encoding='utf-8'))
+   return json.dumps(p.values,sort_keys=True,ensure_ascii=False,separators=(',',':'))
+  for entry in json.loads(index.read_text(encoding='utf-8')):
+   matches=[r for r in receipt(entry['receipt'])if r['id']==entry['id']and r['language']==entry['language']]
+   if len(matches)!=1:raise ValueError('Ambiguous native receipt')
+   a=Path(entry['captured_html']);b=Path(entry['replayed_html'])
+   if a!=b:
+    if native(a)!=native(b):raise ValueError('Formatting replay changes native payload: '+entry['id'])
+    assets=lambda root:{f.relative_to(root).as_posix():sha(f)for f in root.rglob('*.js')}
+    if assets(a.parent)!=assets(b.parent):raise ValueError('Formatting replay changes renderer: '+entry['id'])
+   captures.append(matches[0])
+ else:
+  for file in sorted(E.glob('CAPTURE-*.txt')):
+   if re.fullmatch(r'CAPTURE-\d{2}\.txt',file.name):captures+=receipt(file)
  proof={};supersessions={(r['id'],r['language']):r for r in json.loads((E/'CAPTURE-SUPERSESSIONS.json').read_text(encoding='utf-8'))}if(E/'CAPTURE-SUPERSESSIONS.json').exists()else{}
  for r in captures:
   key=(r['id'],r['language'])
@@ -24,13 +54,18 @@ def finalize(evidence,runtime_binding,execution_file=None,baseline_runtime_bindi
   if r['returncode']:raise ValueError('Installed example failed: '+r['id'])
   source=EX/(r['id']+('.py'if r['language']=='python'else'.R'))
   if sha(source)!=r['source_sha256']:raise ValueError('Source/installed receipt mismatch: '+r['id'])
-  record=dict(id=r['id'],language=r['language'],source=source.relative_to(ROOT).as_posix(),source_sha256=sha(source),installed_returncode=0,runtime_binding=r.get('runtime_binding') or baseline,artifact=None)
+  runtime=r.get('runtime_binding') or baseline
+  # The global binding already carries every installed file hash. Do not repeat
+  # that identical large inventory 344 times in a portable documentation index.
+  reference={k:runtime[k]for k in ('commit','tree','wheel_sha256')if k in runtime} if runtime==binding else runtime
+  record=dict(id=r['id'],language=r['language'],source=source.relative_to(ROOT).as_posix(),source_sha256=sha(source),installed_returncode=0,runtime_binding=reference,artifact=None)
+  if runtime==binding:record['runtime_binding_ref']='runtime_binding'
   if r['image_required']:
    p=proof.pop((r['id'],r['language']),None)
    if not p or not p['exactResizeBits']or any(s!='render_finished'for s in p['stage']):raise ValueError('Native completion/data mismatch: '+r['id'])
    file=ROOT/'man/figures/readme-14'/(r['id']+'-'+r['language']+'.png')
    if not file.is_file():raise ValueError('Missing full-size capture')
-   record.update(artifact=file.relative_to(ROOT).as_posix(),artifact_sha256=sha(file),capture_size=p['viewport'],native_series_counts=[n['series']for n in p['native']],scientific_bits_unchanged=True,capture_origin='Regenerated from this exact installed program; no image reuse')
+   record.update(artifact=file.relative_to(ROOT).as_posix(),artifact_sha256=sha(file),capture_size=p.get('captureRect',p['viewport']),native_series_counts=[n['series']for n in p['native']],scientific_bits_unchanged=True,capture_origin='Actual installed native capture; current execution payload and renderer bytes verified' if index.exists() else 'Regenerated from this exact installed program; no image reuse')
   records.append(record)
  if proof:raise ValueError('Unmatched native image receipts')
  if len(records)!=344 or sum(bool(r['artifact'])for r in records)!=326:raise ValueError('Incomplete original/theme/configuration progression')

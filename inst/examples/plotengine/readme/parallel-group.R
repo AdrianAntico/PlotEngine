@@ -9,14 +9,8 @@ par_group <- data.table(
   remake = c(8, 16, 24, 14, 30, 12, 22, 28),
   score = c(30, 42, 18, 36, 14, 38, 26, 16),
   cohort = c(
-    "Weekday",
-    "Weekday",
-    "Weekday",
-    "Weekday",
-    "Weekend",
-    "Weekend",
-    "Weekend",
-    "Weekend"
+    "Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend",
+    "Weekend", "Weekend"
   )
 )
 

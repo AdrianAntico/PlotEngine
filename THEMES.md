@@ -5,14 +5,14 @@
 
 All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.
 
-| Visual collection | Themes |
+| Installed preview | Visual collection and themes |
 | --- | --- |
-| [Signature collection](#theme-collection-signature) | [studio](#theme-studio) / [nocturne](#theme-nocturne) / [editorial](#theme-editorial) / [aurora](#theme-aurora) / [copper](#theme-copper) / [ink](#theme-ink) |
-| [Scientific and field notebooks](#theme-collection-scientific) | [laboratory](#theme-laboratory) / [fieldnotes](#theme-fieldnotes) / [blueprint](#theme-blueprint) / [observatory](#theme-observatory) / [clinical](#theme-clinical) / [atlas](#theme-atlas) |
-| [Publication and print](#theme-collection-publication) | [journal](#theme-journal) / [gazette](#theme-gazette) / [folio](#theme-folio) / [letterpress](#theme-letterpress) / [vellum](#theme-vellum) |
-| [Quiet and light](#theme-collection-light) | [silence](#theme-silence) / [porcelain](#theme-porcelain) / [linen](#theme-linen) / [arctic](#theme-arctic) / [contrast-light](#theme-contrast-light) |
-| [Dark and high contrast](#theme-collection-dark) | [graphite](#theme-graphite) / [slate](#theme-slate) / [velvet](#theme-velvet) / [ember](#theme-ember) / [circuit](#theme-circuit) / [contrast-dark](#theme-contrast-dark) |
-| [Expressive and graphic](#theme-collection-expressive) | [signal](#theme-signal) / [swiss](#theme-swiss) / [bauhaus](#theme-bauhaus) / [orchid](#theme-orchid) |
+| <a href="#theme-collection-signature"><img src="man/figures/readme-14/theme-studio-python.png" width="176" alt="Signature collection installed preview"></a> | **[Signature collection](#theme-collection-signature)**<br>[studio](#theme-studio) / [nocturne](#theme-nocturne) / [editorial](#theme-editorial) / [aurora](#theme-aurora) / [copper](#theme-copper) / [ink](#theme-ink) |
+| <a href="#theme-collection-scientific"><img src="man/figures/readme-14/theme-laboratory-python.png" width="176" alt="Scientific and field notebooks installed preview"></a> | **[Scientific and field notebooks](#theme-collection-scientific)**<br>[laboratory](#theme-laboratory) / [fieldnotes](#theme-fieldnotes) / [blueprint](#theme-blueprint) / [observatory](#theme-observatory) / [clinical](#theme-clinical) / [atlas](#theme-atlas) |
+| <a href="#theme-collection-publication"><img src="man/figures/readme-14/theme-journal-python.png" width="176" alt="Publication and print installed preview"></a> | **[Publication and print](#theme-collection-publication)**<br>[journal](#theme-journal) / [gazette](#theme-gazette) / [folio](#theme-folio) / [letterpress](#theme-letterpress) / [vellum](#theme-vellum) |
+| <a href="#theme-collection-light"><img src="man/figures/readme-14/theme-silence-python.png" width="176" alt="Quiet and light installed preview"></a> | **[Quiet and light](#theme-collection-light)**<br>[silence](#theme-silence) / [porcelain](#theme-porcelain) / [linen](#theme-linen) / [arctic](#theme-arctic) / [contrast-light](#theme-contrast-light) |
+| <a href="#theme-collection-dark"><img src="man/figures/readme-14/theme-graphite-python.png" width="176" alt="Dark and high contrast installed preview"></a> | **[Dark and high contrast](#theme-collection-dark)**<br>[graphite](#theme-graphite) / [slate](#theme-slate) / [velvet](#theme-velvet) / [ember](#theme-ember) / [circuit](#theme-circuit) / [contrast-dark](#theme-contrast-dark) |
+| <a href="#theme-collection-expressive"><img src="man/figures/readme-14/theme-signal-python.png" width="176" alt="Expressive and graphic installed preview"></a> | **[Expressive and graphic](#theme-collection-expressive)**<br>[signal](#theme-signal) / [swiss](#theme-swiss) / [bauhaus](#theme-bauhaus) / [orchid](#theme-orchid) |
 
 <a id="theme-collection-signature"></a>
 <details>
@@ -33,7 +33,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -84,43 +99,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "studio"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -145,7 +178,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -196,43 +244,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "nocturne"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -257,7 +323,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -308,43 +389,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "editorial"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -369,7 +468,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -420,43 +534,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "aurora"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -481,7 +613,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -532,43 +679,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "copper"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -593,7 +758,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -644,43 +824,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "ink"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -711,7 +909,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -762,43 +975,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "laboratory"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -823,7 +1054,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -874,43 +1120,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "fieldnotes"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -935,7 +1199,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -986,43 +1265,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "blueprint"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1047,7 +1344,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1098,43 +1410,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "observatory"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1159,7 +1489,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1210,43 +1555,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "clinical"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1271,7 +1634,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1322,43 +1700,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "atlas"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1389,7 +1785,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1440,43 +1851,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "journal"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1501,7 +1930,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1552,43 +1996,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "gazette"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1613,7 +2075,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1664,43 +2141,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "folio"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1725,7 +2220,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1776,43 +2286,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "letterpress"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1837,7 +2365,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1888,43 +2431,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "vellum"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -1955,7 +2516,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2006,43 +2582,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "silence"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2067,7 +2661,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2118,43 +2727,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "porcelain"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2179,7 +2806,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2230,43 +2872,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "linen"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2291,7 +2951,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2342,43 +3017,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "arctic"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2403,7 +3096,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2454,43 +3162,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "contrast-light"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2521,7 +3247,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2572,43 +3313,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "graphite"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2633,7 +3392,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2684,43 +3458,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "slate"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2745,7 +3537,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2796,43 +3603,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "velvet"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2857,7 +3682,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2908,43 +3748,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "ember"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -2969,7 +3827,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3020,43 +3893,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "circuit"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3081,7 +3972,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3132,43 +4038,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "contrast-dark"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3199,7 +4123,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3250,43 +4189,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "signal"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3311,7 +4268,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3362,43 +4334,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "swiss"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3423,7 +4413,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3474,43 +4479,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "bauhaus"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3535,7 +4558,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -3586,43 +4624,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "orchid"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -3650,7 +4706,13 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0], 'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0],
+        'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0],
+    },
+)
 
 print(data)
 
@@ -3719,58 +4781,81 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
-  Month=c("Jan","Feb","Mar","Apr","May","Jun"),
-  Observed=c(24,32,29,45,48,58),
-  Comparison=c(27,29,36,39,47,52)
+  Month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  Observed = c(24, 32, 29, 45, 48, 58),
+  Comparison = c(27, 29, 36, 39, 47, 52)
 )
+
 print(data)
+
 base <- Theme(
   "studio"
 )
+
 research <- Theme(
   "research",
-  extends=base,
-  LineStyleParams=LineStyleParams(width=4),
-  TitleParams=TitleParams(
-    TextStyleParams=TextStyleParams(
-      fontSize=24,
-      fontFamily="Georgia, serif"
+  extends = base,
+  LineStyleParams = LineStyleParams(
+    width = 4
+  ),
+  TitleParams = TitleParams(
+    TextStyleParams = TextStyleParams(
+      fontSize = 24,
+      fontFamily = "Georgia, serif"
     )
   )
 )
+
 print(research)
-path <- tempfile(fileext=".json")
-Save(research,path)
+
+path <- tempfile(
+  fileext = ".json"
+)
+
+Save(
+  research,
+  path
+)
+
 restored <- Open(
   path
 )
+
 chart <- Lines(
   data,
-  x="Month",
-  y=c("Observed","Comparison"),
-  theme=base
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = base
 )
+
 customized <- Lines(
   data,
-  x="Month",
-  y=c("Observed","Comparison"),
-  theme=restored
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = restored
 )
+
 customized <- Update(
   customized,
-  SeriesParams=SeriesParams(target="Comparison",
-    LineStyleParams=LineStyleParams(
-      type="dashed",
-      width=2
+  SeriesParams = SeriesParams(
+    target = "Comparison",
+    LineStyleParams = LineStyleParams(
+      type = "dashed",
+      width = 2
     )
   )
 )
 
 chart <- Display(
-  list(Inherited=chart, "Targeted"=customized),
-  columns=2
+  list(
+    Inherited = chart,
+    Targeted = customized
+  ),
+  columns = 2
 )
 ```
 

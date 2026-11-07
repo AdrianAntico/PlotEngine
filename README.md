@@ -1,5 +1,14 @@
 # PlotEngine
 
+[![PlotEngine architecture: prepared values to living visualizations](man/figures/plotengine-architecture.png)](docs/architecture/plotengine.svg)
+
+**Prepared values. Intelligent presentation. Native ECharts power.**
+
+33 chart families, 32 themes, typed configuration, responsive compositions and editable scientific state in R and Python. Start with a table and the columns; reveal only the examples you need.
+
+<details>
+<summary>How PlotEngine treats supplied values, scientific context and provenance</summary>
+
 PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
 
 A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.
@@ -7,6 +16,8 @@ A forest interval, histogram count, survival curve, and node annotation are supp
 The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
 
 This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/bb42b5f25b908d25706591798ade181985b570a1/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.
+
+</details>
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -19,15 +30,15 @@ Each full-sized picture introduces a family. Follow its link to minimal, labeled
 
 Find a family below, or expand one category for visual previews. Every preview links to its full-size image. Family links land on a labeled disclosure; individual examples and themes also have direct anchors. Browser Find can reveal text inside disclosures.
 
-| Visual category | Chart families and workflows |
+| See the result | Find your task and chart family |
 | --- | --- |
-| [Foundational visualizations](#gallery-foundational) | [Areas](#areas) / [Bars](#bars) / [Funnel](#funnel) / [Gauge](#gauge) / [Lines](#lines) / [Pie](#pie) / [Points](#points) |
-| [Statistical and distribution visualizations](#gallery-statistical) | [Boxes](#boxes) / [Diagnostics](#diagnostics) / [Distribution](#distribution) / [Forest](#forest) / [Histogram](#histogram) |
-| [Multivariate and scientific visualizations](#gallery-scientific) | [Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
-| [Relationships and hierarchies](#gallery-relationships) | [Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
-| [Temporal and dynamic visualization](#gallery-temporal) | [Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
-| [Composition and display](#gallery-composition) | [Display, tabs, and sections](#composition) |
-| [Customization and advanced APIs](#gallery-advanced) | [Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
+| <a href="man/figures/readme-14/lines-single-minimal-python.png"><img src="man/figures/readme-14/lines-single-minimal-python.png" width="176" alt="Foundational visualizations - full-size native chart"></a> | **[Foundational visualizations](#gallery-foundational)**<br>Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.<br>[Areas](#areas) / [Bars](#bars) / [Funnel](#funnel) / [Gauge](#gauge) / [Lines](#lines) / [Pie](#pie) / [Points](#points) |
+| <a href="man/figures/readme-14/histogram-minimal-python.png"><img src="man/figures/readme-14/histogram-minimal-python.png" width="176" alt="Statistical and distribution visualizations - full-size native chart"></a> | **[Statistical and distribution visualizations](#gallery-statistical)**<br>Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.<br>[Boxes](#boxes) / [Diagnostics](#diagnostics) / [Distribution](#distribution) / [Forest](#forest) / [Histogram](#histogram) |
+| <a href="man/figures/readme-14/heatmap-minimal-python.png"><img src="man/figures/readme-14/heatmap-minimal-python.png" width="176" alt="Multivariate and scientific visualizations - full-size native chart"></a> | **[Multivariate and scientific visualizations](#gallery-scientific)**<br>Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.<br>[Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
+| <a href="man/figures/readme-14/network-minimal-python.png"><img src="man/figures/readme-14/network-minimal-python.png" width="176" alt="Relationships and hierarchies - full-size native chart"></a> | **[Relationships and hierarchies](#gallery-relationships)**<br>Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.<br>[Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
+| <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" width="176" alt="Temporal and dynamic visualization - full-size native chart"></a> | **[Temporal and dynamic visualization](#gallery-temporal)**<br>Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.<br>[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
+| <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" width="176" alt="Composition and display - full-size native chart"></a> | **[Composition and display](#gallery-composition)**<br>group and display on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.<br>[Display, tabs, and sections](#composition) |
+| <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" width="176" alt="Customization and advanced APIs - full-size native chart"></a> | **[Customization and advanced APIs](#gallery-advanced)**<br>Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.<br>[Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
 
 <a id="gallery-foundational"></a>
 <details>
@@ -141,7 +152,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -161,14 +187,21 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
@@ -205,7 +238,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -237,7 +285,7 @@ chart = pe.Update(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -247,7 +295,7 @@ chart = pe.Update(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 ```
@@ -263,25 +311,60 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
   theme = "editorial",
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -306,21 +389,49 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
 chart = pe.NativeChart(
-    SeriesParams=[pe.SeriesParams(type="line", data=sales["amount"].to_list())],
+    SeriesParams=[pe.SeriesParams(type='line', data=sales['amount'].to_list())],
     AxisParams=[
-        pe.AxisParams(axis="x", type="category", data=sales["month"].to_list()),
-        pe.AxisParams(axis="y", type="value"),
+        pe.AxisParams(
+            axis='x',
+            type='category',
+            data=sales['month'].to_list(),
+        ),
+        pe.AxisParams(
+            axis='y',
+            type='value',
+        ),
     ],
-    TitleParams=pe.TitleParams(text="Counter takings"),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
 )
+
 chart = pe.Update(
     chart,
-    AxisParams=pe.AxisParams(axis="y", name="Takings"),
+    AxisParams=pe.AxisParams(
+        axis='y',
+        name='Takings',
+    ),
 )
 ```
 
@@ -335,24 +446,49 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
-)
-print(sales)
-chart <- NativeChart(
-  SeriesParams=list(SeriesParams(type="line", data=sales[["amount"]])),
-  AxisParams=list(
-    AxisParams(axis="x", type="category", data=sales[["month"]]),
-    AxisParams(axis="y", type="value")
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
   ),
-  TitleParams=TitleParams(text="Counter takings")
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
+print(sales)
+
+chart <- NativeChart(
+  SeriesParams = list(
+    SeriesParams(
+      type = "line",
+      data = sales[["amount"]]
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      type = "category",
+      data = sales[["month"]]
+    ),
+    AxisParams(
+      axis = "y",
+      type = "value"
+    )
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
+)
+
 chart <- Update(
   chart,
-  AxisParams=AxisParams(axis="y", name="Takings")
+  AxisParams = AxisParams(
+    axis = "y",
+    name = "Takings"
+  )
 )
 ```
 
@@ -377,7 +513,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -406,15 +557,17 @@ chart = pe.Update(
         orient='horizontal',
     ),
     DataZoomParams=[
-        pe.DataZoomParams(type='inside',filterMode='none'),
-        pe.DataZoomParams(type='slider',filterMode='none',bottom=38),
+        pe.DataZoomParams(
+            type='inside',
+            filterMode='none',
+        ),
+        pe.DataZoomParams(
+            type='slider',
+            filterMode='none',
+            bottom=38,
+        ),
     ],
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
 )
 ```
 
@@ -429,29 +582,61 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  LegendParams = PlotEngine::LegendParams(itemGap = 28),
-  TooltipParams = PlotEngine::TooltipParams(confine = TRUE)
-)
-chart <- PlotEngine::Update(
-  chart,
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal"),
-  DataZoomParams = list(
-    PlotEngine::DataZoomParams(type = "inside", filterMode = "none"),
-    PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)
+  TitleParams = TitleParams(
+    text = "Counter takings"
   ),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  )
+)
+
+chart <- Update(
+  chart,
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -471,8 +656,9 @@ Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary fi
 
 [Lines](#lines) / [Bars](#bars) / [Areas](#areas) / [Points](#points) / [Pie](#pie) / [Funnel](#funnel) / [Gauge](#gauge)
 
+<a id="lines"></a>
 
-### Lines
+### Lines <a href="man/figures/readme-14/lines-single-minimal-python.png"><img src="man/figures/readme-14/lines-single-minimal-python.png" align="right" width="160" alt="Lines - open full-size rendered example"></a>
 
 A line keeps every supplied point. A missing y stays missing.
 
@@ -490,7 +676,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -513,14 +714,21 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
@@ -547,7 +755,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -569,7 +792,7 @@ chart = pe.Lines(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 ```
@@ -585,20 +808,40 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  LabelParams = PlotEngine::LabelParams(show = TRUE),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  LabelParams = LabelParams(
+    show = TRUE
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -623,7 +866,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -650,7 +908,7 @@ chart = pe.Lines(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -660,7 +918,7 @@ chart = pe.Lines(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 
@@ -687,27 +945,66 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "editorial",
-  LegendParams = PlotEngine::LegendParams(itemGap = 28),
-  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -730,7 +1027,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -754,14 +1074,33 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -791,7 +1130,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -823,19 +1177,34 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = TitleParams(
+    text = "Takings and plan"
+  ),
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -858,7 +1227,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -889,21 +1281,44 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
   theme = "editorial",
-  TitleParams = PlotEngine::TitleParams(text = "By counter"),
-  LineStyleParams = PlotEngine::LineStyleParams(width = 4),
+  TitleParams = TitleParams(
+    text = "By counter"
+  ),
+  LineStyleParams = LineStyleParams(
+    width = 4
+  ),
   smooth = TRUE
 )
 ```
@@ -929,7 +1344,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -954,14 +1392,33 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -990,7 +1447,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1003,12 +1483,7 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
 )
 ```
 
@@ -1023,21 +1498,50 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 3),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  display = list(
+    type = "grid",
+    columns = 3
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -1060,7 +1564,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1083,7 +1610,7 @@ chart = pe.Lines(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
 )
 ```
@@ -1099,22 +1626,57 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  display = list(
+    type = "grid",
+    columns = 1,
+    gap = 12
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "aurora",
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  )
 )
 ```
 
@@ -1139,7 +1701,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1166,20 +1751,41 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
   display = "tabs",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
 ```
 
@@ -1202,7 +1808,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1229,20 +1858,41 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
   display = "sections",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings")
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
 ```
 
@@ -1267,7 +1917,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1279,7 +1952,12 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    display={'type': 'grid', 'layout': ['Harbor Harbor', 'Market Garden'], 'widths': [2, 1], 'breakpoints': {700: ['Harbor', 'Market', 'Garden']}},
+    display={
+        'type': 'grid',
+        'layout': ['Harbor Harbor', 'Market Garden'],
+        'widths': [2, 1],
+        'breakpoints': {700: ['Harbor', 'Market', 'Garden']},
+    },
 )
 ```
 
@@ -1294,20 +1972,48 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  display = list("type" = "grid", "layout" = c("Harbor Harbor", "Market Garden"), "widths" = c(2, 1), "breakpoints" = list("700" = c("Harbor", "Market", "Garden")))
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  display = list(
+    type = "grid",
+    layout = c("Harbor Harbor", "Market Garden"),
+    widths = c(2, 1),
+    breakpoints = list(
+      `700` = c("Harbor", "Market", "Garden")
+    )
+  )
 )
 ```
 
@@ -1332,7 +2038,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1347,7 +2068,7 @@ chart = pe.Lines(
                 type='dashed',
             ),
             name='Plan',
-        )
+        ),
     ],
     TitleParams=pe.TitleParams(
         text='Takings and plan',
@@ -1366,19 +2087,36 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Lines(
+
+chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  layers = list(PlotEngine::LineLayer(y = "plan", LineStyleParams = PlotEngine::LineStyleParams(type = "dashed"), name = "Plan")),
-  TitleParams = PlotEngine::TitleParams(text = "Takings and plan")
+  layers = list(
+    LineLayer(
+      y = "plan",
+      LineStyleParams = LineStyleParams(
+        type = "dashed"
+      ),
+      name = "Plan"
+    )
+  ),
+  TitleParams = TitleParams(
+    text = "Takings and plan"
+  )
 )
 ```
 
@@ -1391,9 +2129,11 @@ chart <- PlotEngine::Lines(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="bars"></a>
 
-### Bars
+### Bars <a href="man/figures/readme-14/bars-single-minimal-python.png"><img src="man/figures/readme-14/bars-single-minimal-python.png" align="right" width="160" alt="Bars - open full-size rendered example"></a>
 
 Bars keep the supplied category order. Nothing is ranked unless you order the rows.
 
@@ -1411,7 +2151,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1434,14 +2189,21 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
@@ -1468,7 +2230,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1490,7 +2267,7 @@ chart = pe.Bars(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 ```
@@ -1506,20 +2283,40 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  LabelParams = PlotEngine::LabelParams(show = TRUE),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  LabelParams = LabelParams(
+    show = TRUE
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -1544,7 +2341,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1571,7 +2383,7 @@ chart = pe.Bars(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -1581,7 +2393,7 @@ chart = pe.Bars(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 
@@ -1608,27 +2420,66 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "editorial",
-  LegendParams = PlotEngine::LegendParams(itemGap = 28),
-  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -1651,7 +2502,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1675,14 +2549,33 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -1712,7 +2605,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -1744,19 +2652,34 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = TitleParams(
+    text = "Takings and plan"
+  ),
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -1779,7 +2702,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1807,19 +2753,40 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
+  TitleParams = TitleParams(
+    text = "Stacked counters"
+  ),
   theme = "ink",
   stack = "total"
 )
@@ -1846,7 +2813,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1871,14 +2861,33 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -1907,7 +2916,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -1920,12 +2952,7 @@ chart = pe.Bars(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
 )
 ```
 
@@ -1940,21 +2967,50 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 2),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  display = list(
+    type = "grid",
+    columns = 2
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -1977,7 +3033,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2000,7 +3079,7 @@ chart = pe.Bars(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
 )
 ```
@@ -2016,22 +3095,57 @@ chart = pe.Bars(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Bars(
+
+chart <- Bars(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  display = list(
+    type = "grid",
+    columns = 1,
+    gap = 12
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "aurora",
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  )
 )
 ```
 
@@ -2044,9 +3158,11 @@ chart <- PlotEngine::Bars(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="areas"></a>
 
-### Areas
+### Areas <a href="man/figures/readme-14/areas-single-minimal-python.png"><img src="man/figures/readme-14/areas-single-minimal-python.png" align="right" width="160" alt="Areas - open full-size rendered example"></a>
 
 An area is a line with a fill. The y values stay the values you supplied.
 
@@ -2064,7 +3180,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2087,14 +3218,21 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales,
   x = "month",
   y = "amount",
@@ -2121,7 +3259,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2143,7 +3296,7 @@ chart = pe.Areas(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 ```
@@ -2159,20 +3312,40 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  LabelParams = PlotEngine::LabelParams(show = TRUE),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  LabelParams = LabelParams(
+    show = TRUE
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -2197,7 +3370,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2224,7 +3412,7 @@ chart = pe.Areas(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -2234,7 +3422,7 @@ chart = pe.Areas(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 
@@ -2261,27 +3449,66 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales,
   x = "month",
   y = "amount",
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "editorial",
-  LegendParams = PlotEngine::LegendParams(itemGap = 28),
-  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Month"), PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -2304,7 +3531,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2328,14 +3578,33 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -2365,7 +3634,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -2397,19 +3681,34 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales,
   x = "month",
   y = c("amount", "plan"),
-  TitleParams = PlotEngine::TitleParams(text = "Takings and plan"),
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  TitleParams = TitleParams(
+    text = "Takings and plan"
+  ),
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -2432,7 +3731,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2463,22 +3785,45 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  TitleParams = PlotEngine::TitleParams(text = "Stacked counters"),
+  TitleParams = TitleParams(
+    text = "Stacked counters"
+  ),
   theme = "ink",
   stack = "total",
-  AreaStyleParams = PlotEngine::AreaStyleParams(opacity = 0.45)
+  AreaStyleParams = AreaStyleParams(
+    opacity = 0.45
+  )
 )
 ```
 
@@ -2503,7 +3848,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2528,14 +3896,33 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales_region,
   x = "month",
   y = "amount",
@@ -2564,7 +3951,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2577,12 +3987,7 @@ chart = pe.Areas(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
 )
 ```
 
@@ -2597,21 +4002,50 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 2),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  display = list(
+    type = "grid",
+    columns = 2
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -2634,7 +4068,30 @@ import polars as pl
 
 import plotengine as pe
 
-sales_region = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep', 'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0, 30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0, 30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0, 24.0, 28.0, 15.0, 38.0, 35.0, 26.0]})
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
 
 print(sales_region)
 
@@ -2657,7 +4114,7 @@ chart = pe.Areas(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
 )
 ```
@@ -2673,22 +4130,57 @@ chart = pe.Areas(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales_region <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jul","Jul","Jul","Aug","Aug","Aug","Sep","Sep","Sep","Oct","Oct","Oct","Nov","Nov","Nov","Dec","Dec","Dec"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,16,22,14,22,26,18,28,30,21,34,33,24,40,36,27,46,39,30,44,38,28,36,34,22,30,31,18,24,28,15,38,35,26)
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
 )
+
 print(sales_region)
-chart <- PlotEngine::Areas(
+
+chart <- Areas(
   data = sales_region,
   x = "month",
   y = "amount",
   group = "region",
-  display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  TitleParams = PlotEngine::TitleParams(text = "Counter takings"),
+  display = list(
+    type = "grid",
+    columns = 1,
+    gap = 12
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
   theme = "aurora",
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  )
 )
 ```
 
@@ -2701,9 +4193,11 @@ chart <- PlotEngine::Areas(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="points"></a>
 
-### Points
+### Points <a href="man/figures/readme-14/points-single-minimal-python.png"><img src="man/figures/readme-14/points-single-minimal-python.png" align="right" width="160" alt="Points - open full-size rendered example"></a>
 
 Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated.
 
@@ -2721,7 +4215,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -2744,14 +4258,30 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
@@ -2780,7 +4310,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -2801,7 +4351,7 @@ chart = pe.Points(
         pe.AxisParams(
             axis='y',
             name='Plan',
-        )
+        ),
     ],
 )
 ```
@@ -2817,21 +4367,48 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
   group = "region",
   symbolSize = 16,
-  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
+  TitleParams = TitleParams(
+    text = "Tickets and plan"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Ticket"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Plan"
+    )
+  )
 )
 ```
 
@@ -2856,7 +4433,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -2883,7 +4480,7 @@ chart = pe.Points(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -2893,7 +4490,7 @@ chart = pe.Points(
         pe.AxisParams(
             axis='y',
             name='Plan',
-        )
+        ),
     ],
 )
 
@@ -2920,27 +4517,75 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
-  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
+  TitleParams = TitleParams(
+    text = "Tickets and plan"
+  ),
   theme = "editorial",
-  LegendParams = PlotEngine::LegendParams(itemGap = 28),
-  TooltipParams = PlotEngine::TooltipParams(confine = TRUE),
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38)),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Ticket"), PlotEngine::AxisParams(axis = "y", name = "Plan"))
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Ticket"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Plan"
+    )
+  )
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "center", top = NULL, bottom = 8, orient = "horizontal")
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  )
 )
 ```
 
@@ -2963,7 +4608,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -2987,14 +4652,30 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
@@ -3024,7 +4705,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -3057,20 +4758,43 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
   group = "region",
-  TitleParams = PlotEngine::TitleParams(text = "By counter"),
-  LegendParams = PlotEngine::LegendParams(show = TRUE, left = "right", top = "middle", orient = "vertical"),
+  TitleParams = TitleParams(
+    text = "By counter"
+  ),
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "right",
+    top = "middle",
+    orient = "vertical"
+  ),
   symbolSize = 16
 )
 ```
@@ -3094,7 +4818,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -3116,7 +4860,7 @@ chart = pe.Points(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
 )
 ```
@@ -3132,21 +4876,49 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
   group = "region",
-  TitleParams = PlotEngine::TitleParams(text = "By counter"),
+  TitleParams = TitleParams(
+    text = "By counter"
+  ),
   theme = "editorial",
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  )
 )
 ```
 
@@ -3171,7 +4943,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -3196,14 +4988,30 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
@@ -3232,7 +5040,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -3245,12 +5073,7 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Plan',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Plan')],
 )
 ```
 
@@ -3265,21 +5088,47 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
   group = "region",
-  display = list("type" = "grid", "columns" = 2),
-  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Plan"))
+  display = list(
+    type = "grid",
+    columns = 2
+  ),
+  TitleParams = TitleParams(
+    text = "Tickets and plan"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Plan"
+    )
+  )
 )
 ```
 
@@ -3302,7 +5151,27 @@ import polars as pl
 
 import plotengine as pe
 
-orders = pl.DataFrame({'region': ['Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden'], 'amount': [22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0, 30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0, 14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0], 'plan': [24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0, 32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0, 18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0]})
+orders = pl.DataFrame(
+    {
+        'region': [
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Harbor',
+            'Harbor', 'Harbor', 'Harbor', 'Harbor', 'Market', 'Market',
+            'Market', 'Market', 'Market', 'Market', 'Market', 'Market',
+            'Market', 'Market', 'Garden', 'Garden', 'Garden', 'Garden',
+            'Garden', 'Garden', 'Garden', 'Garden', 'Garden', 'Garden',
+        ],
+        'amount': [
+            22.0, 28.0, 31.0, 35.0, 18.0, 40.0, 26.0, 33.0, 29.0, 37.0,
+            30.0, 34.0, 27.0, 41.0, 25.0, 36.0, 32.0, 38.0, 23.0, 45.0,
+            14.0, 19.0, 16.0, 22.0, 12.0, 25.0, 18.0, 21.0, 15.0, 27.0,
+        ],
+        'plan': [
+            24.0, 26.0, 30.0, 33.0, 22.0, 36.0, 28.0, 31.0, 27.0, 34.0,
+            32.0, 33.0, 29.0, 37.0, 28.0, 35.0, 30.0, 36.0, 26.0, 40.0,
+            18.0, 20.0, 17.0, 21.0, 15.0, 23.0, 19.0, 22.0, 16.0, 24.0,
+        ],
+    },
+)
 
 print(orders)
 
@@ -3325,7 +5194,7 @@ chart = pe.Points(
             type='slider',
             filterMode='none',
             bottom=38,
-        )
+        ),
     ],
 )
 ```
@@ -3341,22 +5210,54 @@ chart = pe.Points(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 orders <- data.table(
-  region=c("Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Harbor","Market","Market","Market","Market","Market","Market","Market","Market","Market","Market","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden","Garden"),
-  amount=c(22,28,31,35,18,40,26,33,29,37,30,34,27,41,25,36,32,38,23,45,14,19,16,22,12,25,18,21,15,27),
-  plan=c(24,26,30,33,22,36,28,31,27,34,32,33,29,37,28,35,30,36,26,40,18,20,17,21,15,23,19,22,16,24)
+  region = c(
+    "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor", "Harbor",
+    "Harbor", "Harbor", "Harbor", "Market", "Market", "Market", "Market",
+    "Market", "Market", "Market", "Market", "Market", "Market", "Garden",
+    "Garden", "Garden", "Garden", "Garden", "Garden", "Garden", "Garden",
+    "Garden", "Garden"
+  ),
+  amount = c(
+    22, 28, 31, 35, 18, 40, 26, 33, 29, 37, 30, 34, 27, 41, 25, 36, 32, 38,
+    23, 45, 14, 19, 16, 22, 12, 25, 18, 21, 15, 27
+  ),
+  plan = c(
+    24, 26, 30, 33, 22, 36, 28, 31, 27, 34, 32, 33, 29, 37, 28, 35, 30, 36,
+    26, 40, 18, 20, 17, 21, 15, 23, 19, 22, 16, 24
+  )
 )
+
 print(orders)
-chart <- PlotEngine::Points(
+
+chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
   group = "region",
-  display = list("type" = "grid", "columns" = 1, "gap" = 12),
-  TitleParams = PlotEngine::TitleParams(text = "Tickets and plan"),
+  display = list(
+    type = "grid",
+    columns = 1,
+    gap = 12
+  ),
+  TitleParams = TitleParams(
+    text = "Tickets and plan"
+  ),
   theme = "aurora",
-  DataZoomParams = list(PlotEngine::DataZoomParams(type = "inside", filterMode = "none"), PlotEngine::DataZoomParams(type = "slider", filterMode = "none", bottom = 38))
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      filterMode = "none"
+    ),
+    DataZoomParams(
+      type = "slider",
+      filterMode = "none",
+      bottom = 38
+    )
+  )
 )
 ```
 
@@ -3369,9 +5270,11 @@ chart <- PlotEngine::Points(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="pie"></a>
 
-### Pie
+### Pie <a href="man/figures/readme-14/pie-minimal-python.png"><img src="man/figures/readme-14/pie-minimal-python.png" align="right" width="160" alt="Pie - open full-size rendered example"></a>
 
 Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you.
 
@@ -3389,7 +5292,12 @@ import polars as pl
 
 import plotengine as pe
 
-pie = pl.DataFrame({'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+pie = pl.DataFrame(
+    {
+        'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'],
+        'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0],
+    },
+)
 
 print(pie)
 
@@ -3412,13 +5320,17 @@ chart = pe.Pie(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 pie <- data.table(
-  name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  n=c(86,54,41,63,22,14)
+  name = c("Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"),
+  n = c(86, 54, 41, 63, 22, 14)
 )
+
 print(pie)
-chart <- PlotEngine::Pie(
+
+chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
@@ -3445,7 +5357,12 @@ import polars as pl
 
 import plotengine as pe
 
-pie = pl.DataFrame({'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0]})
+pie = pl.DataFrame(
+    {
+        'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'],
+        'n': [86.0, 54.0, 41.0, 63.0, 22.0, 14.0],
+    },
+)
 
 print(pie)
 
@@ -3471,17 +5388,23 @@ chart = pe.Pie(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 pie <- data.table(
-  name=c("Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  n=c(86,54,41,63,22,14)
+  name = c("Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"),
+  n = c(86, 54, 41, 63, 22, 14)
 )
+
 print(pie)
-chart <- PlotEngine::Pie(
+
+chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
-  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
+  TitleParams = TitleParams(
+    text = "Counter mix"
+  ),
   radius = c("55%", "75%")
 )
 ```
@@ -3507,7 +5430,22 @@ import polars as pl
 
 import plotengine as pe
 
-pie_desk = pl.DataFrame({'name': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other', 'Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'n': [40.0, 28.0, 18.0, 32.0, 10.0, 6.0, 46.0, 26.0, 23.0, 31.0, 12.0, 8.0], 'desk': ['Front', 'Front', 'Front', 'Front', 'Front', 'Front', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio']})
+pie_desk = pl.DataFrame(
+    {
+        'name': [
+            'Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other',
+            'Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other',
+        ],
+        'n': [
+            40.0, 28.0, 18.0, 32.0, 10.0, 6.0, 46.0, 26.0, 23.0, 31.0,
+            12.0, 8.0,
+        ],
+        'desk': [
+            'Front', 'Front', 'Front', 'Front', 'Front', 'Front', 'Patio',
+            'Patio', 'Patio', 'Patio', 'Patio', 'Patio',
+        ],
+    },
+)
 
 print(pie_desk)
 
@@ -3535,18 +5473,30 @@ chart = pe.Pie(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 pie_desk <- data.table(
-  name=c("Espresso","Tea","Pastry","Lunch","Retail","Other","Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  n=c(40,28,18,32,10,6,46,26,23,31,12,8),
-  desk=c("Front","Front","Front","Front","Front","Front","Patio","Patio","Patio","Patio","Patio","Patio")
+  name = c(
+    "Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other", "Espresso",
+    "Tea", "Pastry", "Lunch", "Retail", "Other"
+  ),
+  n = c(40, 28, 18, 32, 10, 6, 46, 26, 23, 31, 12, 8),
+  desk = c(
+    "Front", "Front", "Front", "Front", "Front", "Front", "Patio", "Patio",
+    "Patio", "Patio", "Patio", "Patio"
+  )
 )
+
 print(pie_desk)
-chart <- PlotEngine::Pie(
+
+chart <- Pie(
   data = pie_desk,
   label = "name",
   value = "n",
-  TitleParams = PlotEngine::TitleParams(text = "Counter mix"),
+  TitleParams = TitleParams(
+    text = "Counter mix"
+  ),
   group = "desk",
   display = "grid",
   roseType = "area"
@@ -3562,9 +5512,11 @@ chart <- PlotEngine::Pie(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="funnel"></a>
 
-### Funnel
+### Funnel <a href="man/figures/readme-14/funnel-minimal-python.png"><img src="man/figures/readme-14/funnel-minimal-python.png" align="right" width="160" alt="Funnel - open full-size rendered example"></a>
 
 Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display.
 
@@ -3582,7 +5534,12 @@ import polars as pl
 
 import plotengine as pe
 
-funnel_a = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_a = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [120.0, 74.0, 41.0, 28.0, 16.0],
+    },
+)
 
 print(funnel_a)
 
@@ -3605,13 +5562,17 @@ chart = pe.Funnel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 funnel_a <- data.table(
-  stage=c("Visit","Inquire","Propose","Revise","Commit"),
-  n=c(120,74,41,28,16)
+  stage = c("Visit", "Inquire", "Propose", "Revise", "Commit"),
+  n = c(120, 74, 41, 28, 16)
 )
+
 print(funnel_a)
-chart <- PlotEngine::Funnel(
+
+chart <- Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
@@ -3640,7 +5601,12 @@ import polars as pl
 
 import plotengine as pe
 
-funnel_a = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_a = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [120.0, 74.0, 41.0, 28.0, 16.0],
+    },
+)
 
 print(funnel_a)
 
@@ -3666,17 +5632,23 @@ chart = pe.Funnel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 funnel_a <- data.table(
-  stage=c("Visit","Inquire","Propose","Revise","Commit"),
-  n=c(120,74,41,28,16)
+  stage = c("Visit", "Inquire", "Propose", "Revise", "Commit"),
+  n = c(120, 74, 41, 28, 16)
 )
+
 print(funnel_a)
-chart <- PlotEngine::Funnel(
+
+chart <- Funnel(
   data = funnel_a[order(-n)],
   label = "stage",
   value = "n",
-  TitleParams = PlotEngine::TitleParams(text = "Visits to commits")
+  TitleParams = TitleParams(
+    text = "Visits to commits"
+  )
 )
 ```
 
@@ -3699,9 +5671,19 @@ import polars as pl
 
 import plotengine as pe
 
-funnel_a = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [120.0, 74.0, 41.0, 28.0, 16.0]})
+funnel_a = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [120.0, 74.0, 41.0, 28.0, 16.0],
+    },
+)
 
-funnel_b = pl.DataFrame({'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'], 'n': [90.0, 60.0, 33.0, 20.0, 11.0]})
+funnel_b = pl.DataFrame(
+    {
+        'stage': ['Visit', 'Inquire', 'Propose', 'Revise', 'Commit'],
+        'n': [90.0, 60.0, 33.0, 20.0, 11.0],
+    },
+)
 
 print(funnel_a)
 
@@ -3724,7 +5706,7 @@ chart = pe.Display(
             TitleParams=pe.TitleParams(
                 text='Patio',
             ),
-        )
+        ),
     ],
     columns=2,
     titles=['Front', 'Patio'],
@@ -3742,19 +5724,42 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 funnel_a <- data.table(
-  stage=c("Visit","Inquire","Propose","Revise","Commit"),
-  n=c(120,74,41,28,16)
+  stage = c("Visit", "Inquire", "Propose", "Revise", "Commit"),
+  n = c(120, 74, 41, 28, 16)
 )
+
 funnel_b <- data.table(
-  stage=c("Visit","Inquire","Propose","Revise","Commit"),
-  n=c(90,60,33,20,11)
+  stage = c("Visit", "Inquire", "Propose", "Revise", "Commit"),
+  n = c(90, 60, 33, 20, 11)
 )
+
 print(funnel_a)
+
 print(funnel_b)
-chart <- PlotEngine::Display(
-  list(PlotEngine::Funnel(data = funnel_a, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Front")), PlotEngine::Funnel(data = funnel_b, label = "stage", value = "n", TitleParams = PlotEngine::TitleParams(text = "Patio"))),
+
+chart <- Display(
+  list(
+    Funnel(
+      data = funnel_a,
+      label = "stage",
+      value = "n",
+      TitleParams = TitleParams(
+        text = "Front"
+      )
+    ),
+    Funnel(
+      data = funnel_b,
+      label = "stage",
+      value = "n",
+      TitleParams = TitleParams(
+        text = "Patio"
+      )
+    )
+  ),
   columns = 2,
   titles = c("Front", "Patio")
 )
@@ -3769,9 +5774,11 @@ chart <- PlotEngine::Display(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="gauge"></a>
 
-### Gauge
+### Gauge <a href="man/figures/readme-14/gauge-minimal-python.png"><img src="man/figures/readme-14/gauge-minimal-python.png" align="right" width="160" alt="Gauge - open full-size rendered example"></a>
 
 One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent.
 
@@ -3789,7 +5796,9 @@ import polars as pl
 
 import plotengine as pe
 
-gauge = pl.DataFrame({'name': ['Roaster'], 'reading': [72.0]})
+gauge = pl.DataFrame(
+    {'name': ['Roaster'], 'reading': [72.0]},
+)
 
 print(gauge)
 
@@ -3814,13 +5823,17 @@ chart = pe.Gauge(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 gauge <- data.table(
-  name="Roaster",
-  reading=72
+  name = "Roaster",
+  reading = 72
 )
+
 print(gauge)
-chart <- PlotEngine::Gauge(
+
+chart <- Gauge(
   data = gauge,
   value = "reading",
   label = "name",
@@ -3851,7 +5864,9 @@ import polars as pl
 
 import plotengine as pe
 
-gauges = pl.DataFrame({'name': ['Roaster', 'Bar'], 'reading': [72.0, 64.0]})
+gauges = pl.DataFrame(
+    {'name': ['Roaster', 'Bar'], 'reading': [72.0, 64.0]},
+)
 
 print(gauges)
 
@@ -3878,19 +5893,25 @@ chart = pe.Gauge(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 gauges <- data.table(
-  name=c("Roaster","Bar"),
-  reading=c(72,64)
+  name = c("Roaster", "Bar"),
+  reading = c(72, 64)
 )
+
 print(gauges)
-chart <- PlotEngine::Gauge(
+
+chart <- Gauge(
   data = gauges,
   value = "reading",
   label = "name",
   min = 0,
   max = 100,
-  TitleParams = PlotEngine::TitleParams(text = "Stations")
+  TitleParams = TitleParams(
+    text = "Stations"
+  )
 )
 ```
 
@@ -3913,7 +5934,9 @@ import polars as pl
 
 import plotengine as pe
 
-gauge = pl.DataFrame({'name': ['Roaster'], 'reading': [72.0]})
+gauge = pl.DataFrame(
+    {'name': ['Roaster'], 'reading': [72.0]},
+)
 
 print(gauge)
 
@@ -3933,7 +5956,7 @@ chart = pe.Gauge(
                     width=14,
                 ),
             ),
-        )
+        ),
     ],
 )
 ```
@@ -3949,20 +5972,34 @@ chart = pe.Gauge(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 gauge <- data.table(
-  name="Roaster",
-  reading=72
+  name = "Roaster",
+  reading = 72
 )
+
 print(gauge)
-chart <- PlotEngine::Gauge(
+
+chart <- Gauge(
   data = gauge,
   value = "reading",
   label = "name",
   min = 0,
   max = 100,
-  TitleParams = PlotEngine::TitleParams(text = "Roaster"),
-  SeriesParams = list(PlotEngine::SeriesParams(AxisLineParams = PlotEngine::AxisLineParams(LineStyleParams = PlotEngine::LineStyleParams(width = 14))))
+  TitleParams = TitleParams(
+    text = "Roaster"
+  ),
+  SeriesParams = list(
+    SeriesParams(
+      AxisLineParams = AxisLineParams(
+        LineStyleParams = LineStyleParams(
+          width = 14
+        )
+      )
+    )
+  )
 )
 ```
 
@@ -3975,6 +6012,7 @@ chart <- PlotEngine::Gauge(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -3986,8 +6024,9 @@ Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are th
 
 [Histogram](#histogram) / [Distribution](#distribution) / [Boxes](#boxes) / [Forest](#forest) / [Diagnostics](#diagnostics)
 
+<a id="histogram"></a>
 
-### Histogram
+### Histogram <a href="man/figures/readme-14/histogram-minimal-python.png"><img src="man/figures/readme-14/histogram-minimal-python.png" align="right" width="160" alt="Histogram - open full-size rendered example"></a>
 
 Bins are the lower, upper, and count you supply. The chart does not bin raw observations.
 
@@ -4005,7 +6044,13 @@ import polars as pl
 
 import plotengine as pe
 
-hist = pl.DataFrame({'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], 'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], 'count': [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+hist = pl.DataFrame(
+    {
+        'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0],
+        'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        'count': [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0],
+    },
+)
 
 print(hist)
 
@@ -4029,14 +6074,18 @@ chart = pe.Histogram(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 hist <- data.table(
-  lower=c(0,10,20,30,40,50,60,70),
-  upper=c(10,20,30,40,50,60,70,80),
-  count=c(6,14,28,36,31,18,9,4)
+  lower = c(0, 10, 20, 30, 40, 50, 60, 70),
+  upper = c(10, 20, 30, 40, 50, 60, 70, 80),
+  count = c(6, 14, 28, 36, 31, 18, 9, 4)
 )
+
 print(hist)
-chart <- PlotEngine::Histogram(
+
+chart <- Histogram(
   data = hist,
   lower = "lower",
   upper = "upper",
@@ -4064,7 +6113,13 @@ import polars as pl
 
 import plotengine as pe
 
-hist = pl.DataFrame({'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], 'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], 'count': [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0]})
+hist = pl.DataFrame(
+    {
+        'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0],
+        'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0],
+        'count': [6.0, 14.0, 28.0, 36.0, 31.0, 18.0, 9.0, 4.0],
+    },
+)
 
 print(hist)
 
@@ -4086,7 +6141,7 @@ chart = pe.Update(
         pe.AxisParams(
             axis='y',
             name='Count',
-        )
+        ),
     ],
 )
 ```
@@ -4102,16 +6157,37 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 hist <- data.table(
-  lower=c(0,10,20,30,40,50,60,70),
-  upper=c(10,20,30,40,50,60,70,80),
-  count=c(6,14,28,36,31,18,9,4)
+  lower = c(0, 10, 20, 30, 40, 50, 60, 70),
+  upper = c(10, 20, 30, 40, 50, 60, 70, 80),
+  count = c(6, 14, 28, 36, 31, 18, 9, 4)
 )
+
 print(hist)
-chart <- PlotEngine::Update(
-  PlotEngine::Histogram(data = hist, lower = "lower", upper = "upper", count = "count", TitleParams = PlotEngine::TitleParams(text = "Counts")),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Bin"), PlotEngine::AxisParams(axis = "y", name = "Count"))
+
+chart <- Update(
+  Histogram(
+    data = hist,
+    lower = "lower",
+    upper = "upper",
+    count = "count",
+    TitleParams = TitleParams(
+      text = "Counts"
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Bin"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Count"
+    )
+  )
 )
 ```
 
@@ -4136,7 +6212,27 @@ import polars as pl
 
 import plotengine as pe
 
-hist_site = pl.DataFrame({'lower': [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0], 'upper': [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0], 'count': [4.0, 11.0, 22.0, 30.0, 24.0, 14.0, 7.0, 3.0, 8.0, 16.0, 26.0, 28.0, 22.0, 12.0, 6.0, 2.0], 'site': ['North', 'North', 'North', 'North', 'North', 'North', 'North', 'North', 'South', 'South', 'South', 'South', 'South', 'South', 'South', 'South']})
+hist_site = pl.DataFrame(
+    {
+        'lower': [
+            0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 10.0, 20.0,
+            30.0, 40.0, 50.0, 60.0, 70.0,
+        ],
+        'upper': [
+            10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 10.0, 20.0,
+            30.0, 40.0, 50.0, 60.0, 70.0, 80.0,
+        ],
+        'count': [
+            4.0, 11.0, 22.0, 30.0, 24.0, 14.0, 7.0, 3.0, 8.0, 16.0, 26.0,
+            28.0, 22.0, 12.0, 6.0, 2.0,
+        ],
+        'site': [
+            'North', 'North', 'North', 'North', 'North', 'North', 'North',
+            'North', 'South', 'South', 'South', 'South', 'South', 'South',
+            'South', 'South',
+        ],
+    },
+)
 
 print(hist_site)
 
@@ -4164,20 +6260,29 @@ chart = pe.Histogram(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 hist_site <- data.table(
-  lower=c(0,10,20,30,40,50,60,70,0,10,20,30,40,50,60,70),
-  upper=c(10,20,30,40,50,60,70,80,10,20,30,40,50,60,70,80),
-  count=c(4,11,22,30,24,14,7,3,8,16,26,28,22,12,6,2),
-  site=c("North","North","North","North","North","North","North","North","South","South","South","South","South","South","South","South")
+  lower = c(0, 10, 20, 30, 40, 50, 60, 70, 0, 10, 20, 30, 40, 50, 60, 70),
+  upper = c(10, 20, 30, 40, 50, 60, 70, 80, 10, 20, 30, 40, 50, 60, 70, 80),
+  count = c(4, 11, 22, 30, 24, 14, 7, 3, 8, 16, 26, 28, 22, 12, 6, 2),
+  site = c(
+    "North", "North", "North", "North", "North", "North", "North", "North",
+    "South", "South", "South", "South", "South", "South", "South", "South"
+  )
 )
+
 print(hist_site)
-chart <- PlotEngine::Histogram(
+
+chart <- Histogram(
   data = hist_site,
   lower = "lower",
   upper = "upper",
   count = "count",
-  TitleParams = PlotEngine::TitleParams(text = "Counts"),
+  TitleParams = TitleParams(
+    text = "Counts"
+  ),
   group = "site",
   display = "grid"
 )
@@ -4192,9 +6297,11 @@ chart <- PlotEngine::Histogram(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="distribution"></a>
 
-### Distribution
+### Distribution <a href="man/figures/readme-14/distribution-minimal-python.png"><img src="man/figures/readme-14/distribution-minimal-python.png" align="right" width="160" alt="Distribution - open full-size rendered example"></a>
 
 A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. display="grid" builds one chart per series.
 
@@ -4212,7 +6319,18 @@ import polars as pl
 
 import plotengine as pe
 
-dens = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], 'y': [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04]})
+dens = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0,
+            12.0,
+        ],
+        'y': [
+            0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28,
+            0.16, 0.08, 0.04,
+        ],
+    },
+)
 
 print(dens)
 
@@ -4236,13 +6354,20 @@ chart = pe.Distribution(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 dens <- data.table(
-  x=c(0,1,2,3,4,5,6,7,8,9,10,11,12),
-  y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04)
+  x = c(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+  y = c(
+    0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08,
+    0.04
+  )
 )
+
 print(dens)
-chart <- PlotEngine::Distribution(
+
+chart <- Distribution(
   data = dens,
   x = "x",
   y = "y",
@@ -4272,7 +6397,28 @@ import polars as pl
 
 import plotengine as pe
 
-dens_series = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], 'y': [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03], 'series': ['Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening']})
+dens_series = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0,
+            12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0,
+            11.0, 12.0,
+        ],
+        'y': [
+            0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28,
+            0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36,
+            0.22, 0.12, 0.08, 0.06, 0.04, 0.03,
+        ],
+        'series': [
+            'Morning', 'Morning', 'Morning', 'Morning', 'Morning',
+            'Morning', 'Morning', 'Morning', 'Morning', 'Morning',
+            'Morning', 'Morning', 'Morning', 'Evening', 'Evening',
+            'Evening', 'Evening', 'Evening', 'Evening', 'Evening',
+            'Evening', 'Evening', 'Evening', 'Evening', 'Evening',
+            'Evening',
+        ],
+    },
+)
 
 print(dens_series)
 
@@ -4299,20 +6445,39 @@ chart = pe.Distribution(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 dens_series <- data.table(
-  x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12),
-  y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03),
-  series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening")
+  x = c(
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+    10, 11, 12
+  ),
+  y = c(
+    0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08,
+    0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06,
+    0.04, 0.03
+  ),
+  series = c(
+    "Morning", "Morning", "Morning", "Morning", "Morning", "Morning",
+    "Morning", "Morning", "Morning", "Morning", "Morning", "Morning",
+    "Morning", "Evening", "Evening", "Evening", "Evening", "Evening",
+    "Evening", "Evening", "Evening", "Evening", "Evening", "Evening",
+    "Evening", "Evening"
+  )
 )
+
 print(dens_series)
-chart <- PlotEngine::Distribution(
+
+chart <- Distribution(
   data = dens_series,
   x = "x",
   y = "y",
   group = "series",
   kind = "density",
-  TitleParams = PlotEngine::TitleParams(text = "Curves")
+  TitleParams = TitleParams(
+    text = "Curves"
+  )
 )
 ```
 
@@ -4337,7 +6502,28 @@ import polars as pl
 
 import plotengine as pe
 
-dens_series = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0], 'y': [0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06, 0.04, 0.03], 'series': ['Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Morning', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening', 'Evening']})
+dens_series = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0,
+            12.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0,
+            11.0, 12.0,
+        ],
+        'y': [
+            0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28,
+            0.16, 0.08, 0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36,
+            0.22, 0.12, 0.08, 0.06, 0.04, 0.03,
+        ],
+        'series': [
+            'Morning', 'Morning', 'Morning', 'Morning', 'Morning',
+            'Morning', 'Morning', 'Morning', 'Morning', 'Morning',
+            'Morning', 'Morning', 'Morning', 'Evening', 'Evening',
+            'Evening', 'Evening', 'Evening', 'Evening', 'Evening',
+            'Evening', 'Evening', 'Evening', 'Evening', 'Evening',
+            'Evening',
+        ],
+    },
+)
 
 print(dens_series)
 
@@ -4365,19 +6551,38 @@ chart = pe.Distribution(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 dens_series <- data.table(
-  x=c(0,1,2,3,4,5,6,7,8,9,10,11,12,0,1,2,3,4,5,6,7,8,9,10,11,12),
-  y=c(0.04,0.08,0.16,0.28,0.42,0.55,0.62,0.58,0.44,0.28,0.16,0.08,0.04,0.08,0.18,0.32,0.48,0.58,0.52,0.36,0.22,0.12,0.08,0.06,0.04,0.03),
-  series=c("Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening","Evening")
+  x = c(
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
+    10, 11, 12
+  ),
+  y = c(
+    0.04, 0.08, 0.16, 0.28, 0.42, 0.55, 0.62, 0.58, 0.44, 0.28, 0.16, 0.08,
+    0.04, 0.08, 0.18, 0.32, 0.48, 0.58, 0.52, 0.36, 0.22, 0.12, 0.08, 0.06,
+    0.04, 0.03
+  ),
+  series = c(
+    "Morning", "Morning", "Morning", "Morning", "Morning", "Morning",
+    "Morning", "Morning", "Morning", "Morning", "Morning", "Morning",
+    "Morning", "Evening", "Evening", "Evening", "Evening", "Evening",
+    "Evening", "Evening", "Evening", "Evening", "Evening", "Evening",
+    "Evening", "Evening"
+  )
 )
+
 print(dens_series)
-chart <- PlotEngine::Distribution(
+
+chart <- Distribution(
   data = dens_series,
   x = "x",
   y = "y",
   kind = "density",
-  TitleParams = PlotEngine::TitleParams(text = "Curve"),
+  TitleParams = TitleParams(
+    text = "Curve"
+  ),
   group = "series",
   display = "grid"
 )
@@ -4392,9 +6597,11 @@ chart <- PlotEngine::Distribution(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="boxes"></a>
 
-### Boxes
+### Boxes <a href="man/figures/readme-14/boxes-minimal-python.png"><img src="man/figures/readme-14/boxes-minimal-python.png" align="right" width="160" alt="Boxes - open full-size rendered example"></a>
 
 Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers.
 
@@ -4412,7 +6619,16 @@ import polars as pl
 
 import plotengine as pe
 
-boxes = pl.DataFrame({'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'lower': [2.0, 2.0, 3.0, 8.0, 4.0, 1.0], 'q1': [3.5, 3.0, 4.0, 11.0, 9.0, 2.0], 'median': [4.5, 3.5, 5.5, 13.0, 14.0, 3.0], 'q3': [6.0, 4.5, 7.0, 16.0, 21.0, 5.0], 'upper': [9.0, 7.0, 11.0, 22.0, 36.0, 8.0]})
+boxes = pl.DataFrame(
+    {
+        'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'],
+        'lower': [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
+        'q1': [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
+        'median': [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
+        'q3': [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
+        'upper': [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
+    },
+)
 
 print(boxes)
 
@@ -4439,17 +6655,21 @@ chart = pe.Boxes(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 boxes <- data.table(
-  label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  lower=c(2,2,3,8,4,1),
-  q1=c(3.5,3,4,11,9,2),
-  median=c(4.5,3.5,5.5,13,14,3),
-  q3=c(6,4.5,7,16,21,5),
-  upper=c(9,7,11,22,36,8)
+  label = c("Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"),
+  lower = c(2, 2, 3, 8, 4, 1),
+  q1 = c(3.5, 3, 4, 11, 9, 2),
+  median = c(4.5, 3.5, 5.5, 13, 14, 3),
+  q3 = c(6, 4.5, 7, 16, 21, 5),
+  upper = c(9, 7, 11, 22, 36, 8)
 )
+
 print(boxes)
-chart <- PlotEngine::Boxes(
+
+chart <- Boxes(
   data = boxes,
   label = "label",
   lower = "lower",
@@ -4482,9 +6702,20 @@ import polars as pl
 
 import plotengine as pe
 
-boxes = pl.DataFrame({'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'], 'lower': [2.0, 2.0, 3.0, 8.0, 4.0, 1.0], 'q1': [3.5, 3.0, 4.0, 11.0, 9.0, 2.0], 'median': [4.5, 3.5, 5.5, 13.0, 14.0, 3.0], 'q3': [6.0, 4.5, 7.0, 16.0, 21.0, 5.0], 'upper': [9.0, 7.0, 11.0, 22.0, 36.0, 8.0]})
+boxes = pl.DataFrame(
+    {
+        'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Retail', 'Other'],
+        'lower': [2.0, 2.0, 3.0, 8.0, 4.0, 1.0],
+        'q1': [3.5, 3.0, 4.0, 11.0, 9.0, 2.0],
+        'median': [4.5, 3.5, 5.5, 13.0, 14.0, 3.0],
+        'q3': [6.0, 4.5, 7.0, 16.0, 21.0, 5.0],
+        'upper': [9.0, 7.0, 11.0, 22.0, 36.0, 8.0],
+    },
+)
 
-outliers = pl.DataFrame({'label': ['Espresso', 'Retail'], 'value': [12.0, 40.0]})
+outliers = pl.DataFrame(
+    {'label': ['Espresso', 'Retail'], 'value': [12.0, 40.0]},
+)
 
 print(boxes)
 
@@ -4516,22 +6747,28 @@ chart = pe.Boxes(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 boxes <- data.table(
-  label=c("Espresso","Tea","Pastry","Lunch","Retail","Other"),
-  lower=c(2,2,3,8,4,1),
-  q1=c(3.5,3,4,11,9,2),
-  median=c(4.5,3.5,5.5,13,14,3),
-  q3=c(6,4.5,7,16,21,5),
-  upper=c(9,7,11,22,36,8)
+  label = c("Espresso", "Tea", "Pastry", "Lunch", "Retail", "Other"),
+  lower = c(2, 2, 3, 8, 4, 1),
+  q1 = c(3.5, 3, 4, 11, 9, 2),
+  median = c(4.5, 3.5, 5.5, 13, 14, 3),
+  q3 = c(6, 4.5, 7, 16, 21, 5),
+  upper = c(9, 7, 11, 22, 36, 8)
 )
+
 outliers <- data.table(
-  label=c("Espresso","Retail"),
-  value=c(12,40)
+  label = c("Espresso", "Retail"),
+  value = c(12, 40)
 )
+
 print(boxes)
+
 print(outliers)
-chart <- PlotEngine::Boxes(
+
+chart <- Boxes(
   data = boxes,
   label = "label",
   lower = "lower",
@@ -4540,7 +6777,9 @@ chart <- PlotEngine::Boxes(
   q3 = "q3",
   upper = "upper",
   outliers = outliers,
-  TitleParams = PlotEngine::TitleParams(text = "Summaries")
+  TitleParams = TitleParams(
+    text = "Summaries"
+  )
 )
 ```
 
@@ -4565,7 +6804,23 @@ import polars as pl
 
 import plotengine as pe
 
-boxes_lab = pl.DataFrame({'label': ['Espresso', 'Tea', 'Pastry', 'Lunch', 'Espresso', 'Tea', 'Pastry', 'Lunch'], 'lower': [2.0, 2.0, 3.0, 8.0, 2.2, 1.8, 3.4, 7.5], 'q1': [3.5, 3.0, 4.0, 11.0, 3.8, 2.8, 4.4, 10.5], 'median': [4.5, 3.5, 5.5, 13.0, 4.8, 3.6, 5.8, 12.4], 'q3': [6.0, 4.5, 7.0, 16.0, 6.4, 4.6, 7.4, 15.2], 'upper': [9.0, 7.0, 11.0, 22.0, 9.2, 6.8, 11.5, 21.0], 'lab': ['Morning', 'Morning', 'Morning', 'Morning', 'Evening', 'Evening', 'Evening', 'Evening']})
+boxes_lab = pl.DataFrame(
+    {
+        'label': [
+            'Espresso', 'Tea', 'Pastry', 'Lunch', 'Espresso', 'Tea',
+            'Pastry', 'Lunch',
+        ],
+        'lower': [2.0, 2.0, 3.0, 8.0, 2.2, 1.8, 3.4, 7.5],
+        'q1': [3.5, 3.0, 4.0, 11.0, 3.8, 2.8, 4.4, 10.5],
+        'median': [4.5, 3.5, 5.5, 13.0, 4.8, 3.6, 5.8, 12.4],
+        'q3': [6.0, 4.5, 7.0, 16.0, 6.4, 4.6, 7.4, 15.2],
+        'upper': [9.0, 7.0, 11.0, 22.0, 9.2, 6.8, 11.5, 21.0],
+        'lab': [
+            'Morning', 'Morning', 'Morning', 'Morning', 'Evening',
+            'Evening', 'Evening', 'Evening',
+        ],
+    },
+)
 
 print(boxes_lab)
 
@@ -4596,18 +6851,28 @@ chart = pe.Boxes(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 boxes_lab <- data.table(
-  label=c("Espresso","Tea","Pastry","Lunch","Espresso","Tea","Pastry","Lunch"),
-  lower=c(2,2,3,8,2.2,1.8,3.4,7.5),
-  q1=c(3.5,3,4,11,3.8,2.8,4.4,10.5),
-  median=c(4.5,3.5,5.5,13,4.8,3.6,5.8,12.4),
-  q3=c(6,4.5,7,16,6.4,4.6,7.4,15.2),
-  upper=c(9,7,11,22,9.2,6.8,11.5,21),
-  lab=c("Morning","Morning","Morning","Morning","Evening","Evening","Evening","Evening")
+  label = c(
+    "Espresso", "Tea", "Pastry", "Lunch", "Espresso", "Tea", "Pastry",
+    "Lunch"
+  ),
+  lower = c(2, 2, 3, 8, 2.2, 1.8, 3.4, 7.5),
+  q1 = c(3.5, 3, 4, 11, 3.8, 2.8, 4.4, 10.5),
+  median = c(4.5, 3.5, 5.5, 13, 4.8, 3.6, 5.8, 12.4),
+  q3 = c(6, 4.5, 7, 16, 6.4, 4.6, 7.4, 15.2),
+  upper = c(9, 7, 11, 22, 9.2, 6.8, 11.5, 21),
+  lab = c(
+    "Morning", "Morning", "Morning", "Morning", "Evening", "Evening",
+    "Evening", "Evening"
+  )
 )
+
 print(boxes_lab)
-chart <- PlotEngine::Boxes(
+
+chart <- Boxes(
   data = boxes_lab,
   label = "label",
   lower = "lower",
@@ -4615,7 +6880,9 @@ chart <- PlotEngine::Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  TitleParams = PlotEngine::TitleParams(text = "Summaries"),
+  TitleParams = TitleParams(
+    text = "Summaries"
+  ),
   group = "lab",
   display = "grid"
 )
@@ -4630,9 +6897,11 @@ chart <- PlotEngine::Boxes(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="forest"></a>
 
-### Forest
+### Forest <a href="man/figures/readme-14/forest-minimal-python.png"><img src="man/figures/readme-14/forest-minimal-python.png" align="right" width="160" alt="Forest - open full-size rendered example"></a>
 
 Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated.
 
@@ -4652,7 +6921,17 @@ import polars as pl
 
 import plotengine as pe
 
-forest = pl.DataFrame({'label': ['Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021', 'Ellis 2022', 'Ford 2023'], 'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5], 'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1], 'upper': [2.2, 1.5, 1.0, 0.5, 1.8, 1.1]})
+forest = pl.DataFrame(
+    {
+        'label': [
+            'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021',
+            'Ellis 2022', 'Ford 2023',
+        ],
+        'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
+        'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
+        'upper': [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
+    },
+)
 
 print(forest)
 
@@ -4677,15 +6956,22 @@ chart = pe.Forest(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 forest <- data.table(
-  label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"),
-  estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5),
-  lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1),
-  upper=c(2.2,1.5,1.0,0.5,1.8,1.1)
+  label = c(
+    "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022",
+    "Ford 2023"
+  ),
+  estimate = c(1.4, 0.8, 0.3, -0.2, 1.1, 0.5),
+  lower = c(0.6, 0.1, -0.4, -0.9, 0.4, -0.1),
+  upper = c(2.2, 1.5, 1, 0.5, 1.8, 1.1)
 )
+
 print(forest)
-chart <- PlotEngine::Forest(
+
+chart <- Forest(
   data = forest,
   label = "label",
   estimate = "estimate",
@@ -4714,7 +7000,17 @@ import polars as pl
 
 import plotengine as pe
 
-forest = pl.DataFrame({'label': ['Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021', 'Ellis 2022', 'Ford 2023'], 'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5], 'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1], 'upper': [2.2, 1.5, 1.0, 0.5, 1.8, 1.1]})
+forest = pl.DataFrame(
+    {
+        'label': [
+            'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021',
+            'Ellis 2022', 'Ford 2023',
+        ],
+        'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
+        'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],
+        'upper': [2.2, 1.5, 1.0, 0.5, 1.8, 1.1],
+    },
+)
 
 print(forest)
 
@@ -4742,22 +7038,31 @@ chart = pe.Forest(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 forest <- data.table(
-  label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Ellis 2022","Ford 2023"),
-  estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5),
-  lower=c(0.6,0.1,-0.4,-0.9,0.4,-0.1),
-  upper=c(2.2,1.5,1.0,0.5,1.8,1.1)
+  label = c(
+    "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Ellis 2022",
+    "Ford 2023"
+  ),
+  estimate = c(1.4, 0.8, 0.3, -0.2, 1.1, 0.5),
+  lower = c(0.6, 0.1, -0.4, -0.9, 0.4, -0.1),
+  upper = c(2.2, 1.5, 1, 0.5, 1.8, 1.1)
 )
+
 print(forest)
-chart <- PlotEngine::Forest(
+
+chart <- Forest(
   data = forest,
   label = "label",
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
   reference = 0,
-  TitleParams = PlotEngine::TitleParams(text = "Intervals")
+  TitleParams = TitleParams(
+    text = "Intervals"
+  )
 )
 ```
 
@@ -4782,7 +7087,18 @@ import polars as pl
 
 import plotengine as pe
 
-forest_study = pl.DataFrame({'label': ['Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021', 'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021'], 'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4], 'lower': [0.6, 0.1, -0.4, -0.9, 0.3, -0.1, -0.5, -1.1], 'upper': [2.2, 1.5, 1.0, 0.5, 1.9, 1.1, 0.9, 0.3], 'set': ['One', 'One', 'One', 'One', 'Two', 'Two', 'Two', 'Two']})
+forest_study = pl.DataFrame(
+    {
+        'label': [
+            'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021',
+            'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021',
+        ],
+        'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4],
+        'lower': [0.6, 0.1, -0.4, -0.9, 0.3, -0.1, -0.5, -1.1],
+        'upper': [2.2, 1.5, 1.0, 0.5, 1.9, 1.1, 0.9, 0.3],
+        'set': ['One', 'One', 'One', 'One', 'Two', 'Two', 'Two', 'Two'],
+    },
+)
 
 print(forest_study)
 
@@ -4811,22 +7127,31 @@ chart = pe.Forest(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 forest_study <- data.table(
-  label=c("Adams 2019","Berg 2020","Chen 2021","Diaz 2021","Adams 2019","Berg 2020","Chen 2021","Diaz 2021"),
-  estimate=c(1.4,0.8,0.3,-0.2,1.1,0.5,0.2,-0.4),
-  lower=c(0.6,0.1,-0.4,-0.9,0.3,-0.1,-0.5,-1.1),
-  upper=c(2.2,1.5,1.0,0.5,1.9,1.1,0.9,0.3),
-  set=c("One","One","One","One","Two","Two","Two","Two")
+  label = c(
+    "Adams 2019", "Berg 2020", "Chen 2021", "Diaz 2021", "Adams 2019",
+    "Berg 2020", "Chen 2021", "Diaz 2021"
+  ),
+  estimate = c(1.4, 0.8, 0.3, -0.2, 1.1, 0.5, 0.2, -0.4),
+  lower = c(0.6, 0.1, -0.4, -0.9, 0.3, -0.1, -0.5, -1.1),
+  upper = c(2.2, 1.5, 1, 0.5, 1.9, 1.1, 0.9, 0.3),
+  set = c("One", "One", "One", "One", "Two", "Two", "Two", "Two")
 )
+
 print(forest_study)
-chart <- PlotEngine::Forest(
+
+chart <- Forest(
   data = forest_study,
   label = "label",
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  TitleParams = PlotEngine::TitleParams(text = "Intervals"),
+  TitleParams = TitleParams(
+    text = "Intervals"
+  ),
   group = "set",
   display = "grid"
 )
@@ -4841,9 +7166,11 @@ chart <- PlotEngine::Forest(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="diagnostics"></a>
 
-### Diagnostics
+### Diagnostics <a href="man/figures/readme-14/diagnostics-minimal-python.png"><img src="man/figures/readme-14/diagnostics-minimal-python.png" align="right" width="160" alt="Diagnostics - open full-size rendered example"></a>
 
 Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model.
 
@@ -4861,7 +7188,18 @@ import polars as pl
 
 import plotengine as pe
 
-diag = pl.DataFrame({'fitted': [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0], 'residual': [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6]})
+diag = pl.DataFrame(
+    {
+        'fitted': [
+            8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0,
+            54.0, 58.0, 63.0, 68.0, 72.0, 78.0,
+        ],
+        'residual': [
+            1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3,
+            -2.5, 1.5, -0.7, 2.0, -1.6,
+        ],
+    },
+)
 
 print(diag)
 
@@ -4884,13 +7222,34 @@ chart = pe.Diagnostics(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 diag <- data.table(
-  fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78),
-  residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6)
+  fitted = c(8, 14, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58, 63, 68, 72, 78),
+  residual = c(
+    1.2,
+    -0.8,
+    2.1,
+    -1.4,
+    0.6,
+    -2.2,
+    1.8,
+    -0.4,
+    2.6,
+    -1.1,
+    0.3,
+    -2.5,
+    1.5,
+    -0.7,
+    2,
+    -1.6
+  )
 )
+
 print(diag)
-chart <- PlotEngine::Diagnostics(
+
+chart <- Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
@@ -4917,7 +7276,18 @@ import polars as pl
 
 import plotengine as pe
 
-diag = pl.DataFrame({'fitted': [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0], 'residual': [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6]})
+diag = pl.DataFrame(
+    {
+        'fitted': [
+            8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0,
+            54.0, 58.0, 63.0, 68.0, 72.0, 78.0,
+        ],
+        'residual': [
+            1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3,
+            -2.5, 1.5, -0.7, 2.0, -1.6,
+        ],
+    },
+)
 
 print(diag)
 
@@ -4939,7 +7309,7 @@ chart = pe.Update(
         pe.AxisParams(
             axis='y',
             name='Residual',
-        )
+        ),
     ],
 )
 ```
@@ -4955,15 +7325,53 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 diag <- data.table(
-  fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78),
-  residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6)
+  fitted = c(8, 14, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58, 63, 68, 72, 78),
+  residual = c(
+    1.2,
+    -0.8,
+    2.1,
+    -1.4,
+    0.6,
+    -2.2,
+    1.8,
+    -0.4,
+    2.6,
+    -1.1,
+    0.3,
+    -2.5,
+    1.5,
+    -0.7,
+    2,
+    -1.6
+  )
 )
+
 print(diag)
-chart <- PlotEngine::Update(
-  PlotEngine::Diagnostics(data = diag, x = "fitted", y = "residual", kind = "residuals", TitleParams = PlotEngine::TitleParams(text = "Residuals")),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Fitted"), PlotEngine::AxisParams(axis = "y", name = "Residual"))
+
+chart <- Update(
+  Diagnostics(
+    data = diag,
+    x = "fitted",
+    y = "residual",
+    kind = "residuals",
+    TitleParams = TitleParams(
+      text = "Residuals"
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Fitted"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Residual"
+    )
+  )
 )
 ```
 
@@ -4986,7 +7394,18 @@ import polars as pl
 
 import plotengine as pe
 
-diag = pl.DataFrame({'fitted': [8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0, 54.0, 58.0, 63.0, 68.0, 72.0, 78.0], 'residual': [1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3, -2.5, 1.5, -0.7, 2.0, -1.6]})
+diag = pl.DataFrame(
+    {
+        'fitted': [
+            8.0, 14.0, 18.0, 22.0, 27.0, 31.0, 36.0, 40.0, 45.0, 49.0,
+            54.0, 58.0, 63.0, 68.0, 72.0, 78.0,
+        ],
+        'residual': [
+            1.2, -0.8, 2.1, -1.4, 0.6, -2.2, 1.8, -0.4, 2.6, -1.1, 0.3,
+            -2.5, 1.5, -0.7, 2.0, -1.6,
+        ],
+    },
+)
 
 print(diag)
 
@@ -5012,17 +7431,40 @@ chart = pe.Diagnostics(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 diag <- data.table(
-  fitted=c(8,14,18,22,27,31,36,40,45,49,54,58,63,68,72,78),
-  residual=c(1.2,-0.8,2.1,-1.4,0.6,-2.2,1.8,-0.4,2.6,-1.1,0.3,-2.5,1.5,-0.7,2.0,-1.6)
+  fitted = c(8, 14, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58, 63, 68, 72, 78),
+  residual = c(
+    1.2,
+    -0.8,
+    2.1,
+    -1.4,
+    0.6,
+    -2.2,
+    1.8,
+    -0.4,
+    2.6,
+    -1.1,
+    0.3,
+    -2.5,
+    1.5,
+    -0.7,
+    2,
+    -1.6
+  )
 )
+
 print(diag)
-chart <- PlotEngine::Diagnostics(
+
+chart <- Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  TitleParams = PlotEngine::TitleParams(text = "Residuals"),
+  TitleParams = TitleParams(
+    text = "Residuals"
+  ),
   symbolSize = 16
 )
 ```
@@ -5036,6 +7478,7 @@ chart <- PlotEngine::Diagnostics(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -5047,8 +7490,9 @@ Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and
 
 [Heatmap](#heatmap) / [Parallel coordinates](#parallel) / [Candles](#candles) / [Radar](#radar) / [Ternary](#ternary) / [Planar vectors](#vectors) / [Surface, points, and paths](#surface) / [Bar3D](#bar3d)
 
+<a id="heatmap"></a>
 
-### Heatmap
+### Heatmap <a href="man/figures/readme-14/heatmap-minimal-python.png"><img src="man/figures/readme-14/heatmap-minimal-python.png" align="right" width="160" alt="Heatmap - open full-size rendered example"></a>
 
 Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers.
 
@@ -5066,7 +7510,28 @@ import polars as pl
 
 import plotengine as pe
 
-heat = pl.DataFrame({'x': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 'y': ['Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close'], 'value': [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0]})
+heat = pl.DataFrame(
+    {
+        'x': [
+            'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue',
+            'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu',
+            'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat',
+            'Sun',
+        ],
+        'y': [
+            'Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Open',
+            'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday',
+            'Midday', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon',
+            'Afternoon', 'Afternoon', 'Afternoon', 'Close', 'Close',
+            'Close', 'Close', 'Close', 'Close', 'Close',
+        ],
+        'value': [
+            22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0,
+            46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0,
+            36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0,
+        ],
+    },
+)
 
 print(heat)
 
@@ -5090,14 +7555,31 @@ chart = pe.Heatmap(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 heat <- data.table(
-  x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"),
-  y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"),
-  value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22)
+  x = c(
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed",
+    "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+    "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+  ),
+  y = c(
+    "Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday",
+    "Midday", "Midday", "Midday", "Midday", "Midday", "Midday",
+    "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon",
+    "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close",
+    "Close", "Close"
+  ),
+  value = c(
+    22, 24, 26, 25, 28, 18, 12, 41, 44, 48, 46, 52, 49, 33, 36, 38, 40, 42,
+    55, 58, 36, 18, 19, 21, 23, 34, 40, 22
+  )
 )
+
 print(heat)
-chart <- PlotEngine::Heatmap(
+
+chart <- Heatmap(
   data = heat,
   x = "x",
   y = "y",
@@ -5125,7 +7607,28 @@ import polars as pl
 
 import plotengine as pe
 
-heat = pl.DataFrame({'x': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 'y': ['Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close', 'Close'], 'value': [22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0, 46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0, 36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0]})
+heat = pl.DataFrame(
+    {
+        'x': [
+            'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue',
+            'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu',
+            'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat',
+            'Sun',
+        ],
+        'y': [
+            'Open', 'Open', 'Open', 'Open', 'Open', 'Open', 'Open',
+            'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday',
+            'Midday', 'Afternoon', 'Afternoon', 'Afternoon', 'Afternoon',
+            'Afternoon', 'Afternoon', 'Afternoon', 'Close', 'Close',
+            'Close', 'Close', 'Close', 'Close', 'Close',
+        ],
+        'value': [
+            22.0, 24.0, 26.0, 25.0, 28.0, 18.0, 12.0, 41.0, 44.0, 48.0,
+            46.0, 52.0, 49.0, 33.0, 36.0, 38.0, 40.0, 42.0, 55.0, 58.0,
+            36.0, 18.0, 19.0, 21.0, 23.0, 34.0, 40.0, 22.0,
+        ],
+    },
+)
 
 print(heat)
 
@@ -5147,7 +7650,7 @@ chart = pe.Update(
         pe.AxisParams(
             axis='y',
             name='Row',
-        )
+        ),
     ],
 )
 ```
@@ -5163,16 +7666,50 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 heat <- data.table(
-  x=c("Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun","Mon","Tue","Wed","Thu","Fri","Sat","Sun"),
-  y=c("Open","Open","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Midday","Midday","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Afternoon","Close","Close","Close","Close","Close","Close","Close"),
-  value=c(22,24,26,25,28,18,12,41,44,48,46,52,49,33,36,38,40,42,55,58,36,18,19,21,23,34,40,22)
+  x = c(
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed",
+    "Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+    "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+  ),
+  y = c(
+    "Open", "Open", "Open", "Open", "Open", "Open", "Open", "Midday",
+    "Midday", "Midday", "Midday", "Midday", "Midday", "Midday",
+    "Afternoon", "Afternoon", "Afternoon", "Afternoon", "Afternoon",
+    "Afternoon", "Afternoon", "Close", "Close", "Close", "Close", "Close",
+    "Close", "Close"
+  ),
+  value = c(
+    22, 24, 26, 25, 28, 18, 12, 41, 44, 48, 46, 52, 49, 33, 36, 38, 40, 42,
+    55, 58, 36, 18, 19, 21, 23, 34, 40, 22
+  )
 )
+
 print(heat)
-chart <- PlotEngine::Update(
-  PlotEngine::Heatmap(data = heat, x = "x", y = "y", value = "value", TitleParams = PlotEngine::TitleParams(text = "Grid")),
-  AxisParams = list(PlotEngine::AxisParams(axis = "x", name = "Column"), PlotEngine::AxisParams(axis = "y", name = "Row"))
+
+chart <- Update(
+  Heatmap(
+    data = heat,
+    x = "x",
+    y = "y",
+    value = "value",
+    TitleParams = TitleParams(
+      text = "Grid"
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Column"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Row"
+    )
+  )
 )
 ```
 
@@ -5197,7 +7734,29 @@ import polars as pl
 
 import plotengine as pe
 
-heat_block = pl.DataFrame({'x': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'], 'y': ['Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday', 'Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday'], 'value': [22.0, 24.0, 26.0, 25.0, 28.0, 41.0, 44.0, 48.0, 46.0, 52.0, 14.0, 16.0, 18.0, 17.0, 30.0, 28.0, 31.0, 33.0, 36.0, 44.0], 'block': ['Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio']})
+heat_block = pl.DataFrame(
+    {
+        'x': [
+            'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon', 'Tue', 'Wed', 'Thu',
+            'Fri', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Mon', 'Tue', 'Wed',
+            'Thu', 'Fri',
+        ],
+        'y': [
+            'Open', 'Open', 'Open', 'Open', 'Open', 'Midday', 'Midday',
+            'Midday', 'Midday', 'Midday', 'Open', 'Open', 'Open', 'Open',
+            'Open', 'Midday', 'Midday', 'Midday', 'Midday', 'Midday',
+        ],
+        'value': [
+            22.0, 24.0, 26.0, 25.0, 28.0, 41.0, 44.0, 48.0, 46.0, 52.0,
+            14.0, 16.0, 18.0, 17.0, 30.0, 28.0, 31.0, 33.0, 36.0, 44.0,
+        ],
+        'block': [
+            'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor', 'Floor',
+            'Floor', 'Floor', 'Floor', 'Patio', 'Patio', 'Patio', 'Patio',
+            'Patio', 'Patio', 'Patio', 'Patio', 'Patio', 'Patio',
+        ],
+    },
+)
 
 print(heat_block)
 
@@ -5225,20 +7784,40 @@ chart = pe.Heatmap(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 heat_block <- data.table(
-  x=c("Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri","Mon","Tue","Wed","Thu","Fri"),
-  y=c("Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday","Open","Open","Open","Open","Open","Midday","Midday","Midday","Midday","Midday"),
-  value=c(22,24,26,25,28,41,44,48,46,52,14,16,18,17,30,28,31,33,36,44),
-  block=c("Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Floor","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio","Patio")
+  x = c(
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri",
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Mon", "Tue", "Wed", "Thu", "Fri"
+  ),
+  y = c(
+    "Open", "Open", "Open", "Open", "Open", "Midday", "Midday", "Midday",
+    "Midday", "Midday", "Open", "Open", "Open", "Open", "Open", "Midday",
+    "Midday", "Midday", "Midday", "Midday"
+  ),
+  value = c(
+    22, 24, 26, 25, 28, 41, 44, 48, 46, 52, 14, 16, 18, 17, 30, 28, 31, 33,
+    36, 44
+  ),
+  block = c(
+    "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor", "Floor",
+    "Floor", "Floor", "Patio", "Patio", "Patio", "Patio", "Patio", "Patio",
+    "Patio", "Patio", "Patio", "Patio"
+  )
 )
+
 print(heat_block)
-chart <- PlotEngine::Heatmap(
+
+chart <- Heatmap(
   data = heat_block,
   x = "x",
   y = "y",
   value = "value",
-  TitleParams = PlotEngine::TitleParams(text = "Grid"),
+  TitleParams = TitleParams(
+    text = "Grid"
+  ),
   group = "block",
   display = "grid"
 )
@@ -5253,10 +7832,11 @@ chart <- PlotEngine::Heatmap(
 </details>
 
 </details>
+<br clear="all">
 
 <a id="parallel"></a>
 
-### Parallel coordinates
+### Parallel coordinates <a href="man/figures/readme-14/parallel-minimal-python.png"><img src="man/figures/readme-14/parallel-minimal-python.png" align="right" width="160" alt="Parallel coordinates - open full-size rendered example"></a>
 
 Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page.
 
@@ -5276,7 +7856,15 @@ import polars as pl
 
 import plotengine as pe
 
-par = pl.DataFrame({'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'], 'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0], 'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0], 'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0], 'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0]})
+par = pl.DataFrame(
+    {
+        'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'],
+        'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+        'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+        'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+        'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+    },
+)
 
 print(par)
 
@@ -5299,16 +7887,20 @@ chart = pe.Parallel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 par <- data.table(
-  id=c("r1","r2","r3","r4","r5","r6","r7","r8"),
-  ticket=c(12,28,18,36,22,40,16,30),
-  wait=c(48,22,36,18,44,26,40,20),
-  remake=c(8,16,24,14,30,12,22,28),
-  score=c(30,42,18,36,14,38,26,16)
+  id = c("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"),
+  ticket = c(12, 28, 18, 36, 22, 40, 16, 30),
+  wait = c(48, 22, 36, 18, 44, 26, 40, 20),
+  remake = c(8, 16, 24, 14, 30, 12, 22, 28),
+  score = c(30, 42, 18, 36, 14, 38, 26, 16)
 )
+
 print(par)
-chart <- PlotEngine::Parallel(
+
+chart <- Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
@@ -5335,7 +7927,19 @@ import polars as pl
 
 import plotengine as pe
 
-par_group = pl.DataFrame({'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'], 'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0], 'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0], 'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0], 'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0], 'cohort': ['Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend', 'Weekend', 'Weekend', 'Weekend']})
+par_group = pl.DataFrame(
+    {
+        'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'],
+        'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+        'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+        'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+        'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+        'cohort': [
+            'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend',
+            'Weekend', 'Weekend', 'Weekend',
+        ],
+    },
+)
 
 print(par_group)
 
@@ -5361,22 +7965,31 @@ chart = pe.Parallel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 par_group <- data.table(
-  id=c("r1","r2","r3","r4","r5","r6","r7","r8"),
-  ticket=c(12,28,18,36,22,40,16,30),
-  wait=c(48,22,36,18,44,26,40,20),
-  remake=c(8,16,24,14,30,12,22,28),
-  score=c(30,42,18,36,14,38,26,16),
-  cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend")
+  id = c("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"),
+  ticket = c(12, 28, 18, 36, 22, 40, 16, 30),
+  wait = c(48, 22, 36, 18, 44, 26, 40, 20),
+  remake = c(8, 16, 24, 14, 30, 12, 22, 28),
+  score = c(30, 42, 18, 36, 14, 38, 26, 16),
+  cohort = c(
+    "Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend",
+    "Weekend", "Weekend"
+  )
 )
+
 print(par_group)
-chart <- PlotEngine::Parallel(
+
+chart <- Parallel(
   data = par_group,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
   group = "cohort",
-  TitleParams = PlotEngine::TitleParams(text = "Service measures")
+  TitleParams = TitleParams(
+    text = "Service measures"
+  )
 )
 ```
 
@@ -5401,15 +8014,62 @@ import polars as pl
 
 import plotengine as pe
 
-par_dense = pl.DataFrame({'id': ['r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09', 'r10', 'r11', 'r12', 'r13', 'r14', 'r15', 'r16', 'r17', 'r18', 'r19', 'r20', 'r21', 'r22', 'r23', 'r24'], 'density': [14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23, 18, 33, 29, 16, 25, 22, 30, 19], 'roast': [11, 9, 13, 16, 10, 12, 15, 8, 14, 11, 17, 10, 12, 10, 14, 15, 9, 16, 13, 8, 11, 12, 15, 10], 'crema': [4, 6, 3, 7, 5, 8, 2, 6, 4, 5, 9, 3, 5, 4, 7, 6, 3, 8, 5, 2, 6, 4, 7, 3], 'acidity': [6, 4, 7, 3, 5, 8, 2, 6, 4, 5, 3, 7, 5, 6, 3, 4, 8, 2, 6, 7, 4, 5, 3, 6], 'soluble': [19.0, 21.0, 18.0, 22.0, 20.0, 23.0, 17.0, 21.0, 19.0, 24.0, 16.0, 22.0, 20.0, 18.0, 23.0, 21.0, 19.0, 22.0, 0.004, 24.0, 18.0, 21.0, 14000.0, 20.0], 'cohort': ['Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend']})
+par_dense = pl.DataFrame(
+    {
+        'id': [
+            'r01', 'r02', 'r03', 'r04', 'r05', 'r06', 'r07', 'r08', 'r09',
+            'r10', 'r11', 'r12', 'r13', 'r14', 'r15', 'r16', 'r17', 'r18',
+            'r19', 'r20', 'r21', 'r22', 'r23', 'r24',
+        ],
+        'density': [
+            14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23,
+            18, 33, 29, 16, 25, 22, 30, 19,
+        ],
+        'roast': [
+            11, 9, 13, 16, 10, 12, 15, 8, 14, 11, 17, 10, 12, 10, 14, 15,
+            9, 16, 13, 8, 11, 12, 15, 10,
+        ],
+        'crema': [
+            4, 6, 3, 7, 5, 8, 2, 6, 4, 5, 9, 3, 5, 4, 7, 6, 3, 8, 5, 2, 6,
+            4, 7, 3,
+        ],
+        'acidity': [
+            6, 4, 7, 3, 5, 8, 2, 6, 4, 5, 3, 7, 5, 6, 3, 4, 8, 2, 6, 7, 4,
+            5, 3, 6,
+        ],
+        'soluble': [
+            19.0, 21.0, 18.0, 22.0, 20.0, 23.0, 17.0, 21.0, 19.0, 24.0,
+            16.0, 22.0, 20.0, 18.0, 23.0, 21.0, 19.0, 22.0, 0.004, 24.0,
+            18.0, 21.0, 14000.0, 20.0,
+        ],
+        'cohort': [
+            'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday',
+            'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekday',
+            'Weekday', 'Weekday', 'Weekend', 'Weekend', 'Weekend',
+            'Weekend', 'Weekend', 'Weekend', 'Weekend', 'Weekend',
+            'Weekend', 'Weekend', 'Weekend', 'Weekend',
+        ],
+    },
+)
 
 print(par_dense)
 
-labeled = par_dense.rename({'density': 'Bean density', 'roast': 'Roast minutes', 'crema': 'Crema depth', 'acidity': 'Cup acidity', 'soluble': 'Soluble yield percent'})
+labeled = par_dense.rename(
+    {
+        'density': 'Bean density',
+        'roast': 'Roast minutes',
+        'crema': 'Crema depth',
+        'acidity': 'Cup acidity',
+        'soluble': 'Soluble yield percent',
+    },
+)
 
 chart = pe.Parallel(
     labeled,
-    variables=['Bean density', 'Roast minutes', 'Crema depth', 'Cup acidity', 'Soluble yield percent'],
+    variables=[
+        'Bean density', 'Roast minutes', 'Crema depth', 'Cup acidity',
+        'Soluble yield percent',
+    ],
     id='id',
     group='cohort',
     TitleParams=pe.TitleParams(
@@ -5429,24 +8089,60 @@ chart = pe.Parallel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 par_dense <- data.table(
-  id=c("r01","r02","r03","r04","r05","r06","r07","r08","r09","r10","r11","r12","r13","r14","r15","r16","r17","r18","r19","r20","r21","r22","r23","r24"),
-  density=c(14,18,22,28,16,24,31,19,26,21,35,17,15,20,27,23,18,33,29,16,25,22,30,19),
-  roast=c(11,9,13,16,10,12,15,8,14,11,17,10,12,10,14,15,9,16,13,8,11,12,15,10),
-  crema=c(4,6,3,7,5,8,2,6,4,5,9,3,5,4,7,6,3,8,5,2,6,4,7,3),
-  acidity=c(6,4,7,3,5,8,2,6,4,5,3,7,5,6,3,4,8,2,6,7,4,5,3,6),
-  soluble=c(19,21,18,22,20,23,17,21,19,24,16,22,20,18,23,21,19,22,0.004,24,18,21,14000,20),
-  cohort=c(rep("Weekday",12), rep("Weekend",12))
+  id = c(
+    "r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09", "r10",
+    "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20",
+    "r21", "r22", "r23", "r24"
+  ),
+  density = c(
+    14, 18, 22, 28, 16, 24, 31, 19, 26, 21, 35, 17, 15, 20, 27, 23, 18, 33,
+    29, 16, 25, 22, 30, 19
+  ),
+  roast = c(
+    11, 9, 13, 16, 10, 12, 15, 8, 14, 11, 17, 10, 12, 10, 14, 15, 9, 16,
+    13, 8, 11, 12, 15, 10
+  ),
+  crema = c(
+    4, 6, 3, 7, 5, 8, 2, 6, 4, 5, 9, 3, 5, 4, 7, 6, 3, 8, 5, 2, 6, 4, 7, 3
+  ),
+  acidity = c(
+    6, 4, 7, 3, 5, 8, 2, 6, 4, 5, 3, 7, 5, 6, 3, 4, 8, 2, 6, 7, 4, 5, 3, 6
+  ),
+  soluble = c(
+    19, 21, 18, 22, 20, 23, 17, 21, 19, 24, 16, 22, 20, 18, 23, 21, 19, 22,
+    0.004, 24, 18, 21, 14000, 20
+  ),
+  cohort = c(rep("Weekday", 12), rep("Weekend", 12))
 )
+
 print(par_dense)
-labeled <- setnames(copy(par_dense), c("density", "roast", "crema", "acidity", "soluble"), c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"))
-chart <- PlotEngine::Parallel(
+
+labeled <- setnames(
+  copy(
+    par_dense
+  ),
+  c("density", "roast", "crema", "acidity", "soluble"),
+  c(
+    "Bean density", "Roast minutes", "Crema depth", "Cup acidity",
+    "Soluble yield percent"
+  )
+)
+
+chart <- Parallel(
   labeled,
-  variables=c("Bean density", "Roast minutes", "Crema depth", "Cup acidity", "Soluble yield percent"),
-  id="id",
-  group="cohort",
-  TitleParams=PlotEngine::TitleParams(text="Cup profiles")
+  variables = c(
+    "Bean density", "Roast minutes", "Crema depth", "Cup acidity",
+    "Soluble yield percent"
+  ),
+  id = "id",
+  group = "cohort",
+  TitleParams = TitleParams(
+    text = "Cup profiles"
+  )
 )
 ```
 
@@ -5471,7 +8167,19 @@ import polars as pl
 
 import plotengine as pe
 
-par_group = pl.DataFrame({'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'], 'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0], 'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0], 'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0], 'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0], 'cohort': ['Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend', 'Weekend', 'Weekend', 'Weekend']})
+par_group = pl.DataFrame(
+    {
+        'id': ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8'],
+        'ticket': [12.0, 28.0, 18.0, 36.0, 22.0, 40.0, 16.0, 30.0],
+        'wait': [48.0, 22.0, 36.0, 18.0, 44.0, 26.0, 40.0, 20.0],
+        'remake': [8.0, 16.0, 24.0, 14.0, 30.0, 12.0, 22.0, 28.0],
+        'score': [30.0, 42.0, 18.0, 36.0, 14.0, 38.0, 26.0, 16.0],
+        'cohort': [
+            'Weekday', 'Weekday', 'Weekday', 'Weekday', 'Weekend',
+            'Weekend', 'Weekend', 'Weekend',
+        ],
+    },
+)
 
 print(par_group)
 
@@ -5498,21 +8206,30 @@ chart = pe.Parallel(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 par_group <- data.table(
-  id=c("r1","r2","r3","r4","r5","r6","r7","r8"),
-  ticket=c(12,28,18,36,22,40,16,30),
-  wait=c(48,22,36,18,44,26,40,20),
-  remake=c(8,16,24,14,30,12,22,28),
-  score=c(30,42,18,36,14,38,26,16),
-  cohort=c("Weekday","Weekday","Weekday","Weekday","Weekend","Weekend","Weekend","Weekend")
+  id = c("r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"),
+  ticket = c(12, 28, 18, 36, 22, 40, 16, 30),
+  wait = c(48, 22, 36, 18, 44, 26, 40, 20),
+  remake = c(8, 16, 24, 14, 30, 12, 22, 28),
+  score = c(30, 42, 18, 36, 14, 38, 26, 16),
+  cohort = c(
+    "Weekday", "Weekday", "Weekday", "Weekday", "Weekend", "Weekend",
+    "Weekend", "Weekend"
+  )
 )
+
 print(par_group)
-chart <- PlotEngine::Parallel(
+
+chart <- Parallel(
   data = par_group,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  TitleParams = PlotEngine::TitleParams(text = "Service measures"),
+  TitleParams = TitleParams(
+    text = "Service measures"
+  ),
   group = "cohort",
   display = "grid"
 )
@@ -5527,9 +8244,11 @@ chart <- PlotEngine::Parallel(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="candles"></a>
 
-### Candles
+### Candles <a href="man/figures/readme-14/candles-minimal-python.png"><img src="man/figures/readme-14/candles-minimal-python.png" align="right" width="160" alt="Candles - open full-size rendered example"></a>
 
 Each category has one open, close, low, and high. The chart does not repair an incomplete session.
 
@@ -5547,7 +8266,30 @@ import polars as pl
 
 import plotengine as pe
 
-candles = pl.DataFrame({'day': ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'], 'open': [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0], 'close': [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4], 'low': [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0], 'high': [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6]})
+candles = pl.DataFrame(
+    {
+        'day': [
+            'd01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09',
+            'd10', 'd11', 'd12',
+        ],
+        'open': [
+            10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2,
+            13.6, 15.0,
+        ],
+        'close': [
+            11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6,
+            15.0, 14.4,
+        ],
+        'low': [
+            9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1,
+            13.4, 14.0,
+        ],
+        'high': [
+            12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8,
+            15.4, 15.6,
+        ],
+    },
+)
 
 print(candles)
 
@@ -5569,16 +8311,23 @@ chart = pe.Candles(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 candles <- data.table(
-  day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"),
-  open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15),
-  close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4),
-  low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14),
-  high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6)
+  day = c(
+    "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10",
+    "d11", "d12"
+  ),
+  open = c(10, 11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15),
+  close = c(11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15, 14.4),
+  low = c(9, 10, 10.2, 10.8, 11, 11.6, 12, 12.4, 12.8, 13.1, 13.4, 14),
+  high = c(12, 12, 12.4, 12.6, 13.2, 13.4, 14, 14.2, 14.6, 14.8, 15.4, 15.6)
 )
+
 print(candles)
-chart <- PlotEngine::Candles(
+
+chart <- Candles(
   data = candles,
   x = "day",
   title = "Sessions"
@@ -5604,7 +8353,30 @@ import polars as pl
 
 import plotengine as pe
 
-candles = pl.DataFrame({'day': ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12'], 'open': [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0], 'close': [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4], 'low': [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0], 'high': [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6]})
+candles = pl.DataFrame(
+    {
+        'day': [
+            'd01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09',
+            'd10', 'd11', 'd12',
+        ],
+        'open': [
+            10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2,
+            13.6, 15.0,
+        ],
+        'close': [
+            11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6,
+            15.0, 14.4,
+        ],
+        'low': [
+            9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1,
+            13.4, 14.0,
+        ],
+        'high': [
+            12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8,
+            15.4, 15.6,
+        ],
+    },
+)
 
 print(candles)
 
@@ -5616,12 +8388,7 @@ chart = pe.Update(
             text='Sessions',
         ),
     ),
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Price',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Price')],
 )
 ```
 
@@ -5636,18 +8403,36 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 candles <- data.table(
-  day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12"),
-  open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15),
-  close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4),
-  low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14),
-  high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6)
+  day = c(
+    "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10",
+    "d11", "d12"
+  ),
+  open = c(10, 11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15),
+  close = c(11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15, 14.4),
+  low = c(9, 10, 10.2, 10.8, 11, 11.6, 12, 12.4, 12.8, 13.1, 13.4, 14),
+  high = c(12, 12, 12.4, 12.6, 13.2, 13.4, 14, 14.2, 14.6, 14.8, 15.4, 15.6)
 )
+
 print(candles)
-chart <- PlotEngine::Update(
-  PlotEngine::Candles(data = candles, x = "day", TitleParams = PlotEngine::TitleParams(text = "Sessions")),
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Price"))
+
+chart <- Update(
+  Candles(
+    data = candles,
+    x = "day",
+    TitleParams = TitleParams(
+      text = "Sessions"
+    )
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Price"
+    )
+  )
 )
 ```
 
@@ -5672,7 +8457,35 @@ import polars as pl
 
 import plotengine as pe
 
-candles_book = pl.DataFrame({'day': ['d01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09', 'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16'], 'open': [10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6], 'close': [11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6, 15.0, 14.4, 14.8, 15.2, 14.6, 15.4], 'low': [9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1, 13.4, 14.0, 14.1, 14.4, 14.2, 14.3], 'high': [12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8, 15.4, 15.6, 15.2, 15.8, 15.6, 16.0], 'book': ['House', 'House', 'House', 'House', 'House', 'House', 'House', 'House', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest']})
+candles_book = pl.DataFrame(
+    {
+        'day': [
+            'd01', 'd02', 'd03', 'd04', 'd05', 'd06', 'd07', 'd08', 'd09',
+            'd10', 'd11', 'd12', 'd13', 'd14', 'd15', 'd16',
+        ],
+        'open': [
+            10.0, 11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2,
+            13.6, 15.0, 14.4, 14.8, 15.2, 14.6,
+        ],
+        'close': [
+            11.0, 10.5, 12.0, 11.2, 12.8, 12.2, 13.5, 13.0, 14.2, 13.6,
+            15.0, 14.4, 14.8, 15.2, 14.6, 15.4,
+        ],
+        'low': [
+            9.0, 10.0, 10.2, 10.8, 11.0, 11.6, 12.0, 12.4, 12.8, 13.1,
+            13.4, 14.0, 14.1, 14.4, 14.2, 14.3,
+        ],
+        'high': [
+            12.0, 12.0, 12.4, 12.6, 13.2, 13.4, 14.0, 14.2, 14.6, 14.8,
+            15.4, 15.6, 15.2, 15.8, 15.6, 16.0,
+        ],
+        'book': [
+            'House', 'House', 'House', 'House', 'House', 'House', 'House',
+            'House', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest', 'Guest',
+            'Guest', 'Guest',
+        ],
+    },
+)
 
 print(candles_book)
 
@@ -5698,20 +8511,44 @@ chart = pe.Candles(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 candles_book <- data.table(
-  day=c("d01","d02","d03","d04","d05","d06","d07","d08","d09","d10","d11","d12","d13","d14","d15","d16"),
-  open=c(10,11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6),
-  close=c(11,10.5,12,11.2,12.8,12.2,13.5,13,14.2,13.6,15,14.4,14.8,15.2,14.6,15.4),
-  low=c(9,10,10.2,10.8,11,11.6,12,12.4,12.8,13.1,13.4,14,14.1,14.4,14.2,14.3),
-  high=c(12,12,12.4,12.6,13.2,13.4,14,14.2,14.6,14.8,15.4,15.6,15.2,15.8,15.6,16),
-  book=c("House","House","House","House","House","House","House","House","Guest","Guest","Guest","Guest","Guest","Guest","Guest","Guest")
+  day = c(
+    "d01", "d02", "d03", "d04", "d05", "d06", "d07", "d08", "d09", "d10",
+    "d11", "d12", "d13", "d14", "d15", "d16"
+  ),
+  open = c(
+    10, 11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15, 14.4,
+    14.8, 15.2, 14.6
+  ),
+  close = c(
+    11, 10.5, 12, 11.2, 12.8, 12.2, 13.5, 13, 14.2, 13.6, 15, 14.4, 14.8,
+    15.2, 14.6, 15.4
+  ),
+  low = c(
+    9, 10, 10.2, 10.8, 11, 11.6, 12, 12.4, 12.8, 13.1, 13.4, 14, 14.1,
+    14.4, 14.2, 14.3
+  ),
+  high = c(
+    12, 12, 12.4, 12.6, 13.2, 13.4, 14, 14.2, 14.6, 14.8, 15.4, 15.6, 15.2,
+    15.8, 15.6, 16
+  ),
+  book = c(
+    "House", "House", "House", "House", "House", "House", "House", "House",
+    "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest", "Guest"
+  )
 )
+
 print(candles_book)
-chart <- PlotEngine::Candles(
+
+chart <- Candles(
   data = candles_book,
   x = "day",
-  TitleParams = PlotEngine::TitleParams(text = "Sessions"),
+  TitleParams = TitleParams(
+    text = "Sessions"
+  ),
   group = "book",
   display = "grid"
 )
@@ -5726,9 +8563,11 @@ chart <- PlotEngine::Candles(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="radar"></a>
 
-### Radar
+### Radar <a href="man/figures/readme-14/radar-minimal-python.png"><img src="man/figures/readme-14/radar-minimal-python.png" align="right" width="160" alt="Radar - open full-size rendered example"></a>
 
 One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized.
 
@@ -5746,14 +8585,27 @@ import polars as pl
 
 import plotengine as pe
 
-radar = pl.DataFrame({'profile': ['Harbor', 'Market'], 'clarity': [8.0, 6.0], 'coverage': [7.0, 9.0], 'stability': [6.0, 7.0], 'speed': [9.0, 5.0]})
+radar = pl.DataFrame(
+    {
+        'profile': ['Harbor', 'Market'],
+        'clarity': [8.0, 6.0],
+        'coverage': [7.0, 9.0],
+        'stability': [6.0, 7.0],
+        'speed': [9.0, 5.0],
+    },
+)
 
 print(radar)
 
 chart = pe.Radar(
     data=radar,
     variables=['clarity', 'coverage', 'stability', 'speed'],
-    bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
+    bounds={
+        'clarity': [0, 10],
+        'coverage': [0, 10],
+        'stability': [0, 10],
+        'speed': [0, 10],
+    },
     label='profile',
     title='Profiles',
 )
@@ -5770,19 +8622,28 @@ chart = pe.Radar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 radar <- data.table(
-  profile=c("Harbor","Market"),
-  clarity=c(8,6),
-  coverage=c(7,9),
-  stability=c(6,7),
-  speed=c(9,5)
+  profile = c("Harbor", "Market"),
+  clarity = c(8, 6),
+  coverage = c(7, 9),
+  stability = c(6, 7),
+  speed = c(9, 5)
 )
+
 print(radar)
-chart <- PlotEngine::Radar(
+
+chart <- Radar(
   data = radar,
   variables = c("clarity", "coverage", "stability", "speed"),
-  bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
+  bounds = list(
+    clarity = c(0, 10),
+    coverage = c(0, 10),
+    stability = c(0, 10),
+    speed = c(0, 10)
+  ),
   label = "profile",
   title = "Profiles"
 )
@@ -5807,14 +8668,27 @@ import polars as pl
 
 import plotengine as pe
 
-radar = pl.DataFrame({'profile': ['Harbor', 'Market'], 'clarity': [8.0, 6.0], 'coverage': [7.0, 9.0], 'stability': [6.0, 7.0], 'speed': [9.0, 5.0]})
+radar = pl.DataFrame(
+    {
+        'profile': ['Harbor', 'Market'],
+        'clarity': [8.0, 6.0],
+        'coverage': [7.0, 9.0],
+        'stability': [6.0, 7.0],
+        'speed': [9.0, 5.0],
+    },
+)
 
 print(radar)
 
 chart = pe.Radar(
     data=radar,
     variables=['clarity', 'coverage', 'stability', 'speed'],
-    bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
+    bounds={
+        'clarity': [0, 10],
+        'coverage': [0, 10],
+        'stability': [0, 10],
+        'speed': [0, 10],
+    },
     label='profile',
     TitleParams=pe.TitleParams(
         text='Profiles',
@@ -5834,21 +8708,32 @@ chart = pe.Radar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 radar <- data.table(
-  profile=c("Harbor","Market"),
-  clarity=c(8,6),
-  coverage=c(7,9),
-  stability=c(6,7),
-  speed=c(9,5)
+  profile = c("Harbor", "Market"),
+  clarity = c(8, 6),
+  coverage = c(7, 9),
+  stability = c(6, 7),
+  speed = c(9, 5)
 )
+
 print(radar)
-chart <- PlotEngine::Radar(
+
+chart <- Radar(
   data = radar,
   variables = c("clarity", "coverage", "stability", "speed"),
-  bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
+  bounds = list(
+    clarity = c(0, 10),
+    coverage = c(0, 10),
+    stability = c(0, 10),
+    speed = c(0, 10)
+  ),
   label = "profile",
-  TitleParams = PlotEngine::TitleParams(text = "Profiles"),
+  TitleParams = TitleParams(
+    text = "Profiles"
+  ),
   theme = "editorial"
 )
 ```
@@ -5874,21 +8759,34 @@ import polars as pl
 
 import plotengine as pe
 
-radar = pl.DataFrame({'profile': ['Harbor', 'Market'], 'clarity': [8.0, 6.0], 'coverage': [7.0, 9.0], 'stability': [6.0, 7.0], 'speed': [9.0, 5.0]})
+radar = pl.DataFrame(
+    {
+        'profile': ['Harbor', 'Market'],
+        'clarity': [8.0, 6.0],
+        'coverage': [7.0, 9.0],
+        'stability': [6.0, 7.0],
+        'speed': [9.0, 5.0],
+    },
+)
 
 print(radar)
 
 chart = pe.Radar(
     data=radar,
     variables=['clarity', 'coverage', 'stability', 'speed'],
-    bounds={'clarity': [0, 10], 'coverage': [0, 10], 'stability': [0, 10], 'speed': [0, 10]},
+    bounds={
+        'clarity': [0, 10],
+        'coverage': [0, 10],
+        'stability': [0, 10],
+        'speed': [0, 10],
+    },
     label='profile',
     TitleParams=pe.TitleParams(
         text='Profiles',
     ),
     RadarParams=pe.RadarParams(
         radius='68%',
-        center=['50%','45%'],
+        center=['50%', '45%'],
     ),
 )
 ```
@@ -5904,22 +8802,36 @@ chart = pe.Radar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 radar <- data.table(
-  profile=c("Harbor","Market"),
-  clarity=c(8,6),
-  coverage=c(7,9),
-  stability=c(6,7),
-  speed=c(9,5)
+  profile = c("Harbor", "Market"),
+  clarity = c(8, 6),
+  coverage = c(7, 9),
+  stability = c(6, 7),
+  speed = c(9, 5)
 )
+
 print(radar)
-chart <- PlotEngine::Radar(
+
+chart <- Radar(
   data = radar,
   variables = c("clarity", "coverage", "stability", "speed"),
-  bounds = list("clarity" = c(0, 10), "coverage" = c(0, 10), "stability" = c(0, 10), "speed" = c(0, 10)),
+  bounds = list(
+    clarity = c(0, 10),
+    coverage = c(0, 10),
+    stability = c(0, 10),
+    speed = c(0, 10)
+  ),
   label = "profile",
-  TitleParams = PlotEngine::TitleParams(text = "Profiles"),
-  RadarParams = PlotEngine::RadarParams(radius = "68%", center = c("50%", "45%"))
+  TitleParams = TitleParams(
+    text = "Profiles"
+  ),
+  RadarParams = RadarParams(
+    radius = "68%",
+    center = c("50%", "45%")
+  )
 )
 ```
 
@@ -5932,9 +8844,11 @@ chart <- PlotEngine::Radar(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="ternary"></a>
 
-### Ternary
+### Ternary <a href="man/figures/readme-14/ternary-python.png"><img src="man/figures/readme-14/ternary-python.png" align="right" width="160" alt="Ternary - open full-size rendered example"></a>
 
 a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them.
 
@@ -5954,7 +8868,14 @@ import polars as pl
 
 import plotengine as pe
 
-tern = pl.DataFrame({'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], 'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], 'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], 'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino']})
+tern = pl.DataFrame(
+    {
+        'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15],
+        'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25],
+        'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6],
+        'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino'],
+    },
+)
 
 print(tern)
 
@@ -5980,20 +8901,26 @@ chart = pe.Ternary(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tern <- data.table(
-  a=c(0.2,0.5,0.1,0.4,0.3,0.15),
-  b=c(0.3,0.2,0.6,0.4,0.1,0.25),
-  c=c(0.5,0.3,0.3,0.2,0.6,0.6),
-  name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino")
+  a = c(0.2, 0.5, 0.1, 0.4, 0.3, 0.15),
+  b = c(0.3, 0.2, 0.6, 0.4, 0.1, 0.25),
+  c = c(0.5, 0.3, 0.3, 0.2, 0.6, 0.6),
+  name = c("Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino")
 )
+
 print(tern)
-chart <- PlotEngine::Ternary(
+
+chart <- Ternary(
   data = tern,
   a = "a",
   b = "b",
   c = "c",
-  TitleParams = PlotEngine::TitleParams(text = "Cup compositions")
+  TitleParams = TitleParams(
+    text = "Cup compositions"
+  )
 )
 ```
 
@@ -6016,7 +8943,14 @@ import polars as pl
 
 import plotengine as pe
 
-tern = pl.DataFrame({'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], 'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], 'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], 'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino']})
+tern = pl.DataFrame(
+    {
+        'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15],
+        'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25],
+        'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6],
+        'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino'],
+    },
+)
 
 print(tern)
 
@@ -6043,21 +8977,27 @@ chart = pe.Ternary(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tern <- data.table(
-  a=c(0.2,0.5,0.1,0.4,0.3,0.15),
-  b=c(0.3,0.2,0.6,0.4,0.1,0.25),
-  c=c(0.5,0.3,0.3,0.2,0.6,0.6),
-  name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino")
+  a = c(0.2, 0.5, 0.1, 0.4, 0.3, 0.15),
+  b = c(0.3, 0.2, 0.6, 0.4, 0.1, 0.25),
+  c = c(0.5, 0.3, 0.3, 0.2, 0.6, 0.6),
+  name = c("Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino")
 )
+
 print(tern)
-chart <- PlotEngine::Ternary(
+
+chart <- Ternary(
   data = tern,
   a = "a",
   b = "b",
   c = "c",
   id = "name",
-  TitleParams = PlotEngine::TitleParams(text = "Compositions")
+  TitleParams = TitleParams(
+    text = "Compositions"
+  )
 )
 ```
 
@@ -6082,7 +9022,14 @@ import polars as pl
 
 import plotengine as pe
 
-tern = pl.DataFrame({'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15], 'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25], 'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6], 'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino']})
+tern = pl.DataFrame(
+    {
+        'a': [0.2, 0.5, 0.1, 0.4, 0.3, 0.15],
+        'b': [0.3, 0.2, 0.6, 0.4, 0.1, 0.25],
+        'c': [0.5, 0.3, 0.3, 0.2, 0.6, 0.6],
+        'name': ['Espresso', 'Cortado', 'Tea', 'Latte', 'Mocha', 'Cappuccino'],
+    },
+)
 
 print(tern)
 
@@ -6110,21 +9057,27 @@ chart = pe.Ternary(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tern <- data.table(
-  a=c(0.2,0.5,0.1,0.4,0.3,0.15),
-  b=c(0.3,0.2,0.6,0.4,0.1,0.25),
-  c=c(0.5,0.3,0.3,0.2,0.6,0.6),
-  name=c("Espresso","Cortado","Tea","Latte","Mocha","Cappuccino")
+  a = c(0.2, 0.5, 0.1, 0.4, 0.3, 0.15),
+  b = c(0.3, 0.2, 0.6, 0.4, 0.1, 0.25),
+  c = c(0.5, 0.3, 0.3, 0.2, 0.6, 0.6),
+  name = c("Espresso", "Cortado", "Tea", "Latte", "Mocha", "Cappuccino")
 )
+
 print(tern)
-chart <- PlotEngine::Ternary(
+
+chart <- Ternary(
   data = tern,
   a = "a",
   b = "b",
   c = "c",
   labels = c("Roast", "Water", "Milk"),
-  TitleParams = PlotEngine::TitleParams(text = "Compositions"),
+  TitleParams = TitleParams(
+    text = "Compositions"
+  ),
   theme = "editorial"
 )
 ```
@@ -6138,10 +9091,11 @@ chart <- PlotEngine::Ternary(
 </details>
 
 </details>
+<br clear="all">
 
 <a id="vectors"></a>
 
-### Planar vectors
+### Planar vectors <a href="man/figures/readme-14/vectors-planar-python.png"><img src="man/figures/readme-14/vectors-planar-python.png" align="right" width="160" alt="Planar vectors - open full-size rendered example"></a>
 
 Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated.
 
@@ -6159,7 +9113,14 @@ import polars as pl
 
 import plotengine as pe
 
-plane = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'xend': [1.4, 0.8, 2.2, 1.6], 'yend': [0.6, 2.0, 0.4, 1.8]})
+plane = pl.DataFrame(
+    {
+        'x': [0.0, 0.0, 1.0, 1.0],
+        'y': [0.0, 1.0, 0.0, 1.0],
+        'xend': [1.4, 0.8, 2.2, 1.6],
+        'yend': [0.6, 2.0, 0.4, 1.8],
+    },
+)
 
 print(plane)
 
@@ -6186,21 +9147,27 @@ chart = pe.Vectors(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 plane <- data.table(
-  x=c(0,0,1,1),
-  y=c(0,1,0,1),
-  xend=c(1.4,0.8,2.2,1.6),
-  yend=c(0.6,2,0.4,1.8)
+  x = c(0, 0, 1, 1),
+  y = c(0, 1, 0, 1),
+  xend = c(1.4, 0.8, 2.2, 1.6),
+  yend = c(0.6, 2, 0.4, 1.8)
 )
+
 print(plane)
-chart <- PlotEngine::Vectors(
+
+chart <- Vectors(
   data = plane,
   x = "x",
   y = "y",
   xend = "xend",
   yend = "yend",
-  TitleParams = PlotEngine::TitleParams(text = "Vectors")
+  TitleParams = TitleParams(
+    text = "Vectors"
+  )
 )
 ```
 
@@ -6225,12 +9192,23 @@ import polars as pl
 
 import plotengine as pe
 
-plane = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'xend': [1.4, 0.8, 2.2, 1.6], 'yend': [0.6, 2.0, 0.4, 1.8]})
+plane = pl.DataFrame(
+    {
+        'x': [0.0, 0.0, 1.0, 1.0],
+        'y': [0.0, 1.0, 0.0, 1.0],
+        'xend': [1.4, 0.8, 2.2, 1.6],
+        'yend': [0.6, 2.0, 0.4, 1.8],
+    },
+)
 
 print(plane)
 
 chart = pe.Vectors(
-    plane.with_columns(id=pl.Series(['a', 'b', 'c', 'd'])),
+    plane.with_columns(
+        id=pl.Series(
+            ['a', 'b', 'c', 'd'],
+        ),
+    ),
     x='x',
     y='y',
     xend='xend',
@@ -6253,22 +9231,28 @@ chart = pe.Vectors(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 plane <- data.table(
-  x=c(0,0,1,1),
-  y=c(0,1,0,1),
-  xend=c(1.4,0.8,2.2,1.6),
-  yend=c(0.6,2,0.4,1.8)
+  x = c(0, 0, 1, 1),
+  y = c(0, 1, 0, 1),
+  xend = c(1.4, 0.8, 2.2, 1.6),
+  yend = c(0.6, 2, 0.4, 1.8)
 )
+
 print(plane)
+
 chart <- Vectors(
-  copy(plane)[,id:=c("a","b","c","d")],
-  x="x",
-  y="y",
-  xend="xend",
-  yend="yend",
-  id="id",
-  TitleParams=TitleParams(text="Vectors")
+  copy(plane)[, `:=`(id, c("a", "b", "c", "d"))],
+  x = "x",
+  y = "y",
+  xend = "xend",
+  yend = "yend",
+  id = "id",
+  TitleParams = TitleParams(
+    text = "Vectors"
+  )
 )
 ```
 
@@ -6293,7 +9277,14 @@ import polars as pl
 
 import plotengine as pe
 
-plane = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'xend': [1.4, 0.8, 2.2, 1.6], 'yend': [0.6, 2.0, 0.4, 1.8]})
+plane = pl.DataFrame(
+    {
+        'x': [0.0, 0.0, 1.0, 1.0],
+        'y': [0.0, 1.0, 0.0, 1.0],
+        'xend': [1.4, 0.8, 2.2, 1.6],
+        'yend': [0.6, 2.0, 0.4, 1.8],
+    },
+)
 
 print(plane)
 
@@ -6321,21 +9312,27 @@ chart = pe.Vectors(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 plane <- data.table(
-  x=c(0,0,1,1),
-  y=c(0,1,0,1),
-  xend=c(1.4,0.8,2.2,1.6),
-  yend=c(0.6,2,0.4,1.8)
+  x = c(0, 0, 1, 1),
+  y = c(0, 1, 0, 1),
+  xend = c(1.4, 0.8, 2.2, 1.6),
+  yend = c(0.6, 2, 0.4, 1.8)
 )
+
 print(plane)
-chart <- PlotEngine::Vectors(
+
+chart <- Vectors(
   data = plane,
   x = "x",
   y = "y",
   xend = "xend",
   yend = "yend",
-  TitleParams = PlotEngine::TitleParams(text = "Vectors"),
+  TitleParams = TitleParams(
+    text = "Vectors"
+  ),
   theme = "editorial"
 )
 ```
@@ -6349,10 +9346,11 @@ chart <- PlotEngine::Vectors(
 </details>
 
 </details>
+<br clear="all">
 
 <a id="surface"></a>
 
-### Surface, points, and paths
+### Surface, points, and paths <a href="man/figures/readme-14/surface-minimal-python.png"><img src="man/figures/readme-14/surface-minimal-python.png" align="right" width="160" alt="Surface, points, and paths - open full-size rendered example"></a>
 
 Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections.
 
@@ -6372,7 +9370,22 @@ import polars as pl
 
 import plotengine as pe
 
-surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+surf = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0,
+            0.0, 1.0, 2.0, 3.0,
+        ],
+        'y': [
+            0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0,
+            3.0, 3.0, 3.0, 3.0,
+        ],
+        'z': [
+            0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0,
+            0.0, 2.0, 2.0, 0.0,
+        ],
+    },
+)
 
 print(surf)
 
@@ -6396,14 +9409,18 @@ chart = pe.Surface3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 surf <- data.table(
-  x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3),
-  y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3),
-  z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
+  x = c(0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3),
+  y = c(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3),
+  z = c(0, 2, 2, 0, 2, 4, 4, 2, 2, 4, 4, 2, 0, 2, 2, 0)
 )
+
 print(surf)
-chart <- PlotEngine::Surface3D(
+
+chart <- Surface3D(
   data = surf,
   x = "x",
   y = "y",
@@ -6433,7 +9450,22 @@ import polars as pl
 
 import plotengine as pe
 
-surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+surf = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0,
+            0.0, 1.0, 2.0, 3.0,
+        ],
+        'y': [
+            0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0,
+            3.0, 3.0, 3.0, 3.0,
+        ],
+        'z': [
+            0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0,
+            0.0, 2.0, 2.0, 0.0,
+        ],
+    },
+)
 
 print(surf)
 
@@ -6459,19 +9491,25 @@ chart = pe.Points3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 surf <- data.table(
-  x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3),
-  y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3),
-  z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
+  x = c(0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3),
+  y = c(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3),
+  z = c(0, 2, 2, 0, 2, 4, 4, 2, 2, 4, 4, 2, 0, 2, 2, 0)
 )
+
 print(surf)
-chart <- PlotEngine::Points3D(
+
+chart <- Points3D(
   data = surf,
   x = "x",
   y = "y",
   z = "z",
-  TitleParams = PlotEngine::TitleParams(text = "Points")
+  TitleParams = TitleParams(
+    text = "Points"
+  )
 )
 ```
 
@@ -6496,7 +9534,15 @@ import polars as pl
 
 import plotengine as pe
 
-path_course = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0], 'y': [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0], 'z': [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5], 'path': ['east', 'east', 'east', 'east', 'west', 'west', 'west'], 'step': [3, 1, 2, 4, 2, 1, 3]})
+path_course = pl.DataFrame(
+    {
+        'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0],
+        'y': [0.0, 1.0, 1.0, 0.0, 2.0, 2.0, 3.0],
+        'z': [0.0, 2.0, 1.0, 0.5, 1.0, 2.5, 1.5],
+        'path': ['east', 'east', 'east', 'east', 'west', 'west', 'west'],
+        'step': [3, 1, 2, 4, 2, 1, 3],
+    },
+)
 
 print(path_course)
 
@@ -6524,23 +9570,29 @@ chart = pe.Path3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 path_course <- data.table(
-  x=c(0,1,2,3,0,1,2),
-  y=c(0,1,1,0,2,2,3),
-  z=c(0,2,1,0.5,1,2.5,1.5),
-  path=c("east","east","east","east","west","west","west"),
-  step=c(3,1,2,4,2,1,3)
+  x = c(0, 1, 2, 3, 0, 1, 2),
+  y = c(0, 1, 1, 0, 2, 2, 3),
+  z = c(0, 2, 1, 0.5, 1, 2.5, 1.5),
+  path = c("east", "east", "east", "east", "west", "west", "west"),
+  step = c(3, 1, 2, 4, 2, 1, 3)
 )
+
 print(path_course)
-chart <- PlotEngine::Path3D(
+
+chart <- Path3D(
   data = path_course,
   x = "x",
   y = "y",
   z = "z",
   path = "path",
   order = "step",
-  TitleParams = PlotEngine::TitleParams(text = "Paths")
+  TitleParams = TitleParams(
+    text = "Paths"
+  )
 )
 ```
 
@@ -6565,7 +9617,16 @@ import polars as pl
 
 import plotengine as pe
 
-vecs = pl.DataFrame({'x': [0.0, 0.0, 0.0], 'y': [0.0, 0.0, 0.0], 'z': [0.0, 0.0, 0.0], 'xend': [2.0, 1.0, 1.2], 'yend': [1.0, 2.0, 0.4], 'zend': [0.4, 0.2, 1.5]})
+vecs = pl.DataFrame(
+    {
+        'x': [0.0, 0.0, 0.0],
+        'y': [0.0, 0.0, 0.0],
+        'z': [0.0, 0.0, 0.0],
+        'xend': [2.0, 1.0, 1.2],
+        'yend': [1.0, 2.0, 0.4],
+        'zend': [0.4, 0.2, 1.5],
+    },
+)
 
 print(vecs)
 
@@ -6594,17 +9655,21 @@ chart = pe.Vectors3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 vecs <- data.table(
-  x=c(0,0,0),
-  y=c(0,0,0),
-  z=c(0,0,0),
-  xend=c(2,1,1.2),
-  yend=c(1,2,0.4),
-  zend=c(0.4,0.2,1.5)
+  x = c(0, 0, 0),
+  y = c(0, 0, 0),
+  z = c(0, 0, 0),
+  xend = c(2, 1, 1.2),
+  yend = c(1, 2, 0.4),
+  zend = c(0.4, 0.2, 1.5)
 )
+
 print(vecs)
-chart <- PlotEngine::Vectors3D(
+
+chart <- Vectors3D(
   data = vecs,
   x = "x",
   y = "y",
@@ -6612,7 +9677,9 @@ chart <- PlotEngine::Vectors3D(
   xend = "xend",
   yend = "yend",
   zend = "zend",
-  TitleParams = PlotEngine::TitleParams(text = "Vectors")
+  TitleParams = TitleParams(
+    text = "Vectors"
+  )
 )
 ```
 
@@ -6637,7 +9704,22 @@ import polars as pl
 
 import plotengine as pe
 
-surf = pl.DataFrame({'x': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0], 'y': [0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0], 'z': [0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0, 0.0, 2.0, 2.0, 0.0]})
+surf = pl.DataFrame(
+    {
+        'x': [
+            0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0,
+            0.0, 1.0, 2.0, 3.0,
+        ],
+        'y': [
+            0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0,
+            3.0, 3.0, 3.0, 3.0,
+        ],
+        'z': [
+            0.0, 2.0, 2.0, 0.0, 2.0, 4.0, 4.0, 2.0, 2.0, 4.0, 4.0, 2.0,
+            0.0, 2.0, 2.0, 0.0,
+        ],
+    },
+)
 
 print(surf)
 
@@ -6660,14 +9742,18 @@ chart = pe.SurfaceViews(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 surf <- data.table(
-  x=c(0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3),
-  y=c(0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3),
-  z=c(0,2,2,0,2,4,4,2,2,4,4,2,0,2,2,0)
+  x = c(0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3),
+  y = c(0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3),
+  z = c(0, 2, 2, 0, 2, 4, 4, 2, 2, 4, 4, 2, 0, 2, 2, 0)
 )
+
 print(surf)
-chart <- PlotEngine::SurfaceViews(
+
+chart <- SurfaceViews(
   data = surf,
   x = "x",
   y = "y",
@@ -6684,9 +9770,11 @@ chart <- PlotEngine::SurfaceViews(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="bar3d"></a>
 
-### Bar3D
+### Bar3D <a href="man/figures/readme-14/bar3d-minimal-python.png"><img src="man/figures/readme-14/bar3d-minimal-python.png" align="right" width="160" alt="Bar3D - open full-size rendered example"></a>
 
 Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned.
 
@@ -6704,7 +9792,14 @@ import polars as pl
 
 import plotengine as pe
 
-bars3d = pl.DataFrame({'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], 'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], 'name': ['a', 'b', 'c', 'd', 'e', 'f']})
+bars3d = pl.DataFrame(
+    {
+        'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0],
+        'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0],
+        'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0],
+        'name': ['a', 'b', 'c', 'd', 'e', 'f'],
+    },
+)
 
 print(bars3d)
 
@@ -6728,10 +9823,19 @@ chart = pe.Bar3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
-bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+
+bars3d <- data.table(
+  x = c(0, 1, 2, 0, 1, 2),
+  y = c(0, 0, 0, 1, 1, 1),
+  z = c(2, 5, 3, 4, 1, 6),
+  name = c("a", "b", "c", "d", "e", "f")
+)
+
 print(bars3d)
-chart <- PlotEngine::Bar3D(
+
+chart <- Bar3D(
   data = bars3d,
   x = "x",
   y = "y",
@@ -6759,7 +9863,14 @@ import polars as pl
 
 import plotengine as pe
 
-bars3d = pl.DataFrame({'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], 'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], 'name': ['a', 'b', 'c', 'd', 'e', 'f']})
+bars3d = pl.DataFrame(
+    {
+        'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0],
+        'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0],
+        'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0],
+        'name': ['a', 'b', 'c', 'd', 'e', 'f'],
+    },
+)
 
 print(bars3d)
 
@@ -6786,16 +9897,27 @@ chart = pe.Bar3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
-bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+
+bars3d <- data.table(
+  x = c(0, 1, 2, 0, 1, 2),
+  y = c(0, 0, 0, 1, 1, 1),
+  z = c(2, 5, 3, 4, 1, 6),
+  name = c("a", "b", "c", "d", "e", "f")
+)
+
 print(bars3d)
-chart <- PlotEngine::Bar3D(
+
+chart <- Bar3D(
   data = bars3d,
   x = "x",
   y = "y",
   z = "z",
   id = "name",
-  TitleParams = PlotEngine::TitleParams(text = "Heights")
+  TitleParams = TitleParams(
+    text = "Heights"
+  )
 )
 ```
 
@@ -6820,7 +9942,14 @@ import polars as pl
 
 import plotengine as pe
 
-bars3d = pl.DataFrame({'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0], 'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0], 'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0], 'name': ['a', 'b', 'c', 'd', 'e', 'f']})
+bars3d = pl.DataFrame(
+    {
+        'x': [0.0, 1.0, 2.0, 0.0, 1.0, 2.0],
+        'y': [0.0, 0.0, 0.0, 1.0, 1.0, 1.0],
+        'z': [2.0, 5.0, 3.0, 4.0, 1.0, 6.0],
+        'name': ['a', 'b', 'c', 'd', 'e', 'f'],
+    },
+)
 
 print(bars3d)
 
@@ -6847,15 +9976,26 @@ chart = pe.Bar3D(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
-bars3d <- data.table(x=c(0,1,2,0,1,2), y=c(0,0,0,1,1,1), z=c(2,5,3,4,1,6), name=c("a","b","c","d","e","f"))
+
+bars3d <- data.table(
+  x = c(0, 1, 2, 0, 1, 2),
+  y = c(0, 0, 0, 1, 1, 1),
+  z = c(2, 5, 3, 4, 1, 6),
+  name = c("a", "b", "c", "d", "e", "f")
+)
+
 print(bars3d)
-chart <- PlotEngine::Bar3D(
+
+chart <- Bar3D(
   data = bars3d,
   x = "x",
   y = "y",
   z = "z",
-  TitleParams = PlotEngine::TitleParams(text = "Heights"),
+  TitleParams = TitleParams(
+    text = "Heights"
+  ),
   theme = "editorial"
 )
 ```
@@ -6869,6 +10009,7 @@ chart <- PlotEngine::Bar3D(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -6882,7 +10023,7 @@ Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. 
 
 <a id="network"></a>
 
-### Network and Sankey
+### Network and Sankey <a href="man/figures/readme-14/network-minimal-python.png"><img src="man/figures/readme-14/network-minimal-python.png" align="right" width="160" alt="Network and Sankey - open full-size rendered example"></a>
 
 Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated.
 
@@ -6902,9 +10043,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -6928,19 +10092,27 @@ chart = pe.Network(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Network(
+
+chart <- Network(
   nodes,
   links,
   title = "Cafe routes"
@@ -6966,9 +10138,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -6996,24 +10191,34 @@ chart = pe.Network(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Network(
+
+chart <- Network(
   nodes,
   links,
   value = "value",
   layout = "circular",
-  TitleParams = PlotEngine::TitleParams(text = "Links")
+  TitleParams = TitleParams(
+    text = "Links"
+  )
 )
 ```
 
@@ -7038,7 +10243,19 @@ import polars as pl
 
 import plotengine as pe
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(links)
 
@@ -7064,19 +10281,27 @@ chart = pe.Sankey(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(links)
-chart <- PlotEngine::Sankey(
+
+chart <- Sankey(
   data = links,
   source = "source",
   target = "target",
   value = "value",
-  TitleParams = PlotEngine::TitleParams(text = "Crate flow")
+  TitleParams = TitleParams(
+    text = "Crate flow"
+  )
 )
 ```
 
@@ -7089,9 +10314,11 @@ chart <- PlotEngine::Sankey(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="chord"></a>
 
-### Chord
+### Chord <a href="man/figures/readme-14/chord-minimal-python.png"><img src="man/figures/readme-14/chord-minimal-python.png" align="right" width="160" alt="Chord - open full-size rendered example"></a>
 
 Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total.
 
@@ -7111,9 +10338,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -7137,19 +10387,27 @@ chart = pe.Chord(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Chord(
+
+chart <- Chord(
   nodes,
   links,
   title = "Route mass"
@@ -7177,9 +10435,21 @@ import polars as pl
 
 import plotengine as pe
 
-chord_nodes = pl.DataFrame({'id': ['Harbor', 'Market', 'Garden'], 'label': ['Harbor', 'Market', 'Garden']})
+chord_nodes = pl.DataFrame(
+    {
+        'id': ['Harbor', 'Market', 'Garden'],
+        'label': ['Harbor', 'Market', 'Garden'],
+    },
+)
 
-chord_edges = pl.DataFrame({'edge': ['hm-a', 'hm-b', 'mg', 'gh'], 'source': ['Harbor', 'Harbor', 'Market', 'Garden'], 'target': ['Market', 'Market', 'Garden', 'Harbor'], 'value': [12.0, 4.0, 9.0, 7.0]})
+chord_edges = pl.DataFrame(
+    {
+        'edge': ['hm-a', 'hm-b', 'mg', 'gh'],
+        'source': ['Harbor', 'Harbor', 'Market', 'Garden'],
+        'target': ['Market', 'Market', 'Garden', 'Harbor'],
+        'value': [12.0, 4.0, 9.0, 7.0],
+    },
+)
 
 print(chord_nodes)
 
@@ -7187,7 +10457,9 @@ print(chord_edges)
 
 chart = pe.Chord(
     chord_nodes,
-    chord_edges.rename({'edge': 'id'}),
+    chord_edges.rename(
+        {'edge': 'id'},
+    ),
     TitleParams=pe.TitleParams(
         text='Exchanges',
     ),
@@ -7205,23 +10477,37 @@ chart = pe.Chord(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 chord_nodes <- data.table(
-  id=c("Harbor","Market","Garden"),
-  label=c("Harbor","Market","Garden")
+  id = c("Harbor", "Market", "Garden"),
+  label = c("Harbor", "Market", "Garden")
 )
+
 chord_edges <- data.table(
-  edge=c("hm-a","hm-b","mg","gh"),
-  source=c("Harbor","Harbor","Market","Garden"),
-  target=c("Market","Market","Garden","Harbor"),
-  value=c(12,4,9,7)
+  edge = c("hm-a", "hm-b", "mg", "gh"),
+  source = c("Harbor", "Harbor", "Market", "Garden"),
+  target = c("Market", "Market", "Garden", "Harbor"),
+  value = c(12, 4, 9, 7)
 )
+
 print(chord_nodes)
+
 print(chord_edges)
-chart <- PlotEngine::Chord(
+
+chart <- Chord(
   chord_nodes,
-  setnames(copy(chord_edges), "edge", "id"),
-  TitleParams = PlotEngine::TitleParams(text = "Exchanges")
+  setnames(
+    copy(
+      chord_edges
+    ),
+    "edge",
+    "id"
+  ),
+  TitleParams = TitleParams(
+    text = "Exchanges"
+  )
 )
 ```
 
@@ -7246,9 +10532,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -7275,22 +10584,32 @@ chart = pe.Chord(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Chord(
+
+chart <- Chord(
   nodes,
   links,
-  TitleParams = PlotEngine::TitleParams(text = "Exchanges"),
+  TitleParams = TitleParams(
+    text = "Exchanges"
+  ),
   theme = "editorial"
 )
 ```
@@ -7304,10 +10623,11 @@ chart <- PlotEngine::Chord(
 </details>
 
 </details>
+<br clear="all">
 
 <a id="hierarchy"></a>
 
-### Treemap and sunburst
+### Treemap and sunburst <a href="man/figures/readme-14/treemap-minimal-python.png"><img src="man/figures/readme-14/treemap-minimal-python.png" align="right" width="160" alt="Treemap and sunburst - open full-size rendered example"></a>
 
 id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents.
 
@@ -7327,7 +10647,14 @@ import polars as pl
 
 import plotengine as pe
 
-tree = pl.DataFrame({'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'], 'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0], 'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch']})
+tree = pl.DataFrame(
+    {
+        'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'],
+        'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'],
+        'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+        'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch'],
+    },
+)
 
 print(tree)
 
@@ -7350,15 +10677,19 @@ chart = pe.Treemap(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tree <- data.table(
-  id=c("root","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"root","root","drinks","drinks","food","food"),
-  value=c(240,90,80,40,28,32,36),
-  label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch")
+  id = c("root", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "root", "root", "drinks", "drinks", "food", "food"),
+  value = c(240, 90, 80, 40, 28, 32, 36),
+  label = c("Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch")
 )
+
 print(tree)
-chart <- PlotEngine::Treemap(
+
+chart <- Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
@@ -7385,7 +10716,14 @@ import polars as pl
 
 import plotengine as pe
 
-tree = pl.DataFrame({'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'], 'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0], 'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch']})
+tree = pl.DataFrame(
+    {
+        'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'],
+        'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'],
+        'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+        'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch'],
+    },
+)
 
 print(tree)
 
@@ -7410,19 +10748,25 @@ chart = pe.Sunburst(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tree <- data.table(
-  id=c("root","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"root","root","drinks","drinks","food","food"),
-  value=c(240,90,80,40,28,32,36),
-  label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch")
+  id = c("root", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "root", "root", "drinks", "drinks", "food", "food"),
+  value = c(240, 90, 80, 40, 28, 32, 36),
+  label = c("Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch")
 )
+
 print(tree)
-chart <- PlotEngine::Sunburst(
+
+chart <- Sunburst(
   data = tree,
   roots = c("root"),
   label = "label",
-  TitleParams = PlotEngine::TitleParams(text = "Rings")
+  TitleParams = TitleParams(
+    text = "Rings"
+  )
 )
 ```
 
@@ -7445,7 +10789,14 @@ import polars as pl
 
 import plotengine as pe
 
-tree = pl.DataFrame({'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'], 'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0], 'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch']})
+tree = pl.DataFrame(
+    {
+        'id': ['root', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'],
+        'parent': [None, 'root', 'root', 'drinks', 'drinks', 'food', 'food'],
+        'value': [240.0, 90.0, 80.0, 40.0, 28.0, 32.0, 36.0],
+        'label': ['Menu', 'Drinks', 'Food', 'Espresso', 'Tea', 'Pastry', 'Lunch'],
+    },
+)
 
 print(tree)
 
@@ -7473,20 +10824,28 @@ chart = pe.Treemap(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 tree <- data.table(
-  id=c("root","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"root","root","drinks","drinks","food","food"),
-  value=c(240,90,80,40,28,32,36),
-  label=c("Menu","Drinks","Food","Espresso","Tea","Pastry","Lunch")
+  id = c("root", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "root", "root", "drinks", "drinks", "food", "food"),
+  value = c(240, 90, 80, 40, 28, 32, 36),
+  label = c("Menu", "Drinks", "Food", "Espresso", "Tea", "Pastry", "Lunch")
 )
+
 print(tree)
-chart <- PlotEngine::Treemap(
+
+chart <- Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  TitleParams = PlotEngine::TitleParams(text = "Tree"),
-  TooltipParams = PlotEngine::TooltipParams(formatter = "{b}: {c}")
+  TitleParams = TitleParams(
+    text = "Tree"
+  ),
+  TooltipParams = TooltipParams(
+    formatter = "{b}: {c}"
+  )
 )
 ```
 
@@ -7499,9 +10858,11 @@ chart <- PlotEngine::Treemap(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="tree"></a>
 
-### Tree
+### Tree <a href="man/figures/readme-14/tree-minimal-python.png"><img src="man/figures/readme-14/tree-minimal-python.png" align="right" width="160" alt="Tree - open full-size rendered example"></a>
 
 id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial.
 
@@ -7521,7 +10882,20 @@ import polars as pl
 
 import plotengine as pe
 
-org = pl.DataFrame({'id': ['owner', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'], 'label': ['Owner', 'Drinks lead', 'Food lead', 'Espresso bar', 'Tea station', 'Pastry bench', 'Lunch line'], 'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0]})
+org = pl.DataFrame(
+    {
+        'id': [
+            'owner', 'drinks', 'food', 'espresso', 'tea', 'pastry',
+            'lunch',
+        ],
+        'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'],
+        'label': [
+            'Owner', 'Drinks lead', 'Food lead', 'Espresso bar',
+            'Tea station', 'Pastry bench', 'Lunch line',
+        ],
+        'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+    },
+)
 
 print(org)
 
@@ -7546,15 +10920,22 @@ chart = pe.Tree(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 org <- data.table(
-  id=c("owner","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"owner","owner","drinks","drinks","food","food"),
-  label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"),
-  value=c(1,1,1,4,2,3,5)
+  id = c("owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "owner", "owner", "drinks", "drinks", "food", "food"),
+  label = c(
+    "Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station",
+    "Pastry bench", "Lunch line"
+  ),
+  value = c(1, 1, 1, 4, 2, 3, 5)
 )
+
 print(org)
-chart <- PlotEngine::Tree(
+
+chart <- Tree(
   data = org,
   id = "id",
   parent = "parent",
@@ -7583,7 +10964,20 @@ import polars as pl
 
 import plotengine as pe
 
-org = pl.DataFrame({'id': ['owner', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'], 'label': ['Owner', 'Drinks lead', 'Food lead', 'Espresso bar', 'Tea station', 'Pastry bench', 'Lunch line'], 'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0]})
+org = pl.DataFrame(
+    {
+        'id': [
+            'owner', 'drinks', 'food', 'espresso', 'tea', 'pastry',
+            'lunch',
+        ],
+        'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'],
+        'label': [
+            'Owner', 'Drinks lead', 'Food lead', 'Espresso bar',
+            'Tea station', 'Pastry bench', 'Lunch line',
+        ],
+        'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+    },
+)
 
 print(org)
 
@@ -7611,21 +11005,30 @@ chart = pe.Tree(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 org <- data.table(
-  id=c("owner","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"owner","owner","drinks","drinks","food","food"),
-  label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"),
-  value=c(1,1,1,4,2,3,5)
+  id = c("owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "owner", "owner", "drinks", "drinks", "food", "food"),
+  label = c(
+    "Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station",
+    "Pastry bench", "Lunch line"
+  ),
+  value = c(1, 1, 1, 4, 2, 3, 5)
 )
+
 print(org)
-chart <- PlotEngine::Tree(
+
+chart <- Tree(
   data = org,
   id = "id",
   parent = "parent",
   label = "label",
   value = "value",
-  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
+  TitleParams = TitleParams(
+    text = "Cafe roles"
+  ),
   orient = "TB"
 )
 ```
@@ -7651,7 +11054,20 @@ import polars as pl
 
 import plotengine as pe
 
-org = pl.DataFrame({'id': ['owner', 'drinks', 'food', 'espresso', 'tea', 'pastry', 'lunch'], 'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'], 'label': ['Owner', 'Drinks lead', 'Food lead', 'Espresso bar', 'Tea station', 'Pastry bench', 'Lunch line'], 'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0]})
+org = pl.DataFrame(
+    {
+        'id': [
+            'owner', 'drinks', 'food', 'espresso', 'tea', 'pastry',
+            'lunch',
+        ],
+        'parent': [None, 'owner', 'owner', 'drinks', 'drinks', 'food', 'food'],
+        'label': [
+            'Owner', 'Drinks lead', 'Food lead', 'Espresso bar',
+            'Tea station', 'Pastry bench', 'Lunch line',
+        ],
+        'value': [1.0, 1.0, 1.0, 4.0, 2.0, 3.0, 5.0],
+    },
+)
 
 print(org)
 
@@ -7680,21 +11096,30 @@ chart = pe.Tree(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 org <- data.table(
-  id=c("owner","drinks","food","espresso","tea","pastry","lunch"),
-  parent=c(NA,"owner","owner","drinks","drinks","food","food"),
-  label=c("Owner","Drinks lead","Food lead","Espresso bar","Tea station","Pastry bench","Lunch line"),
-  value=c(1,1,1,4,2,3,5)
+  id = c("owner", "drinks", "food", "espresso", "tea", "pastry", "lunch"),
+  parent = c(NA, "owner", "owner", "drinks", "drinks", "food", "food"),
+  label = c(
+    "Owner", "Drinks lead", "Food lead", "Espresso bar", "Tea station",
+    "Pastry bench", "Lunch line"
+  ),
+  value = c(1, 1, 1, 4, 2, 3, 5)
 )
+
 print(org)
-chart <- PlotEngine::Tree(
+
+chart <- Tree(
   data = org,
   id = "id",
   parent = "parent",
   label = "label",
   value = "value",
-  TitleParams = PlotEngine::TitleParams(text = "Cafe roles"),
+  TitleParams = TitleParams(
+    text = "Cafe roles"
+  ),
   theme = "editorial"
 )
 ```
@@ -7708,9 +11133,11 @@ chart <- PlotEngine::Tree(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="scene"></a>
 
-### Scene
+### Scene <a href="man/figures/readme-14/scene-minimal-python.png"><img src="man/figures/readme-14/scene-minimal-python.png" align="right" width="160" alt="Scene - open full-size rendered example"></a>
 
 A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes.
 
@@ -7730,9 +11157,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -7757,19 +11207,27 @@ chart = pe.Scene(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Scene(
+
+chart <- Scene(
   nodes,
   links,
   layout = "layered",
@@ -7798,9 +11256,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -7827,23 +11308,33 @@ chart = pe.Scene(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Scene(
+
+chart <- Scene(
   nodes,
   links,
   layout = "circular",
-  TitleParams = PlotEngine::TitleParams(text = "Scene")
+  TitleParams = TitleParams(
+    text = "Scene"
+  )
 )
 ```
 
@@ -7868,9 +11359,32 @@ import polars as pl
 
 import plotengine as pe
 
-nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail']})
+nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(nodes)
 
@@ -7897,23 +11411,33 @@ chart = pe.Scene(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail")
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail")
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(nodes)
+
 print(links)
-chart <- PlotEngine::Scene(
+
+chart <- Scene(
   nodes,
   links,
   layout = "force",
-  TitleParams = PlotEngine::TitleParams(text = "Scene")
+  TitleParams = TitleParams(
+    text = "Scene"
+  )
 )
 ```
 
@@ -7938,9 +11462,34 @@ import polars as pl
 
 import plotengine as pe
 
-scene_nodes = pl.DataFrame({'id': ['dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter', 'retail'], 'label': ['Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter', 'Retail'], 'x': [0.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0], 'y': [0.0, 0.0, 1.0, -1.0, 1.0, -1.0, 0.0]})
+scene_nodes = pl.DataFrame(
+    {
+        'id': [
+            'dock', 'storage', 'roaster', 'kitchen', 'bar', 'counter',
+            'retail',
+        ],
+        'label': [
+            'Dock', 'Storage', 'Roaster', 'Kitchen', 'Bar', 'Counter',
+            'Retail',
+        ],
+        'x': [0.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0],
+        'y': [0.0, 0.0, 1.0, -1.0, 1.0, -1.0, 0.0],
+    },
+)
 
-links = pl.DataFrame({'source': ['dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen', 'bar'], 'target': ['storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar', 'counter'], 'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0]})
+links = pl.DataFrame(
+    {
+        'source': [
+            'dock', 'storage', 'storage', 'storage', 'roaster', 'kitchen',
+            'bar',
+        ],
+        'target': [
+            'storage', 'roaster', 'kitchen', 'retail', 'bar', 'bar',
+            'counter',
+        ],
+        'value': [12.0, 8.0, 6.0, 3.0, 7.0, 5.0, 9.0],
+    },
+)
 
 print(scene_nodes)
 
@@ -7967,25 +11516,35 @@ chart = pe.Scene(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 scene_nodes <- data.table(
-  id=c("dock","storage","roaster","kitchen","bar","counter","retail"),
-  label=c("Dock","Storage","Roaster","Kitchen","Bar","Counter","Retail"),
-  x=c(0,1,2,2,3,4,4),
-  y=c(0,0,1,-1,1,-1,0)
+  id = c("dock", "storage", "roaster", "kitchen", "bar", "counter", "retail"),
+  label = c("Dock", "Storage", "Roaster", "Kitchen", "Bar", "Counter", "Retail"),
+  x = c(0, 1, 2, 2, 3, 4, 4),
+  y = c(0, 0, 1, -1, 1, -1, 0)
 )
+
 links <- data.table(
-  source=c("dock","storage","storage","storage","roaster","kitchen","bar"),
-  target=c("storage","roaster","kitchen","retail","bar","bar","counter"),
-  value=c(12,8,6,3,7,5,9)
+  source = c(
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
+  ),
+  target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
+  value = c(12, 8, 6, 3, 7, 5, 9)
 )
+
 print(scene_nodes)
+
 print(links)
-chart <- PlotEngine::Scene(
+
+chart <- Scene(
   scene_nodes,
   links,
   layout = "supplied",
-  TitleParams = PlotEngine::TitleParams(text = "Scene")
+  TitleParams = TitleParams(
+    text = "Scene"
+  )
 )
 ```
 
@@ -7998,6 +11557,7 @@ chart <- PlotEngine::Scene(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -8009,8 +11569,9 @@ Calendars, transition graphs and boards, evolution players, and worlds. Playback
 
 [Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world)
 
+<a id="calendar"></a>
 
-### Calendar
+### Calendar <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" align="right" width="160" alt="Calendar - open full-size rendered example"></a>
 
 Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
 
@@ -8028,7 +11589,15 @@ import polars as pl
 
 import plotengine as pe
 
-calendar_days = pl.DataFrame({'day': ['2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14', '2026-01-20', '2026-01-27'], 'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
 
 print(calendar_days)
 
@@ -8051,13 +11620,20 @@ chart = pe.Calendar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 calendar_days <- data.table(
-  day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"),
-  n=c(12,18,9,22,15,11)
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
 )
+
 print(calendar_days)
-chart <- PlotEngine::Calendar(
+
+chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
@@ -8086,7 +11662,15 @@ import polars as pl
 
 import plotengine as pe
 
-calendar_days = pl.DataFrame({'day': ['2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14', '2026-01-20', '2026-01-27'], 'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
 
 print(calendar_days)
 
@@ -8113,18 +11697,27 @@ chart = pe.Calendar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 calendar_days <- data.table(
-  day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"),
-  n=c(12,18,9,22,15,11)
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
 )
+
 print(calendar_days)
-chart <- PlotEngine::Calendar(
+
+chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
   date_range = c("2026-01-01", "2026-01-31"),
-  TitleParams = PlotEngine::TitleParams(text = "January"),
+  TitleParams = TitleParams(
+    text = "January"
+  ),
   theme = "editorial"
 )
 ```
@@ -8150,7 +11743,15 @@ import polars as pl
 
 import plotengine as pe
 
-calendar_days = pl.DataFrame({'day': ['2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14', '2026-01-20', '2026-01-27'], 'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0]})
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
 
 print(calendar_days)
 
@@ -8182,18 +11783,27 @@ chart = pe.Calendar(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 calendar_days <- data.table(
-  day=c("2026-01-02","2026-01-05","2026-01-09","2026-01-14","2026-01-20","2026-01-27"),
-  n=c(12,18,9,22,15,11)
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
 )
+
 print(calendar_days)
-chart <- PlotEngine::Calendar(
+
+chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  TitleParams = PlotEngine::TitleParams(text = "January"),
-  CalendarParams = PlotEngine::CalendarParams(
+  TitleParams = TitleParams(
+    text = "January"
+  ),
+  CalendarParams = CalendarParams(
     cellSize = c(18, 18),
     right = NULL,
     bottom = NULL,
@@ -8212,9 +11822,11 @@ chart <- PlotEngine::Calendar(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="transitions"></a>
 
-### Transitions
+### Transitions <a href="man/figures/readme-14/transitions-minimal-python.png"><img src="man/figures/readme-14/transitions-minimal-python.png" align="right" width="160" alt="Transitions - open full-size rendered example"></a>
 
 The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
 
@@ -8234,9 +11846,20 @@ import polars as pl
 
 import plotengine as pe
 
-states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
 
-trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
 
 print(states)
 
@@ -8261,23 +11884,29 @@ chart = pe.Transitions(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 states <- data.table(
-  id=c("a","b","c","d"),
-  label=c("Arrive","Queue","Serve","Leave")
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
 )
+
 trans_r <- data.table(
-  from=c("a","b","c","b","c"),
-  to=c("b","c","d","b","b"),
-  value=c(8,6,5,2,1)
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
 )
+
 print(states)
+
 print(trans_r)
-chart <- PlotEngine::Transitions(
+
+chart <- Transitions(
   states,
   trans_r,
-  source="from",
-  target="to",
+  source = "from",
+  target = "to",
   value = "value",
   title = "States"
 )
@@ -8304,9 +11933,20 @@ import polars as pl
 
 import plotengine as pe
 
-states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
 
-trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
 
 print(states)
 
@@ -8334,26 +11974,34 @@ chart = pe.Transitions(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 states <- data.table(
-  id=c("a","b","c","d"),
-  label=c("Arrive","Queue","Serve","Leave")
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
 )
+
 trans_r <- data.table(
-  from=c("a","b","c","b","c"),
-  to=c("b","c","d","b","b"),
-  value=c(8,6,5,2,1)
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
 )
+
 print(states)
+
 print(trans_r)
-chart <- PlotEngine::Transitions(
+
+chart <- Transitions(
   states,
   trans_r,
-  source="from",
-  target="to",
+  source = "from",
+  target = "to",
   value = "value",
   display = "board",
-  TitleParams = PlotEngine::TitleParams(text = "States")
+  TitleParams = TitleParams(
+    text = "States"
+  )
 )
 ```
 
@@ -8378,9 +12026,20 @@ import polars as pl
 
 import plotengine as pe
 
-states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
 
-trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
 
 print(states)
 
@@ -8408,26 +12067,34 @@ chart = pe.Transitions(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 states <- data.table(
-  id=c("a","b","c","d"),
-  label=c("Arrive","Queue","Serve","Leave")
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
 )
+
 trans_r <- data.table(
-  from=c("a","b","c","b","c"),
-  to=c("b","c","d","b","b"),
-  value=c(8,6,5,2,1)
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
 )
+
 print(states)
+
 print(trans_r)
-chart <- PlotEngine::Transitions(
+
+chart <- Transitions(
   states,
   trans_r,
-  source="from",
-  target="to",
+  source = "from",
+  target = "to",
   value = "value",
   focus = "a",
-  TitleParams = PlotEngine::TitleParams(text = "States")
+  TitleParams = TitleParams(
+    text = "States"
+  )
 )
 ```
 
@@ -8452,9 +12119,20 @@ import polars as pl
 
 import plotengine as pe
 
-states = pl.DataFrame({'id': ['a', 'b', 'c', 'd'], 'label': ['Arrive', 'Queue', 'Serve', 'Leave']})
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
 
-trans = pl.DataFrame({'source': ['a', 'b', 'c', 'b', 'c'], 'target': ['b', 'c', 'd', 'b', 'b'], 'value': [8.0, 6.0, 5.0, 2.0, 1.0]})
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
 
 print(states)
 
@@ -8473,7 +12151,9 @@ chart = pe.Transitions(
     ),
 )
 
-folder = Path(tempfile.mkdtemp())
+folder = Path(
+    tempfile.mkdtemp(),
+)
 
 pe.Save(
     chart,
@@ -8496,29 +12176,48 @@ chart = pe.Open(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 states <- data.table(
-  id=c("a","b","c","d"),
-  label=c("Arrive","Queue","Serve","Leave")
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
 )
+
 trans_r <- data.table(
-  from=c("a","b","c","b","c"),
-  to=c("b","c","d","b","b"),
-  value=c(8,6,5,2,1)
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
 )
+
 print(states)
+
 print(trans_r)
+
 chart <- Transitions(
   states,
   trans_r,
-  source="from",
-  target="to",
-  value="value"
+  source = "from",
+  target = "to",
+  value = "value"
 )
+
 folder <- tempfile()
-dir.create(folder)
-archive <- file.path(folder,"states.rds")
-Save(chart,archive)
+
+dir.create(
+  folder
+)
+
+archive <- file.path(
+  folder,
+  "states.rds"
+)
+
+Save(
+  chart,
+  archive
+)
+
 chart <- Open(
   archive
 )
@@ -8533,9 +12232,11 @@ chart <- Open(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="evolution"></a>
 
-### Evolution
+### Evolution <a href="man/figures/readme-14/evolution-minimal-python.png"><img src="man/figures/readme-14/evolution-minimal-python.png" align="right" width="160" alt="Evolution - open full-size rendered example"></a>
 
 Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
 
@@ -8557,7 +12258,20 @@ import polars as pl
 
 import plotengine as pe
 
-evo = pl.DataFrame({'t': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'id': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6], 'y': [12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0, 30.0, 21.0]})
+evo = pl.DataFrame(
+    {
+        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+        'id': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+        'y': [
+            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
+            30.0, 21.0,
+        ],
+    },
+)
 
 print(evo)
 
@@ -8567,14 +12281,7 @@ chart = pe.World(
     keys='id',
     interval=1000,
     emphasize='none',
-    views=[
-        pe.Points(
-            data=evo,
-            x='x',
-            y='y',
-            title='Counter positions',
-        )
-    ],
+    views=[pe.Points(data=evo, x='x', y='y', title='Counter positions')],
     columns=1,
 )
 ```
@@ -8590,20 +12297,34 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 evo <- data.table(
-  t=c(0,0,0,1,1,1,2,2,2,3,3,3),
-  id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6),
-  y=c(12,18,9,20,16,14,28,22,18,24,30,21)
+  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
+  id = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden"
+  ),
+  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
+  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
 )
+
 print(evo)
-chart <- PlotEngine::World(
+
+chart <- World(
   evo,
   time = "t",
   keys = "id",
   interval = 1000,
-  views = list(PlotEngine::Points(data = evo, x = "x", y = "y", title = "Counter positions")),
+  views = list(
+    Points(
+      data = evo,
+      x = "x",
+      y = "y",
+      title = "Counter positions"
+    )
+  ),
   columns = 1
 )
 ```
@@ -8627,7 +12348,20 @@ import polars as pl
 
 import plotengine as pe
 
-evo = pl.DataFrame({'t': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3], 'id': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6], 'y': [12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0, 30.0, 21.0]})
+evo = pl.DataFrame(
+    {
+        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+        'id': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+        'y': [
+            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
+            30.0, 21.0,
+        ],
+    },
+)
 
 print(evo)
 
@@ -8645,7 +12379,7 @@ chart = pe.World(
             TitleParams=pe.TitleParams(
                 text='States',
             ),
-        )
+        ),
     ],
     columns=1,
 )
@@ -8662,20 +12396,36 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 evo <- data.table(
-  t=c(0,0,0,1,1,1,2,2,2,3,3,3),
-  id=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  x=c(1,2,3,1.4,2.2,3.1,1.8,2.5,3.4,2.2,2.8,3.6),
-  y=c(12,18,9,20,16,14,28,22,18,24,30,21)
+  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
+  id = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden"
+  ),
+  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
+  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
 )
+
 print(evo)
-chart <- PlotEngine::World(
+
+chart <- World(
   evo,
   time = "t",
   keys = "id",
   interval = 1500,
-  views = list(PlotEngine::Bars(data = evo, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "States"))),
+  views = list(
+    Bars(
+      data = evo,
+      x = "x",
+      y = "y",
+      TitleParams = TitleParams(
+        text = "States"
+      )
+    )
+  ),
   columns = 1
 )
 ```
@@ -8701,7 +12451,43 @@ import polars as pl
 
 import plotengine as pe
 
-panel = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0], 'plan': [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0], 'scenario': ['base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt']})
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
 
 print(panel)
 
@@ -8720,7 +12506,7 @@ chart = pe.World(
             TitleParams=pe.TitleParams(
                 text='Takings',
             ),
-        )
+        ),
     ],
     columns=1,
 )
@@ -8737,22 +12523,58 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 panel <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26),
-  plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27),
-  scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt")
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
 )
+
 print(panel)
-chart <- PlotEngine::World(
+
+chart <- World(
   panel,
   time = "month",
   keys = "region",
   interval = 1000,
   scenario = "scenario",
-  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings"))),
+  views = list(
+    Lines(
+      data = panel,
+      x = "region",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    )
+  ),
   columns = 1
 )
 ```
@@ -8766,9 +12588,11 @@ chart <- PlotEngine::World(
 </details>
 
 </details>
+<br clear="all">
 
+<a id="world"></a>
 
-### World
+### World <a href="man/figures/readme-14/world-minimal-python.png"><img src="man/figures/readme-14/world-minimal-python.png" align="right" width="160" alt="World - open full-size rendered example"></a>
 
 A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
 
@@ -8788,11 +12612,49 @@ import polars as pl
 
 import plotengine as pe
 
-panel = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0], 'plan': [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0], 'scenario': ['base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt']})
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
 
 print(panel)
 
-base = panel.filter(pl.col('scenario') == 'base')
+base = panel.filter(
+    pl.col('scenario') == 'base',
+)
 
 chart = pe.World(
     base,
@@ -8810,7 +12672,7 @@ chart = pe.World(
             x='region',
             y='plan',
             title='Plan',
-        )
+        ),
     ],
 )
 ```
@@ -8826,21 +12688,62 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 panel <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26),
-  plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27),
-  scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt")
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
 )
+
 print(panel)
+
 base <- panel[scenario == "base"]
-chart <- PlotEngine::World(
+
+chart <- World(
   base,
   time = "month",
   keys = "region",
-  views = list(PlotEngine::Lines(data = base, x = "region", y = "amount", title = "Takings"), PlotEngine::Bars(data = base, x = "region", y = "plan", title = "Plan"))
+  views = list(
+    Lines(
+      data = base,
+      x = "region",
+      y = "amount",
+      title = "Takings"
+    ),
+    Bars(
+      data = base,
+      x = "region",
+      y = "plan",
+      title = "Plan"
+    )
+  )
 )
 ```
 
@@ -8863,7 +12766,43 @@ import polars as pl
 
 import plotengine as pe
 
-panel = pl.DataFrame({'month': ['Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun', 'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar', 'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun'], 'region': ['Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden'], 'amount': [18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0, 15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0, 46.0, 40.0, 31.0, 41.0, 38.0, 26.0], 'plan': [20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0, 32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0, 16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0, 42.0, 38.0, 29.0, 40.0, 37.0, 27.0], 'scenario': ['base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt']})
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
 
 print(panel)
 
@@ -8889,7 +12828,7 @@ chart = pe.World(
             TitleParams=pe.TitleParams(
                 text='Plan',
             ),
-        )
+        ),
     ],
 )
 ```
@@ -8905,22 +12844,66 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 panel <- data.table(
-  month=c("Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun","Jan","Jan","Jan","Feb","Feb","Feb","Mar","Mar","Mar","Apr","Apr","Apr","May","May","May","Jun","Jun","Jun"),
-  region=c("Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden","Harbor","Market","Garden"),
-  amount=c(18,24,12,22,26,16,28,30,20,34,33,24,40,36,27,36,34,22,21,27,15,26,29,19,33,34,23,39,37,28,46,40,31,41,38,26),
-  plan=c(20,25,14,23,27,17,27,29,19,32,32,23,38,35,26,37,35,24,22,26,16,25,28,18,31,33,22,36,35,26,42,38,29,40,37,27),
-  scenario=c("base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","base","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt","alt")
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
 )
+
 print(panel)
-chart <- PlotEngine::World(
+
+chart <- World(
   panel,
   time = "month",
   keys = "region",
   scenario = "scenario",
   columns = 2,
-  views = list(PlotEngine::Lines(data = panel, x = "region", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings")), PlotEngine::Bars(data = panel, x = "region", y = "plan", TitleParams = PlotEngine::TitleParams(text = "Plan")))
+  views = list(
+    Lines(
+      data = panel,
+      x = "region",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    ),
+    Bars(
+      data = panel,
+      x = "region",
+      y = "plan",
+      TitleParams = TitleParams(
+        text = "Plan"
+      )
+    )
+  )
 )
 ```
 
@@ -8945,7 +12928,23 @@ import polars as pl
 
 import plotengine as pe
 
-guide_frame = pl.DataFrame({'t': [1, 2, 3], 'id': ['a', 'a', 'a'], 'x': [0.0, 1.0, 2.0], 'y': [3.0, 5.0, 4.0], 'heading': ['Open', 'Next', 'Later'], 'note': ['Start', 'Middle', 'Close'], 'xmin': [0.0, 0.0, 0.0], 'xmax': [3.0, 3.0, 3.0], 'ymin': [0.0, 0.0, 0.0], 'ymax': [8.0, 8.0, 8.0], 'px': [0.0, 1.0, 2.0], 'py': [3.0, 5.0, 4.0], 'plabel': ['A', 'A', 'A']})
+guide_frame = pl.DataFrame(
+    {
+        't': [1, 2, 3],
+        'id': ['a', 'a', 'a'],
+        'x': [0.0, 1.0, 2.0],
+        'y': [3.0, 5.0, 4.0],
+        'heading': ['Open', 'Next', 'Later'],
+        'note': ['Start', 'Middle', 'Close'],
+        'xmin': [0.0, 0.0, 0.0],
+        'xmax': [3.0, 3.0, 3.0],
+        'ymin': [0.0, 0.0, 0.0],
+        'ymax': [8.0, 8.0, 8.0],
+        'px': [0.0, 1.0, 2.0],
+        'py': [3.0, 5.0, 4.0],
+        'plabel': ['A', 'A', 'A'],
+    },
+)
 
 print(guide_frame)
 
@@ -8953,7 +12952,13 @@ chart = pe.World(
     guide_frame,
     time='t',
     keys='id',
-    guide={'heading': 'heading', 'text': 'note', 'xlim': ['xmin', 'xmax'], 'ylim': ['ymin', 'ymax'], 'point': ['px', 'py', 'plabel']},
+    guide={
+        'heading': 'heading',
+        'text': 'note',
+        'xlim': ['xmin', 'xmax'],
+        'ylim': ['ymin', 'ymax'],
+        'point': ['px', 'py', 'plabel'],
+    },
     views=[
         pe.Points(
             data=guide_frame,
@@ -8962,7 +12967,7 @@ chart = pe.World(
             TitleParams=pe.TitleParams(
                 text='Position',
             ),
-        )
+        ),
     ],
     columns=1,
 )
@@ -8979,29 +12984,48 @@ chart = pe.World(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 guide_frame <- data.table(
-  t=c(1,2,3),
-  id=c("a","a","a"),
-  x=c(0,1,2),
-  y=c(3,5,4),
-  heading=c("Open","Next","Later"),
-  note=c("Start","Middle","Close"),
-  xmin=c(0,0,0),
-  xmax=c(3,3,3),
-  ymin=c(0,0,0),
-  ymax=c(8,8,8),
-  px=c(0,1,2),
-  py=c(3,5,4),
-  plabel=c("A","A","A")
+  t = c(1, 2, 3),
+  id = c("a", "a", "a"),
+  x = c(0, 1, 2),
+  y = c(3, 5, 4),
+  heading = c("Open", "Next", "Later"),
+  note = c("Start", "Middle", "Close"),
+  xmin = c(0, 0, 0),
+  xmax = c(3, 3, 3),
+  ymin = c(0, 0, 0),
+  ymax = c(8, 8, 8),
+  px = c(0, 1, 2),
+  py = c(3, 5, 4),
+  plabel = c("A", "A", "A")
 )
+
 print(guide_frame)
-chart <- PlotEngine::World(
+
+chart <- World(
   guide_frame,
   time = "t",
   keys = "id",
-  guide = list("heading" = "heading", "text" = "note", "xlim" = c("xmin", "xmax"), "ylim" = c("ymin", "ymax"), "point" = c("px", "py", "plabel")),
-  views = list(PlotEngine::Points(data = guide_frame, x = "x", y = "y", TitleParams = PlotEngine::TitleParams(text = "Position"))),
+  guide = list(
+    heading = "heading",
+    text = "note",
+    xlim = c("xmin", "xmax"),
+    ylim = c("ymin", "ymax"),
+    point = c("px", "py", "plabel")
+  ),
+  views = list(
+    Points(
+      data = guide_frame,
+      x = "x",
+      y = "y",
+      TitleParams = TitleParams(
+        text = "Position"
+      )
+    )
+  ),
   columns = 1
 )
 ```
@@ -9015,6 +13039,7 @@ chart <- PlotEngine::World(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -9026,7 +13051,7 @@ group and display on a constructor build series or one chart per group. Display 
 
 [Display, tabs, and sections](#composition)
 
-### Display, tabs, and sections
+### Display, tabs, and sections <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" align="right" width="160" alt="Display, tabs, and sections - open full-size rendered example"></a>
 
 Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
 
@@ -9044,7 +13069,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9061,7 +13101,7 @@ chart = pe.Display(
             x='month',
             y='plan',
             title='Plan',
-        )
+        ),
     ],
     columns=2,
     titles=['Takings', 'Plan'],
@@ -9079,15 +13119,35 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Display(
-  list(PlotEngine::Lines(data = sales, x = "month", y = "amount", title = "Takings"), PlotEngine::Bars(data = sales, x = "month", y = "plan", title = "Plan")),
+
+chart <- Display(
+  list(
+    Lines(
+      data = sales,
+      x = "month",
+      y = "amount",
+      title = "Takings"
+    ),
+    Bars(
+      data = sales,
+      x = "month",
+      y = "plan",
+      title = "Plan"
+    )
+  ),
   columns = 2,
   titles = c("Takings", "Plan")
 )
@@ -9112,7 +13172,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9133,7 +13208,7 @@ chart = pe.Display(
             TitleParams=pe.TitleParams(
                 text='Plan',
             ),
-        )
+        ),
     },
     layout=['main main side'],
     widths=[1, 1, 1],
@@ -9151,15 +13226,39 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Display(
-  list("main" = PlotEngine::Lines(data = sales, x = "month", y = "amount", TitleParams = PlotEngine::TitleParams(text = "Takings")), "side" = PlotEngine::Bars(data = sales, x = "month", y = "plan", TitleParams = PlotEngine::TitleParams(text = "Plan"))),
+
+chart <- Display(
+  list(
+    main = Lines(
+      data = sales,
+      x = "month",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    ),
+    side = Bars(
+      data = sales,
+      x = "month",
+      y = "plan",
+      TitleParams = TitleParams(
+        text = "Plan"
+      )
+    )
+  ),
   layout = c("main main side"),
   widths = c(1, 1, 1)
 )
@@ -9186,7 +13285,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9201,7 +13315,7 @@ board = pe.Display(
             sales,
             x='month',
             y='plan',
-        )
+        ),
     },
     layout=['main main side'],
     widths=[1, 1, 1],
@@ -9225,19 +13339,38 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-board <- PlotEngine::Display(
-  list("main" = PlotEngine::Lines(sales, x = "month", y = "amount"), "side" = PlotEngine::Bars(sales, x = "month", y = "plan")),
+
+board <- Display(
+  list(
+    main = Lines(
+      sales,
+      x = "month",
+      y = "amount"
+    ),
+    side = Bars(
+      sales,
+      x = "month",
+      y = "plan"
+    )
+  ),
   layout = c("main main side"),
   widths = c(1, 1, 1)
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   board,
   layout = c("main", "side"),
   widths = NULL
@@ -9265,7 +13398,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9280,7 +13428,7 @@ chart = pe.Display(
             sales,
             x='month',
             y='plan',
-        )
+        ),
     },
     kind='tabs',
 )
@@ -9288,12 +13436,7 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    AxisParams=[
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        )
-    ],
+    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
 )
 ```
 
@@ -9308,21 +13451,45 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
-chart <- PlotEngine::Display(
-  list("Takings" = PlotEngine::Lines(sales, x = "month", y = "amount"), "Plan" = PlotEngine::Bars(sales, x = "month", y = "plan")),
+
+chart <- Display(
+  list(
+    Takings = Lines(
+      sales,
+      x = "month",
+      y = "amount"
+    ),
+    Plan = Bars(
+      sales,
+      x = "month",
+      y = "plan"
+    )
+  ),
   kind = "tabs"
 )
-chart <- PlotEngine::Update(
+
+chart <- Update(
   chart,
   view = 1,
-  AxisParams = list(PlotEngine::AxisParams(axis = "y", name = "Takings"))
+  AxisParams = list(
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  )
 )
 ```
 
@@ -9335,6 +13502,7 @@ chart <- PlotEngine::Update(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -9348,7 +13516,7 @@ Themes, parameter discovery, the editable archive, and replacing the table on a 
 
 <a id="lifecycle-examples"></a>
 
-### Lifecycle, discovery, parameters, and themes
+### Lifecycle, discovery, parameters, and themes <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" align="right" width="160" alt="Lifecycle, discovery, parameters, and themes - open full-size rendered example"></a>
 
 The same chart object is what you customize, save, and reopen.
 
@@ -9368,7 +13536,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9398,7 +13581,7 @@ chart = pe.Update(
             type='slider',
             start=0,
             end=60,
-        )
+        ),
     ],
     AxisParams=[
         pe.AxisParams(
@@ -9408,11 +13591,13 @@ chart = pe.Update(
         pe.AxisParams(
             axis='y',
             name='Takings',
-        )
+        ),
     ],
 )
 
-folder = Path(tempfile.mkdtemp())
+folder = Path(
+    tempfile.mkdtemp(),
+)
 
 pe.Save(
     chart,
@@ -9447,37 +13632,90 @@ pe.Export(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 chart <- Lines(
   sales,
-  x="month",
-  y="amount",
-  keys="month"
+  x = "month",
+  y = "amount",
+  keys = "month"
 )
+
 chart <- Update(
   chart,
-  TitleParams=TitleParams(text="Revised takings"),
-  AxisParams=list(AxisParams(axis="x",name="Month"),AxisParams(axis="y",name="Takings")),
-  DataZoomParams=list(DataZoomParams(type="inside",start=0,end=60),DataZoomParams(type="slider",start=0,end=60))
+  TitleParams = TitleParams(
+    text = "Revised takings"
+  ),
+  AxisParams = list(
+    AxisParams(
+      axis = "x",
+      name = "Month"
+    ),
+    AxisParams(
+      axis = "y",
+      name = "Takings"
+    )
+  ),
+  DataZoomParams = list(
+    DataZoomParams(
+      type = "inside",
+      start = 0,
+      end = 60
+    ),
+    DataZoomParams(
+      type = "slider",
+      start = 0,
+      end = 60
+    )
+  )
 )
+
 folder <- tempfile()
-dir.create(folder)
-archive <- file.path(folder,"amounts.rds")
-Save(chart,archive)
+
+dir.create(
+  folder
+)
+
+archive <- file.path(
+  folder,
+  "amounts.rds"
+)
+
+Save(
+  chart,
+  archive
+)
+
 chart <- Open(
   archive
 )
+
 chart <- Update(
   chart,
-  TitleParams=TitleParams(text="After reopen")
+  TitleParams = TitleParams(
+    text = "After reopen"
+  )
 )
-Export(chart,file.path(folder,"amounts"))
+
+Export(
+  chart,
+  file.path(
+    folder,
+    "amounts"
+  )
+)
 ```
 
 ![Create, configure zoom, save, reopen, edit, and export - R / data.table](man/figures/readme-14/lifecycle-r.png)
@@ -9517,9 +13755,13 @@ print(inspect.signature(pe.Update))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 print(getNamespaceExports("PlotEngine"))
+
 print(formals(Lines))
+
 print(formals(Update))
 ```
 
@@ -9542,7 +13784,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9575,21 +13832,33 @@ option = pe.PlotOption(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 print(formals(Lines))
+
 print(formals(TitleParams))
+
 chart <- Lines(
   sales,
-  x="month",
-  y="amount",
-  TitleParams=TitleParams(text="Counter takings")
+  x = "month",
+  y = "amount",
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
+
 option <- PlotOption(
   chart
 )
@@ -9614,7 +13883,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9646,23 +13930,34 @@ chart = pe.Lines(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "nocturne"
 )
+
 print(theme)
+
 chart <- Lines(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  TitleParams=TitleParams(text="Counter takings")
+  x = "month",
+  y = "amount",
+  theme = theme,
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
 ```
 
@@ -9687,7 +13982,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -9697,7 +14007,9 @@ chart = pe.Lines(
     y='amount',
 )
 
-revised = sales.with_columns(pl.col('amount') + 1)
+revised = sales.with_columns(
+    pl.col('amount') + 1,
+)
 
 chart = pe.Update(
     chart,
@@ -9719,23 +14031,34 @@ chart = pe.Update(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 chart <- Lines(
   sales,
-  x="month",
-  y="amount"
+  x = "month",
+  y = "amount"
 )
-revised <- copy(sales)[, amount := amount + 1]
+
+revised <- copy(sales)[, `:=`(amount, amount + 1)]
+
 chart <- Update(
   chart,
-  data=revised,
-  TitleParams=TitleParams(text="Revised takings")
+  data = revised,
+  TitleParams = TitleParams(
+    text = "Revised takings"
+  )
 )
 ```
 
@@ -9760,7 +14083,14 @@ import polars as pl
 
 import plotengine as pe
 
-forest = pl.DataFrame({'label': ['Adams 2019', 'Berg 2020'], 'estimate': [1.4, 0.8], 'lower': [0.6, 0.1], 'upper': [2.2, 1.5]})
+forest = pl.DataFrame(
+    {
+        'label': ['Adams 2019', 'Berg 2020'],
+        'estimate': [1.4, 0.8],
+        'lower': [0.6, 0.1],
+        'upper': [2.2, 1.5],
+    },
+)
 
 print(forest)
 
@@ -9784,22 +14114,26 @@ option = pe.DataOnlyOption(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 forest <- data.table(
-  label=c("Adams 2019","Berg 2020"),
-  estimate=c(1.4,0.8),
-  lower=c(0.6,0.1),
-  upper=c(2.2,1.5)
+  label = c("Adams 2019", "Berg 2020"),
+  estimate = c(1.4, 0.8),
+  lower = c(0.6, 0.1),
+  upper = c(2.2, 1.5)
 )
+
 print(forest)
+
 option <- DataOnlyOption(
   forest,
-  kind="interval",
-  label="label",
-  estimate="estimate",
-  lower="lower",
-  upper="upper",
-  title="Intervals"
+  kind = "interval",
+  label = "label",
+  estimate = "estimate",
+  lower = "lower",
+  upper = "upper",
+  title = "Intervals"
 )
 ```
 
@@ -9810,6 +14144,7 @@ option <- DataOnlyOption(
 </details>
 
 </details>
+<br clear="all">
 
 [Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
@@ -9841,7 +14176,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -9872,19 +14214,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -9918,7 +14265,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -9949,19 +14303,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -9995,7 +14354,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -10028,19 +14394,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10076,7 +14447,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -10108,19 +14486,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10155,7 +14538,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -10206,19 +14596,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10228,6 +14623,7 @@ chart <- Update(
     )
   )
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10237,6 +14633,7 @@ chart <- Update(
     )
   )
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10270,7 +14667,14 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100, 125, 140], 'Costs': [65, 70, 80], 'Profit': [35, 55, 60]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100, 125, 140],
+        'Costs': [65, 70, 80],
+        'Profit': [35, 55, 60],
+    },
+)
 
 print(data)
 
@@ -10317,19 +14721,24 @@ print(pe.PlotOption(chart))
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
   Month = c("Jan", "Feb", "Mar"),
   Revenue = c(100, 125, 140),
   Costs = c(65, 70, 80),
   Profit = c(35, 55, 60)
 )
+
 print(data)
+
 chart <- Lines(
   data = data,
   x = "Month",
   y = c("Revenue", "Costs", "Profit")
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10340,14 +14749,20 @@ chart <- Update(
     )
   )
 )
-path <- tempfile(fileext = ".rds")
+
+path <- tempfile(
+  fileext = ".rds"
+)
+
 Save(
   chart = chart,
   path = path
 )
+
 chart <- Open(
   path = path
 )
+
 chart <- Update(
   chart,
   SeriesParams = SeriesParams(
@@ -10373,14 +14788,14 @@ print(PlotOption(chart))
 
 All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.
 
-| Visual collection | Themes |
+| Installed preview | Visual collection and themes |
 | --- | --- |
-| [Signature collection](#theme-collection-signature) | [studio](#theme-studio) / [nocturne](#theme-nocturne) / [editorial](#theme-editorial) / [aurora](#theme-aurora) / [copper](#theme-copper) / [ink](#theme-ink) |
-| [Scientific and field notebooks](#theme-collection-scientific) | [laboratory](#theme-laboratory) / [fieldnotes](#theme-fieldnotes) / [blueprint](#theme-blueprint) / [observatory](#theme-observatory) / [clinical](#theme-clinical) / [atlas](#theme-atlas) |
-| [Publication and print](#theme-collection-publication) | [journal](#theme-journal) / [gazette](#theme-gazette) / [folio](#theme-folio) / [letterpress](#theme-letterpress) / [vellum](#theme-vellum) |
-| [Quiet and light](#theme-collection-light) | [silence](#theme-silence) / [porcelain](#theme-porcelain) / [linen](#theme-linen) / [arctic](#theme-arctic) / [contrast-light](#theme-contrast-light) |
-| [Dark and high contrast](#theme-collection-dark) | [graphite](#theme-graphite) / [slate](#theme-slate) / [velvet](#theme-velvet) / [ember](#theme-ember) / [circuit](#theme-circuit) / [contrast-dark](#theme-contrast-dark) |
-| [Expressive and graphic](#theme-collection-expressive) | [signal](#theme-signal) / [swiss](#theme-swiss) / [bauhaus](#theme-bauhaus) / [orchid](#theme-orchid) |
+| <a href="#theme-collection-signature"><img src="man/figures/readme-14/theme-studio-python.png" width="176" alt="Signature collection installed preview"></a> | **[Signature collection](#theme-collection-signature)**<br>[studio](#theme-studio) / [nocturne](#theme-nocturne) / [editorial](#theme-editorial) / [aurora](#theme-aurora) / [copper](#theme-copper) / [ink](#theme-ink) |
+| <a href="#theme-collection-scientific"><img src="man/figures/readme-14/theme-laboratory-python.png" width="176" alt="Scientific and field notebooks installed preview"></a> | **[Scientific and field notebooks](#theme-collection-scientific)**<br>[laboratory](#theme-laboratory) / [fieldnotes](#theme-fieldnotes) / [blueprint](#theme-blueprint) / [observatory](#theme-observatory) / [clinical](#theme-clinical) / [atlas](#theme-atlas) |
+| <a href="#theme-collection-publication"><img src="man/figures/readme-14/theme-journal-python.png" width="176" alt="Publication and print installed preview"></a> | **[Publication and print](#theme-collection-publication)**<br>[journal](#theme-journal) / [gazette](#theme-gazette) / [folio](#theme-folio) / [letterpress](#theme-letterpress) / [vellum](#theme-vellum) |
+| <a href="#theme-collection-light"><img src="man/figures/readme-14/theme-silence-python.png" width="176" alt="Quiet and light installed preview"></a> | **[Quiet and light](#theme-collection-light)**<br>[silence](#theme-silence) / [porcelain](#theme-porcelain) / [linen](#theme-linen) / [arctic](#theme-arctic) / [contrast-light](#theme-contrast-light) |
+| <a href="#theme-collection-dark"><img src="man/figures/readme-14/theme-graphite-python.png" width="176" alt="Dark and high contrast installed preview"></a> | **[Dark and high contrast](#theme-collection-dark)**<br>[graphite](#theme-graphite) / [slate](#theme-slate) / [velvet](#theme-velvet) / [ember](#theme-ember) / [circuit](#theme-circuit) / [contrast-dark](#theme-contrast-dark) |
+| <a href="#theme-collection-expressive"><img src="man/figures/readme-14/theme-signal-python.png" width="176" alt="Expressive and graphic installed preview"></a> | **[Expressive and graphic](#theme-collection-expressive)**<br>[signal](#theme-signal) / [swiss](#theme-swiss) / [bauhaus](#theme-bauhaus) / [orchid](#theme-orchid) |
 
 <a id="theme-collection-signature"></a>
 <details>
@@ -10401,7 +14816,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -10452,43 +14882,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "studio"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -10513,7 +14961,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -10564,43 +15027,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "nocturne"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -10625,7 +15106,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -10676,43 +15172,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "editorial"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -10737,7 +15251,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -10788,43 +15317,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "aurora"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -10849,7 +15396,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -10900,43 +15462,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "copper"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -10961,7 +15541,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11012,43 +15607,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "ink"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11079,7 +15692,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11130,43 +15758,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "laboratory"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11191,7 +15837,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11242,43 +15903,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "fieldnotes"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11303,7 +15982,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11354,43 +16048,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "blueprint"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11415,7 +16127,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11466,43 +16193,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "observatory"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11527,7 +16272,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11578,43 +16338,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "clinical"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11639,7 +16417,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11690,43 +16483,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "atlas"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11757,7 +16568,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11808,43 +16634,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "journal"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11869,7 +16713,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -11920,43 +16779,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "gazette"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -11981,7 +16858,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12032,43 +16924,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "folio"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12093,7 +17003,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12144,43 +17069,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "letterpress"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12205,7 +17148,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12256,43 +17214,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "vellum"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12323,7 +17299,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12374,43 +17365,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "silence"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12435,7 +17444,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12486,43 +17510,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "porcelain"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12547,7 +17589,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12598,43 +17655,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "linen"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12659,7 +17734,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12710,43 +17800,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "arctic"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12771,7 +17879,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12822,43 +17945,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "contrast-light"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -12889,7 +18030,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -12940,43 +18096,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "graphite"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13001,7 +18175,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13052,43 +18241,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "slate"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13113,7 +18320,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13164,43 +18386,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "velvet"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13225,7 +18465,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13276,43 +18531,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "ember"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13337,7 +18610,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13388,43 +18676,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "circuit"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13449,7 +18755,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13500,43 +18821,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "contrast-dark"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13567,7 +18906,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13618,43 +18972,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "signal"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13679,7 +19051,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13730,43 +19117,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "swiss"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13791,7 +19196,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13842,43 +19262,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "bauhaus"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -13903,7 +19341,22 @@ import polars as pl
 
 import plotengine as pe
 
-sales = pl.DataFrame({'month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], 'amount': [42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0, 52.0, 70.0], 'plan': [44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0, 54.0, 66.0]})
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
 print(sales)
 
@@ -13954,43 +19407,61 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 sales <- data.table(
-  month=c("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"),
-  amount=c(42,39,48,55,61,68,74,71,63,58,52,70),
-  plan=c(44,44,50,54,60,66,70,70,64,58,54,66)
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
 )
+
 print(sales)
+
 theme <- Theme(
   "orchid"
 )
+
 print(theme)
+
 main <- Areas(
   sales,
-  x="month",
-  y=c("amount","plan"),
-  theme=theme,
-  height=460
+  x = "month",
+  y = c("amount", "plan"),
+  theme = theme,
+  height = 460
 )
+
 bars <- Bars(
   sales,
-  x="month",
-  y="amount",
-  theme=theme,
-  height=460
+  x = "month",
+  y = "amount",
+  theme = theme,
+  height = 460
 )
+
 points <- Points(
   sales,
-  x="amount",
-  y="plan",
-  theme=theme,
-  height=460
+  x = "amount",
+  y = "plan",
+  theme = theme,
+  height = 460
 )
+
 chart <- Display(
-  list(main=main,bars=bars,points=points),
-  layout=c("main main","bars points"),
-  breakpoints=list("700"=c("main","bars","points")),
-  row_height=460
+  list(
+    main = main,
+    bars = bars,
+    points = points
+  ),
+  layout = c("main main", "bars points"),
+  breakpoints = list(
+    `700` = c("main", "bars", "points")
+  ),
+  row_height = 460
 )
 ```
 
@@ -14018,7 +19489,13 @@ from pathlib import Path
 
 from tempfile import TemporaryDirectory
 
-data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0], 'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0]})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        'Observed': [24.0, 32.0, 29.0, 45.0, 48.0, 58.0],
+        'Comparison': [27.0, 29.0, 36.0, 39.0, 47.0, 52.0],
+    },
+)
 
 print(data)
 
@@ -14087,58 +19564,81 @@ chart = pe.Display(
 
 ```r
 library(PlotEngine)
+
 library(data.table)
+
 data <- data.table(
-  Month=c("Jan","Feb","Mar","Apr","May","Jun"),
-  Observed=c(24,32,29,45,48,58),
-  Comparison=c(27,29,36,39,47,52)
+  Month = c("Jan", "Feb", "Mar", "Apr", "May", "Jun"),
+  Observed = c(24, 32, 29, 45, 48, 58),
+  Comparison = c(27, 29, 36, 39, 47, 52)
 )
+
 print(data)
+
 base <- Theme(
   "studio"
 )
+
 research <- Theme(
   "research",
-  extends=base,
-  LineStyleParams=LineStyleParams(width=4),
-  TitleParams=TitleParams(
-    TextStyleParams=TextStyleParams(
-      fontSize=24,
-      fontFamily="Georgia, serif"
+  extends = base,
+  LineStyleParams = LineStyleParams(
+    width = 4
+  ),
+  TitleParams = TitleParams(
+    TextStyleParams = TextStyleParams(
+      fontSize = 24,
+      fontFamily = "Georgia, serif"
     )
   )
 )
+
 print(research)
-path <- tempfile(fileext=".json")
-Save(research,path)
+
+path <- tempfile(
+  fileext = ".json"
+)
+
+Save(
+  research,
+  path
+)
+
 restored <- Open(
   path
 )
+
 chart <- Lines(
   data,
-  x="Month",
-  y=c("Observed","Comparison"),
-  theme=base
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = base
 )
+
 customized <- Lines(
   data,
-  x="Month",
-  y=c("Observed","Comparison"),
-  theme=restored
+  x = "Month",
+  y = c("Observed", "Comparison"),
+  theme = restored
 )
+
 customized <- Update(
   customized,
-  SeriesParams=SeriesParams(target="Comparison",
-    LineStyleParams=LineStyleParams(
-      type="dashed",
-      width=2
+  SeriesParams = SeriesParams(
+    target = "Comparison",
+    LineStyleParams = LineStyleParams(
+      type = "dashed",
+      width = 2
     )
   )
 )
 
 chart <- Display(
-  list(Inherited=chart, "Targeted"=customized),
-  columns=2
+  list(
+    Inherited = chart,
+    Targeted = customized
+  ),
+  columns = 2
 )
 ```
 
@@ -14159,17 +19659,29 @@ For a running Python view, `Live(chart)` opens the existing local session; `Upda
 <summary>Python - live session, targeted update and observed snapshot</summary>
 
 ```python
+# Interactive session: keep this context open while the browser is connected.
+
 import plotengine as pe
+
 import polars as pl
 
-data = pl.DataFrame({"id": ["a", "b"], "value": [1.0, 2.0]})
+data = pl.DataFrame(
+    {'id': ['a', 'b'], 'value': [1.0, 2.0]},
+)
+
 print(data)
-chart = pe.Bars(data, x="id", y="value", keys="id")
-# Interactive session: keep this context open while the browser is connected.
+
+chart = pe.Bars(
+    data,
+    x='id',
+    y='value',
+    keys='id',
+)
+
 with pe.Live(chart) as live:
     print(live.url)
     live.wait_ready()
-    receipt = pe.Update(live, title="Live supplied bars")
+    receipt = pe.Update(live, title='Live supplied bars')
     live.wait_painted(receipt)
     observed = pe.Snapshot(live)
 ```
@@ -14188,16 +19700,28 @@ library(PlotEngine)
 library(data.table)
 library(shiny)
 
-data <- data.table(id=c("a", "b"), value=c(1, 2))
+data <- data.table(
+  id=c("a", "b"),
+  value=c(1, 2)
+)
 print(data)
 ui <- fluidPage(
   actionButton("rename", "Change title"),
   Output("chart", height="400px")
 )
 server <- function(input, output, session) {
-  chart <- Bars(data, x="id", y="value", keys="id")
+  chart <- Bars(
+    data,
+    x="id",
+    y="value",
+    keys="id"
+  )
   output$chart <- Render(chart)
-  live <- Live("chart", session, chart=chart)
+  live <- Live(
+    "chart",
+    session,
+    chart=chart
+  )
   observeEvent(input$rename, {
     Update(
       live,
@@ -14213,6 +19737,14 @@ app <- shinyApp(ui, server)
 
 </details>
 
+## Default presentation contracts
+
+Automatic Cartesian reading space measures native tick glyphs, axis names and adjacent controls in the current viewport. Explicit native geometry and dedicated scientific layouts remain caller-owned. [Scope and limits](docs/AXIS-LAYOUT.md).
+
+Ordinary Lines and Areas use straight connections between supplied observations in both languages. Explicit `smooth=True` / `smooth=TRUE` requests native curved drawing. Supplied density uses its existing shape-preserving policy; empirical steps, events and scientific trajectories retain their own contracts. None of these choices estimate observations.
+
+A sole grouped measure uses the supplied group name for its legend and endpoint label. Additional measures/layers include their measure name. Missing source/currentness metadata remains retained without a repetitive placeholder caption; supplied provenance and family-specific scientific qualifications stay visible.
+
 ## Language differences
 
 
@@ -14222,7 +19754,7 @@ app <- shinyApp(ui, server)
 
 Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:
 
-- R and Python use matching Params constructor names. R examples qualify package calls with `PlotEngine::`; ordinary host utilities remain `base::`/`data.table::`.
+- R and Python use matching Params constructor names. R examples attach `PlotEngine` and `data.table`, then call exported constructors directly. Namespace qualification is reserved for real name collisions.
 - Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
 - R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts. For editable R charts, use a `.rds` path; other R suffixes select browser HTML.
 - Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.

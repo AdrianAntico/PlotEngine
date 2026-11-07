@@ -5,12 +5,8 @@ import plotengine as pe
 forest = pl.DataFrame(
     {
         'label': [
-            'Adams 2019',
-            'Berg 2020',
-            'Chen 2021',
-            'Diaz 2021',
-            'Ellis 2022',
-            'Ford 2023',
+            'Adams 2019', 'Berg 2020', 'Chen 2021', 'Diaz 2021',
+            'Ellis 2022', 'Ford 2023',
         ],
         'estimate': [1.4, 0.8, 0.3, -0.2, 1.1, 0.5],
         'lower': [0.6, 0.1, -0.4, -0.9, 0.4, -0.1],

@@ -1,12 +1,23 @@
 {
   "source_commit": "3bec02145b31c20eb30f3f39f29b197e18ef35bd",
   "fenced_blocks": 348,
-  "code_multiset_sha256": "f8be4d23b86c233e22ae06bb51d6487385b532a1d9aaed8b3b8ab36a58ec23f9",
-  "image_references": 391,
-  "image_multiset_sha256": "21e11e2047581290e20cfea0741c3733976268912d6e813b7ae1870addc498e2",
+  "code_multiset_sha256": "945aeca3efdfcbcd9312268a106878d64b177898e649260c4fc7190f51eea39e",
+  "image_references": 392,
+  "image_multiset_sha256": "4eb6cbfad1e36a0260d893132743abb48a7c9001b4a7d441b1e2df0d458643b0",
   "pre_params_code_multiset_sha256": "cd68a92020cde34e891b75c7fd1c2035d333f86c423f60f79d2a2b156f8c71c5",
   "api_migration_proof": "inst/examples/plotengine/readme/API-MIGRATION.json",
   "api_migration_scope": "Authorized Params/JS replacement; 344 authored native-path-normalized ASTs and all prepared-table literal hashes preserved. Presentation counts and image references unchanged.",
   "prior_code_multiset_sha256": "10c74a5aa528a11a46ab8390d7a48f535de742597cf243adadfa8fa3d4d992aa",
-  "change_inventory": "inst/examples/plotengine/readme/VISUAL-CLOSURE-EXAMPLE-CHANGES.json"
+  "change_inventory": "inst/examples/plotengine/readme/VISUAL-CLOSURE-EXAMPLE-CHANGES.json",
+  "pre_visual_layout_presentation": {
+    "fenced_blocks": 348,
+    "code_multiset_sha256": "f8be4d23b86c233e22ae06bb51d6487385b532a1d9aaed8b3b8ab36a58ec23f9",
+    "image_references": 391,
+    "image_multiset_sha256": "21e11e2047581290e20cfea0741c3733976268912d6e813b7ae1870addc498e2"
+  },
+  "formatting_proof": "inst/examples/plotengine/readme/FORMATTING.json",
+  "visual_layout_scope": "AST/parsed-call equivalent multiline source formatting, one new architecture hero, visible linked native thumbnails; all original code/data/image inventories retained",
+  "new_architecture_asset": "man/figures/plotengine-architecture.png",
+  "readme_utf8_bytes": 456373,
+  "github_readme_limit_bytes": 512000
 }

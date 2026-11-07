@@ -11,13 +11,7 @@ scene_nodes <- data.table(
 
 links <- data.table(
   source = c(
-    "dock",
-    "storage",
-    "storage",
-    "storage",
-    "roaster",
-    "kitchen",
-    "bar"
+    "dock", "storage", "storage", "storage", "roaster", "kitchen", "bar"
   ),
   target = c("storage", "roaster", "kitchen", "retail", "bar", "bar", "counter"),
   value = c(12, 8, 6, 3, 7, 5, 9)
