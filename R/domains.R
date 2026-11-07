@@ -1,5 +1,8 @@
 # Named supplied-data domains over the existing native chart lifecycle.
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 MapDefinition <- function(name, geojson) {
  if(!is.character(name)||length(name)!=1L||is.na(name)||!nzchar(name))stop('MapDefinition.name requires a nonempty string',call.=FALSE)
  if(!is.list(geojson)||!identical(geojson$type,'FeatureCollection')||!length(geojson$features))stop('MapDefinition requires a GeoJSON FeatureCollection',call.=FALSE)
@@ -33,6 +36,7 @@ MapDefinition <- function(name, geojson) {
 }
 
 .pe_domain_series <- function(base,config) {
+ for(key in setdiff(names(base),c('data','type','id','name')))if(!.pe_supports_native_property(base$type,key,base[[key]]))stop(paste('Invalid native',base$type,key),call.=FALSE)
  if(is.null(config))return(base)
  if(!inherits(config,'pe_configuration')||!identical(attr(config,'pe_constructor'),'series'))stop('SeriesParams requires SeriesParams(...)',call.=FALSE)
  patch<-.pe_native(config)
@@ -71,6 +75,9 @@ MapDefinition <- function(name, geojson) {
  chart
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(region,value),value);resource<-.pe_map_resource(map)
  known<-vapply(resource$geoJSON$features,function(f)f$properties$name,character(1))
@@ -81,6 +88,9 @@ Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',heigh
  .pe_domain_finish(d,list(ss),list(visualMap=vm,title=TitleParams),theme,width,height,list(resource))
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  cols<-c(longitude,latitude,value);d<-.pe_domain_table(data,cols,cols);resource<-.pe_map_resource(map)
  if(any(abs(d[[longitude]])>180)||any(abs(d[[latitude]])>90))stop('Coordinates use geographic longitude/latitude',call.=FALSE)
@@ -91,6 +101,9 @@ GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme
  .pe_domain_finish(d,list(ss),list(geo=geo,visualMap=VisualMapParams,title=TitleParams),theme,width,height,list(resource))
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL) {
  cols<-c(from_longitude,from_latitude,to_longitude,to_latitude);d<-.pe_domain_table(data,cols,cols);resource<-.pe_map_resource(map)
  for(i in seq_along(cols))if(any(abs(d[[cols[i]]])>c(180,90,180,90)[i]))stop('Routes require geographic longitude/latitude',call.=FALSE)
@@ -101,28 +114,39 @@ GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude
  .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 ThemeRiver <- function(data,x,value,group,theme='nocturne',width='100%',height=460,SeriesParams=NULL,SingleAxisParams=NULL,LegendParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,value,group),value)
  if(any(d[[value]]<0))stop('ThemeRiver requires nonnegative magnitudes',call.=FALSE)
  if(anyNA(d[[x]])||anyNA(d[[group]])||!is.character(d[[group]])||anyDuplicated(d[,c(x,group),with=FALSE]))stop('Unique nonmissing x/category observations required',call.=FALSE)
  groups<-unique(d[[group]])
  if(nrow(d)!=data.table::uniqueN(d[[x]])*length(groups))stop('Supply complete x/category states; missing magnitudes are not zeros',call.=FALSE)
+ temporal<-inherits(d[[x]],c('Date','POSIXct','POSIXlt'));axis_type<-if(temporal)'time' else 'value'
+ if(!temporal&&!is.numeric(d[[x]])&&(is.null(SingleAxisParams)||!identical(SingleAxisParams$type,'time')))stop('ThemeRiver textual x requires explicit SingleAxisParams(type="time")',call.=FALSE)
  ss<-list(type='themeRiver',id='river',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,value,group),with=FALSE]))))
  ss<-.pe_domain_series(ss,SeriesParams)
- axis<-.pe_domain_defaults(get('SingleAxisParams',mode='function')(type='value',bottom=45,top=65),SingleAxisParams)
+ axis<-.pe_domain_defaults(get('SingleAxisParams',mode='function')(type=axis_type,bottom=45,top=65),SingleAxisParams)
  legend<-.pe_domain_defaults(get('LegendParams',mode='function')(data=as.list(groups),top=8),LegendParams)
  .pe_domain_finish(d,list(ss),list(singleAxis=axis,legend=legend,title=TitleParams),theme,width,height)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 PictorialBar <- function(data,x,y,symbol='roundRect',symbolRepeat=TRUE,symbolSize=c(18,6),symbolMargin=2,symbolClip=TRUE,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,y),y)
- ss<-list(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,symbolSize=as.list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=as.list(d[[y]]))
+ ss<-list(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,symbolSize=if(length(symbolSize)==1L)unname(symbolSize) else as.list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=as.list(d[[y]]))
  ss<-.pe_domain_series(ss,SeriesParams)
  xa<-.pe_domain_defaults(get('XAxisParams',mode='function')(type='category',data=as.list(d[[x]])),XAxisParams)
  ya<-.pe_domain_defaults(get('YAxisParams',mode='function')(type='value'),YAxisParams)
  .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,y),c(x,y))
  ss<-list(type='effectScatter',id='effects',showEffectOn='emphasis',symbolSize=symbolSize,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y),with=FALSE]))))
@@ -142,19 +166,31 @@ EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',h
  .pe_domain_finish(d,list(ss),list(polar=polar,angleAxis=aa,radiusAxis=ra,title=TitleParams),theme,width,height)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 PolarLines <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
  .pe_polar_domain('line',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 PolarBars <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
  .pe_polar_domain('bar',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 PolarScatter <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
  .pe_polar_domain('scatter',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
 }
 
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=460,SeriesParams=NULL,MatrixParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,y,value),value)
  if(anyNA(d[[x]])||anyNA(d[[y]])||anyDuplicated(d[,c(x,y),with=FALSE]))stop('Supply unique nonmissing matrix cells',call.=FALSE)
@@ -168,6 +204,9 @@ MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=46
 }
 
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(longitude,latitude,value),c(longitude,latitude,value))
  if(any(d[[value]]<0))stop('GeoBubbles requires nonnegative supplied magnitudes',call.=FALSE)
@@ -176,6 +215,9 @@ GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),them
  GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
 }
 
+#' Supplied-data native visualization
+#' @rdname NativeDomains
+#' @export
 FlowGL <- function(data,x,y,u,v,particleDensity=32L,particleSpeed=1,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,y,u,v),c(x,y,u,v))
  if(!is.numeric(particleDensity)||length(particleDensity)!=1L||!is.finite(particleDensity)||particleDensity!=as.integer(particleDensity)||particleDensity<1||particleDensity>512)stop('particleDensity requires an integer from 1 to 512',call.=FALSE)

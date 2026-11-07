@@ -63,6 +63,9 @@ def _table(data, columns, numeric=()):
 
 
 def _series(base, config):
+    from ._api_runtime import _supports_native_property
+    for key,value in base.items():
+        if key not in ('data','type','id','name') and not _supports_native_property(base['type'],key,value):raise ValueError('Invalid native '+base['type']+' '+key)
     if config is None:return base
     if not isinstance(config,Configuration) or config._name!='series':raise TypeError('SeriesParams requires SeriesParams(...)')
     patch=config.native()
@@ -180,9 +183,14 @@ def ThemeRiver(data: pl.DataFrame, x: str, value: str, group: str, *,
     groups=d[group].unique(maintain_order=True).to_list()
     if any(not isinstance(g,str) for g in groups):raise ValueError('ThemeRiver categories must be strings')
     if d.height!=d[x].n_unique()*len(groups):raise ValueError('Supply complete x/category states; missing magnitudes are not zeros')
-    s=dict(type='themeRiver',id='river',data=[list(r) for r in d.select(x,value,group).iter_rows()])
+    temporal=d.schema[x].base_type() in (pl.Date,pl.Datetime)
+    axis_type='time' if temporal else 'value'
+    if not temporal and not d.schema[x].is_numeric() and (SingleAxisParams is None or SingleAxisParams.native().get('type')!='time'):raise ValueError('ThemeRiver textual x requires explicit SingleAxisParams(type=\"time\")')
+    from ._data import transport
+    wire=transport(d,[x,value,group])[0]
+    s=dict(type='themeRiver',id='river',data=[list(r) for r in zip(wire[x],wire[value],wire[group])])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(SingleAxisParams=_defaults(SA(type='value',bottom=45,top=65),SingleAxisParams),LegendParams=_defaults(LP(data=groups,top=8),LegendParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[s],_components(SingleAxisParams=_defaults(SA(type=axis_type,bottom=45,top=65),SingleAxisParams),LegendParams=_defaults(LP(data=groups,top=8),LegendParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 
 def PictorialBar(data: pl.DataFrame,x: str,y: str,*,symbol='roundRect',
@@ -193,7 +201,7 @@ def PictorialBar(data: pl.DataFrame,x: str,y: str,*,symbol='roundRect',
     from .styles import XAxisParams as XA,YAxisParams as YA
     d=_table(data,[x,y],[y])
     s=dict(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,
-           symbolSize=list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=d[y].to_list())
+           symbolSize=list(symbolSize) if isinstance(symbolSize,(list,tuple)) else symbolSize,symbolMargin=symbolMargin,symbolClip=symbolClip,data=d[y].to_list())
     s=_series(s,SeriesParams)
     return _finish(d,[s],_components(XAxisParams=_defaults(XA(type='category',data=d[x].to_list()),XAxisParams),YAxisParams=_defaults(YA(type='value'),YAxisParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 

@@ -61,3 +61,18 @@ test_that("partial typed configuration retains mandatory coordinate settings", {
  c<-PolarLines(d,'x','y',AngleAxisParams=AngleAxisParams(startAngle=30))
  expect_equal(c$option$angleAxis$type,'value');expect_equal(c$option$angleAxis$max,360)
 })
+
+
+test_that("ordinary pictorial symbol values follow native shapes", {
+ d<-data.table::data.table(x='a',v=10)
+ expect_equal(PictorialBar(d,'x','v',symbolSize=12)$option$series[[1]]$symbolSize,12)
+ expect_error(PictorialBar(d,'x','v',symbolClip='not-a-boolean'),'symbolClip')
+ expect_error(Update(PolarLines(data.table::data.table(a=0,r=1),'a','r'),data=data.table::data.table(a=0,r=9)),'replacement')
+})
+
+
+test_that("typed calendar dates select native time axes", {
+ d<-data.table::data.table(x=as.Date(c('2026-01-01','2026-01-01','2026-01-02','2026-01-02')),v=c(1,2,3,4),g=c('a','b','a','b'))
+ c<-ThemeRiver(d,'x','v','g');expect_equal(c$option$singleAxis$type,'time')
+ file<-tempfile(fileext='.rds');Save(c,file);expect_identical(Open(file)$supplied_data,d)
+})

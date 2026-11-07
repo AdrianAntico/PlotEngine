@@ -96,3 +96,20 @@ def test_partial_native_configuration_keeps_coordinate_contract():
     assert c.option['matrix']['x']['data']==['a']
     c=pe.PolarLines(d,'x','y',AngleAxisParams=pe.AngleAxisParams(startAngle=30))
     assert c.option['angleAxis']['type']=='value' and c.option['angleAxis']['max']==360
+
+
+def test_ordinary_native_symbol_values_are_validated():
+    d=pl.DataFrame({'x':['a'],'v':[10.]})
+    assert pe.PictorialBar(d,'x','v',symbolSize=12).option['series'][0]['symbolSize']==12
+    with pytest.raises(ValueError,match='symbolClip'):pe.PictorialBar(d,'x','v',symbolClip='not-a-boolean')
+    c=pe.PolarLines(pl.DataFrame({'a':[0.],'r':[1.]}),'a','r')
+    with pytest.raises(ValueError,match='primary data mapping'):pe.Update(c,data=pl.DataFrame({'a':[0.],'r':[9.]}))
+
+
+def test_theme_river_typed_dates_are_time_not_numeric(tmp_path):
+    from datetime import date
+    d=pl.DataFrame({'x':[date(2026,1,1),date(2026,1,1),date(2026,1,2),date(2026,1,2)],'v':[1.,2.,3.,4.],'g':['a','b','a','b']})
+    c=pe.ThemeRiver(d,'x','v','g')
+    assert c.option['singleAxis']['type']=='time'
+    pe.Save(c,tmp_path/'river.pe');assert pe.Open(tmp_path/'river.pe').data().equals(d)
+    pe.Export(c,tmp_path/'river-html')
