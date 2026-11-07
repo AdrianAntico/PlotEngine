@@ -1092,19 +1092,25 @@ var viDefinition={
       });
       el._viCategoryFitKey=key;
       if(typeof beforeLayout==='function')beforeLayout();
-      if(initialPaint&&initialPaint.chart===chart){var receipt=initialPaint,owner=chart;receipt.finished=false;function done(){receipt.finished=true;owner.off('finished',done);}owner.on('finished',done);}
-      chart.setOption({dataZoom:updates});
-      // Native category reflow can leave the previous faded label raster even
-      // after its display list has returned to full opacity. Repaint that same
-      // native list; do not change data, animation, selection or chart identity.
-      // Re-arm the existing receipt before requesting the real native paint.
-      if(typeof beforeLayout==='function')beforeLayout();
-      if(initialPaint&&initialPaint.chart===chart) {
-        var redrawReceipt=initialPaint,redrawOwner=chart;redrawReceipt.finished=false;
-        function categoryRedrawn(){redrawReceipt.finished=true;redrawOwner.off('finished',categoryRedrawn);}
-        redrawOwner.on('finished',categoryRedrawn);
+      var categoryOwner=chart,categoryReceipt=initialPaint;
+      if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=false;
+      // Reflow can finish with the final full-opacity display list but a faded
+      // label raster. Request one real repaint after native reflow completion,
+      // not during its animation. The subsequent native finish owns completion.
+      function categorySettled(){
+        categoryOwner.off('finished',categorySettled);
+        if(!chartLive()||chart!==categoryOwner)return;
+        if(typeof beforeLayout==='function')beforeLayout();
+        if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=false;
+        function categoryRedrawn(){
+          categoryOwner.off('finished',categoryRedrawn);
+          if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=true;
+        }
+        categoryOwner.on('finished',categoryRedrawn);
+        categoryOwner.getZr().refresh();
       }
-      chart.getZr().refresh();
+      categoryOwner.on('finished',categorySettled);
+      chart.setOption({dataZoom:updates});
     }
 
     function fitCaption(beforeLayout) {
