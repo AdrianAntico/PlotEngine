@@ -66,6 +66,9 @@ def _series(base, config):
     if config is None:return base
     if not isinstance(config,Configuration) or config._name!='series':raise TypeError('SeriesParams requires SeriesParams(...)')
     patch=config.native()
+    target=config._values.get('target')
+    targets=list(target) if isinstance(target,(list,tuple)) else [target] if target is not None else []
+    if any(t not in (base.get('id'),base.get('name'),patch.get('id'),patch.get('name')) for t in targets):raise ValueError('SeriesParams target does not resolve to this supplied series')
     reserved={'type','data','datasetId','datasetIndex','encode','dimensions','coordinateSystem','map'}
     for key in reserved & patch.keys():
         if patch[key]!=base.get(key):raise ValueError('SeriesParams cannot replace constructor-owned '+key)

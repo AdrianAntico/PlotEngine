@@ -36,6 +36,7 @@ MapDefinition <- function(name, geojson) {
  if(is.null(config))return(base)
  if(!inherits(config,'pe_configuration')||!identical(attr(config,'pe_constructor'),'series'))stop('SeriesParams requires SeriesParams(...)',call.=FALSE)
  patch<-.pe_native(config)
+ if(!is.null(config$target)&&!all(unlist(config$target,use.names=FALSE)%in%c(base$id,base$name,patch$id,patch$name)))stop('SeriesParams target does not resolve to this supplied series',call.=FALSE)
  for(k in intersect(names(patch),c('type','data','datasetId','datasetIndex','encode','dimensions','coordinateSystem','map')))
   if(!identical(patch[[k]],base[[k]]))stop(paste('SeriesParams cannot replace constructor-owned',k),call.=FALSE)
  for(k in names(patch))if(!.pe_supports_native_property(base$type,k,patch[[k]]))stop(paste('Option',k,'is incompatible with',base$type),call.=FALSE)

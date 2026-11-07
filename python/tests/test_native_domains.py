@@ -41,6 +41,8 @@ def test_resource_detachment_and_conflicting_names():
 def test_no_implicit_missing_or_aggregation():
     d=pl.DataFrame({'x':[0,1,1],'v':[1.,2.,3.],'g':['A','A','B']})
     with pytest.raises(ValueError,match='complete'):pe.ThemeRiver(d,'x','v','g')
+    with pytest.raises(ValueError,match='resolve'):
+        pe.PolarBars(pl.DataFrame({'a':[0.],'r':[1.]}),'a','r',SeriesParams=pe.SeriesParams(target='absent',symbolSize=20))
     with pytest.raises(ValueError,match='constructor-owned'):
         pe.PolarBars(pl.DataFrame({'a':[0.],'r':[1.]}),'a','r',SeriesParams=pe.SeriesParams(type='line'))
     m=pe.MapDefinition('local',GEO)
