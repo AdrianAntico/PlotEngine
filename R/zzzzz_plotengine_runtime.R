@@ -713,7 +713,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
   }
  }
  chart<-do.call(engine,args)
- if(family%in%c('Points3D','Path3D','Vectors3D'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
+ if(family%in%c('Points3D','Path3D','Vectors3D','Chord'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
  remaining<-values[setdiff(names(values),c(roles,'data'))]
  if(length(presentation))remaining[names(presentation)]<-presentation

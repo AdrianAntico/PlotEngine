@@ -16,3 +16,19 @@ test_that("missing placeholder removal preserves provided provenance", {
  expect_identical(caption(list(metadata=list(currentness="stale"))),"Source: unspecified; currentness: stale")
  expect_match(caption(list(metadata=list(currentness=list(status="stale")))),"inspect retained metadata")
 })
+
+
+test_that("Chord applies public theme intent through the existing design finish", {
+ n<-data.table::data.table(id=c("a","b"),label=c("A","B"))
+ e<-data.table::data.table(source="a",target="b",value=1.0000000000000002)
+ light<-Chord(n,e,theme="editorial")
+ ordinary<-Bars(data.table::data.table(x="A",y=1),x="x",y="y",theme="editorial")
+ expect_identical(PlotOption(light)$backgroundColor,PlotOption(ordinary)$backgroundColor)
+ dark<-Update(light,theme="nocturne")
+ expect_false(identical(PlotOption(dark)$backgroundColor,PlotOption(light)$backgroundColor))
+ authored<-Chord(n,e,theme="editorial",backgroundColor="#123456")
+ expect_identical(PlotOption(authored)$backgroundColor,"#123456")
+ path<-tempfile(fileext=".rds");Save(light,path)
+ expect_identical(PlotOption(Open(path)),PlotOption(light))
+ expect_identical(light$metadata$supplied$relationships$value,e$value)
+})

@@ -44,14 +44,25 @@ def python_format(code):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--rscript',required=True);p.add_argument('--evidence',type=Path,required=True);a=p.parse_args();a.evidence.mkdir(parents=True,exist_ok=True)
-    files=[ROOT/r['source'] for r in json.loads((EX/'MANIFEST.json').read_text())['examples']];original={f.name:subprocess.check_output(['git','show','HEAD:'+f.relative_to(ROOT).as_posix()],cwd=ROOT)for f in files};before={k:hashlib.sha256(v).hexdigest()for k,v in original.items()}
+    files=[ROOT/r['source'] for r in json.loads((EX/'MANIFEST.json').read_text())['examples']]
+    original={f.name:f.read_bytes() for f in files};before={k:hashlib.sha256(v).hexdigest()for k,v in original.items()}
+    prior={r['source']:r for r in json.loads((EX/'FORMATTING.json').read_text())['programs']} if (EX/'FORMATTING.json').exists() else {}
     saved=a.evidence/'original';saved.mkdir(exist_ok=True)
-    for f in files:(saved/f.name).write_bytes(original[f.name])
+    work=a.evidence/'formatted';work.mkdir(exist_ok=True)
     for f in files:
-        if f.suffix!='.py':continue
-        f.write_text(python_format(original[f.name].decode('utf-8')),encoding='utf-8',newline='\n')
+        backup=saved/f.name
+        if backup.exists() and backup.read_bytes()!=original[f.name]:raise RuntimeError('Use a fresh evidence directory; refusing to overwrite original '+f.name)
+        backup.write_bytes(original[f.name]);(work/f.name).write_bytes(original[f.name])
+    (work/'MANIFEST.json').write_bytes((EX/'MANIFEST.json').read_bytes())
+    for f in files:
+        if f.suffix=='.py':(work/f.name).write_text(python_format(original[f.name].decode('utf-8')),encoding='utf-8',newline='\n')
     r=ROOT/'tools/format_readme_examples.R'
-    result=subprocess.run([a.rscript,str(r),str(EX),str(a.evidence/'R-FORMATTING.json'),str(saved)],capture_output=True);(a.evidence/'R-FORMATTING.log').write_bytes(result.stdout+result.stderr);assert result.returncode==0,result.stderr.decode(errors='replace')
-    records=[dict(source=f.relative_to(ROOT).as_posix(),before_sha256=before[f.name],after_sha256=hashlib.sha256(f.read_bytes()).hexdigest(),semantic_equivalence='exact Python AST; R parsed calls after redundant qualification removal and constant text split folding')for f in files]
+    result=subprocess.run([a.rscript,str(r),str(work),str(a.evidence/'R-FORMATTING.json'),str(saved)],capture_output=True);(a.evidence/'R-FORMATTING.log').write_bytes(result.stdout+result.stderr);assert result.returncode==0,result.stderr.decode(errors='replace')
+    records=[]
+    for f in files:
+        path=f.relative_to(ROOT).as_posix();old=prior.get(path);new=(work/f.name).read_bytes()
+        baseline=old['before_sha256'] if old and old['after_sha256']==before[f.name] else before[f.name]
+        records.append(dict(source=path,before_sha256=baseline,after_sha256=hashlib.sha256(new).hexdigest(),semantic_equivalence='exact Python AST; R parsed calls after redundant qualification removal and constant text split folding'))
+    for f in files:f.write_bytes((work/f.name).read_bytes())
     (EX/'FORMATTING.json').write_text(json.dumps(dict(programs=records),indent=2)+'\n')
 if __name__=='__main__':main()

@@ -14,7 +14,7 @@ class RestorationTests(unittest.TestCase):
    tables={n.targets[0].id:hashlib.sha256(ast.dump(n.value).encode()).hexdigest()for n in ast.parse((ROOT/r['source']).read_text(encoding='utf-8')).body if isinstance(n,ast.Assign)and isinstance(n.targets[0],ast.Name)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Attribute)and isinstance(n.value.func.value,ast.Name)and n.value.func.value.id=='pl'and n.value.func.attr=='DataFrame'}
    for name,value in r['prepared_table_literal_sha256'].items():self.assertEqual(tables.get(name),value,(r['original_id'],name))
  def test_comprehensive_not_thumbnail_index(self):
-  t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertNotIn('width="320"',t);self.assertGreater(t.count('!['),325);self.assertEqual((ROOT/'README.md').read_text(encoding='utf-8'),t)
+  t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertIn('man/figures/plotengine-architecture.png',t);self.assertGreater(t.count('!['),325);self.assertEqual((ROOT/'README.md').read_text(encoding='utf-8'),t)
  def test_current_programs_and_images(self):
   import hashlib
   m=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'));self.assertEqual(len(m['examples']),344);self.assertEqual(sum(bool(r['artifact'])for r in m['examples']),326)
@@ -70,12 +70,27 @@ class RestorationTests(unittest.TestCase):
    self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
    self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
    current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
+   formatted={r['source']:r for r in json.loads((EX/'FORMATTING.json').read_text(encoding='utf-8'))['programs']}
+   self.assertEqual(len(formatted),344);fmt=formatted[row['source']]
+   self.assertEqual(current,fmt['after_sha256'])
    followup=json.loads((EX/'VISUAL-CLOSURE-EXAMPLE-CHANGES.json').read_text(encoding='utf-8'))
    self.assertEqual(followup['historical_api_migration_sha256'],hashlib.sha256((EX/'API-MIGRATION.json').read_bytes()).hexdigest())
    changes={r['source']:r for r in followup['changes']};self.assertEqual(len(changes),6)
    if row['source'] in changes:
-    change=changes[row['source']];self.assertEqual(change['prior_api_migration_sha256'],row['current_source_sha256']);self.assertTrue(change['reason']);self.assertEqual(current,change['current_source_sha256'])
-   else:self.assertEqual(current,row['current_source_sha256'])
+    change=changes[row['source']];self.assertEqual(change['prior_api_migration_sha256'],row['current_source_sha256']);self.assertTrue(change['reason']);self.assertEqual(fmt['before_sha256'],change['current_source_sha256'])
+   else:self.assertEqual(fmt['before_sha256'],row['current_source_sha256'])
+ def test_readable_sources_and_architecture(self):
+  m=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))
+  for row in m['examples']:
+   code=(ROOT/row['source']).read_text(encoding='utf-8')
+   self.assertLessEqual(max(map(len,code.splitlines())),88,row['source'])
+   if row['language']=='r':
+    self.assertIn('library(PlotEngine)',code)
+    self.assertNotIn('PlotEngine::',code)
+  import build_architecture_hero
+  self.assertEqual((ROOT/'docs/architecture/plotengine.svg').read_text(encoding='utf-8'),build_architecture_hero.render())
+  self.assertTrue((ROOT/'man/figures/plotengine-architecture.png').is_file())
+  self.assertIn('align="right"',render())
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:

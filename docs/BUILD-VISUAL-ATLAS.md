@@ -59,3 +59,26 @@ The [presentation baseline](../tools/readme-presentation-baseline.json) binds al
 surrounding disclosure markup. Restoration tests also retain the 266 mappings,
 344 programs, 326 unique images, 33 chart families and 32 themes. Run the generator
 check and both documentation test scripts above after changing presentation.
+
+## Editable architecture and readable programs
+
+`python tools/build_architecture_hero.py` regenerates the editable
+`docs/architecture/plotengine.svg`. Open that SVG in a browser at 1680 x 1080,
+wait for fonts, and capture the SVG element to
+`man/figures/plotengine-architecture.png`. The diagram describes architecture;
+it is not a chart-rendering acceptance image.
+
+`tools/format_readme_examples.py` formats the 344 manifest-listed programs.
+Python verifies exact AST equality. R verifies parsed-language equality after
+removing redundant PlotEngine qualification and folding split literal strings.
+`FORMATTING.json` preserves original and formatted hashes. R examples attach the
+package and call exported constructors directly; configuration stays multiline.
+The source-format proof and the original prepared-table literal checks are both
+required. Formatting does not authorize changing examples or their data.
+
+The current brochure adds the architecture hero and linked native thumbnails to
+the visible family/category/theme indexes. Every full-size native image and
+independent R/Python program remains available. The historical presentation
+hashes remain recorded in the presentation baseline alongside the new formatted
+code and hero inventory. See [automatic axis reading space](AXIS-LAYOUT.md) for
+the bounded generated/native geometry contract.
