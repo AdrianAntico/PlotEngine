@@ -262,9 +262,12 @@
       patch$label$textBorderWidth<-3
       patch$label$textBorderColor<-if(is.character(bg)&&length(bg)==1L&&!is.na(bg)&&nzchar(bg))bg else "#ffffff"
     }
-    if(item$type%in%c("treemap","sunburst","heatmap")) {
-      if(is.null(prior$label$textBorderColor))patch$label$textBorderColor<-bg
-      if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-3
+    if(item$type%in%c("treemap","sunburst")) {
+      if(is.null(prior$label$backgroundColor))patch$label$backgroundColor<-bg
+      if(is.null(prior$label$color))patch$label$color<-fg
+      if(is.null(prior$label$padding))patch$label$padding<-list(2,3)
+      if(is.null(prior$label$borderRadius))patch$label$borderRadius<-3
+      if(is.null(prior$label$textBorderWidth))patch$label$textBorderWidth<-0
     }
     if(item$type%in%c("treemap","sunburst")&&is.null(prior$levels)) {
       roots<-if(is.list(item$data)) length(item$data) else 1L

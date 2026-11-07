@@ -351,8 +351,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(item$type%in%c("treemap","sunburst")) {
     previous_fg<-if(is.character(option$textStyle$color)&&length(option$textStyle$color)==1L) option$textStyle$color else NULL
     previous_paper<-if(is.character(option$backgroundColor)&&length(option$backgroundColor)==1L) option$backgroundColor else NULL
-    z$label$textBorderWidth<-3
-    z$label$textBorderColor<-paper
+    z$label<-.vi_object_merge(if(is.null(z$label))list() else z$label,list(color=fg,backgroundColor=paper,padding=list(2,3),borderRadius=3,textBorderWidth=0))
     # Dense hierarchies step the leaf type down to 10 or 11. Keep that step.
     if(is.null(config$labels$size)&&is.numeric(item$label$fontSize)&&length(item$label$fontSize)==1L&&item$label$fontSize%in%c(10,11))
       z$label$fontSize<-item$label$fontSize
@@ -372,7 +371,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
        z$breadcrumb<-list(itemStyle=list(textStyle=list(color=fg), borderWidth=0))
      upper_now<-item$upperLabel$color
      if(is.null(upper_now)||identical(upper_now, previous_fg))
-       z$upperLabel<-list(color=fg, textBorderColor=paper, textBorderWidth=3)
+       z$upperLabel<-list(color=fg,backgroundColor=paper,padding=list(2,3),textBorderWidth=0)
     }
    }
    if(identical(item$type,"gauge")&&length(colors)) {
