@@ -47,3 +47,17 @@ test_that("new matrix ink respects theme and authored configuration", {
  c<-FlowGL(f,'x','y','u','v');expect_identical(c$supplied_data,f)
  expect_equal(c$option$series[[1]]$type,'flowGL')
 })
+
+
+test_that("partial typed configuration retains mandatory coordinate settings", {
+ geo<-jsonlite::fromJSON(system.file('examples/plotengine/domains/regions.geojson',package='PlotEngine'),simplifyVector=FALSE)
+ map<-MapDefinition('local',geo);d<-data.table::data.table(x=5,y=5)
+ c<-GeoPoints(d,'x','y',map=map,GeoParams=GeoParams(roam=FALSE))
+ expect_identical(c$option$geo$map,map$id);expect_false(c$option$geo$roam)
+ expect_error(GeoPoints(d,'x','y',map=map,GeoParams=GeoParams(map='unknown')),'MapDefinition')
+ cells<-data.table::data.table(x='a',y='b',v=1)
+ c<-MatrixHeatmap(cells,'x','y','v',MatrixParams=MatrixParams(XParams=XParams(LabelParams=LabelParams(color='red'))))
+ expect_equal(unlist(c$option$matrix$x$data,use.names=FALSE),'a')
+ c<-PolarLines(d,'x','y',AngleAxisParams=AngleAxisParams(startAngle=30))
+ expect_equal(c$option$angleAxis$type,'value');expect_equal(c$option$angleAxis$max,360)
+})

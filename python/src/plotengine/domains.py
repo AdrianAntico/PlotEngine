@@ -76,6 +76,18 @@ def _series(base, config):
     return native_overlay(base,patch)
 
 
+def _defaults(base, authored):
+    # Layer already-validated typed values through the existing compiler.
+    if authored is None:return base
+    if not isinstance(authored,Configuration) or authored._name!=base._name:raise TypeError('Use the matching typed Params constructor')
+    values=dict(base._values)
+    for key,value in authored._values.items():
+        if isinstance(value,Configuration) and isinstance(values.get(key),Configuration):value=_defaults(values[key],value)
+        values[key]=value
+    result=type(base).__new__(type(base));result._initialize(base._name,values)
+    return result
+
+
 def _finish(data, series, components, *, theme, width, height, resources=()):
     from .design import _theme_design
     from .spec import spec,from_spec
@@ -102,7 +114,7 @@ def _components(**values):
 
 def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
                theme='nocturne', width='100%', height=460, SeriesParams=None,
-               GeoParams=None, VisualMapParams=None, TitleParams=None):
+               VisualMapParams=None, TitleParams=None):
     """Color caller-supplied named regions; missing regions stay unmeasured.
 
     Supply VisualMapParams(min=...,max=...) to select an explicit scientific
@@ -115,8 +127,8 @@ def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
     s=dict(type='map',id='regions',map=resource['id'],roam=True,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
            data=[dict(name=n,value=v) for n,v in d.select(region,value).iter_rows()])
     s=_series(s,SeriesParams)
-    vm=VisualMapParams or VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10)
-    return _finish(d,[s],_components(GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    vm=_defaults(VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10),VisualMapParams)
+    return _finish(d,[s],_components(VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoPoints(data: pl.DataFrame, longitude: str, latitude: str, *, map: dict,
@@ -128,7 +140,8 @@ def GeoPoints(data: pl.DataFrame, longitude: str, latitude: str, *, map: dict,
     if not d[longitude].is_between(-180,180).all() or not d[latitude].is_between(-90,90).all():raise ValueError('Coordinates use longitude [-180,180], latitude [-90,90]')
     s=dict(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=[dict(id=str(i),value=list(row)) for i,row in enumerate(d.select(longitude,latitude,*([value] if value else [])).iter_rows())])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(GeoParams=GeoParams or GP(map=resource['id'],roam=True),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
+    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True),GeoParams),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
@@ -145,7 +158,8 @@ def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
            lineStyle=dict(width=2,opacity=.85,curveness=.15),
            data=[dict(id=str(i),coords=[list(row[:2]),list(row[2:])]) for i,row in enumerate(d.select(cols).iter_rows())])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(GeoParams=GeoParams or GP(map=resource['id'],roam=True),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
+    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True),GeoParams),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def ThemeRiver(data: pl.DataFrame, x: str, value: str, group: str, *,
@@ -165,7 +179,7 @@ def ThemeRiver(data: pl.DataFrame, x: str, value: str, group: str, *,
     if d.height!=d[x].n_unique()*len(groups):raise ValueError('Supply complete x/category states; missing magnitudes are not zeros')
     s=dict(type='themeRiver',id='river',data=[list(r) for r in d.select(x,value,group).iter_rows()])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(SingleAxisParams=SingleAxisParams or SA(type='value',bottom=45,top=65),LegendParams=LegendParams or LP(data=groups,top=8),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[s],_components(SingleAxisParams=_defaults(SA(type='value',bottom=45,top=65),SingleAxisParams),LegendParams=_defaults(LP(data=groups,top=8),LegendParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 
 def PictorialBar(data: pl.DataFrame,x: str,y: str,*,symbol='roundRect',
@@ -178,7 +192,7 @@ def PictorialBar(data: pl.DataFrame,x: str,y: str,*,symbol='roundRect',
     s=dict(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,
            symbolSize=list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=d[y].to_list())
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(XAxisParams=XAxisParams or XA(type='category',data=d[x].to_list()),YAxisParams=YAxisParams or YA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[s],_components(XAxisParams=_defaults(XA(type='category',data=d[x].to_list()),XAxisParams),YAxisParams=_defaults(YA(type='value'),YAxisParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 
 def EffectScatter(data: pl.DataFrame,x: str,y: str,*,symbolSize=12,
@@ -188,7 +202,7 @@ def EffectScatter(data: pl.DataFrame,x: str,y: str,*,symbolSize=12,
     from .styles import XAxisParams as XA,YAxisParams as YA
     d=_table(data,[x,y],[x,y]);s=dict(type='effectScatter',id='effects',showEffectOn='emphasis',symbolSize=symbolSize,data=[list(r) for r in d.select(x,y).iter_rows()])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(XAxisParams=XAxisParams or XA(type='value'),YAxisParams=YAxisParams or YA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[s],_components(XAxisParams=_defaults(XA(type='value'),XAxisParams),YAxisParams=_defaults(YA(type='value'),YAxisParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 
 def _polar(kind,data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams):
@@ -196,7 +210,7 @@ def _polar(kind,data,angle,radius,theme,width,height,SeriesParams,PolarParams,An
     d=_table(data,[angle,radius],[angle,radius])
     s=dict(type=kind,id='polar',coordinateSystem='polar',data=[list(r) for r in d.select(radius,angle).iter_rows()])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(PolarParams=PolarParams or PP(radius='70%'),AngleAxisParams=AngleAxisParams or AA(type='value',min=0,max=360),RadiusAxisParams=RadiusAxisParams or RA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[s],_components(PolarParams=_defaults(PP(radius='70%'),PolarParams),AngleAxisParams=_defaults(AA(type='value',min=0,max=360),AngleAxisParams),RadiusAxisParams=_defaults(RA(type='value'),RadiusAxisParams),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 def PolarLines(data: pl.DataFrame,angle: str,radius: str,*,theme='nocturne',width='100%',height=460,SeriesParams=None,PolarParams=None,AngleAxisParams=None,RadiusAxisParams=None,TitleParams=None):
     """Native polar line with supplied radius and angle (default degrees, 0–360).
@@ -235,8 +249,10 @@ def MatrixHeatmap(data: pl.DataFrame,x: str,y: str,value: str,*,
     xs=d[x].unique(maintain_order=True).to_list();ys=d[y].unique(maintain_order=True).to_list()
     if any(not isinstance(v,str) for v in xs+ys):raise ValueError('Matrix categories must be strings')
     series=_series(dict(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=[list(r) for r in d.select(x,y,value).iter_rows()]),SeriesParams)
-    matrix=MatrixParams or MP(XParams=XParams(data=xs),YParams=YParams(data=ys),top=75,bottom=70,left=65,right=30)
-    vm=VisualMapParams or VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10)
+    matrix=_defaults(MP(XParams=XParams(data=xs),YParams=YParams(data=ys),top=75,bottom=70,left=65,right=30),MatrixParams)
+    native_matrix=matrix.native()
+    if native_matrix.get('x',{}).get('data')!=xs or native_matrix.get('y',{}).get('data')!=ys:raise ValueError('MatrixParams categories must match supplied cell identities')
+    vm=_defaults(VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10),VisualMapParams)
     return _finish(d,[series],_components(MatrixParams=matrix,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height)
 
 
@@ -253,7 +269,7 @@ def GeoBubbles(data: pl.DataFrame,longitude: str,latitude: str,value: str,*,map:
     d=_table(data,[longitude,latitude,value],[longitude,latitude,value])
     if d[value].min()<0:raise ValueError('GeoBubbles requires nonnegative supplied magnitudes')
     if len(symbolSize)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in symbolSize) or symbolSize[0]>symbolSize[1]:raise ValueError('symbolSize requires an ordered positive diameter range')
-    vm=VisualMapParams or VM(dimension=2,min=d[value].min(),max=d[value].max(),show=False,InRangeParams=InRangeParams(symbolSize=list(symbolSize)))
+    vm=_defaults(VM(dimension=2,min=d[value].min(),max=d[value].max(),show=False,InRangeParams=InRangeParams(symbolSize=list(symbolSize))),VisualMapParams)
     return GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
 
 
@@ -272,4 +288,4 @@ def FlowGL(data: pl.DataFrame,x: str,y: str,u: str,v: str,*,particleDensity=32,
     if type(particleDensity) is not int or not 1<=particleDensity<=512:raise ValueError('particleDensity requires an integer from 1 to 512')
     if type(particleSpeed) not in (int,float) or not math.isfinite(particleSpeed) or particleSpeed<0:raise ValueError('particleSpeed requires a nonnegative finite value')
     series=_series(dict(type='flowGL',id='supplied-flow',coordinateSystem='cartesian2d',particleDensity=particleDensity,particleSpeed=particleSpeed,data=[list(r) for r in d.select(x,y,u,v).iter_rows()]),SeriesParams)
-    return _finish(d,[series],_components(XAxisParams=XAxisParams or XA(type='value'),YAxisParams=YAxisParams or YA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)
+    return _finish(d,[series],_components(XAxisParams=_defaults(XA(type='value'),XAxisParams),YAxisParams=_defaults(YA(type='value'),YAxisParams),TitleParams=TitleParams),theme=theme,width=width,height=height)

@@ -79,3 +79,15 @@ def test_flow_and_bubble_retained_values(tmp_path):
     bubbles=pe.GeoBubbles(d,'x','y','u',map=m)
     assert bubbles.option['visualMap']['dimension']==2
     assert bubbles.option['series'][0]['data'][0]['value'][2]==1.0000000000000002
+
+
+def test_partial_native_configuration_keeps_coordinate_contract():
+    m=pe.MapDefinition('local',GEO);d=pl.DataFrame({'x':[5.],'y':[5.]})
+    c=pe.GeoPoints(d,'x','y',map=m,GeoParams=pe.GeoParams(roam=False))
+    assert c.option['geo']['map']==m['id'] and c.option['geo']['roam'] is False
+    with pytest.raises(ValueError,match='MapDefinition'):pe.GeoPoints(d,'x','y',map=m,GeoParams=pe.GeoParams(map='unknown'))
+    cells=pl.DataFrame({'x':['a'],'y':['b'],'v':[1.]})
+    c=pe.MatrixHeatmap(cells,'x','y','v',MatrixParams=pe.MatrixParams(XParams=pe.XParams(LabelParams=pe.LabelParams(color='red'))))
+    assert c.option['matrix']['x']['data']==['a']
+    c=pe.PolarLines(d,'x','y',AngleAxisParams=pe.AngleAxisParams(startAngle=30))
+    assert c.option['angleAxis']['type']=='value' and c.option['angleAxis']['max']==360

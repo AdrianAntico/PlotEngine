@@ -42,6 +42,18 @@ MapDefinition <- function(name, geojson) {
  .vi_presentation_merge(base,patch)
 }
 
+.pe_domain_defaults <- function(base,authored) {
+ if(is.null(authored))return(base)
+ if(!inherits(authored,'pe_configuration')||!identical(attr(base,'pe_constructor'),attr(authored,'pe_constructor')))stop('Use the matching typed Params constructor',call.=FALSE)
+ values<-unclass(base)
+ for(key in names(authored)) {
+  value<-authored[[key]]
+  if(inherits(value,'pe_configuration')&&inherits(values[[key]],'pe_configuration'))value<-.pe_domain_defaults(values[[key]],value)
+  values[key]<-list(value)
+ }
+ .pe_configuration(attr(base,'pe_constructor'),values)
+}
+
 .pe_domain_finish <- function(data,series,components,theme,width,height,resources=NULL) {
  option<-list(series=series,dataset=list(dimensions=as.list(names(data)),source=unname(lapply(seq_len(nrow(data)),function(i)unname(as.list(data[i]))))))
  for(n in names(components)) {
@@ -58,14 +70,14 @@ MapDefinition <- function(name, geojson) {
  chart
 }
 
-Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
+Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(region,value),value);resource<-.pe_map_resource(map)
  known<-vapply(resource$geoJSON$features,function(f)f$properties$name,character(1))
  if(anyNA(d[[region]])||anyDuplicated(d[[region]])||!all(d[[region]]%in%known))stop('Supply one value per known region; no implicit aggregation',call.=FALSE)
  ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',showLegendSymbol=FALSE,label=list(show=TRUE),data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
  ss<-.pe_domain_series(ss,SeriesParams)
- vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10) else VisualMapParams
- .pe_domain_finish(d,list(ss),list(geo=GeoParams,visualMap=vm,title=TitleParams),theme,width,height,list(resource))
+ vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10),VisualMapParams)
+ .pe_domain_finish(d,list(ss),list(visualMap=vm,title=TitleParams),theme,width,height,list(resource))
 }
 
 GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
@@ -73,7 +85,8 @@ GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme
  if(any(abs(d[[longitude]])>180)||any(abs(d[[latitude]])>90))stop('Coordinates use geographic longitude/latitude',call.=FALSE)
  ss<-list(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),value=unname(as.list(d[i,..cols])))))
  ss<-.pe_domain_series(ss,SeriesParams)
- geo<-if(is.null(GeoParams))get('GeoParams',mode='function')(map=resource$id,roam=TRUE) else GeoParams
+ geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE),GeoParams)
+ if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
  .pe_domain_finish(d,list(ss),list(geo=geo,visualMap=VisualMapParams,title=TitleParams),theme,width,height,list(resource))
 }
 
@@ -82,7 +95,8 @@ GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude
  for(i in seq_along(cols))if(any(abs(d[[cols[i]]])>c(180,90,180,90)[i]))stop('Routes require geographic longitude/latitude',call.=FALSE)
  ss<-list(type='lines',id='routes',coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=9,lineStyle=list(width=2,opacity=.85,curveness=.15),data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),coords=list(unname(as.list(d[i,cols[1:2],with=FALSE])),unname(as.list(d[i,cols[3:4],with=FALSE]))))))
  ss<-.pe_domain_series(ss,SeriesParams)
- geo<-if(is.null(GeoParams))get('GeoParams',mode='function')(map=resource$id,roam=TRUE) else GeoParams
+ geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE),GeoParams)
+ if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
  .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
 }
 
@@ -94,8 +108,8 @@ ThemeRiver <- function(data,x,value,group,theme='nocturne',width='100%',height=4
  if(nrow(d)!=data.table::uniqueN(d[[x]])*length(groups))stop('Supply complete x/category states; missing magnitudes are not zeros',call.=FALSE)
  ss<-list(type='themeRiver',id='river',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,value,group),with=FALSE]))))
  ss<-.pe_domain_series(ss,SeriesParams)
- axis<-if(is.null(SingleAxisParams))get('SingleAxisParams',mode='function')(type='value',bottom=45,top=65) else SingleAxisParams
- legend<-if(is.null(LegendParams))get('LegendParams',mode='function')(data=as.list(groups),top=8) else LegendParams
+ axis<-.pe_domain_defaults(get('SingleAxisParams',mode='function')(type='value',bottom=45,top=65),SingleAxisParams)
+ legend<-.pe_domain_defaults(get('LegendParams',mode='function')(data=as.list(groups),top=8),LegendParams)
  .pe_domain_finish(d,list(ss),list(singleAxis=axis,legend=legend,title=TitleParams),theme,width,height)
 }
 
@@ -103,8 +117,8 @@ PictorialBar <- function(data,x,y,symbol='roundRect',symbolRepeat=TRUE,symbolSiz
  d<-.pe_domain_table(data,c(x,y),y)
  ss<-list(type='pictorialBar',id='pictorial',symbol=symbol,symbolRepeat=symbolRepeat,symbolSize=as.list(symbolSize),symbolMargin=symbolMargin,symbolClip=symbolClip,data=as.list(d[[y]]))
  ss<-.pe_domain_series(ss,SeriesParams)
- xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='category',data=as.list(d[[x]])) else XAxisParams
- ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ xa<-.pe_domain_defaults(get('XAxisParams',mode='function')(type='category',data=as.list(d[[x]])),XAxisParams)
+ ya<-.pe_domain_defaults(get('YAxisParams',mode='function')(type='value'),YAxisParams)
  .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
 }
 
@@ -112,8 +126,8 @@ EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',h
  d<-.pe_domain_table(data,c(x,y),c(x,y))
  ss<-list(type='effectScatter',id='effects',showEffectOn='emphasis',symbolSize=symbolSize,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y),with=FALSE]))))
  ss<-.pe_domain_series(ss,SeriesParams)
- xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='value') else XAxisParams
- ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ xa<-.pe_domain_defaults(get('XAxisParams',mode='function')(type='value'),XAxisParams)
+ ya<-.pe_domain_defaults(get('YAxisParams',mode='function')(type='value'),YAxisParams)
  .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
 }
 
@@ -121,9 +135,9 @@ EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',h
  d<-.pe_domain_table(data,c(angle,radius),c(angle,radius))
  ss<-list(type=kind,id='polar',coordinateSystem='polar',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(radius,angle),with=FALSE]))))
  ss<-.pe_domain_series(ss,SeriesParams)
- polar<-if(is.null(PolarParams))get('PolarParams',mode='function')(radius='70%') else PolarParams
- aa<-if(is.null(AngleAxisParams))get('AngleAxisParams',mode='function')(type='value',min=0,max=360) else AngleAxisParams
- ra<-if(is.null(RadiusAxisParams))get('RadiusAxisParams',mode='function')(type='value') else RadiusAxisParams
+ polar<-.pe_domain_defaults(get('PolarParams',mode='function')(radius='70%'),PolarParams)
+ aa<-.pe_domain_defaults(get('AngleAxisParams',mode='function')(type='value',min=0,max=360),AngleAxisParams)
+ ra<-.pe_domain_defaults(get('RadiusAxisParams',mode='function')(type='value'),RadiusAxisParams)
  .pe_domain_finish(d,list(ss),list(polar=polar,angleAxis=aa,radiusAxis=ra,title=TitleParams),theme,width,height)
 }
 
@@ -146,8 +160,9 @@ MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=46
  xs<-unique(d[[x]]);ys<-unique(d[[y]])
  if(!is.character(xs)||!is.character(ys))stop('Matrix categories must be strings',call.=FALSE)
  ss<-.pe_domain_series(list(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y,value),with=FALSE])))),SeriesParams)
- matrix<-if(is.null(MatrixParams))get('MatrixParams',mode='function')(XParams=XParams(data=as.list(xs)),YParams=YParams(data=as.list(ys)),top=75,bottom=70,left=65,right=30) else MatrixParams
- vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10) else VisualMapParams
+ matrix<-.pe_domain_defaults(get('MatrixParams',mode='function')(XParams=XParams(data=as.list(xs)),YParams=YParams(data=as.list(ys)),top=75,bottom=70,left=65,right=30),MatrixParams)
+ if(!identical(unlist(matrix$x$data,use.names=FALSE),xs)||!identical(unlist(matrix$y$data,use.names=FALSE),ys))stop('MatrixParams categories must match supplied cell identities',call.=FALSE)
+ vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10),VisualMapParams)
  .pe_domain_finish(d,list(ss),list(matrix=matrix,visualMap=vm,title=TitleParams),theme,width,height)
 }
 
@@ -156,7 +171,7 @@ GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),them
  d<-.pe_domain_table(data,c(longitude,latitude,value),c(longitude,latitude,value))
  if(any(d[[value]]<0))stop('GeoBubbles requires nonnegative supplied magnitudes',call.=FALSE)
  if(!is.numeric(symbolSize)||length(symbolSize)!=2L||any(!is.finite(symbolSize))||any(symbolSize<=0)||symbolSize[1]>symbolSize[2])stop('symbolSize requires an ordered positive diameter range',call.=FALSE)
- vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=FALSE,InRangeParams=InRangeParams(symbolSize=as.list(symbolSize))) else VisualMapParams
+ vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=FALSE,InRangeParams=InRangeParams(symbolSize=as.list(symbolSize))),VisualMapParams)
  GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
 }
 
@@ -165,7 +180,7 @@ FlowGL <- function(data,x,y,u,v,particleDensity=32L,particleSpeed=1,theme='noctu
  if(!is.numeric(particleDensity)||length(particleDensity)!=1L||!is.finite(particleDensity)||particleDensity!=as.integer(particleDensity)||particleDensity<1||particleDensity>512)stop('particleDensity requires an integer from 1 to 512',call.=FALSE)
  if(!is.numeric(particleSpeed)||length(particleSpeed)!=1L||!is.finite(particleSpeed)||particleSpeed<0)stop('particleSpeed requires a nonnegative finite value',call.=FALSE)
  ss<-.pe_domain_series(list(type='flowGL',id='supplied-flow',coordinateSystem='cartesian2d',particleDensity=particleDensity,particleSpeed=particleSpeed,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y,u,v),with=FALSE])))),SeriesParams)
- xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='value') else XAxisParams
- ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ xa<-.pe_domain_defaults(get('XAxisParams',mode='function')(type='value'),XAxisParams)
+ ya<-.pe_domain_defaults(get('YAxisParams',mode='function')(type='value'),YAxisParams)
  .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
 }
