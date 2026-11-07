@@ -58,3 +58,24 @@ def test_matrix_and_recognizable_variants(tmp_path):
         assert all(s[key]==value for s in c.option['series'])
         assert c.data().equals(d)
         file=tmp_path/(name+'.pe');pe.Save(c,file);assert pe.Open(file).data().equals(d)
+
+
+def test_new_native_theme_contrast_and_authored_priority():
+    d=pl.DataFrame({'x':['a'],'y':['b'],'v':[1.]})
+    c=pe.MatrixHeatmap(d,'x','y','v')
+    assert c.option['matrix']['x']['label']['color']==c.option['textStyle']['color']
+    light=pe.Update(c,theme='editorial')
+    assert light.option['matrix']['x']['label']['color']==light.option['textStyle']['color']
+    custom=pe.MatrixHeatmap(d,'x','y','v',MatrixParams=pe.MatrixParams(XParams=pe.XParams(data=['a'],LabelParams=pe.LabelParams(color='#123456')),YParams=pe.YParams(data=['b'])))
+    assert custom.option['matrix']['x']['label']['color']=='#123456'
+
+
+def test_flow_and_bubble_retained_values(tmp_path):
+    d=pl.DataFrame({'x':[-0.,1.,0.,1.],'y':[0.,0.,1.,1.],'u':[1.0000000000000002]*4,'v':[.5]*4})
+    c=pe.FlowGL(d,'x','y','u','v');pe.Save(c,tmp_path/'flow.pe');o=pe.Open(tmp_path/'flow.pe')
+    assert o.data().equals(d)
+    assert [list(x) for x in d.rows()]==o.option['series'][0]['data']
+    m=pe.MapDefinition('local',GEO)
+    bubbles=pe.GeoBubbles(d,'x','y','u',map=m)
+    assert bubbles.option['visualMap']['dimension']==2
+    assert bubbles.option['series'][0]['data'][0]['value'][2]==1.0000000000000002

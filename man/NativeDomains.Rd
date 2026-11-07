@@ -3,6 +3,8 @@
 \alias{Choropleth}
 \alias{GeoPoints}
 \alias{GeoRoutes}
+\alias{GeoBubbles}
+\alias{FlowGL}
 \alias{ThemeRiver}
 \alias{PictorialBar}
 \alias{EffectScatter}

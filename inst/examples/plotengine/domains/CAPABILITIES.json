@@ -2,7 +2,7 @@
   "version": 1,
   "baseline": "580ade6526fa8ae3fa1467e108f50ea4eb927ded",
   "existing_public_families": 33,
-  "new_public_plot_types": 15,
+  "new_public_plot_types": 17,
   "qualified_new_plot_types": 0,
   "types": [
     {
@@ -109,6 +109,20 @@
       "r": "inst/examples/plotengine/domains/SmoothLines.R",
       "status": "implemented-awaiting-final-browser-qualification",
       "native": "line"
+    },
+    {
+      "name": "GeoBubbles",
+      "python": "inst/examples/plotengine/domains/GeoBubbles.py",
+      "r": "inst/examples/plotengine/domains/GeoBubbles.R",
+      "status": "implemented-awaiting-final-browser-qualification",
+      "native": "scatter/geo"
+    },
+    {
+      "name": "FlowGL",
+      "python": "inst/examples/plotengine/domains/FlowGL.py",
+      "r": "inst/examples/plotengine/domains/FlowGL.R",
+      "status": "implemented-awaiting-final-browser-qualification",
+      "native": "flowGL"
     }
   ],
   "remaining": [

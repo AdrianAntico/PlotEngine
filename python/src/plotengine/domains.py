@@ -7,7 +7,7 @@ import polars as pl
 from ._configuration import Configuration
 
 __all__ = ['MapDefinition','Choropleth','GeoPoints','GeoRoutes','ThemeRiver',
-           'MatrixHeatmap','PictorialBar','EffectScatter','PolarLines','PolarBars','PolarScatter']
+           'GeoBubbles','FlowGL','MatrixHeatmap','PictorialBar','EffectScatter','PolarLines','PolarBars','PolarScatter']
 
 
 def MapDefinition(name: str, geojson: dict) -> dict:
@@ -121,14 +121,14 @@ def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
 
 def GeoPoints(data: pl.DataFrame, longitude: str, latitude: str, *, map: dict,
               value: str | None=None, symbolSize: float=12, theme='nocturne',
-              width='100%',height=460,SeriesParams=None,GeoParams=None,TitleParams=None):
+              width='100%',height=460,SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None):
     """Supplied longitude/latitude points over a local map. No projection inference."""
     from .styles import GeoParams as GP
     d=_table(data,[longitude,latitude]+([value] if value else []),[longitude,latitude]+([value] if value else []));resource=_resource(map)
     if not d[longitude].is_between(-180,180).all() or not d[latitude].is_between(-90,90).all():raise ValueError('Coordinates use longitude [-180,180], latitude [-90,90]')
     s=dict(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=[dict(id=str(i),value=list(row)) for i,row in enumerate(d.select(longitude,latitude,*([value] if value else [])).iter_rows())])
     s=_series(s,SeriesParams)
-    return _finish(d,[s],_components(GeoParams=GeoParams or GP(map=resource['id'],roam=True),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    return _finish(d,[s],_components(GeoParams=GeoParams or GP(map=resource['id'],roam=True),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
@@ -238,3 +238,38 @@ def MatrixHeatmap(data: pl.DataFrame,x: str,y: str,value: str,*,
     matrix=MatrixParams or MP(XParams=XParams(data=xs),YParams=YParams(data=ys),top=75,bottom=70,left=65,right=30)
     vm=VisualMapParams or VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10)
     return _finish(d,[series],_components(MatrixParams=matrix,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height)
+
+
+def GeoBubbles(data: pl.DataFrame,longitude: str,latitude: str,value: str,*,map: dict,
+               symbolSize=(8,40),theme='nocturne',width='100%',height=460,
+               SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None):
+    """Geographic symbols sized by an explicit native mapping of supplied values.
+
+    symbolSize is the native diameter range, not area or a new measurement.
+    No regional aggregation is performed. Custom visual-map domains override
+    the observed min/max display range.
+    """
+    from .styles import VisualMapParams as VM, InRangeParams
+    d=_table(data,[longitude,latitude,value],[longitude,latitude,value])
+    if d[value].min()<0:raise ValueError('GeoBubbles requires nonnegative supplied magnitudes')
+    if len(symbolSize)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in symbolSize) or symbolSize[0]>symbolSize[1]:raise ValueError('symbolSize requires an ordered positive diameter range')
+    vm=VisualMapParams or VM(dimension=2,min=d[value].min(),max=d[value].max(),show=False,InRangeParams=InRangeParams(symbolSize=list(symbolSize)))
+    return GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
+
+
+def FlowGL(data: pl.DataFrame,x: str,y: str,u: str,v: str,*,particleDensity=32,
+           particleSpeed=1,theme='nocturne',width='100%',height=460,
+           SeriesParams=None,XAxisParams=None,YAxisParams=None,TitleParams=None):
+    """Native continuous WebGL particles over supplied Cartesian vector components.
+
+    ECharts-GL interpolates a display texture and advects visual particles. These
+    are graphical trajectories, not newly estimated scientific observations.
+    Retained data/Save/Open preserve supplied vectors. Continuous animation may
+    keep native completion pending; no painted snapshot is synthesized.
+    """
+    from .styles import XAxisParams as XA,YAxisParams as YA
+    d=_table(data,[x,y,u,v],[x,y,u,v])
+    if type(particleDensity) is not int or not 1<=particleDensity<=512:raise ValueError('particleDensity requires an integer from 1 to 512')
+    if type(particleSpeed) not in (int,float) or not math.isfinite(particleSpeed) or particleSpeed<0:raise ValueError('particleSpeed requires a nonnegative finite value')
+    series=_series(dict(type='flowGL',id='supplied-flow',coordinateSystem='cartesian2d',particleDensity=particleDensity,particleSpeed=particleSpeed,data=[list(r) for r in d.select(x,y,u,v).iter_rows()]),SeriesParams)
+    return _finish(d,[series],_components(XAxisParams=XAxisParams or XA(type='value'),YAxisParams=YAxisParams or YA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)

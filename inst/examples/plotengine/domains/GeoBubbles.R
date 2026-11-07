@@ -1,0 +1,25 @@
+library(PlotEngine)
+library(data.table)
+
+data <- data.table(
+    lon=c(5,17,11),lat=c(5,5,17),value=c(1,2,3)
+)
+print(data)
+
+# Synthetic CC0 regions, not real jurisdictions.
+map <- MapDefinition(
+    name="Synthetic regions",
+    geojson=jsonlite::fromJSON(
+        '{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"West"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"Feature","properties":{"name":"East"},"geometry":{"type":"Polygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]}},{"type":"Feature","properties":{"name":"North"},"geometry":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[6,22],[6,12]]]}}]}',
+        simplifyVector=FALSE
+    )
+)
+
+chart <- GeoBubbles(
+    data=data,
+    longitude='lon',
+    latitude='lat',
+    value='value',
+    map=map,
+    TitleParams=TitleParams(text="GeoBubbles")
+)

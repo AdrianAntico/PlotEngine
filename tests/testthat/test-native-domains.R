@@ -35,3 +35,15 @@ test_that("matrix and named variants use shared native family implementations", 
   c<-get(n)(d,'x','v',group='g');expect_length(PlotOption(c)$series,2L)
  }
 })
+
+
+test_that("new matrix ink respects theme and authored configuration", {
+ d<-data.table::data.table(x='a',y='b',v=1)
+ c<-MatrixHeatmap(d,'x','y','v')
+ expect_equal(c$option$matrix$x$label$color,c$option$textStyle$color)
+ custom<-MatrixHeatmap(d,'x','y','v',MatrixParams=MatrixParams(XParams=XParams(data=list('a'),LabelParams=LabelParams(color='#123456')),YParams=YParams(data=list('b'))))
+ expect_equal(custom$option$matrix$x$label$color,'#123456')
+ f<-data.table::data.table(x=c(0,1,0,1),y=c(0,0,1,1),u=1,v=.5)
+ c<-FlowGL(f,'x','y','u','v');expect_identical(c$supplied_data,f)
+ expect_equal(c$option$series[[1]]$type,'flowGL')
+})

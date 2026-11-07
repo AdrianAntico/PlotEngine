@@ -68,13 +68,13 @@ Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',heigh
  .pe_domain_finish(d,list(ss),list(geo=GeoParams,visualMap=vm,title=TitleParams),theme,width,height,list(resource))
 }
 
-GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL) {
+GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
  cols<-c(longitude,latitude,value);d<-.pe_domain_table(data,cols,cols);resource<-.pe_map_resource(map)
  if(any(abs(d[[longitude]])>180)||any(abs(d[[latitude]])>90))stop('Coordinates use geographic longitude/latitude',call.=FALSE)
  ss<-list(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),value=unname(as.list(d[i,..cols])))))
  ss<-.pe_domain_series(ss,SeriesParams)
  geo<-if(is.null(GeoParams))get('GeoParams',mode='function')(map=resource$id,roam=TRUE) else GeoParams
- .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
+ .pe_domain_finish(d,list(ss),list(geo=geo,visualMap=VisualMapParams,title=TitleParams),theme,width,height,list(resource))
 }
 
 GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL) {
@@ -149,4 +149,23 @@ MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=46
  matrix<-if(is.null(MatrixParams))get('MatrixParams',mode='function')(XParams=XParams(data=as.list(xs)),YParams=YParams(data=as.list(ys)),top=75,bottom=70,left=65,right=30) else MatrixParams
  vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10) else VisualMapParams
  .pe_domain_finish(d,list(ss),list(matrix=matrix,visualMap=vm,title=TitleParams),theme,width,height)
+}
+
+
+GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(longitude,latitude,value),c(longitude,latitude,value))
+ if(any(d[[value]]<0))stop('GeoBubbles requires nonnegative supplied magnitudes',call.=FALSE)
+ if(!is.numeric(symbolSize)||length(symbolSize)!=2L||any(!is.finite(symbolSize))||any(symbolSize<=0)||symbolSize[1]>symbolSize[2])stop('symbolSize requires an ordered positive diameter range',call.=FALSE)
+ vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=FALSE,InRangeParams=InRangeParams(symbolSize=as.list(symbolSize))) else VisualMapParams
+ GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
+}
+
+FlowGL <- function(data,x,y,u,v,particleDensity=32L,particleSpeed=1,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(x,y,u,v),c(x,y,u,v))
+ if(!is.numeric(particleDensity)||length(particleDensity)!=1L||!is.finite(particleDensity)||particleDensity!=as.integer(particleDensity)||particleDensity<1||particleDensity>512)stop('particleDensity requires an integer from 1 to 512',call.=FALSE)
+ if(!is.numeric(particleSpeed)||length(particleSpeed)!=1L||!is.finite(particleSpeed)||particleSpeed<0)stop('particleSpeed requires a nonnegative finite value',call.=FALSE)
+ ss<-.pe_domain_series(list(type='flowGL',id='supplied-flow',coordinateSystem='cartesian2d',particleDensity=particleDensity,particleSpeed=particleSpeed,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y,u,v),with=FALSE])))),SeriesParams)
+ xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='value') else XAxisParams
+ ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
+ .pe_domain_finish(d,list(ss),list(xAxis=xa,yAxis=ya,title=TitleParams),theme,width,height)
 }
