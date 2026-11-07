@@ -68,7 +68,23 @@
     "fields": "exact supplied native bits and same engine before/after capture"
   },
   "tests": {
-    "final_installed": "pending exact-candidate final run",
+    "final_installed": {
+      "source": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+      "tree": "e6ce857d4b0a73ebee6033701510e305a23f4da6",
+      "python_passed": 987,
+      "python_skipped": 1,
+      "python_seconds": 563.99,
+      "python_returncode": 0,
+      "r_passed_expectations": 11592,
+      "r_failed": 0,
+      "r_errors": 0,
+      "r_optional_skips": 13,
+      "python_log_sha256": "d8f617482da5e3b89c75d1ff1d85cfb85181d0ca67d9705661b21e9f929f0872",
+      "python_junit_sha256": "59a7cc679619191a0209c2845f7755b8aeee32e2aa718de0ea849ca9312e8d6f",
+      "r_log_sha256": "03fd13b0469ecf11d2f9106cf510d4308aca70d48a7b1cbd154c6140498a9bbe",
+      "r_results_sha256": "c57a18ce5486de7331596c44d2dc6e0ca17bb1f4529849a036f47fe3557c25d2",
+      "scope": "Clean isolated own-package installs, existing dependencies reused. Full maintained source suites consuming installed namespaces. Windows R4.5.2/Python3.12."
+    },
     "completed_predecessor": {
       "python_passed": 984,
       "python_skipped": 1,
@@ -78,7 +94,7 @@
       "r_optional_skips": 13
     },
     "latest_focused_python": 17,
-    "latest_focused_r_expectations": 40
+    "latest_focused_r_expectations": 45
   },
   "performance": {
     "candidate": [
@@ -185,5 +201,192 @@
     "gl_export": "The Python host omitted non-3D-named GL types from local asset selection; FlowGL and related native GL types now include the bundled extension.",
     "footer": "Reproduced x-axis/legend and color-key overlaps are corrected within the existing measured footer/category lifecycle.",
     "map_readability": "Default geographic shapes intruded into the heading and labels disappeared on light regions; native insets and theme label plates now preserve readable default presentation."
-  }
+  },
+  "documentation": {
+    "generator_checks": true,
+    "documentation_checks": 10,
+    "readme_correspondence_checks": 12,
+    "local_references": 1553,
+    "reference_errors": 0,
+    "previews": [
+      {
+        "name": "README",
+        "width": 1280,
+        "total": 453,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 571,
+        "anchors": 348
+      },
+      {
+        "name": "README",
+        "width": 768,
+        "total": 453,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 571,
+        "anchors": 348
+      },
+      {
+        "name": "README",
+        "width": 390,
+        "total": 453,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 571,
+        "anchors": 348
+      },
+      {
+        "name": "GALLERY",
+        "width": 1280,
+        "total": 83,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 66,
+        "anchors": 0
+      },
+      {
+        "name": "GALLERY",
+        "width": 768,
+        "total": 83,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 66,
+        "anchors": 0
+      },
+      {
+        "name": "GALLERY",
+        "width": 390,
+        "total": 83,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 66,
+        "anchors": 0
+      },
+      {
+        "name": "NATIVE-DOMAINS",
+        "width": 1280,
+        "total": 34,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 34,
+        "anchors": 0
+      },
+      {
+        "name": "NATIVE-DOMAINS",
+        "width": 768,
+        "total": 34,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 34,
+        "anchors": 0
+      },
+      {
+        "name": "NATIVE-DOMAINS",
+        "width": 390,
+        "total": 34,
+        "bad": [],
+        "overflow": 0,
+        "disclosures": 34,
+        "anchors": 0
+      }
+    ],
+    "preview_scope": "Local CommonMark/GFM-compatible rendering, not authenticated GitHub DOM"
+  },
+  "typed_date_native_browser": {
+    "source": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "cases": [
+      {
+        "host": "python",
+        "url": "http://127.0.0.1:59000/browser-8/date-python/index.html",
+        "type": "time",
+        "extent": [
+          1767250800000,
+          1767337200000
+        ],
+        "raw": [
+          [
+            "2026-01-01",
+            1,
+            "a"
+          ],
+          [
+            "2026-01-01",
+            2,
+            "b"
+          ],
+          [
+            "2026-01-02",
+            3,
+            "a"
+          ],
+          [
+            "2026-01-02",
+            4,
+            "b"
+          ]
+        ],
+        "engine": "ec_1794085298061",
+        "glyphs": 24
+      },
+      {
+        "host": "r",
+        "url": "http://127.0.0.1:59000/browser-8/date-r.html",
+        "type": "time",
+        "extent": [
+          1767250800000,
+          1767337200000
+        ],
+        "raw": [
+          [
+            "2026-01-01",
+            1,
+            "a"
+          ],
+          [
+            "2026-01-01",
+            2,
+            "b"
+          ],
+          [
+            "2026-01-02",
+            3,
+            "a"
+          ],
+          [
+            "2026-01-02",
+            4,
+            "b"
+          ]
+        ],
+        "engine": "ec_1794085299242",
+        "glyphs": 24
+      }
+    ],
+    "exact_restored_source_columns": true,
+    "axis_span_ms": 86400000
+  },
+  "final_bindings": {
+    "python_files": 56,
+    "r_function_body_formal_pairs": 24,
+    "renderer": "Canonical Git LF == Python installed bytes; R installed checkout CRLF normalized to LF. No renderer semantic mismatch."
+  },
+  "preservation_audit": {
+    "changed_paths": 104,
+    "private_path_or_key_marker_hits": [],
+    "preserved_original_program_count": 344,
+    "updated_original_images": [
+      "man/figures/readme-14/heatmap-common-r.png",
+      "man/figures/readme-14/lines-grouped-minimal-r.png"
+    ],
+    "new_image_count": 34
+  },
+  "preserved_first_failures": [
+    "Initial raw date serialization and time-axis behavior fixed through existing transport.",
+    "R whole-data.table identical comparison failed; exact column serializations and zero-tolerance values/metadata pass. Existing archive no-overwrite refusal retained, recovery uses another filename.",
+    "Cross-host strict renderer byte assertion failed on declared CRLF/LF checkout difference; canonical Git and normalized R plus exact Python pass.",
+    "External R body/formal checker had a parenthesis error; corrected checker passes without source changes.",
+    "README test invoked from evidence cwd could not discover tools; correct immutable source cwd passes.",
+    "Earlier intermediate browser/harness/style/footer failures remain in local evidence; no reconstructed passing receipts."
+  ]
 }
