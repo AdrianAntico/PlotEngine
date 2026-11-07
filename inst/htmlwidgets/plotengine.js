@@ -1835,12 +1835,18 @@ var viDefinition={
           var model=chart.getModel().getSeriesByIndex(params.seriesIndex),data=model && model.getData(params.dataType);
           var mark=data && data.getItemGraphicEl(params.dataIndex),text=mark && mark.getTextContent();
           var style=Object.assign({},text && text.style || {},{text:params.text,width:null,height:null,align:'left',verticalAlign:'top'});
-          var natural=new echarts.graphic.Text({style:style}).getBoundingRect(),measure=Math.min(natural.width,w);
+          var natural=new echarts.graphic.Text({style:style}).getBoundingRect(),measure=Math.min(Math.ceil(natural.width)+1,w);
           style.width=measure;style.overflow='break';
           var measured=new echarts.graphic.Text({style:style}).getBoundingRect();
-          return Object.assign({},layout || {},{x:Math.max(margin,Math.min(r.x,chart.getWidth()-margin-measured.width)),
-            y:Math.max(margin,Math.min(r.y,h-margin-measured.height)),
-            width:measure,align:'left',verticalAlign:'top'});
+          // Preserve the native anchor: a top label grows upward when it
+          // wraps, rather than covering its own point and intercepting hover.
+          var align=params.align || 'left',vertical=params.verticalAlign || 'top';
+          var ax=align==='center'?.5:align==='right'?1:0,ay=vertical==='middle'?.5:vertical==='bottom'?1:0;
+          var x=r.x+ax*r.width,y=r.y+ay*r.height;
+          return Object.assign({},layout || {},{
+            x:Math.max(margin+ax*measured.width,Math.min(x,chart.getWidth()-margin-(1-ax)*measured.width)),
+            y:Math.max(margin+ay*measured.height,Math.min(y,h-margin-(1-ay)*measured.height)),
+            width:measure,align:align,verticalAlign:vertical});
         };
         return out;
       }
