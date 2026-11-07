@@ -101,6 +101,10 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
         vm=out.get('visualMap')
         if isinstance(vm,dict) and vm.get('id') in ('vi-theme-value','pe-domain-values'):
             ramp=theme.get('visualMap',{}).get('inRange',{}).get('color')
+            if not ramp and vm.get('id')=='pe-domain-values':
+                from .design import _rgba
+                accent=(theme.get('color') or [face.get('color','#1677ff')])[0]
+                ramp=[_rgba(accent,.18),accent]
             if ramp:out['visualMap']=merge(vm,dict(inRange=dict(color=ramp)))
         local_face={k:v for k,v in face.items() if not media or k!='fontSize'}
         paper=theme.get('backgroundColor','#ffffff');ink=face.get('color','#182235')
@@ -165,7 +169,7 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 kind=node.get('type') or ((option.get('series') or [{}])[i].get('type') if media and i<len(option.get('series') or []) else None);profile=theme.get(kind) or {}
                 paint={k:deepcopy(v) for k,v in profile.items() if k in ('lineStyle','itemStyle','areaStyle','labelLine','select','blur','emphasis')}
                 if kind=='flowGL':paint=merge(paint,dict(itemStyle=dict(color=(theme.get('color') or [ink])[0],opacity=.85)))
-                if kind=='map':paint=merge(paint,dict(label=local_face))
+                if kind=='map':paint=merge(paint,dict(label=merge(local_face,dict(backgroundColor=paper,padding=[2,4],borderRadius=3))))
                 if 'areaStyle' not in node:paint.pop('areaStyle',None)
                 if node.get('id')=='supplied-compositions':
                     # ECharts' implicit scatter label is the projected display y,

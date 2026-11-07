@@ -85,6 +85,9 @@ def test_partial_native_configuration_keeps_coordinate_contract():
     m=pe.MapDefinition('local',GEO);d=pl.DataFrame({'x':[5.],'y':[5.]})
     c=pe.GeoPoints(d,'x','y',map=m,GeoParams=pe.GeoParams(roam=False))
     assert c.option['geo']['map']==m['id'] and c.option['geo']['roam'] is False
+    assert c.option['geo']['top']==75
+    regions=pe.Choropleth(pl.DataFrame({'name':['West'],'v':[1.]}),'name','v',map=m)
+    assert regions.option['series'][0]['label']['backgroundColor']==regions.option['backgroundColor']
     with pytest.raises(ValueError,match='MapDefinition'):pe.GeoPoints(d,'x','y',map=m,GeoParams=pe.GeoParams(map='unknown'))
     cells=pl.DataFrame({'x':['a'],'y':['b'],'v':[1.]})
     c=pe.MatrixHeatmap(cells,'x','y','v',MatrixParams=pe.MatrixParams(XParams=pe.XParams(LabelParams=pe.LabelParams(color='red'))))

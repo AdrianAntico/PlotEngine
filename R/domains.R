@@ -74,7 +74,7 @@ Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',heigh
  d<-.pe_domain_table(data,c(region,value),value);resource<-.pe_map_resource(map)
  known<-vapply(resource$geoJSON$features,function(f)f$properties$name,character(1))
  if(anyNA(d[[region]])||anyDuplicated(d[[region]])||!all(d[[region]]%in%known))stop('Supply one value per known region; no implicit aggregation',call.=FALSE)
- ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',showLegendSymbol=FALSE,label=list(show=TRUE),data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
+ ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,top=75,bottom=60,selectedMode='multiple',showLegendSymbol=FALSE,label=list(show=TRUE),data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
  ss<-.pe_domain_series(ss,SeriesParams)
  vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(id='pe-domain-values',min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10),VisualMapParams)
  .pe_domain_finish(d,list(ss),list(visualMap=vm,title=TitleParams),theme,width,height,list(resource))
@@ -85,7 +85,7 @@ GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme
  if(any(abs(d[[longitude]])>180)||any(abs(d[[latitude]])>90))stop('Coordinates use geographic longitude/latitude',call.=FALSE)
  ss<-list(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),value=unname(as.list(d[i,..cols])))))
  ss<-.pe_domain_series(ss,SeriesParams)
- geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE),GeoParams)
+ geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE,top=75,bottom=60),GeoParams)
  if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
  .pe_domain_finish(d,list(ss),list(geo=geo,visualMap=VisualMapParams,title=TitleParams),theme,width,height,list(resource))
 }
@@ -95,7 +95,7 @@ GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude
  for(i in seq_along(cols))if(any(abs(d[[cols[i]]])>c(180,90,180,90)[i]))stop('Routes require geographic longitude/latitude',call.=FALSE)
  ss<-list(type='lines',id='routes',coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=9,lineStyle=list(width=2,opacity=.85,curveness=.15),data=lapply(seq_len(nrow(d)),function(i)list(id=as.character(i-1L),coords=list(unname(as.list(d[i,cols[1:2],with=FALSE])),unname(as.list(d[i,cols[3:4],with=FALSE]))))))
  ss<-.pe_domain_series(ss,SeriesParams)
- geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE),GeoParams)
+ geo<-.pe_domain_defaults(get('GeoParams',mode='function')(map=resource$id,roam=TRUE,top=75,bottom=60),GeoParams)
  if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
  .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams),theme,width,height,list(resource))
 }

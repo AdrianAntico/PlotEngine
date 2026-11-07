@@ -124,7 +124,7 @@ def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
     d=_table(data,[region,value],[value]);resource=_resource(map)
     names=[f['properties']['name'] for f in resource['geoJSON']['features']]
     if d[region].null_count() or d[region].n_unique()!=len(d) or any(n not in names for n in d[region]):raise ValueError('Supply one value per known region; no implicit aggregation')
-    s=dict(type='map',id='regions',map=resource['id'],roam=True,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
+    s=dict(type='map',id='regions',map=resource['id'],roam=True,top=75,bottom=60,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
            data=[dict(name=n,value=v) for n,v in d.select(region,value).iter_rows()])
     s=_series(s,SeriesParams)
     vm=_defaults(VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10),VisualMapParams)
@@ -141,7 +141,7 @@ def GeoPoints(data: pl.DataFrame, longitude: str, latitude: str, *, map: dict,
     s=dict(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=[dict(id=str(i),value=list(row)) for i,row in enumerate(d.select(longitude,latitude,*([value] if value else [])).iter_rows())])
     s=_series(s,SeriesParams)
     if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
-    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True),GeoParams),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True,top=75,bottom=60),GeoParams),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
@@ -159,7 +159,7 @@ def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
            data=[dict(id=str(i),coords=[list(row[:2]),list(row[2:])]) for i,row in enumerate(d.select(cols).iter_rows())])
     s=_series(s,SeriesParams)
     if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
-    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True),GeoParams),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True,top=75,bottom=60),GeoParams),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
 
 
 def ThemeRiver(data: pl.DataFrame, x: str, value: str, group: str, *,

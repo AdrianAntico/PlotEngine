@@ -71,6 +71,10 @@
   allowed<-if(key=="visualMap")"textStyle" else c("backgroundColor","borderColor","fillerColor","handleStyle","textStyle","dataBackground","selectedDataBackground")
   if(key=="visualMap"&&(!is.null(option$calendar)||identical(option$visualMap$id,"pe-domain-values")))allowed<-c(allowed,"inRange")
   paint<-theme[[key]][intersect(names(theme[[key]]),allowed)]
+  if(key=="visualMap"&&identical(option$visualMap$id,"pe-domain-values")&&!length(paint$inRange$color)) {
+   accent<-if(length(theme$color))theme$color[[1L]] else ink
+   paint$inRange<-list(color=list(.vi_wash(accent,.18),accent))
+  }
   patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x)paint)
   if(!is.null(names(option[[key]])))patch[[key]]<-patch[[key]][[1L]]
  }
@@ -80,7 +84,7 @@
   paint<-profile[intersect(names(profile),c("lineStyle","itemStyle","areaStyle","labelLine","select","blur","emphasis"))]
   if(is.null(paint))paint<-list()
   if(identical(s$type,"flowGL"))paint$itemStyle<-list(color=if(length(theme$color))theme$color[[1L]] else ink,opacity=.85)
-  if(identical(s$type,"map"))paint$label<-face
+  if(identical(s$type,"map"))paint$label<-.vi_object_merge(face,list(backgroundColor=paper,padding=list(2,4),borderRadius=3))
   if(is.null(s$areaStyle))paint$areaStyle<-NULL
   if(identical(s$type,"pie")&&!is.null(profile$label))paint$label<-profile$label
   if(identical(s$type,"treemap"))paint$breadcrumb<-list(
