@@ -45,3 +45,16 @@ def test_no_implicit_missing_or_aggregation():
         pe.PolarBars(pl.DataFrame({'a':[0.],'r':[1.]}),'a','r',SeriesParams=pe.SeriesParams(type='line'))
     m=pe.MapDefinition('local',GEO)
     with pytest.raises(ValueError,match='longitude'):pe.GeoPoints(pl.DataFrame({'x':[181.],'y':[1.]}),'x','y',map=m)
+
+
+def test_matrix_and_recognizable_variants(tmp_path):
+    d=pl.DataFrame({'x':['A','B','A','B'],'y':['p','p','q','q'],'v':[1.,2.,3.,4.],'g':['one','one','two','two']})
+    matrix=pe.MatrixHeatmap(d,'x','y','v')
+    assert matrix.option['series'][0]['coordinateSystem']=='matrix'
+    assert matrix.data().equals(d)
+    for name,key,value in [('GroupedBars','barGap','10%'),('StackedBars','stack','supplied'),('StackedAreas','stack','supplied'),('StepLines','step','end'),('SmoothLines','smooth',True)]:
+        c=getattr(pe,name)(d,'x','v',group='g')
+        assert len(c.option['series'])==2
+        assert all(s[key]==value for s in c.option['series'])
+        assert c.data().equals(d)
+        file=tmp_path/(name+'.pe');pe.Save(c,file);assert pe.Open(file).data().equals(d)

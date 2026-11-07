@@ -11,3 +11,7 @@ __all__ = _styles + _api + ['Save','Open','Export','PlotOption','Live','State','
 from .domains import *
 from .domains import __all__ as _domains
 __all__ += _domains
+
+from .variants import *
+from .variants import __all__ as _variants
+__all__ += _variants

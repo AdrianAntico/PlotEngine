@@ -60,7 +60,7 @@ Choropleth <- function(data,region,value,map,theme='nocturne',width='100%',heigh
  d<-.pe_domain_table(data,c(region,value),value);resource<-.pe_map_resource(map)
  known<-vapply(resource$geoJSON$features,function(f)f$properties$name,character(1))
  if(anyNA(d[[region]])||anyDuplicated(d[[region]])||!all(d[[region]]%in%known))stop('Supply one value per known region; no implicit aggregation',call.=FALSE)
- ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
+ ss<-list(type='map',id='regions',map=resource$id,roam=TRUE,selectedMode='multiple',showLegendSymbol=FALSE,label=list(show=TRUE),data=lapply(seq_len(nrow(d)),function(i)list(name=d[[region]][i],value=d[[value]][i])))
  ss<-.pe_domain_series(ss,SeriesParams)
  vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(min=min(d[[value]]),max=max(d[[value]]),orient='horizontal',left='center',bottom=10) else VisualMapParams
  .pe_domain_finish(d,list(ss),list(geo=GeoParams,visualMap=vm,title=TitleParams),theme,width,height,list(resource))
@@ -108,7 +108,7 @@ PictorialBar <- function(data,x,y,symbol='roundRect',symbolRepeat=TRUE,symbolSiz
 
 EffectScatter <- function(data,x,y,symbolSize=12,theme='nocturne',width='100%',height=460,SeriesParams=NULL,XAxisParams=NULL,YAxisParams=NULL,TitleParams=NULL) {
  d<-.pe_domain_table(data,c(x,y),c(x,y))
- ss<-list(type='effectScatter',id='effects',symbolSize=symbolSize,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y),with=FALSE]))))
+ ss<-list(type='effectScatter',id='effects',showEffectOn='emphasis',symbolSize=symbolSize,data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y),with=FALSE]))))
  ss<-.pe_domain_series(ss,SeriesParams)
  xa<-if(is.null(XAxisParams))get('XAxisParams',mode='function')(type='value') else XAxisParams
  ya<-if(is.null(YAxisParams))get('YAxisParams',mode='function')(type='value') else YAxisParams
@@ -135,4 +135,16 @@ PolarBars <- function(data,angle,radius,theme='nocturne',width='100%',height=460
 
 PolarScatter <- function(data,angle,radius,theme='nocturne',width='100%',height=460,SeriesParams=NULL,PolarParams=NULL,AngleAxisParams=NULL,RadiusAxisParams=NULL,TitleParams=NULL) {
  .pe_polar_domain('scatter',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
+}
+
+
+MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=460,SeriesParams=NULL,MatrixParams=NULL,VisualMapParams=NULL,TitleParams=NULL) {
+ d<-.pe_domain_table(data,c(x,y,value),value)
+ if(anyNA(d[[x]])||anyNA(d[[y]])||anyDuplicated(d[,c(x,y),with=FALSE]))stop('Supply unique nonmissing matrix cells',call.=FALSE)
+ xs<-unique(d[[x]]);ys<-unique(d[[y]])
+ if(!is.character(xs)||!is.character(ys))stop('Matrix categories must be strings',call.=FALSE)
+ ss<-.pe_domain_series(list(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=lapply(seq_len(nrow(d)),function(i)unname(as.list(d[i,c(x,y,value),with=FALSE])))),SeriesParams)
+ matrix<-if(is.null(MatrixParams))get('MatrixParams',mode='function')(XParams=XParams(data=as.list(xs)),YParams=YParams(data=as.list(ys)),top=75,bottom=70,left=65,right=30) else MatrixParams
+ vm<-if(is.null(VisualMapParams))get('VisualMapParams',mode='function')(min=min(d[[value]]),max=max(d[[value]]),dimension=2,orient='horizontal',left='center',bottom=10) else VisualMapParams
+ .pe_domain_finish(d,list(ss),list(matrix=matrix,visualMap=vm,title=TitleParams),theme,width,height)
 }

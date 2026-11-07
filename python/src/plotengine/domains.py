@@ -7,7 +7,7 @@ import polars as pl
 from ._configuration import Configuration
 
 __all__ = ['MapDefinition','Choropleth','GeoPoints','GeoRoutes','ThemeRiver',
-           'PictorialBar','EffectScatter','PolarLines','PolarBars','PolarScatter']
+           'MatrixHeatmap','PictorialBar','EffectScatter','PolarLines','PolarBars','PolarScatter']
 
 
 def MapDefinition(name: str, geojson: dict) -> dict:
@@ -112,7 +112,7 @@ def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
     d=_table(data,[region,value],[value]);resource=_resource(map)
     names=[f['properties']['name'] for f in resource['geoJSON']['features']]
     if d[region].null_count() or d[region].n_unique()!=len(d) or any(n not in names for n in d[region]):raise ValueError('Supply one value per known region; no implicit aggregation')
-    s=dict(type='map',id='regions',map=resource['id'],roam=True,selectedMode='multiple',
+    s=dict(type='map',id='regions',map=resource['id'],roam=True,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
            data=[dict(name=n,value=v) for n,v in d.select(region,value).iter_rows()])
     s=_series(s,SeriesParams)
     vm=VisualMapParams or VM(min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10)
@@ -186,7 +186,7 @@ def EffectScatter(data: pl.DataFrame,x: str,y: str,*,symbolSize=12,
                   XAxisParams=None,YAxisParams=None,TitleParams=None):
     """Native ripple emphasis at exact supplied Cartesian point coordinates."""
     from .styles import XAxisParams as XA,YAxisParams as YA
-    d=_table(data,[x,y],[x,y]);s=dict(type='effectScatter',id='effects',symbolSize=symbolSize,data=[list(r) for r in d.select(x,y).iter_rows()])
+    d=_table(data,[x,y],[x,y]);s=dict(type='effectScatter',id='effects',showEffectOn='emphasis',symbolSize=symbolSize,data=[list(r) for r in d.select(x,y).iter_rows()])
     s=_series(s,SeriesParams)
     return _finish(d,[s],_components(XAxisParams=XAxisParams or XA(type='value'),YAxisParams=YAxisParams or YA(type='value'),TitleParams=TitleParams),theme=theme,width=width,height=height)
 
@@ -219,3 +219,22 @@ def PolarScatter(data: pl.DataFrame,angle: str,radius: str,*,theme='nocturne',wi
     """
     return _polar('scatter',data,angle,radius,theme,width,height,SeriesParams,PolarParams,AngleAxisParams,RadiusAxisParams,TitleParams)
 
+
+
+def MatrixHeatmap(data: pl.DataFrame,x: str,y: str,value: str,*,
+                  theme='nocturne',width='100%',height=460,SeriesParams=None,
+                  MatrixParams=None,VisualMapParams=None,TitleParams=None):
+    """ECharts 6 matrix cells from supplied labeled row/column values.
+
+    No correlation, covariance, aggregation or missing-cell imputation. First
+    supplied category order is preserved. Duplicate cells refuse.
+    """
+    from .styles import MatrixParams as MP,XParams, YParams, VisualMapParams as VM
+    d=_table(data,[x,y,value],[value])
+    if d[x].null_count() or d[y].null_count() or d.unique([x,y]).height!=d.height:raise ValueError('Supply unique nonmissing matrix cells')
+    xs=d[x].unique(maintain_order=True).to_list();ys=d[y].unique(maintain_order=True).to_list()
+    if any(not isinstance(v,str) for v in xs+ys):raise ValueError('Matrix categories must be strings')
+    series=_series(dict(type='heatmap',id='matrix-cells',coordinateSystem='matrix',data=[list(r) for r in d.select(x,y,value).iter_rows()]),SeriesParams)
+    matrix=MatrixParams or MP(XParams=XParams(data=xs),YParams=YParams(data=ys),top=75,bottom=70,left=65,right=30)
+    vm=VisualMapParams or VM(min=d[value].min(),max=d[value].max(),dimension=2,orient='horizontal',left='center',bottom=10)
+    return _finish(d,[series],_components(MatrixParams=matrix,VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height)
