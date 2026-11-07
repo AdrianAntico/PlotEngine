@@ -287,9 +287,7 @@ var viDefinition={
       // Resolve the authored rectangle first. Native containLabel and header
       // fitting determine the available physical plot area, not the canvas.
       var grid=Object.assign({width:'auto',height:'auto',outerBoundsMode:'auto'},sourceOption.grid);
-      var live=chart.getModel().getComponent('grid',0);
-      if(live && live.option.top!=null && el._viEqualUnitApplied!==true)grid.top=live.option.top;
-      function applyGrid(value) {
+      function applyGrid(value,restore) {
         if(typeof beforeLayout==='function')beforeLayout();
         if(initialPaint && initialPaint.chart===chart){
           var receipt=initialPaint,owner=chart;receipt.finished=false;
@@ -297,20 +295,28 @@ var viDefinition={
           owner.on('finished',aspectFinished);
         }
         var update={grid:value};
-        if(sourceOption.media)update.media=sourceOption.media.map(function(branch){
+        if(sourceOption.media)update.media=restore?sourceOption.media:sourceOption.media.map(function(branch){
           var next=Object.assign({},branch),option=Object.assign({},branch.option || {});
-          option.grid=Object.assign({},option.grid || {},value);next.option=option;return next;
+          option.grid=Object.assign({},option.grid || {},value);
+          var header=el._viHeaderPatch;
+          if(header && header.title){var title=Object.assign({},option.title || {},header.title);['textStyle','subtextStyle'].forEach(function(k){if(header.title[k])title[k]=Object.assign({},(option.title || {})[k] || {},header.title[k]);});option.title=title;}
+          next.option=option;return next;
         });
         chart.setOption(update);
       }
-      applyGrid(grid);
+      // First restore the original queries so ECharts resolves the active
+      // rectangle (including generated scientific squares) at this width.
+      applyGrid(grid,true);
       el._viEqualUnitApplied=false;
+      el._viHeaderPatch=null;captionKey='';fitCaption(beforeLayout);
       if(sourceOption.viEqualUnit!==true)return;
       var model=chart.getModel().getComponent('grid',0),coord=model && model.coordinateSystem;
       var xa=chart.getModel().getComponent('xAxis',0),ya=chart.getModel().getComponent('yAxis',0);
       if(!coord || !xa || !ya || xa.axis.type!=='value' || ya.axis.type!=='value')return;
       var xs=xa.axis.scale.getExtent(),ys=ya.axis.scale.getExtent(),dx=Math.abs(xs[1]-xs[0]),dy=Math.abs(ys[1]-ys[0]);
-      var rect=coord.getRect();
+      var nativeRect=coord.getRect(),left=Math.max(16,nativeRect.x),top=Math.max(16,nativeRect.y);
+      var rect={x:left,y:top,width:Math.min(chart.getWidth()-24,nativeRect.x+nativeRect.width)-left,
+        height:Math.min(chart.getHeight()-32,nativeRect.y+nativeRect.height)-top};
       if(!(dx>0 && dy>0 && rect.width>0 && rect.height>0))return;
       var w=Math.min(rect.width,rect.height*dx/dy),h=w*dy/dx;
       applyGrid({left:rect.x+(rect.width-w)/2,top:rect.y+(rect.height-h)/2,
@@ -979,9 +985,11 @@ var viDefinition={
     function fitSpatialHeader(beforeLayout) {
       if (!chartLive() || !sourceOption || !sourceOption.grid3D) return;
       var title=singleComponent(sourceOption.title);
-      if (!title || (title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
-      if (title.left!=null && ![0,12,18,20,24,'left'].includes(title.left)) return;
-      if (title.top!=null && (typeof title.top!=='number' || title.top>32)) return;
+      if (!title || (title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich) ||
+          (title.left!=null && ![0,12,18,20,24,'left'].includes(title.left)) ||
+          (title.top!=null && (typeof title.top!=='number' || title.top>32))) {
+        el._viSpatialTitlePatch=null;el._viSpatialHeaderBottom=0;return;
+      }
       ensureSpatialReset();
       var button=el.querySelector(':scope > .vi-spatial-reset'), width=chart.getWidth();
       if (!button || width<120) return;
@@ -1041,7 +1049,8 @@ var viDefinition={
           Object.keys(t).every(function(k){return k==='itemSize' ? t[k]===14 : (k==='itemGap' && t[k]===7) || ['iconStyle','emphasis'].includes(k);}) &&
           Object.keys(l).every(function(k){return k==='top' ? l[k]==='auto' : (k==='bottom' && [12,50,56].includes(l[k])) || ['textStyle','pageTextStyle','icon','itemWidth','itemHeight','itemGap'].includes(k);}) &&
           (g.top===156 || t.itemSize===14 || t.itemGap===7);
-        var generated=chrome || w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        var scientific=(sourceOption.series || []).some(function(s){return s.id==='supplied-vectors';}) && Array.isArray(o.graphic) && (([420,700,980].includes(q.maxWidth) && [280,360,420].includes(g.width) && g.width===g.height && o.graphic.length>0 && o.graphic.every(function(v){return v.viGeometryPlate===true;})) || (q.maxWidth===980 && g.left===48 && g.right===36 && g.top===78 && g.bottom===58 && o.graphic.length===0));
+        var generated=scientific || chrome || w===620 || w===268 || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
@@ -1051,6 +1060,7 @@ var viDefinition={
         return out;
       }
       function applyHeader(patch) {
+        el._viHeaderPatch=patch;
         var update=Object.assign({},patch);
         if (media.length) update.media=media.map(function(branch){
           var out=Object.assign({},branch), options=Object.assign({},branch.option || {});

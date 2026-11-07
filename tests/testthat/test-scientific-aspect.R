@@ -11,5 +11,9 @@ test_that("vector aspect is explicit, retained and persistent", {
  expect_error(Update(g,aspect="stretch"),"equal or auto")
  expect_error(Update(Points(data=d,x="x",y="y"),aspect="equal"),"Vectors only")
  expect_error(Update(g,AxisParams=AxisParams(axis="x",type="log")),"linear value axes")
- expect_identical(PlotOption(Update(g,aspect="auto",AxisParams=AxisParams(axis="x",type="log")))$xAxis$type,"log")
+ axis<-PlotOption(Update(g,aspect="auto",AxisParams=AxisParams(axis="x",type="log")))$xAxis
+ if(is.null(names(axis)))axis<-axis[[1L]]
+ expect_identical(axis$type,"log")
+ configured<-Update(g,aspect="auto",GridParams=GridParams(left=64,width="60%",height="30%"))
+ expect_true(all(vapply(PlotOption(configured)$media,function(m)identical(m$option$grid$width,"60%"),logical(1))))
 })

@@ -1021,12 +1021,13 @@
   }
  }
  if(!is.null(vector_series)) {
+  equal_aspect<-!identical(option$viEqualUnit,FALSE)
   bounds<-.vi_vector_bounds(vector_series)
   ax<-.vi_axis_object(option$xAxis); ay<-.vi_axis_object(option$yAxis)
   held_x<-.vi_axis_object(explicit$xAxis); held_y<-.vi_axis_object(explicit$yAxis)
   caller_x<-is.list(held_x)&&(!is.null(held_x$min)||!is.null(held_x$max))
   caller_y<-is.list(held_y)&&(!is.null(held_y$min)||!is.null(held_y$max))
-  if(!is.null(bounds)&&!caller_x&&!caller_y&&.vi_limit_matches(option$xAxis, bounds$xmin, bounds$xmax)&&.vi_limit_matches(option$yAxis, bounds$ymin, bounds$ymax)) {
+  if(equal_aspect&&!is.null(bounds)&&!caller_x&&!caller_y&&.vi_limit_matches(option$xAxis, bounds$xmin, bounds$xmax)&&.vi_limit_matches(option$yAxis, bounds$ymin, bounds$ymax)) {
    domain<-.vi_equal_domain(bounds$xmin, bounds$xmax, bounds$ymin, bounds$ymax)
    out$xAxis$min<-domain$xmin; out$xAxis$max<-domain$xmax
    out$yAxis$min<-domain$ymin; out$yAxis$max<-domain$ymax
@@ -1037,7 +1038,7 @@
   }
   # Equal data spans stay square on the page. Unequal caller limits stay rectangular.
   room<-.vi_generated_plate(option$graphic)
-  if(.vi_same_number(span_x, span_y)&&is.numeric(span_x)&&length(span_x)==1L&&is.finite(span_x)&&span_x>0) {
+  if(equal_aspect&&.vi_same_number(span_x, span_y)&&is.numeric(span_x)&&length(span_x)==1L&&is.finite(span_x)&&span_x>0) {
    box<-function(width, top) list(left="center", right="auto", top=top, bottom=52, width=width, height=width, containLabel=FALSE, outerBoundsMode="none")
    plate<-vector_n<=12 && room
    side<-.vi_stage_side(height, 460)

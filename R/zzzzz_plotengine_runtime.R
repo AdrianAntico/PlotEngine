@@ -81,7 +81,7 @@
 .pe_forest_native_media <- function(option,native) {
  if(!is.list(native)||'media'%in%names(native)||!'grid'%in%names(native))return(option)
  series<-.vi_config_components(option$series)
- if(!any(vapply(series,function(s)identical(s$id,'supplied-effect-estimates'),logical(1))))return(option)
+ if(!any(vapply(series,function(s)s$id%in%c('supplied-effect-estimates','supplied-vectors'),logical(1))))return(option)
  grid<-.vi_basis_materialize(native$grid)
  if(!is.list(grid)||is.null(names(grid)))return(option)
  option$media<-lapply(option$media,function(m) {

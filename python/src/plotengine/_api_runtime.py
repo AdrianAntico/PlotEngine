@@ -252,7 +252,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
             axis=result._option.get(dim);axis=axis[0] if isinstance(axis,list) and axis else axis
             if not isinstance(axis,dict) or axis.get('type')!='value':raise ValueError('Vectors equal aspect requires linear value axes; use aspect="auto" for independent scales')
 
-    if chart._recipe and chart._recipe.get('family')=='Forest' and 'grid' in patch and 'media' not in patch:
+    if chart._recipe and chart._recipe.get('family') in ('Forest','Vectors') and 'grid' in patch and 'media' not in patch:
         from .design import _interval_native_media
         authored=_replacement_overlay(chart._recipe.get('native',{}),patch,replace_merge)
         result._option=_interval_native_media(result._option,authored)
