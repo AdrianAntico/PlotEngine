@@ -1041,14 +1041,34 @@ var viDefinition={
       return out;
     }
     function fitCartesianAxes(beforeLayout) {
-      if(!chartLive()||!sourceOption||sourceOption.viEqualUnit)return;
+      if(!chartLive()||!sourceOption||sourceOption.viEqualUnit||sourceOption.grid3D)return;
+      if(sourceOption.graphic&&(Array.isArray(sourceOption.graphic)?sourceOption.graphic.length:true))return;
       var grid=singleComponent(sourceOption.grid);
       if(!grid||grid.viLayoutOwned||!sourceOption.xAxis||!sourceOption.yAxis)return;
       var axes=chart.getModel().queryComponents({mainType:'yAxis'});
       if(axes.some(function(a){return a.get('viLayoutOwned')===true;}))return;
       var gm=chart.getModel().getComponent('grid'),gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
       if(!gr||chart.getWidth()<160||gr.height<60)return;
-      var sides={left:[],right:[]};
+      var sides={left:[],right:[]},edge={left:16,right:16};
+      chart.getModel().queryComponents({mainType:'dataZoom'}).forEach(function(z){
+        if(z.get('type')!=='slider'||z.get('show')===false)return;
+        if(z.get('orient')==='vertical'||(z.get('yAxisIndex')!=null&&z.get('xAxisIndex')==null)) {
+          var r=Number(z.get('right')),w=Number(z.get('width'));
+          if(Number.isFinite(r)&&Number.isFinite(w))edge.right=Math.max(edge.right,r+w+12);
+        }
+      });
+      chart.getModel().queryComponents({mainType:'visualMap'}).forEach(function(v){
+        if(v.get('show')===false||v.get('orient')==='horizontal')return;
+        var view=chart.getViewOfComponentModel(v);if(!view)return;
+        var r=view.group.getBoundingRect().clone();r.applyTransform(view.group.getComputedTransform());
+        if(r.x>chart.getWidth()/2)edge.right=Math.max(edge.right,Math.ceil(chart.getWidth()-r.x+12));
+        else if(r.x+r.width<chart.getWidth()/2)edge.left=Math.max(edge.left,Math.ceil(r.x+r.width+12));
+      });
+      chart.getModel().getSeries().forEach(function(v){
+        if(v.subType!=='line'||v.get('endLabel.show')!==true)return;
+        var view=chart.getViewOfSeriesModel(v),n=view&&view._endLabel;
+        if(n&&!n.ignore&&!n.invisible)edge.right=Math.max(edge.right,Math.ceil(n.getBoundingRect().width+(Number(v.get('endLabel.distance'))||0)+12));
+      });
       axes.forEach(function(axis){
         if(axis.get('show')===false)return;
         var labels=axis.get('axisLabel')||{},view=chart.getViewOfComponentModel(axis),tick=0,thick=0;
@@ -1064,7 +1084,7 @@ var viDefinition={
         var side=axis.get('position')==='right'?'right':'left';
         sides[side].push({axis:axis,tick:space,thick:thick});
       });
-      var patch={grid:{},yAxis:[]},changed=false;
+      var patch={grid:{containLabel:false,outerBoundsMode:'same',outerBoundsContain:'axisLabel'},yAxis:[]},changed=gm.get('outerBoundsContain')!=='axisLabel'||gm.get('containLabel')!==false;
       ['left','right'].forEach(function(side){
         var parts=sides[side],offset=0,total=0,maxTick=0;
         parts.forEach(function(v,i){
@@ -1076,8 +1096,8 @@ var viDefinition={
           patch.yAxis[v.axis.componentIndex]=next;
           total=offset+v.tick+v.thick+gap;maxTick=Math.max(maxTick,v.tick);offset=total+12;
         });
-        var margin=Math.ceil(16+total-maxTick);
-        if(parts.length&&Math.abs(Number(gm.get(side))-margin)>.5){patch.grid[side]=margin;changed=true;}
+        var margin=Math.ceil(edge[side]+total-maxTick);
+        if(Math.abs(Number(gm.get(side))-margin)>.5){patch.grid[side]=margin;changed=true;}
       });
       if(!changed)return;
       // Refuse to consume scientific plot geometry just to fill a tiny host.
@@ -1186,7 +1206,8 @@ var viDefinition={
           (g.top===156 || t.itemSize===14 || t.itemGap===7);
         var scientific=(sourceOption.series || []).some(function(s){return s.id==='supplied-vectors';}) && Array.isArray(o.graphic) && (([420,700,980].includes(q.maxWidth) && [280,360,420].includes(g.width) && g.width===g.height && o.graphic.length>0 && o.graphic.every(function(v){return v.viGeometryPlate===true;})) || (q.maxWidth===980 && g.left===48 && g.right===36 && g.top===78 && g.bottom===58 && o.graphic.length===0));
         var histogram=families.some(function(s){return s.id==='vi:histogram';}) && q.maxWidth===420 && w===240 && g.top===108 && g.bottom===64 && Object.keys(o).every(function(k){return ['title','series','grid'].includes(k);}) && Array.isArray(o.series) && o.series.length===1 && Object.keys(o.series[0]).length===0;
-        var generated=histogram || scientific || chrome || w===620 || w===268 || (inset&&w===240&&q.maxWidth===420) || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
+        var fontOnly=Object.keys(o).length===1&&o.title&&o.title.textStyle&&o.title.textStyle.fontSize!=null&&[700,420].includes(q.maxWidth);
+        var generated=fontOnly || histogram || scientific || chrome || w===620 || w===268 || (inset&&w===240&&q.maxWidth===420) || (Array.isArray(o.dataZoom) && o.dataZoom.some(function(z){return z && String(z.id || '').indexOf('vi-adaptive-')===0;}));
         return !generated && (o.title || (o.grid && o.grid.top!=null) || (o.legend && o.legend.top!=null) || o.toolbox);
       });
       if (custom) return;
@@ -1310,6 +1331,14 @@ var viDefinition={
         if(finalTool&&gr&&finalTool.y+finalTool.height+12>gr.y) {
           patch.grid=Object.assign({},patch.grid||{},{top:Math.ceil(finalTool.y+finalTool.height+12)});
           applyHeader(patch);
+        }
+      }
+
+      if(legend && [44,62].includes(legend.top)) {
+        var lm=chart.getModel().getComponent('legend'),lv=lm&&chart.getViewOfComponentModel(lm),lg=lv&&rect(lv.group),pg=chart.getModel().getComponent('grid');
+        var pr=pg&&pg.coordinateSystem&&pg.coordinateSystem.getRect();
+        if(lm&&lm.get('show')!==false&&lg&&pr&&lg.y<height/2&&lg.y+lg.height+10>pr.y) {
+          patch.grid=Object.assign({},patch.grid||{},{top:Math.ceil(lg.y+lg.height+10)});applyHeader(patch);
         }
       }
 

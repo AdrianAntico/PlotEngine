@@ -330,11 +330,6 @@
     bottom = 16L
   )
 }
-.vi_label_headroom <- function(n) {
-  n <- suppressWarnings(as.numeric(n))
-  if (length(n) != 1L || !is.finite(n) || n < 0) n <- 0
-  max(0.18, min(0.42, 0.08 + n * 0.012))
-}
 .vi_axis_reading <- function(axis, policy) {
   if (!.vi_reading_needs_axis(policy)) return(axis)
   label <- if (is.list(axis$axisLabel)) axis$axisLabel else list()

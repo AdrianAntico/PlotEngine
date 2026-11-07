@@ -92,6 +92,7 @@
 }
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  geometry<-c("top","bottom","left","right","width","height","center","radius")
+ if(is.list(patch$grid)&&any(c("containLabel","outerBoundsMode","outerBounds","outerBoundsContain","outerBoundsClampWidth","outerBoundsClampHeight")%in%names(patch$grid)))patch$grid$viLayoutOwned<-TRUE
  for(key in intersect(c("xAxis","yAxis"),names(patch))) {
   parts<-.vi_config_components(patch[[key]])
   for(i in seq_along(parts))if(any(c("nameGap","nameRotate","nameLocation","position","offset")%in%names(parts[[i]]))||is.list(parts[[i]]$nameTextStyle)&&any(c("align","verticalAlign","width","height","padding")%in%names(parts[[i]]$nameTextStyle)))parts[[i]]$viLayoutOwned<-TRUE

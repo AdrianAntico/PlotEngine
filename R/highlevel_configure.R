@@ -145,12 +145,13 @@
     # family default stays below explicit native values, NULL and clear intent.
     if(key=="xAxis"&&patch$type%in%c("value","time")&&any(vapply(series,function(s)identical(s$type,"bar"),logical(1))))
       patch$boundaryGap<-list(.2,.2)
-    # Headroom grows with the labeled rows. An explicit min, max, or native gap still wins.
+    # A small drawing allowance belongs only to visible bar labels. Row count
+    # must not inflate the scientific axis domain; native min/max/gap still win.
     if(key=="yAxis"&&i==1L&&patch$type%in%c("value","time")&&
        any(vapply(series,function(s)identical(s$type,"bar"),logical(1)))&&
-       (is.null(config$labels$show)||isTRUE(config$labels$show))&&
+       (isTRUE(config$labels$show)||(is.null(config$labels$show)&&label_rows<=24L))&&
        is.null(settings$min)&&is.null(settings$max))
-      patch$boundaryGap<-list(0,.vi_label_headroom(label_rows))
+      patch$boundaryGap<-list(0,.08)
     if(key=="yAxis"&&is.null(settings$name_gap)&&is.character(config$theme))patch$nameGap<-64
     if(is.null(prior$axisLabel$formatter)&&is.null(patch$axisLabel$formatter)&&!native_axis_formatter(key)) {
       if(key=="yAxis"&&patch$type%in%c("value","time")) {
