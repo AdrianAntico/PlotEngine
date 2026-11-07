@@ -338,6 +338,7 @@ var viDefinition={
         chart.resize({width: w, height: h});
       }
       fitCaption();
+      fitCategoryViewport();
       fitVectorAspect();
       layoutSpatialInstrument();
       ensureSpatialReset();
@@ -1025,12 +1026,44 @@ var viDefinition={
       plateKey='';
     }
 
+    function fitCategoryViewport(beforeLayout) {
+      if(!chartLive()||!sourceOption)return;
+      var generated=(sourceOption.dataZoom||[]).filter(function(z){return z&&String(z.id||'').indexOf('vi-category-')===0;});
+      if(!generated.length)return; // explicit native zoom collections remain caller-owned
+      var model=chart.getModel(),gm=model.getComponent('grid'),area=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
+      if(!area||area.width<30||area.height<30)return;
+      var key=chart.getWidth()+':'+chart.getHeight()+':'+area.x+':'+area.y+':'+area.width+':'+area.height;
+      if(el._viCategoryFitKey===key)return;
+      var updates=[];
+      ['x','y'].forEach(function(axis){
+        var am=model.getComponent(axis+'Axis');if(!am||am.get('type')!=='category')return;
+        var n=(am.get('data')||[]).length,font=Number(am.get('axisLabel.fontSize'))||12;
+        var capacity=Math.max(2,Math.floor((axis==='x'?area.width:area.height)/Math.max(axis==='x'?36:22,font*(axis==='x'?2.8:1.7))));
+        var active=n>capacity;
+        generated.filter(function(z){return z[axis+'AxisIndex']!=null;}).forEach(function(z){
+          var cm=model.queryComponents({mainType:'dataZoom',id:z.id})[0],start=cm?Number(cm.get('startValue')):0;
+          start=isFinite(start)?Math.max(0,Math.min(start,n-capacity)):0;
+          var patch={id:z.id,disabled:!active,startValue:active?start:0,endValue:active?Math.min(n-1,start+capacity-1):Math.max(0,n-1)};
+          if(z.type==='slider') {
+            patch.show=active;
+            if(axis==='x'){patch.left=area.x;patch.width=area.width;patch.bottom=34;patch.height=18;}
+            else{patch.top=area.y;patch.height=area.height;patch.right=8;patch.width=18;}
+          }
+          updates.push(patch);
+        });
+      });
+      el._viCategoryFitKey=key;
+      if(typeof beforeLayout==='function')beforeLayout();
+      if(initialPaint&&initialPaint.chart===chart){var receipt=initialPaint,owner=chart;receipt.finished=false;function done(){receipt.finished=true;owner.off('finished',done);}owner.on('finished',done);}
+      chart.setOption({dataZoom:updates});
+    }
+
     function fitCaption(beforeLayout) {
       if(sourceOption && sourceOption.grid3D){fitSpatialHeader(beforeLayout);return;}
       if (!chartLive() || !sourceOption) return;
       var width = chart.getWidth(), height = chart.getHeight();
       var title = singleComponent(sourceOption.title), grid = singleComponent(sourceOption.grid);
-      if (width < 80 || height < 80 || !title || !grid || !sourceOption.xAxis || !sourceOption.yAxis) return;
+      if (width < 80 || height < 80 || !title || !grid || grid.viLayoutOwned || !sourceOption.xAxis || !sourceOption.yAxis) return;
       // Multiple/custom title layouts and rich text remain caller-owned.
       if ((title.textStyle && title.textStyle.rich) || (title.subtextStyle && title.subtextStyle.rich)) return;
       if (title.left != null && ![0,12,18,20,24,'left'].includes(title.left)) return;
@@ -1135,6 +1168,19 @@ var viDefinition={
       if (legend && (legend.top===44 || legend.top===62)) next.legend={top:Math.max(legend.top,Math.ceil(bottom+8))};
       captionApplied=true;
       if (Object.keys(next).length) {if(next.grid)patch.grid=next.grid;if(next.legend)patch.legend=next.legend;if(next.toolbox)patch.toolbox=next.toolbox;applyHeader(patch);}
+      // A native toolbox's padding and themed icon extents resolve only after
+      // its authored row is placed. Reserve that actual control region as well.
+      // The existing default-grid admission above excludes caller layout.
+      if(tool && top>=64 && top<=200) {
+        var tm=chart.getModel().getComponent('toolbox'),tv=tm&&chart.getViewOfComponentModel(tm);
+        var finalTool=tv&&rect(tv.group), gm=chart.getModel().getComponent('grid');
+        var gr=gm&&gm.coordinateSystem&&gm.coordinateSystem.getRect();
+        if(finalTool&&gr&&finalTool.y+finalTool.height+12>gr.y) {
+          patch.grid=Object.assign({},patch.grid||{},{top:Math.ceil(finalTool.y+finalTool.height+12)});
+          applyHeader(patch);
+        }
+      }
+
     }
 
     function fitHeaderPatch(patch,beforeLayout) {
@@ -1159,7 +1205,7 @@ var viDefinition={
         next[key]=Object.assign({},old,value);
         ['textStyle','subtextStyle','viewControl'].forEach(function(style){if(value[style])next[key][style]=Object.assign({},old[style] || {},value[style]);});
       });
-      if (changed) {sourceOption=next;captionKey='';fitCaption(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
+      if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCategoryViewport(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
     function observe() {
