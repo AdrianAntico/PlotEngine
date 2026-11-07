@@ -100,8 +100,8 @@ def _axis(values,field):
 def _surface_view(dt: Any=None,x=None,y=None,z=None,*,data=None,part='surface',x_values=None,y_values=None,at_x=None,at_y=None,domain=None,metadata=None,**settings):
     dt=_pick(dt,data,'data');d,s=_coordinates(dt,[x,y]);columns(d,[z])
     if len({x,y,z})!=3 or not d[z].dtype.is_numeric():raise VIError('VI_SURFACE_MAPPING: three distinct numeric coordinate/value columns required')
+    if any(v is not None and not math.isfinite(v) for v in d[z].to_list()):raise VIError('VI_SURFACE_VALUE: nonfinite cell values are not representable; supply None for a missing cell')
     vals=transport(d,[z])[0][z]
-    if any(v is not None and math.isinf(v) for v in vals):raise VIError('VI_SURFACE_VALUE: infinite cell values are not representable')
     vals=[None if v is None or math.isnan(v) else v for v in vals]
     xs=_axis(x_values if x_values is not None else list(dict.fromkeys(s[x])),'x_values');ys=_axis(y_values if y_values is not None else list(dict.fromkeys(s[y])),'y_values')
     at_x=xs[0] if at_x is None else at_x;at_y=ys[0] if at_y is None else at_y

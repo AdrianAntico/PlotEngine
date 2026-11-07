@@ -16,7 +16,7 @@ def test_generated_header_media_and_author_layout_boundaries():
       ({"query":{"maxWidth":480,"minHeight":400},"option":{"grid":{"top":156}}},True),
       ({"query":{"maxWidth":480},"option":{"grid":{"top":156,"left":80}}},True),
     ]
-    script="const cases="+json.dumps(cases)+";const sourceOption={series:[]};for(const [branch,expected] of cases){const media=[branch];"+code+"if(custom!==expected)throw Error(JSON.stringify(branch));}"
+    script="const cases="+json.dumps(cases)+";const inset=false;const sourceOption={series:[]};for(const [branch,expected] of cases){const media=[branch];"+code+"if(custom!==expected)throw Error(JSON.stringify(branch));}"
     subprocess.run(["node","-e",script],check=True,capture_output=True,text=True)
 
 
@@ -27,5 +27,5 @@ def test_vector_generated_media_requires_its_exact_marked_geometry():
     def square(marker=True,width=280,query=420):
         return {"query":{"maxWidth":query},"option":{"grid":{"left":"center","width":width,"height":width,"top":124},"graphic":[{"type":"rect","viGeometryPlate":marker}]}}
     cases=[(square(),False),(square(False),True),(square(width=281),True),(square(query=390),True),({"query":{"maxWidth":980},"option":{"grid":{"left":48,"right":36,"top":78,"bottom":58},"graphic":[]}},False)]
-    script="const cases="+json.dumps(cases)+";const sourceOption={series:[{id:'supplied-vectors'}]};for(const [branch,expected] of cases){const media=[branch];"+code+"if(custom!==expected)throw Error(JSON.stringify(branch));}"
+    script="const cases="+json.dumps(cases)+";const inset=false;const sourceOption={series:[{id:'supplied-vectors'}]};for(const [branch,expected] of cases){const media=[branch];"+code+"if(custom!==expected)throw Error(JSON.stringify(branch));}"
     subprocess.run(["node","-e",script],check=True,capture_output=True,text=True)

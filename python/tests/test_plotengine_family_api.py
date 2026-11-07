@@ -138,7 +138,8 @@ def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_p
     units=[pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=600),OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=18))),pe.MediaParams(OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=500)))]
     edited=pe.Update(c,MediaParams=units)
     assert pe.PlotOption(edited)['media']==[u.native() for u in units]
-    assert pe.PlotOption(edited)['series']==pe.PlotOption(c)['series']
+    assert [{k:v for k,v in item.items() if k!='viHeaderAuto'} for item in pe.PlotOption(edited)['series']]==[{k:v for k,v in item.items() if k!='viHeaderAuto'} for item in pe.PlotOption(c)['series']]
+    assert all(item['viHeaderAuto'] is False for item in pe.PlotOption(edited)['series'])
     path=tmp_path/'media.json';pe.Save(edited,path)
     assert pe.PlotOption(pe.Open(path))['media']==pe.PlotOption(edited)['media']
     assert pe.Open(path).data().equals(d)
@@ -148,7 +149,8 @@ def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_p
 
 def test_scientific_viewport_defaults_preserve_caller_height():
     import inspect
-    for family in ['Forest', 'Surface3D', 'Points3D', 'Path3D', 'Bar3D', 'Vectors3D']:
+    assert inspect.signature(pe.Forest).parameters['height'].default is None
+    for family in ['Surface3D', 'Points3D', 'Path3D', 'Bar3D', 'Vectors3D']:
         assert inspect.signature(getattr(pe, family)).parameters['height'].default == 640
     data = pl.DataFrame({'term':['A'], 'estimate':[1.], 'lower':[.5], 'upper':[1.5]})
     chart = pe.Forest(data, label='term', estimate='estimate', lower='lower', upper='upper', height=520)

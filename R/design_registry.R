@@ -301,8 +301,10 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
     if(is.character(reading)&&length(reading)==1L&&
        ((grepl("/*viReading*/",reading,fixed=TRUE)&&grepl('kind="number"',reading,fixed=TRUE))||grepl("/*viHeatCell*/",reading,fixed=TRUE)))
      z$label$formatter<-.vi_heat_cell_formatter()
-    # Let the native heatmap choose ink against each supplied cell color.
-    if(is.null(config$labels$color))z$label$color<-vi_null()
+    # Readings retain contrast across the continuous ramp without altering cells.
+    z$label$backgroundColor<-paper
+    z$label$padding<-c(1,2)
+    z$label$borderRadius<-2
     z$label$textBorderWidth<-0
    }
    if(identical(item$type,"bar")&&!identical(design$labels,"none")){

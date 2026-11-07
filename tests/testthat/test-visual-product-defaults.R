@@ -87,3 +87,17 @@ test_that("density smoothing requires ordered supplied coordinates", {
  c<-Distribution(d,x="x",y="y",kind="density",group="g")
  expect_true(all(vapply(PlotOption(c)$series,function(s)identical(s$smoothMonotone,"x"),logical(1))))
 })
+
+
+test_that("heatmap readings retain contrast and explicit label intent", {
+ d<-data.table::data.table(x=c("A","B"),y=c("row","row"),v=c(44,58))
+ for(theme in c("nocturne","editorial")) {
+  c<-Heatmap(d,x="x",y="y",value="v",theme=theme);o<-PlotOption(c)
+  expect_equal(o$series[[1]]$label$backgroundColor,o$backgroundColor)
+  expect_equal(o$series[[1]]$label$color,o$textStyle$color)
+  own<-Update(c,LabelParams=LabelParams(color="#123456",backgroundColor="#ffffff",padding=0))
+  expect_equal(PlotOption(own)$series[[1]]$label$color,"#123456")
+  expect_equal(PlotOption(own)$series[[1]]$label$backgroundColor,"#ffffff")
+  f<-tempfile(fileext=".rds");Save(own,f);expect_equal(PlotOption(Open(f)),PlotOption(own))
+ }
+})

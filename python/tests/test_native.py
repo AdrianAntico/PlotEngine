@@ -73,13 +73,11 @@ def test_refuses_lossy_transport(value,code):
 
 
 @pytest.mark.parametrize('value', [float('nan'), float('inf')])
-def test_nonfinite_stays_until_the_document(value):
+def test_nonfinite_is_refused_before_render_admission(value):
     frame = pl.DataFrame({'x': ['a'], 'y': [value]})
-    chart = _engine_Bars(frame, 'x', 'y')
-    stored = chart.option['dataset'][0]['source']['y'][0]
-    assert math.isnan(stored) if math.isnan(value) else math.isinf(stored)
     with pytest.raises(_engine_VIError, match='VI_NONFINITE'):
-        chart.to_html()
+        _engine_Bars(frame, 'x', 'y')
+    assert math.isnan(frame['y'][0]) if math.isnan(value) else math.isinf(frame['y'][0])
 
 
 def test_exact_decimal_and_unused_int64():

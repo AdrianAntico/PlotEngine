@@ -411,6 +411,8 @@ def _construct(family,values):
     axes=axes+[l.axis for l in layers];count=max(axes)+1;old=chart._option['yAxis'];base=old[0] if isinstance(old,list) else old
     # Native zero-based axes; scientific data is untouched and no new values are estimated.
     axis_routes=[dict(id='pe-y-'+str(i),position='left' if i==0 else 'right',offset=max(0,i-1)*64) for i in range(count)]
+    if 'name' in base:
+        for route in axis_routes:route['name']=base['name']
     native_axes=[merge(deepcopy(base),route) for route in axis_routes]
     # Routing is authored; resolved theme typography is not. Retaining a full
     # styled axis as native intent freezes Nocturne colors through light themes.

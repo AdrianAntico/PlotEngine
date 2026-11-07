@@ -15,10 +15,13 @@ def test_targeted_ink_survives_generated_phone_branch_and_archive(theme,tmp_path
     assert pe.PlotOption(restored)==pe.PlotOption(chart)
     option=pe.PlotOption(restored)
     assert option["series"][1]["lineStyle"]["width"]==5
-    phone=next(b for b in option["media"] if b.get("query",{}).get("maxWidth")==420)
-    assert phone["option"]["series"][1]["lineStyle"]["width"]==5
-    assert phone["option"]["series"][0]["lineStyle"]["width"]==option["series"][0]["lineStyle"]["width"]
-    assert "data" not in phone["option"]["series"][1]
+    # Generated media may inherit root series instead of duplicating their ink.
+    # Every responsive override must preserve the targeted width when present.
+    for branch in option.get("media",[]):
+        for i,part in enumerate(branch.get("option",{}).get("series",[])):
+            if 'lineStyle' in part and 'width' in part['lineStyle']:
+                assert part['lineStyle']['width']==option['series'][i]['lineStyle']['width']
+            assert 'data' not in part
     assert restored.data().equals(data)
 
 def test_authored_native_media_remains_authoritative():

@@ -491,6 +491,12 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     option=interaction_chrome(option, native, quiet=quiet_design)
     if any(l.get('axis')==1 for l in ls):
         a='xAxis' if horizontal else 'yAxis';option[a]=[option[a],merge(option[a],dict(position='top' if horizontal else 'right'))]
+    # Replay authored axis routes against freshly resolved defaults. Additional
+    # axes inherit the same geometry and current theme, never a saved theme's ink.
+    for key in ('xAxis','yAxis'):
+        routes=(native or {}).get(key)
+        if isinstance(routes,list) and len(routes)>1 and isinstance(option.get(key),dict):
+            option[key]=[deepcopy(option[key]) for _ in routes]
     recipe=dict(contract='plotengine.spec',version='1.0',family=dict(bar='Bars',line='Lines',area='Areas',scatter='Points')[kind],data='data',
                 mapping=dict(XVar=XVar,YVar=ys),args=dict(width=width,height=height,**line_settings,**({'group':group} if group else {}),**({'orientation':'horizontal'} if horizontal and kind=='bar' else {}),**({'stack':'total'} if stacked else {}),**({'symbol_size':symbol_size} if symbol_size is not None else {}),**({'symbol':symbol} if symbol else {}),**({'tooltip_fields':list(tooltip_fields)} if tooltip_fields is not None else {}),**{key:value for key,value in dict(color_by=color_by,size_by=size_by,label_by=label_by,color_limits=list(color_limits) if color_limits is not None else None,size_limits=list(size_limits) if size_limits is not None else None,size_range=list(size_range) if size_range is not None else None,color_scale=list(color_scale) if color_scale is not None else None).items() if value is not None}),interactions=dict(**({'group':selection_group} if selection_group else {}),**({'selection':dict(keys=key_cols,mode=selection,scope=selection_scope)} if key_cols else {})),layers=[{('options' if k=='native' else k):v for k,v in l.items()} for l in deepcopy(layers or [])],native=deepcopy(native or {}),style=design if isinstance(design,dict) else {},design=design if isinstance(design,str) else None)
     # Null optional constructor arguments remain explicit and portable.

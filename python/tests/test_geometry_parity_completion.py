@@ -41,11 +41,11 @@ def test_paths_never_merge_composite_keys_and_keep_order(tmp_path):
  with pytest.raises(_engine_VIError,match='PATH'):_engine_Path3D(d.head(2),'x','y','z',path=['a','b'])
 
 
-def test_grouped_density_keeps_supplied_values_and_straight_segments(tmp_path):
+def test_grouped_density_keeps_supplied_values_and_monotone_display_curve(tmp_path):
  d=pl.DataFrame({'x':[0.,1.,0.,1.],'y':[.1,.3,.2,.4],'g':['A','A','B','B']})
  z=_engine_Distribution(d,'x','y',group='g')
  assert [q['name'] for q in z.option['series']]==['A / y','B / y']
- assert all(q['smooth'] is False for q in z.option['series'])
+ assert all(q['smooth'] is True and q['smoothMonotone']=='x' and not q.get('connectNulls',False) for q in z.option['series'])
  assert z.data('data').select(d.columns).equals(d)
  p=tmp_path/'density.vi';z.save(p);r=_engine_open_chart(p)
  assert r.option['dataset']==z.option['dataset']

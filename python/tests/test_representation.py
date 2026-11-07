@@ -36,11 +36,9 @@ def test_prepared_values_stay_and_nonfinite_transmission_is_refused():
     assert math.copysign(1.0, gap["y"][2]) == -1.0
     assert "-0" in dumps({"y": -0.0})
     bad = pl.DataFrame({"x": [1, 2], "y": [1.0, float("inf")]})
-    held = Lines(bad, x="x", y="y", title="Inf policy")
-    assert math.isinf(bad["y"][1])
-    assert math.isinf(held.option["dataset"][0]["source"]["y"][1])
     with pytest.raises(VIError, match="VI_NONFINITE"):
-        held.to_html()
+        Lines(bad, x="x", y="y", title="Inf policy")
+    assert math.isinf(bad["y"][1])
     with pytest.raises(VIError, match="VI_NONFINITE"):
         dumps({"series": [{"data": [1, math.inf]}]})
     edited = chart._customize(native={"series": [{"data": [1, math.inf]}]})

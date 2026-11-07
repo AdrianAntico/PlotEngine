@@ -35,7 +35,8 @@ def test_endpoint_names_stay_on_short_comparisons_and_yield_to_explicit_choices(
  c=_engine_Lines(data=d,x='x',y=['a','b'],theme='nocturne')
  assert all(s['endLabel']==dict(show=True,formatter='{a}',distance=8) for s in c.option['series'])
  assert c.option['grid']['right']==120
- assert any(rule['query']==dict(maxWidth=420) and rule['option']['series'][0]['endLabel']['show'] is False for rule in c.option['media'])
+ assert all(s['labelLayout']['moveOverlap']=='shiftY' for s in c.option['series'])
+ assert all(s['labelLayout']['hideOverlap'] is False for s in c.option['series'])
  assert c.data().equals(d)
  assert 'endLabel' not in _engine_Lines(data=d,x='x',y='a').option['series'][0]
  quiet=_engine_Lines(data=d,x='x',y=['a','b'],labels=False)

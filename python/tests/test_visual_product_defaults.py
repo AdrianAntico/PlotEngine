@@ -106,3 +106,18 @@ def test_density_default_does_not_smooth_unsorted_or_repeated_coordinates():
         c=pe.Distribution(d,x='x',y='density',kind='density')
         assert c._option['series'][0]['smooth'] is False
         assert c._datasets['data'].equals(d)
+
+
+def test_heatmap_readings_use_theme_paper_and_explicit_labels_win(tmp_path):
+    d=pl.DataFrame({'x':['A','B'],'y':['row','row'],'v':[44.,58.]})
+    for theme in ('nocturne','editorial'):
+        c=pe.Heatmap(d,x='x',y='y',value='v',theme=theme)
+        o=pe.PlotOption(c);label=o['series'][0]['label']
+        assert label['backgroundColor']==o['backgroundColor']
+        assert label['color']==o['textStyle']['color']
+        own=pe.Update(c,LabelParams=pe.LabelParams(color='#123456',backgroundColor='#ffffff',padding=0))
+        a=pe.PlotOption(own)['series'][0]['label']
+        assert a['color']=='#123456' and a['backgroundColor']=='#ffffff' and a['padding']==0
+        path=tmp_path/(theme+'.json');pe.Save(own,path)
+        assert pe.PlotOption(pe.Open(path))==pe.PlotOption(own)
+        assert own.data().equals(d)
