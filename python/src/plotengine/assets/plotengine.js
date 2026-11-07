@@ -1200,11 +1200,12 @@ var viDefinition={
         var floor=Math.ceil(bottom+18),limit=height-24,lm=chart.getModel().getComponent('legend'),lv=lm&&chart.getViewOfComponentModel(lm);
         if(lm&&lm.get('show')!==false&&lv){var lr=rect(lv.group);if(lr&&lr.y>height/2)limit=Math.min(limit,lr.y-20);}
         var room=Math.max(40,limit-floor),outer=Math.max(20,Math.min((width-100)/2,room/2-14));
-        var patches=families.map(function(s){
+        var patches=families.map(function(s,index){
           var p={type:s.type};if(s.id!=null)p.id=s.id;
           if(s.type==='funnel'||s.type==='treemap'){p.top=floor;p.bottom=Math.max(24,height-limit);}
           else {
-            var r=s.radius,inner=Array.isArray(r)?r[0]:0,previous=Array.isArray(r)?r[1]:r;
+            var nativeSeries=chart.getModel().getSeries()[index];
+            var r=s.radius==null&&nativeSeries?nativeSeries.get("radius"):s.radius,inner=Array.isArray(r)?r[0]:0,previous=Array.isArray(r)?r[1]:r;
             var px=function(v){return typeof v==='string'&&v.indexOf('%')>=0?parseFloat(v)*Math.min(width,height)/200:Number(v)||0;};
             var ratio=previous?Math.max(0,Math.min(.95,px(inner)/px(previous))):0;
             p.center=[width/2,(floor+limit)/2];p.radius=[outer*ratio,outer];
