@@ -4,7 +4,7 @@ import argparse,html,json,re,unicodedata
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-CURRENT=['README.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md']
+CURRENT=['README.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md','docs/NATIVE-DOMAINS.md']
 BAD=['\u00c3\u0192','\u00c3\u201a','\u00c2\u00b7','\u00e2\u20ac','\ufffd']
 def text_integrity(text):
     found=[p for p in BAD if p in text]

@@ -21,3 +21,7 @@ inst/examples/plotengine/readme/** -text
 inst/examples/plotengine/readme/*.R whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 inst/examples/plotengine/readme/*.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 inst/examples/plotengine/readme/*.json text eol=lf
+
+# Native-domain examples preserve their exact installed execution bytes.
+inst/examples/plotengine/domains/*.py -text
+inst/examples/plotengine/domains/*.R -text

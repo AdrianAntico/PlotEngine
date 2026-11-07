@@ -3,126 +3,330 @@
   "baseline": "580ade6526fa8ae3fa1467e108f50ea4eb927ded",
   "existing_public_families": 33,
   "new_public_plot_types": 17,
-  "qualified_new_plot_types": 0,
+  "qualified_new_plot_types": 17,
   "types": [
     {
       "name": "Choropleth",
       "python": "inst/examples/plotengine/domains/Choropleth.py",
       "r": "inst/examples/plotengine/domains/Choropleth.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "map"
+      "status": "first-class-qualified-scoped",
+      "native": "map",
+      "upstream": "https://echarts.apache.org/en/option.html#series-map",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/Choropleth-python.png",
+        "r": "man/figures/domains/Choropleth-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Color named local regions using caller-supplied values, without regional aggregation."
     },
     {
       "name": "GeoPoints",
       "python": "inst/examples/plotengine/domains/GeoPoints.py",
       "r": "inst/examples/plotengine/domains/GeoPoints.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "scatter/geo"
+      "status": "first-class-qualified-scoped",
+      "native": "scatter/geo",
+      "upstream": "https://echarts.apache.org/en/option.html#series-scatter",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/GeoPoints-python.png",
+        "r": "man/figures/domains/GeoPoints-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Place supplied longitude/latitude locations over a local map."
     },
     {
       "name": "GeoRoutes",
       "python": "inst/examples/plotengine/domains/GeoRoutes.py",
       "r": "inst/examples/plotengine/domains/GeoRoutes.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "lines/geo"
+      "status": "first-class-qualified-scoped",
+      "native": "lines/geo",
+      "upstream": "https://echarts.apache.org/en/option.html#series-lines",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/GeoRoutes-python.png",
+        "r": "man/figures/domains/GeoRoutes-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Draw directed supplied origin/destination segments; no route finding."
     },
     {
       "name": "ThemeRiver",
       "python": "inst/examples/plotengine/domains/ThemeRiver.py",
       "r": "inst/examples/plotengine/domains/ThemeRiver.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "themeRiver"
+      "status": "first-class-qualified-scoped",
+      "native": "themeRiver",
+      "upstream": "https://echarts.apache.org/en/option.html#series-themeRiver",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/ThemeRiver-python.png",
+        "r": "man/figures/domains/ThemeRiver-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Show supplied category magnitudes as a native stream layout."
     },
     {
       "name": "PictorialBar",
       "python": "inst/examples/plotengine/domains/PictorialBar.py",
       "r": "inst/examples/plotengine/domains/PictorialBar.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "pictorialBar"
+      "status": "first-class-qualified-scoped",
+      "native": "pictorialBar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-pictorialBar",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/PictorialBar-python.png",
+        "r": "man/figures/domains/PictorialBar-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Represent supplied category magnitudes through repeated native symbols."
     },
     {
       "name": "EffectScatter",
       "python": "inst/examples/plotengine/domains/EffectScatter.py",
       "r": "inst/examples/plotengine/domains/EffectScatter.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "effectScatter"
+      "status": "first-class-qualified-scoped",
+      "native": "effectScatter",
+      "upstream": "https://echarts.apache.org/en/option.html#series-effectScatter",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/EffectScatter-python.png",
+        "r": "man/figures/domains/EffectScatter-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Emphasize exact Cartesian points with native hover-triggered ripples."
     },
     {
       "name": "MatrixHeatmap",
       "python": "inst/examples/plotengine/domains/MatrixHeatmap.py",
       "r": "inst/examples/plotengine/domains/MatrixHeatmap.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "heatmap/matrix"
+      "status": "first-class-qualified-scoped",
+      "native": "heatmap/matrix",
+      "upstream": "https://echarts.apache.org/en/option.html#series-heatmap",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/MatrixHeatmap-python.png",
+        "r": "man/figures/domains/MatrixHeatmap-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Display supplied labeled matrix cells without computing correlations or covariances."
     },
     {
       "name": "PolarLines",
       "python": "inst/examples/plotengine/domains/PolarLines.py",
       "r": "inst/examples/plotengine/domains/PolarLines.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "line/polar"
+      "status": "first-class-qualified-scoped",
+      "native": "line/polar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-line",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/PolarLines-python.png",
+        "r": "man/figures/domains/PolarLines-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Connect supplied angle/radius observations in native polar coordinates."
     },
     {
       "name": "PolarBars",
       "python": "inst/examples/plotengine/domains/PolarBars.py",
       "r": "inst/examples/plotengine/domains/PolarBars.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "bar/polar"
+      "status": "first-class-qualified-scoped",
+      "native": "bar/polar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-bar",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/PolarBars-python.png",
+        "r": "man/figures/domains/PolarBars-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Display supplied radial magnitudes at declared angles."
     },
     {
       "name": "PolarScatter",
       "python": "inst/examples/plotengine/domains/PolarScatter.py",
       "r": "inst/examples/plotengine/domains/PolarScatter.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "scatter/polar"
+      "status": "first-class-qualified-scoped",
+      "native": "scatter/polar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-scatter",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/PolarScatter-python.png",
+        "r": "man/figures/domains/PolarScatter-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Place supplied points in angle/radius coordinates."
     },
     {
       "name": "GroupedBars",
       "python": "inst/examples/plotengine/domains/GroupedBars.py",
       "r": "inst/examples/plotengine/domains/GroupedBars.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "bar"
+      "status": "first-class-qualified-scoped",
+      "native": "bar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-bar",
+      "implementation": [
+        "python/src/plotengine/variants.py",
+        "R/variants.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/GroupedBars-python.png",
+        "r": "man/figures/domains/GroupedBars-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Compare supplied groups side by side through the existing Bars engine."
     },
     {
       "name": "StackedBars",
       "python": "inst/examples/plotengine/domains/StackedBars.py",
       "r": "inst/examples/plotengine/domains/StackedBars.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "bar"
+      "status": "first-class-qualified-scoped",
+      "native": "bar",
+      "upstream": "https://echarts.apache.org/en/option.html#series-bar",
+      "implementation": [
+        "python/src/plotengine/variants.py",
+        "R/variants.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/StackedBars-python.png",
+        "r": "man/figures/domains/StackedBars-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Stack supplied group magnitudes without inferring a denominator."
     },
     {
       "name": "StackedAreas",
       "python": "inst/examples/plotengine/domains/StackedAreas.py",
       "r": "inst/examples/plotengine/domains/StackedAreas.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "line"
+      "status": "first-class-qualified-scoped",
+      "native": "line",
+      "upstream": "https://echarts.apache.org/en/option.html#series-line",
+      "implementation": [
+        "python/src/plotengine/variants.py",
+        "R/variants.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/StackedAreas-python.png",
+        "r": "man/figures/domains/StackedAreas-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Stack supplied areas using the existing native graphical layout."
     },
     {
       "name": "StepLines",
       "python": "inst/examples/plotengine/domains/StepLines.py",
       "r": "inst/examples/plotengine/domains/StepLines.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "line"
+      "status": "first-class-qualified-scoped",
+      "native": "line",
+      "upstream": "https://echarts.apache.org/en/option.html#series-line",
+      "implementation": [
+        "python/src/plotengine/variants.py",
+        "R/variants.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/StepLines-python.png",
+        "r": "man/figures/domains/StepLines-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Use native piecewise-constant drawing between supplied observations."
     },
     {
       "name": "SmoothLines",
       "python": "inst/examples/plotengine/domains/SmoothLines.py",
       "r": "inst/examples/plotengine/domains/SmoothLines.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "line"
+      "status": "first-class-qualified-scoped",
+      "native": "line",
+      "upstream": "https://echarts.apache.org/en/option.html#series-line",
+      "implementation": [
+        "python/src/plotengine/variants.py",
+        "R/variants.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/SmoothLines-python.png",
+        "r": "man/figures/domains/SmoothLines-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Use native graphical curve interpolation without analytical resampling or fitting."
     },
     {
       "name": "GeoBubbles",
       "python": "inst/examples/plotengine/domains/GeoBubbles.py",
       "r": "inst/examples/plotengine/domains/GeoBubbles.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "scatter/geo"
+      "status": "first-class-qualified-scoped",
+      "native": "scatter/geo",
+      "upstream": "https://echarts.apache.org/en/option.html#series-scatter",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/GeoBubbles-python.png",
+        "r": "man/figures/domains/GeoBubbles-r.png"
+      },
+      "bounds": "Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Encode supplied geographic magnitudes with an explicit native diameter range."
     },
     {
       "name": "FlowGL",
       "python": "inst/examples/plotengine/domains/FlowGL.py",
       "r": "inst/examples/plotengine/domains/FlowGL.R",
-      "status": "implemented-awaiting-final-browser-qualification",
-      "native": "flowGL"
+      "status": "first-class-qualified-scoped",
+      "native": "flowGL",
+      "upstream": "https://echarts.apache.org/en/option-gl.html#series-flowGL",
+      "implementation": [
+        "python/src/plotengine/domains.py",
+        "R/domains.R"
+      ],
+      "images": {
+        "python": "man/figures/domains/FlowGL-python.png",
+        "r": "man/figures/domains/FlowGL-r.png"
+      },
+      "bounds": "Continuous native animation: actual particles and exact vectors verified; render_finished/Snapshot not promised",
+      "qualification": "Scoped construction/native rendering/save-open/responsiveness; see validation/native-domains/QUALIFICATION.json",
+      "purpose": "Animate native graphical particles over a supplied vector field."
     }
   ],
   "remaining": [
@@ -131,5 +335,291 @@
     "additional endpoint/interval/advanced statistical constructors",
     "instance-operation breadth",
     "shared footer collisions"
-  ]
+  ],
+  "rendering_families": {
+    "definition": "Distinct native series types used by established primary adapters, typed layers and scientific secondary series, plus new domain adapters. This is not a count of new renderer engines.",
+    "existing": 24,
+    "new": 4,
+    "total": 28,
+    "new_types": [
+      "map",
+      "themeRiver",
+      "pictorialBar",
+      "flowGL"
+    ],
+    "existing_secondary_reuse": [
+      "effectScatter",
+      "lines"
+    ],
+    "new_renderers": 0
+  },
+  "public_plot_types": {
+    "existing": 33,
+    "new": 17,
+    "total": 50,
+    "utility_constructors_excluded": [
+      "MapDefinition"
+    ]
+  },
+  "remaining_inventory": [
+    {
+      "constructor": "Map",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "GeoMap",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "FlowMap",
+      "status": "deliberately-no-redundant-alias",
+      "reason": "GeoRoutes exposes supplied directional geographic flow segments."
+    },
+    {
+      "constructor": "GeoLines",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Streamgraph",
+      "status": "deliberately-no-redundant-alias",
+      "reason": "ThemeRiver exposes native stream layout; no second identical alias was added."
+    },
+    {
+      "constructor": "MatrixBars",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "RadialBars",
+      "status": "deliberately-no-redundant-alias",
+      "reason": "PolarBars exposes native radial bar geometry."
+    },
+    {
+      "constructor": "DivergingBars",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "PercentStackedBars",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Waterfall",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Lollipop",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "RangeBars",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "ProgressBars",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Bullet",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Pareto",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "BarRace",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "RangeLines",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Ridgeline",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "ForecastBands",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "FanChart",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "ConnectedScatter",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "BumpChart",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Scatter",
+      "status": "deliberately-no-redundant-alias",
+      "reason": "Existing Points is the supplied Cartesian scatter constructor."
+    },
+    {
+      "constructor": "Bubble",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Jitter",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Beeswarm",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "StripPlot",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "DotPlot",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "ECDF",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "QQPlot",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Violin",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Raincloud",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Gantt",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Timeline",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "StageTimeline",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "RangeTimeline",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "SegmentedDoughnut",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "RadialProgress",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Contour",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "LiquidFill",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "WordCloud",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Globe",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Map3D",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Geo3D",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "Line3D",
+      "status": "deliberately-no-redundant-alias",
+      "reason": "Existing Path3D already exposes the supplied connected 3D path."
+    },
+    {
+      "constructor": "Lines3D",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "ScatterGL",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    },
+    {
+      "constructor": "GraphGL",
+      "status": "not-first-class-in-this-slice",
+      "reason": "Not advertised as supported; requires a distinct semantic workflow and R/Python/native acceptance. Existing generic native access is not counted."
+    }
+  ],
+  "native_gaps": {
+    "seriesTargets": {
+      "status": "existing-first-class-verified",
+      "public_argument": "VisualMapParams.SeriesTargetsParams",
+      "target_fields": [
+        "seriesIndex",
+        "seriesId",
+        "dimension"
+      ],
+      "native_precedence": "verified in R/Python: target-specific dimensions override conflicting seriesIndex/dimension; native colors reversed as expected",
+      "new_fields_added": 0
+    },
+    "other_fields": {
+      "status": "pinned schema retained; no exhaustive new runtime coverage claim",
+      "schema": "inst/schema/echarts-option-6.1.0.json",
+      "typed_constructor_count": 235
+    }
+  },
+  "qualified_count_scope": "17 new public plot types have paired installed execution/native browser evidence. The 33 established families retain their baseline and regression coverage; this does not newly certify every combination."
 }

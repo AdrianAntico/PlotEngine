@@ -1,0 +1,706 @@
+{
+  "records": [
+    {
+      "name": "Choropleth",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/Choropleth.py",
+      "source_sha256": "25cb4adad999a0113047951d40c4273ed2ea881f2150d199d1b0a887483488f9",
+      "image": "man/figures/domains/Choropleth-python.png",
+      "image_sha256": "5362624d1cfd02bf4c7b8a5e7d53a252cae0b56cb27d9bec2c424db370ad8528",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "Choropleth",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/Choropleth.R",
+      "source_sha256": "b1fdbf7881ed5161e528e19cefd71fb988da44539d7892e98bf256c228fe3b7e",
+      "image": "man/figures/domains/Choropleth-r.png",
+      "image_sha256": "31d43b7f3f798a0c8fa41a23dbec25d5bb0c797496578ba7aa826e4ef43ccac8",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoPoints",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/GeoPoints.py",
+      "source_sha256": "63d51cc2689d352b1e01acd4324735634f9fa8e35a8df858cfc88a3e55851dc1",
+      "image": "man/figures/domains/GeoPoints-python.png",
+      "image_sha256": "0e2cd9586a328fa329009e6788791de740dc33b706b3dcdffe440c88383ecb0a",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoPoints",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/GeoPoints.R",
+      "source_sha256": "ba1e6f1c8d06342a5bc34bf17d2aac06da0b1cf6f25929364d49fe8effa3fcd8",
+      "image": "man/figures/domains/GeoPoints-r.png",
+      "image_sha256": "117241c3db7ab52caef607ecef3757d04a0209bd598140c4607d7aa3977a6f8d",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoRoutes",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/GeoRoutes.py",
+      "source_sha256": "09031d6730812aa9080963e8b7a73244701bbb2c4aa043040c8ad317b0a9d424",
+      "image": "man/figures/domains/GeoRoutes-python.png",
+      "image_sha256": "f91c2de3712b4c5d4bafe80d151e7522ab725b2ef37eb6279eeb6451646b6f72",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoRoutes",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/GeoRoutes.R",
+      "source_sha256": "105a341f5506f7c5957d30360cc894a931fbcde53d0f80a2d4d44e99958552d7",
+      "image": "man/figures/domains/GeoRoutes-r.png",
+      "image_sha256": "f1fff2ec29a548aa8f0b7343f96debe89257ea655c9eb7faddf32d2f20f19021",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "ThemeRiver",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/ThemeRiver.py",
+      "source_sha256": "3d2eb5ceeeb0ac7e0c6488a84185879f34fcfb48ba6be63140641d8f2244a129",
+      "image": "man/figures/domains/ThemeRiver-python.png",
+      "image_sha256": "e46efb95c36c0447425e46947d6fce461dc0551dd5d44031f20160f6c4cd04a8",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "ThemeRiver",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/ThemeRiver.R",
+      "source_sha256": "2949bebfa9278cbc4f182695df8acc4656e793b1fbb24ce3c17819ad482089f5",
+      "image": "man/figures/domains/ThemeRiver-r.png",
+      "image_sha256": "e39a53a5c90486c82b17368fd11edf86b3c5fec8cbc32f0cf635345a6e416c7f",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PictorialBar",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/PictorialBar.py",
+      "source_sha256": "1a67a268a6250552795456775959011e8bd9dd4575c1ce18fb7532a006d66f76",
+      "image": "man/figures/domains/PictorialBar-python.png",
+      "image_sha256": "8fc1ffe7ad547b20d5bb847daa309da05efdd731357d70a60d927192981adfc0",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PictorialBar",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/PictorialBar.R",
+      "source_sha256": "28115ff8e0420f63b037f8edc6a4f1b5d0ca2d03d40145575f8a6199b6f710ca",
+      "image": "man/figures/domains/PictorialBar-r.png",
+      "image_sha256": "ffcd3fff56fe0e797afe0c9dde2b4890b4c9029d7147b227105b2618b5b4d7b2",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "EffectScatter",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/EffectScatter.py",
+      "source_sha256": "d065a231207a4a0d70e3be1cdb15cba487b18a4800a793f293b48a1358813666",
+      "image": "man/figures/domains/EffectScatter-python.png",
+      "image_sha256": "eab32ce2c3f9c1736c2e87512c8aeec7e56dfef6bde801d2ae9c1b167f001609",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "EffectScatter",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/EffectScatter.R",
+      "source_sha256": "9ee7860d5f4b691ffa533040e251de814cd47a5e4deb77c138afe8713255ac97",
+      "image": "man/figures/domains/EffectScatter-r.png",
+      "image_sha256": "837cce8bc23de8e6842c2429036933b0856fb6084352c0da896d977cc95a0fb2",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "MatrixHeatmap",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/MatrixHeatmap.py",
+      "source_sha256": "a42e2445c2193bd74a9b5ce4ca15c3902270b0a17ba19e84ba6c0b75b7f782f3",
+      "image": "man/figures/domains/MatrixHeatmap-python.png",
+      "image_sha256": "743ada363e9a0e728fbdde7664693aabbc478fbb0f015a8c71c84c7b7d2ab713",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "MatrixHeatmap",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/MatrixHeatmap.R",
+      "source_sha256": "11f3ff3b8ef16719ab35ae116bc7002ee3a11a2f45e984b1a8ed1f44895cea0a",
+      "image": "man/figures/domains/MatrixHeatmap-r.png",
+      "image_sha256": "b7114ce480e5835024a3c3d390a0566fc1f0bde0e9a28399125bb20ace586680",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarLines",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/PolarLines.py",
+      "source_sha256": "923fc43d9029b7b22cd1bfb8a1949b2926c00285759afd8cc1976cb6ccc1c20a",
+      "image": "man/figures/domains/PolarLines-python.png",
+      "image_sha256": "8ac99b35105f30a1d838c458b672c057a63ba762c7bba65d78f17acba21329d5",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarLines",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/PolarLines.R",
+      "source_sha256": "f550b3c643115fce3a018669e25a895895066a12e05b364e6bdd5493914f641b",
+      "image": "man/figures/domains/PolarLines-r.png",
+      "image_sha256": "7ce4766ba81aa7e3d71bfdb4eabc4a29dd92e545b746b2e144229a4135161e3c",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarBars",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/PolarBars.py",
+      "source_sha256": "223059d93a28dc625b5aae6ae261dc538269f714abb9c1f605b3b21f8480c29a",
+      "image": "man/figures/domains/PolarBars-python.png",
+      "image_sha256": "bbd4149f5b7089ef1f71766cb3dd6016bd4fb6568e597733d4158e976296f853",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarBars",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/PolarBars.R",
+      "source_sha256": "0c86670f2ad63f409c640ed003cec9d85c2d744eeb2894f68fa23128ce5e232e",
+      "image": "man/figures/domains/PolarBars-r.png",
+      "image_sha256": "9b6fd043af6e70b9db97a387fa37f1099fa09ba6cec3815d578f6d622b2e5add",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarScatter",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/PolarScatter.py",
+      "source_sha256": "3600279167156565328fb5d4a3d55940f28349da60c441cae6610407570289c3",
+      "image": "man/figures/domains/PolarScatter-python.png",
+      "image_sha256": "260caf3d36e9edc52e320782ec68c96a6316d0be9a1afdb702c1c1e6b8eba210",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "PolarScatter",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/PolarScatter.R",
+      "source_sha256": "2cecaaad13f7f3190599e656191041d75d77dbafa9d39f1eedaf2c6fefdd5bb3",
+      "image": "man/figures/domains/PolarScatter-r.png",
+      "image_sha256": "ac2e02c2ba3aa236f6c5828209fd3b03173823bbca7e60aae0e2cfaeda1069e0",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GroupedBars",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/GroupedBars.py",
+      "source_sha256": "ef668efb46491e3b914c5d0838d62d09e6f79025057d84b9f478998b13fb6a06",
+      "image": "man/figures/domains/GroupedBars-python.png",
+      "image_sha256": "a9421585927087df50a2b43ff5f37303cbda022cc51e0d8d48e86f716de5b9ab",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GroupedBars",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/GroupedBars.R",
+      "source_sha256": "8265fafc62a2c85e2140e6a7e4a68eac525dd34d2d5a5b7bbf78a501f2436967",
+      "image": "man/figures/domains/GroupedBars-r.png",
+      "image_sha256": "1d36861a2c0e652e5e05d5169de43016b70f8e1282a3e0e7b1c982780e208015",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StackedBars",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/StackedBars.py",
+      "source_sha256": "617c572157c45605876c455a90de31a70d0666a2fa9658d48cea91eba3487571",
+      "image": "man/figures/domains/StackedBars-python.png",
+      "image_sha256": "f27bf58435aec4a4df63a778af08921e39c772df0bf88ec846cc7ce72262c64d",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StackedBars",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/StackedBars.R",
+      "source_sha256": "3ff11cb47b6844323c241392858cc99c5fa9b0060565a72fb9d4f716106fdd03",
+      "image": "man/figures/domains/StackedBars-r.png",
+      "image_sha256": "b6d9b8f297e5c015419fad3736b188f3071f944ff04dd96b0dd6dd1711a75c1b",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StackedAreas",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/StackedAreas.py",
+      "source_sha256": "4575eec295e5826fb051232608273fcd9be0867a264d573bdeb798a18725057c",
+      "image": "man/figures/domains/StackedAreas-python.png",
+      "image_sha256": "235ac0b41ec10cc0e802628c1f8b805e3851274c5d985da81fb3ada62c32bbd1",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StackedAreas",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/StackedAreas.R",
+      "source_sha256": "d0ac56d901bb240a0be232b1674867bc3489a2793617ff99cd14f71f54892ba5",
+      "image": "man/figures/domains/StackedAreas-r.png",
+      "image_sha256": "e307cfa2dca2f30f00dc58173fdd681dd1609629a8053b699bcc60144293fede",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StepLines",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/StepLines.py",
+      "source_sha256": "2430148ba017899e3a940b6e5aa97baaeb0d9fb1c7cc3cc1c623cb7aa5a7ad36",
+      "image": "man/figures/domains/StepLines-python.png",
+      "image_sha256": "64cd8de272e511c817d62c93eef0101b75d2ba95d56804b89e3a484970ab295b",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "StepLines",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/StepLines.R",
+      "source_sha256": "474a1d284af6d1d8f4a140ee1925d69a2c1673b6d22d26adb235008b91b7b297",
+      "image": "man/figures/domains/StepLines-r.png",
+      "image_sha256": "6b5d88fb8e8bc97f913a8b1d4feceacf1d530e610fc360e4ee7f671a3b62cb12",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "SmoothLines",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/SmoothLines.py",
+      "source_sha256": "900217426e5264a427fa3f18f8f178398090e6ef12e25f7989816f1c9ba65653",
+      "image": "man/figures/domains/SmoothLines-python.png",
+      "image_sha256": "1df8926c9c50763b408606773578f986669a3a5727681ad915acfa627d7c5ef0",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "SmoothLines",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/SmoothLines.R",
+      "source_sha256": "a9a632e998e72e5fcfba762e7b8b67f82c6d58cda041a238f54fcbe547eb6306",
+      "image": "man/figures/domains/SmoothLines-r.png",
+      "image_sha256": "fc61eaa8578e67a97e70277810eae1adf837d9c0920165db5ad75afa86ce75f8",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoBubbles",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/GeoBubbles.py",
+      "source_sha256": "56bd609b6425f4b61d16a4648c75afa94da115491d6d646bd0115e910c8595e0",
+      "image": "man/figures/domains/GeoBubbles-python.png",
+      "image_sha256": "65fd93b31cfd72ab12da5a42bac0f4f6f74562e9313f48fa7ad888de928b06c6",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "GeoBubbles",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/GeoBubbles.R",
+      "source_sha256": "8f77dc41992ebdf9cf5c181567a445f79ef5a0b2ce9b966ad00d41783680248e",
+      "image": "man/figures/domains/GeoBubbles-r.png",
+      "image_sha256": "6a8aa93aa3792299c01ece6b4ee929551584daf43a74abdc8dbc366c302a905a",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "render_finished",
+      "native_particle": null
+    },
+    {
+      "name": "FlowGL",
+      "language": "python",
+      "source": "inst/examples/plotengine/domains/FlowGL.py",
+      "source_sha256": "cfda0801e2ac4bbd6aba10014c087d130ea9de548d38417d9a75c9da843cf59b",
+      "image": "man/figures/domains/FlowGL-python.png",
+      "image_sha256": "2f17a0433570d8a6b317bc106862821ad4baadcd7640a3bc7aeede31cd29fbdf",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "model_applied",
+      "native_particle": {
+        "elapsed": 0.22100000000000009,
+        "width": 986.09765625,
+        "height": 281,
+        "texture": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "name": "FlowGL",
+      "language": "r",
+      "source": "inst/examples/plotengine/domains/FlowGL.R",
+      "source_sha256": "f8c9a8c09f2fba37d9fc47d652c4c1f77124c083af55d5591a5d3be985730726",
+      "image": "man/figures/domains/FlowGL-r.png",
+      "image_sha256": "f3981768a033274950ba7b5aced01419351476a95e563beb6b4e747b211de25d",
+      "installed_execution": true,
+      "save_open": true,
+      "exact_native_bits_on_resize": true,
+      "stable_engine_on_resize": true,
+      "viewport_widths": [
+        1100,
+        390,
+        768,
+        1100
+      ],
+      "native_stage": "model_applied",
+      "native_particle": {
+        "elapsed": 0.20100000000000007,
+        "width": 1026.09765625,
+        "height": 281,
+        "texture": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "existing_programs_preserved": 344,
+  "existing_images_preserved": 326,
+  "new_programs": 34,
+  "new_images": 34,
+  "new_qualified_types": 17,
+  "note": "Actual installed R/Python captures, not generated concepts. Native FlowGL is continuously animated; final render completion is not claimed."
+}

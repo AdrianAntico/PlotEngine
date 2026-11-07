@@ -41,3 +41,12 @@ Callback arguments use a `JS` suffix, such as `TooltipParams(formatterJS=JS(code
 [The single native authority](inst/schema/echarts-option-6.1.0.json), [coverage inventory](inst/config/plotengine-coverage-1.0.0.json), generated code and installed signatures are independently inspectable. Coverage and qualification remain explicitly incomplete where the native source/path, semantic documentation or runtime test is pending. Generated signatures alone are not product acceptance. See [migration status](PLOTENGINE-MIGRATION.md).
 
 [Full typed vocabulary and installed help](docs/PARAMS-REFERENCE.md) / [Native applicability](docs/NATIVE-NAME-CONFIGURATION.md) / [AutoPlots source capability dispositions](docs/AUTOPLOTS-CAPABILITY-COVERAGE.md).
+
+
+<!-- native-domain-api -->
+
+## Additional supplied-data plot types
+
+`Choropleth`, `GeoPoints`, `GeoBubbles`, `GeoRoutes`, `ThemeRiver`, `PictorialBar`, `EffectScatter`, `MatrixHeatmap`, `PolarLines`, `PolarBars`, `PolarScatter`, `FlowGL`, `GroupedBars`, `StackedBars`, `StackedAreas`, `StepLines`, and `SmoothLines` have explicit R/Python signatures. `MapDefinition` is the local geographic-resource utility. [Actual visuals and independent programs](docs/NATIVE-DOMAINS.md) / [source-backed capability status](inst/examples/plotengine/domains/CAPABILITIES.json).
+
+These constructors retain the existing `Update`, `Display`, `Save`, `Open`, and `Export` lifecycle. Native-domain data replacement uses explicit full replacement; a presentation edit never silently resends observations. FlowGL is continuously animated, so a final paint or Snapshot acknowledgment is not synthesized or promised. Constructor-owned map identities and supplied matrix categories cannot be replaced by a style object.

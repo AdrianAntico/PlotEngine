@@ -698,13 +698,13 @@
       "source_sha256": "0446ef0c1ca1528e37d7ada3a606eb4a8ac3bbf7668be9bbe35ef1226d36e9b0",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "b7c19137a5463f46cd9115479f48247511dfc723",
+        "tree": "04375e6480fbcecffe7f19cc477523e6b95a9edd",
+        "wheel_sha256": "b7527a3bba9eb4e2f5c97ab0c6464193346b5de44564931e8d0f09c8fa6b50e6"
       },
       "artifact": "man/figures/readme-14/lines-grouped-minimal-r.png",
-      "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "b1994b48ccaa398f3427d7a855ee404a2a656fae76f95b97372ea1142861b7ab",
+      "runtime_binding_ref": "validation/native-domains/QUALIFICATION.json#readme_captures",
+      "artifact_sha256": "1a74ce8eb6fae2c53239ac9c895d1e6819da0c4dca37fa624eeb6e89d1e2debc",
       "capture_size": [
         1280,
         476
@@ -717,7 +717,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified"
+      "capture_origin": "Actual installed R capture after measured native footer allocation; supplied native bits and engine preservation verified"
     },
     {
       "id": "lines-grouped-common",
@@ -3864,13 +3864,13 @@
       "source_sha256": "48a4b4b31a806ed008b91a1b134127d64d17f49081ad23cb875f6c38125f7e8a",
       "installed_returncode": 0,
       "runtime_binding": {
-        "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
-        "tree": "25c61ef3904ee074cca9b1af3f70420408c5eff1",
-        "wheel_sha256": "34e9e5b0f17eb1958986e73e04940fc36143f8f1340b3d36a0c61cb3fdd5a9e9"
+        "commit": "b7c19137a5463f46cd9115479f48247511dfc723",
+        "tree": "04375e6480fbcecffe7f19cc477523e6b95a9edd",
+        "wheel_sha256": "b7527a3bba9eb4e2f5c97ab0c6464193346b5de44564931e8d0f09c8fa6b50e6"
       },
       "artifact": "man/figures/readme-14/heatmap-common-r.png",
-      "runtime_binding_ref": "runtime_binding",
-      "artifact_sha256": "1b86f781f10216121b63853012dae3b6a3d388ba541f1b3f800521e31f282fb1",
+      "runtime_binding_ref": "validation/native-domains/QUALIFICATION.json#readme_captures",
+      "artifact_sha256": "4b648b67c0419dba9df9ad7d57b48b4aff25db77bb7777cbeb0cfe135aebf10d",
       "capture_size": [
         1280,
         496
@@ -3881,7 +3881,7 @@
         ]
       ],
       "scientific_bits_unchanged": true,
-      "capture_origin": "Actual installed native capture; current execution payload and renderer bytes verified"
+      "capture_origin": "Actual installed R capture after measured native footer allocation; supplied native bits and engine preservation verified"
     },
     {
       "id": "heatmap-facet",
