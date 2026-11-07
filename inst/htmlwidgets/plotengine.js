@@ -1092,24 +1092,7 @@ var viDefinition={
       });
       el._viCategoryFitKey=key;
       if(typeof beforeLayout==='function')beforeLayout();
-      var categoryOwner=chart,categoryReceipt=initialPaint;
-      if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=false;
-      // Reflow can finish with the final full-opacity display list but a faded
-      // label raster. Request one real repaint after native reflow completion,
-      // not during its animation. The subsequent native finish owns completion.
-      function categorySettled(){
-        categoryOwner.off('finished',categorySettled);
-        if(!chartLive()||chart!==categoryOwner)return;
-        if(typeof beforeLayout==='function')beforeLayout();
-        if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=false;
-        function categoryRedrawn(){
-          categoryOwner.off('finished',categoryRedrawn);
-          if(categoryReceipt&&categoryReceipt.chart===categoryOwner)categoryReceipt.finished=true;
-        }
-        categoryOwner.on('finished',categoryRedrawn);
-        categoryOwner.getZr().refresh();
-      }
-      categoryOwner.on('finished',categorySettled);
+      if(initialPaint&&initialPaint.chart===chart){var receipt=initialPaint,owner=chart;receipt.finished=false;function done(){receipt.finished=true;owner.off('finished',done);}owner.on('finished',done);}
       chart.setOption({dataZoom:updates});
     }
 
