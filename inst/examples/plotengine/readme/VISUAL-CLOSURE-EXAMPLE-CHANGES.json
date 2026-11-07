@@ -1,0 +1,41 @@
+{
+  "historical_api_migration_sha256": "da026c3e7b2d5e5c1eae80a5632462aea3f62508be51a31e1025b8b0be645983",
+  "changes": [
+    {
+      "source": "inst/examples/plotengine/readme/radar-advanced.py",
+      "prior_api_migration_sha256": "1077b68202415b7fb14baaca37beb6a74443ef1e37d97f3d10c9a8b8613c2676",
+      "current_source_sha256": "3cc4d6f11ad606aaa1ab45dd4b6d24ac0881adea8d2d9b3a3d49126570418dc3",
+      "reason": "Move authored native center upward to reserve legend space without changing radial bounds or supplied values."
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-advanced.py",
+      "prior_api_migration_sha256": "fadeff39f12c6789b7d5e967e4ec6db81e53394a12005d4d35b2e86a6b6f3ece",
+      "current_source_sha256": "5a8bd4ca22b26740109baf71018e230e594bc08b59983493c9231570b99a66e6",
+      "reason": "Clear opposing native layout anchors so the explicitly requested 18px cells actually render at 18px."
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-native.py",
+      "prior_api_migration_sha256": "3a4807a3a6dbd6e4c9807cf693eadea4cda1e5d74fa0eb335daf5401cf4a097c",
+      "current_source_sha256": "5844e36221f42888a344333bec3e37b729742fe2cfafcb142a9aa70da7a61e82",
+      "reason": "Coordinate the authored bottom legend at 8px with native slider bottom38; supplied values and axis mapping unchanged."
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-advanced.R",
+      "prior_api_migration_sha256": "0187688a269367afee3464a579c49bedebecdca7785c794d1eed4caeaccaaaea",
+      "current_source_sha256": "097baf2a20123247e893cbc44b30e840f2d290dff43e079717cd24a5818e5f1a",
+      "reason": "Move authored native center upward to reserve legend space without changing radial bounds or supplied values."
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-advanced.R",
+      "prior_api_migration_sha256": "d0cec931d99ced9d0f0b71b7c29b253fbd86cecf831691e826d2c3a25ebf5f4f",
+      "current_source_sha256": "d2347c740cc32bdc8b4b2dfe28348045168a7f7fe71a37f97b3952907a500450",
+      "reason": "Clear opposing native layout anchors so the explicitly requested 18px cells actually render at 18px."
+    },
+    {
+      "source": "inst/examples/plotengine/readme/api-level-native.R",
+      "prior_api_migration_sha256": "94e0277e180c376f12a5cd952ccac0761576702c5a71269d3c19870d6d66355a",
+      "current_source_sha256": "03c13cc99dd5b7fdf1da71b9de4e8b8fc68defee2654ff4c13ff99c3ee184a8f",
+      "reason": "Coordinate the authored bottom legend at 8px with native slider bottom38; supplied values and axis mapping unchanged."
+    }
+  ]
+}

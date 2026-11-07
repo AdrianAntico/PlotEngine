@@ -69,7 +69,13 @@ class RestorationTests(unittest.TestCase):
   for row in proof['programs']:
    self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
    self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
-   self.assertEqual(hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest(),row['current_source_sha256'])
+   current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
+   followup=json.loads((EX/'VISUAL-CLOSURE-EXAMPLE-CHANGES.json').read_text(encoding='utf-8'))
+   self.assertEqual(followup['historical_api_migration_sha256'],hashlib.sha256((EX/'API-MIGRATION.json').read_bytes()).hexdigest())
+   changes={r['source']:r for r in followup['changes']};self.assertEqual(len(changes),6)
+   if row['source'] in changes:
+    change=changes[row['source']];self.assertEqual(change['prior_api_migration_sha256'],row['current_source_sha256']);self.assertTrue(change['reason']);self.assertEqual(current,change['current_source_sha256'])
+   else:self.assertEqual(current,row['current_source_sha256'])
  def test_all_families_and_themes(self):
   records=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'))['examples'];calls=set()
   for r in records:
