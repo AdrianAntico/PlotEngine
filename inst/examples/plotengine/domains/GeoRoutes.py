@@ -1,47 +1,27 @@
+"""Supplied city-to-city segments. These are not navigated paths."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'x':[5.,17.],'y':[5.,5.],'tx':[17.,11.],'ty':[5.,17.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+routes = pl.read_csv(here / "routes.csv")
 chart = pe.GeoRoutes(
-    data=data,
-    from_longitude='x',
-    from_latitude='y',
-    to_longitude='tx',
-    to_latitude='ty',
-    map=map,
-    TitleParams=pe.TitleParams(text="GeoRoutes"),
+    routes,
+    "from_longitude",
+    "from_latitude",
+    "to_longitude",
+    "to_latitude",
+    map=resource,
+    name="segment",
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Supplied city-to-city segments",
+        subtext="Natural Earth 110m. Segments are not navigated paths.",
+    ),
 )
+print(routes.height, "segments")

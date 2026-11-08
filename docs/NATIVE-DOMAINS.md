@@ -4,9 +4,9 @@
 
 These are actual installed R and Python outputs. Construction keeps supplied values authoritative. Typed Params customize native presentation; partial Params inherit the constructor’s coordinate defaults. None/NULL as a constructor configuration argument means no additional configuration; explicit clearing inside Params and subsequent Update follows the existing typed lifecycle.
 
-MapDefinition is a detached local GeoJSON resource, not an application-global map registry. It supports named Polygon/MultiPolygon FeatureCollections in longitude/latitude, with content-addressed native identity. The synthetic CC0 fixture is illustrative, not an actual country. Unknown regions, duplicate choropleth rows and invalid geographic coordinates refuse.
+MapDefinition is a detached local GeoJSON resource, not an application-global map registry. It supports named Polygon/MultiPolygon FeatureCollections in longitude/latitude, with content-addressed native identity. The geographic examples use Natural Earth 110m admin-0 countries, bundled in this package and dedicated to the public domain by Natural Earth. Properties are reduced to name and coordinates are rounded to 3 decimal degrees. The synthetic three-region CC0 fixture remains for contract tests and is not a country. SVG maps and executable projections are intentionally unsupported. Unknown regions, duplicate choropleth rows and invalid geographic coordinates refuse. No runtime map service is used.
 
-ThemeRiver requires a complete supplied x/category grid and nonnegative magnitudes. Typed dates/datetimes select native time axes; numeric ordered x selects a value axis. Textual dates require explicit SingleAxisParams(type="time"). Missing observations are never filled with zero. MatrixHeatmap consumes supplied cells, not correlations. Polar angles default to degrees over 0–360. GeoBubbles maps supplied magnitudes to a native diameter range; diameter is not area or a newly computed observation. Stacks never normalize. Lines(smooth=TRUE) is graphical interpolation, not fitting.
+ThemeRiver requires a complete supplied x/category grid and nonnegative magnitudes. Typed dates/datetimes select native time axes; numeric ordered x selects a value axis. Textual dates require explicit SingleAxisParams(type="time"). Missing observations are never filled with zero. MatrixHeatmap consumes supplied cells, not correlations. Polar angles default to degrees over 0–360. GeoBubbles maps one supplied magnitude to both a native diameter range and a color ramp; diameter is not area or a newly computed observation. Stacks never normalize. Lines(smooth=TRUE) is graphical interpolation, not fitting.
 
 FlowGL uses the locally bundled GL extension and native continuous particle advection over supplied vector components. Its graphical interpolation/trajectories are not scientific estimates. Actual native particles can remain model_applied indefinitely; wait_painted/Snapshot completion is not promised for continuous animation. No completion acknowledgment is fabricated. Static PNG export of GL is not newly qualified.
 
@@ -30,51 +30,30 @@ Supplied-data construction, targeted presentation, save/reopen and responsive na
 <summary>Python / Polars — complete Choropleth program</summary>
 
 ```python
+"""Synthetic display index on Natural Earth countries. Not a measurement."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'region':['West','East','North'],'value':[1.0000000000000002,2.,3.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+index = pl.read_csv(here / "country-display-index.csv")
 chart = pe.Choropleth(
-    data=data,
-    region='region',
-    value='value',
-    map=map,
-    TitleParams=pe.TitleParams(text="Choropleth"),
+    index,
+    "region",
+    "value",
+    map=resource,
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Synthetic display index by country",
+        subtext="Natural Earth 110m. Not a measurement.",
+    ),
 )
+print(index.height, "regions")
 ```
 
 </details>
@@ -85,37 +64,32 @@ chart = pe.Choropleth(
 ```r
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    region=c('West','East','North'),value=c(1.0000000000000002,2,3)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+index <- fread(file.path(root, "country-display-index.csv"))
 chart <- Choropleth(
-    data=data,
-    region='region',
-    value='value',
-    map=map,
-    TitleParams=TitleParams(text="Choropleth")
+  data = index,
+  region = "region",
+  value = "value",
+  map = resource,
+  height = 620,
+  TitleParams = TitleParams(
+    text = "Synthetic display index by country",
+    subtext = "Natural Earth 110m. Not a measurement."
+  )
 )
+cat(nrow(index), "regions\n")
 ```
 
 ![Installed Choropleth R](../man/figures/domains/Choropleth-r.png)
@@ -136,51 +110,32 @@ Supplied-data construction, targeted presentation, save/reopen and responsive na
 <summary>Python / Polars — complete GeoPoints program</summary>
 
 ```python
+"""Cities on a local Natural Earth map. Coordinates are supplied."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'lon':[5.,17.,11.],'lat':[5.,5.,17.],'value':[1.,2.,3.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+cities = pl.read_csv(here / "cities.csv")
 chart = pe.GeoPoints(
-    data=data,
-    longitude='lon',
-    latitude='lat',
-    map=map,
-    TitleParams=pe.TitleParams(text="GeoPoints"),
+    cities,
+    "longitude",
+    "latitude",
+    map=resource,
+    name="city",
+    symbolSize=9,
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Cities on a local world map",
+        subtext="Natural Earth 110m. Supplied city centers.",
+    ),
 )
+print(cities.height, "cities")
 ```
 
 </details>
@@ -191,37 +146,34 @@ chart = pe.GeoPoints(
 ```r
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    lon=c(5,17,11),lat=c(5,5,17),value=c(1,2,3)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+cities <- fread(file.path(root, "cities.csv"))
 chart <- GeoPoints(
-    data=data,
-    longitude='lon',
-    latitude='lat',
-    map=map,
-    TitleParams=TitleParams(text="GeoPoints")
+  data = cities,
+  longitude = "longitude",
+  latitude = "latitude",
+  name = "city",
+  symbolSize = 9,
+  height = 620,
+  map = resource,
+  TitleParams = TitleParams(
+    text = "Cities on a local world map",
+    subtext = "Natural Earth 110m. Supplied city centers."
+  )
 )
+cat(nrow(cities), "cities\n")
 ```
 
 ![Installed GeoPoints R](../man/figures/domains/GeoPoints-r.png)
@@ -242,53 +194,33 @@ Supplied-data construction, targeted presentation, save/reopen and responsive na
 <summary>Python / Polars — complete GeoRoutes program</summary>
 
 ```python
+"""Supplied city-to-city segments. These are not navigated paths."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'x':[5.,17.],'y':[5.,5.],'tx':[17.,11.],'ty':[5.,17.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+routes = pl.read_csv(here / "routes.csv")
 chart = pe.GeoRoutes(
-    data=data,
-    from_longitude='x',
-    from_latitude='y',
-    to_longitude='tx',
-    to_latitude='ty',
-    map=map,
-    TitleParams=pe.TitleParams(text="GeoRoutes"),
+    routes,
+    "from_longitude",
+    "from_latitude",
+    "to_longitude",
+    "to_latitude",
+    map=resource,
+    name="segment",
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Supplied city-to-city segments",
+        subtext="Natural Earth 110m. Segments are not navigated paths.",
+    ),
 )
+print(routes.height, "segments")
 ```
 
 </details>
@@ -299,39 +231,35 @@ chart = pe.GeoRoutes(
 ```r
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    x=c(5,17),y=c(5,5),tx=c(17,11),ty=c(5,17)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+routes <- fread(file.path(root, "routes.csv"))
 chart <- GeoRoutes(
-    data=data,
-    from_longitude='x',
-    from_latitude='y',
-    to_longitude='tx',
-    to_latitude='ty',
-    map=map,
-    TitleParams=TitleParams(text="GeoRoutes")
+  data = routes,
+  from_longitude = "from_longitude",
+  from_latitude = "from_latitude",
+  to_longitude = "to_longitude",
+  to_latitude = "to_latitude",
+  name = "segment",
+  height = 620,
+  map = resource,
+  TitleParams = TitleParams(
+    text = "Supplied city-to-city segments",
+    subtext = "Natural Earth 110m. Segments are not navigated paths."
+  )
 )
+cat(nrow(routes), "segments\n")
 ```
 
 ![Installed GeoRoutes R](../man/figures/domains/GeoRoutes-r.png)
@@ -1048,52 +976,33 @@ Supplied-data construction, targeted presentation, save/reopen and responsive na
 <summary>Python / Polars — complete GeoBubbles program</summary>
 
 ```python
+"""One supplied index controls both diameter and color. Not a measurement."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'lon':[5.,17.,11.],'lat':[5.,5.,17.],'value':[1.,2.,3.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+cities = pl.read_csv(here / "cities.csv")
 chart = pe.GeoBubbles(
-    data=data,
-    longitude='lon',
-    latitude='lat',
-    value='value',
-    map=map,
-    TitleParams=pe.TitleParams(text="GeoBubbles"),
+    cities,
+    "longitude",
+    "latitude",
+    "magnitude",
+    map=resource,
+    name="city",
+    symbolSize=(10, 36),
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Supplied magnitudes as geographic symbols",
+        subtext="Diameter and color encode the same synthetic display index.",
+    ),
 )
+print(cities.height, "cities")
 ```
 
 </details>
@@ -1104,38 +1013,35 @@ chart = pe.GeoBubbles(
 ```r
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    lon=c(5,17,11),lat=c(5,5,17),value=c(1,2,3)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+cities <- fread(file.path(root, "cities.csv"))
 chart <- GeoBubbles(
-    data=data,
-    longitude='lon',
-    latitude='lat',
-    value='value',
-    map=map,
-    TitleParams=TitleParams(text="GeoBubbles")
+  data = cities,
+  longitude = "longitude",
+  latitude = "latitude",
+  value = "magnitude",
+  name = "city",
+  symbolSize = c(10, 36),
+  height = 620,
+  map = resource,
+  TitleParams = TitleParams(
+    text = "Supplied magnitudes as geographic symbols",
+    subtext = "Diameter and color encode the same synthetic display index."
+  )
 )
+cat(nrow(cities), "cities\n")
 ```
 
 ![Installed GeoBubbles R](../man/figures/domains/GeoBubbles-r.png)

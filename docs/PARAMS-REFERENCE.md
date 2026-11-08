@@ -274,6 +274,8 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 
 `TooltipParams(formatter="{b}: {c}")` is an ordinary native template. `TooltipParams(formatterJS=JS(...))` is an executable callback and still requires Trust. The two alternatives are mutually exclusive.
 
+`color` and `ColorParams` are the mutually exclusive arms of one native `color` value: an ordinary palette string or sequence, or a typed gradient, pattern, or image. `backgroundColor` and `BackgroundColorParams` are the same split for the chart background. A series mark color stays on `ItemStyleParams` and is independent of both.
+
 Native construction uses `NativeChart(SeriesParams=SeriesParams(...), AxisParams=...)`. Domain models such as data, themes, layers and Display layouts are not mechanically renamed.
 
 [AutoPlots coverage and unresolved routes](AUTOPLOTS-CAPABILITY-COVERAGE.md) distinguish signature/schema reachability from actual runtime verification.

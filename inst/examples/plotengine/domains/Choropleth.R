@@ -1,33 +1,28 @@
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    region=c('West','East','North'),value=c(1.0000000000000002,2,3)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+index <- fread(file.path(root, "country-display-index.csv"))
 chart <- Choropleth(
-    data=data,
-    region='region',
-    value='value',
-    map=map,
-    TitleParams=TitleParams(text="Choropleth")
+  data = index,
+  region = "region",
+  value = "value",
+  map = resource,
+  height = 620,
+  TitleParams = TitleParams(
+    text = "Synthetic display index by country",
+    subtext = "Natural Earth 110m. Not a measurement."
+  )
 )
+cat(nrow(index), "regions\n")

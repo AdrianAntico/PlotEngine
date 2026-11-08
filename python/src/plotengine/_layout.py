@@ -20,7 +20,21 @@ def diagram(rows,ids):
         result[key]=(a+1,c+1,b-a+1,d-c+1)
     return result,len(cells[0])
 
+def _typed_layout(value, name):
+    # Named width maps stay as authored. Typed breakpoint/aspect values unwrap here
+    # so the legacy display dict and DisplayParams reach the same layout engine.
+    if isinstance(value, dict):
+        return value
+    from ._configuration import ComponentsParams
+    from .display_params import DisplayAspectParams, DisplayBreakpointParams, _layout_collection_value
+    expected = DisplayBreakpointParams if name == 'breakpoints' else DisplayAspectParams
+    if isinstance(value, (expected, ComponentsParams)):
+        return _layout_collection_value(value, name)
+    return value
+
 def placement(n, *, ids=None, layout=None, widths=None, breakpoints=None, gap=18,min_column=280,row_height=220,aspects=None):
+    if breakpoints is not None:breakpoints=_typed_layout(breakpoints,'breakpoints')
+    if aspects is not None:aspects=_typed_layout(aspects,'aspects')
     ids=list(ids) if isinstance(ids,(list,tuple)) else [f'view_{i+1}' for i in range(n)] if ids is None else ids
     if not isinstance(ids,list) or len(ids)!=n or any(not isinstance(x,str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*',x) for x in ids) or len(set(ids))!=n:_fail('unique letter-led panel ids required')
     if any(type(x) not in (int,float) or not math.isfinite(x) or x<0 or x>2000 for x in (gap,min_column,row_height)) or min_column<100 or row_height<100:_fail('finite pixel gap/min_column/row_height required')

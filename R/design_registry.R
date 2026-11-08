@@ -615,6 +615,23 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   }
   chart$option<-.vi_native_resolve(option,user=patch)
   if(length(explicit))chart$option<-.vi_native_resolve(chart$option,user=explicit)
+  # Authored map labels keep show/color. Theme paper still backs the label so
+  # emphasis text stays readable, matching the Python theme painter.
+  if(length(chart$option$series)) {
+   parts<-.vi_config_components(chart$option$series)
+   single<-is.list(chart$option$series)&&!is.null(names(chart$option$series))
+   paper<-chart$option$backgroundColor
+   if(is.character(paper)&&length(paper)==1L&&!is.na(paper)&&nzchar(paper)) {
+    changed<-FALSE
+    for(i in seq_along(parts)) if(is.list(parts[[i]])&&identical(parts[[i]]$type,"map")&&is.list(parts[[i]]$label)&&is.null(parts[[i]]$label$backgroundColor)) {
+     parts[[i]]$label$backgroundColor<-paper
+     if(is.null(parts[[i]]$label$padding))parts[[i]]$label$padding<-list(2L,4L)
+     if(is.null(parts[[i]]$label$borderRadius))parts[[i]]$label$borderRadius<-3L
+     changed<-TRUE
+    }
+    if(changed)chart$option$series<-if(isTRUE(single))parts[[1L]] else parts
+   }
+  }
   chart$option<-.vi_lift_dark_text(chart$option, native=explicit)
   chart$option<-.vi_geometry_guides(chart$option, prior, native)
   chart$option<-.vi_forest_title_media(chart$option,.vi_object_merge(if(is.null(prior))list() else prior,native))

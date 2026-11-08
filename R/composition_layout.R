@@ -15,6 +15,8 @@
  });names(positions)<-ids;list(positions=positions,columns=n)
 }
 .vi_layout_options <- function(n,ids=NULL,layout=NULL,widths=NULL,breakpoints=list(),gap=18,min_column=280,row_height=220,aspects=list()) {
+ if(inherits(breakpoints,c("pe_components_params","pe_display_breakpoint_params")))breakpoints<-.pe_layout_collection_value(breakpoints,"breakpoints")
+ if(inherits(aspects,c("pe_components_params","pe_display_aspect_params")))aspects<-.pe_layout_collection_value(aspects,"aspects")
  if(is.null(ids))ids<-paste0("view_",seq_len(n))
  if(!is.character(ids)||length(ids)!=n||anyNA(ids)||anyDuplicated(ids)||any(!grepl("^[A-Za-z][A-Za-z0-9_-]*$",ids))) .vi_layout_error("unique letter-led panel ids required")
  for(v in list(gap,min_column,row_height))if(!is.numeric(v)||length(v)!=1||!is.finite(v)||v<0||v>2000) .vi_layout_error("finite pixel sizing required")

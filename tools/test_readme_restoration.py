@@ -43,7 +43,7 @@ class RestorationTests(unittest.TestCase):
   self.assertEqual(len(images),baseline['image_references']);self.assertEqual(digest(images),baseline['image_multiset_sha256'])
  def test_no_anonymous_configuration_returns(self):
   from check_configuration_consistency import inventory
-  result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);self.assertEqual(len(result['fields']),10929)
+  result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);self.assertEqual(len(result['fields']),10940)
  def test_progressive_disclosure_and_visible_indexes(self):
   from build_readme_m6 import THEME_GROUPS,family_anchor
   text=render();stats=check_readme_disclosures(text);self.assertEqual(stats['maximum_depth'],3)

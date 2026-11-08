@@ -1,45 +1,26 @@
+"""Cities on a local Natural Earth map. Coordinates are supplied."""
+import json
+from pathlib import Path
 import plotengine as pe
 import polars as pl
 
-data = pl.DataFrame(
-    {'lon':[5.,17.,11.],'lat':[5.,5.,17.],'value':[1.,2.,3.]}
+here = Path(__file__).resolve().parent
+world = json.loads(
+    (here / "ne_110m_admin_0_countries.geojson").read_text(encoding="utf-8")
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions. No geographic inference.
-map = pe.MapDefinition(
-    name="Synthetic regions",
-    geojson={'type': 'FeatureCollection',
-     'features': [{'type': 'Feature',
-                   'properties': {'name': 'West'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[0, 0],
-                                                 [10, 0],
-                                                 [10, 10],
-                                                 [0, 10],
-                                                 [0, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'East'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[12, 0],
-                                                 [22, 0],
-                                                 [22, 10],
-                                                 [12, 10],
-                                                 [12, 0]]]}},
-                  {'type': 'Feature',
-                   'properties': {'name': 'North'},
-                   'geometry': {'type': 'Polygon',
-                                'coordinates': [[[6, 12],
-                                                 [16, 12],
-                                                 [16, 22],
-                                                 [6, 22],
-                                                 [6, 12]]]}}]},
-)
-
+resource = pe.MapDefinition("Natural Earth 110m countries", world)
+cities = pl.read_csv(here / "cities.csv")
 chart = pe.GeoPoints(
-    data=data,
-    longitude='lon',
-    latitude='lat',
-    map=map,
-    TitleParams=pe.TitleParams(text="GeoPoints"),
+    cities,
+    "longitude",
+    "latitude",
+    map=resource,
+    name="city",
+    symbolSize=9,
+    height=620,
+    TitleParams=pe.TitleParams(
+        text="Cities on a local world map",
+        subtext="Natural Earth 110m. Supplied city centers.",
+    ),
 )
+print(cities.height, "cities")

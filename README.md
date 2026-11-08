@@ -25,7 +25,7 @@ Regenerate with `python tools/build_readme_m6.py`. [Build and verification instr
 
 ## Expanded plot types
 
-12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use local synthetic CC0 regions; no online map service is required.
+12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use a locally bundled Natural Earth 110m country map. SVG maps are not accepted. No online map service is required.
 
 | Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |
 | --- | --- | --- | --- |

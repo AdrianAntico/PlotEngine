@@ -222,3 +222,35 @@ def test_other_chart_families_partition_or_refuse():
         _engine_Gauge(pl.DataFrame({"name": ["Roaster"], "reading": [40]}), value="reading", label="name", min=0, max=100, group="name")
     with pytest.raises(_engine_VIError, match="does not partition"):
         _engine_Treemap(pl.DataFrame({"id": ["root"], "parent": [None], "value": [1]}), roots=["root"], group="id")
+
+
+def test_typed_breakpoints_match_the_named_width_layout():
+    d = ledger()
+    advanced = _engine_Lines(
+        d, x="Date", y="Revenue", group="Region", title="Revenue",
+        display={
+            "type": "grid",
+            "layout": ["North North", "East West"],
+            "breakpoints": vi.ComponentsParams(vi.DisplayBreakpointParams(700, ["North", "East", "West"])),
+            "widths": [2, 1],
+            "aspects": vi.ComponentsParams(vi.DisplayAspectParams("East", 1.5)),
+        },
+    )
+    assert advanced.inspect()["layout"]["breakpoints"]["700"] == ["North", "East", "West"]
+    assert advanced.charts[0].option["title"]["text"] == "Revenue"
+    html = advanced.to_html()
+    assert "max-width:700px" in html and "span 2" in html
+    assert ">North</h3>" in html and ">East</h3>" in html and ">West</h3>" in html
+
+
+def test_long_group_labels_remain_in_the_partition_header():
+    label = "Northwest planning desk \u2014 primary series"
+    d = pl.DataFrame({"Date": [1, 2, 3, 4], "Revenue": [1, 2, 3, 4], "Desk": [label] * 4})
+    board = _engine_Lines(d, x="Date", y="Revenue", group="Desk", display="grid")
+    html = board.to_html()
+    assert label in html
+    assert 'class="vi-partition-header"' in html
+    assert "overflow-wrap:anywhere" in html
+    assert ".vi-partition-header{display:none" not in html
+    assert board.titles == [label]
+    assert board.ids != [label]

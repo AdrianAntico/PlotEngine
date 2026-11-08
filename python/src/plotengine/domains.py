@@ -118,54 +118,126 @@ def _components(**values):
     return {k:v for k,v in values.items() if v is not None}
 
 
+def _geo_base(resource_id):
+    """Readable local-map frame. layoutCenter does not replace option.geo.top."""
+    from .styles import EmphasisParams, GeoParams as GP, ItemStyleParams, LabelParams, ScaleLimitParams
+    return GP(
+        map=resource_id, roam=True, top=75, bottom=60, aspectScale=0.75,
+        layoutCenter=['50%', '52%'], layoutSize='92%', animation=False,
+        ItemStyleParams=ItemStyleParams(areaColor='#1c2e3d', borderColor='#9ec3d6', borderWidth=0.6),
+        LabelParams=LabelParams(show=False, color='#e7f2f8'),
+        EmphasisParams=EmphasisParams(
+            ItemStyleParams=ItemStyleParams(areaColor='#31556f'),
+            LabelParams=LabelParams(show=True, color='#f7fbff')),
+        ScaleLimitParams=ScaleLimitParams(min=1, max=16))
+
+
+def _item_tooltip(authored):
+    from .styles import TooltipParams as TP
+    return _defaults(TP(trigger='item'), authored)
+
+
+def _quiet_legend(authored):
+    # The color scale or the labels already identify the series. A second
+    # legend sits on the scale for a single geographic series.
+    from .styles import LegendParams as LP
+    return _defaults(LP(show=False), authored)
+
+
+def _names(data, column):
+    if column is None:
+        return None
+    if data.schema[column] not in (pl.Utf8, pl.String) or data[column].null_count() or not data[column].str.len_chars().gt(0).all():
+        raise ValueError('name requires nonempty strings')
+    return data[column].to_list()
+
+
+def _marker(visual_map):
+    style=dict(borderColor='#10202c', borderWidth=1)
+    if visual_map is None:
+        style['color']='#f6c445'
+    return style
+
+
+def _named(series, names):
+    if names is None:
+        return series
+    series['label']=dict(show=True, formatter='{b}', color='#f7fbff', fontSize=11, position='right')
+    series['labelLayout']=dict(hideOverlap=True)
+    series['emphasis']=dict(label=dict(show=True), itemStyle=dict(borderColor='#f8fafc', borderWidth=1.5))
+    return series
+
+
 def Choropleth(data: pl.DataFrame, region: str, value: str, *, map: dict,
                theme='nocturne', width='100%', height=460, SeriesParams=None,
-               VisualMapParams=None, TitleParams=None):
+               VisualMapParams=None, TitleParams=None, TooltipParams=None, LegendParams=None):
     """Color caller-supplied named regions; missing regions stay unmeasured.
 
     Supply VisualMapParams(min=...,max=...) to select an explicit scientific
-    color domain. Native roam, region selection and tooltip remain available.
+    color domain. Labels stay hidden until emphasis so a full country map
+    remains readable. Native roam, region selection and item tooltips remain.
+    SVG maps are not accepted by MapDefinition.
     """
-    from .styles import VisualMapParams as VM
+    from .styles import InRangeParams, VisualMapParams as VM
     d=_table(data,[region,value],[value]);resource=_resource(map)
     names=[f['properties']['name'] for f in resource['geoJSON']['features']]
     if d[region].null_count() or d[region].n_unique()!=len(d) or any(n not in names for n in d[region]):raise ValueError('Supply one value per known region; no implicit aggregation')
-    s=dict(type='map',id='regions',map=resource['id'],roam=True,top=75,bottom=60,selectedMode='multiple',showLegendSymbol=False,label=dict(show=True),
+    s=dict(type='map',id='regions',name='Regions',map=resource['id'],roam=True,top=75,bottom=60,
+           selectedMode='multiple',showLegendSymbol=False,aspectScale=0.75,layoutCenter=['50%','48%'],layoutSize='90%',
+           animation=False,itemStyle=dict(borderColor='#d7e7f0',borderWidth=0.6),label=dict(show=False,color='#e7f2f8'),
+           emphasis=dict(itemStyle=dict(borderColor='#f7fbff',borderWidth=1),label=dict(show=True,color='#f7fbff')),
            data=[dict(name=n,value=v) for n,v in d.select(region,value).iter_rows()])
     s=_series(s,SeriesParams)
-    vm=_defaults(VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=10),VisualMapParams)
-    return _finish(d,[s],_components(VisualMapParams=vm,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    ramp=InRangeParams(color=['#16324F','#1D6A9A','#3EC6E0','#F4E04D'])
+    vm=_defaults(VM(id='pe-domain-values',min=d[value].min(),max=d[value].max(),orient='horizontal',left='center',bottom=8,InRangeParams=ramp),VisualMapParams)
+    return _finish(d,[s],_components(VisualMapParams=vm,TitleParams=TitleParams,TooltipParams=_item_tooltip(TooltipParams),LegendParams=_quiet_legend(LegendParams)),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoPoints(data: pl.DataFrame, longitude: str, latitude: str, *, map: dict,
               value: str | None=None, symbolSize: float=12, theme='nocturne',
-              width='100%',height=460,SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None):
-    """Supplied longitude/latitude points over a local map. No projection inference."""
-    from .styles import GeoParams as GP
-    d=_table(data,[longitude,latitude]+([value] if value else []),[longitude,latitude]+([value] if value else []));resource=_resource(map)
+              width='100%',height=460,SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None,
+              name: str | None=None, TooltipParams=None, LegendParams=None):
+    """Supplied longitude/latitude points over a local map. No projection inference.
+
+    name, when supplied, is the visible label and tooltip identity. It is not
+    inserted into the numeric value array.
+    """
+    cols=[longitude,latitude]+([value] if value else [])
+    d=_table(data,cols+([name] if name else []),cols);resource=_resource(map)
     if not d[longitude].is_between(-180,180).all() or not d[latitude].is_between(-90,90).all():raise ValueError('Coordinates use longitude [-180,180], latitude [-90,90]')
-    s=dict(type='scatter',id='locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',data=[dict(id=str(i),value=list(row)) for i,row in enumerate(d.select(longitude,latitude,*([value] if value else [])).iter_rows())])
+    labels=_names(d,name)
+    rows=[]
+    for i,row in enumerate(d.select(*cols).iter_rows()):
+        item=dict(id=str(i),value=list(row))
+        if labels is not None:item['name']=labels[i]
+        rows.append(item)
+    s=_named(dict(type='scatter',id='locations',name='Locations',coordinateSystem='geo',symbolSize=symbolSize,
+                  selectedMode='multiple',animation=False,itemStyle=_marker(VisualMapParams),data=rows),labels)
     s=_series(s,SeriesParams)
     if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
-    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True,top=75,bottom=60),GeoParams),VisualMapParams=VisualMapParams,TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    return _finish(d,[s],_components(GeoParams=_defaults(_geo_base(resource['id']),GeoParams),VisualMapParams=VisualMapParams,TitleParams=TitleParams,TooltipParams=_item_tooltip(TooltipParams),LegendParams=_quiet_legend(LegendParams)),theme=theme,width=width,height=height,resources=[resource])
 
 
 def GeoRoutes(data: pl.DataFrame, from_longitude: str, from_latitude: str,
               to_longitude: str, to_latitude: str, *, map: dict,
               theme='nocturne',width='100%',height=460,SeriesParams=None,
-              GeoParams=None,TitleParams=None):
+              GeoParams=None,TitleParams=None,name: str | None=None,TooltipParams=None,LegendParams=None):
     """Directed supplied origin/destination segments; no routing or optimization."""
-    from .styles import GeoParams as GP
     cols=[from_longitude,from_latitude,to_longitude,to_latitude]
-    d=_table(data,cols,cols);resource=_resource(map)
+    d=_table(data,cols+([name] if name else []),cols);resource=_resource(map)
     for c,bound in zip(cols,[180,90,180,90]):
         if not d[c].is_between(-bound,bound).all():raise ValueError('Routes require geographic longitude/latitude')
-    s=dict(type='lines',id='routes',coordinateSystem='geo',symbol=['none','arrow'],symbolSize=9,
-           lineStyle=dict(width=2,opacity=.85,curveness=.15),
-           data=[dict(id=str(i),coords=[list(row[:2]),list(row[2:])]) for i,row in enumerate(d.select(cols).iter_rows())])
+    labels=_names(d,name)
+    rows=[]
+    for i,row in enumerate(d.select(cols).iter_rows()):
+        item=dict(id=str(i),coords=[list(row[:2]),list(row[2:])])
+        if labels is not None:item['name']=labels[i]
+        rows.append(item)
+    s=dict(type='lines',id='routes',name='Segments',coordinateSystem='geo',symbol=['none','arrow'],symbolSize=8,
+           animation=False,lineStyle=dict(width=1.6,opacity=0.92,curveness=0.18,color='#67e8f9'),data=rows)
     s=_series(s,SeriesParams)
     if GeoParams is not None and 'map' in GeoParams.native() and GeoParams.native()['map']!=resource['id']:raise ValueError('GeoParams.map must match the supplied MapDefinition')
-    return _finish(d,[s],_components(GeoParams=_defaults(GP(map=resource['id'],roam=True,top=75,bottom=60),GeoParams),TitleParams=TitleParams),theme=theme,width=width,height=height,resources=[resource])
+    return _finish(d,[s],_components(GeoParams=_defaults(_geo_base(resource['id']),GeoParams),TitleParams=TitleParams,TooltipParams=_item_tooltip(TooltipParams),LegendParams=_quiet_legend(LegendParams)),theme=theme,width=width,height=height,resources=[resource])
 
 
 def ThemeRiver(data: pl.DataFrame, x: str, value: str, group: str, *,
@@ -269,19 +341,21 @@ def MatrixHeatmap(data: pl.DataFrame,x: str,y: str,value: str,*,
 
 def GeoBubbles(data: pl.DataFrame,longitude: str,latitude: str,value: str,*,map: dict,
                symbolSize=(8,40),theme='nocturne',width='100%',height=460,
-               SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None):
-    """Geographic symbols sized by an explicit native mapping of supplied values.
+               SeriesParams=None,GeoParams=None,VisualMapParams=None,TitleParams=None,
+               name: str | None=None,TooltipParams=None,LegendParams=None):
+    """Geographic symbols sized and colored by one supplied magnitude.
 
     symbolSize is the native diameter range, not area or a new measurement.
-    No regional aggregation is performed. Custom visual-map domains override
-    the observed min/max display range.
+    Color uses the same supplied column. No regional aggregation is performed.
+    Custom visual-map domains override the observed min/max display range.
     """
     from .styles import VisualMapParams as VM, InRangeParams
-    d=_table(data,[longitude,latitude,value],[longitude,latitude,value])
+    d=_table(data,[longitude,latitude,value]+([name] if name else []),[longitude,latitude,value])
     if d[value].min()<0:raise ValueError('GeoBubbles requires nonnegative supplied magnitudes')
     if len(symbolSize)!=2 or any(type(v) not in (int,float) or not math.isfinite(v) or v<=0 for v in symbolSize) or symbolSize[0]>symbolSize[1]:raise ValueError('symbolSize requires an ordered positive diameter range')
-    vm=_defaults(VM(dimension=2,min=d[value].min(),max=d[value].max(),show=False,InRangeParams=InRangeParams(symbolSize=list(symbolSize))),VisualMapParams)
-    return GeoPoints(d,longitude,latitude,map=map,value=value,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams)
+    encoding=InRangeParams(symbolSize=list(symbolSize),color=['#7dd3fc','#fbbf24','#f97316'])
+    vm=_defaults(VM(dimension=2,min=d[value].min(),max=d[value].max(),show=True,orient='horizontal',left='center',bottom=8,InRangeParams=encoding),VisualMapParams)
+    return GeoPoints(d,longitude,latitude,map=map,value=value,name=name,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams,TooltipParams=TooltipParams,LegendParams=LegendParams)
 
 
 def FlowGL(data: pl.DataFrame,x: str,y: str,u: str,v: str,*,particleDensity=32,

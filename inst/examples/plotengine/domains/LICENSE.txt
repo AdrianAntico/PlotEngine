@@ -1,2 +1,22 @@
 Synthetic three-region demonstration geometry authored for PlotEngine.
 CC0 1.0 Universal public-domain dedication. This is not a real geographic jurisdiction.
+regions.geojson is that fixture and remains the contract-test map.
+
+ne_110m_admin_0_countries.geojson is derived from Natural Earth 1:110m
+Admin 0 Countries, version 5.1.1, which Natural Earth dedicates to the
+public domain. https://www.naturalearthdata.com/
+Properties are reduced to the Natural Earth NAME field, stored as name.
+Coordinates are rounded to 3 decimal degrees. Antarctica is unsplit.
+This is the Natural Earth coastline, not an independently surveyed boundary.
+
+country-display-index.csv is a synthetic display fixture. One row per
+Natural Earth name. The value is not a measurement, estimate, or rank.
+
+cities.csv coordinates are supplied city-center approximations at 4 decimal
+degrees. They are not survey monuments. magnitude is a synthetic display
+index, not a measurement. routes.csv copies those coordinates into supplied
+origin/destination segments. segment is a supplied label. The segments are
+not navigated paths.
+
+MapDefinition does not accept SVG or executable projections and does not
+call an online map service.

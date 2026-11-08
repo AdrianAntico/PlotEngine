@@ -1,35 +1,31 @@
 library(PlotEngine)
 library(data.table)
-
-data <- data.table(
-    x=c(5,17),y=c(5,5),tx=c(17,11),ty=c(5,17)
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- args[grepl("^--file=", args)]
+here <- if (length(file_arg)) dirname(sub("^--file=", "", file_arg[[1]])) else getwd()
+local <- file.path(here, "ne_110m_admin_0_countries.geojson")
+bundled <- system.file(
+  "examples/plotengine/domains/ne_110m_admin_0_countries.geojson",
+  package = "PlotEngine"
 )
-print(data)
-
-# Synthetic CC0 regions, not real jurisdictions.
-map <- MapDefinition(
-    name="Synthetic regions",
-    geojson=jsonlite::fromJSON(
-        paste0(
-            '{"type":"FeatureCollection","features":[{"type":"Feature","p',
-            'roperties":{"name":"West"},"geometry":{"type":"Polygon","coo',
-            'rdinates":[[[0,0],[10,0],[10,10],[0,10],[0,0]]]}},{"type":"F',
-            'eature","properties":{"name":"East"},"geometry":{"type":"Pol',
-            'ygon","coordinates":[[[12,0],[22,0],[22,10],[12,10],[12,0]]]',
-            '}},{"type":"Feature","properties":{"name":"North"},"geometry',
-            '":{"type":"Polygon","coordinates":[[[6,12],[16,12],[16,22],[',
-            '6,22],[6,12]]]}}]}'
-        ),
-        simplifyVector=FALSE
-    )
-)
-
+path <- if (file.exists(local)) local else bundled
+if (!nzchar(path) || !file.exists(path)) stop("Natural Earth resource is not available")
+root <- dirname(path)
+world <- jsonlite::fromJSON(path, simplifyVector = FALSE)
+resource <- MapDefinition("Natural Earth 110m countries", world)
+routes <- fread(file.path(root, "routes.csv"))
 chart <- GeoRoutes(
-    data=data,
-    from_longitude='x',
-    from_latitude='y',
-    to_longitude='tx',
-    to_latitude='ty',
-    map=map,
-    TitleParams=TitleParams(text="GeoRoutes")
+  data = routes,
+  from_longitude = "from_longitude",
+  from_latitude = "from_latitude",
+  to_longitude = "to_longitude",
+  to_latitude = "to_latitude",
+  name = "segment",
+  height = 620,
+  map = resource,
+  TitleParams = TitleParams(
+    text = "Supplied city-to-city segments",
+    subtext = "Natural Earth 110m. Segments are not navigated paths."
+  )
 )
+cat(nrow(routes), "segments\n")

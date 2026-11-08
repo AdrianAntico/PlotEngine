@@ -8,20 +8,16 @@ These are the first two detailed family atlases. Generated concepts are design t
 Gradient, overlapping, stacked, supplied percentage, signed, mixed-reference and compact-card examples reuse Areas and existing layers/native options. Missing observations remain gaps. The stacked examples use only the complete beta/gamma components; the unknown alpha value is not silently treated as a zero contribution. VI does not calculate normalization, thresholds, returns, or sentiment. The compact card's reference100, value98.44 and change−1.56% are supplied fixture values.
 
 ```python
-chart = vi.Areas(
+chart = pe.Areas(
     data=observations,
     x="step",
     y=["alpha", "beta"],
     theme="nocturne",
-    fill_opacity=0.55,
+    AreaStyleParams=pe.AreaStyleParams(opacity=0.55),
+    TitleParams=pe.TitleParams(text="Supplied signals"),
 )
-tailored = chart.customize(
-    series="beta",
-    fill_opacity=0.85,
-    area_gradient=False,
-)
-tailored.save("signals.vi")
-tailored.export("signals.html")
+pe.Save(chart, "signals.vi")
+pe.Export(chart, "signals")
 ```
 
 ```r
@@ -29,33 +25,37 @@ chart <- Areas(
   data = observations,
   x = "step",
   y = c("alpha", "beta"),
-  theme = "nocturne"
+  theme = "nocturne",
+  AreaStyleParams = AreaStyleParams(opacity = 0.55),
+  TitleParams = TitleParams(text = "Supplied signals")
 )
-tailored <- vi_customize(
-  chart,
-  series = "beta",
-  fill_opacity = 0.85,
-  area_gradient = FALSE
-)
-vi_save(tailored, "signals.rds")
-vi_save(tailored, "signals.html")
+Save(chart, "signals.rds")
+Export(chart, "signals")
 ```
 
 ## Actual Heatmap atlas
 ![Actual installed R/Python Heatmaps](../../../man/figures/visual-excellence-2/heatmap-atlas.png)
 
-Supplied category order stays explicit. A supplied domain and palette control signed comparisons; the library does not infer correlation or clustering. Null/NA cells remain missing and are not painted as zero. Small matrices show values, large matrices stay quiet, and native overlap hiding limits narrow label collisions. Native options keep priority.
+Supplied category order stays explicit. A supplied domain and VisualMapParams color ramp control signed comparisons; the library does not infer correlation or clustering. Null/NA cells remain missing and are not painted as zero. Small matrices show values, large matrices stay quiet. The color scale identifies the matrix, so the series legend stays off.
 
 ```python
-chart = vi.Heatmap(
+chart = pe.Heatmap(
     data=matrix,
     x="period",
     y="feature",
     value="intensity",
     domain=(-1, 1),
-    palette=["#3182bd", "#F8FAFC", "#ef6a55"],
     theme="nocturne",
-    cell_border_width=1,
+    VisualMapParams=pe.VisualMapParams(
+        min=-1, max=1,
+        InRangeParams=pe.InRangeParams(
+            color=["#3182bd", "#F8FAFC", "#ef6a55"]
+        ),
+    ),
+    ItemStyleParams=pe.ItemStyleParams(
+        borderWidth=1, borderColor="#18283D"
+    ),
+    LegendParams=pe.LegendParams(show=False),
 )
 ```
 
@@ -66,9 +66,17 @@ chart <- Heatmap(
   y = "feature",
   value = "intensity",
   domain = c(-1, 1),
-  palette = c("#3182bd", "#F8FAFC", "#ef6a55"),
   theme = "nocturne",
-  cell_border_width = 1
+  VisualMapParams = VisualMapParams(
+    min = -1, max = 1,
+    InRangeParams = InRangeParams(
+      color = list("#3182bd", "#F8FAFC", "#ef6a55")
+    )
+  ),
+  ItemStyleParams = ItemStyleParams(
+    borderWidth = 1, borderColor = "#18283D"
+  ),
+  LegendParams = LegendParams(show = FALSE)
 )
 ```
 
