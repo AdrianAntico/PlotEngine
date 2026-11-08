@@ -130,7 +130,7 @@ Remaining limits include live DOM relayout, merged legends/controllers, fixed-sc
 
 ## Scientific viewport proportions
 
-Use aspects={"triangle": 1} in Python or aspects=list(triangle=1) in R to keep a leaf viewport square. The value is width/height, not a scientific scale. It adds a CSS viewport around the existing chart, preserving native axes, coordinates and renderer lifecycle; it does not infer geometric projection. Nested compositions refuse aspect assignment: apply it to the intended leaf. Existing child heights remain minimum spatial requirements. An aspect-constrained viewport may leave quiet unused card space instead of stretching the scientific geometry.
+Use aspects=DisplayAspectParams(id="triangle", ratio=1) in both languages to keep a leaf viewport square. The value is width/height, not a scientific scale. It adds a CSS viewport around the existing chart, preserving native axes, coordinates and renderer lifecycle; it does not infer geometric projection. Nested compositions refuse aspect assignment: apply it to the intended leaf. Existing child heights remain minimum spatial requirements. An aspect-constrained viewport may leave quiet unused card space instead of stretching the scientific geometry.
 
 The scientific-layout examples consume explicitly labeled fixture coordinates and supplied interval endpoints through existing Surface3D, Forest and R Ternary constructors. Python Ternary is unavailable at the accepted checkpoint; no Milestone2 family is invented here.
 

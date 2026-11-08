@@ -1,0 +1,106 @@
+# Discoverable configuration composition
+
+Every native configuration position accepts its matching named Params constructor.
+Anonymous configuration lists and dictionaries refuse. `DataZoomParams` combines
+its distinct modes with explicit, autocomplete-discoverable children:
+
+```r
+DataZoomParams(
+  inside = InsideZoomParams(filterMode = "none"),
+  slider = SliderZoomParams(filterMode = "none", bottom = 38)
+)
+```
+
+```python
+pe.DataZoomParams(
+    inside=pe.InsideZoomParams(filterMode="none"),
+    slider=pe.SliderZoomParams(filterMode="none", bottom=38),
+)
+```
+
+Inside and slider constructors expose only their own pinned native properties.
+Their `type` is fixed by the constructor. Toolbox zoom is a different native
+component: `FeatureParams(ToolboxZoomParams=ToolboxZoomParams(...))`.
+
+## Arbitrary repeated components
+
+`ComponentsParams(first, second, ...)` contains typed values in argument order.
+Use it for repeated axes, titles, legends, visual maps, color stops, mark objects,
+media queries, responsive breakpoint/aspect records and other declared arrays.
+The enclosing named parameter checks the exact child type and native context.
+It does not accept anonymous lists, mixed types or duplicate authored native ids.
+A singleton matching constructor remains the simple default. No recycling occurs.
+Omitted ids use native positional semantics; author `id` on each component when
+stable native identity is required. Reordering is explicit, never inferred.
+
+```r
+AxisParams = ComponentsParams(
+  AxisParams(axis = "x", name = "Month"),
+  AxisParams(axis = "y", name = "Amount")
+)
+```
+
+```python
+AxisParams=pe.ComponentsParams(
+    pe.AxisParams(axis="x", name="Month"),
+    pe.AxisParams(axis="y", name="Amount"),
+)
+```
+
+Additional zoom modes use `DataZoomParams(ComponentsParams=ComponentsParams(
+InsideZoomParams(id="touch", ...), SliderZoomParams(id="overview", ...)))`.
+Named inside/slider modes come first, in that order; additional modes follow.
+There is no two-component limit. Duplicate ids across named/additional modes refuse.
+
+## Named configuration records
+
+`NamedComponentsParams(names=..., ComponentsParams=ComponentsParams(...))`
+represents exact native record keys, such as rich-text style names. Keys are
+unique nonempty strings; counts must match and no values recycle. Keys do not
+become ECharts component ids. For example:
+
+```python
+pe.LabelParams(
+    RichParams=pe.NamedComponentsParams(
+        names=["important", "quiet"],
+        ComponentsParams=pe.ComponentsParams(
+            pe.RichParams(fontSize=18),
+            pe.RichParams(fontSize=12),
+        ),
+    ),
+)
+```
+
+R uses the same constructors and argument names, with `c("important", "quiet")`.
+
+## Host layouts and supplied-state guides
+
+Within `DisplayParams`, and on standalone `Display` or retained `Update`, use
+`DisplayBreakpointParams(max_width, layout)` and `DisplayAspectParams(id, ratio)`;
+wrap multiple records in `ComponentsParams`. Row diagrams, panel ids and width
+weights remain ordinary arrays, since their explicit entries are data values.
+
+`GuideParams(heading, text, xlim, ylim, point)` names supplied presentation columns
+for `Evolution` and `World`. Limits are two column names; point is three names
+(x, y, literal annotation text). The existing compiler reads the first supplied
+row per state. It does not calculate scientific values or add a state authority.
+
+## Omission, clearing and persistence
+
+Omission inherits retained/default values. `None` / `NULL` clears where the native
+and scientific contracts permit. Empty `ComponentsParams()` retires an array;
+empty `DataZoomParams()` authors an empty zoom array. Explicit `replaceMerge`
+controls replacement of existing native components; ordinary targeted edits
+retain existing identities. Save/Open, callbacks and native paint keep their
+existing contracts. Lightweight live retirement remains subject to the existing
+renderer contract; this authoring change does not invent a completion ACK.
+
+## Enforcement and coverage
+
+Run `tools/check_configuration_consistency.py` with the installed package,
+`tools/check_configuration_examples.R`, and focused `test-config-consistency`
+tests in both languages. The machine-readable
+[complete surface inventory](../inst/config/public-configuration-audit.json)
+lists every exported operation, configuration field and discovery route.
+Signature/admission checks are separate from representative native/browser tests.
+No declaration-count claim substitutes for actual native runtime verification.

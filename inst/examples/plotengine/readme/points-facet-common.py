@@ -38,5 +38,10 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Plan')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Plan',
+        ),
+    ),
 )

@@ -50,8 +50,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )

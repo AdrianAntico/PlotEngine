@@ -15,7 +15,7 @@ def current_readme_api(text):
     Apply to the complete document (including fenced examples). Original-source
     metadata is checked for correspondence separately, not treated as usage.
     """
-    patterns = [r'\bdisplay\s*=\s*(?:list\(|\{|[\"\'])', r'\bvi_[A-Za-z0-9_]+', r'\bchart\.update\b',
+    patterns = [r'\b[A-Z][A-Za-z0-9]*Params\s*=\s*(?:list\s*\(|\[|\{)', r'\bDataZoomParams\s*\(\s*type\s*=', r'\bdisplay\s*=\s*(?:list\(|\{|[\"\'])', r'\bvi_[A-Za-z0-9_]+', r'\bchart\.update\b',
                 r'\bLiveSession\.select\b', r'\blive\.relayout\b',
                 r'\bselection_keys\b', r'\bdesigns?\s*=',
                 r'spec and NativeChart record', r'NativeChart and NativeChart']

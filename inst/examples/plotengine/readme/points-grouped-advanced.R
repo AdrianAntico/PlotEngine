@@ -31,13 +31,11 @@ chart <- Points(
     text = "By counter"
   ),
   theme = "editorial",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )

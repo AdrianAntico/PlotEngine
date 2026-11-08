@@ -1,0 +1,85 @@
+"""Typed authoring boundary and representative native/lifecycle verification."""
+import inspect,json,struct
+from pathlib import Path
+import pytest,polars as pl,plotengine as pe
+from plotengine._configuration import SCHEMA,UNSET
+from plotengine._public_parameters import _public_values
+
+def test_complete_public_configuration_signatures_and_collection_admission():
+    count=0
+    for kind in ('constructors','operations'):
+        for owner,fields in SCHEMA['public_api']['interface'][kind].items():
+            public=owner[0].upper()+owner[1:]+'Params' if kind=='constructors' else owner
+            sig=inspect.signature(getattr(pe,public))
+            expected={k+'_' if __import__('keyword').iskeyword(k) else k for k,v in fields.items() if 'Python' in v.get('hosts',['R','Python'])}
+            assert set(sig.parameters)==expected,public
+            assert not any(v.kind in (v.VAR_KEYWORD,v.VAR_POSITIONAL) for v in sig.parameters.values()),public
+            for key,f in fields.items():
+                if f['kind']!='params':continue
+                annotation=str(sig.parameters[key].annotation)
+                if f.get('record'):assert 'NamedComponentsParams' in annotation and 'Mapping[' not in annotation
+                if f.get('array') and f['constructor']!='dataZoom':assert 'ComponentsParams' in annotation and 'Sequence[' not in annotation
+                child=getattr(pe,f['constructor'][0].upper()+f['constructor'][1:]+'Params')()
+                context=('config:' if kind=='constructors' else 'operation:')+owner
+                with pytest.raises(TypeError):_public_values(context,{key:[child]})
+                if f.get('array') and f['constructor']!='dataZoom':
+                    native=_public_values(context,{key:pe.ComponentsParams(child)})
+                    assert isinstance(native[f['native']],list)
+                    count+=1
+                if f.get('record'):
+                    native=_public_values(context,{key:pe.NamedComponentsParams(names=['supplied'],ComponentsParams=pe.ComponentsParams(child))})
+                    assert list(native[f['native']])==['supplied'];count+=1
+    assert count>1400
+
+def test_zoom_parent_and_specialized_modes_are_explicit_and_independent(tmp_path):
+    assert set(inspect.signature(pe.DataZoomParams).parameters)=={'inside','slider','ComponentsParams'}
+    assert 'type' not in inspect.signature(pe.InsideZoomParams).parameters
+    with pytest.raises(TypeError):pe.InsideZoomParams(bottom=38)
+    with pytest.raises(TypeError):pe.DataZoomParams(type='inside')
+    with pytest.raises(TypeError):pe.DataZoomParams(inside=pe.SliderZoomParams())
+    data=pl.DataFrame({'x':list(range(120)),'a':[-0.,1.0000000000000002]+[float(i) for i in range(118)]})
+    z=pe.DataZoomParams(inside=pe.InsideZoomParams(id='inside',filterMode='none',start=5,end=90),slider=pe.SliderZoomParams(id='slider',filterMode='none',bottom=38,start=10,end=80),ComponentsParams=pe.ComponentsParams(pe.SliderZoomParams(id='extra',xAxisIndex=0,top=0,height=12)))
+    chart=pe.Lines(data,'x','a',DataZoomParams=z)
+    native=pe.PlotOption(chart);assert [x['type'] for x in native['dataZoom']]==['inside','slider','slider']
+    assert native['dataZoom'][1]['bottom']==38
+    assert native['dataZoom'][0]['filterMode']=='none'
+    assert native['dataset'][0]['source']['a']==data['a'].to_list()
+    edited=pe.Update(chart,DataZoomParams=pe.DataZoomParams(slider=pe.SliderZoomParams(id='slider',bottom=44)),replaceMerge=['dataZoom'])
+    assert len(pe.PlotOption(edited)['dataZoom'])==1
+    pe.Save(edited,tmp_path/'typed.pe');assert pe.PlotOption(pe.Open(tmp_path/'typed.pe'))==pe.PlotOption(edited)
+    assert pe.PlotOption(edited)['dataset']==native['dataset']
+    with pytest.raises(ValueError,match='duplicate'):pe.ComponentsParams(pe.TitleParams(id='same'),pe.TitleParams(id='same'))
+    with pytest.raises(TypeError):pe.ComponentsParams([pe.TitleParams()])
+
+def test_nested_collections_records_and_native_options():
+    label=pe.LabelParams(RichParams=pe.NamedComponentsParams(names=['emphasis','quiet'],ComponentsParams=pe.ComponentsParams(pe.RichParams(fontSize=18),pe.RichParams(fontSize=12))))
+    assert label.native()['rich']['emphasis']['fontSize']==18
+    with pytest.raises(TypeError):pe.LabelParams(RichParams={'emphasis':pe.RichParams()})
+    gradient=pe.ColorParams(type='linear',ColorStopsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566')))
+    assert [s['offset'] for s in gradient.native()['colorStops']]==[0,1]
+    with pytest.raises(TypeError):pe.AreaStyleParams(color={'type':'linear'})
+    tool=pe.FeatureParams(ToolboxZoomParams=pe.ToolboxZoomParams(filterMode='none'))
+    assert tool.native()['dataZoom']=={'filterMode':'none'}
+    with pytest.raises(TypeError):pe.FeatureParams(DataZoomParams=pe.DataZoomParams())
+    assert pe.SeriesParams(type='line',data=[[1,2],[3,4]]).native()['data']==[[1,2],[3,4]]
+
+def test_typed_host_layout_and_supplied_guide():
+    bp=pe.DisplayBreakpointParams(700,['a','b'])
+    dp=pe.DisplayParams(type='grid',ids=['a','b'],breakpoints=pe.ComponentsParams(bp))
+    assert dp._resolve()['breakpoints']=={'700':['a','b']}
+    with pytest.raises(TypeError):pe.DisplayParams(type='grid',breakpoints=[bp])
+    with pytest.raises(TypeError):pe.Update(pe.Lines(pl.DataFrame({'x':[1],'y':[2]}),'x','y'),breakpoints={'700':['a']})
+    from plotengine.guide_params import _guide_value
+    assert _guide_value(pe.GuideParams(heading='supplied',point=['x','y','text']))=={'heading':'supplied','point':['x','y','text']}
+    with pytest.raises(TypeError):_guide_value({'heading':'supplied'})
+
+def test_explicit_per_target_typed_collections_preserve_native_arrays():
+    from plotengine._public_parameters import _public_values
+    stops=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566'))
+    values=_public_values('config:color',{'ColorStopsParams':pe.perTarget([stops,stops])})
+    assert len(values['colorStops'].values)==2
+    assert all(len(v)==2 for v in values['colorStops'].values)
+    data=pl.DataFrame({'x':[1,2],'a':[2.,3.],'b':[-0.,1.0000000000000002]})
+    gradient=pe.ColorParams(type='linear',ColorStopsParams=pe.perTarget([stops,stops]))
+    chart=pe.Areas(data,'x',['a','b'],SeriesParams=pe.SeriesParams(target=['a','b'],AreaStyleParams=pe.AreaStyleParams(ColorParams=gradient)))
+    assert all(len(s['areaStyle']['color']['colorStops'])==2 for s in pe.PlotOption(chart)['series'])

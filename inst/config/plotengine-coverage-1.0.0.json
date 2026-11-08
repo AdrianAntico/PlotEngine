@@ -1,5 +1,5 @@
 {
-  "source_schema_sha256": "c75e87db8030aa01898c88c75d84f7fb0d17e34415ca2794cd66f15a5e156381",
+  "source_schema_sha256": "b6e6b90cf85296679d20cbf21ce5b36404b41c3a1f7857b798e7cc401f28018b",
   "native_nodes": 1309,
   "native_property_declarations": 14067,
   "configuration_constructors": 235,
@@ -86846,7 +86846,7 @@
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "angleAxisId",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "angleAxisId",
       "formal_Python": "angleAxisId",
       "accepted_schema": {
@@ -86903,16 +86903,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "angleAxisId",
       "public_arguments_R": {
-        "angleAxisId": "ordinary"
+        "angleAxisId": "typed/native field"
       },
       "public_arguments_Python": {
-        "angleAxisId": "ordinary"
-      }
+        "angleAxisId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "angleAxisId",
+          "native": "angleAxisId"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "angleAxisId",
+          "native": "angleAxisId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "angleAxisIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "angleAxisIndex",
       "formal_Python": "angleAxisIndex",
       "accepted_schema": {
@@ -86978,16 +86990,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "angleAxisIndex",
       "public_arguments_R": {
-        "angleAxisIndex": "ordinary"
+        "angleAxisIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "angleAxisIndex": "ordinary"
-      }
+        "angleAxisIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "angleAxisIndex",
+          "native": "angleAxisIndex"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "angleAxisIndex",
+          "native": "angleAxisIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "backgroundColor",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "BackgroundColorParams",
       "formal_Python": "BackgroundColorParams",
       "accepted_schema": {
@@ -87039,18 +87063,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "backgroundColor",
       "public_arguments_R": {
-        "BackgroundColorParams": "params",
-        "backgroundColor": "ordinary"
+        "BackgroundColorParams": "typed/native field",
+        "backgroundColor": "typed/native field"
       },
       "public_arguments_Python": {
-        "BackgroundColorParams": "params",
-        "backgroundColor": "ordinary"
-      }
+        "BackgroundColorParams": "typed/native field",
+        "backgroundColor": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "BackgroundColorParams",
+          "native": "backgroundColor"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "backgroundColor",
+          "native": "backgroundColor"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "borderColor",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "BorderColorParams",
       "formal_Python": "BorderColorParams",
       "accepted_schema": {
@@ -87102,18 +87138,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "borderColor",
       "public_arguments_R": {
-        "BorderColorParams": "params",
-        "borderColor": "ordinary"
+        "BorderColorParams": "typed/native field",
+        "borderColor": "typed/native field"
       },
       "public_arguments_Python": {
-        "BorderColorParams": "params",
-        "borderColor": "ordinary"
-      }
+        "BorderColorParams": "typed/native field",
+        "borderColor": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "BorderColorParams",
+          "native": "borderColor"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "borderColor",
+          "native": "borderColor"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "borderRadius",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "borderRadius",
       "formal_Python": "borderRadius",
       "accepted_schema": {
@@ -87162,16 +87210,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "borderRadius",
       "public_arguments_R": {
-        "borderRadius": "ordinary"
+        "borderRadius": "typed/native field"
       },
       "public_arguments_Python": {
-        "borderRadius": "ordinary"
-      }
+        "borderRadius": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "borderRadius",
+          "native": "borderRadius"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "bottom",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "bottom",
       "formal_Python": "bottom",
       "accepted_schema": {
@@ -87224,16 +87279,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "bottom",
       "public_arguments_R": {
-        "bottom": "ordinary"
+        "bottom": "typed/native field"
       },
       "public_arguments_Python": {
-        "bottom": "ordinary"
-      }
+        "bottom": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "bottom",
+          "native": "bottom"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "brushSelect",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "brushSelect",
       "formal_Python": "brushSelect",
       "accepted_schema": {
@@ -87272,16 +87334,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "brushSelect",
       "public_arguments_R": {
-        "brushSelect": "ordinary"
+        "brushSelect": "typed/native field"
       },
       "public_arguments_Python": {
-        "brushSelect": "ordinary"
-      }
+        "brushSelect": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "brushSelect",
+          "native": "brushSelect"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "brushStyle",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "BrushStyleParams",
       "formal_Python": "BrushStyleParams",
       "accepted_schema": {
@@ -87320,16 +87389,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "brushStyle",
       "public_arguments_R": {
-        "BrushStyleParams": "params"
+        "BrushStyleParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "BrushStyleParams": "params"
-      }
+        "BrushStyleParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "BrushStyleParams",
+          "native": "brushStyle"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "BrushStyleParams",
+          "native": "brushStyle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "calendarId",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "calendarId",
       "formal_Python": "calendarId",
       "accepted_schema": {
@@ -87388,16 +87469,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "calendarId",
       "public_arguments_R": {
-        "calendarId": "ordinary"
+        "calendarId": "typed/native field"
       },
       "public_arguments_Python": {
-        "calendarId": "ordinary"
-      }
+        "calendarId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "calendarId",
+          "native": "calendarId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "calendarIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "calendarIndex",
       "formal_Python": "calendarIndex",
       "accepted_schema": {
@@ -87452,16 +87540,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "calendarIndex",
       "public_arguments_R": {
-        "calendarIndex": "ordinary"
+        "calendarIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "calendarIndex": "ordinary"
-      }
+        "calendarIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "calendarIndex",
+          "native": "calendarIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "coord",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "coord",
       "formal_Python": "coord",
       "accepted_schema": {
@@ -87616,16 +87711,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "coord",
       "public_arguments_R": {
-        "coord": "ordinary"
+        "coord": "typed/native field"
       },
       "public_arguments_Python": {
-        "coord": "ordinary"
-      }
+        "coord": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "coord",
+          "native": "coord"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "coord",
+          "native": "coord"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "coordinateSystem",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "coordinateSystem",
       "formal_Python": "coordinateSystem",
       "accepted_schema": {
@@ -87699,16 +87806,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "coordinateSystem",
       "public_arguments_R": {
-        "coordinateSystem": "ordinary"
+        "coordinateSystem": "typed/native field"
       },
       "public_arguments_Python": {
-        "coordinateSystem": "ordinary"
-      }
+        "coordinateSystem": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "coordinateSystem",
+          "native": "coordinateSystem"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "coordinateSystem",
+          "native": "coordinateSystem"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "coordinateSystemUsage",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "coordinateSystemUsage",
       "formal_Python": "coordinateSystemUsage",
       "accepted_schema": {
@@ -87788,16 +87907,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "coordinateSystemUsage",
       "public_arguments_R": {
-        "coordinateSystemUsage": "ordinary"
+        "coordinateSystemUsage": "typed/native field"
       },
       "public_arguments_Python": {
-        "coordinateSystemUsage": "ordinary"
-      }
+        "coordinateSystemUsage": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "coordinateSystemUsage",
+          "native": "coordinateSystemUsage"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "coordinateSystemUsage",
+          "native": "coordinateSystemUsage"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "cursorGrab",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "cursorGrab",
       "formal_Python": "cursorGrab",
       "accepted_schema": {
@@ -87836,16 +87967,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "cursorGrab",
       "public_arguments_R": {
-        "cursorGrab": "ordinary"
+        "cursorGrab": "typed/native field"
       },
       "public_arguments_Python": {
-        "cursorGrab": "ordinary"
-      }
+        "cursorGrab": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "cursorGrab",
+          "native": "cursorGrab"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "cursorGrabbing",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "cursorGrabbing",
       "formal_Python": "cursorGrabbing",
       "accepted_schema": {
@@ -87883,16 +88021,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "cursorGrabbing",
       "public_arguments_R": {
-        "cursorGrabbing": "ordinary"
+        "cursorGrabbing": "typed/native field"
       },
       "public_arguments_Python": {
-        "cursorGrabbing": "ordinary"
-      }
+        "cursorGrabbing": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "cursorGrabbing",
+          "native": "cursorGrabbing"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "dataBackground",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "DataBackgroundParams",
       "formal_Python": "DataBackgroundParams",
       "accepted_schema": {
@@ -87931,16 +88076,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "dataBackground",
       "public_arguments_R": {
-        "DataBackgroundParams": "params"
+        "DataBackgroundParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "DataBackgroundParams": "params"
-      }
+        "DataBackgroundParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "DataBackgroundParams",
+          "native": "dataBackground"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "defaultLocationEdgeGap",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "defaultLocationEdgeGap",
       "formal_Python": "defaultLocationEdgeGap",
       "accepted_schema": {
@@ -87979,16 +88131,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "defaultLocationEdgeGap",
       "public_arguments_R": {
-        "defaultLocationEdgeGap": "ordinary"
+        "defaultLocationEdgeGap": "typed/native field"
       },
       "public_arguments_Python": {
-        "defaultLocationEdgeGap": "ordinary"
-      }
+        "defaultLocationEdgeGap": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "defaultLocationEdgeGap",
+          "native": "defaultLocationEdgeGap"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "disabled",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "disabled",
       "formal_Python": "disabled",
       "accepted_schema": {
@@ -88027,16 +88186,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "disabled",
       "public_arguments_R": {
-        "disabled": "ordinary"
+        "disabled": "typed/native field"
       },
       "public_arguments_Python": {
-        "disabled": "ordinary"
-      }
+        "disabled": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "disabled",
+          "native": "disabled"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "emphasis",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "EmphasisParams",
       "formal_Python": "EmphasisParams",
       "accepted_schema": {
@@ -88114,16 +88280,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "emphasis",
       "public_arguments_R": {
-        "EmphasisParams": "params"
+        "EmphasisParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "EmphasisParams": "params"
-      }
+        "EmphasisParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "EmphasisParams",
+          "native": "emphasis"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "EmphasisParams",
+          "native": "emphasis"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "end",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "end",
       "formal_Python": "end",
       "accepted_schema": {
@@ -88163,16 +88341,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "end",
       "public_arguments_R": {
-        "end": "ordinary"
+        "end": "typed/native field"
       },
       "public_arguments_Python": {
-        "end": "ordinary"
-      }
+        "end": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "end",
+          "native": "end"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "end",
+          "native": "end"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "endValue",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "endValue",
       "formal_Python": "endValue",
       "accepted_schema": {
@@ -88223,16 +88413,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "endValue",
       "public_arguments_R": {
-        "endValue": "ordinary"
+        "endValue": "typed/native field"
       },
       "public_arguments_Python": {
-        "endValue": "ordinary"
-      }
+        "endValue": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "endValue",
+          "native": "endValue"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "endValue",
+          "native": "endValue"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "fillerColor",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "FillerColorParams",
       "formal_Python": "FillerColorParams",
       "accepted_schema": {
@@ -88284,18 +88486,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "fillerColor",
       "public_arguments_R": {
-        "FillerColorParams": "params",
-        "fillerColor": "ordinary"
+        "FillerColorParams": "typed/native field",
+        "fillerColor": "typed/native field"
       },
       "public_arguments_Python": {
-        "FillerColorParams": "params",
-        "fillerColor": "ordinary"
-      }
+        "FillerColorParams": "typed/native field",
+        "fillerColor": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "FillerColorParams",
+          "native": "fillerColor"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "fillerColor",
+          "native": "fillerColor"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "filterMode",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "filterMode",
       "formal_Python": "filterMode",
       "accepted_schema": {
@@ -88350,16 +88564,33 @@
       "native_constructor": "dataZoom",
       "native_formal": "filterMode",
       "public_arguments_R": {
-        "filterMode": "ordinary"
+        "filterMode": "typed/native field"
       },
       "public_arguments_Python": {
-        "filterMode": "ordinary"
-      }
+        "filterMode": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "filterMode",
+          "native": "filterMode"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "filterMode",
+          "native": "filterMode"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "filterMode",
+          "native": "filterMode"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "handleIcon",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "handleIcon",
       "formal_Python": "handleIcon",
       "accepted_schema": {
@@ -88398,16 +88629,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "handleIcon",
       "public_arguments_R": {
-        "handleIcon": "ordinary"
+        "handleIcon": "typed/native field"
       },
       "public_arguments_Python": {
-        "handleIcon": "ordinary"
-      }
+        "handleIcon": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "handleIcon",
+          "native": "handleIcon"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "handleLabel",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "HandleLabelParams",
       "formal_Python": "HandleLabelParams",
       "accepted_schema": {
@@ -88445,16 +88683,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "handleLabel",
       "public_arguments_R": {
-        "HandleLabelParams": "params"
+        "HandleLabelParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "HandleLabelParams": "params"
-      }
+        "HandleLabelParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "HandleLabelParams",
+          "native": "handleLabel"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "handleSize",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "handleSize",
       "formal_Python": "handleSize",
       "accepted_schema": {
@@ -88498,16 +88743,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "handleSize",
       "public_arguments_R": {
-        "handleSize": "ordinary"
+        "handleSize": "typed/native field"
       },
       "public_arguments_Python": {
-        "handleSize": "ordinary"
-      }
+        "handleSize": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "handleSize",
+          "native": "handleSize"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "handleStyle",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "HandleStyleParams",
       "formal_Python": "HandleStyleParams",
       "accepted_schema": {
@@ -88545,16 +88797,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "handleStyle",
       "public_arguments_R": {
-        "HandleStyleParams": "params"
+        "HandleStyleParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "HandleStyleParams": "params"
-      }
+        "HandleStyleParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "HandleStyleParams",
+          "native": "handleStyle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "height",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "height",
       "formal_Python": "height",
       "accepted_schema": {
@@ -88607,16 +88866,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "height",
       "public_arguments_R": {
-        "height": "ordinary"
+        "height": "typed/native field"
       },
       "public_arguments_Python": {
-        "height": "ordinary"
-      }
+        "height": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "height",
+          "native": "height"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "id",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "id",
       "formal_Python": "id",
       "accepted_schema": {
@@ -88694,16 +88960,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "id",
       "public_arguments_R": {
-        "id": "ordinary"
+        "id": "typed/native field"
       },
       "public_arguments_Python": {
-        "id": "ordinary"
-      }
+        "id": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "id",
+          "native": "id"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "id",
+          "native": "id"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "labelFormatter",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "labelFormatter",
       "formal_Python": "labelFormatter",
       "accepted_schema": {
@@ -88746,18 +89024,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "labelFormatter",
       "public_arguments_R": {
-        "labelFormatter": "ordinary",
-        "labelFormatterJS": "js"
+        "labelFormatter": "typed/native field",
+        "labelFormatterJS": "typed/native field"
       },
       "public_arguments_Python": {
-        "labelFormatter": "ordinary",
-        "labelFormatterJS": "js"
-      }
+        "labelFormatter": "typed/native field",
+        "labelFormatterJS": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "labelFormatter",
+          "native": "labelFormatter"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "labelFormatterJS",
+          "native": "labelFormatter"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "labelPrecision",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "labelPrecision",
       "formal_Python": "labelPrecision",
       "accepted_schema": {
@@ -88803,16 +89093,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "labelPrecision",
       "public_arguments_R": {
-        "labelPrecision": "ordinary"
+        "labelPrecision": "typed/native field"
       },
       "public_arguments_Python": {
-        "labelPrecision": "ordinary"
-      }
+        "labelPrecision": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "labelPrecision",
+          "native": "labelPrecision"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "left",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "left",
       "formal_Python": "left",
       "accepted_schema": {
@@ -88866,16 +89163,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "left",
       "public_arguments_R": {
-        "left": "ordinary"
+        "left": "typed/native field"
       },
       "public_arguments_Python": {
-        "left": "ordinary"
-      }
+        "left": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "left",
+          "native": "left"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "mainType",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "mainType",
       "formal_Python": "mainType",
       "accepted_schema": {
@@ -88951,16 +89255,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "mainType",
       "public_arguments_R": {
-        "mainType": "ordinary"
+        "mainType": "typed/native field"
       },
       "public_arguments_Python": {
-        "mainType": "ordinary"
-      }
+        "mainType": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "mainType",
+          "native": "mainType"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "mainType",
+          "native": "mainType"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "matrixId",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "matrixId",
       "formal_Python": "matrixId",
       "accepted_schema": {
@@ -89019,16 +89335,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "matrixId",
       "public_arguments_R": {
-        "matrixId": "ordinary"
+        "matrixId": "typed/native field"
       },
       "public_arguments_Python": {
-        "matrixId": "ordinary"
-      }
+        "matrixId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "matrixId",
+          "native": "matrixId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "matrixIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "matrixIndex",
       "formal_Python": "matrixIndex",
       "accepted_schema": {
@@ -89083,16 +89406,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "matrixIndex",
       "public_arguments_R": {
-        "matrixIndex": "ordinary"
+        "matrixIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "matrixIndex": "ordinary"
-      }
+        "matrixIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "matrixIndex",
+          "native": "matrixIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "maxSpan",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "maxSpan",
       "formal_Python": "maxSpan",
       "accepted_schema": {
@@ -89132,16 +89462,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "maxSpan",
       "public_arguments_R": {
-        "maxSpan": "ordinary"
+        "maxSpan": "typed/native field"
       },
       "public_arguments_Python": {
-        "maxSpan": "ordinary"
-      }
+        "maxSpan": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "maxSpan",
+          "native": "maxSpan"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "maxSpan",
+          "native": "maxSpan"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "maxValueSpan",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "maxValueSpan",
       "formal_Python": "maxValueSpan",
       "accepted_schema": {
@@ -89180,16 +89522,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "maxValueSpan",
       "public_arguments_R": {
-        "maxValueSpan": "ordinary"
+        "maxValueSpan": "typed/native field"
       },
       "public_arguments_Python": {
-        "maxValueSpan": "ordinary"
-      }
+        "maxValueSpan": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "maxValueSpan",
+          "native": "maxValueSpan"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "maxValueSpan",
+          "native": "maxValueSpan"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "minSpan",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "minSpan",
       "formal_Python": "minSpan",
       "accepted_schema": {
@@ -89229,16 +89583,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "minSpan",
       "public_arguments_R": {
-        "minSpan": "ordinary"
+        "minSpan": "typed/native field"
       },
       "public_arguments_Python": {
-        "minSpan": "ordinary"
-      }
+        "minSpan": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "minSpan",
+          "native": "minSpan"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "minSpan",
+          "native": "minSpan"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "minValueSpan",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "minValueSpan",
       "formal_Python": "minValueSpan",
       "accepted_schema": {
@@ -89277,16 +89643,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "minValueSpan",
       "public_arguments_R": {
-        "minValueSpan": "ordinary"
+        "minValueSpan": "typed/native field"
       },
       "public_arguments_Python": {
-        "minValueSpan": "ordinary"
-      }
+        "minValueSpan": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "minValueSpan",
+          "native": "minValueSpan"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "minValueSpan",
+          "native": "minValueSpan"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "moveHandleIcon",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "moveHandleIcon",
       "formal_Python": "moveHandleIcon",
       "accepted_schema": {
@@ -89325,16 +89703,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "moveHandleIcon",
       "public_arguments_R": {
-        "moveHandleIcon": "ordinary"
+        "moveHandleIcon": "typed/native field"
       },
       "public_arguments_Python": {
-        "moveHandleIcon": "ordinary"
-      }
+        "moveHandleIcon": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "moveHandleIcon",
+          "native": "moveHandleIcon"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "moveHandleSize",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "moveHandleSize",
       "formal_Python": "moveHandleSize",
       "accepted_schema": {
@@ -89373,16 +89758,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "moveHandleSize",
       "public_arguments_R": {
-        "moveHandleSize": "ordinary"
+        "moveHandleSize": "typed/native field"
       },
       "public_arguments_Python": {
-        "moveHandleSize": "ordinary"
-      }
+        "moveHandleSize": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "moveHandleSize",
+          "native": "moveHandleSize"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "moveHandleStyle",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "MoveHandleStyleParams",
       "formal_Python": "MoveHandleStyleParams",
       "accepted_schema": {
@@ -89420,16 +89812,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "moveHandleStyle",
       "public_arguments_R": {
-        "MoveHandleStyleParams": "params"
+        "MoveHandleStyleParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "MoveHandleStyleParams": "params"
-      }
+        "MoveHandleStyleParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "MoveHandleStyleParams",
+          "native": "moveHandleStyle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "moveOnMouseMove",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "moveOnMouseMove",
       "formal_Python": "moveOnMouseMove",
       "accepted_schema": {
@@ -89482,16 +89881,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "moveOnMouseMove",
       "public_arguments_R": {
-        "moveOnMouseMove": "ordinary"
+        "moveOnMouseMove": "typed/native field"
       },
       "public_arguments_Python": {
-        "moveOnMouseMove": "ordinary"
-      }
+        "moveOnMouseMove": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "moveOnMouseMove",
+          "native": "moveOnMouseMove"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "moveOnMouseWheel",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "moveOnMouseWheel",
       "formal_Python": "moveOnMouseWheel",
       "accepted_schema": {
@@ -89544,16 +89950,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "moveOnMouseWheel",
       "public_arguments_R": {
-        "moveOnMouseWheel": "ordinary"
+        "moveOnMouseWheel": "typed/native field"
       },
       "public_arguments_Python": {
-        "moveOnMouseWheel": "ordinary"
-      }
+        "moveOnMouseWheel": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "moveOnMouseWheel",
+          "native": "moveOnMouseWheel"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "name",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "name",
       "formal_Python": "name",
       "accepted_schema": {
@@ -89631,16 +90044,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "name",
       "public_arguments_R": {
-        "name": "ordinary"
+        "name": "typed/native field"
       },
       "public_arguments_Python": {
-        "name": "ordinary"
-      }
+        "name": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "name",
+          "native": "name"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "name",
+          "native": "name"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "orient",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "orient",
       "formal_Python": "orient",
       "accepted_schema": {
@@ -89690,16 +90115,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "orient",
       "public_arguments_R": {
-        "orient": "ordinary"
+        "orient": "typed/native field"
       },
       "public_arguments_Python": {
-        "orient": "ordinary"
-      }
+        "orient": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "orient",
+          "native": "orient"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "orient",
+          "native": "orient"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "preventDefaultMouseMove",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "preventDefaultMouseMove",
       "formal_Python": "preventDefaultMouseMove",
       "accepted_schema": {
@@ -89737,16 +90174,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "preventDefaultMouseMove",
       "public_arguments_R": {
-        "preventDefaultMouseMove": "ordinary"
+        "preventDefaultMouseMove": "typed/native field"
       },
       "public_arguments_Python": {
-        "preventDefaultMouseMove": "ordinary"
-      }
+        "preventDefaultMouseMove": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "preventDefaultMouseMove",
+          "native": "preventDefaultMouseMove"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "radiusAxisId",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "radiusAxisId",
       "formal_Python": "radiusAxisId",
       "accepted_schema": {
@@ -89803,16 +90247,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "radiusAxisId",
       "public_arguments_R": {
-        "radiusAxisId": "ordinary"
+        "radiusAxisId": "typed/native field"
       },
       "public_arguments_Python": {
-        "radiusAxisId": "ordinary"
-      }
+        "radiusAxisId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "radiusAxisId",
+          "native": "radiusAxisId"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "radiusAxisId",
+          "native": "radiusAxisId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "radiusAxisIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "radiusAxisIndex",
       "formal_Python": "radiusAxisIndex",
       "accepted_schema": {
@@ -89878,16 +90334,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "radiusAxisIndex",
       "public_arguments_R": {
-        "radiusAxisIndex": "ordinary"
+        "radiusAxisIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "radiusAxisIndex": "ordinary"
-      }
+        "radiusAxisIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "radiusAxisIndex",
+          "native": "radiusAxisIndex"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "radiusAxisIndex",
+          "native": "radiusAxisIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "rangeMode",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "rangeMode",
       "formal_Python": "rangeMode",
       "accepted_schema": {
@@ -89949,16 +90417,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "rangeMode",
       "public_arguments_R": {
-        "rangeMode": "ordinary"
+        "rangeMode": "typed/native field"
       },
       "public_arguments_Python": {
-        "rangeMode": "ordinary"
-      }
+        "rangeMode": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "rangeMode",
+          "native": "rangeMode"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "rangeMode",
+          "native": "rangeMode"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "realtime",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "realtime",
       "formal_Python": "realtime",
       "accepted_schema": {
@@ -89999,16 +90479,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "realtime",
       "public_arguments_R": {
-        "realtime": "ordinary"
+        "realtime": "typed/native field"
       },
       "public_arguments_Python": {
-        "realtime": "ordinary"
-      }
+        "realtime": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "realtime",
+          "native": "realtime"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "realtime",
+          "native": "realtime"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "right",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "right",
       "formal_Python": "right",
       "accepted_schema": {
@@ -90061,16 +90553,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "right",
       "public_arguments_R": {
-        "right": "ordinary"
+        "right": "typed/native field"
       },
       "public_arguments_Python": {
-        "right": "ordinary"
-      }
+        "right": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "right",
+          "native": "right"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "selectedDataBackground",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "SelectedDataBackgroundParams",
       "formal_Python": "SelectedDataBackgroundParams",
       "accepted_schema": {
@@ -90109,16 +90608,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "selectedDataBackground",
       "public_arguments_R": {
-        "SelectedDataBackgroundParams": "params"
+        "SelectedDataBackgroundParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "SelectedDataBackgroundParams": "params"
-      }
+        "SelectedDataBackgroundParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "SelectedDataBackgroundParams",
+          "native": "selectedDataBackground"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "show",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "show",
       "formal_Python": "show",
       "accepted_schema": {
@@ -90159,16 +90665,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "show",
       "public_arguments_R": {
-        "show": "ordinary"
+        "show": "typed/native field"
       },
       "public_arguments_Python": {
-        "show": "ordinary"
-      }
+        "show": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "show",
+          "native": "show"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "show",
+          "native": "show"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "showDataShadow",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "showDataShadow",
       "formal_Python": "showDataShadow",
       "accepted_schema": {
@@ -90213,16 +90731,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "showDataShadow",
       "public_arguments_R": {
-        "showDataShadow": "ordinary"
+        "showDataShadow": "typed/native field"
       },
       "public_arguments_Python": {
-        "showDataShadow": "ordinary"
-      }
+        "showDataShadow": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "showDataShadow",
+          "native": "showDataShadow"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "showDetail",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "showDetail",
       "formal_Python": "showDetail",
       "accepted_schema": {
@@ -90260,16 +90785,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "showDetail",
       "public_arguments_R": {
-        "showDetail": "ordinary"
+        "showDetail": "typed/native field"
       },
       "public_arguments_Python": {
-        "showDetail": "ordinary"
-      }
+        "showDetail": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "showDetail",
+          "native": "showDetail"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "singleAxisId",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "singleAxisId",
       "formal_Python": "singleAxisId",
       "accepted_schema": {
@@ -90333,16 +90865,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "singleAxisId",
       "public_arguments_R": {
-        "singleAxisId": "ordinary"
+        "singleAxisId": "typed/native field"
       },
       "public_arguments_Python": {
-        "singleAxisId": "ordinary"
-      }
+        "singleAxisId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "singleAxisId",
+          "native": "singleAxisId"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "singleAxisId",
+          "native": "singleAxisId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "singleAxisIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "singleAxisIndex",
       "formal_Python": "singleAxisIndex",
       "accepted_schema": {
@@ -90415,16 +90959,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "singleAxisIndex",
       "public_arguments_R": {
-        "singleAxisIndex": "ordinary"
+        "singleAxisIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "singleAxisIndex": "ordinary"
-      }
+        "singleAxisIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "singleAxisIndex",
+          "native": "singleAxisIndex"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "singleAxisIndex",
+          "native": "singleAxisIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "start",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "start",
       "formal_Python": "start",
       "accepted_schema": {
@@ -90464,16 +91020,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "start",
       "public_arguments_R": {
-        "start": "ordinary"
+        "start": "typed/native field"
       },
       "public_arguments_Python": {
-        "start": "ordinary"
-      }
+        "start": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "start",
+          "native": "start"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "start",
+          "native": "start"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "startValue",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "startValue",
       "formal_Python": "startValue",
       "accepted_schema": {
@@ -90524,16 +91092,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "startValue",
       "public_arguments_R": {
-        "startValue": "ordinary"
+        "startValue": "typed/native field"
       },
       "public_arguments_Python": {
-        "startValue": "ordinary"
-      }
+        "startValue": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "startValue",
+          "native": "startValue"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "startValue",
+          "native": "startValue"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "textStyle",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "TextStyleParams",
       "formal_Python": "TextStyleParams",
       "accepted_schema": {
@@ -90575,16 +91155,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "textStyle",
       "public_arguments_R": {
-        "TextStyleParams": "params"
+        "TextStyleParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "TextStyleParams": "params"
-      }
+        "TextStyleParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "TextStyleParams",
+          "native": "textStyle"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "TextStyleParams",
+          "native": "textStyle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "throttle",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "throttle",
       "formal_Python": "throttle",
       "accepted_schema": {
@@ -90628,16 +91220,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "throttle",
       "public_arguments_R": {
-        "throttle": "ordinary"
+        "throttle": "typed/native field"
       },
       "public_arguments_Python": {
-        "throttle": "ordinary"
-      }
+        "throttle": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "throttle",
+          "native": "throttle"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "throttle",
+          "native": "throttle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "top",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "top",
       "formal_Python": "top",
       "accepted_schema": {
@@ -90691,18 +91295,25 @@
       "native_constructor": "dataZoom",
       "native_formal": "top",
       "public_arguments_R": {
-        "top": "ordinary"
+        "top": "typed/native field"
       },
       "public_arguments_Python": {
-        "top": "ordinary"
-      }
+        "top": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "top",
+          "native": "top"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "type",
       "constructor": "DataZoomParams",
-      "formal_R": "type",
-      "formal_Python": "type",
+      "formal_R": "inside",
+      "formal_Python": "inside",
       "accepted_schema": {
         "accepted_shapes": [
           {
@@ -90790,16 +91401,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "type",
       "public_arguments_R": {
-        "type": "ordinary"
+        "inside": "typed/native field",
+        "slider": "typed/native field"
       },
       "public_arguments_Python": {
-        "type": "ordinary"
-      }
+        "inside": "typed/native field",
+        "slider": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "DataZoomParams",
+          "parameter": "inside",
+          "native": "inside mode discriminator"
+        },
+        {
+          "constructor": "DataZoomParams",
+          "parameter": "slider",
+          "native": "slider mode discriminator"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "width",
-      "constructor": "DataZoomParams",
+      "constructor": "SliderZoomParams",
       "formal_R": "width",
       "formal_Python": "width",
       "accepted_schema": {
@@ -90852,16 +91477,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "width",
       "public_arguments_R": {
-        "width": "ordinary"
+        "width": "typed/native field"
       },
       "public_arguments_Python": {
-        "width": "ordinary"
-      }
+        "width": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "width",
+          "native": "width"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "xAxisId",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "xAxisId",
       "formal_Python": "xAxisId",
       "accepted_schema": {
@@ -90933,16 +91565,33 @@
       "native_constructor": "dataZoom",
       "native_formal": "xAxisId",
       "public_arguments_R": {
-        "xAxisId": "ordinary"
+        "xAxisId": "typed/native field"
       },
       "public_arguments_Python": {
-        "xAxisId": "ordinary"
-      }
+        "xAxisId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "xAxisId",
+          "native": "xAxisId"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "xAxisId",
+          "native": "xAxisId"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "xAxisId",
+          "native": "xAxisId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "xAxisIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "xAxisIndex",
       "formal_Python": "xAxisIndex",
       "accepted_schema": {
@@ -91024,16 +91673,33 @@
       "native_constructor": "dataZoom",
       "native_formal": "xAxisIndex",
       "public_arguments_R": {
-        "xAxisIndex": "ordinary"
+        "xAxisIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "xAxisIndex": "ordinary"
-      }
+        "xAxisIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "xAxisIndex",
+          "native": "xAxisIndex"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "xAxisIndex",
+          "native": "xAxisIndex"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "xAxisIndex",
+          "native": "xAxisIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "yAxisId",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "yAxisId",
       "formal_Python": "yAxisId",
       "accepted_schema": {
@@ -91105,16 +91771,33 @@
       "native_constructor": "dataZoom",
       "native_formal": "yAxisId",
       "public_arguments_R": {
-        "yAxisId": "ordinary"
+        "yAxisId": "typed/native field"
       },
       "public_arguments_Python": {
-        "yAxisId": "ordinary"
-      }
+        "yAxisId": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "yAxisId",
+          "native": "yAxisId"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "yAxisId",
+          "native": "yAxisId"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "yAxisId",
+          "native": "yAxisId"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "yAxisIndex",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "yAxisIndex",
       "formal_Python": "yAxisIndex",
       "accepted_schema": {
@@ -91196,16 +91879,33 @@
       "native_constructor": "dataZoom",
       "native_formal": "yAxisIndex",
       "public_arguments_R": {
-        "yAxisIndex": "ordinary"
+        "yAxisIndex": "typed/native field"
       },
       "public_arguments_Python": {
-        "yAxisIndex": "ordinary"
-      }
+        "yAxisIndex": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "yAxisIndex",
+          "native": "yAxisIndex"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "yAxisIndex",
+          "native": "yAxisIndex"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "yAxisIndex",
+          "native": "yAxisIndex"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "z",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "z",
       "formal_Python": "z",
       "accepted_schema": {
@@ -91279,16 +91979,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "z",
       "public_arguments_R": {
-        "z": "ordinary"
+        "z": "typed/native field"
       },
       "public_arguments_Python": {
-        "z": "ordinary"
-      }
+        "z": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "z",
+          "native": "z"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "z",
+          "native": "z"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "zlevel",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "zlevel",
       "formal_Python": "zlevel",
       "accepted_schema": {
@@ -91362,16 +92074,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "zlevel",
       "public_arguments_R": {
-        "zlevel": "ordinary"
+        "zlevel": "typed/native field"
       },
       "public_arguments_Python": {
-        "zlevel": "ordinary"
-      }
+        "zlevel": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "zlevel",
+          "native": "zlevel"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "zlevel",
+          "native": "zlevel"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "zoomLock",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "zoomLock",
       "formal_Python": "zoomLock",
       "accepted_schema": {
@@ -91410,16 +92134,28 @@
       "native_constructor": "dataZoom",
       "native_formal": "zoomLock",
       "public_arguments_R": {
-        "zoomLock": "ordinary"
+        "zoomLock": "typed/native field"
       },
       "public_arguments_Python": {
-        "zoomLock": "ordinary"
-      }
+        "zoomLock": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "zoomLock",
+          "native": "zoomLock"
+        },
+        {
+          "constructor": "SliderZoomParams",
+          "parameter": "zoomLock",
+          "native": "zoomLock"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "zoomOnMouseWheel",
-      "constructor": "DataZoomParams",
+      "constructor": "InsideZoomParams",
       "formal_R": "zoomOnMouseWheel",
       "formal_Python": "zoomOnMouseWheel",
       "accepted_schema": {
@@ -91472,16 +92208,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "zoomOnMouseWheel",
       "public_arguments_R": {
-        "zoomOnMouseWheel": "ordinary"
+        "zoomOnMouseWheel": "typed/native field"
       },
       "public_arguments_Python": {
-        "zoomOnMouseWheel": "ordinary"
-      }
+        "zoomOnMouseWheel": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "InsideZoomParams",
+          "parameter": "zoomOnMouseWheel",
+          "native": "zoomOnMouseWheel"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "icon",
-      "constructor": "DataZoomParams",
+      "constructor": "ToolboxZoomParams",
       "formal_R": "IconParams",
       "formal_Python": "IconParams",
       "accepted_schema": {
@@ -91520,18 +92263,30 @@
       "native_constructor": "dataZoom",
       "native_formal": "icon",
       "public_arguments_R": {
-        "IconParams": "params",
-        "icon": "ordinary"
+        "IconParams": "typed/native field",
+        "icon": "typed/native field"
       },
       "public_arguments_Python": {
-        "IconParams": "params",
-        "icon": "ordinary"
-      }
+        "IconParams": "typed/native field",
+        "icon": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "IconParams",
+          "native": "icon"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "icon",
+          "native": "icon"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "iconStatus",
-      "constructor": "DataZoomParams",
+      "constructor": "ToolboxZoomParams",
       "formal_R": "iconStatus",
       "formal_Python": "iconStatus",
       "accepted_schema": {
@@ -91576,16 +92331,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "iconStatus",
       "public_arguments_R": {
-        "iconStatus": "ordinary"
+        "iconStatus": "typed/native field"
       },
       "public_arguments_Python": {
-        "iconStatus": "ordinary"
-      }
+        "iconStatus": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "iconStatus",
+          "native": "iconStatus"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "iconStyle",
-      "constructor": "DataZoomParams",
+      "constructor": "ToolboxZoomParams",
       "formal_R": "IconStyleParams",
       "formal_Python": "IconStyleParams",
       "accepted_schema": {
@@ -91617,16 +92379,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "iconStyle",
       "public_arguments_R": {
-        "IconStyleParams": "params"
+        "IconStyleParams": "typed/native field"
       },
       "public_arguments_Python": {
-        "IconStyleParams": "params"
-      }
+        "IconStyleParams": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "IconStyleParams",
+          "native": "iconStyle"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "onclick",
-      "constructor": "DataZoomParams",
+      "constructor": "ToolboxZoomParams",
       "formal_R": "onclickJS",
       "formal_Python": "onclickJS",
       "accepted_schema": {
@@ -91658,16 +92427,23 @@
       "native_constructor": "dataZoom",
       "native_formal": "onclick",
       "public_arguments_R": {
-        "onclickJS": "js"
+        "onclickJS": "typed/native field"
       },
       "public_arguments_Python": {
-        "onclickJS": "js"
-      }
+        "onclickJS": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "onclickJS",
+          "native": "onclick"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataZoom",
       "native_property": "title",
-      "constructor": "DataZoomParams",
+      "constructor": "ToolboxZoomParams",
       "formal_R": "TitleParams",
       "formal_Python": "TitleParams",
       "accepted_schema": {
@@ -91708,13 +92484,25 @@
       "native_constructor": "dataZoom",
       "native_formal": "title",
       "public_arguments_R": {
-        "TitleParams": "params",
-        "title": "ordinary"
+        "TitleParams": "typed/native field",
+        "title": "typed/native field"
       },
       "public_arguments_Python": {
-        "TitleParams": "params",
-        "title": "ordinary"
-      }
+        "TitleParams": "typed/native field",
+        "title": "typed/native field"
+      },
+      "current_public_routes": [
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "TitleParams",
+          "native": "title"
+        },
+        {
+          "constructor": "ToolboxZoomParams",
+          "parameter": "title",
+          "native": "title"
+        }
+      ]
     },
     {
       "native_node": "PlotEngineField_dataset",
@@ -123924,8 +124712,8 @@
       "native_node": "PlotEngineField_feature",
       "native_property": "dataZoom",
       "constructor": "FeatureParams",
-      "formal_R": "DataZoomParams",
-      "formal_Python": "DataZoomParams",
+      "formal_R": "ToolboxZoomParams",
+      "formal_Python": "ToolboxZoomParams",
       "accepted_schema": {
         "accepted_shapes": [
           {
@@ -123955,10 +124743,10 @@
       "native_constructor": "feature",
       "native_formal": "dataZoom",
       "public_arguments_R": {
-        "DataZoomParams": "params"
+        "ToolboxZoomParams": "params"
       },
       "public_arguments_Python": {
-        "DataZoomParams": "params"
+        "ToolboxZoomParams": "params"
       }
     },
     {
@@ -390639,5 +391427,7 @@
       "maximum"
     ]
   },
-  "public_interface": "Params/JS 2.0.0; source/native mapping is separate from runtime qualification"
+  "public_interface": "Params/JS 2.0.0; source/native mapping is separate from runtime qualification",
+  "public_surface_authority": "public-configuration-audit.json",
+  "scope": "Historical native mapping inventory; current typed public routes are explicit and separately audited. Not exhaustive runtime evidence."
 }

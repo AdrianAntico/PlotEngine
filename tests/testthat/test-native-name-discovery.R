@@ -6,10 +6,11 @@ test_that("native parameter names are exported callable constructors", {
     expect_true(is.function(fn),info=name)
     fields<-PlotEngine:::.pe_authority()$public_api$interface$constructors[[name]]
     covered<-vapply(fields,function(field)field$native,character(1))
+    if(name=='dataZoom')covered<-c('type',unlist(lapply(authority[c('insideZoom','sliderZoom','toolboxZoom')],function(r)names(r$properties)),use.names=FALSE))
     expect_true(all(c(unlist(authority[[name]]$targets),names(authority[[name]]$properties))%in%covered),info=name)
     expect_true(all(names(fields)%in%names(formals(fn))),info=public)
     expect_false("..."%in%names(formals(fn)),info=name)
-    expect_length(PlotEngine:::.pe_native(fn()),0L)
+    if(name%in%c('insideZoom','sliderZoom'))expect_identical(PlotEngine:::.pe_native(fn())$type,if(name=='insideZoom')'inside' else 'slider')else expect_length(PlotEngine:::.pe_native(fn()),0L)
   }
   expect_false("Grid3DStyle"%in%getNamespaceExports("PlotEngine"))
   expect_equal(Grid3DParams(ViewControlParams=ViewControlParams(alpha=32,beta=35,distance=260))$viewControl$distance,260)

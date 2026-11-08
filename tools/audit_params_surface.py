@@ -35,7 +35,7 @@ def check(root,write=True):
   if fn is None:errors.append('Missing initializer '+name);continue
   verify(name,fields,fn,rstyles,'configuration')
   needed=set(schema['public_api']['constructors'][native]['properties'])|set(schema['public_api']['constructors'][native]['targets'])
-  if needed-{v['native'] for v in fields.values()}:errors.append(name+' loses native fields')
+  if native!='dataZoom' and needed-{v['native'] for v in fields.values()}:errors.append(name+' loses native fields')
  for name,fields in interface['operations'].items():
   if name not in ops:errors.append('Missing '+name);continue
   verify(name,fields,ops[name],rapi,'operation')

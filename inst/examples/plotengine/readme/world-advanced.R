@@ -24,7 +24,7 @@ chart <- World(
   guide_frame,
   time = "t",
   keys = "id",
-  guide = list(
+  GuideParams = GuideParams(
     heading = "heading",
     text = "note",
     xlim = c("xmin", "xmax"),

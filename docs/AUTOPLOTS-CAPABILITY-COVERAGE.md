@@ -43,7 +43,7 @@ Full source/function locations and verification tiers are in the [machine-readab
 | `MaxNAPercent` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
 | `Method` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
 | `Metrics` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
-| `MouseScroll` | 1 | DataZoomParams(type="inside") |
+| `MouseScroll` | 1 | DataZoomParams(inside=InsideZoomParams()) |
 | `NumLevels_X` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
 | `NumLevels_Y` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
 | `NumberBins` | 5 | Upstream estimation, transformation, aggregation, binning or sampling; PlotEngine accepts prepared outputs. |
@@ -117,152 +117,152 @@ Full source/function locations and verification tiers are in the [machine-readab
 | `colorMappingBy` | 1 | colorMappingBy |
 | `colorSaturation` | 1 | colorSaturation |
 | `cursor` | 1 | cursor |
-| `dataZoom.angleAxisIndex` | 2 | DataZoomParams( / angleAxisIndex=... |
-| `dataZoom.backgroundColor` | 2 | DataZoomParams( / BackgroundColorParams / backgroundColor=... |
-| `dataZoom.borderColor` | 2 | DataZoomParams( / BorderColorParams / borderColor=... |
-| `dataZoom.borderRadius` | 2 | DataZoomParams( / borderRadius=... |
-| `dataZoom.bottom` | 2 | DataZoomParams( / bottom=... |
-| `dataZoom.brushSelect` | 2 | DataZoomParams( / brushSelect=... |
-| `dataZoom.brushStyle.borderCap` | 2 | DataZoomParams( / BrushStyleParams( / borderCap=... |
-| `dataZoom.brushStyle.borderColor` | 2 | DataZoomParams( / BrushStyleParams( / BorderColorParams / borderColor=... |
-| `dataZoom.brushStyle.borderDashOffset` | 2 | DataZoomParams( / BrushStyleParams( / borderDashOffset=... |
-| `dataZoom.brushStyle.borderJoin` | 2 | DataZoomParams( / BrushStyleParams( / borderJoin=... |
-| `dataZoom.brushStyle.borderMiterLimit` | 2 | DataZoomParams( / BrushStyleParams( / borderMiterLimit=... |
-| `dataZoom.brushStyle.borderType` | 2 | DataZoomParams( / BrushStyleParams( / borderType=... |
-| `dataZoom.brushStyle.borderWidth` | 2 | DataZoomParams( / BrushStyleParams( / borderWidth=... |
-| `dataZoom.brushStyle.color` | 2 | DataZoomParams( / BrushStyleParams( / ColorParams / color=... |
-| `dataZoom.brushStyle.opacity` | 2 | DataZoomParams( / BrushStyleParams( / opacity=... |
-| `dataZoom.brushStyle.shadowBlur` | 2 | DataZoomParams( / BrushStyleParams( / shadowBlur=... |
-| `dataZoom.brushStyle.shadowColor` | 2 | DataZoomParams( / BrushStyleParams( / shadowColor=... |
-| `dataZoom.brushStyle.shadowOffsetX` | 2 | DataZoomParams( / BrushStyleParams( / shadowOffsetX=... |
-| `dataZoom.brushStyle.shadowOffsetY` | 2 | DataZoomParams( / BrushStyleParams( / shadowOffsetY=... |
-| `dataZoom.dataBackground.areaStyle.color` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / ColorParams / color=... |
-| `dataZoom.dataBackground.areaStyle.opacity` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / opacity=... |
-| `dataZoom.dataBackground.areaStyle.shadowBlur` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / shadowBlur=... |
-| `dataZoom.dataBackground.areaStyle.shadowColor` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / shadowColor=... |
-| `dataZoom.dataBackground.areaStyle.shadowOffsetX` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / shadowOffsetX=... |
-| `dataZoom.dataBackground.areaStyle.shadowOffsetY` | 2 | DataZoomParams( / DataBackgroundParams( / AreaStyleParams( / shadowOffsetY=... |
-| `dataZoom.dataBackground.lineStyle.cap` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / cap=... |
-| `dataZoom.dataBackground.lineStyle.color` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / ColorParams / color=... |
-| `dataZoom.dataBackground.lineStyle.dashOffset` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / dashOffset=... |
-| `dataZoom.dataBackground.lineStyle.join` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / join=... |
-| `dataZoom.dataBackground.lineStyle.miterLimit` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / miterLimit=... |
-| `dataZoom.dataBackground.lineStyle.opacity` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / opacity=... |
-| `dataZoom.dataBackground.lineStyle.shadowBlur` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / shadowBlur=... |
-| `dataZoom.dataBackground.lineStyle.shadowColor` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / shadowColor=... |
-| `dataZoom.dataBackground.lineStyle.shadowOffsetX` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / shadowOffsetX=... |
-| `dataZoom.dataBackground.lineStyle.shadowOffsetY` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / shadowOffsetY=... |
-| `dataZoom.dataBackground.lineStyle.type` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / type=... |
-| `dataZoom.dataBackground.lineStyle.width` | 2 | DataZoomParams( / DataBackgroundParams( / LineStyleParams( / width=... |
-| `dataZoom.emphasis.handleLabel.show` | 2 | DataZoomParams( / EmphasisParams( / HandleLabelParams( / show=... |
-| `dataZoom.emphasis.handleStyle.borderColor` | 2 | DataZoomParams( / EmphasisParams( / HandleStyleParams( / BorderColorParams / borderColor=... |
-| `dataZoom.emphasis.handleStyle.borderType` | 2 | DataZoomParams( / EmphasisParams( / HandleStyleParams( / borderType=... |
-| `dataZoom.emphasis.handleStyle.borderWidth` | 2 | DataZoomParams( / EmphasisParams( / HandleStyleParams( / borderWidth=... |
-| `dataZoom.emphasis.handleStyle.color` | 2 | DataZoomParams( / EmphasisParams( / HandleStyleParams( / ColorParams / color=... |
-| `dataZoom.emphasis.handleStyle.opacity` | 2 | DataZoomParams( / EmphasisParams( / HandleStyleParams( / opacity=... |
-| `dataZoom.emphasis.moveHandleStyle.borderColor` | 2 | DataZoomParams( / EmphasisParams( / MoveHandleStyleParams( / BorderColorParams / borderColor=... |
-| `dataZoom.emphasis.moveHandleStyle.borderType` | 2 | DataZoomParams( / EmphasisParams( / MoveHandleStyleParams( / borderType=... |
-| `dataZoom.emphasis.moveHandleStyle.borderWidth` | 2 | DataZoomParams( / EmphasisParams( / MoveHandleStyleParams( / borderWidth=... |
-| `dataZoom.emphasis.moveHandleStyle.color` | 2 | DataZoomParams( / EmphasisParams( / MoveHandleStyleParams( / ColorParams / color=... |
-| `dataZoom.emphasis.moveHandleStyle.opacity` | 2 | DataZoomParams( / EmphasisParams( / MoveHandleStyleParams( / opacity=... |
-| `dataZoom.end` | 2 | DataZoomParams( / end=... |
-| `dataZoom.endValue` | 2 | DataZoomParams( / endValue=... |
-| `dataZoom.fillerColor` | 2 | DataZoomParams( / FillerColorParams / fillerColor=... |
-| `dataZoom.filterMode` | 2 | DataZoomParams( / filterMode=... |
-| `dataZoom.handleIcon` | 2 | DataZoomParams( / handleIcon=... |
-| `dataZoom.handleLabel.show` | 2 | DataZoomParams( / HandleLabelParams( / show=... |
-| `dataZoom.handleSize` | 2 | DataZoomParams( / handleSize=... |
-| `dataZoom.handleStyle.borderCap` | 2 | DataZoomParams( / HandleStyleParams( / borderCap=... |
-| `dataZoom.handleStyle.borderColor` | 2 | DataZoomParams( / HandleStyleParams( / BorderColorParams / borderColor=... |
-| `dataZoom.handleStyle.borderDashOffset` | 2 | DataZoomParams( / HandleStyleParams( / borderDashOffset=... |
-| `dataZoom.handleStyle.borderJoin` | 2 | DataZoomParams( / HandleStyleParams( / borderJoin=... |
-| `dataZoom.handleStyle.borderMiterLimit` | 2 | DataZoomParams( / HandleStyleParams( / borderMiterLimit=... |
-| `dataZoom.handleStyle.borderType` | 2 | DataZoomParams( / HandleStyleParams( / borderType=... |
-| `dataZoom.handleStyle.borderWidth` | 2 | DataZoomParams( / HandleStyleParams( / borderWidth=... |
-| `dataZoom.handleStyle.color` | 2 | DataZoomParams( / HandleStyleParams( / ColorParams / color=... |
-| `dataZoom.handleStyle.opacity` | 2 | DataZoomParams( / HandleStyleParams( / opacity=... |
-| `dataZoom.handleStyle.shadowBlur` | 2 | DataZoomParams( / HandleStyleParams( / shadowBlur=... |
-| `dataZoom.handleStyle.shadowColor` | 2 | DataZoomParams( / HandleStyleParams( / shadowColor=... |
-| `dataZoom.handleStyle.shadowOffsetX` | 2 | DataZoomParams( / HandleStyleParams( / shadowOffsetX=... |
-| `dataZoom.handleStyle.shadowOffsetY` | 2 | DataZoomParams( / HandleStyleParams( / shadowOffsetY=... |
-| `dataZoom.height` | 2 | DataZoomParams( / height=... |
-| `dataZoom.id` | 2 | DataZoomParams( / id=... |
-| `dataZoom.labelFormatter` | 2 | DataZoomParams( / labelFormatter / labelFormatterJS=... |
-| `dataZoom.labelPrecision` | 2 | DataZoomParams( / labelPrecision=... |
-| `dataZoom.left` | 2 | DataZoomParams( / left=... |
-| `dataZoom.maxSpan` | 2 | DataZoomParams( / maxSpan=... |
-| `dataZoom.maxValueSpan` | 2 | DataZoomParams( / maxValueSpan=... |
-| `dataZoom.minSpan` | 2 | DataZoomParams( / minSpan=... |
-| `dataZoom.minValueSpan` | 2 | DataZoomParams( / minValueSpan=... |
-| `dataZoom.moveHandleIcon` | 2 | DataZoomParams( / moveHandleIcon=... |
-| `dataZoom.moveHandleSize` | 2 | DataZoomParams( / moveHandleSize=... |
-| `dataZoom.moveHandleStyle.borderCap` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderCap=... |
-| `dataZoom.moveHandleStyle.borderColor` | 2 | DataZoomParams( / MoveHandleStyleParams( / BorderColorParams / borderColor=... |
-| `dataZoom.moveHandleStyle.borderDashOffset` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderDashOffset=... |
-| `dataZoom.moveHandleStyle.borderJoin` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderJoin=... |
-| `dataZoom.moveHandleStyle.borderMiterLimit` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderMiterLimit=... |
-| `dataZoom.moveHandleStyle.borderType` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderType=... |
-| `dataZoom.moveHandleStyle.borderWidth` | 2 | DataZoomParams( / MoveHandleStyleParams( / borderWidth=... |
-| `dataZoom.moveHandleStyle.color` | 2 | DataZoomParams( / MoveHandleStyleParams( / ColorParams / color=... |
-| `dataZoom.moveHandleStyle.opacity` | 2 | DataZoomParams( / MoveHandleStyleParams( / opacity=... |
-| `dataZoom.moveHandleStyle.shadowBlur` | 2 | DataZoomParams( / MoveHandleStyleParams( / shadowBlur=... |
-| `dataZoom.moveHandleStyle.shadowColor` | 2 | DataZoomParams( / MoveHandleStyleParams( / shadowColor=... |
-| `dataZoom.moveHandleStyle.shadowOffsetX` | 2 | DataZoomParams( / MoveHandleStyleParams( / shadowOffsetX=... |
-| `dataZoom.moveHandleStyle.shadowOffsetY` | 2 | DataZoomParams( / MoveHandleStyleParams( / shadowOffsetY=... |
-| `dataZoom.orient` | 2 | DataZoomParams( / orient=... |
-| `dataZoom.radiusAxisIndex` | 2 | DataZoomParams( / radiusAxisIndex=... |
-| `dataZoom.rangeMode` | 2 | DataZoomParams( / rangeMode=... |
-| `dataZoom.realtime` | 2 | DataZoomParams( / realtime=... |
-| `dataZoom.right` | 2 | DataZoomParams( / right=... |
-| `dataZoom.selectedDataBackground.areaStyle.color` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / ColorParams / color=... |
-| `dataZoom.selectedDataBackground.areaStyle.opacity` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / opacity=... |
-| `dataZoom.selectedDataBackground.areaStyle.shadowBlur` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / shadowBlur=... |
-| `dataZoom.selectedDataBackground.areaStyle.shadowColor` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / shadowColor=... |
-| `dataZoom.selectedDataBackground.areaStyle.shadowOffsetX` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / shadowOffsetX=... |
-| `dataZoom.selectedDataBackground.areaStyle.shadowOffsetY` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / AreaStyleParams( / shadowOffsetY=... |
-| `dataZoom.selectedDataBackground.lineStyle.cap` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / cap=... |
-| `dataZoom.selectedDataBackground.lineStyle.color` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / ColorParams / color=... |
-| `dataZoom.selectedDataBackground.lineStyle.dashOffset` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / dashOffset=... |
-| `dataZoom.selectedDataBackground.lineStyle.join` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / join=... |
-| `dataZoom.selectedDataBackground.lineStyle.miterLimit` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / miterLimit=... |
-| `dataZoom.selectedDataBackground.lineStyle.opacity` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / opacity=... |
-| `dataZoom.selectedDataBackground.lineStyle.shadowBlur` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / shadowBlur=... |
-| `dataZoom.selectedDataBackground.lineStyle.shadowColor` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / shadowColor=... |
-| `dataZoom.selectedDataBackground.lineStyle.shadowOffsetX` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / shadowOffsetX=... |
-| `dataZoom.selectedDataBackground.lineStyle.shadowOffsetY` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / shadowOffsetY=... |
-| `dataZoom.selectedDataBackground.lineStyle.type` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / type=... |
-| `dataZoom.selectedDataBackground.lineStyle.width` | 2 | DataZoomParams( / SelectedDataBackgroundParams( / LineStyleParams( / width=... |
-| `dataZoom.show` | 2 | DataZoomParams( / show=... |
-| `dataZoom.showDataShadow` | 2 | DataZoomParams( / showDataShadow=... |
-| `dataZoom.showDetail` | 2 | DataZoomParams( / showDetail=... |
-| `dataZoom.start` | 2 | DataZoomParams( / start=... |
-| `dataZoom.startValue` | 2 | DataZoomParams( / startValue=... |
-| `dataZoom.textStyle.color` | 2 | DataZoomParams( / TextStyleParams( / ColorParams / color / colorJS=... |
-| `dataZoom.textStyle.ellipsis` | 2 | DataZoomParams( / TextStyleParams( / ellipsis=... |
-| `dataZoom.textStyle.fontFamily` | 2 | DataZoomParams( / TextStyleParams( / fontFamily=... |
-| `dataZoom.textStyle.fontSize` | 2 | DataZoomParams( / TextStyleParams( / fontSize=... |
-| `dataZoom.textStyle.fontStyle` | 2 | DataZoomParams( / TextStyleParams( / fontStyle=... |
-| `dataZoom.textStyle.fontWeight` | 2 | DataZoomParams( / TextStyleParams( / fontWeight=... |
-| `dataZoom.textStyle.height` | 2 | DataZoomParams( / TextStyleParams( / height=... |
-| `dataZoom.textStyle.lineHeight` | 2 | DataZoomParams( / TextStyleParams( / lineHeight=... |
-| `dataZoom.textStyle.overflow` | 2 | DataZoomParams( / TextStyleParams( / overflow=... |
-| `dataZoom.textStyle.textBorderColor` | 2 | DataZoomParams( / TextStyleParams( / textBorderColor=... |
-| `dataZoom.textStyle.textBorderDashOffset` | 2 | DataZoomParams( / TextStyleParams( / textBorderDashOffset=... |
-| `dataZoom.textStyle.textBorderType` | 2 | DataZoomParams( / TextStyleParams( / textBorderType=... |
-| `dataZoom.textStyle.textBorderWidth` | 2 | DataZoomParams( / TextStyleParams( / textBorderWidth=... |
-| `dataZoom.textStyle.textShadowBlur` | 2 | DataZoomParams( / TextStyleParams( / textShadowBlur=... |
-| `dataZoom.textStyle.textShadowColor` | 2 | DataZoomParams( / TextStyleParams( / textShadowColor=... |
-| `dataZoom.textStyle.textShadowOffsetX` | 2 | DataZoomParams( / TextStyleParams( / textShadowOffsetX=... |
-| `dataZoom.textStyle.textShadowOffsetY` | 2 | DataZoomParams( / TextStyleParams( / textShadowOffsetY=... |
-| `dataZoom.textStyle.width` | 2 | DataZoomParams( / TextStyleParams( / width=... |
-| `dataZoom.throttle` | 2 | DataZoomParams( / throttle=... |
-| `dataZoom.top` | 2 | DataZoomParams( / top=... |
-| `dataZoom.width` | 2 | DataZoomParams( / width=... |
-| `dataZoom.xAxisIndex` | 2 | DataZoomParams( / xAxisIndex=... |
-| `dataZoom.yAxisIndex` | 2 | DataZoomParams( / yAxisIndex=... |
-| `dataZoom.z` | 2 | DataZoomParams( / z=... |
-| `dataZoom.zlevel` | 2 | DataZoomParams( / zlevel=... |
-| `dataZoom.zoomLock` | 2 | DataZoomParams( / zoomLock=... |
+| `dataZoom.angleAxisIndex` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / angleAxisIndex=... |
+| `dataZoom.backgroundColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BackgroundColorParams / backgroundColor=... |
+| `dataZoom.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BorderColorParams / borderColor=... |
+| `dataZoom.borderRadius` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / borderRadius=... |
+| `dataZoom.bottom` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / bottom=... |
+| `dataZoom.brushSelect` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / brushSelect=... |
+| `dataZoom.brushStyle.borderCap` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderCap=... |
+| `dataZoom.brushStyle.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / BorderColorParams / borderColor=... |
+| `dataZoom.brushStyle.borderDashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderDashOffset=... |
+| `dataZoom.brushStyle.borderJoin` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderJoin=... |
+| `dataZoom.brushStyle.borderMiterLimit` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderMiterLimit=... |
+| `dataZoom.brushStyle.borderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderType=... |
+| `dataZoom.brushStyle.borderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / borderWidth=... |
+| `dataZoom.brushStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / ColorParams / color=... |
+| `dataZoom.brushStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / opacity=... |
+| `dataZoom.brushStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / shadowBlur=... |
+| `dataZoom.brushStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / shadowColor=... |
+| `dataZoom.brushStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / shadowOffsetX=... |
+| `dataZoom.brushStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / BrushStyleParams( / shadowOffsetY=... |
+| `dataZoom.dataBackground.areaStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / ColorParams / color=... |
+| `dataZoom.dataBackground.areaStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / opacity=... |
+| `dataZoom.dataBackground.areaStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / shadowBlur=... |
+| `dataZoom.dataBackground.areaStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / shadowColor=... |
+| `dataZoom.dataBackground.areaStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / shadowOffsetX=... |
+| `dataZoom.dataBackground.areaStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / AreaStyleParams( / shadowOffsetY=... |
+| `dataZoom.dataBackground.lineStyle.cap` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / cap=... |
+| `dataZoom.dataBackground.lineStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / ColorParams / color=... |
+| `dataZoom.dataBackground.lineStyle.dashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / dashOffset=... |
+| `dataZoom.dataBackground.lineStyle.join` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / join=... |
+| `dataZoom.dataBackground.lineStyle.miterLimit` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / miterLimit=... |
+| `dataZoom.dataBackground.lineStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / opacity=... |
+| `dataZoom.dataBackground.lineStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / shadowBlur=... |
+| `dataZoom.dataBackground.lineStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / shadowColor=... |
+| `dataZoom.dataBackground.lineStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / shadowOffsetX=... |
+| `dataZoom.dataBackground.lineStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / shadowOffsetY=... |
+| `dataZoom.dataBackground.lineStyle.type` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / type=... |
+| `dataZoom.dataBackground.lineStyle.width` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / DataBackgroundParams( / LineStyleParams( / width=... |
+| `dataZoom.emphasis.handleLabel.show` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleLabelParams( / show=... |
+| `dataZoom.emphasis.handleStyle.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleStyleParams( / BorderColorParams / borderColor=... |
+| `dataZoom.emphasis.handleStyle.borderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleStyleParams( / borderType=... |
+| `dataZoom.emphasis.handleStyle.borderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleStyleParams( / borderWidth=... |
+| `dataZoom.emphasis.handleStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleStyleParams( / ColorParams / color=... |
+| `dataZoom.emphasis.handleStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / HandleStyleParams( / opacity=... |
+| `dataZoom.emphasis.moveHandleStyle.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / MoveHandleStyleParams( / BorderColorParams / borderColor=... |
+| `dataZoom.emphasis.moveHandleStyle.borderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / MoveHandleStyleParams( / borderType=... |
+| `dataZoom.emphasis.moveHandleStyle.borderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / MoveHandleStyleParams( / borderWidth=... |
+| `dataZoom.emphasis.moveHandleStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / MoveHandleStyleParams( / ColorParams / color=... |
+| `dataZoom.emphasis.moveHandleStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / EmphasisParams( / MoveHandleStyleParams( / opacity=... |
+| `dataZoom.end` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / end=... |
+| `dataZoom.endValue` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / endValue=... |
+| `dataZoom.fillerColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / FillerColorParams / fillerColor=... |
+| `dataZoom.filterMode` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / filterMode=... |
+| `dataZoom.handleIcon` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / handleIcon=... |
+| `dataZoom.handleLabel.show` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleLabelParams( / show=... |
+| `dataZoom.handleSize` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / handleSize=... |
+| `dataZoom.handleStyle.borderCap` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderCap=... |
+| `dataZoom.handleStyle.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / BorderColorParams / borderColor=... |
+| `dataZoom.handleStyle.borderDashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderDashOffset=... |
+| `dataZoom.handleStyle.borderJoin` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderJoin=... |
+| `dataZoom.handleStyle.borderMiterLimit` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderMiterLimit=... |
+| `dataZoom.handleStyle.borderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderType=... |
+| `dataZoom.handleStyle.borderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / borderWidth=... |
+| `dataZoom.handleStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / ColorParams / color=... |
+| `dataZoom.handleStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / opacity=... |
+| `dataZoom.handleStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / shadowBlur=... |
+| `dataZoom.handleStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / shadowColor=... |
+| `dataZoom.handleStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / shadowOffsetX=... |
+| `dataZoom.handleStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / HandleStyleParams( / shadowOffsetY=... |
+| `dataZoom.height` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / height=... |
+| `dataZoom.id` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / id=... |
+| `dataZoom.labelFormatter` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / labelFormatter / labelFormatterJS=... |
+| `dataZoom.labelPrecision` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / labelPrecision=... |
+| `dataZoom.left` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / left=... |
+| `dataZoom.maxSpan` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / maxSpan=... |
+| `dataZoom.maxValueSpan` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / maxValueSpan=... |
+| `dataZoom.minSpan` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / minSpan=... |
+| `dataZoom.minValueSpan` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / minValueSpan=... |
+| `dataZoom.moveHandleIcon` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / moveHandleIcon=... |
+| `dataZoom.moveHandleSize` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / moveHandleSize=... |
+| `dataZoom.moveHandleStyle.borderCap` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderCap=... |
+| `dataZoom.moveHandleStyle.borderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / BorderColorParams / borderColor=... |
+| `dataZoom.moveHandleStyle.borderDashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderDashOffset=... |
+| `dataZoom.moveHandleStyle.borderJoin` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderJoin=... |
+| `dataZoom.moveHandleStyle.borderMiterLimit` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderMiterLimit=... |
+| `dataZoom.moveHandleStyle.borderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderType=... |
+| `dataZoom.moveHandleStyle.borderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / borderWidth=... |
+| `dataZoom.moveHandleStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / ColorParams / color=... |
+| `dataZoom.moveHandleStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / opacity=... |
+| `dataZoom.moveHandleStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / shadowBlur=... |
+| `dataZoom.moveHandleStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / shadowColor=... |
+| `dataZoom.moveHandleStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / shadowOffsetX=... |
+| `dataZoom.moveHandleStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / MoveHandleStyleParams( / shadowOffsetY=... |
+| `dataZoom.orient` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / orient=... |
+| `dataZoom.radiusAxisIndex` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / radiusAxisIndex=... |
+| `dataZoom.rangeMode` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / rangeMode=... |
+| `dataZoom.realtime` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / realtime=... |
+| `dataZoom.right` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / right=... |
+| `dataZoom.selectedDataBackground.areaStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / ColorParams / color=... |
+| `dataZoom.selectedDataBackground.areaStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / opacity=... |
+| `dataZoom.selectedDataBackground.areaStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / shadowBlur=... |
+| `dataZoom.selectedDataBackground.areaStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / shadowColor=... |
+| `dataZoom.selectedDataBackground.areaStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / shadowOffsetX=... |
+| `dataZoom.selectedDataBackground.areaStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / AreaStyleParams( / shadowOffsetY=... |
+| `dataZoom.selectedDataBackground.lineStyle.cap` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / cap=... |
+| `dataZoom.selectedDataBackground.lineStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / ColorParams / color=... |
+| `dataZoom.selectedDataBackground.lineStyle.dashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / dashOffset=... |
+| `dataZoom.selectedDataBackground.lineStyle.join` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / join=... |
+| `dataZoom.selectedDataBackground.lineStyle.miterLimit` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / miterLimit=... |
+| `dataZoom.selectedDataBackground.lineStyle.opacity` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / opacity=... |
+| `dataZoom.selectedDataBackground.lineStyle.shadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / shadowBlur=... |
+| `dataZoom.selectedDataBackground.lineStyle.shadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / shadowColor=... |
+| `dataZoom.selectedDataBackground.lineStyle.shadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / shadowOffsetX=... |
+| `dataZoom.selectedDataBackground.lineStyle.shadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / shadowOffsetY=... |
+| `dataZoom.selectedDataBackground.lineStyle.type` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / type=... |
+| `dataZoom.selectedDataBackground.lineStyle.width` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / SelectedDataBackgroundParams( / LineStyleParams( / width=... |
+| `dataZoom.show` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / show=... |
+| `dataZoom.showDataShadow` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / showDataShadow=... |
+| `dataZoom.showDetail` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / showDetail=... |
+| `dataZoom.start` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / start=... |
+| `dataZoom.startValue` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / startValue=... |
+| `dataZoom.textStyle.color` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / ColorParams / color / colorJS=... |
+| `dataZoom.textStyle.ellipsis` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / ellipsis=... |
+| `dataZoom.textStyle.fontFamily` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / fontFamily=... |
+| `dataZoom.textStyle.fontSize` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / fontSize=... |
+| `dataZoom.textStyle.fontStyle` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / fontStyle=... |
+| `dataZoom.textStyle.fontWeight` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / fontWeight=... |
+| `dataZoom.textStyle.height` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / height=... |
+| `dataZoom.textStyle.lineHeight` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / lineHeight=... |
+| `dataZoom.textStyle.overflow` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / overflow=... |
+| `dataZoom.textStyle.textBorderColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textBorderColor=... |
+| `dataZoom.textStyle.textBorderDashOffset` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textBorderDashOffset=... |
+| `dataZoom.textStyle.textBorderType` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textBorderType=... |
+| `dataZoom.textStyle.textBorderWidth` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textBorderWidth=... |
+| `dataZoom.textStyle.textShadowBlur` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textShadowBlur=... |
+| `dataZoom.textStyle.textShadowColor` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textShadowColor=... |
+| `dataZoom.textStyle.textShadowOffsetX` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textShadowOffsetX=... |
+| `dataZoom.textStyle.textShadowOffsetY` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / textShadowOffsetY=... |
+| `dataZoom.textStyle.width` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / TextStyleParams( / width=... |
+| `dataZoom.throttle` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / throttle=... |
+| `dataZoom.top` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / top=... |
+| `dataZoom.width` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / width=... |
+| `dataZoom.xAxisIndex` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / xAxisIndex=... |
+| `dataZoom.yAxisIndex` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / yAxisIndex=... |
+| `dataZoom.z` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / z=... |
+| `dataZoom.zlevel` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / zlevel=... |
+| `dataZoom.zoomLock` | 2 | DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / zoomLock=... |
 | `digits` | 5 | Reference helper/model argument, not a distinct plotting presentation capability; no flattened helper interface is reproduced. |
 | `drillDownIcon` | 1 | drillDownIcon |
 | `dt` | 1 | data |
@@ -583,7 +583,7 @@ Full source/function locations and verification tiers are in the [machine-readab
 | `toolbox.bottom` | 2 | ToolboxParams( / bottom=... |
 | `toolbox.emphasis.iconStyle.borderColor` | 2 | ToolboxParams( / EmphasisParams( / IconStyleParams( / BorderColorParams / borderColor=... |
 | `toolbox.feature.dataView.show` | 2 | ToolboxParams( / FeatureParams( / DataViewParams( / show=... |
-| `toolbox.feature.dataZoom.show` | 2 | ToolboxParams( / FeatureParams( / DataZoomParams( / show=... |
+| `toolbox.feature.dataZoom.show` | 2 | ToolboxParams( / FeatureParams( / DataZoomParams(inside=InsideZoomParams(...), slider=SliderZoomParams(...)) / show=... |
 | `toolbox.feature.magicType.show` | 2 | ToolboxParams( / FeatureParams( / MagicTypeParams( / show=... |
 | `toolbox.feature.magicType.type` | 2 | ToolboxParams( / FeatureParams( / MagicTypeParams( / type=... |
 | `toolbox.feature.restore.show` | 2 | ToolboxParams( / FeatureParams( / RestoreParams( / show=... |

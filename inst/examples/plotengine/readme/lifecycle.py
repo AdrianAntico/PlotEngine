@@ -37,19 +37,17 @@ chart = pe.Update(
     TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             start=0,
             end=60,
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             start=0,
             end=60,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -58,7 +56,7 @@ chart = pe.Update(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 folder = Path(

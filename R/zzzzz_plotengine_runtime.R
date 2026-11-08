@@ -57,12 +57,13 @@
  for(key in setdiff(intersect(names(patch),names(schema)),c(skip,replace_merge))) {
   if(!isTRUE(schema[[key]]$component_array)||is.null(patch[[key]])||!length(patch[[key]]))next
   old<-.vi_config_components(base[[key]]);incoming<-.vi_config_components(patch[[key]])
+  had_ids<-any(vapply(old,function(x)!is.null(x$id),logical(1)))
   for(i in seq_along(incoming)) {
    part<-incoming[[i]];at<-integer()
    identity<-if(!is.null(part$id))'id' else if(!is.null(part$name))'name' else NULL
    if(!is.null(identity))at<-which(vapply(old,function(x)identical(x[[identity]],part[[identity]]),logical(1)))
    if(length(at)>1L)stop('Ambiguous native component identity: ',part[[identity]],call.=FALSE)
-   if(!length(at))at<-if(identical(identity,'id')&&any(vapply(old,function(x)!is.null(x$id),logical(1))))length(old)+1L else i
+   if(!length(at))at<-if(identical(identity,'id')&&had_ids)length(old)+1L else i
    while(length(old)<at)old[[length(old)+1L]]<-list()
    old[[at]]<-.vi_presentation_merge(old[[at]],part)
   }
@@ -287,6 +288,7 @@
   } else if(k%in%names(.pe_authority()$public_api$root_components)) {
    native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
    roots<-.pe_authority()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
+   if(k=='dataZoom')aliases<-c(aliases,'insideZoom','sliderZoom')
    if(native%in%names(root))stop('Multiple configurations target ',native,'; use one ordered typed component collection',call.=FALSE)
    if(is.null(v))root[native]<-list(NULL) else if(inherits(v,'pe_configuration')) {
     if(!attr(v,'pe_constructor')%in%aliases)stop(k,' requires a typed native ',native,' component',call.=FALSE)
@@ -630,7 +632,8 @@ Trust <- function(enabled=TRUE,session=NULL) {
 }
 
 .pe_display_engine <- Display
-Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=list(),ids=NULL,gap=18,min_column=280,row_height=220,aspects=list(),theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL) {
+Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=NULL,ids=NULL,gap=18,min_column=280,row_height=220,aspects=NULL,theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL) {
+ breakpoints<-.pe_layout_collection_value(breakpoints,'breakpoints');aspects<-.pe_layout_collection_value(aspects,'aspects')
  kind<-match.arg(kind)
  if(!is.list(charts)||inherits(charts,c('vi_visualization','vi_chart','htmlwidget','vi_board','vi_tabs','vi_sections')))charts<-list(charts)
  if(kind!='board') {
@@ -733,9 +736,9 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  chart
 }
 
-World <- function(data,views,time,keys,scenario=NULL,columns=2L,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order='time',playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL,guide=NULL) {
+World <- function(data,views,time,keys,scenario=NULL,columns=2L,interval=1000,loop=FALSE,autoplay=FALSE,show_controls=TRUE,index=1L,frame_order='time',playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL,GuideParams=NULL) {
  if(!is.list(views))views<-list(views)
- do.call(vi_world,c(list(data=data),views,list(time=time,keys=keys,scenario=scenario,columns=columns,interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,index=index,frame_order=frame_order,playback_group=playback_group,selection_group=selection_group,linked_selection=linked_selection,height=height,metadata=metadata,caption=caption,guide=guide)))
+ do.call(vi_world,c(list(data=data),views,list(time=time,keys=keys,scenario=scenario,columns=columns,interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,index=index,frame_order=frame_order,playback_group=playback_group,selection_group=selection_group,linked_selection=linked_selection,height=height,metadata=metadata,caption=caption,guide=.pe_guide_value(GuideParams))))
 }
 Play <- function(handle,interval=NULL,loop=NULL)vi_play(handle,interval=interval,loop=loop)
 Pause <- function(handle)vi_pause(handle)

@@ -48,8 +48,8 @@ For a bento layout, supply row strings such as `c("a a", "b b")` in R or
 `["a a", "b b"]` in Python. A breakpoint is
 `DisplayBreakpointParams(max_width=700, layout=c("a", "b"))` in R or
 `pe.DisplayBreakpointParams(max_width=700, layout=["a", "b"])` in Python.
-`breakpoints` accepts one such value or a list of them. `aspects` likewise accepts
-`DisplayAspectParams(id="a", ratio=1.5)` or a list of those values. These are panel
+`breakpoints` accepts one such value or ComponentsParams(...). `aspects` likewise accepts
+`DisplayAspectParams(id="a", ratio=1.5)` or ComponentsParams(...) of those values. These are panel
 space constraints, never a rescaling of scientific observations.
 
 Spatial fields require `type="grid"`; `label` is the accessible tab-strip name and
@@ -91,3 +91,5 @@ Panel order and supplied observations are unchanged. Labels persist with the
 existing composition through targeted updates, layout changes, Save/Open and HTML
 export. Missing keys retain their existing explicit admission refusals;
 literal strings such as "NA" remain real group labels, never missing sentinels.
+
+Repeated configuration uses [ComponentsParams and named records](CONFIGURATION-COLLECTIONS.md); anonymous configuration lists/dictionaries refuse.

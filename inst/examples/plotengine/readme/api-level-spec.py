@@ -22,8 +22,13 @@ sales = pl.DataFrame(
 print(sales)
 
 chart = pe.NativeChart(
-    SeriesParams=[pe.SeriesParams(type='line', data=sales['amount'].to_list())],
-    AxisParams=[
+    SeriesParams=pe.ComponentsParams(
+        pe.SeriesParams(
+            type='line',
+            data=sales['amount'].to_list(),
+        ),
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             type='category',
@@ -33,7 +38,7 @@ chart = pe.NativeChart(
             axis='y',
             type='value',
         ),
-    ],
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),

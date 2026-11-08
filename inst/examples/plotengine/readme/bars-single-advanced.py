@@ -35,18 +35,16 @@ chart = pe.Bars(
     TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -55,7 +53,7 @@ chart = pe.Bars(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 chart = pe.Update(

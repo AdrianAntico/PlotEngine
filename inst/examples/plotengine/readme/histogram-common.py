@@ -22,7 +22,7 @@ chart = pe.Update(
             text='Counts',
         ),
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Bin',
@@ -31,5 +31,5 @@ chart = pe.Update(
             axis='y',
             name='Count',
         ),
-    ],
+    ),
 )

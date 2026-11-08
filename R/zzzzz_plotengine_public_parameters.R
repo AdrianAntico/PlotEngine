@@ -8,8 +8,16 @@
  if(is.null(value))return(TRUE)
  if(inherits(value,'pe_configuration'))return(identical(attr(value,'pe_constructor'),name))
  if(inherits(value,'pe_per_target'))return(all(vapply(value$values,.pe_public_typed,logical(1),name,field)))
- if(is.list(value)&&(isTRUE(field$array)||isTRUE(field$record)))return(all(vapply(value,function(v)inherits(v,'pe_configuration')&&identical(attr(v,'pe_constructor'),name),logical(1))))
+ if(inherits(value,'pe_components_params')&&isTRUE(field$array)&&name!='dataZoom')return(all(vapply(value$items,function(v)inherits(v,'pe_configuration')&&identical(attr(v,'pe_constructor'),name),logical(1))))
+ if(inherits(value,'pe_named_components_params')&&isTRUE(field$record))return(all(vapply(value$items,function(v)inherits(v,'pe_configuration')&&identical(attr(v,'pe_constructor'),name),logical(1))))
  FALSE
+}
+.pe_public_lower_typed <- function(value) {
+ if(inherits(value,'pe_per_target'))return(perTarget(lapply(value$values,.pe_public_lower_typed)))
+ if(inherits(value,'pe_named_components_params'))return(stats::setNames(value$items,value$names))
+ if(inherits(value,'pe_components_params'))return(value$items)
+ if(inherits(value,'pe_configuration')&&identical(attr(value,'pe_constructor'),'dataZoom'))return(value$`__parts`)
+ value
 }
 .pe_public_js <- function(value) {
  if(is.null(value)||inherits(value,'JS_EVAL'))return(TRUE)
@@ -25,13 +33,16 @@
   field<-fields[[key]];if(is.null(field))stop('Unknown public ',name,' argument ',key,call.=FALSE)
   native<-field$native;mode<-field$kind
   if(mode=='display'){out[native]<-list(.pe_display_value(value));next}
-  if(mode=='model'){out[native]<-list(value);next}
+  if(mode=='guide'){out[native]<-list(.pe_guide_value(value));next}
+  if(mode=='model'){if(native%in%c('breakpoints','aspects'))value<-.pe_layout_collection_value(value,native);out[native]<-list(value);next}
   if(mode=='title') {
    if(!is.null(value)&&(!is.character(value)||length(value)!=1L||inherits(value,'JS_EVAL')))stop('title requires a string; use TitleParams',call.=FALSE)
    shortcut<-value;next
   }
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
+  if(mode=='params')value<-.pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
+  if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode'))stop(key,' configuration objects require its named Params constructor',call.=FALSE)
   if(mode=='ordinary'&&.pe_public_contains(value,c('pe_configuration','JS_EVAL')))stop(key,' is an ordinary value; use its Params or JS argument',call.=FALSE)
   if(native%in%names(assigned))stop(assigned[[native]],' and ',key,' are mutually exclusive',call.=FALSE)
   assigned[[native]]<-key

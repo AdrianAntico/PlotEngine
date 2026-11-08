@@ -85,6 +85,7 @@ def _patch(option,values,components):
         if k in SCHEMA['public_api']['root_components']:
             native=SCHEMA['public_api']['root_components'][k];spec=SCHEMA['nodes']['EChartsOption']['keys'][native]
             aliases={name for name,path in SCHEMA['public_api']['root_components'].items() if path==native}
+            if k=='dataZoom':aliases.update(('insideZoom','sliderZoom'))
             if native in root:raise ValueError('Multiple configurations target '+native+'; use one ordered typed component collection')
             if v is None:root[native]=None;continue
             if isinstance(v,Configuration):

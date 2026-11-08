@@ -12,8 +12,11 @@ def test_every_exported_configuration_has_explicit_resolvable_signature():
         assert not any(p.kind in (p.VAR_KEYWORD,p.VAR_POSITIONAL) for p in params.values())
         typing.get_type_hints(constructor.__init__)
         for key in record['properties']:
-            assert any(v['native']==key and (k+'_' if __import__('keyword').iskeyword(k) else k) in params for k,v in SCHEMA['public_api']['interface']['constructors'][name].items())
-        assert constructor().native()=={}
+            if name=='dataZoom':
+                assert key=='type' or any(key in PUBLIC[n]['properties'] for n in ('insideZoom','sliderZoom','toolboxZoom'))
+            else:assert any(v['native']==key and (k+'_' if __import__('keyword').iskeyword(k) else k) in params for k,v in SCHEMA['public_api']['interface']['constructors'][name].items())
+        expected=[] if name=='dataZoom' else {'type':'inside' if name=='insideZoom' else 'slider'} if name in ('insideZoom','sliderZoom') else {}
+        assert constructor().native()==expected
     assert not hasattr(pe,'Grid3DStyle')
     assert not hasattr(pe,'ViewControlStyle')
 

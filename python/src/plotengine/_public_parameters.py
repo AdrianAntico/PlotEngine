@@ -3,7 +3,7 @@
 No observations are traversed here: model/domain arguments pass through unchanged.
 """
 from collections.abc import Mapping
-from ._configuration import Configuration,SCHEMA,UNSET,perTarget,_native
+from ._configuration import Configuration,ComponentsParams,NamedComponentsParams,SCHEMA,UNSET,perTarget,_native
 from .core import JS
 
 def _contains(value,types):
@@ -16,9 +16,18 @@ def _typed(value,name,field):
     if value is None:return True
     if isinstance(value,Configuration):return value._name==name
     if isinstance(value,perTarget):return all(_typed(v,name,field) for v in (value.values.values() if isinstance(value.values,Mapping) else value.values))
-    if isinstance(value,(list,tuple)) and field.get('array'):return all(isinstance(v,Configuration) and v._name==name for v in value)
-    if isinstance(value,Mapping) and field.get('record'):return all(isinstance(k,str) and isinstance(v,Configuration) and v._name==name for k,v in value.items())
+    if isinstance(value,ComponentsParams) and field.get('array') and name!='dataZoom':return all(isinstance(v,Configuration) and v._name==name for v in value.items)
+    if isinstance(value,NamedComponentsParams) and field.get('record'):return all(isinstance(v,Configuration) and v._name==name for v in value.items)
     return False
+
+def _lower_typed(value):
+    if isinstance(value,perTarget):
+        source=value.values
+        return perTarget({k:_lower_typed(v) for k,v in source.items()} if isinstance(source,Mapping) else [_lower_typed(v) for v in source])
+    if isinstance(value,NamedComponentsParams):return dict(zip(value.names,value.items))
+    if isinstance(value,ComponentsParams):return list(value.items)
+    if isinstance(value,Configuration) and value._name=='dataZoom':return list(value._values['__parts'])
+    return value
 
 def _javascript(value):
     if value is None or isinstance(value,JS):return True
@@ -42,13 +51,22 @@ def _public_values(operation,values):
         if mode=='display':
             from .display_params import _display_value
             out[native]=_display_value(value);continue
-        if mode=='model':out[native]=value;continue
+        if mode=='guide':
+            from .guide_params import _guide_value
+            out[native]=_guide_value(value);continue
+        if mode=='model':
+            if native in ('breakpoints','aspects'):
+                from .display_params import _layout_collection_value
+                value=_layout_collection_value(value,native)
+            out[native]=value;continue
         if mode=='title':
             if value is not None and not isinstance(value,str):raise TypeError('title requires a string; use TitleParams for typed configuration')
             shortcut=value;continue
         if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
+        if mode=='params':value=_lower_typed(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
-        if mode=='ordinary' and _contains(value,(Configuration,JS)):raise TypeError(public+' is an ordinary value; use its Params or JS argument')
+        if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):raise TypeError(public+' configuration objects require its named Params constructor')
+        if mode=='ordinary' and _contains(value,(Configuration,ComponentsParams,JS)):raise TypeError(public+' is an ordinary value; use its Params or JS argument')
         if native in assigned:raise ValueError(assigned[native]+' and '+public+' are mutually exclusive')
         assigned[native]=public
         if field.get('role_collision'):presentation[native]=value

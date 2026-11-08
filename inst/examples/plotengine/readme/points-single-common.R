@@ -31,7 +31,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Ticket"

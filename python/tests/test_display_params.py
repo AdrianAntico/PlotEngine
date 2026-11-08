@@ -35,7 +35,7 @@ def test_modes(mode):
 
 def test_layout_breakpoints_aspects_and_isolation():
     layout=['a a','b b'];bp=pe.DisplayBreakpointParams(max_width=700,layout=['a','b'])
-    config=pe.DisplayParams(type='grid',layout=layout,widths=[2,1],breakpoints=[bp],aspects=pe.DisplayAspectParams(id='a',ratio=1.5))
+    config=pe.DisplayParams(type='grid',layout=layout,widths=[2,1],breakpoints=pe.ComponentsParams(bp),aspects=pe.DisplayAspectParams(id='a',ratio=1.5))
     layout[0]='wrong';c=pe.Areas(data(),'x','y',group='g',DisplayParams=config)
     assert c._placement_args['layout']==['a a','b b'] or tuple(c._placement_args['layout'])==('a a','b b')
     assert c._placement_args['breakpoints']=={'700':['a','b']}

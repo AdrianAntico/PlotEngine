@@ -45,16 +45,19 @@ chart = pe.Update(
         bottom=8,
         orient='horizontal',
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    ),
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )

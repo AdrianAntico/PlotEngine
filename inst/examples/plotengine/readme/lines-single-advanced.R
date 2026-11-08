@@ -27,18 +27,16 @@ chart <- Lines(
   TooltipParams = TooltipParams(
     confine = TRUE
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"

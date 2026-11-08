@@ -18,3 +18,6 @@ __all__ += _variants
 
 from .display_params import DisplayParams, DisplayBreakpointParams, DisplayAspectParams
 __all__ += ["DisplayParams", "DisplayBreakpointParams", "DisplayAspectParams"]
+
+from .guide_params import GuideParams
+__all__ += ["GuideParams"]

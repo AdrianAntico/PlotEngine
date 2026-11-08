@@ -1,4 +1,33 @@
 # Explicit disambiguation for native arrays/objects; never emitted to ECharts.
+ComponentsParams <- function(...) {
+ items<-unname(list(...))
+ if(any(nzchar(names(list(...)))))stop('ComponentsParams entries are ordered, not named; author native id inside each component',call.=FALSE)
+ if(!all(vapply(items,function(v)inherits(v,c('pe_configuration','pe_display_breakpoint_params','pe_display_aspect_params')),logical(1))))stop('ComponentsParams accepts typed Params values, not lists',call.=FALSE)
+ ids<-unlist(lapply(items,function(v)if(inherits(v,'pe_configuration'))v$id else NULL),use.names=FALSE)
+ if(anyDuplicated(ids))stop('ComponentsParams duplicate native id',call.=FALSE)
+ structure(list(items=items),class='pe_components_params')
+}
+NamedComponentsParams <- function(names,ComponentsParams) {
+ if(!is.character(names)||anyNA(names)||any(!nzchar(names))||anyDuplicated(names))stop('NamedComponentsParams names must be unique nonempty strings',call.=FALSE)
+ if(!inherits(ComponentsParams,'pe_components_params')||length(names)!=length(ComponentsParams$items))stop('NamedComponentsParams names and typed components require equal lengths',call.=FALSE)
+ structure(list(names=unname(names),items=ComponentsParams$items),class='pe_named_components_params')
+}
+.pe_zoom_configuration <- function(inside,slider,components) {
+ parts<-list()
+ for(name in c('inside','slider')) {
+  v<-if(name=='inside')inside else slider
+  if(identical(v,.pe_missing)||is.null(v))next
+  expected<-if(name=='inside')'insideZoom' else 'sliderZoom'
+  if(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),expected))stop('DataZoomParams.',name,' requires ',if(name=='inside')'InsideZoomParams' else 'SliderZoomParams',call.=FALSE)
+  parts<-c(parts,list(v))
+ }
+ if(!identical(components,.pe_missing)&&!is.null(components)) {
+  if(!inherits(components,'pe_components_params')||!all(vapply(components$items,function(v)inherits(v,'pe_configuration')&&attr(v,'pe_constructor')%in%c('insideZoom','sliderZoom'),logical(1))))stop('DataZoomParams.ComponentsParams requires typed InsideZoomParams/SliderZoomParams components',call.=FALSE)
+  parts<-c(parts,components$items)
+ }
+ do.call(ComponentsParams,parts)
+ structure(list(`__parts`=parts),class=c('pe_configuration','list'),pe_constructor='dataZoom')
+}
 perTarget <- function(values) {
  if(inherits(values,'pe_configuration')||!is.list(values)&&!is.atomic(values)||!length(values))stop('perTarget requires nonempty positional or named values',call.=FALSE)
  n<-names(values)
@@ -232,6 +261,7 @@ perTarget <- function(values) {
  if(inherits(value,'pe_per_target'))stop('Per-target values require an explicit multiple series target',call.=FALSE)
  if(inherits(value,'Date'))return(as.character(value))
  if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)
+ if(inherits(value,'pe_configuration')&&identical(attr(value,'pe_constructor'),'dataZoom'))return(lapply(value$`__parts`,.pe_native))
  if(inherits(value,'pe_configuration')) {
   rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-stats::setNames(list(),character())
   for(k in names(value)) {
@@ -243,6 +273,7 @@ perTarget <- function(values) {
     if(!parts[[2L]]%in%names(out[[parts[[1L]]]]))out[[parts[[1L]]]][parts[[2L]]]<-list(v)
    }
   }
+  if(attr(value,'pe_constructor')%in%c('insideZoom','sliderZoom'))out$type<-if(attr(value,'pe_constructor')=='insideZoom')'inside' else 'slider'
   return(out)
  }
  if(is.list(value))return(lapply(value,.pe_native))

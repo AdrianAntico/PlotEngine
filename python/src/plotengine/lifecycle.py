@@ -1,6 +1,9 @@
 """Prefix-free access to the existing archive and live lifecycle."""
 from pathlib import Path
 from typing import Literal
+from .guide_params import GuideParams, _guide_value
+from .display_params import DisplayBreakpointParams,DisplayAspectParams,_layout_collection_value
+from ._configuration import ComponentsParams
 
 def Save(chart, path: str | Path, overwrite: bool=False):
     """Save an editable chart, composition or Theme to a portable local archive.
@@ -43,10 +46,12 @@ def State(handle):
     return handle.state()
 
 
-def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None):
+def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None):
     from .experience import Display as _display, Composition
     if kind not in ('board','tabs','sections'):raise ValueError('Display.kind is board, tabs or sections')
     if kind!='board' and any(v is not None for v in (layout,widths,breakpoints,aspects)):raise ValueError('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections')
+    breakpoints=_layout_collection_value(breakpoints,'breakpoints')
+    aspects=_layout_collection_value(aspects,'aspects')
     if isinstance(charts,dict):
         if ids is not None:raise ValueError('Named charts already provide stable ids')
         ids=list(charts);charts=list(charts.values())
@@ -62,10 +67,10 @@ def Trust(enabled: bool=True):
     return configure(trust=enabled)
 
 
-def World(data, views, *, time: str, keys: str | list[str], scenario=None, columns: int=2, titles=None, interval: int=1000, loop: bool=False, autoplay: bool=False, show_controls: bool=True, index: int=1, frame_order: str='time', playback_group=None, selection_group=None, linked_selection: bool=True, guide=None, holding=None, emphasize: str='none', description=None, caption=None, height: int=460, width='100%'):
+def World(data, views, *, time: str, keys: str | list[str], scenario=None, columns: int=2, titles=None, interval: int=1000, loop: bool=False, autoplay: bool=False, show_controls: bool=True, index: int=1, frame_order: str='time', playback_group=None, selection_group=None, linked_selection: bool=True, GuideParams: GuideParams | None=None, holding=None, emphasize: str='none', description=None, caption=None, height: int=460, width='100%'):
     from .experience import World as _world
     if not isinstance(views,(list,tuple)):views=[views]
-    return _world(data,*views,time=time,keys=keys,scenario=scenario,columns=columns,titles=titles,interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,index=index,frame_order=frame_order,playback_group=playback_group,selection_group=selection_group,linked_selection=linked_selection,guide=guide,holding=holding,emphasize=emphasize,description=description,caption=caption,height=height,width=width)
+    return _world(data,*views,time=time,keys=keys,scenario=scenario,columns=columns,titles=titles,interval=interval,loop=loop,autoplay=autoplay,show_controls=show_controls,index=index,frame_order=frame_order,playback_group=playback_group,selection_group=selection_group,linked_selection=linked_selection,guide=_guide_value(GuideParams),holding=holding,emphasize=emphasize,description=description,caption=caption,height=height,width=width)
 
 def Play(handle, *, index: int=0, interval=None, loop=None, timeout: float=10):return handle.play(index=index,interval=interval,loop=loop,timeout=timeout)
 def Pause(handle, *, index: int=0, timeout: float=10):return handle.pause(index=index,timeout=timeout)

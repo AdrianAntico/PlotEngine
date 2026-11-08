@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from typing import Literal, Sequence
 from math import isfinite
+from ._configuration import ComponentsParams
 from copy import deepcopy
 
 def _number(value, name, low, high=2000):
@@ -34,8 +35,8 @@ def _rows(rows):
 def _collection(value, cls, name):
     if value is None:return []
     if isinstance(value,cls):return [value]
-    if not isinstance(value,(list,tuple)) or any(not isinstance(x,cls) for x in value):raise TypeError('DisplayParams.'+name+' requires '+cls.__name__+' values')
-    return list(value)
+    if not isinstance(value,ComponentsParams) or any(not isinstance(x,cls) for x in value.items):raise TypeError('DisplayParams.'+name+' requires '+cls.__name__+' values')
+    return list(value.items)
 
 @dataclass(frozen=True, kw_only=True)
 class DisplayParams:
@@ -51,12 +52,12 @@ class DisplayParams:
     columns: int | None=None
     layout: Sequence[str] | None=None
     widths: Sequence[float] | None=None
-    breakpoints: DisplayBreakpointParams | Sequence[DisplayBreakpointParams] | None=None
+    breakpoints: DisplayBreakpointParams | ComponentsParams | None=None
     ids: Sequence[str] | None=None
     gap: float | None=None
     min_column: float | None=None
     row_height: float | None=None
-    aspects: DisplayAspectParams | Sequence[DisplayAspectParams] | None=None
+    aspects: DisplayAspectParams | ComponentsParams | None=None
     height: float | str | None=None
     label: str | None=None
 
@@ -100,3 +101,10 @@ def _display_value(value):
     if value is None:return None
     if not isinstance(value,DisplayParams):raise TypeError('DisplayParams requires DisplayParams(...), not a string or anonymous mapping')
     return 'single' if value.type=='single' else value._resolve()
+
+def _layout_collection_value(value,name):
+    cls=DisplayBreakpointParams if name=='breakpoints' else DisplayAspectParams
+    values=_collection(value,cls,name)
+    keys=[v.max_width if name=='breakpoints' else v.id for v in values]
+    if len(set(keys))!=len(keys):raise ValueError('Duplicate layout '+name+' key')
+    return {str(v.max_width):list(v.layout) for v in values} if name=='breakpoints' else {v.id:v.ratio for v in values}

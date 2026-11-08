@@ -40,15 +40,13 @@ chart = pe.Points(
         text='Tickets and plan',
     ),
     theme='aurora',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )

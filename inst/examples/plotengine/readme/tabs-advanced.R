@@ -32,7 +32,7 @@ chart <- Display(
 chart <- Update(
   chart,
   view = 1,
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"

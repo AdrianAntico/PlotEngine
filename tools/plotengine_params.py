@@ -27,6 +27,7 @@ def has_ordinary(spec):
 
 def spec_fields(schema,name,properties,components=(),targets=(),models=()):
  public=schema['public_api']['constructors'];out={}
+ if name=='dataZoom':return {'inside':{'native':'inside','kind':'zoom','constructor':'insideZoom'},'slider':{'native':'slider','kind':'zoom','constructor':'sliderZoom'},'ComponentsParams':{'native':'components','kind':'collection'}}
  for key in dict.fromkeys(list(targets)+list(properties)+list(components)):
   if key in models or key in targets:
    out[key]={'native':key,'kind':'model'};continue
@@ -35,7 +36,7 @@ def spec_fields(schema,name,properties,components=(),targets=(),models=()):
    native=schema['public_api']['root_components'].get(key,key)
    sp=schema['nodes']['EChartsOption']['keys'].get(native,{})
   typed=key in public and (key in components or schema['public_api']['naming']['property_nodes'].get(key))
-  if typed:out[params_name(key)]={'native':key,'kind':'params','constructor':key,'array':bool(sp.get('array') or sp.get('component_array') or key in ('series','axis')),'record':any('record' in sh for sh in sp.get('accepted_shapes',[]))}
+  if typed:out[params_name('toolboxZoom' if name=='feature' and key=='dataZoom' else key)]={'native':key,'kind':'params','constructor':'toolboxZoom' if name=='feature' and key=='dataZoom' else key,'array':bool(sp.get('array') or sp.get('component_array') or key in ('series','axis')),'record':any('record' in sh for sh in sp.get('accepted_shapes',[]))}
   if key not in components and (not typed or has_ordinary(sp)):
    if not has_function(sp) or has_ordinary(sp):out[key]={'native':key,'kind':'ordinary'}
   if has_function(sp):out[key+'JS']={'native':key,'kind':'js'}
@@ -61,9 +62,12 @@ def ordinary_annotation(node,config_names):
 def annotation(field,old,public):
  if field['kind']=='params':
   n=params_name(field['constructor']);value=n
-  if field.get('array'):value+=' | Sequence['+n+']'
-  if field.get('record'):value+=' | Mapping[str, '+n+']'
+  if field.get('array') and field['constructor']!='dataZoom':value+=' | ComponentsParams'
+  if field.get('record'):value+=' | NamedComponentsParams'
   return ast.parse(value+' | None',mode='eval').body
+ if field['kind']=='zoom':return ast.parse(params_name(field['constructor'])+' | None',mode='eval').body
+ if field['kind']=='collection':return ast.parse('ComponentsParams | None',mode='eval').body
+ if field['kind']=='guide':return ast.parse('GuideParams | None',mode='eval').body
  if field['kind']=='display':return ast.parse('DisplayParams | None',mode='eval').body
  if field['kind']=='title':return ast.parse('str | None',mode='eval').body
  if field['kind']=='js':return ast.parse('JS | Sequence[JS | None] | Mapping[str, JS | None] | perTarget | None',mode='eval').body
@@ -90,6 +94,15 @@ def mapped_arguments(args,fields,public):
 
 def migrate(root, *, constructors=True):
  root=Path(root);path=root/'inst/schema/echarts-option-6.1.0.json';s=json.loads(path.read_text(encoding='utf-8'));pub=s['public_api']['constructors']
+ if s['public_api'].get('host_configuration'):
+  # Preserve the finalized explicit surface; this legacy syntax migration must
+  # never recreate list/dict authoring or opaque mode selectors.
+  from audit_params_surface import check
+  check(root,write=False)
+  from plotengine_params_help import emit_help
+  emit_help(root,s)
+  return s
+
  interface={'version':'2.0.0','rule':'Typed configuration parameters match PascalCase Params constructors; JavaScript values use explicit JS arguments.','constructors':{},'operations':{}}
  styles_path=root/'python/src/plotengine/styles.py';tree=ast.parse(styles_path.read_text(encoding='utf-8'))
  class_nodes={n.name:n for n in tree.body if isinstance(n,ast.ClassDef)}

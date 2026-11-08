@@ -20,7 +20,7 @@ chart <- Update(
       text = "Counts"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Bin"

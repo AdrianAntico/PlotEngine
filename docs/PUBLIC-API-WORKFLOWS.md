@@ -582,6 +582,7 @@ For four equal panels use `Display(list(a, b, c, d), columns=2)` in R or `Displa
 
 ```r
 library(PlotEngine)
+
 library(data.table)
 
 data <- data.table(
@@ -590,6 +591,7 @@ data <- data.table(
   Forecast = c(110, 130, 150),
   Volume = c(10, 12, 14)
 )
+
 print(data)
 
 chart <- Lines(
@@ -597,23 +599,38 @@ chart <- Lines(
   x = "Month",
   y = c("Revenue", "Forecast")
 )
+
 chart
+
 support <- Bars(
   data,
   x = "Month",
   y = "Volume"
 )
+
 board <- Display(
-  list(main = chart, support = support),
+  list(
+    main = chart,
+    support = support
+  ),
   columns = 3L,
   layout = c("main main support"),
-  breakpoints = list("700" = c("main", "support"))
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "support")
+    )
+  )
 )
+
 board <- Update(
   board,
   view = "support",
-  TitleParams = TitleParams(text = "Supplied volume")
+  TitleParams = TitleParams(
+    text = "Supplied volume"
+  )
 )
+
 board
 ```
 
@@ -626,39 +643,54 @@ board
 
 ```python
 import plotengine as pe
+
 import polars as pl
 
-data = pl.DataFrame({
-    "Month": ["Jan", "Feb", "Mar"],
-    "Revenue": [100.0, 125.0, 140.0],
-    "Forecast": [110.0, 130.0, 150.0],
-    "Volume": [10.0, 12.0, 14.0],
-})
+data = pl.DataFrame(
+    {
+        'Month': ['Jan', 'Feb', 'Mar'],
+        'Revenue': [100.0, 125.0, 140.0],
+        'Forecast': [110.0, 130.0, 150.0],
+        'Volume': [10.0, 12.0, 14.0],
+    },
+)
+
 print(data)
 
 chart = pe.Lines(
     data,
-    x="Month",
-    y=["Revenue", "Forecast"],
-
+    x='Month',
+    y=['Revenue', 'Forecast'],
 )
+
 chart
+
 support = pe.Bars(
     data,
-    x="Month",
-    y="Volume",
+    x='Month',
+    y='Volume',
 )
+
 board = pe.Display(
-    {"main": chart, "support": support},
+    {'main': chart, 'support': support},
     columns=3,
-    layout=["main main support"],
-    breakpoints={700: ["main", "support"]},
+    layout=['main main support'],
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'support'],
+        ),
+    ),
 )
+
 board = pe.Update(
     board,
-    view="support",
-    TitleParams=pe.TitleParams(text="Supplied volume"),
+    view='support',
+    TitleParams=pe.TitleParams(
+        text='Supplied volume',
+    ),
 )
+
 board
 ```
 

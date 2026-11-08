@@ -23,7 +23,7 @@ chart <- Areas(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"

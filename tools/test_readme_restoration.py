@@ -39,8 +39,11 @@ class RestorationTests(unittest.TestCase):
   def digest(values):return hashlib.sha256(json.dumps(sorted(collections.Counter(values).items()),ensure_ascii=False).encode()).hexdigest()
   codes=[x.strip() for x in re.findall(r'^```[^\n]*\n.*?^```\s*$',text,re.M|re.S)]
   images=re.findall(r'!\[([^]\n]*)\]\(([^)\n]+)\)',text)
-  self.assertEqual(len(codes),baseline['fenced_blocks']);proof=json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(proof['prior_presentation_code_sha256'],baseline['code_multiset_sha256']);self.assertEqual(digest(codes),proof['current_presentation_code_sha256'])
+  self.assertEqual(len(codes),baseline['fenced_blocks']);proof=json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(proof['prior_presentation_code_sha256'],baseline['code_multiset_sha256']);migration=json.loads((EX/'CONFIGURATION-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(migration['prior_presentation_code_sha256'],proof['current_presentation_code_sha256']);self.assertEqual(digest(codes),migration['current_presentation_code_sha256'])
   self.assertEqual(len(images),baseline['image_references']);self.assertEqual(digest(images),baseline['image_multiset_sha256'])
+ def test_no_anonymous_configuration_returns(self):
+  from check_configuration_consistency import inventory
+  result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);self.assertGreater(len(result['fields']),12000)
  def test_progressive_disclosure_and_visible_indexes(self):
   from build_readme_m6 import THEME_GROUPS,family_anchor
   text=render();stats=check_readme_disclosures(text);self.assertEqual(stats['maximum_depth'],3)
@@ -70,6 +73,10 @@ class RestorationTests(unittest.TestCase):
    self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
    self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
    current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
+   config_changes={r['source']:r for r in json.loads((EX/'CONFIGURATION-MIGRATION.json').read_text(encoding='utf-8'))['changes']}
+   config_change=config_changes.get(row['source'])
+   if config_change:
+    self.assertEqual(current,config_change['after_sha256']);self.assertTrue(config_change['installed_execution']);current=config_change['before_sha256']
    formatted={r['source']:r for r in json.loads((EX/'FORMATTING.json').read_text(encoding='utf-8'))['programs']}
    self.assertEqual(len(formatted),344);fmt=formatted[row['source']]
    migration={r['source']:r for r in json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'))['changes']}

@@ -1,6 +1,6 @@
 # Typed configuration vocabulary
 
-Every parameter ending in **Params** accepts its identically named constructor (or the documented ordered/named collection). Ordinary values keep descriptive names. JavaScript-capable arguments end in **JS** and require existing Trust authorization. No generic discovery API or opaque dictionary escape hatch is required.
+Every parameter ending in **Params** accepts its identically named constructor (or an explicit ComponentsParams/NamedComponentsParams collection). Ordinary values keep descriptive names. JavaScript-capable arguments end in **JS** and require existing Trust authorization. No generic discovery API or opaque dictionary escape hatch is required.
 
 Use installed R help (`?TitleParams`, `formals(Lines)`) or Python help/signatures (`help(pe.TitleParams)`, `inspect.signature(pe.Lines)`). The native schema remains authoritative for applicability, unions, clearing, targeting and geometry.
 
@@ -19,7 +19,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 ## Full installed vocabulary
 
 <details>
-<summary>All 235 native typed constructors, native contexts and installed help</summary>
+<summary>All 238 native typed constructors, native contexts and installed help</summary>
 
 | Constructor | Explicit parameters | Native authoring positions |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 | [DataParams](../man/DataParams.Rd) | 128 | AngleAxisOption.data, AriaLabelOption.data, AriaOption.data, AxisBaseOption.data, Bar3DSeriesOption.data, BarSeriesOption$1.data, BarSeriesOption.data, BoxplotSeriesOption$1.data (and other declared contexts) |
 | [DataBackgroundParams](../man/DataBackgroundParams.Rd) | 2 | DataZoomComponentOption.dataBackground, SliderDataZoomOption.dataBackground |
 | [DataViewParams](../man/DataViewParams.Rd) | 20 | ToolboxComponentOption.feature.dataView |
-| [DataZoomParams](../man/DataZoomParams.Rd) | 84 | EChartsOption.dataZoom, ToolboxComponentOption.feature.dataZoom |
+| [DataZoomParams](../man/DataZoomParams.Rd) | 3 | EChartsOption.dataZoom, ToolboxComponentOption.feature.dataZoom |
 | [DatasetParams](../man/DatasetParams.Rd) | 22 | EChartsOption.dataset |
 | [DayParams](../man/DayParams.Rd) | 14 | TimeAxisLabelFormatterDictionaryOption.day |
 | [DayLabelParams](../man/DayLabelParams.Rd) | 53 | CalendarOption.dayLabel |
@@ -128,6 +128,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 | [InactiveColorParams](../man/InactiveColorParams.Rd) | 22 | ContinuousVisualMapOption.inactiveColor, PiecewiseVisualMapOption.inactiveColor, VisualMapComponentOption.inactiveColor, VisualMapOption.inactiveColor |
 | [IndicatorParams](../man/IndicatorParams.Rd) | 7 | RadarOption.indicator |
 | [IndicatorStyleParams](../man/IndicatorStyleParams.Rd) | 18 | ContinuousVisualMapOption.indicatorStyle, VisualMapComponentOption.indicatorStyle |
+| [InsideZoomParams](../man/InsideZoomParams.Rd) | 40 | EChartsOption.dataZoom |
 | [ItemStyleParams](../man/ItemStyleParams.Rd) | 33 | AnchorOption.itemStyle, AxisBaseOptionCommon.breakArea.itemStyle, Bar3DSeriesOption.data.emphasis.itemStyle, Bar3DSeriesOption.data.itemStyle, Bar3DSeriesOption.emphasis.itemStyle, Bar3DSeriesOption.itemStyle, BarDataItemOption.blur.itemStyle, BarDataItemOption.emphasis.itemStyle (and other declared contexts) |
 | [KeyframeAnimationParams](../man/KeyframeAnimationParams.Rd) | 7 | GraphicComponentElementOption.keyframeAnimation, GraphicComponentGroupOption.keyframeAnimation, GraphicComponentImageOption.keyframeAnimation, GraphicComponentLooseOption.keyframeAnimation, GraphicComponentTextOption.keyframeAnimation, GraphicComponentZRPathOption.keyframeAnimation |
 | [KeyframesParams](../man/KeyframesParams.Rd) | 3 | ElementKeyframeAnimationOption.keyframes |
@@ -217,6 +218,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 | [SingleParams](../man/SingleParams.Rd) | 3 | AriaLabelOption.series.single |
 | [SingleAxisParams](../man/SingleAxisParams.Rd) | 80 | EChartsOption.singleAxis |
 | [SizeParams](../man/SizeParams.Rd) | 6 | TooltipPositionCallback.size |
+| [SliderZoomParams](../man/SliderZoomParams.Rd) | 69 | EChartsOption.dataZoom |
 | [SourceParams](../man/SourceParams.Rd) | 7 | DatasetOption.source |
 | [SplitAreaParams](../man/SplitAreaParams.Rd) | 4 | AngleAxisOption.splitArea, AxisBaseOption.splitArea, AxisBaseOptionCommon.splitArea, CartesianAxisOption.splitArea, CategoryAxisBaseOption.splitArea, Grid3DOption.splitArea, LogAxisBaseOption.splitArea, NumericAxisBaseOptionCommon.splitArea (and other declared contexts) |
 | [SplitLineParams](../man/SplitLineParams.Rd) | 8 | AngleAxisOption.splitLine, AxisBaseOption.splitLine, AxisBaseOptionCommon.splitLine, CalendarOption.splitLine, CartesianAxisOption.splitLine, CategoryAxisBaseOption.splitLine, GaugeSeriesOption$1.splitLine, GaugeSeriesOption.splitLine (and other declared contexts) |
@@ -237,6 +239,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 | [TimelineParams](../man/TimelineParams.Rd) | 52 | ECBasicOption.timeline, ECUnitOption.timeline, EChartsOption.timeline |
 | [TitleParams](../man/TitleParams.Rd) | 106 | EChartsOption.title, GaugeDataItemOption.title, GaugeSeriesOption$1.title, GaugeSeriesOption.title, SeriesAny.title, ToolboxBrushFeatureOption.title, ToolboxDataZoomFeatureOption.title, ToolboxMagicTypeFeatureOption.title |
 | [ToolboxParams](../man/ToolboxParams.Rd) | 41 | EChartsOption.toolbox |
+| [ToolboxZoomParams](../man/ToolboxZoomParams.Rd) | 15 | ToolboxComponentOption.feature.dataZoom |
 | [TooltipParams](../man/TooltipParams.Rd) | 50 | AngleAxisOption.tooltip, AxisBaseOption.tooltip, AxisBaseOptionCommon.tooltip, BarSeriesOption$1.tooltip, BoxplotSeriesOption$1.tooltip, CandlestickSeriesOption$1.tooltip, CartesianAxisOption.tooltip, CategoryAxisBaseOption.tooltip (and other declared contexts) |
 | [TransformParams](../man/TransformParams.Rd) | 3 | DatasetOption.transform |
 | [UParams](../man/UParams.Rd) | 3 | SurfaceSeriesOption.parametricEquation.u |

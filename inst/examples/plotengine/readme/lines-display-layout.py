@@ -41,11 +41,11 @@ chart = pe.Lines(
         type='grid',
         layout=['Harbor Harbor', 'Market Garden'],
         widths=[2, 1],
-        breakpoints=[
+        breakpoints=pe.ComponentsParams(
             pe.DisplayBreakpointParams(
                 max_width=700,
                 layout=['Harbor', 'Market', 'Garden'],
             ),
-        ],
+        ),
     ),
 )

@@ -37,7 +37,7 @@ chart <- Lines(
     type = "grid",
     layout = c("Harbor Harbor", "Market Garden"),
     widths = c(2, 1),
-    breakpoints = list(
+    breakpoints = ComponentsParams(
       DisplayBreakpointParams(
         max_width = 700,
         layout = c("Harbor", "Market", "Garden")

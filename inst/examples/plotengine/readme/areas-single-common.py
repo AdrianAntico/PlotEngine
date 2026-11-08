@@ -31,7 +31,7 @@ chart = pe.Areas(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -40,5 +40,5 @@ chart = pe.Areas(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )

@@ -20,8 +20,8 @@ DisplayAspectParams <- function(id,ratio) {
 .pe_display_collection <- function(value,cls,name) {
  if(is.null(value))return(list())
  if(inherits(value,cls))return(list(value))
- if(!is.list(value)||!all(vapply(value,inherits,logical(1),cls)))stop('DisplayParams.',name,' requires named Params constructors',call.=FALSE)
- value
+ if(!inherits(value,'pe_components_params')||!all(vapply(value$items,inherits,logical(1),cls)))stop('DisplayParams.',name,' requires named Params constructors',call.=FALSE)
+ value$items
 }
 #' @rdname DisplayParams
 #' @export
@@ -55,4 +55,26 @@ DisplayParams <- function(type='single',columns=NULL,layout=NULL,widths=NULL,bre
  if(is.null(value))return(NULL)
  if(!inherits(value,'pe_display_params'))stop('DisplayParams requires DisplayParams(...), not a string or anonymous list',call.=FALSE)
  if(identical(value$type,'single'))'single' else unclass(value)
+}
+
+.pe_layout_collection_value <- function(value,name) {
+ cls<-if(name=='breakpoints')'pe_display_breakpoint_params' else 'pe_display_aspect_params'
+ vals<-.pe_display_collection(value,cls,name)
+ keys<-vapply(vals,function(v)if(name=='breakpoints')as.character(v$max_width)else v$id,'')
+ if(anyDuplicated(keys))stop('Duplicate layout key',call.=FALSE)
+ stats::setNames(lapply(vals,function(v)if(name=='breakpoints')v$layout else v$ratio),keys)
+}
+GuideParams <- function(heading=NULL,text=NULL,xlim=NULL,ylim=NULL,point=NULL) {
+ vals<-Filter(Negate(is.null),as.list(environment()))
+ if(!length(vals))stop('GuideParams requires at least one supplied role',call.=FALSE)
+ for(k in names(vals)) {
+  v<-vals[[k]];n<-if(k=='point')3L else if(k%in%c('xlim','ylim'))2L else 1L
+  if(!is.character(v)||length(v)!=n||anyNA(v)||any(!nzchar(v)))stop('GuideParams roles name exact supplied columns',call.=FALSE)
+ }
+ structure(vals,class='pe_guide_params')
+}
+.pe_guide_value <- function(value) {
+ if(is.null(value))return(NULL)
+ if(!inherits(value,'pe_guide_params'))stop('GuideParams requires GuideParams(...), not an anonymous list',call.=FALSE)
+ unclass(value)
 }

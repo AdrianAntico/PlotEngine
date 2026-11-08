@@ -14,7 +14,7 @@ def audit(extracted,reference):
   if isinstance(record['arguments'],str):record['arguments']=[record['arguments']]
  names=sorted({k for r in records for k in r['arguments']})
  upstream={'AddGLM','AggMethod','AreaMetric','CorrVarTrans','CorrVars','CostMatrixWeights','DualYVarTrans','MaxLags','MaxNAPercent','Method','Metrics','NumLevels_X','NumLevels_Y','NumberBins','PreAgg','RateDenom','RateNumer','SampleSize','TimeUnit','XVarTrans','YVarTrans','ZVarTrans'}
- roles={'dt':'data','d':'data','XVar':'x','YVar':'y','ZVar':'z','GroupVar':'group','GroupVars':'group','DualYVar':'y + y_axis','DateVar':'Calendar(date=...)','Width':'width','Height':'height','Theme':'theme','ShowSymbol':'showSymbol','Smooth':'smooth','DarkMode':'darkMode','FacetCols':'Display(columns=...)','FacetRows':'Display(layout=...)','FacetLevels':'group + display','MouseScroll':'DataZoomParams(type="inside")','ShowLabels':'LabelParams(show=...)','TimeLine':'World(time=..., keys=...)'}
+ roles={'dt':'data','d':'data','XVar':'x','YVar':'y','ZVar':'z','GroupVar':'group','GroupVars':'group','DualYVar':'y + y_axis','DateVar':'Calendar(date=...)','Width':'width','Height':'height','Theme':'theme','ShowSymbol':'showSymbol','Smooth':'smooth','DarkMode':'darkMode','FacetCols':'Display(columns=...)','FacetRows':'Display(layout=...)','FacetLevels':'group + display','MouseScroll':'DataZoomParams(inside=InsideZoomParams())','ShowLabels':'LabelParams(show=...)','TimeLine':'World(time=..., keys=...)'}
  def pname(n):return n[0].upper()+n[1:]+'Params'
  for name in names:
   native_name=name
@@ -50,6 +50,9 @@ def audit(extracted,reference):
     selector='axis='+repr(head[:-4]);head='axis'
    if head in pub and len(parts)>1:
     at=head;valid=True;path=[pname(head)+'('+selector]
+    if head=='dataZoom':
+     at=next((n for n in ('insideZoom','sliderZoom','toolboxZoom') if parts[1] in pub[n]['properties']),head)
+     path=['DataZoomParams('+('inside=' if at=='insideZoom' else 'slider=' if at=='sliderZoom' else '')+pname(at)+'(']
     for field in parts[1:]:
      if field not in pub[at]['properties']:valid=False;break
      if field in pub and field!=parts[-1]:at=field;path.append(pname(field)+'(')

@@ -564,7 +564,7 @@
       "id": "lines-single-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lines-single-common.py",
-      "source_sha256": "466245eea344959b4c1be8a5a5cd96a412c7192f63cc81378a1e2489c00d8c28",
+      "source_sha256": "837d7204be4e76dfeaa5896261753b63bcc004e2dec416bb858f378d157aefc7",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -590,7 +590,7 @@
       "id": "lines-single-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lines-single-common.R",
-      "source_sha256": "6fd63631385686ceab76d00cf16c0ad6917340c6cb3396e59b83c8401574bcbb",
+      "source_sha256": "94c9c0c0e808491050f935859567e992ff5030ebd3253adb3954deeff15a4d05",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -616,7 +616,7 @@
       "id": "lines-single-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lines-single-advanced.py",
-      "source_sha256": "a2f07d0b67936b5f4419ee62a72503705b0a20817e6e02148395b8840b415ba7",
+      "source_sha256": "8dbc63a8ebe16c7cba4267526adc47df4d711fbb7df4973b12ddba88f3fbfe79",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -642,7 +642,7 @@
       "id": "lines-single-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lines-single-advanced.R",
-      "source_sha256": "96afe0ec7940713fed1123d1990bd247a7ef0a88c9f59181038813106dc67619",
+      "source_sha256": "19c86dfae720c468037681247e703b23dc3f1bbfffc0d45226ba419367b33041",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -910,7 +910,7 @@
       "id": "lines-facet-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lines-facet-common.py",
-      "source_sha256": "8835ade3e4b9d2f67c729c24d435a9d893af703c5a45705f7f6a7c5b1af46aab",
+      "source_sha256": "450fc9a635dff3440209b4232dd586d887db4c7cd238ffd4e0349efd22250c46",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -948,7 +948,7 @@
       "id": "lines-facet-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lines-facet-common.R",
-      "source_sha256": "40130ce3a32be01bee96394573b17fdf3c813365b10473bb62c4fe18ab71e7c7",
+      "source_sha256": "cc14e05df8aad6425070dc6bd3c9c17b9deefde203272cfa19d63998de647af1",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -986,7 +986,7 @@
       "id": "lines-facet-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lines-facet-advanced.py",
-      "source_sha256": "e27c33ce6f11e34da6db93f05ccda61812ad63254ab36abbb310b7748bfffdc8",
+      "source_sha256": "a925388f8d60229a2dfc7da06292dea8837106d99d8bb995d56eac5fc2bb3cef",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1024,7 +1024,7 @@
       "id": "lines-facet-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lines-facet-advanced.R",
-      "source_sha256": "67e0d48aad8d9c0bc22f3e0d4ad2494aa2dd63429770560435e152f6dfdeeb30",
+      "source_sha256": "2aea18cb78aac96c86a519a62132af66ad3d5be0f4d2124633569d735d0e22a6",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1202,7 +1202,7 @@
       "id": "lines-display-layout",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lines-display-layout.py",
-      "source_sha256": "a823a8a437d79cc151fdee6bf51231dd0673581a13354d7294d21a69f6cd46c9",
+      "source_sha256": "46789f732029ed11af6d2f1a52366f699ed0d94f25078cff0d94c6b3a01e984a",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1240,7 +1240,7 @@
       "id": "lines-display-layout",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lines-display-layout.R",
-      "source_sha256": "7ad8afea663176d83a07d321dc48752cdefa2d414443d3afca014976fb2504d0",
+      "source_sha256": "d8aa2f27020fe1425a98c1b554c7706725cbbed708068509daf270c772c59ef2",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1384,7 +1384,7 @@
       "id": "bars-single-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/bars-single-common.py",
-      "source_sha256": "f260cefe7c55953780f2d764fa4e5f9edd5c1d94ec1b60d988111be9c5a25744",
+      "source_sha256": "9cb3b501ef96022c860740ebae9ab3e0bcd7cdc441e48b845c0cb2dadfd2d0a3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1410,7 +1410,7 @@
       "id": "bars-single-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/bars-single-common.R",
-      "source_sha256": "d597e3cc37f80dd9f44b4932db2484105fc08bc3bb91c5894ca307b7f30477d0",
+      "source_sha256": "dad1074ba12c04fd9bda43fc6067da63011a288c541fe661c45097776861a1f7",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1436,7 +1436,7 @@
       "id": "bars-single-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/bars-single-advanced.py",
-      "source_sha256": "3b291c6582a37435770d33d57670de9e7deffd53437cf5680543249c7d51143d",
+      "source_sha256": "3ff8c2531cffbe69188ef174aacb0e2df743262f5c73f7e3dfa3e4b52b57e605",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1462,7 +1462,7 @@
       "id": "bars-single-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/bars-single-advanced.R",
-      "source_sha256": "bf31dc96c04691f95616c272ec5123de12d791743e283612d0bf1ded7436f4b2",
+      "source_sha256": "da49b0aedcd1ec7e568ed3461c0bd8ef410f0874dff0b93ad9973cb7c49b3b61",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1730,7 +1730,7 @@
       "id": "bars-facet-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/bars-facet-common.py",
-      "source_sha256": "84bfc5ac0141a9e107612d0180ce65eca862d2f461dbcf68f5310a393f142b5f",
+      "source_sha256": "d2ed9bb55af411249c669f4b3821b11bd6a8bc0b98c71929e21952526d4082f5",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1768,7 +1768,7 @@
       "id": "bars-facet-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/bars-facet-common.R",
-      "source_sha256": "7cfc740bf5804ce604e0c3e6c55974763ba593759b50cb23a6cec7b5565977a0",
+      "source_sha256": "e774768c3c20bf8108c03b98baa2483feb5875b917a9fbf412a4adf44c693ec5",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1806,7 +1806,7 @@
       "id": "bars-facet-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/bars-facet-advanced.py",
-      "source_sha256": "e5ca51a4a9c3b9274a3cd4747783b7a8b3f1170fd073f5bb293f17a4f7a43d0f",
+      "source_sha256": "8563c8b33ed89f0cb39aa0fb6e8f6166cf783b09fbc2b2df2b01a22e1d6a1bac",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1844,7 +1844,7 @@
       "id": "bars-facet-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/bars-facet-advanced.R",
-      "source_sha256": "dd8a2a8ef0e453824f561300004c0884afa5b83dd60e9bd4770f6642c99c5830",
+      "source_sha256": "65bcf48daee911df6c8b7b54f4add59da6fdf659f805bb5fd0036fca5c129fdd",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -1934,7 +1934,7 @@
       "id": "areas-single-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/areas-single-common.py",
-      "source_sha256": "59aa236acd6c7d8437202857f07fbd8bc031b35959a72a59185e0d2ee130443e",
+      "source_sha256": "2dcbcc395fc0629abe11682c84dee9b84b1f6b741ad925ce220864170d6c04be",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1960,7 +1960,7 @@
       "id": "areas-single-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/areas-single-common.R",
-      "source_sha256": "b4c22e16178c836c57672f35ce19d2a8b7801591a64477db4267367405944d95",
+      "source_sha256": "106e47c68ce425b02391248cc8370bf4893b9bfff3e0c558e9e71f1798b0c7ce",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -1986,7 +1986,7 @@
       "id": "areas-single-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/areas-single-advanced.py",
-      "source_sha256": "e431d693812212b4fad3a31f05b5a30613f94011824d097dbbba4ba6674f6a94",
+      "source_sha256": "af7a7023bd77a4197ad3c771265ba11f8a804fa503a393c2807750a2c3d4729d",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2012,7 +2012,7 @@
       "id": "areas-single-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/areas-single-advanced.R",
-      "source_sha256": "4da87eb41e6af82e3f4248db1aa1ce1294b0e4ca5b64639355c91241d290dea3",
+      "source_sha256": "72b363ce1aec34b475111dc5109fbd247d23d65efd5e6abbc6ec7e56dd9d420b",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2280,7 +2280,7 @@
       "id": "areas-facet-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/areas-facet-common.py",
-      "source_sha256": "8d848d34f0363d406dddfcf9bda5c0df7ee9518ed1861599618d672fb6f33cc5",
+      "source_sha256": "63a055068233b4d98838959b83725e1f077ca438b32127e801ab8ace4e6f7894",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2318,7 +2318,7 @@
       "id": "areas-facet-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/areas-facet-common.R",
-      "source_sha256": "6288712652285d6fe13676915433de23a2609599ca5a7f698d06843809558ae9",
+      "source_sha256": "466bcb37cc4199203be77b686f62d8f3636e7aa4083b47cba459a32be09a293a",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2356,7 +2356,7 @@
       "id": "areas-facet-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/areas-facet-advanced.py",
-      "source_sha256": "8c56e59f08a25d842927654ef9989f8ea75e5fbb500310b6fcfe9eb86d3ec156",
+      "source_sha256": "964c15f16966204c9baf3fa4dda8f8681dd822dca55fa8ee234ea7ac837aee24",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2394,7 +2394,7 @@
       "id": "areas-facet-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/areas-facet-advanced.R",
-      "source_sha256": "29cbd285edec590c2cf77722044c848590f122cf340ad9fb35d0e76f0e8a058c",
+      "source_sha256": "22f5ac9db80d02798963d321144e6916f26b67096523773338e8897d28699a76",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2484,7 +2484,7 @@
       "id": "points-single-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/points-single-common.py",
-      "source_sha256": "1b27152f88c2f2fe1b1d0da7515ed1e3375b5b9bb0bc913fec15302c8b6eccf8",
+      "source_sha256": "29e234e7acf09a56b4fec2b1421f23987038eb4dacc3bd4fa6948933ad10ff22",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2512,7 +2512,7 @@
       "id": "points-single-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/points-single-common.R",
-      "source_sha256": "99a205b735cc2734fb7188b20ed0760350f8a3d5af9f10cfb6aeba0d79141618",
+      "source_sha256": "fa521902e7b14c7b4464370cd71018787c679abf7454ad35480bec8fad2851a0",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2540,7 +2540,7 @@
       "id": "points-single-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/points-single-advanced.py",
-      "source_sha256": "3e35006fac4dc324ae0cf6d361398aabe6166e6d483769aa852368095fb44bb0",
+      "source_sha256": "f373e50fbd08436b9fed07ad7448f2f27c46b6d102555c09eff411a4bd2a4af5",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2566,7 +2566,7 @@
       "id": "points-single-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/points-single-advanced.R",
-      "source_sha256": "7fd1cc38e111ff23fc0036d2a342c9ab19bb49fc3f97d685d4e19d1d9e0b8473",
+      "source_sha256": "54e50d8f253a2682c75a35daaf6f399edb1d94fe4b0b3a2ea2f6a20fc383ecf7",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2704,7 +2704,7 @@
       "id": "points-grouped-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/points-grouped-advanced.py",
-      "source_sha256": "389552fa9c3f18f3d1e12fa7fb7e407718cd4a6608fdc73a0d4b4216b4e6e710",
+      "source_sha256": "397a27ebafa9e80a00d20ae2bee91852d6b0eafadfb56d4c854714ae106d3f71",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2732,7 +2732,7 @@
       "id": "points-grouped-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/points-grouped-advanced.R",
-      "source_sha256": "c8dcdc653d86546aa7d70483ae893bf111a339127191bf5f1a5ddd86b05fe050",
+      "source_sha256": "543d4c6e6e9b156d2cb151c0bd6170aa6e5658589c961aad9d468956bb935af0",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -2836,7 +2836,7 @@
       "id": "points-facet-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/points-facet-common.py",
-      "source_sha256": "8c18951687ce24a89cdd34d447feaeef970c26084417f09888d47e0531330e34",
+      "source_sha256": "0d872f808f748a63f532b2c8d561c4405504560c6496ac4f01963efb729e64bf",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2874,7 +2874,7 @@
       "id": "points-facet-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/points-facet-common.R",
-      "source_sha256": "84f07cd9880cab7b82e02c106dab6f7bb273212e9cba9ea9c67d41baaef2f604",
+      "source_sha256": "9c9af2b64d39c756351cf8c7abd96064c99179b252f9613e98fa1c0c14a49013",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2912,7 +2912,7 @@
       "id": "points-facet-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/points-facet-advanced.py",
-      "source_sha256": "0aaaac7246a7babd7e0193393475354ad74a8a51577af1b6a964cfa37b0e4656",
+      "source_sha256": "0d7679d0df10dff825eaaab62e12e4a585c7d353c83357c0b842d3c2feb78ff2",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -2950,7 +2950,7 @@
       "id": "points-facet-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/points-facet-advanced.R",
-      "source_sha256": "eb8960bf2d36c0d206fa2173ad4871d4f32ae3934498a518eb0091155017e5db",
+      "source_sha256": "ce50b6c26650f24d5472136404515f2cf37cc6611369fdec4863eb003a1bcd5a",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "fb4c691d4fec9209e6b30549b737e35a911f1ceb",
@@ -3434,7 +3434,7 @@
       "id": "gauge-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/gauge-advanced.py",
-      "source_sha256": "83d886b59392ace0c3cbb2d35faa75bc1c93be89e6b4265c1ec9d09a909a111b",
+      "source_sha256": "738abeb8f58288063428554a604020f960fcdcb1e617a8d6eadd5fc287e21f51",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -3460,7 +3460,7 @@
       "id": "gauge-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/gauge-advanced.R",
-      "source_sha256": "077c7ebce939b6ed5f74528241d3d92d75795e5e6afb39e578ac4015a988f913",
+      "source_sha256": "cd6c25490121565c1c7d0a1247a388288af219f16b4b1e177bf6b2e2d6be9a31",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -3538,7 +3538,7 @@
       "id": "histogram-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/histogram-common.py",
-      "source_sha256": "e11fb19bbe524bb90567a2ccc045d88891265b2c26e002d5ab3efde3194d42b5",
+      "source_sha256": "f4d8aa782b0031425f848b22caa9af81e56e2c560f255ab324d750c20418ce09",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -3564,7 +3564,7 @@
       "id": "histogram-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/histogram-common.R",
-      "source_sha256": "44636b39bf19115955e9f19df08f26dd9695bf04f91f3055d79ebfa62646b704",
+      "source_sha256": "2fb9d1db32a6715b7ae110ef53dbfc020868f6a97202287246d4669562b1df52",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -4064,7 +4064,7 @@
       "id": "heatmap-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/heatmap-common.py",
-      "source_sha256": "4bbca84df6b0e52bf08ccddbfb5597e3484be89e8e3f33597941a6e13c66b7c1",
+      "source_sha256": "1b18484cb25782c409590b1322da31f2d71be7f4f36adef27164a0005992ec3a",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -4090,7 +4090,7 @@
       "id": "heatmap-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/heatmap-common.R",
-      "source_sha256": "48a4b4b31a806ed008b91a1b134127d64d17f49081ad23cb875f6c38125f7e8a",
+      "source_sha256": "594cf254b7503c1fb0ce46e4c4b41a69f46be23f506e52c605089c91f753452c",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "b7c19137a5463f46cd9115479f48247511dfc723",
@@ -4238,7 +4238,7 @@
       "id": "candles-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/candles-common.py",
-      "source_sha256": "9bda2afedaa56349f5caee2caf05b44011b3fa20972a93f8d7c02147b8171ccb",
+      "source_sha256": "bb39e0df3965493f17ae807f8d5fe016dd252f7b451cb1644f6490a48661feb0",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -4264,7 +4264,7 @@
       "id": "candles-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/candles-common.R",
-      "source_sha256": "09a1e2503df04baedb28cc526e823e15d7865fe89d6deef586b075c26a27f71e",
+      "source_sha256": "04590c949b80551f377c89f5efc60459fe6d0847b1e99f8b81957ee522d70906",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -4977,7 +4977,7 @@
       "id": "diagnostics-common",
       "language": "python",
       "source": "inst/examples/plotengine/readme/diagnostics-common.py",
-      "source_sha256": "989174eb8862363c9c22c15f682e251471fc2bec9f5549fd69349d64e59d89bd",
+      "source_sha256": "d0e95000c69b82673590374f904892f507de57c7928453423c90468ca5607a3f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -5003,7 +5003,7 @@
       "id": "diagnostics-common",
       "language": "r",
       "source": "inst/examples/plotengine/readme/diagnostics-common.R",
-      "source_sha256": "48b8b3b9ccc98fb7d213b9864cb61adc1cb1417c5f6a07d5f057fe2d8e1bce33",
+      "source_sha256": "8fe625636784ff047757dca27df0f1b188fc1a25da53464133347be1d685f0a9",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7343,7 +7343,7 @@
       "id": "world-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/world-advanced.py",
-      "source_sha256": "8d8542dfbf8e35ff7ef49e49e6600ff855ddbf8a1ffcb521fead9fb4ab656a54",
+      "source_sha256": "2f4196a229d251651393a68f42f9315e6096d444d05f911cfb60518ddd074874",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7369,7 +7369,7 @@
       "id": "world-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/world-advanced.R",
-      "source_sha256": "4f2a8ff708c0becf4d1b17e1306956e6ac8b4501c47abe50a9ea91ec54b7060c",
+      "source_sha256": "52b85b51eb6ad30cfca2df69316b0d24d9d4e3abdd1d2cc23c2e4f41b446a678",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7569,7 +7569,7 @@
       "id": "tabs-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/tabs-advanced.py",
-      "source_sha256": "21562b838d1856ad202b41a8111ed33e583b111c2fe73348d225375770bca357",
+      "source_sha256": "2617a66579d3bd4a21c1ffdb624dcbd15ba70c28dd56797d63e86bf29fc6e352",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7595,7 +7595,7 @@
       "id": "tabs-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/tabs-advanced.R",
-      "source_sha256": "2274688559a6d008524d42c359fc46abf8872f5979f6111a443d232e518b6c57",
+      "source_sha256": "e1b0bc05fdab32c0454eda35b89683aa249e5e88f88116cb536f053596ee5b59",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7621,7 +7621,7 @@
       "id": "lifecycle",
       "language": "python",
       "source": "inst/examples/plotengine/readme/lifecycle.py",
-      "source_sha256": "1f995e180a6a683075c407f3f7263012e68a9f99d2ff446fe1068dfdadfd3638",
+      "source_sha256": "bdecb9d8ae48f4ff5a05f8a3683d8c37a8b2476ec03bbce25f96afe47b0a2caa",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7647,7 +7647,7 @@
       "id": "lifecycle",
       "language": "r",
       "source": "inst/examples/plotengine/readme/lifecycle.R",
-      "source_sha256": "50bfc568b8043535b3ffc72a821ed5a46909d5bc26c3a09974edb833edb889f9",
+      "source_sha256": "c8922c2c066c39381a8d930059fe53587dd29dc8225d13164f64ed932f5b2801",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7861,7 +7861,7 @@
       "id": "api-level-customize",
       "language": "python",
       "source": "inst/examples/plotengine/readme/api-level-customize.py",
-      "source_sha256": "15949dce740d2a05f3b646b68a3e76c50a5c2715dd052733160078cefaad55d2",
+      "source_sha256": "c0ecc1d59272088a301452f7722fac3d601d94f9f27ef5b3c46b930dfb759575",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7887,7 +7887,7 @@
       "id": "api-level-customize",
       "language": "r",
       "source": "inst/examples/plotengine/readme/api-level-customize.R",
-      "source_sha256": "57472cafe6b7013458ba421dd079a5ab9617388c78a9538e9716a31f8fb4d1d1",
+      "source_sha256": "031a8c4c2c2c8821be76c3447bd8bd567b49c5f5b5b4fd82b55f92a0eb3ab11e",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7913,7 +7913,7 @@
       "id": "api-level-spec",
       "language": "python",
       "source": "inst/examples/plotengine/readme/api-level-spec.py",
-      "source_sha256": "6bd8beb21165151af297bd09b494331c7f3339c893977f9582088c9dec5574b7",
+      "source_sha256": "8e2f7c8a4ad336c4ffaa6c7ff49e43725c0bb290f04bf0eb758eaffacb337be4",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7939,7 +7939,7 @@
       "id": "api-level-spec",
       "language": "r",
       "source": "inst/examples/plotengine/readme/api-level-spec.R",
-      "source_sha256": "c517be445046dfc88d98e4c568c69ab9a3e074f277dc814325d4300d86b22024",
+      "source_sha256": "76b008a1e2e60d51afdb1cdc68958382bfe542388945f4dc2e9cde72b96fd6df",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7965,7 +7965,7 @@
       "id": "api-level-native",
       "language": "python",
       "source": "inst/examples/plotengine/readme/api-level-native.py",
-      "source_sha256": "b384adb4c81b7ae5b9000a2862e9dc8cfa1c5d96f5d2d2a28f1a9712c7bec3e0",
+      "source_sha256": "cf9f5c2575b8107804f31bc893b8173533b285d50da6945e00be53c7b2fc59cc",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7991,7 +7991,7 @@
       "id": "api-level-native",
       "language": "r",
       "source": "inst/examples/plotengine/readme/api-level-native.R",
-      "source_sha256": "70227db70c99605f4bd2550b1e44c576798eb70c81f90d8950fb0997b12969c2",
+      "source_sha256": "1d1ecdb71eec0e55b5f70428d2d8056249145f9244fb2565efc566f9732c8f1d",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8017,7 +8017,7 @@
       "id": "theme-studio",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-studio.py",
-      "source_sha256": "c9a13643f5870c71cbe3fba6626ee5c1a81a5471915a8fd23f0c7a34602be5b2",
+      "source_sha256": "e1f271f11edddf5cb71b26e1c69023842d1f1884457c8e700028adeca7e5be64",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8050,7 +8050,7 @@
       "id": "theme-studio",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-studio.R",
-      "source_sha256": "34f92407f0e592f27333dfffc8d5f956e6a080490cd979954b76f14d06b41e47",
+      "source_sha256": "b4d9f8ddda494b0057475362250a06be81ba98ddd2f249736bfe0067043c3714",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8083,7 +8083,7 @@
       "id": "theme-nocturne",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-nocturne.py",
-      "source_sha256": "10955e957845ed4974d6fe17cf08e4d7c8308015e15626d26901f54ed0d47d23",
+      "source_sha256": "e3a1dacfcb88bb086ac9284e95fe84dcefb67ce45f4eabb1f7b515154a54c457",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8116,7 +8116,7 @@
       "id": "theme-nocturne",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-nocturne.R",
-      "source_sha256": "9438e95906291738f2d52c602b86736bcfe6c3a44e60b5515559a8622c39377e",
+      "source_sha256": "c9b4d12fb53416376d53e5e4114e9debe20f02f4811fa0cf9866b2e035114289",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8149,7 +8149,7 @@
       "id": "theme-editorial",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-editorial.py",
-      "source_sha256": "08d245973a3ef871aa250438b691ec136cb361038a1a59be67475a4913c13b48",
+      "source_sha256": "d1c31aa3bd1a262c6617d0262c70ab041e5c539ee93a8fd2075c6489073516cd",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8182,7 +8182,7 @@
       "id": "theme-editorial",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-editorial.R",
-      "source_sha256": "f40f56edb26d055c493233a9798ba0bc834c00a5a42917feb2cd40c32a44c642",
+      "source_sha256": "58cc23d3f305d6c21f33936411c61f18509c296634578f09f3e28034f5bb15fc",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8215,7 +8215,7 @@
       "id": "theme-aurora",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-aurora.py",
-      "source_sha256": "40ac29e9616c48b5dc78367fb3672bb9ecc2af9c9abeb0932d19e557b05e3e29",
+      "source_sha256": "44747a6a3569850b7c25007868e3decaa2ae087968faff12eb4ed1f32172a7d6",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8248,7 +8248,7 @@
       "id": "theme-aurora",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-aurora.R",
-      "source_sha256": "437230804d1d9e801b971bd6a71e0e9ea488bc077a6b02ae6e733101272bc1d4",
+      "source_sha256": "27ce74202ae69c7e546049f027216b104203e7d28d90bddeeca343229f3ccce4",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8281,7 +8281,7 @@
       "id": "theme-copper",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-copper.py",
-      "source_sha256": "7356e4aed9b9f4565749ece27e75adac75af6554135abdb5a6b716f64a8ded41",
+      "source_sha256": "1c440a51ab18121631437775291c4a4314ae52ef9ec0f393c8673930197a67eb",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8314,7 +8314,7 @@
       "id": "theme-copper",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-copper.R",
-      "source_sha256": "f36ae8aa9753c32b8b1cab8c19c1d49d8ccb7e5c64ad8df5c6869a5cf0fe434c",
+      "source_sha256": "e2d7cd2f74115f426f2c71cee5003e7e3212f0e365a631ee267a9f4303c8e2f2",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8347,7 +8347,7 @@
       "id": "theme-ink",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-ink.py",
-      "source_sha256": "c0121ca05eb12bf8cb945829c6a415382ac5dc5b3c0464fa58f74f3f5aa0ae69",
+      "source_sha256": "90171fb9957ed8d235dd257181ceb0585e0dd2529819e797a49ff5610115dda6",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8380,7 +8380,7 @@
       "id": "theme-ink",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-ink.R",
-      "source_sha256": "6e963078432d2857154ff1688e694e3cc5fcf1bbd20b6921258cb5d38da59b8d",
+      "source_sha256": "23faa7f89fbfc5dbbac94f562e01e976f7dabb044286fc18f1d93ce2d842527a",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8413,7 +8413,7 @@
       "id": "theme-laboratory",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-laboratory.py",
-      "source_sha256": "d724ce87a24c4aea11207d96f762b53e3388d3c61e42150bca4c156c6f79bd5f",
+      "source_sha256": "5603dd2757b2bf83d8961775492f04e60b1fb513b8bc0fe2b765250649cb3dbc",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8446,7 +8446,7 @@
       "id": "theme-laboratory",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-laboratory.R",
-      "source_sha256": "334fb288b5e46c72cb42619c44615432f68838e5cb5704ea7b33ec857c96c05f",
+      "source_sha256": "60eca900d11d91555b8f1845a1afeb652ed6f89ba242eaa4c5cab22418336ac6",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8479,7 +8479,7 @@
       "id": "theme-fieldnotes",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-fieldnotes.py",
-      "source_sha256": "abe5d6d5e854c4e1f96533edc48737a7d917632ad2a8166fc124d9c5e8d373a6",
+      "source_sha256": "e76d63ed772489d3fe7d68d763995ad80329c4e9a2c0c5c3451c460574e95d21",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8512,7 +8512,7 @@
       "id": "theme-fieldnotes",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-fieldnotes.R",
-      "source_sha256": "1881be5f267e225f6259d503f33cd8b36b547ca8cc8237e2e52fdcc420f662a3",
+      "source_sha256": "413209d873963f78aa75224d3e09c6808dc9e3d2b4badce328fd7ba03a821f2f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8545,7 +8545,7 @@
       "id": "theme-blueprint",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-blueprint.py",
-      "source_sha256": "b26ee35ee4d297f60d5c2a26dde6b37bf891955b922ed6a552bf499d67dab169",
+      "source_sha256": "85c8ad47bb275888c35aa4236f76cfa8e359997117f0c0e6e2d141fce2ce2936",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8578,7 +8578,7 @@
       "id": "theme-blueprint",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-blueprint.R",
-      "source_sha256": "4371dcedda19afca2dc4fb6e0b1424b9e85afcabd9a91f26a6ce2aba5f8aa608",
+      "source_sha256": "8fadba03417442e8d8d942e3601b851d8d60414041174ca4aacbad1564033e2b",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8611,7 +8611,7 @@
       "id": "theme-observatory",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-observatory.py",
-      "source_sha256": "dfccdc4a38b0a98eccd3c191081428c893f68a6a0d77c72fc537a8f25430f215",
+      "source_sha256": "fb1849abbc8470a19502e0a72bed86a2a3242e862fa34b08fd58fc85dc41ab01",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8644,7 +8644,7 @@
       "id": "theme-observatory",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-observatory.R",
-      "source_sha256": "ae501849e6d60041f33b9b693836d45014dc836ecd6c62475d3dede18fc94977",
+      "source_sha256": "9dd1ba0a437653d809fe39e8048afebae5075bc7de2691982dc340b4cbb5b0f4",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8677,7 +8677,7 @@
       "id": "theme-clinical",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-clinical.py",
-      "source_sha256": "aee29d2d35c67e989500da14d6dbdbb415d27a7296d42afe77b01ce5a2804045",
+      "source_sha256": "ca99d685139656cd188c11eb7f0830f48f4941b590f150bf38fa9098ba1011af",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8710,7 +8710,7 @@
       "id": "theme-clinical",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-clinical.R",
-      "source_sha256": "7802358f6674e94e27e8506e099322643767fca8e9e2d7abea3f7f19d5c10d4f",
+      "source_sha256": "1b6d4b570cb2fa325225108f1e4f8dafeab4aa6f70670917dc9c2313330bd274",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8743,7 +8743,7 @@
       "id": "theme-journal",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-journal.py",
-      "source_sha256": "7a848cf3df9735472db18f47ab39f10befd55b2dc8b1c98c0e5fed44ea11b944",
+      "source_sha256": "09864b357f54f035c03a12a2b7b6bfef84c31d5e8b406b1777a6ae2987c1cf2f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8776,7 +8776,7 @@
       "id": "theme-journal",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-journal.R",
-      "source_sha256": "36e0b948e7bb7cefa39aaece99b6bf2d7f01202a6a6ba208dc2275f65a0f2a24",
+      "source_sha256": "9245d0deafa5f35694ef78261659b7638c4257f49bcea7aefa0294ee0a977626",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8809,7 +8809,7 @@
       "id": "theme-gazette",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-gazette.py",
-      "source_sha256": "ebe86a800adba1736efba453ce37abe9fabf2b6cafceac321914e3af86760def",
+      "source_sha256": "c0ca5ce1895e0e06b88ee3b4a11f74a5001f9f5d31dd179cc31b8f9f228912db",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8842,7 +8842,7 @@
       "id": "theme-gazette",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-gazette.R",
-      "source_sha256": "eed9ac920af23e3b7b0ab63b9d8ed669f78ac27f3c26c71dc8a7568e94657968",
+      "source_sha256": "b17ce15b54da6ab6a26c3ef1c97b892954ca2957772c1c4e4e4dfa1a0d8fc39b",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8875,7 +8875,7 @@
       "id": "theme-folio",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-folio.py",
-      "source_sha256": "bdfe65cf75137c2a15595c064ab2dd5d6e1649c3eff7aed7271efe87f1606b36",
+      "source_sha256": "4a0ca92f4a210a827b28177fd7b88c0e06fdb964b5b750164499d70abc1c330b",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8908,7 +8908,7 @@
       "id": "theme-folio",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-folio.R",
-      "source_sha256": "c2b21a3c829467c7edd054cc157a2788f2e16b268dca7f08b819d5396bd27a7d",
+      "source_sha256": "5b9a6caae89275622128879bf2be7045833e7ae760045b333b3b330de3d50ce3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8941,7 +8941,7 @@
       "id": "theme-atlas",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-atlas.py",
-      "source_sha256": "bfedd0092fd5e541ccdd0e989f34a5d4ab9ebd8556010a08716bfd8f4f691065",
+      "source_sha256": "ba8f00cebe46ebe6ca443b3ed1a5736ff665f1a0d28a35d9aa21e5bfac3120ea",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -8974,7 +8974,7 @@
       "id": "theme-atlas",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-atlas.R",
-      "source_sha256": "d15487b060240203607c8b97a727fdf2b1b9b47cb6d49d79060bbdf185ff6c5a",
+      "source_sha256": "b6badcea9b34b0d34669118dc4733fe62623d73f896d4a85a435e2c216ca9bd3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9007,7 +9007,7 @@
       "id": "theme-letterpress",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-letterpress.py",
-      "source_sha256": "e7987767e9bddf269e3bef104de6e68beb8e16faad079d372e991321f7c6d051",
+      "source_sha256": "51d3accb84258ef5a519c49b2104824c69185c97cbb91d872f3e932b83e9dfa5",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9040,7 +9040,7 @@
       "id": "theme-letterpress",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-letterpress.R",
-      "source_sha256": "18e1d8c05f2621e0dc084554e97f016bc02ef184dc7d87b8f35ce740180f62a7",
+      "source_sha256": "330539ebc2ad4b8b8e3ffa08991b12d429393e53fa2d7f677a363b2a21f5a6b9",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9073,7 +9073,7 @@
       "id": "theme-contrast-light",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-contrast-light.py",
-      "source_sha256": "751141e1e67037b3b0e8c80ab5855be937ea82435d958bee8e9cb84b85636e79",
+      "source_sha256": "3d6d01302c93917da82a96b021ea0119299e3b55b469c13d1f70f4ad60a4fa0c",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9106,7 +9106,7 @@
       "id": "theme-contrast-light",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-contrast-light.R",
-      "source_sha256": "51d06e55e2e1fe98a163630009656651c0dbc9ee6a1c5ad11d63547bba6662b1",
+      "source_sha256": "916627047e0f233261265585eb9b4cec03c6625058bf3270cd8f50867b88ab3b",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9139,7 +9139,7 @@
       "id": "theme-contrast-dark",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-contrast-dark.py",
-      "source_sha256": "f01a31847fca7c322bba27bde7552f85d31b65a499a53a3f92b5de64f6ae4dcb",
+      "source_sha256": "f148ca56f84d1cdf20e1db170c646685e643796c408865299f67d71fe1759ce3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9172,7 +9172,7 @@
       "id": "theme-contrast-dark",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-contrast-dark.R",
-      "source_sha256": "cbb03bcd0250572afcfa7a1655c0718dbc219bec143fca87651510637aed6555",
+      "source_sha256": "53338b48c02dcb139740139bfa74c1dffead84a3cb1f413e0a11593b4bc0c5ca",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9205,7 +9205,7 @@
       "id": "theme-signal",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-signal.py",
-      "source_sha256": "8d4bde1fdd1248fcc919be4cda0374eacf2c2ce7a3e8d3c07e70fc78418cacf7",
+      "source_sha256": "0eda4a01e41dce1f6cffb2815b020a715d0b9eb09e5465b701cbf93bfbd568c4",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9238,7 +9238,7 @@
       "id": "theme-signal",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-signal.R",
-      "source_sha256": "3a6a12431d9a8d2015a61d9fefd76cea94c148474b5f3aa135eb245f36c9e0d0",
+      "source_sha256": "6d0db6d533d820df516f6b35e3c027f642224bf41d1a9f5b33b23a0b26ae2395",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9271,7 +9271,7 @@
       "id": "theme-vellum",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-vellum.py",
-      "source_sha256": "479f242d506cd3b98cf95607ec786ac76c1bc11ab22fc2a59d410732530b6e05",
+      "source_sha256": "9ac6c0265ce2a9c230522586b5b4cd00c9da5f2bb00800a64fa4c1354a7d563f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9304,7 +9304,7 @@
       "id": "theme-vellum",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-vellum.R",
-      "source_sha256": "efc02f5e4131bc3ff92c46d8c7d1a9adf37ab1bec990e49c848fb699fafa7d05",
+      "source_sha256": "5085b933c974a9bad97edd06235655de04fca42469203e7affeb1b283fc14f22",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9337,7 +9337,7 @@
       "id": "theme-swiss",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-swiss.py",
-      "source_sha256": "dba2dc2480371f8efd00e72c746b21e380066f20f1b7e416648d144575cf0484",
+      "source_sha256": "8ec5903eca1a316b0cfc29f14cd9b389f94e6d907962c72a0249811965140e9c",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9370,7 +9370,7 @@
       "id": "theme-swiss",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-swiss.R",
-      "source_sha256": "179809b754ccb8aed06a2fabdca48a1c229119b8edcc0e1e77d3ed6a0f4fa0a3",
+      "source_sha256": "355dc1deac46a448028898f6e24df404638f24c43bc2c688d5985e9d3866c8bb",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9403,7 +9403,7 @@
       "id": "theme-graphite",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-graphite.py",
-      "source_sha256": "b44f98b6c108a93362ddc48ce220422431e7699e522466398416dec8d5ee7008",
+      "source_sha256": "25d4ac16586b6fed6a1e6bc8dc9de2511388cb0e0f33f38144cddb162d76b878",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9436,7 +9436,7 @@
       "id": "theme-graphite",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-graphite.R",
-      "source_sha256": "d6451ddeb8b4e863818b500803d06f87c1d1a02a6a82eddbe48f8fc46fd559ad",
+      "source_sha256": "8b6c7f18485545e3f647fad51cf1c41795e5b54b0c7828eef5af18c1ea6f8794",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9469,7 +9469,7 @@
       "id": "theme-silence",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-silence.py",
-      "source_sha256": "1f9802f97a389ab58a91c277adebdcb85b862e440cea1864c494673f7c8f254b",
+      "source_sha256": "353b2c078c52d15f78326f48d2c7762dd59ba17095fdc97d5558ccc3cb7c85a9",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9502,7 +9502,7 @@
       "id": "theme-silence",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-silence.R",
-      "source_sha256": "967e7717bcec2f3d3166e9aa4b8d090678b40814ecfb82df08e5cd3ae792240b",
+      "source_sha256": "cde8a12dd242c9ea6438749da2a2bed6c1186c4ffcc0d5dae14178bbc13e6557",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9535,7 +9535,7 @@
       "id": "theme-porcelain",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-porcelain.py",
-      "source_sha256": "a60b0625d392dd71f6ac182f5ca8831215b84c524f0ef9ab751f91d444eba9d7",
+      "source_sha256": "86814bdadb811d8bbab7b1d4bef0bce4e4f061c71f6431c48b34d907dcf33f3e",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9568,7 +9568,7 @@
       "id": "theme-porcelain",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-porcelain.R",
-      "source_sha256": "3a2b5fd5a250cf70dc9ef8d26eadd77d878085d47aebac3bd0d66bea57332fee",
+      "source_sha256": "3298a41bd56480d0c1dff28d17e6fe3c027385dcff813004fd527fe4fb2aca91",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9601,7 +9601,7 @@
       "id": "theme-linen",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-linen.py",
-      "source_sha256": "0629d3fb2ae83b8ef58fd008e33b787a26feaf3a2d7a45e3d042ab4dbbba6f08",
+      "source_sha256": "031f2be2727371d802a835e8d04c173dc1ddeaf78570d1ff7ff84df00f293f78",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9634,7 +9634,7 @@
       "id": "theme-linen",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-linen.R",
-      "source_sha256": "8a572d806bb7a1e2b44d32ff2ab40703ac400b28cb1d319975c5e6974774024b",
+      "source_sha256": "720c08b9b04eb8e909325e5f2134aedc3f066d060b74ff17d707a77112fe837f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9667,7 +9667,7 @@
       "id": "theme-arctic",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-arctic.py",
-      "source_sha256": "81771b97e4de0e3a3c3689c6094c87f4f4a67041d2831414d6f46c29480e5c50",
+      "source_sha256": "a45db2392947ccbb7fe1fe26a5b27ec1a96e6c9cf8936721cd3d56157b9e5dae",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9700,7 +9700,7 @@
       "id": "theme-arctic",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-arctic.R",
-      "source_sha256": "1d3a8b1cbec8b35c5ff446698bdf4bd768beb8af61d8b25d350855dea97d9fb5",
+      "source_sha256": "421ca30e306996f91c76a2d8a91edcb1cb272d5acc16da8ebc9010fa67ad5669",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9733,7 +9733,7 @@
       "id": "theme-slate",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-slate.py",
-      "source_sha256": "479a48449d3a047dd7f759af85000b5082f81968cb70fdb6863ff59bea0f8941",
+      "source_sha256": "24e87e9cae613e85e099d65c91ffe9a0cdde1381ed2ee3d3753fc08954c314f7",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9766,7 +9766,7 @@
       "id": "theme-slate",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-slate.R",
-      "source_sha256": "b93d00d4738fc6abd52ecf40e0e2599629e2a02d295ded074dcc2e9bc0ecf203",
+      "source_sha256": "67fb77596b06c282e3b8616e1f9469817c94ea0a6388268757be8588defc777c",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9799,7 +9799,7 @@
       "id": "theme-velvet",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-velvet.py",
-      "source_sha256": "8dee1c53eb1021341716eddf2135882a7eb511fcebf397c3bbd19bcf1f3f1867",
+      "source_sha256": "f4853045e498a4586b86616fe67707d9905f0ff4b23edee505ef5c55538059aa",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9832,7 +9832,7 @@
       "id": "theme-velvet",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-velvet.R",
-      "source_sha256": "74abc5e8c86161f23f9049f55c89a260215601d735215d0826a6c7c7bac6b441",
+      "source_sha256": "30f7573ce1a3df51b27535f9d223ffc5b2dd1f6746ee152fd74864934f9e47cc",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9865,7 +9865,7 @@
       "id": "theme-ember",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-ember.py",
-      "source_sha256": "a656e4b6aced0dc6d154875038a2f1b74391d25110eb20d54b7aaa7f73339a87",
+      "source_sha256": "ee6640f86ecb26f498fff08729ad3b2ea22c4c078faa4a6d74a684f014391bb5",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9898,7 +9898,7 @@
       "id": "theme-ember",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-ember.R",
-      "source_sha256": "f24f6ede2d2b39af2c233ca28e1787492fdb41f8b34042addca22ab4f3ddef88",
+      "source_sha256": "1ac9e4b5c9b68f6174a7183ca76fe2df8bd93015c4897b17b506a196259d3ac3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9931,7 +9931,7 @@
       "id": "theme-circuit",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-circuit.py",
-      "source_sha256": "99e98a6d6ffa85bbc890cb1089c902ecb699cedf86d27f54f434300d22b6c150",
+      "source_sha256": "9c6058ce9ac400368c2682129aea76d6632860dcdf6903d23ad437da47423ab4",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9964,7 +9964,7 @@
       "id": "theme-circuit",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-circuit.R",
-      "source_sha256": "d98a3b3c03d943732c3335074f5bc8d9cf1acd160ed87d0a010c62e9da939241",
+      "source_sha256": "8d0f5bfc79fd2b7616a06d510117382a01bb4e30b7cf4eef872c75845ed2026e",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -9997,7 +9997,7 @@
       "id": "theme-bauhaus",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-bauhaus.py",
-      "source_sha256": "4e05812cfadba178d2dc6e8e916fd689c15e13ea565e22167f31e9a62e984c73",
+      "source_sha256": "613ab7fdef6287ae8e617aed7e1d3613c0a4540a616f6b8e23bfc9abd2dd737c",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -10030,7 +10030,7 @@
       "id": "theme-bauhaus",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-bauhaus.R",
-      "source_sha256": "ae29f6b6d9d4e05a8c6649720d8525c2f8ac274e0051d7e8a6fbeef5198a513f",
+      "source_sha256": "f036b2d66daf81c6e852990b6d71c5b61afd1db26e727b8b47c075144e43a36e",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -10063,7 +10063,7 @@
       "id": "theme-orchid",
       "language": "python",
       "source": "inst/examples/plotengine/readme/theme-orchid.py",
-      "source_sha256": "10dc7d1903c5f7781d45b33b667cdf111af6cfdbd03c6b5273f3775be863ee86",
+      "source_sha256": "b65cfa99eebd21f820af32a6119eb2f8bf8720f8811e312153d0aecc5d238168",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -10096,7 +10096,7 @@
       "id": "theme-orchid",
       "language": "r",
       "source": "inst/examples/plotengine/readme/theme-orchid.R",
-      "source_sha256": "c544c07dbd4b83ae1acb6187bde1ac158d9c43783db3243583f9d0d992cc660a",
+      "source_sha256": "9802588ae5c93c1dc6c9749fe9e00614dfa35637371278004c313f124eff641e",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",

@@ -36,13 +36,11 @@ chart <- Points(
     text = "Tickets and plan"
   ),
   theme = "aurora",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )

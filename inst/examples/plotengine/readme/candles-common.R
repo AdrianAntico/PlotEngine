@@ -23,7 +23,7 @@ chart <- Update(
       text = "Sessions"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Price"

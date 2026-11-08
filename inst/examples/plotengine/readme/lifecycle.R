@@ -25,7 +25,7 @@ chart <- Update(
   TitleParams = TitleParams(
     text = "Revised takings"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -35,14 +35,12 @@ chart <- Update(
       name = "Takings"
     )
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       start = 0,
       end = 60
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       start = 0,
       end = 60
     )

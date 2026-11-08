@@ -36,7 +36,7 @@ chart <- Update(
       text = "Residuals"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Fitted"

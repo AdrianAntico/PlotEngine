@@ -1,10 +1,10 @@
 {
   "contract": "Params/JS 2.0.0",
   "scope": "Independent source/formal/type-name check only; no exhaustive runtime or browser claim.",
-  "source_schema_sha256": "722c64abec09782a977160b9ec7588c72ced9854a47a8eeb49060c7c24e5fcd0",
-  "constructors": 235,
+  "source_schema_sha256": "b6e6b90cf85296679d20cbf21ce5b36404b41c3a1f7857b798e7cc401f28018b",
+  "constructors": 238,
   "operations": 43,
-  "native_fields": 6220,
+  "native_fields": 6338,
   "rows": [
     {
       "name": "FXAAParams",
@@ -333,8 +333,8 @@
     {
       "name": "DataZoomParams",
       "kind": "configuration",
-      "R_formals": 84,
-      "Python_formals": 84
+      "R_formals": 3,
+      "Python_formals": 3
     },
     {
       "name": "DatasetParams",
@@ -635,6 +635,12 @@
       "kind": "configuration",
       "R_formals": 18,
       "Python_formals": 18
+    },
+    {
+      "name": "InsideZoomParams",
+      "kind": "configuration",
+      "R_formals": 40,
+      "Python_formals": 40
     },
     {
       "name": "ItemStyleParams",
@@ -1171,6 +1177,12 @@
       "Python_formals": 6
     },
     {
+      "name": "SliderZoomParams",
+      "kind": "configuration",
+      "R_formals": 69,
+      "Python_formals": 69
+    },
+    {
       "name": "SourceParams",
       "kind": "configuration",
       "R_formals": 7,
@@ -1289,6 +1301,12 @@
       "kind": "configuration",
       "R_formals": 41,
       "Python_formals": 41
+    },
+    {
+      "name": "ToolboxZoomParams",
+      "kind": "configuration",
+      "R_formals": 15,
+      "Python_formals": 15
     },
     {
       "name": "TooltipParams",

@@ -26,13 +26,13 @@ chart = pe.World(
     guide_frame,
     time='t',
     keys='id',
-    guide={
-        'heading': 'heading',
-        'text': 'note',
-        'xlim': ['xmin', 'xmax'],
-        'ylim': ['ymin', 'ymax'],
-        'point': ['px', 'py', 'plabel'],
-    },
+    GuideParams=pe.GuideParams(
+        heading='heading',
+        text='note',
+        xlim=['xmin', 'xmax'],
+        ylim=['ymin', 'ymax'],
+        point=['px', 'py', 'plabel'],
+    ),
     views=[
         pe.Points(
             data=guide_frame,

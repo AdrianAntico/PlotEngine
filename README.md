@@ -290,18 +290,16 @@ chart = pe.Update(
         bottom=8,
         orient='horizontal',
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -310,7 +308,7 @@ chart = pe.Update(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 ```
 
@@ -358,18 +356,16 @@ chart <- Update(
     bottom = 8,
     orient = "horizontal"
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -423,8 +419,13 @@ sales = pl.DataFrame(
 print(sales)
 
 chart = pe.NativeChart(
-    SeriesParams=[pe.SeriesParams(type='line', data=sales['amount'].to_list())],
-    AxisParams=[
+    SeriesParams=pe.ComponentsParams(
+        pe.SeriesParams(
+            type='line',
+            data=sales['amount'].to_list(),
+        ),
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             type='category',
@@ -434,7 +435,7 @@ chart = pe.NativeChart(
             axis='y',
             type='value',
         ),
-    ],
+    ),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -475,13 +476,13 @@ sales <- data.table(
 print(sales)
 
 chart <- NativeChart(
-  SeriesParams = list(
+  SeriesParams = ComponentsParams(
     SeriesParams(
       type = "line",
       data = sales[["amount"]]
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       type = "category",
@@ -570,18 +571,21 @@ chart = pe.Update(
         bottom=8,
         orient='horizontal',
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    ),
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )
 ```
 
@@ -634,18 +638,16 @@ chart <- Update(
     bottom = 8,
     orient = "horizontal"
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"
@@ -798,7 +800,7 @@ chart = pe.Lines(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -807,7 +809,7 @@ chart = pe.Lines(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 ```
 
@@ -846,7 +848,7 @@ chart <- Lines(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -913,18 +915,16 @@ chart = pe.Lines(
     TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -933,7 +933,7 @@ chart = pe.Lines(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 chart = pe.Update(
@@ -987,18 +987,16 @@ chart <- Lines(
   TooltipParams = TooltipParams(
     confine = TRUE
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -1504,7 +1502,12 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )
 ```
 
@@ -1557,7 +1560,7 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"
@@ -1626,17 +1629,15 @@ chart = pe.Lines(
         text='Counter takings',
     ),
     theme='aurora',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )
 ```
 
@@ -1691,13 +1692,11 @@ chart <- Lines(
     text = "Counter takings"
   ),
   theme = "aurora",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -1989,12 +1988,12 @@ chart = pe.Lines(
         type='grid',
         layout=['Harbor Harbor', 'Market Garden'],
         widths=[2, 1],
-        breakpoints=[
+        breakpoints=pe.ComponentsParams(
             pe.DisplayBreakpointParams(
                 max_width=700,
                 layout=['Harbor', 'Market', 'Garden'],
             ),
-        ],
+        ),
     ),
 )
 ```
@@ -2048,7 +2047,7 @@ chart <- Lines(
     type = "grid",
     layout = c("Harbor Harbor", "Market Garden"),
     widths = c(2, 1),
-    breakpoints = list(
+    breakpoints = ComponentsParams(
       DisplayBreakpointParams(
         max_width = 700,
         layout = c("Harbor", "Market", "Garden")
@@ -2300,7 +2299,7 @@ chart = pe.Bars(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -2309,7 +2308,7 @@ chart = pe.Bars(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 ```
 
@@ -2348,7 +2347,7 @@ chart <- Bars(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -2415,18 +2414,16 @@ chart = pe.Bars(
     TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -2435,7 +2432,7 @@ chart = pe.Bars(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 chart = pe.Update(
@@ -2489,18 +2486,16 @@ chart <- Bars(
   TooltipParams = TooltipParams(
     confine = TRUE
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -3000,7 +2995,12 @@ chart = pe.Bars(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )
 ```
 
@@ -3053,7 +3053,7 @@ chart <- Bars(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"
@@ -3122,17 +3122,15 @@ chart = pe.Bars(
         text='Counter takings',
     ),
     theme='aurora',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )
 ```
 
@@ -3187,13 +3185,11 @@ chart <- Bars(
     text = "Counter takings"
   ),
   theme = "aurora",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -3340,7 +3336,7 @@ chart = pe.Areas(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -3349,7 +3345,7 @@ chart = pe.Areas(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 ```
 
@@ -3388,7 +3384,7 @@ chart <- Areas(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -3455,18 +3451,16 @@ chart = pe.Areas(
     TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -3475,7 +3469,7 @@ chart = pe.Areas(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 chart = pe.Update(
@@ -3529,18 +3523,16 @@ chart <- Areas(
   TooltipParams = TooltipParams(
     confine = TRUE
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -4046,7 +4038,12 @@ chart = pe.Areas(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )
 ```
 
@@ -4099,7 +4096,7 @@ chart <- Areas(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"
@@ -4168,17 +4165,15 @@ chart = pe.Areas(
         text='Counter takings',
     ),
     theme='aurora',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )
 ```
 
@@ -4233,13 +4228,11 @@ chart <- Areas(
     text = "Counter takings"
   ),
   theme = "aurora",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -4406,7 +4399,7 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Ticket',
@@ -4415,7 +4408,7 @@ chart = pe.Points(
             axis='y',
             name='Plan',
         ),
-    ],
+    ),
 )
 ```
 
@@ -4462,7 +4455,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Ticket"
@@ -4534,18 +4527,16 @@ chart = pe.Points(
     TooltipParams=pe.TooltipParams(
         confine=True,
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Ticket',
@@ -4554,7 +4545,7 @@ chart = pe.Points(
             axis='y',
             name='Plan',
         ),
-    ],
+    ),
 )
 
 chart = pe.Update(
@@ -4617,18 +4608,16 @@ chart <- Points(
   TooltipParams = TooltipParams(
     confine = TRUE
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Ticket"
@@ -4914,17 +4903,15 @@ chart = pe.Points(
         text='By counter',
     ),
     theme='editorial',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )
 ```
 
@@ -4971,13 +4958,11 @@ chart <- Points(
     text = "By counter"
   ),
   theme = "editorial",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -5143,7 +5128,12 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Plan')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Plan',
+        ),
+    ),
 )
 ```
 
@@ -5193,7 +5183,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Plan"
@@ -5259,17 +5249,15 @@ chart = pe.Points(
         text='Tickets and plan',
     ),
     theme='aurora',
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             filterMode='none',
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
-    ],
+    ),
 )
 ```
 
@@ -5321,13 +5309,11 @@ chart <- Points(
     text = "Tickets and plan"
   ),
   theme = "aurora",
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       filterMode = "none"
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -6027,7 +6013,7 @@ chart = pe.Gauge(
     TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    SeriesParams=[
+    SeriesParams=pe.ComponentsParams(
         pe.SeriesParams(
             AxisLineParams=pe.AxisLineParams(
                 LineStyleParams=pe.LineStyleParams(
@@ -6035,7 +6021,7 @@ chart = pe.Gauge(
                 ),
             ),
         ),
-    ],
+    ),
 )
 ```
 
@@ -6069,7 +6055,7 @@ chart <- Gauge(
   TitleParams = TitleParams(
     text = "Roaster"
   ),
-  SeriesParams = list(
+  SeriesParams = ComponentsParams(
     SeriesParams(
       AxisLineParams = AxisLineParams(
         LineStyleParams = LineStyleParams(
@@ -6211,7 +6197,7 @@ chart = pe.Update(
             text='Counts',
         ),
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Bin',
@@ -6220,7 +6206,7 @@ chart = pe.Update(
             axis='y',
             name='Count',
         ),
-    ],
+    ),
 )
 ```
 
@@ -6256,7 +6242,7 @@ chart <- Update(
       text = "Counts"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Bin"
@@ -7395,7 +7381,7 @@ chart = pe.Update(
             text='Residuals',
         ),
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Fitted',
@@ -7404,7 +7390,7 @@ chart = pe.Update(
             axis='y',
             name='Residual',
         ),
-    ],
+    ),
 )
 ```
 
@@ -7456,7 +7442,7 @@ chart <- Update(
       text = "Residuals"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Fitted"
@@ -7736,7 +7722,7 @@ chart = pe.Update(
             text='Grid',
         ),
     ),
-    AxisParams=[
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Column',
@@ -7745,7 +7731,7 @@ chart = pe.Update(
             axis='y',
             name='Row',
         ),
-    ],
+    ),
 )
 ```
 
@@ -7794,7 +7780,7 @@ chart <- Update(
       text = "Grid"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Column"
@@ -8490,7 +8476,12 @@ chart = pe.Update(
             text='Sessions',
         ),
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Price')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Price',
+        ),
+    ),
 )
 ```
 
@@ -8529,7 +8520,7 @@ chart <- Update(
       text = "Sessions"
     )
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Price"
@@ -13062,13 +13053,13 @@ chart = pe.World(
     guide_frame,
     time='t',
     keys='id',
-    guide={
-        'heading': 'heading',
-        'text': 'note',
-        'xlim': ['xmin', 'xmax'],
-        'ylim': ['ymin', 'ymax'],
-        'point': ['px', 'py', 'plabel'],
-    },
+    GuideParams=pe.GuideParams(
+        heading='heading',
+        text='note',
+        xlim=['xmin', 'xmax'],
+        ylim=['ymin', 'ymax'],
+        point=['px', 'py', 'plabel'],
+    ),
     views=[
         pe.Points(
             data=guide_frame,
@@ -13119,7 +13110,7 @@ chart <- World(
   guide_frame,
   time = "t",
   keys = "id",
-  guide = list(
+  GuideParams = GuideParams(
     heading = "heading",
     text = "note",
     xlim = c("xmin", "xmax"),
@@ -13546,7 +13537,12 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )
 ```
 
@@ -13594,7 +13590,7 @@ chart <- Display(
 chart <- Update(
   chart,
   view = 1,
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "y",
       name = "Takings"
@@ -13681,19 +13677,17 @@ chart = pe.Update(
     TitleParams=pe.TitleParams(
         text='Revised takings',
     ),
-    DataZoomParams=[
-        pe.DataZoomParams(
-            type='inside',
+    DataZoomParams=pe.DataZoomParams(
+        inside=pe.InsideZoomParams(
             start=0,
             end=60,
         ),
-        pe.DataZoomParams(
-            type='slider',
+        slider=pe.SliderZoomParams(
             start=0,
             end=60,
         ),
-    ],
-    AxisParams=[
+    ),
+    AxisParams=pe.ComponentsParams(
         pe.AxisParams(
             axis='x',
             name='Month',
@@ -13702,7 +13696,7 @@ chart = pe.Update(
             axis='y',
             name='Takings',
         ),
-    ],
+    ),
 )
 
 folder = Path(
@@ -13768,7 +13762,7 @@ chart <- Update(
   TitleParams = TitleParams(
     text = "Revised takings"
   ),
-  AxisParams = list(
+  AxisParams = ComponentsParams(
     AxisParams(
       axis = "x",
       name = "Month"
@@ -13778,14 +13772,12 @@ chart <- Update(
       name = "Takings"
     )
   ),
-  DataZoomParams = list(
-    DataZoomParams(
-      type = "inside",
+  DataZoomParams = DataZoomParams(
+    inside = InsideZoomParams(
       start = 0,
       end = 60
     ),
-    DataZoomParams(
-      type = "slider",
+    slider = SliderZoomParams(
       start = 0,
       end = 60
     )
@@ -14978,7 +14970,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15043,8 +15040,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15123,7 +15123,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15188,8 +15193,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15268,7 +15276,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15333,8 +15346,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15413,7 +15429,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15478,8 +15499,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15558,7 +15582,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15623,8 +15652,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15703,7 +15735,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15768,8 +15805,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15854,7 +15894,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -15919,8 +15964,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -15999,7 +16047,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16064,8 +16117,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16144,7 +16200,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16209,8 +16270,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16289,7 +16353,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16354,8 +16423,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16434,7 +16506,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16499,8 +16576,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16579,7 +16659,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16644,8 +16729,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16730,7 +16818,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16795,8 +16888,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -16875,7 +16971,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -16940,8 +17041,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17020,7 +17124,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17085,8 +17194,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17165,7 +17277,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17230,8 +17347,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17310,7 +17430,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17375,8 +17500,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17461,7 +17589,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17526,8 +17659,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17606,7 +17742,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17671,8 +17812,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17751,7 +17895,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17816,8 +17965,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -17896,7 +18048,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -17961,8 +18118,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18041,7 +18201,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18106,8 +18271,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18192,7 +18360,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18257,8 +18430,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18337,7 +18513,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18402,8 +18583,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18482,7 +18666,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18547,8 +18736,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18627,7 +18819,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18692,8 +18889,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18772,7 +18972,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18837,8 +19042,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -18917,7 +19125,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -18982,8 +19195,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -19068,7 +19284,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -19133,8 +19354,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -19213,7 +19437,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -19278,8 +19507,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -19358,7 +19590,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -19423,8 +19660,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -19503,7 +19743,12 @@ points = pe.Points(
 chart = pe.Display(
     {'main': main, 'bars': bars, 'points': points},
     layout=['main main', 'bars points'],
-    breakpoints={700: ['main', 'bars', 'points']},
+    breakpoints=pe.ComponentsParams(
+        pe.DisplayBreakpointParams(
+            700,
+            ['main', 'bars', 'points'],
+        ),
+    ),
     row_height=460,
 )
 ```
@@ -19568,8 +19813,11 @@ chart <- Display(
     points = points
   ),
   layout = c("main main", "bars points"),
-  breakpoints = list(
-    `700` = c("main", "bars", "points")
+  breakpoints = ComponentsParams(
+    DisplayBreakpointParams(
+      700L,
+      c("main", "bars", "points")
+    )
   ),
   row_height = 460
 )
@@ -19971,6 +20219,9 @@ Expand a related family group; every constructor links to its independent exampl
 
 | Operation / configuration | Purpose |
 | --- | --- |
+| `ComponentsParams / NamedComponentsParams` | Typed ordered components and named native records; no anonymous configuration containers |
+| `DataZoomParams / InsideZoomParams / SliderZoomParams / ToolboxZoomParams` | Named native zoom modes and toolbox feature |
+| `GuideParams` | Explicit supplied-state presentation columns |
 | `TitleParams / TextStyleParams / SubtextStyleParams` | Titles and typography |
 | `LegendParams / ToolboxParams / TooltipParams` | Legends, native actions and readouts |
 | `AxisParams / GridParams / DataZoomParams / BrushParams` | Axes, framing and exploration |
@@ -20007,7 +20258,7 @@ Expand a related family group; every constructor links to its independent exampl
 | `DataOnlyOption` | Explicit safe supplied-data representation |
 
 
-All nested configuration constructors are documented in the [Params vocabulary and installed help](docs/PARAMS-REFERENCE.md). Exact installed signatures and IDE completion remain authoritative.
+[Typed component collections and named zoom modes](docs/CONFIGURATION-COLLECTIONS.md) compose advanced configuration without anonymous containers. All nested configuration constructors are documented in the [Params vocabulary and installed help](docs/PARAMS-REFERENCE.md). Exact installed signatures and IDE completion remain authoritative.
 
 ## Limitations
 

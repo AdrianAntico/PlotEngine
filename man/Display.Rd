@@ -2,8 +2,8 @@
 \alias{Display}
 \title{Compose independent retained charts with stable identities, responsive placement and nesting.}
 \description{Compose independent retained charts with stable identities, responsive placement and nesting.}
-\usage{Display(charts, columns = NULL, layout = NULL, widths = NULL, breakpoints = list(), 
-    ids = NULL, gap = 18, min_column = 280, row_height = 220, aspects = list(), theme = NULL, 
+\usage{Display(charts, columns = NULL, layout = NULL, widths = NULL, breakpoints = NULL,
+    ids = NULL, gap = 18, min_column = 280, row_height = 220, aspects = NULL, theme = NULL,
     height = "auto", kind = c("board", "tabs", "sections"), titles = NULL) }
 \arguments{
 \item{charts}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
@@ -24,3 +24,5 @@
 \value{An existing retained representation, file receipt or host-specific live result. Only actual native rendering establishes browser completion.}
 \details{PlotEngine preserves supplied scientific values, identities, explicit native intent and callback admission. R live operations are asynchronous. Save/reopen does not grant execution permission.}
 \seealso{\code{Lines}, \code{Update}, \code{TitleStyle}}
+
+\details{Responsive breakpoint/aspect configuration uses matching DisplayBreakpointParams / DisplayAspectParams values or ComponentsParams. World supplied-column guides use GuideParams. Anonymous configuration lists refuse.}

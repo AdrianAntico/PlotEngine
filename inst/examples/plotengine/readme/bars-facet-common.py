@@ -41,5 +41,10 @@ chart = pe.Bars(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=[pe.AxisParams(axis='y', name='Takings')],
+    AxisParams=pe.ComponentsParams(
+        pe.AxisParams(
+            axis='y',
+            name='Takings',
+        ),
+    ),
 )

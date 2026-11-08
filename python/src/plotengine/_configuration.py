@@ -21,6 +21,7 @@ class Configuration:
     def __setattr__(self,name,value):raise TypeError('PlotEngine configuration values are immutable')
     def __repr__(self):return (self._name[0].upper()+self._name[1:]+'Params')+'('+', '.join(k+'='+repr(v) for k,v in self._values.items())+')'
     def native(self):
+        if self._name=='dataZoom' and '__parts' in self._values:return _native(self._values['__parts'])
         rec=PUBLIC[self._name];out={}
         for k,v in self._values.items():
             if k in rec['targets']:continue
@@ -29,7 +30,56 @@ class Configuration:
             for part in path[:-1]:dest=dest.setdefault(part,{})
             if len(path)>1:dest.setdefault(path[-1],_native(v))
             else:dest[path[-1]]=_native(v)
+        if self._name in ('insideZoom','sliderZoom'):out['type']='inside' if self._name=='insideZoom' else 'slider'
         return out
+
+class ComponentsParams:
+    """ComponentsParams is an immutable ordered collection of typed configurations.
+
+    items: zero or more matching Params values, passed directly (not in a list).
+    Native id fields identify components; order is exactly argument order.
+    Duplicate authored ids refuse; omitted ids retain native positional semantics.
+    Empty collections explicitly retire array components. Mixed types refuse at
+    the enclosing parameter, which declares the supported component type.
+    """
+    __slots__=('items',)
+    def __init__(self,*items: Configuration) -> None:
+        from .display_params import DisplayBreakpointParams,DisplayAspectParams
+        if any(not isinstance(v,(Configuration,DisplayBreakpointParams,DisplayAspectParams)) for v in items):raise TypeError('ComponentsParams accepts typed Params values, not lists/dictionaries')
+        ids=[v._values.get('id') for v in items if isinstance(v,Configuration) and v._values.get('id') is not None]
+        if len(set(ids))!=len(ids):raise ValueError('ComponentsParams duplicate native id')
+        object.__setattr__(self,'items',tuple(items))
+    def __setattr__(self,name,value):raise TypeError('ComponentsParams is immutable')
+    def __deepcopy__(self,memo):return self
+
+class NamedComponentsParams:
+    """NamedComponentsParams holds typed named records, e.g. rich text styles. Names are exact native keys.
+
+    names: unique nonempty strings in explicit order.
+    ComponentsParams: matching typed values with the same count, no recycling.
+    This is a record, not an ECharts component array; keys never become ids.
+    """
+    __slots__=('names','items')
+    def __init__(self, *, names: Sequence[str], ComponentsParams: ComponentsParams):
+        if not isinstance(names,(list,tuple)) or any(not isinstance(n,str) or not n for n in names) or len(set(names))!=len(names):raise ValueError('NamedComponentsParams names must be unique nonempty strings')
+        if not isinstance(ComponentsParams,globals()['ComponentsParams']) or len(names)!=len(ComponentsParams.items):raise ValueError('NamedComponentsParams names and typed components require equal lengths')
+        object.__setattr__(self,'names',tuple(names));object.__setattr__(self,'items',ComponentsParams.items)
+    def __setattr__(self,name,value):raise TypeError('NamedComponentsParams is immutable')
+    def __deepcopy__(self,memo):return self
+
+def _zoom_initialize(self,inside,slider,components):
+    parts=[]
+    for v,name in [(inside,'insideZoom'),(slider,'sliderZoom')]:
+        if v is UNSET or v is None:continue
+        if not isinstance(v,Configuration) or v._name!=name:raise TypeError('DataZoomParams.'+('inside' if name=='insideZoom' else 'slider')+' requires '+('InsideZoomParams' if name=='insideZoom' else 'SliderZoomParams'))
+        parts.append(v)
+    if components is not UNSET and components is not None:
+        if not isinstance(components,ComponentsParams):raise TypeError('DataZoomParams.ComponentsParams requires ComponentsParams(...)')
+        if any(not isinstance(v,Configuration) or v._name not in ('insideZoom','sliderZoom') for v in components.items):raise TypeError('DataZoomParams components require InsideZoomParams or SliderZoomParams')
+        parts.extend(components.items)
+    ComponentsParams(*parts)  # Validate exact authored identities across named/additional children.
+    object.__setattr__(self,'_name','dataZoom')
+    object.__setattr__(self,'_values',MappingProxyType({'__parts':tuple(parts)}))
 
 class perTarget:
     """Explicit per-target values for native array/object unions.

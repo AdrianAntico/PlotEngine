@@ -69,6 +69,10 @@ public['SeriesStyle']['components']={names[r]:k for k,sp in serieskeys.items() f
 public['SeriesStyle']['components'].update({'LineStyle':'lineStyle','ItemStyle':'itemStyle'})
 from plotengine_native_names import project_native_names
 public,names,naming = project_native_names(s, public, union_properties)
+# This extraction tool predates the finalized private public API. Refuse before
+# overwriting it; schema extraction is not permission to revive retired syntax.
+if s.get('public_api',{}).get('host_configuration'):
+ raise SystemExit('Finalized typed API present: native extraction must be projected explicitly and pass check_configuration_consistency.py; refusing destructive legacy regeneration.')
 s['public_api']={'version':'1.0.0','generated_by':'tools/build_plotengine_api.py','constructors':public,'naming':naming,'python_keyword_rule':'canonical name + underscore only for Python keywords','keyword_conflicts':[{'node':n,'property':k,'python':k+'_','r':k} for n,rec in nodes.items() for k in rec.get('keys',{}) if keyword.iskeyword(k)],'title_flattening':flatten,'extensions_pending':['echarts-gl@2.1.0 full accepted-value/path audit'],'type_authority':'echarts@6.1.0/types/dist/shared.d.ts'}
 PATH.write_text(json.dumps(s,separators=(',',':'),sort_keys=True)+'\n',encoding='utf-8',newline='\n')
 assets=ROOT/'python/src/plotengine/assets';assets.mkdir(parents=True,exist_ok=True);(assets/PATH.name).write_bytes(PATH.read_bytes())

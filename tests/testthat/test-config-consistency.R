@@ -1,0 +1,44 @@
+test_that("all declared public configuration surfaces have installed signatures", {
+ s<-getFromNamespace('.pe_authority','PlotEngine')();seen<-0L
+ for(kind in c('constructors','operations'))for(owner in names(s$public_api$interface[[kind]])) {
+  public<-if(kind=='constructors')paste0(toupper(substr(owner,1,1)),substring(owner,2),'Params')else owner
+  fields<-s$public_api$interface[[kind]][[owner]];expect_setequal(names(formals(getExportedValue('PlotEngine',public))),names(fields))
+  for(key in names(fields)) {
+   f<-fields[[key]];if(!identical(f$kind,'params'))next
+   child<-getExportedValue('PlotEngine',paste0(toupper(substr(f$constructor,1,1)),substring(f$constructor,2),'Params'))()
+   context<-paste0(if(kind=='constructors')'config:'else'operation:',owner)
+   expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(list(child)),key)),'matching')
+   if(isTRUE(f$array)&&f$constructor!='dataZoom') {
+    got<-PlotEngine:::.pe_public_values(context,stats::setNames(list(ComponentsParams(child)),key));expect_true(is.list(got[[f$native]]));seen<-seen+1L
+   }
+  }
+ }
+ expect_gt(seen,1300L)
+})
+test_that("zoom children and native lowering preserve independent supplied settings", {
+ expect_named(formals(DataZoomParams),c('inside','slider','ComponentsParams'))
+ expect_error(DataZoomParams(type='inside'),'unused argument')
+ expect_error(InsideZoomParams(bottom=38),'unused argument')
+ d<-data.table::data.table(x=1:120,y=c(-0,1.0000000000000002,as.numeric(3:120)))
+ z<-DataZoomParams(inside=InsideZoomParams(id='inside',filterMode='none',start=5),slider=SliderZoomParams(id='slider',filterMode='none',bottom=38))
+ chart<-Lines(d,'x','y',DataZoomParams=z);o<-PlotOption(chart)
+ expect_identical(vapply(o$dataZoom,`[[`,'','type'),c('inside','slider'));expect_equal(o$dataZoom[[2]]$bottom,38)
+ path<-tempfile(fileext='.rds');Save(chart,path);expect_equal(PlotOption(Open(path)),o)
+ expect_error(ComponentsParams(TitleParams(id='same'),TitleParams(id='same')),'duplicate')
+ expect_error(ComponentsParams(list(TitleParams())),'typed')
+ lab<-LabelParams(RichParams=NamedComponentsParams(names=c('loud','quiet'),ComponentsParams=ComponentsParams(RichParams(fontSize=18),RichParams(fontSize=12))))
+ expect_equal(PlotEngine:::.pe_native(lab)$rich$loud$fontSize,18)
+ expect_error(LabelParams(RichParams=list(loud=RichParams())),'matching')
+ expect_error(AreaStyleParams(color=list(type='linear')),'named Params')
+ expect_equal(PlotEngine:::.pe_native(FeatureParams(ToolboxZoomParams=ToolboxZoomParams(filterMode='none')))$dataZoom$filterMode,'none')
+})
+
+test_that("explicit per-target typed collections lower without losing native arrays", {
+ stops<-ComponentsParams(ColorStopsParams(offset=0,color='#112233'),ColorStopsParams(offset=1,color='#445566'))
+ values<-PlotEngine:::.pe_public_values('config:color',list(ColorStopsParams=perTarget(list(stops,stops))))
+ expect_length(values$colorStops$values,2L);expect_true(all(lengths(values$colorStops$values)==2L))
+ d<-data.table::data.table(x=1:2,a=c(2,3),b=c(-0,1.0000000000000002))
+ gradient<-ColorParams(type='linear',ColorStopsParams=perTarget(list(stops,stops)))
+ chart<-Areas(d,'x',c('a','b'),SeriesParams=SeriesParams(target=c('a','b'),AreaStyleParams=AreaStyleParams(ColorParams=gradient)))
+ expect_true(all(vapply(PlotOption(chart)$series,function(s)length(s$areaStyle$color$colorStops)==2L,logical(1))))
+})
