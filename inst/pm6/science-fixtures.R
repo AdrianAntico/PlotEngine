@@ -6,7 +6,7 @@ e<-commandArgs(TRUE)[2];dir.create(e,recursive=TRUE,showWarnings=FALSE)
 
 d<-data.frame(x=1:1500,value=seq_len(1500)/16)
 
-c<-Lines(d,"x","value",title="Supplied values",on_click=htmlwidgets::JS("function(){window.viClicks=(window.viClicks||0)+1;}"))
+c<-Lines(d,"x","value",TitleParams=TitleParams(text="Supplied values"),on_click=htmlwidgets::JS("function(){window.viClicks=(window.viClicks||0)+1;}"))
 
 if(!dir.exists(file.path(e,"ordinary")))vi_export(c,file.path(e,"ordinary"))
 

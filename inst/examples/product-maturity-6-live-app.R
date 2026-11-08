@@ -1,7 +1,7 @@
 # Run with shiny::runApp(system.file("examples","product-maturity-6-live-app.R",package="PlotEngine"))
 library(shiny)
 library(PlotEngine)
-mk<-function(n)Bars(data.frame(x=1:3,y=n+0:2),"x","y",title=paste("Supplied",n),on_click=htmlwidgets::JS("function(){window.viCallbacks=(window.viCallbacks||0)+1;}"))
+mk<-function(n)Bars(data.frame(x=1:3,y=n+0:2),"x","y",TitleParams=TitleParams(text=paste("Supplied",n)),on_click=htmlwidgets::JS("function(){window.viCallbacks=(window.viCallbacks||0)+1;}"))
 ui<-fluidPage(h2("Live lifecycle stress"),tags$script(HTML("window.viReceipts=[];$(document).on('shiny:inputchanged',function(e){if(/_vi_state$/.test(e.name)){try{var r=typeof e.value==='string'?JSON.parse(e.value):e.value;window.viReceipts.push({id:e.name,receipt:r});if(window.viReceipts.length>2000)window.viReceipts.shift();}catch(ignore){}}});")),actionButton("batch","Queue overlapping batch"),actionButton("anchor_edit","Update shared chart"),actionButton("independent","Update independent chart"),actionButton("late_edit","Update delayed chart"),actionButton("stress","Rapid successive updates"),verbatimTextOutput("readiness"),actionButton("mount","Mount delayed chart"),actionButton("remove","Remove delayed chart"),tags$div(id="late-slot"),verbatimTextOutput("action"),plotengineOutput("anchor",height="330px"),plotengineOutput("other",height="330px"))
 server<-function(input,output,session){
  vi_config(trust = TRUE)

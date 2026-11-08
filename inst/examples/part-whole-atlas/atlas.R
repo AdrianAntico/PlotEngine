@@ -15,17 +15,17 @@ gauges <- num(data.table::fread(file.path(here, "gauges.csv")), c("value", "min"
 native_colors <- c("#B4532A", "#1C1917", "#78716C", "#A8A29E", "#44403C")
 one <- function(table, i) table[i, , drop = FALSE]
 plots <- list(
-  "pie-shares" = Pie(shares, "name", "value", design = "studio", zoom = FALSE, height = 460, title = "Supplied channel values"),
-  "donut" = Pie(donut, "name", "value", hole = 58, design = "nocturne", zoom = FALSE, height = 460, title = "Supplied regional values"),
-  "pie-many" = Pie(many, "name", "value", design = "editorial", zoom = FALSE, height = 460, title = "Supplied channel values, including a zero"),
-  "rose" = Pie(rose, "name", "value", rose = "radius", design = "copper", zoom = FALSE, height = 460, title = "Supplied quarter values"),
-  "pie-native" = Pie(shares, "name", "value", design = "ink", zoom = FALSE, height = 460, title = "Native slice colors", native = list(color = native_colors, series = list(list(itemStyle = list(borderColor = "#1C1917"))))),
-  "pie-aurora" = Pie(aurora, "name", "value", design = "aurora", zoom = FALSE, height = 460, title = "Supplied owned, partner, and field values"),
-  "funnel-order" = Funnel(stages, "stage", "value", sort = "none", design = "aurora", height = 460, title = "Supplied stage values, supplied order"),
-  "funnel-sort" = Funnel(stages, "stage", "value", sort = "descending", design = "ink", height = 460, title = "Supplied stage values, descending display order"),
-  "gauge-temperature" = Gauge(one(gauges, 1), "value", gauges$min[[1]], gauges$max[[1]], LabelVar = "name", design = "editorial", height = 460, title = "Supplied temperature"),
-  "gauge-load" = Gauge(one(gauges, 2), "value", gauges$min[[2]], gauges$max[[2]], LabelVar = "name", design = "copper", height = 460, title = "Supplied load"),
-  "gauge-level" = Gauge(one(gauges, 3), "value", gauges$min[[3]], gauges$max[[3]], LabelVar = "name", design = "aurora", height = 300, title = "Supplied level", native = list(toolbox = list(show = FALSE)))
+  "pie-shares" = Pie(shares, "name", "value", design = "studio", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Supplied channel values")),
+  "donut" = Pie(donut, "name", "value", hole = 58, design = "nocturne", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Supplied regional values")),
+  "pie-many" = Pie(many, "name", "value", design = "editorial", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Supplied channel values, including a zero")),
+  "rose" = Pie(rose, "name", "value", rose = "radius", design = "copper", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Supplied quarter values")),
+  "pie-native" = Pie(shares, "name", "value", design = "ink", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Native slice colors"), native = list(color = native_colors, series = list(list(itemStyle = list(borderColor = "#1C1917"))))),
+  "pie-aurora" = Pie(aurora, "name", "value", design = "aurora", zoom = FALSE, height = 460, TitleParams = TitleParams(text = "Supplied owned, partner, and field values")),
+  "funnel-order" = Funnel(stages, "stage", "value", SeriesParams = SeriesParams(sort = "none"), design = "aurora", height = 460, TitleParams = TitleParams(text = "Supplied stage values, supplied order")),
+  "funnel-sort" = Funnel(stages, "stage", "value", SeriesParams = SeriesParams(sort = "descending"), design = "ink", height = 460, TitleParams = TitleParams(text = "Supplied stage values, descending display order")),
+  "gauge-temperature" = Gauge(one(gauges, 1), "value", gauges$min[[1]], gauges$max[[1]], LabelVar = "name", design = "editorial", height = 460, TitleParams = TitleParams(text = "Supplied temperature")),
+  "gauge-load" = Gauge(one(gauges, 2), "value", gauges$min[[2]], gauges$max[[2]], LabelVar = "name", design = "copper", height = 460, TitleParams = TitleParams(text = "Supplied load")),
+  "gauge-level" = Gauge(one(gauges, 3), "value", gauges$min[[3]], gauges$max[[3]], LabelVar = "name", design = "aurora", height = 300, TitleParams = TitleParams(text = "Supplied level"), native = list(toolbox = list(show = FALSE)))
 )
 opt <- function(chart) if (inherits(chart, "vi_visualization")) vi_plot_option(chart) else chart$option
 snap <- function(chart) lapply(opt(chart)$series, function(s) s$data)

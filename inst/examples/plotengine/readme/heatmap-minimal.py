@@ -32,5 +32,5 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title='Grid',
+    TitleParams=pe.TitleParams(text='Grid'),
 )

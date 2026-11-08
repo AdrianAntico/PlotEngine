@@ -17,5 +17,5 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title='Counts',
+    TitleParams=pe.TitleParams(text='Counts'),
 )

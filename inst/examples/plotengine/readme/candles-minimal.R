@@ -18,5 +18,5 @@ print(candles)
 chart <- Candles(
   data = candles,
   x = "day",
-  title = "Sessions"
+  TitleParams = TitleParams(text = "Sessions")
 )

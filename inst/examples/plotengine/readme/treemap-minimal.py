@@ -17,5 +17,5 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title='Shelf area',
+    TitleParams=pe.TitleParams(text='Shelf area'),
 )

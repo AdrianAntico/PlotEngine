@@ -1,6 +1,6 @@
 test_that("Params match typed constructors and template dimensions", {
     d <- data.table::data.table(x = c("A", "B"), y = c(1, -0), caption = c("First", "Second"))
-    g <- Bars(data = d, x = "x", y = "y", title = "Revenue", TitleParams = TitleParams(TextStyleParams = TextStyleParams(fontSize = 24)),
+    g <- Bars(data = d, x = "x", y = "y", TitleParams = TitleParams(text = "Revenue", TextStyleParams = TextStyleParams(fontSize = 24)),
         DataZoomParams = DataZoomParams(InsideZoomParams = InsideZoomParams(), SliderZoomParams = SliderZoomParams()), LabelParams = LabelParams(formatter = "{@y}"))
     expect_equal(PlotOption(g)$title$text, "Revenue")
     expect_error(Update(g, LabelParams = LabelParams(formatter = "{@caption}")), "unencoded dimension")
@@ -51,8 +51,8 @@ test_that("explicit title metrics and legend placement outrank generated media",
 
 test_that("retained title edits cannot be undone by a generated fallback", {
     d <- data.table::data.table(x = 1:3, y = c(1, 2, 3))
-    original <- Lines(data = d, x = "x", y = "y", title = "Original")
-    changed <- Update(original, title = "Changed")
+    original <- Lines(data = d, x = "x", y = "y", TitleParams = TitleParams(text = "Original"))
+    changed <- Update(original, TitleParams = TitleParams(text = "Changed"))
     o <- PlotOption(changed)
     expect_equal(o$title$text, "Changed")
     for (branch in o$media) expect_null(branch$option$title[["text"]])

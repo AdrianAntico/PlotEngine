@@ -38,7 +38,7 @@ chart = pe.Areas(
         text='Stacked counters',
     ),
     theme='ink',
-    stack='total',
+    SeriesParams=pe.SeriesParams(stack='total'),
     AreaStyleParams=pe.AreaStyleParams(
         opacity=0.45,
     ),

@@ -12,12 +12,12 @@ for branch in supplied['branches']:
     states.append(s);units.append(u)
 states=pl.concat(states);units=pl.concat(units);first=units.filter((pl.col('scenario')=='tight')&(pl.col('step')==1))
 style=dict(legend='bottom',font_size=13,native={'animation':False})
-curves=[vi.Lines(s,'resource','outcome',title=f"{s['scenario'][0]} resource cap {s['resource_cap'][0]}",x_label='Resource',y_label='Outcome',keys='state_id',tooltip_fields=['state_id','support_class'],**style) for s in states.partition_by('scenario',maintain_order=True)]
+curves=[vi.Lines(s,'resource','outcome',TitleParams=vi.TitleParams(text=f"{s['scenario'][0]} resource cap {s['resource_cap'][0]}"),x_label='Resource',y_label='Outcome',keys='state_id',tooltip_fields=['state_id','support_class'],**style) for s in states.partition_by('scenario',maintain_order=True)]
 mapping=dict(keys='unit_id',selection_group='units',selection_scope='entity')
 def evolve(chart):return chart.evolve(units,time='step',keys='unit_id',scenario='scenario',playback_group='allocation',interval=400,autoplay=False)
-points=evolve(vi.Points(first,'resource','outcome',title='Supplied allocations and outcomes',symbol_size=18,**mapping,**style))
-bars=evolve(vi.Bars(first,'unit_id','resource',title='Resource by persistent unit',**mapping,**style))
-marginal=evolve(vi.Points(first,'resource','marginal',title='Owner-returned marginal',symbol_size=18,**mapping,**style))
+points=evolve(vi.Points(first,'resource','outcome',TitleParams=vi.TitleParams(text='Supplied allocations and outcomes'),symbol_size=18,**mapping,**style))
+bars=evolve(vi.Bars(first,'unit_id','resource',TitleParams=vi.TitleParams(text='Resource by persistent unit'),**mapping,**style))
+marginal=evolve(vi.Points(first,'resource','marginal',TitleParams=vi.TitleParams(text='Owner-returned marginal'),symbol_size=18,**mapping,**style))
 display=vi.Tabs(vi.Display(*curves,columns=3),vi.Display(points,bars,marginal,columns=2),titles=['Competing constraints','Explore supplied allocations'])
 display.save(out/'frontiers.vi');opened=vi.open_chart(out/'frontiers.vi')
 edited=opened.customize(background='#f8fafc').evolve(interval=600,loop=False)

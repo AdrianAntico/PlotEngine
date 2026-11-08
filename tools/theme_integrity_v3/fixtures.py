@@ -19,6 +19,6 @@ for family,a in cases.items():
   except Exception as e:rows[name]=dict(status='failed',error=str(e))
 dates=pl.DataFrame(dict(date=[datetime.date(2026,1,1)+datetime.timedelta(days=i) for i in range(8)],value=[2,4,3,7,5,6,4,8]))
 for theme in ['nocturne','studio','editorial']:
- c=vi.Lines(dates,'date','value',theme=theme,title='Supplied daily observations',height=600);c.export(root/f'dates-{theme}')
+ c=vi.Lines(dates,'date','value',theme=theme,TitleParams=vi.TitleParams(text='Supplied daily observations'),height=600);c.export(root/f'dates-{theme}')
  rows[f'dates-{theme}']=dict(gap=c._option['xAxis'].get('nameGap'))
 (root/'results.json').write_text(json.dumps(rows,indent=2))

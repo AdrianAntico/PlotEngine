@@ -38,10 +38,9 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
-
 ![Areas - python](man/figures/readme-14/areas-single-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/areas-single-minimal.py)
@@ -71,10 +70,9 @@ chart <- Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
-
 ![Areas - r](man/figures/readme-14/areas-single-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/areas-single-minimal.R)
@@ -110,10 +108,9 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title='Heights',
+    TitleParams=pe.TitleParams(text='Heights'),
 )
 ```
-
 ![Bar3D - python](man/figures/readme-14/bar3d-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/bar3d-minimal.py)
@@ -142,10 +139,9 @@ chart <- Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Heights"
+  TitleParams = TitleParams(text = "Heights")
 )
 ```
-
 ![Bar3D - r](man/figures/readme-14/bar3d-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/bar3d-minimal.R)
@@ -188,10 +184,9 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
-
 ![Bars - python](man/figures/readme-14/bars-single-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/bars-single-minimal.py)
@@ -221,10 +216,9 @@ chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
-
 ![Bars - r](man/figures/readme-14/bars-single-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/bars-single-minimal.R)
@@ -265,10 +259,9 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title='Summaries',
+    TitleParams=pe.TitleParams(text='Summaries'),
 )
 ```
-
 ![Boxes - python](man/figures/readme-14/boxes-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/boxes-minimal.py)
@@ -302,10 +295,9 @@ chart <- Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = "Summaries"
+  TitleParams = TitleParams(text = "Summaries")
 )
 ```
-
 ![Boxes - r](man/figures/readme-14/boxes-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/boxes-minimal.R)
@@ -341,10 +333,9 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title='January',
+    TitleParams=pe.TitleParams(text='January'),
 )
 ```
-
 ![Calendar - python](man/figures/readme-14/calendar-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/calendar-minimal.py)
@@ -373,10 +364,9 @@ chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = "January"
+  TitleParams = TitleParams(text = "January")
 )
 ```
-
 ![Calendar - r](man/figures/readme-14/calendar-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/calendar-minimal.R)
@@ -426,10 +416,9 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title='Sessions',
+    TitleParams=pe.TitleParams(text='Sessions'),
 )
 ```
-
 ![Candles - python](man/figures/readme-14/candles-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/candles-minimal.py)
@@ -460,10 +449,9 @@ print(candles)
 chart <- Candles(
   data = candles,
   x = "day",
-  title = "Sessions"
+  TitleParams = TitleParams(text = "Sessions")
 )
 ```
-
 ![Candles - r](man/figures/readme-14/candles-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/candles-minimal.R)
@@ -517,10 +505,9 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title='Route mass',
+    TitleParams=pe.TitleParams(text='Route mass'),
 )
 ```
-
 ![Chord - python](man/figures/readme-14/chord-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/chord-minimal.py)
@@ -555,10 +542,9 @@ print(links)
 chart <- Chord(
   nodes,
   links,
-  title = "Route mass"
+  TitleParams = TitleParams(text = "Route mass")
 )
 ```
-
 ![Chord - r](man/figures/readme-14/chord-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/chord-minimal.R)
@@ -597,10 +583,9 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title='Residuals',
+    TitleParams=pe.TitleParams(text='Residuals'),
 )
 ```
-
 ![Diagnostics - python](man/figures/readme-14/diagnostics-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/diagnostics-minimal.py)
@@ -643,10 +628,9 @@ chart <- Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = "Residuals"
+  TitleParams = TitleParams(text = "Residuals")
 )
 ```
-
 ![Diagnostics - r](man/figures/readme-14/diagnostics-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/diagnostics-minimal.R)
@@ -686,10 +670,9 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title='Curve',
+    TitleParams=pe.TitleParams(text='Curve'),
 )
 ```
-
 ![Distribution - python](man/figures/readme-14/distribution-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/distribution-minimal.py)
@@ -719,10 +702,9 @@ chart <- Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = "Curve"
+  TitleParams = TitleParams(text = "Curve")
 )
 ```
-
 ![Distribution - r](man/figures/readme-14/distribution-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/distribution-minimal.R)
@@ -762,10 +744,9 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title='Supplied effects',
+    TitleParams=pe.TitleParams(text='Supplied effects'),
 )
 ```
-
 ![Forest - python](man/figures/readme-14/forest-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/forest-minimal.py)
@@ -798,10 +779,9 @@ chart <- Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = "Supplied effects"
+  TitleParams = TitleParams(text = "Supplied effects")
 )
 ```
-
 ![Forest - r](man/figures/readme-14/forest-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/forest-minimal.R)
@@ -834,10 +814,9 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title='Visits to commits',
+    TitleParams=pe.TitleParams(text='Visits to commits'),
 )
 ```
-
 ![Funnel - python](man/figures/readme-14/funnel-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/funnel-minimal.py)
@@ -863,10 +842,9 @@ chart <- Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  title = "Visits to commits"
+  TitleParams = TitleParams(text = "Visits to commits")
 )
 ```
-
 ![Funnel - r](man/figures/readme-14/funnel-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/funnel-minimal.R)
@@ -898,10 +876,9 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title='Roaster',
+    TitleParams=pe.TitleParams(text='Roaster'),
 )
 ```
-
 ![Gauge - python](man/figures/readme-14/gauge-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/gauge-minimal.py)
@@ -929,10 +906,9 @@ chart <- Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = "Roaster"
+  TitleParams = TitleParams(text = "Roaster")
 )
 ```
-
 ![Gauge - r](man/figures/readme-14/gauge-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/gauge-minimal.R)
@@ -982,10 +958,9 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title='Grid',
+    TitleParams=pe.TitleParams(text='Grid'),
 )
 ```
-
 ![Heatmap - python](man/figures/readme-14/heatmap-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/heatmap-minimal.py)
@@ -1026,10 +1001,9 @@ chart <- Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = "Grid"
+  TitleParams = TitleParams(text = "Grid")
 )
 ```
-
 ![Heatmap - r](man/figures/readme-14/heatmap-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/heatmap-minimal.R)
@@ -1064,10 +1038,9 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title='Counts',
+    TitleParams=pe.TitleParams(text='Counts'),
 )
 ```
-
 ![Histogram - python](man/figures/readme-14/histogram-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/histogram-minimal.py)
@@ -1095,10 +1068,9 @@ chart <- Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = "Counts"
+  TitleParams = TitleParams(text = "Counts")
 )
 ```
-
 ![Histogram - r](man/figures/readme-14/histogram-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/histogram-minimal.R)
@@ -1141,10 +1113,9 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
-
 ![Lines - python](man/figures/readme-14/lines-single-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/lines-single-minimal.py)
@@ -1174,10 +1145,9 @@ chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
-
 ![Lines - r](man/figures/readme-14/lines-single-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/lines-single-minimal.R)
@@ -1231,10 +1201,9 @@ print(links)
 chart = pe.Network(
     nodes,
     links,
-    title='Cafe routes',
+    TitleParams=pe.TitleParams(text='Cafe routes'),
 )
 ```
-
 ![Network - python](man/figures/readme-14/network-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/network-minimal.py)
@@ -1269,10 +1238,9 @@ print(links)
 chart <- Network(
   nodes,
   links,
-  title = "Cafe routes"
+  TitleParams = TitleParams(text = "Cafe routes")
 )
 ```
-
 ![Network - r](man/figures/readme-14/network-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/network-minimal.R)
@@ -1308,10 +1276,9 @@ chart = pe.Parallel(
     data=par,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    title='Service measures',
+    TitleParams=pe.TitleParams(text='Service measures'),
 )
 ```
-
 ![Parallel - python](man/figures/readme-14/parallel-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/parallel-minimal.py)
@@ -1340,10 +1307,9 @@ chart <- Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = "Service measures"
+  TitleParams = TitleParams(text = "Service measures")
 )
 ```
-
 ![Parallel - r](man/figures/readme-14/parallel-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/parallel-minimal.R)
@@ -1387,7 +1353,6 @@ chart = pe.Path3D(
     ),
 )
 ```
-
 ![Path3D - python](man/figures/readme-14/path3d-advanced-python.png)
 
 [Executable source](inst/examples/plotengine/readme/path3d-advanced.py)
@@ -1424,7 +1389,6 @@ chart <- Path3D(
   )
 )
 ```
-
 ![Path3D - r](man/figures/readme-14/path3d-advanced-r.png)
 
 [Executable source](inst/examples/plotengine/readme/path3d-advanced.R)
@@ -1457,10 +1421,9 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title='Counter mix',
+    TitleParams=pe.TitleParams(text='Counter mix'),
 )
 ```
-
 ![Pie - python](man/figures/readme-14/pie-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/pie-minimal.py)
@@ -1486,10 +1449,9 @@ chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = "Counter mix"
+  TitleParams = TitleParams(text = "Counter mix")
 )
 ```
-
 ![Pie - r](man/figures/readme-14/pie-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/pie-minimal.R)
@@ -1537,10 +1499,9 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title='Tickets and plan',
+    TitleParams=pe.TitleParams(text='Tickets and plan'),
 )
 ```
-
 ![Points - python](man/figures/readme-14/points-single-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/points-single-minimal.py)
@@ -1579,10 +1540,9 @@ chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = "Tickets and plan"
+  TitleParams = TitleParams(text = "Tickets and plan")
 )
 ```
-
 ![Points - r](man/figures/readme-14/points-single-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/points-single-minimal.R)
@@ -1631,7 +1591,6 @@ chart = pe.Points3D(
     ),
 )
 ```
-
 ![Points3D - python](man/figures/readme-14/points3d-common-python.png)
 
 [Executable source](inst/examples/plotengine/readme/points3d-common.py)
@@ -1664,7 +1623,6 @@ chart <- Points3D(
   )
 )
 ```
-
 ![Points3D - r](man/figures/readme-14/points3d-common-r.png)
 
 [Executable source](inst/examples/plotengine/readme/points3d-common.R)
@@ -1706,10 +1664,9 @@ chart = pe.Radar(
         'speed': [0, 10],
     },
     label='profile',
-    title='Profiles',
+    TitleParams=pe.TitleParams(text='Profiles'),
 )
 ```
-
 ![Radar - python](man/figures/readme-14/radar-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/radar-minimal.py)
@@ -1744,10 +1701,9 @@ chart <- Radar(
     speed = c(0, 10)
   ),
   label = "profile",
-  title = "Profiles"
+  TitleParams = TitleParams(text = "Profiles")
 )
 ```
-
 ![Radar - r](man/figures/readme-14/radar-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/radar-minimal.R)
@@ -1793,7 +1749,6 @@ chart = pe.Sankey(
     ),
 )
 ```
-
 ![Sankey - python](man/figures/readme-14/sankey-advanced-python.png)
 
 [Executable source](inst/examples/plotengine/readme/sankey-advanced.py)
@@ -1828,7 +1783,6 @@ chart <- Sankey(
   )
 )
 ```
-
 ![Sankey - r](man/figures/readme-14/sankey-advanced-r.png)
 
 [Executable source](inst/examples/plotengine/readme/sankey-advanced.R)
@@ -1883,10 +1837,9 @@ chart = pe.Scene(
     nodes,
     links,
     layout='layered',
-    title='Scene',
+    TitleParams=pe.TitleParams(text='Scene'),
 )
 ```
-
 ![Scene - python](man/figures/readme-14/scene-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/scene-minimal.py)
@@ -1922,10 +1875,9 @@ chart <- Scene(
   nodes,
   links,
   layout = "layered",
-  title = "Scene"
+  TitleParams = TitleParams(text = "Scene")
 )
 ```
-
 ![Scene - r](man/figures/readme-14/scene-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/scene-minimal.R)
@@ -1965,7 +1917,6 @@ chart = pe.Sunburst(
     ),
 )
 ```
-
 ![Sunburst - python](man/figures/readme-14/sunburst-common-python.png)
 
 [Executable source](inst/examples/plotengine/readme/sunburst-common.py)
@@ -1998,7 +1949,6 @@ chart <- Sunburst(
   )
 )
 ```
-
 ![Sunburst - r](man/figures/readme-14/sunburst-common-r.png)
 
 [Executable source](inst/examples/plotengine/readme/sunburst-common.R)
@@ -2042,10 +1992,9 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title='Brew temperature',
+    TitleParams=pe.TitleParams(text='Brew temperature'),
 )
 ```
-
 ![Surface3D - python](man/figures/readme-14/surface-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/surface-minimal.py)
@@ -2073,10 +2022,9 @@ chart <- Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Brew temperature"
+  TitleParams = TitleParams(text = "Brew temperature")
 )
 ```
-
 ![Surface3D - r](man/figures/readme-14/surface-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/surface-minimal.R)
@@ -2122,7 +2070,6 @@ chart = pe.SurfaceViews(
     z='z',
 )
 ```
-
 ![SurfaceViews - python](man/figures/readme-14/surface-views-python.png)
 
 [Executable source](inst/examples/plotengine/readme/surface-views.py)
@@ -2152,7 +2099,6 @@ chart <- SurfaceViews(
   z = "z"
 )
 ```
-
 ![SurfaceViews - r](man/figures/readme-14/surface-views-r.png)
 
 [Executable source](inst/examples/plotengine/readme/surface-views.R)
@@ -2193,7 +2139,6 @@ chart = pe.Ternary(
     ),
 )
 ```
-
 ![Ternary - python](man/figures/readme-14/ternary-python.png)
 
 [Executable source](inst/examples/plotengine/readme/ternary.py)
@@ -2227,7 +2172,6 @@ chart <- Ternary(
   )
 )
 ```
-
 ![Ternary - r](man/figures/readme-14/ternary-r.png)
 
 [Executable source](inst/examples/plotengine/readme/ternary.R)
@@ -2270,10 +2214,9 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title='States',
+    TitleParams=pe.TitleParams(text='States'),
 )
 ```
-
 ![Transitions - python](man/figures/readme-14/transitions-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/transitions-minimal.py)
@@ -2309,10 +2252,9 @@ chart <- Transitions(
   source = "from",
   target = "to",
   value = "value",
-  title = "States"
+  TitleParams = TitleParams(text = "States")
 )
 ```
-
 ![Transitions - r](man/figures/readme-14/transitions-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/transitions-minimal.R)
@@ -2355,10 +2297,9 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title='Cafe roles',
+    TitleParams=pe.TitleParams(text='Cafe roles'),
 )
 ```
-
 ![Tree - python](man/figures/readme-14/tree-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/tree-minimal.py)
@@ -2391,10 +2332,9 @@ chart <- Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = "Cafe roles"
+  TitleParams = TitleParams(text = "Cafe roles")
 )
 ```
-
 ![Tree - r](man/figures/readme-14/tree-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/tree-minimal.R)
@@ -2429,10 +2369,9 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title='Shelf area',
+    TitleParams=pe.TitleParams(text='Shelf area'),
 )
 ```
-
 ![Treemap - python](man/figures/readme-14/treemap-minimal-python.png)
 
 [Executable source](inst/examples/plotengine/readme/treemap-minimal.py)
@@ -2460,10 +2399,9 @@ chart <- Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = "Shelf area"
+  TitleParams = TitleParams(text = "Shelf area")
 )
 ```
-
 ![Treemap - r](man/figures/readme-14/treemap-minimal-r.png)
 
 [Executable source](inst/examples/plotengine/readme/treemap-minimal.R)
@@ -2505,7 +2443,6 @@ chart = pe.Vectors(
     ),
 )
 ```
-
 ![Vectors - python](man/figures/readme-14/vectors-planar-python.png)
 
 [Executable source](inst/examples/plotengine/readme/vectors-planar.py)
@@ -2540,7 +2477,6 @@ chart <- Vectors(
   )
 )
 ```
-
 ![Vectors - r](man/figures/readme-14/vectors-planar-r.png)
 
 [Executable source](inst/examples/plotengine/readme/vectors-planar.R)
@@ -2586,7 +2522,6 @@ chart = pe.Vectors3D(
     ),
 )
 ```
-
 ![Vectors3D - python](man/figures/readme-14/vectors3d-python.png)
 
 [Executable source](inst/examples/plotengine/readme/vectors3d.py)
@@ -2625,7 +2560,6 @@ chart <- Vectors3D(
   )
 )
 ```
-
 ![Vectors3D - r](man/figures/readme-14/vectors3d-r.png)
 
 [Executable source](inst/examples/plotengine/readme/vectors3d.R)

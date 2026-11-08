@@ -30,13 +30,14 @@ def test_complete_explicit_params_and_callback_signatures():
                 assert key.endswith('JS') and 'JS' in str(hints[hostkey])
         assert all((p.kind not in (p.VAR_POSITIONAL, p.VAR_KEYWORD) for p in signature.parameters.values()))
 
-def test_ordinary_title_composes_without_ambiguity_and_preserves_values(tmp_path):
+def test_title_params_compose_without_a_second_pathway_and_preserve_values(tmp_path):
     supplied = data()
-    chart = pe.Lines(supplied, x='month', y=['actual', 'plan'], title='Revenue', TitleParams=pe.TitleParams(subtext='Supplied comparison', TextStyleParams=pe.TextStyleParams(fontSize=24)), AxisParams=pe.AxisParams(axis='y', name='Value'), LegendParams=pe.LegendParams(show=True), DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams()))
+    assert 'title' not in inspect.signature(pe.Lines).parameters
+    chart = pe.Lines(supplied, x='month', y=['actual', 'plan'], TitleParams=pe.TitleParams(text='Revenue', subtext='Supplied comparison', TextStyleParams=pe.TextStyleParams(fontSize=24)), AxisParams=pe.AxisParams(axis='y', name='Value'), LegendParams=pe.LegendParams(show=True), DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams()))
     before = pe.PlotOption(chart)
     assert before['title']['text'] == 'Revenue'
     assert before['title']['textStyle']['fontSize'] == 24
-    edited = pe.Update(chart, title='Revised', SeriesParams=pe.SeriesParams(target=['actual', 'plan'], LineStyleParams=pe.LineStyleParams(width=[2, 4])))
+    edited = pe.Update(chart, TitleParams=pe.TitleParams(text='Revised'), SeriesParams=pe.SeriesParams(target=['actual', 'plan'], LineStyleParams=pe.LineStyleParams(width=[2, 4])))
     after = pe.PlotOption(edited)
     assert after['dataset'] == before['dataset']
     assert after['title']['text'] == 'Revised'
@@ -44,8 +45,6 @@ def test_ordinary_title_composes_without_ambiguity_and_preserves_values(tmp_path
     pe.Save(edited, tmp_path / 'chart.json')
     restored = pe.Open(tmp_path / 'chart.json')
     assert pe.PlotOption(restored)['dataset'] == before['dataset']
-    with pytest.raises(ValueError, match='conflict'):
-        pe.Lines(supplied, x='month', y='actual', title='A', TitleParams=pe.TitleParams(text='B'))
     with pytest.raises(TypeError, match='ordinary'):
         pe.TitleParams(text=pe.TextStyleParams(fontSize=2))
     with pytest.raises(TypeError, match='matching'):
@@ -69,7 +68,7 @@ def test_js_names_remain_explicit_mutually_exclusive_and_trusted():
 
 def test_typed_native_layers_and_role_collision():
     native = pe.NativeChart(SeriesParams=pe.SeriesParams(type='line', data=[1.0, 2.0]), XAxisParams=pe.XAxisParams(type='category', data=['a', 'b']),
-    YAxisParams=pe.YAxisParams(type='value'), title='Native')
+    YAxisParams=pe.YAxisParams(type='value'), TitleParams=pe.TitleParams(text='Native'))
     assert pe.PlotOption(native)['title']['text'] == 'Native'
     supplied = pl.DataFrame({'study': ['A', 'B'], 'estimate': [1.0, 2.0], 'lower': [0.5, 1.5], 'upper': [1.5, 2.5]})
     forest = pe.Forest(supplied, label='study', estimate='estimate', lower='lower', upper='upper', LabelParams=pe.LabelParams(fontSize=16))
@@ -154,7 +153,7 @@ def test_series_params_omitted_target_applies_all_without_guessing_identity():
 
 def test_group_display_labels_do_not_rewrite_authored_titles():
     supplied = pl.DataFrame({'x': [1.0, 2.0], 'y': [3.0, 4.0], 'g': ['A', 'B']})
-    board = pe.Lines(data=supplied, x='x', y='y', group='g', DisplayParams=pe.DisplayParams(type='grid'), title='Supplied')
+    board = pe.Lines(data=supplied, x='x', y='y', group='g', DisplayParams=pe.DisplayParams(type='grid'), TitleParams=pe.TitleParams(text='Supplied'))
     assert [pe.PlotOption(c)['title']['text'] for c in board.charts] == ['Supplied', 'Supplied']
     assert board.partitioned and board.titles == ['A', 'B']
 

@@ -13,25 +13,25 @@ def build(directory: str | Path) -> dict[str, vi.Chart]:
     v=d.with_columns((pl.col('x')+.2).alias('xe'),(pl.col('y')+.1).alias('ye'),(pl.col('z')+.3).alias('ze')) # supplied illustrative endpoints
     candle=pl.DataFrame({'quarter':['Q1','Q2'],'open':[1.,2.],'close':[2.,1.5],'low':[.5,1.],'high':[2.5,3.]})
     examples={
-      'bars':vi.Bars(d,'x',['y','z'],title='Grouped supplied series'),
-      'lines':vi.Lines(d,'x','y',title='Supplied line'),
-      'areas':vi.Areas(d,'x','y',title='Supplied area'),
-      'points':vi.Points(d,'x','y',title='Supplied points'),
-      'distribution':vi.Distribution(d,'x','y',kind='density',title='Supplied density coordinates'),
-      'diagnostics':vi.Diagnostics(d,'x','y',title='Supplied residual coordinates'),
-      'forest':vi.Forest(i,'label','estimate','lo','hi',title='Supplied intervals'),
-      'boxes':vi.Boxes(i,'label','lo','q1','estimate','q3','hi',title='Supplied five-number summaries'),
-      'heatmap':vi.Heatmap(grid,'x','y','z',title='Supplied heat field'),
-      'candles':vi.Candles(candle,'quarter',title='Supplied OHLC'),
-      'pie':vi.Pie(i,'label','estimate',title='Supplied composition'),
-      'sankey':vi.Sankey(e,'source','target','weight',title='Supplied acyclic flows'),
-      'network':vi.Network(n,e,value='weight',title='Supplied weighted network'),
-      'transitions':vi.Transitions(n,e,value='weight',title='Supplied transitions'),
-      'scene':vi.Scene(n,e,title='Supplied process'),
-      'surface':vi.Surface3D(grid,'x','y','z',title='Supplied surface'),
-      'points3d':vi.Points3D(d,'x','y','z',title='Supplied 3D points'),
-      'path3d':vi.Path3D(d,'x','y','z',title='Supplied 3D path'),
-      'vectors3d':vi.Vectors3D(v,'x','y','z','xe','ye','ze',title='Supplied vector segments')}
+      'bars':vi.Bars(d,'x',['y','z'],TitleParams=vi.TitleParams(text='Grouped supplied series')),
+      'lines':vi.Lines(d,'x','y',TitleParams=vi.TitleParams(text='Supplied line')),
+      'areas':vi.Areas(d,'x','y',TitleParams=vi.TitleParams(text='Supplied area')),
+      'points':vi.Points(d,'x','y',TitleParams=vi.TitleParams(text='Supplied points')),
+      'distribution':vi.Distribution(d,'x','y',kind='density',TitleParams=vi.TitleParams(text='Supplied density coordinates')),
+      'diagnostics':vi.Diagnostics(d,'x','y',TitleParams=vi.TitleParams(text='Supplied residual coordinates')),
+      'forest':vi.Forest(i,'label','estimate','lo','hi',TitleParams=vi.TitleParams(text='Supplied intervals')),
+      'boxes':vi.Boxes(i,'label','lo','q1','estimate','q3','hi',TitleParams=vi.TitleParams(text='Supplied five-number summaries')),
+      'heatmap':vi.Heatmap(grid,'x','y','z',TitleParams=vi.TitleParams(text='Supplied heat field')),
+      'candles':vi.Candles(candle,'quarter',TitleParams=vi.TitleParams(text='Supplied OHLC')),
+      'pie':vi.Pie(i,'label','estimate',TitleParams=vi.TitleParams(text='Supplied composition')),
+      'sankey':vi.Sankey(e,'source','target','weight',TitleParams=vi.TitleParams(text='Supplied acyclic flows')),
+      'network':vi.Network(n,e,value='weight',TitleParams=vi.TitleParams(text='Supplied weighted network')),
+      'transitions':vi.Transitions(n,e,value='weight',TitleParams=vi.TitleParams(text='Supplied transitions')),
+      'scene':vi.Scene(n,e,TitleParams=vi.TitleParams(text='Supplied process')),
+      'surface':vi.Surface3D(grid,'x','y','z',TitleParams=vi.TitleParams(text='Supplied surface')),
+      'points3d':vi.Points3D(d,'x','y','z',TitleParams=vi.TitleParams(text='Supplied 3D points')),
+      'path3d':vi.Path3D(d,'x','y','z',TitleParams=vi.TitleParams(text='Supplied 3D path')),
+      'vectors3d':vi.Vectors3D(v,'x','y','z','xe','ye','ze',TitleParams=vi.TitleParams(text='Supplied vector segments'))}
     for name,c in examples.items():c.export(p/name)
     vi.Sections(examples['bars'],examples['forest'],titles=['Ordinary','Scientific']).export(p/'sections')
     return examples

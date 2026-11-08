@@ -21,7 +21,7 @@ plots <- list(
     y=c('alpha', 'beta', 'gamma'),
     height=460,
     theme='nocturne',
-    title='Supplied signals, missing gap intact'
+    TitleParams=TitleParams(text='Supplied signals, missing gap intact')
  ),
  line_reference=Lines(
     data=d,
@@ -35,7 +35,7 @@ plots <- list(
     )),
     height=460,
     theme='editorial',
-    title='A reference, not an estimated trend'
+    TitleParams=TitleParams(text='A reference, not an estimated trend')
  ),
  line_event=Lines(
     data=d,
@@ -43,7 +43,7 @@ plots <- list(
     y='alpha',
     height=460,
     theme='aurora',
-    title='Literal event on a supplied coordinate',
+    TitleParams=TitleParams(text='Literal event on a supplied coordinate'),
     native=list(series=list(list(markPoint=list(symbol='pin',symbolSize=45,label=list(formatter='A'),data=list(list(name='Illustrative event A',coord=list(d$step[[31]],d$alpha[[31]])))))))
  ),
  line_step=Lines(
@@ -52,7 +52,7 @@ plots <- list(
     y='state',
     height=460,
     theme='copper',
-    title='Declared discrete states',
+    TitleParams=TitleParams(text='Declared discrete states'),
     native=list(series=list(list(step='end')))
  ),
  line_navigation=Lines(
@@ -61,7 +61,7 @@ plots <- list(
     y='beta',
     height=460,
     theme='studio',
-    title='Explore supplied observations',
+    TitleParams=TitleParams(text='Explore supplied observations'),
     zoom=TRUE
  ),
  line_mixed=Lines(
@@ -77,7 +77,7 @@ plots <- list(
     height=460,
     theme='ink',
     zoom=FALSE,
-    title='Line and bars, one supplied table'
+    TitleParams=TitleParams(text='Line and bars, one supplied table')
  ),
  line_axes=vi_line(
     d,
@@ -94,11 +94,11 @@ plots <- list(
     data=band,
     x='step',
     y=c('lower_edge','band_width'),
-    stack='total',
+    SeriesParams=SeriesParams(stack='total'),
     show_symbol=FALSE,
     height=460,
     theme='aurora',
-    title='Supplied lower edge and supplied width',
+    TitleParams=TitleParams(text='Supplied lower edge and supplied width'),
     layers=list(vi_layer('estimate', type='line', name='Supplied estimate', line_width=2.5, color='#1D4E89')),
     native=list(
         series=list(
@@ -116,7 +116,7 @@ plots <- list(
     orientation='horizontal',
     height=460,
     theme='nocturne',
-    title='Caller-supplied order',
+    TitleParams=TitleParams(text='Caller-supplied order'),
     native=list(yAxis=list(inverse=TRUE))
  ),
  bar_grouped=Bars(
@@ -125,16 +125,16 @@ plots <- list(
     y=c('a','b'),
     height=460,
     theme='editorial',
-    title='Two supplied components'
+    TitleParams=TitleParams(text='Two supplied components')
  ),
  bar_stacked=Bars(
     data=b,
     x='category',
     y=c('a','b'),
-    stack='total',
+    SeriesParams=SeriesParams(stack='total'),
     height=460,
     theme='aurora',
-    title='Complete supplied components'
+    TitleParams=TitleParams(text='Complete supplied components')
  ),
  bar_diverging=Bars(
     data=b,
@@ -142,7 +142,7 @@ plots <- list(
     y='change',
     height=460,
     theme='copper',
-    title='Supplied signed values',
+    TitleParams=TitleParams(text='Supplied signed values'),
     native=list(series=list(list(markLine=list(silent=TRUE,symbol='none',data=list(list(yAxis=0,name='Zero'))))))
  ),
  bar_marker=Bars(
@@ -158,7 +158,7 @@ plots <- list(
     )),
     height=460,
     theme='studio',
-    title='Columns and supplied reference marks'
+    TitleParams=TitleParams(text='Columns and supplied reference marks')
  ),
  bar_progress=Bars(
     data=b,
@@ -169,7 +169,7 @@ plots <- list(
     x_max=100,
     height=460,
     theme='ink',
-    title='Supplied percentages, explicit domain',
+    TitleParams=TitleParams(text='Supplied percentages, explicit domain'),
     native=list(
         series=list(list(showBackground=TRUE, backgroundStyle=list(color='rgba(148,163,184,0.28)'), barWidth=14)),
         yAxis=list(inverse=TRUE)
@@ -179,11 +179,11 @@ plots <- list(
     data=falls,
     x='step',
     y=c('anchor','gain','drop','total'),
-    stack='total',
+    SeriesParams=SeriesParams(stack='total'),
     labels=FALSE,
     height=460,
     theme='editorial',
-    title='Supplied waterfall geometry',
+    TitleParams=TitleParams(text='Supplied waterfall geometry'),
     native=list(
         series=list(
             list(itemStyle=list(color='transparent'), emphasis=list(disabled=TRUE)),
@@ -202,7 +202,7 @@ plots <- list(
     labels=FALSE,
     height=460,
     theme='studio',
-    title='Supplied value, stem from the baseline',
+    TitleParams=TitleParams(text='Supplied value, stem from the baseline'),
     native=list(series=list(list(barWidth=4), list(symbolSize=14)), yAxis=list(inverse=TRUE)),
     layers=list(vi_layer('supplied_mark', type='scatter', name='Supplied value', symbol_size=14, color='#1D4E89'))
  ),
@@ -210,12 +210,12 @@ plots <- list(
     data=ranges,
     x='category',
     y=c('origin','reach'),
-    stack='total',
+    SeriesParams=SeriesParams(stack='total'),
     orientation='horizontal',
     labels=FALSE,
     height=460,
     theme='nocturne',
-    title='Supplied origin, reach, and end',
+    TitleParams=TitleParams(text='Supplied origin, reach, and end'),
     native=list(
         series=list(
             list(itemStyle=list(color='transparent'), emphasis=list(disabled=TRUE), barWidth=3),
@@ -230,12 +230,12 @@ plots <- list(
     )
  ))
 spark <- function(column, title) Areas(
- data=d, x='step', y=column, theme='nocturne', height=150, title=title,
+ data=d, x='step', y=column, theme='nocturne', height=150, TitleParams=TitleParams(text=title),
  show_symbol=FALSE, area_gradient=TRUE, zoom=FALSE,
  native=list(xAxis=list(show=FALSE), yAxis=list(show=FALSE), legend=list(show=FALSE), toolbox=list(show=FALSE), grid=list(top=36, right=12, bottom=12, left=12))
 )
 panel <- function(column) Lines(
- data=d, x='step', y=column, theme='editorial', y_min=0, y_max=90, height=280, title=column, show_symbol=FALSE,
+ data=d, x='step', y=column, theme='editorial', y_min=0, y_max=90, height=280, TitleParams=TitleParams(text=column), show_symbol=FALSE,
  zoom=FALSE, native=list(series=list(list(triggerLineEvent=TRUE)))
 )
 plots$line_sparks <- Display(spark('alpha','Alpha'), spark('beta','Beta'), spark('gamma','Gamma'), columns=3, height=150)
@@ -251,8 +251,8 @@ plots$line_scenarios <- Evolution(
  native=list(series=list(list(step='end')))
 )
 plots$bar_scenarios <- Display(
- vi_selection(Bars(data=steady, x='step', y='amount', theme='nocturne', title='Steady amounts', height=320), keys='step'),
- vi_selection(Bars(data=shift, x='step', y='amount', theme='nocturne', title='Shift amounts', height=320), keys='step'),
+ vi_selection(Bars(data=steady, x='step', y='amount', theme='nocturne', TitleParams=TitleParams(text='Steady amounts'), height=320), keys='step'),
+ vi_selection(Bars(data=shift, x='step', y='amount', theme='nocturne', TitleParams=TitleParams(text='Shift amounts'), height=320), keys='step'),
  columns=2, height=320, link='scenario-step', link_mode='selection'
 )
 for(name in names(plots)) {

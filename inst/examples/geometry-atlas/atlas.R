@@ -64,15 +64,15 @@ descending <- data.table::data.table(
 )
 
 charts <- list(
-  "vectors-sparse-studio" = Vectors(sparse, "x", "y", "xend", "yend", id = "name", title = "Supplied vectors", design = "studio", height = 720),
-  "vectors-dense-aurora" = Vectors(dense_vectors, "x", "y", "xend", "yend", id = "name", title = "Supplied dense vectors", design = "aurora", height = 560),
-  "vectors-wide-ink" = Vectors(wide, "x", "y", "xend", "yend", id = "name", title = "Supplied wide limits", design = "ink", height = 560, native = list(xAxis = list(min = -1, max = 8), yAxis = list(min = -1, max = 1))),
-  "forest-sparse-studio" = Forest(forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied intervals", x_label = "effect, supplied units", design = "studio", height = 520),
-  "forest-long-editorial" = Forest(long_forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied long labels", x_label = "effect, supplied units", design = "editorial", height = 520),
-  "forest-dense-nocturne" = Forest(many_forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied dense intervals", design = "nocturne", height = 560),
-  "ternary-studio" = Ternary(ternary, "a", "b", "c", id = "name", title = "Supplied compositions", design = "studio", height = 720),
-  "ternary-raw-copper" = Ternary(raw_parts, "a", "b", "c", id = "name", title = "Supplied coordinates, not rescaled", design = "copper", height = 720),
-  "ternary-dense-ink" = Ternary(dense_parts, "a", "b", "c", id = "name", title = "Supplied dense compositions", design = "ink", height = 560)
+  "vectors-sparse-studio" = Vectors(sparse, "x", "y", "xend", "yend", id = "name", TitleParams = TitleParams(text = "Supplied vectors"), design = "studio", height = 720),
+  "vectors-dense-aurora" = Vectors(dense_vectors, "x", "y", "xend", "yend", id = "name", TitleParams = TitleParams(text = "Supplied dense vectors"), design = "aurora", height = 560),
+  "vectors-wide-ink" = Vectors(wide, "x", "y", "xend", "yend", id = "name", TitleParams = TitleParams(text = "Supplied wide limits"), design = "ink", height = 560, native = list(xAxis = list(min = -1, max = 8), yAxis = list(min = -1, max = 1))),
+  "forest-sparse-studio" = Forest(forest, "label", "estimate", "lower", "upper", reference = 0, TitleParams = TitleParams(text = "Supplied intervals"), x_label = "effect, supplied units", design = "studio", height = 520),
+  "forest-long-editorial" = Forest(long_forest, "label", "estimate", "lower", "upper", reference = 0, TitleParams = TitleParams(text = "Supplied long labels"), x_label = "effect, supplied units", design = "editorial", height = 520),
+  "forest-dense-nocturne" = Forest(many_forest, "label", "estimate", "lower", "upper", reference = 0, TitleParams = TitleParams(text = "Supplied dense intervals"), design = "nocturne", height = 560),
+  "ternary-studio" = Ternary(ternary, "a", "b", "c", id = "name", TitleParams = TitleParams(text = "Supplied compositions"), design = "studio", height = 720),
+  "ternary-raw-copper" = Ternary(raw_parts, "a", "b", "c", id = "name", TitleParams = TitleParams(text = "Supplied coordinates, not rescaled"), design = "copper", height = 720),
+  "ternary-dense-ink" = Ternary(dense_parts, "a", "b", "c", id = "name", TitleParams = TitleParams(text = "Supplied dense compositions"), design = "ink", height = 560)
 )
 opened <- lapply(names(charts), function(name) save_open(charts[[name]], name))
 names(opened) <- names(charts)
@@ -217,7 +217,7 @@ for (theme in themes) {
   stopifnot(identical(tolower(opened$option$series[[1]]$data[[1]]$lineStyle$color), tolower(theme_color(theme))))
   stopifnot(identical(opened$option$title$text, "Supplied vectors"))
 }
-vector_custom <- save_open(Vectors(sparse, "x", "y", "xend", "yend", id = "name", title = "Named vectors", height = 560, native = list(
+vector_custom <- save_open(Vectors(sparse, "x", "y", "xend", "yend", id = "name", TitleParams = TitleParams(text = "Named vectors"), height = 560, native = list(
   xAxis = list(min = -1, max = 4), yAxis = list(min = -1, max = 2)
 )), "vectors-custom")
 stopifnot(identical(vector_custom$option$series[[1]]$data[[1]]$name, "east"))
@@ -243,7 +243,7 @@ for (theme in themes) {
   stopifnot(identical(opened$option$title$subtext, "supplied interval; level unspecified"))
   stopifnot(is.null(opened$option$series[[2]]$markLine))
 }
-forest_custom <- save_open(Forest(forest, "label", "estimate", "lower", "upper", reference = 0, title = "Supplied intervals", x_label = "effect, supplied units", color = "#7c3aed", point_size = 14, line_width = 5, height = 520), "forest-custom")
+forest_custom <- save_open(Forest(forest, "label", "estimate", "lower", "upper", reference = 0, TitleParams = TitleParams(text = "Supplied intervals"), x_label = "effect, supplied units", color = "#7c3aed", point_size = 14, line_width = 5, height = 520), "forest-custom")
 stopifnot(identical(forest_custom$option$title$subtext, "supplied interval; level unspecified · Reference 0"))
 stopifnot(identical(forest_custom$option$xAxis$name, "effect, supplied units"))
 stopifnot(identical(forest_custom$option$series[[2]]$markLine$data[[1]]$xAxis, 0))
@@ -267,7 +267,7 @@ for (theme in themes) {
   stopifnot(identical(opened$option$series[[4]]$data[[1]]$itemStyle$color, theme_color(theme)))
   stopifnot(identical(opened$option$series[[4]]$data[[4]]$name, "4"))
 }
-ternary_custom <- save_open(Ternary(ternary, "a", "b", "c", id = "name", title = "Named fractions", color = "#aa0000", point_size = 20, height = 560), "ternary-custom")
+ternary_custom <- save_open(Ternary(ternary, "a", "b", "c", id = "name", TitleParams = TitleParams(text = "Named fractions"), color = "#aa0000", point_size = 20, height = 560), "ternary-custom")
 stopifnot(identical(ternary_custom$option$series[[4]]$data[[4]]$name, "interior"))
 stopifnot(same_number(ternary_custom$option$series[[4]]$data[[4]]$value[[1]], 0.3 + 0.05))
 stopifnot(identical(ternary_custom$option$series[[4]]$itemStyle$color, "#aa0000"))

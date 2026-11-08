@@ -16,7 +16,7 @@ for (name in names(vi_design_inspect(registry))) {
     dt=sales,
     XVar="month",
     YVar=c("revenue", "plan"),
-    title="A clearer view of performance",
+    TitleParams=TitleParams(text="A clearer view of performance"),
     y_label="Revenue",
     design=name,
     height=480
@@ -34,7 +34,7 @@ chart <- Bars(
   dt=sales,
   XVar="month",
   YVar="revenue",
-  title="Research, your way",
+  TitleParams=TitleParams(text="Research, your way"),
   design="research",
   registry=registry,
   native=vi_options(`series[0].itemStyle.borderRadius`=8)

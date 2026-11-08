@@ -19,13 +19,13 @@ chart <- Display(
       data = sales,
       x = "month",
       y = "amount",
-      title = "Takings"
+      TitleParams = TitleParams(text = "Takings")
     ),
     Bars(
       data = sales,
       x = "month",
       y = "plan",
-      title = "Plan"
+      TitleParams = TitleParams(text = "Plan")
     )
   ),
   columns = 2,

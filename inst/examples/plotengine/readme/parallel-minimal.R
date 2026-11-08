@@ -16,5 +16,5 @@ chart <- Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = "Service measures"
+  TitleParams = TitleParams(text = "Service measures")
 )

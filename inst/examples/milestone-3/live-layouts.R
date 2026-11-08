@@ -2,14 +2,14 @@ args<-commandArgs(TRUE);e<-args[1];dir.create(e,recursive=TRUE,showWarnings=FALS
 library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(id=paste0("u",0:3),x=c(-0,1+2^-52,2,3),y=c(2,3,4,5),other=c(3,4,3,2),cohort=c("A","A","B","B"))
-a<-vi_selection(Lines(data=d,x="x",y=c("y","other"),theme="nocturne",title="Supplied grouped signal",height=320),keys="id",mode="multiple")
-b<-vi_selection(Points(data=d,x="x",y="y",theme="nocturne",title="Supplied relationship",height=320),keys="id",mode="multiple")
+a<-vi_selection(Lines(data=d,x="x",y=c("y","other"),theme="nocturne",TitleParams=TitleParams(text="Supplied grouped signal"),height=320),keys="id",mode="multiple")
+b<-vi_selection(Points(data=d,x="x",y="y",theme="nocturne",TitleParams=TitleParams(text="Supplied relationship"),height=320),keys="id",mode="multiple")
 bars<-Bars(data=d,x="id",y="y",design="nocturne",height=320)
 flow<-Funnel(data=data.table::data.table(stage=c("Input","Retained"),n=c(8,3)),label="stage",value="n",design="nocturne",height=320)
 support<-Display(points=b,bars=bars,columns=2,link="m3-integrated")
 w<-Display(main=a,support=support,flow=flow,layout=c("main main support","flow flow support"),row_height=180,link="m3-integrated")
 vi_export(Display(a,b,bars,flow,columns=2),file.path(e,"r-auto"))
-vi_export(Lines(data=d,x="x",y=c("y","other"),group="cohort",theme="nocturne",title="Supplied grouped signal",height=320,display=list(type="grid",columns=2)),file.path(e,"r-facet"))
+vi_export(Lines(data=d,x="x",y=c("y","other"),group="cohort",theme="nocturne",TitleParams=TitleParams(text="Supplied grouped signal"),height=320,display=list(type="grid",columns=2)),file.path(e,"r-facet"))
 ui<-fluidPage(actionButton("wide","Bento"),actionButton("nested","Nested"),actionButton("reverse","Reverse"),actionButton("edit","Edit panel"),actionButton("save","Save"),vi_board_html(w))
 server<-function(input,output,session){
  retained<-w

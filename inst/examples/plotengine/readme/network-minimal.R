@@ -22,5 +22,5 @@ print(links)
 chart <- Network(
   nodes,
   links,
-  title = "Cafe routes"
+  TitleParams = TitleParams(text = "Cafe routes")
 )

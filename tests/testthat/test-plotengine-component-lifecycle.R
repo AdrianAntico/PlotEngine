@@ -19,9 +19,9 @@ test_that("clear replace and reintroduce native components preserve scientific t
         expect_equal(PlotOption(Open(f)), PlotOption(chart))
     }
     expect_error(Update(c, replaceMerge = "notAComponent"), "canonical native")
-    expect_length(PlotOption(Update(c, title = NULL))$title, 0L)
+    expect_length(PlotOption(Update(c, TitleParams = TitleParams(text = NULL)))$title, 0L)
     protected <- Lines(vi_prepare_data(d, list(source = list(id = "supplied-owner"))), x = "x", y = "a")
-    expect_error(Update(protected, title = NULL), "source context")
+    expect_error(Update(protected, TitleParams = TitleParams(text = NULL)), "source context")
 })
 
 test_that("plain World component updates keep retained and widget references current", {

@@ -14,11 +14,11 @@ def build(source):
      pl.when(pl.col('shift')==8).then(None).otherwise(pl.col('note')).alias('note'))
  native=dict(animation=True,animationDurationUpdate=400,grid=dict(left=65,top=140,width=260,height=260,containLabel=False,outerBoundsMode='none'),
      media=[dict(query=dict(maxWidth=440),option=dict(grid=dict(width=210,height=210,containLabel=False,outerBoundsMode='none')))])
- phase=vi.World(d,vi.Points(d.head(3),'real','imag',group='frequency',title='An exact supplied coefficient',legend='bottom',
+ phase=vi.World(d,vi.Points(d.head(3),'real','imag',group='frequency',TitleParams=vi.TitleParams(text='An exact supplied coefficient'),legend='bottom',
      xlim=[-1.2,1.2],ylim=[-1.2,1.2],native=native),time='shift',scenario='direction',keys='frequency',columns=1,
      playback_group='supplied-fft-callout',selection_group='supplied-frequency',height=700,interval=850,
      guide={'heading':'chapter','point':['note_x','note_y','note']},caption='MathI FFT. Shift is NOT time; confidence not established.')
- components=vi.World(d,vi.Bars(d.head(3),'frequency',['real','imag'],title='The same supplied components',legend='bottom'),
+ components=vi.World(d,vi.Bars(d.head(3),'frequency',['real','imag'],TitleParams=vi.TitleParams(text='The same supplied components'),legend='bottom'),
      time='shift',scenario='direction',keys='frequency',columns=1,playback_group='supplied-fft-callout',selection_group='supplied-frequency',
      height=700,interval=850,guide={'heading':'chapter'},caption='Exact same supplied coefficients; no reconstruction or estimation.')
  return vi.Display(phase,components,columns=2,titles=['Complex plane','Components'],height=700)

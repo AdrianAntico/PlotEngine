@@ -34,5 +34,5 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )

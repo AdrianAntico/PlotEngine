@@ -19,6 +19,5 @@ customized <- Update(
   chart,
   TitleParams = TitleParams(text = "Visits to commits", TextStyleParams = TextStyleParams(fontSize = 24)),
   TooltipParams = TooltipParams(confine = TRUE),
-  top = 118,
-  bottom = 28
+  SeriesParams = SeriesParams(top = 118, bottom = 28)
 )

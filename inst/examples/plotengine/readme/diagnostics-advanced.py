@@ -24,5 +24,5 @@ chart = pe.Diagnostics(
     TitleParams=pe.TitleParams(
         text='Residuals',
     ),
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
 )

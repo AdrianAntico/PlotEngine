@@ -25,7 +25,7 @@ performance <- function(design) {
     YVar="revenue",
     layers=list(vi_series(y="plan", name="Plan")),
     design=design,
-    title="Performance, in perspective",
+    TitleParams=TitleParams(text="Performance, in perspective"),
     y_label="Revenue",
     width=940,
     height=480
@@ -64,7 +64,7 @@ charts$inherited <- Bars(
   XVar="month",
   YVar="revenue",
   layers=list(vi_series(y="plan", name="Plan")),
-  title="Performance, in perspective",
+  TitleParams=TitleParams(text="Performance, in perspective"),
   y_label="Revenue",
   design="research",
   registry=registry,
@@ -94,7 +94,7 @@ charts[["default-bars"]] <- Bars(
   dt=sales,
   XVar="month",
   YVar="revenue",
-  title="Six values. Read them directly.",
+  TitleParams=TitleParams(text="Six values. Read them directly."),
   width=940,
   height=480
 )
@@ -102,7 +102,7 @@ charts[["default-lines"]] <- Lines(
   dt=observations,
   XVar="observation",
   YVar="load",
-  title="360 observations. Explore the detail.",
+  TitleParams=TitleParams(text="360 observations. Explore the detail."),
   width=940,
   height=480
 )
@@ -110,7 +110,7 @@ charts[["default-areas"]] <- Areas(
   dt=observations,
   XVar="observation",
   YVar="load",
-  title="A supplied profile, with breathing room.",
+  TitleParams=TitleParams(text="A supplied profile, with breathing room."),
   width=940,
   height=480
 )
@@ -118,7 +118,7 @@ charts[["default-scatter"]] <- Points(
   dt=points,
   XVar="input",
   YVar="response",
-  title="Every point remains a supplied observation.",
+  TitleParams=TitleParams(text="Every point remains a supplied observation."),
   width=940,
   height=480
 )
@@ -127,7 +127,7 @@ charts[["default-mixed"]] <- Bars(
   XVar="month",
   YVar="revenue",
   layers=list(vi_series(y="plan", name="Plan")),
-  title="Bars and a line, one shared scale.",
+  TitleParams=TitleParams(text="Bars and a line, one shared scale."),
   width=940,
   height=480
 )

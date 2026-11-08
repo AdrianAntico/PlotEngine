@@ -16,5 +16,5 @@ chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = "January"
+  TitleParams = TitleParams(text = "January")
 )

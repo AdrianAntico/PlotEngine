@@ -15,5 +15,5 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title='Visits to commits',
+    TitleParams=pe.TitleParams(text='Visits to commits'),
 )

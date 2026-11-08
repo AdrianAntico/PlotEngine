@@ -270,7 +270,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 
 ## Ordinary versus typed versus JavaScript
 
-`Lines(data=DT, x="Month", y="Revenue", title="Revenue", TitleParams=TitleParams(subtext="Monthly", TextStyleParams=TextStyleParams(fontSize=24)))` keeps routine calls concise. A different TitleParams.text refuses instead of silently choosing a winner.
+`Lines(data=DT, x="Month", y="Revenue", TitleParams=TitleParams(text="Revenue", subtext="Monthly", TextStyleParams=TextStyleParams(fontSize=24)))` keeps the chart construction at the top level and the heading in `TitleParams`. Visibility and text come first inside that helper.
 
 `TooltipParams(formatter="{b}: {c}")` is an ordinary native template. `TooltipParams(formatterJS=JS(...))` is an executable callback and still requires Trust. The two alternatives are mutually exclusive.
 

@@ -27,7 +27,7 @@ maturity_names <- vi_design_apply(
 maturity_horizontal <- vi_design_apply(
   Bars(
     maturity_stages, "stage", "value",
-    title = "Supplied stage totals, names on the left",
+    TitleParams = TitleParams(text = "Supplied stage totals, names on the left"),
     legend = "none",
     orientation = "horizontal"
   ),

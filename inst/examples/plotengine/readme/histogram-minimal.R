@@ -15,5 +15,5 @@ chart <- Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = "Counts"
+  TitleParams = TitleParams(text = "Counts")
 )

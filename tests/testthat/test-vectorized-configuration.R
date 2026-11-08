@@ -99,7 +99,7 @@ test_that("named styles follow supplied groups across changed order and archives
 test_that("construction mixed layers stacking and 3D share exact target rules", {
     d <- data.table::data.table(x = c(1, 2), Revenue = c(-0, 1), Costs = c(3, 4), Profit = c(5, 6))
     targets <- c("Revenue", "Costs", "Profit")
-    stacked <- Bars(d, x = "x", y = targets, stack = "supplied", SeriesParams = SeriesParams(target = targets,
+    stacked <- Bars(d, x = "x", y = targets, SeriesParams = SeriesParams(stack = "supplied", target = targets,
         ItemStyleParams = ItemStyleParams(opacity = c(0.3, 0.5, 0.8))))
     expect_equal(vapply(PlotOption(stacked)$series, function(s) s$stack, ""), rep("supplied", 3))
     expect_equal(vapply(PlotOption(stacked)$series, function(s) s$itemStyle$opacity, 0), c(0.3, 0.5,

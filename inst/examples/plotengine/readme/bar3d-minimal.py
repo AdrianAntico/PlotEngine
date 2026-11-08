@@ -18,5 +18,5 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title='Heights',
+    TitleParams=pe.TitleParams(text='Heights'),
 )

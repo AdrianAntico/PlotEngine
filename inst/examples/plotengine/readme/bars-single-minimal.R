@@ -17,5 +17,5 @@ chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )

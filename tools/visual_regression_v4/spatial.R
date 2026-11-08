@@ -22,7 +22,7 @@ for(family in names(cases))for(theme in c('nocturne','studio','editorial')) {
 }
 dates<-data.table(date=as.Date('2026-01-01')+0:7,value=c(2,4,3,7,5,6,4,8))
 for(theme in c('nocturne','studio','editorial')) {
- chart<-Lines(dates,'date','value',theme=theme,title='Supplied daily observations',height=600)
+ chart<-Lines(dates,'date','value',theme=theme,TitleParams=TitleParams(text='Supplied daily observations'),height=600)
  vi_export(chart,file.path(root,paste0('dates-',theme)))
  rows[[paste0('dates-',theme)]]<-list(gap=vi_plot_option(chart)$xAxis$nameGap)
 }

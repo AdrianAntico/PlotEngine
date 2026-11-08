@@ -11,7 +11,7 @@ line <- vi_selection(
         x='step',
         y='alpha',
         theme='nocturne',
-        title='Select a supplied observation'
+        TitleParams=TitleParams(text='Select a supplied observation')
     ),
     keys='step'
 )
@@ -21,7 +21,7 @@ relationship <- vi_selection(
         x='beta',
         y='alpha',
         theme='nocturne',
-        title='Same identity, another supplied view'
+        TitleParams=TitleParams(text='Same identity, another supplied view')
     ),
     keys='step'
 )

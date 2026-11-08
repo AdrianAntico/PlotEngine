@@ -16,5 +16,5 @@ chart <- Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Heights"
+  TitleParams = TitleParams(text = "Heights")
 )

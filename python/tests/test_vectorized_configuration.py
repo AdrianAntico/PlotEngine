@@ -105,7 +105,7 @@ def test_explicit_discoverable_signatures_and_array_refusals():
 
 def test_constructor_stack_mixed_layers_and_native_3d(tmp_path):
     d = pl.DataFrame({'x': [1.0, 2.0], 'Revenue': [-0.0, 1.0000000000000002], 'Costs': [3.0, 4.0], 'Profit': [5.0, 6.0]})
-    stacked = pe.Bars(d, x='x', y=TARGETS, stack='supplied', SeriesParams=pe.SeriesParams(target=TARGETS, ItemStyleParams=pe.ItemStyleParams(opacity=[0.3, 0.5, 0.8])))
+    stacked = pe.Bars(d, x='x', y=TARGETS, SeriesParams=pe.SeriesParams(stack='supplied', target=TARGETS, ItemStyleParams=pe.ItemStyleParams(opacity=[0.3, 0.5, 0.8])))
     assert [s['stack'] for s in options(stacked)] == ['supplied'] * 3
     assert [s['itemStyle']['opacity'] for s in options(stacked)] == [0.3, 0.5, 0.8]
     mixed = pe.Lines(d, x='x', y='Revenue', layers=[pe.BarLayer(y='Costs'), pe.AreaLayer(y='Profit')], SeriesParams=pe.SeriesParams(target=TARGETS, ItemStyleParams=pe.ItemStyleParams(opacity=[0.3, 0.5, 0.8])))

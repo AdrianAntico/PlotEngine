@@ -15,5 +15,5 @@ chart <- Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Brew temperature"
+  TitleParams = TitleParams(text = "Brew temperature")
 )

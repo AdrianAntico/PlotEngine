@@ -16,7 +16,7 @@ pe.Update(chart, Grid3DParams=pe.Grid3DParams(
 
 A shared constructor exposes applicable native fields. Its enclosing native component or series validates the authored fields and values. Incompatible use refuses before admission. `SeriesParams(type="line", ...)` validates its native family; `SeriesParams(target=...)` addresses exact stable identities.
 
-Omission inherits; `NULL`/`None` clears where the scientific contract permits. Native arrays retain order. The Python reserved-keyword rule is deterministic: `global_` maps to R/native `global`; other ordinary names are unchanged. Title strings stay simple, while TitleParams adds typography and local explanation.
+Omission inherits; `NULL`/`None` clears where the scientific contract permits. Native arrays retain order. The Python reserved-keyword rule is deterministic: `global_` maps to R/native `global`; other ordinary names are unchanged. Titles are authored with `TitleParams(text=...)`, which also carries typography and local explanation.
 
 [Full Params help and public vocabulary](PARAMS-REFERENCE.md) / [Machine-readable native applicability audit](../inst/config/public-configuration-audit.json) / [AutoPlots capability dispositions](AUTOPLOTS-CAPABILITY-COVERAGE.md). These structural audits do not imply exhaustive native-runtime qualification.
 

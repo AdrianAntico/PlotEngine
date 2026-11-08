@@ -24,7 +24,7 @@ chart <- World(
       data = evo,
       x = "x",
       y = "y",
-      title = "Counter positions"
+      TitleParams = TitleParams(text = "Counter positions")
     )
   ),
   columns = 1

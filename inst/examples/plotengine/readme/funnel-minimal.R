@@ -13,5 +13,5 @@ chart <- Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  title = "Visits to commits"
+  TitleParams = TitleParams(text = "Visits to commits")
 )

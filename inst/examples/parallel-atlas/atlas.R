@@ -26,12 +26,12 @@ long <- read_table("long.csv", "id", c("pressure", "notes", "desk"))
 many <- read_table("many.csv", "id", c("a", "b", "c", "d", "e"))
 
 charts <- list(
-  "small-studio" = Parallel(small, c("alpha", "beta", "gamma"), id = "id", title = "Supplied coordinates", design = "studio", height = 560),
-  "cohorts-copper" = Parallel(cohorts, c("mass", "speed", "cost"), id = "id", group = "cohort", title = "Supplied cohorts", design = "copper", height = 560),
-  "long-editorial" = Parallel(long, c("pressure", "notes", "desk"), id = "id", title = "Supplied long axis names", labels = c("North Atlantic winter station", "Coastal archive notebook", "Quarterly holding desk"), design = "editorial", height = 560),
-  "ranges-aurora" = Parallel(ranges, c("share", "count", "delta"), id = "id", title = "Supplied independent ranges", design = "aurora", height = 560),
-  "many-ink" = Parallel(many, c("a", "b", "c", "d", "e"), id = "id", title = "Supplied dense coordinates", design = "ink", height = 560),
-  "flat-nocturne" = Parallel(flat, c("level", "score"), id = "id", title = "Supplied repeated coordinate", design = "nocturne", height = 560)
+  "small-studio" = Parallel(small, c("alpha", "beta", "gamma"), id = "id", TitleParams = TitleParams(text = "Supplied coordinates"), design = "studio", height = 560),
+  "cohorts-copper" = Parallel(cohorts, c("mass", "speed", "cost"), id = "id", group = "cohort", TitleParams = TitleParams(text = "Supplied cohorts"), design = "copper", height = 560),
+  "long-editorial" = Parallel(long, c("pressure", "notes", "desk"), id = "id", TitleParams = TitleParams(text = "Supplied long axis names"), labels = c("North Atlantic winter station", "Coastal archive notebook", "Quarterly holding desk"), design = "editorial", height = 560),
+  "ranges-aurora" = Parallel(ranges, c("share", "count", "delta"), id = "id", TitleParams = TitleParams(text = "Supplied independent ranges"), design = "aurora", height = 560),
+  "many-ink" = Parallel(many, c("a", "b", "c", "d", "e"), id = "id", TitleParams = TitleParams(text = "Supplied dense coordinates"), design = "ink", height = 560),
+  "flat-nocturne" = Parallel(flat, c("level", "score"), id = "id", TitleParams = TitleParams(text = "Supplied repeated coordinate"), design = "nocturne", height = 560)
 )
 opened <- lapply(names(charts), function(name) save_open(charts[[name]], name))
 names(opened) <- names(charts)

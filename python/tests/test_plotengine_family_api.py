@@ -75,7 +75,7 @@ def test_surface_views_exposes_existing_supplied_registry_and_domain(tmp_path):
 def test_scene_explicit_native_graph_layout():
     nodes=pl.DataFrame({'id':['A','B'],'label':['Alpha','Beta']})
     edges=pl.DataFrame({'source':['A'],'target':['B']})
-    c=pe.Scene(nodes,relationships=edges,layout='force',roam=True)
+    c=pe.Scene(nodes,relationships=edges,layout='force',SeriesParams=pe.SeriesParams(roam=True))
     assert c._option['series'][0]['type']=='graph'
     assert c._option['series'][0]['layout']=='force' and c._option['series'][0]['roam'] is True
 
@@ -83,12 +83,12 @@ def test_scene_explicit_native_graph_layout():
 def test_inapplicable_common_configuration_refuses_but_mixed_shared_style_works():
     d=pl.DataFrame({'x':[1.,2.],'y':[2.,3.]})
     line=pe.Lines(d,x='x',y='y');points=pe.Points(d,x='x',y='y')
-    with pytest.raises(ValueError,match='not applicable'):pe.Update(line,roam=True)
+    with pytest.raises(ValueError,match='not applicable'):pe.Update(line,SeriesParams=pe.SeriesParams(roam=True))
     board=pe.Display([line,points])
     edited=pe.Update(board,LineStyleParams=pe.LineStyleParams(width=8))
     assert edited.charts[0]._option['series'][0]['lineStyle']['width']==8
     assert edited.charts[1]._option['series']==points._option['series']
-    with pytest.raises(ValueError,match='not applicable'):pe.Update(board,roam=True)
+    with pytest.raises(ValueError,match='not applicable'):pe.Update(board,SeriesParams=pe.SeriesParams(roam=True))
 
 
 def test_network_default_relationships_mean_no_invented_edges(tmp_path):

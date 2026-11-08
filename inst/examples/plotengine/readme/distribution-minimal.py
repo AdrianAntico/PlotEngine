@@ -22,5 +22,5 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title='Curve',
+    TitleParams=pe.TitleParams(text='Curve'),
 )

@@ -33,5 +33,5 @@ chart <- Diagnostics(
   TitleParams = TitleParams(
     text = "Residuals"
   ),
-  symbolSize = 16
+  SeriesParams = SeriesParams(symbolSize = 16)
 )

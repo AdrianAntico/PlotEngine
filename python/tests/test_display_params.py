@@ -37,7 +37,7 @@ def test_layout_breakpoints_aspects_and_isolation():
     assert c._placement_args['layout']==['a a','b b'] or tuple(c._placement_args['layout'])==('a a','b b')
     assert c._placement_args['breakpoints']=={'700':['a','b']}
     assert c._placement_args['aspects']=={'a':1.5}
-    changed=pe.Update(c,view=0,title='Targeted');assert changed.charts[1] is c.charts[1]
+    changed=pe.Update(c,view=0,TitleParams=pe.TitleParams(text='Targeted'));assert changed.charts[1] is c.charts[1]
     assert changed.charts[0].data().equals(c.charts[0].data())
     standalone=pe.Display([c.charts[0],c.charts[1]],columns=2,gap=20);assert standalone.columns==2
 

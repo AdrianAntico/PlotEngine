@@ -22,5 +22,5 @@ print(links)
 chart <- Chord(
   nodes,
   links,
-  title = "Route mass"
+  TitleParams = TitleParams(text = "Route mass")
 )

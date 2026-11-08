@@ -31,18 +31,18 @@ many_edges = read_edges("many-transitions.csv")
 charts = {
     "states-circular": vi.Transitions(
         states, edges, label="label", value="value", layout="circular", theme="studio", height=560,
-        title="Supplied state changes",
+        TitleParams=vi.TitleParams(text="Supplied state changes"),
     ),
     "states-long": vi.Transitions(
         long_states, long_edges, label="label", x="x", y="y", value="value", theme="copper", height=560,
-        title="Supplied placed states",
+        TitleParams=vi.TitleParams(text="Supplied placed states"),
     ),
     "states-many": vi.Transitions(
         many_states, many_edges, label="label", value="value", layout="circular", theme="ink", height=560,
-        title="Supplied state changes",
+        TitleParams=vi.TitleParams(text="Supplied state changes"),
     ),
     "states-native": vi.Transitions(
-        states, edges, label="label", value="value", theme="editorial", height=560, title="Native state symbol",
+        states, edges, label="label", value="value", theme="editorial", height=560, TitleParams=vi.TitleParams(text="Native state symbol"),
         native={"series": [{"symbol": "circle", "selectedMode": "multiple"}]},
     ),
 }

@@ -11,9 +11,9 @@ supplied=pl.DataFrame({'label':['A','B','C','D','E','F','G','H','I','J','K','L']
  'estimate':[-.5,.1,.4,-.2,.3,.5,.0,-.4,.2,.6,-.1,.4],
  'lo':[-.8,-.1,.2,-.5,.1,.2,-.2,-.7,.0,.4,-.4,.2],
  'hi':[-.2,.3,.6,.1,.5,.8,.2,-.1,.4,.8,.2,.6]})
-surface=vi.Surface3D(mesh,'x','y','z',title='Supplied nine-cell surface',design='nocturne')
-intervals=vi.Forest(supplied,'label','estimate','lo','hi',title='Supplied interval endpoints — fixture',design='nocturne')
-context=vi.Points(mesh,'x','z',title='Supplied surface coordinates',theme='nocturne')
+surface=vi.Surface3D(mesh,'x','y','z',TitleParams=vi.TitleParams(text='Supplied nine-cell surface'),design='nocturne')
+intervals=vi.Forest(supplied,'label','estimate','lo','hi',TitleParams=vi.TitleParams(text='Supplied interval endpoints — fixture'),design='nocturne')
+context=vi.Points(mesh,'x','z',TitleParams=vi.TitleParams(text='Supplied surface coordinates'),theme='nocturne')
 board=vi.Display(surface=surface,intervals=intervals,context=context,
  layout=['surface surface intervals','context context intervals'],
  breakpoints={1000:['surface surface','context intervals']})

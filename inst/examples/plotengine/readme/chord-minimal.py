@@ -36,5 +36,5 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title='Route mass',
+    TitleParams=pe.TitleParams(text='Route mass'),
 )

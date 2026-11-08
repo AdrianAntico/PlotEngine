@@ -18,5 +18,5 @@ chart = pe.Funnel(
     TitleParams=pe.TitleParams(
         text='Visits to commits',
     ),
-    sort='descending',
+    SeriesParams=pe.SeriesParams(sort='descending'),
 )

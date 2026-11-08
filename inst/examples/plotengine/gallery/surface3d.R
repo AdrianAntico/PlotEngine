@@ -13,7 +13,7 @@ chart <- Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  shading = "realistic",
+  SeriesParams = SeriesParams(shading = "realistic"),
   theme = "nocturne",
   TitleParams = TitleParams(
     text = "Explore a supplied surface"

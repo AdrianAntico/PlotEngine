@@ -13,5 +13,5 @@ chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = "Counter mix"
+  TitleParams = TitleParams(text = "Counter mix")
 )

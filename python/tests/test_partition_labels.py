@@ -17,7 +17,7 @@ def test_external_headers_preserve_native_title_subtitle_and_values(family,tmp_p
         assert ch.data().equals(d.filter(pl.col('lab')==c.titles[i]))
     h=html_document(c);assert h.count('class="vi-partition-header"')==2 and 'aria-labelledby="vi-panel-0-0-group"' in h
     pe.Save(c,tmp_path/(family+'.pe'));o=pe.Open(tmp_path/(family+'.pe'));assert o.partitioned and o.titles==c.titles
-    changed=pe.Update(o,view=0,title='Revised');assert changed.partitioned and changed.titles==c.titles
+    changed=pe.Update(o,view=0,TitleParams=pe.TitleParams(text='Revised'));assert changed.partitioned and changed.titles==c.titles
     assert changed.charts[1] is o.charts[1] and pe.PlotOption(changed.charts[0])['title']['subtext']=='Quarterly distribution'
     assert pe.Update(changed,columns=1).partitioned
     assert pe.Update(changed,theme='editorial').partitioned

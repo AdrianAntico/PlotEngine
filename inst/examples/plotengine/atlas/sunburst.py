@@ -22,6 +22,5 @@ customized = pe.Update(
     chart,
     TitleParams=pe.TitleParams(text='Rings', TextStyleParams=pe.TextStyleParams(fontSize=24)),
     TooltipParams=pe.TooltipParams(confine=True),
-    center=['50%', '60%'],
-    radius=['12%', '64%'],
+    SeriesParams=pe.SeriesParams(center=['50%', '60%'], radius=['12%', '64%']),
 )

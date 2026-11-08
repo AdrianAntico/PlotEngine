@@ -34,5 +34,5 @@ chart = pe.Points(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Tickets and plan',
+    TitleParams=pe.TitleParams(text='Tickets and plan'),
 )

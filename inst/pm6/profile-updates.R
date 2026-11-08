@@ -4,7 +4,7 @@ library(PlotEngine)
 
 e<-"C:/Users/Bizon/Documents/AnalyticsWorkstation-evidence/VI-product-maturity-6.0"
 
-mk<-function(n)Bars(data.frame(x=1:3,y=n+0:2),"x","y",title=paste("Supplied",n),on_click=htmlwidgets::JS("function(){window.viCallbacks=(window.viCallbacks||0)+1;}"))
+mk<-function(n)Bars(data.frame(x=1:3,y=n+0:2),"x","y",TitleParams=TitleParams(text=paste("Supplied",n)),on_click=htmlwidgets::JS("function(){window.viCallbacks=(window.viCallbacks||0)+1;}"))
 
 s<-new.env();s$input<-list();s$ns<-identity;s$sendCustomMessage<-function(type,message)NULL
 

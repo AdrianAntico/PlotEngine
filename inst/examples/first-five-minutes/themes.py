@@ -18,7 +18,7 @@ for name in vi.designs().inspect():
         XVar="month",
         YVar="revenue",
         layers=[vi.layer(y="plan", name="Plan")],
-        title="A clearer view of performance",
+        TitleParams=vi.TitleParams(text="A clearer view of performance"),
         y_label="Revenue",
         design=name,
         height=480,
@@ -37,7 +37,7 @@ chart = vi.Bars(
     XVar="month",
     YVar="revenue",
     layers=[vi.layer(y="plan", axis=1)],
-    title="Research, your way",
+    TitleParams=vi.TitleParams(text="Research, your way"),
     design="research",
     registry=registry,
     native=vi.options(**{

@@ -35,7 +35,7 @@ test_that("responsive typed records and targets use existing layouts", {
         layout = c("a", "b"))), aspects = DisplayAspectParams(id = "a", ratio = 1.5)))
     expect_identical(c$layout_options$breakpoints[["700"]], c("a", "b"))
     expect_equal(c$layout_options$aspects$a, 1.5)
-    updated <- Update(c, view = 1, title = "Targeted")
+    updated <- Update(c, view = 1, TitleParams = TitleParams(text = "Targeted"))
     expect_identical(updated$panels[[2]]$widget$elementId, c$panels[[2]]$widget$elementId)
     tabs <- Areas(display_data(), "x", "y", group = "g", DisplayParams = DisplayParams(type = "tabs",
         label = "Regions"))

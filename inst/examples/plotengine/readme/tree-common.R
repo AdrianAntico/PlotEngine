@@ -23,5 +23,5 @@ chart <- Tree(
   TitleParams = TitleParams(
     text = "Cafe roles"
   ),
-  orient = "TB"
+  SeriesParams = SeriesParams(orient = "TB")
 )

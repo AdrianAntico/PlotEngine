@@ -37,7 +37,7 @@ test_that('supplied SurfaceViews registries and native Scene graph layouts are p
  f<-tempfile(fileext='.rds');Save(c,f);expect_equal(PlotOption(Open(f)),PlotOption(c))
  nodes<-data.table::data.table(id=c('A','B'),label=c('Alpha','Beta'))
  edges<-data.table::data.table(source='A',target='B')
- scene<-Scene(nodes,relationships=edges,layout='force',roam=TRUE)
+ scene<-Scene(nodes,relationships=edges,layout='force',SeriesParams=SeriesParams(roam=TRUE))
  expect_equal(PlotOption(scene)$series[[1]]$type,'graph');expect_equal(PlotOption(scene)$series[[1]]$layout,'force')
  expect_true(PlotOption(scene)$series[[1]]$roam)
 })
@@ -46,12 +46,12 @@ test_that('supplied SurfaceViews registries and native Scene graph layouts are p
 test_that('inapplicable common configuration refuses while mixed shared styles work', {
  d<-data.table::data.table(x=c(1,2),y=c(2,3))
  line<-Lines(d,x='x',y='y');points<-Points(d,x='x',y='y')
- expect_error(Update(line,roam=TRUE),'not applicable')
+ expect_error(Update(line,SeriesParams=SeriesParams(roam=TRUE)),'not applicable')
  board<-Display(list(line,points));edited<-Update(board,LineStyleParams=LineStyleParams(width=8))
  opts<-PlotOption(edited)
  expect_equal(opts[[1]]$series[[1]]$lineStyle$width,8)
  expect_equal(opts[[2]]$series,PlotOption(points)$series)
- expect_error(Update(board,roam=TRUE),'not applicable')
+ expect_error(Update(board,SeriesParams=SeriesParams(roam=TRUE)),'not applicable')
 })
 
 

@@ -13,7 +13,7 @@ records=[];charts=[]
 for group in data.partition_by('scenario',maintain_order=True):
  name=group['scenario'][0];row=group.row(0,named=True)
  record=evidence('initial-'+name,'Supplied first-state outcome: '+name,row['outcome'],'fixture outcome',None,'positive',qualification,source);records.append(record)
- chart=vi.Lines(group,'resource','outcome',title='Supplied frontier: '+name,x_label='Resource',y_label='Outcome',native={'animation':False})
+ chart=vi.Lines(group,'resource','outcome',TitleParams=vi.TitleParams(text='Supplied frontier: '+name),x_label='Resource',y_label='Outcome',native={'animation':False})
  charts.append(chart_from_visualization('frontier-'+name,'Supplied frontier: '+name,chart,[record['evidence_id']],unit='fixture outcome'))
 ids=[x['evidence_id'] for x in records]
 # The owner table contract rejects null/boolean cells. Display explicit text

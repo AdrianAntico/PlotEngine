@@ -21,6 +21,5 @@ customized <- Update(
   chart,
   TitleParams = TitleParams(text = "Rings", TextStyleParams = TextStyleParams(fontSize = 24)),
   TooltipParams = TooltipParams(confine = TRUE),
-  center = c('50%', '60%'),
-  radius = c('12%', '64%')
+  SeriesParams = SeriesParams(center = c('50%', '60%'), radius = c('12%', '64%'))
 )

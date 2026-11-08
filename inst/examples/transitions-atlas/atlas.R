@@ -45,11 +45,11 @@ studio <- Transitions(states, transitions, focus = "intake", design = "studio", 
 long <- Transitions(long_states, long_transitions, focus = "field", design = "copper", columns = 1, height = 560)
 many <- Transitions(many_states, many_transitions, focus = "intake", design = "ink", columns = 1, height = 560)
 curves <- Transitions(states, transitions, holding, populations, design = "editorial", columns = 1, height = 560)
-layered <- Scene(scene_nodes, scene_edges, groups = scene_groups, layout = "layered", route = "orthogonal", design = "aurora", height = 560, title = "Supplied process")
+layered <- Scene(scene_nodes, scene_edges, groups = scene_groups, layout = "layered", route = "orthogonal", design = "aurora", height = 560, TitleParams = TitleParams(text = "Supplied process"))
 marked_edges <- scene_edges
 marked_edges$color <- NA_character_
 marked_edges$color[marked_edges$id == "returns"] <- "#aa3377"
-marked <- Scene(scene_nodes, marked_edges, groups = scene_groups, layout = "layered", route = "orthogonal", design = "nocturne", height = 560, title = "Supplied marked route")
+marked <- Scene(scene_nodes, marked_edges, groups = scene_groups, layout = "layered", route = "orthogonal", design = "nocturne", height = 560, TitleParams = TitleParams(text = "Supplied marked route"))
 
 boards <- list("states-studio" = studio, "states-long" = long, "states-many" = many, "states-curves" = curves)
 opened <- lapply(names(boards), function(name) save_open(boards[[name]], name))

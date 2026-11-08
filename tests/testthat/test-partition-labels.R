@@ -7,7 +7,7 @@ test_that('partition grids own labels and preserve authored native titles', {
   for(i in 1:2){o<-PlotOption(c$panels[[i]]$chart);expect_identical(o$title$text,'Summaries');expect_identical(o$title$subtext,'Quarterly distribution');expect_identical(serialize(c$panels[[i]]$chart$prepared$data$y,NULL),serialize(d$y[((i-1)*2+1):(i*2)],NULL))}
   h<-paste(as.character(vi_board_html(c)),collapse='');expect_match(h,'vi-partition-header');expect_match(h,'aria-labelledby=')
   file<-tempfile(fileext='.rds');Save(c,file);o<-Open(file);expect_identical(o$partition_labels,c$partition_labels)
-  u<-Update(o,view=1,title='Revised');expect_identical(u$partition_labels,c$partition_labels);expect_identical(PlotOption(u$panels[[1]]$chart)$title$subtext,'Quarterly distribution')
+  u<-Update(o,view=1,TitleParams=TitleParams(text='Revised'));expect_identical(u$partition_labels,c$partition_labels);expect_identical(PlotOption(u$panels[[1]]$chart)$title$subtext,'Quarterly distribution')
   expect_identical(Update(u,columns=1)$partition_labels,c$partition_labels)
  }
 })

@@ -33,5 +33,5 @@ chart <- Areas(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )

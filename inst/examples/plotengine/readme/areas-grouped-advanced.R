@@ -34,7 +34,7 @@ chart <- Areas(
     text = "Stacked counters"
   ),
   theme = "ink",
-  stack = "total",
+  SeriesParams = SeriesParams(stack = "total"),
   AreaStyleParams = AreaStyleParams(
     opacity = 0.45
   )

@@ -57,23 +57,23 @@ def segment(name, x0, y0, x1, y1):
 charts = {
     'hist-counts': vi.Distribution(
         counts, 'bin', 'count', kind='histogram', theme='nocturne', zoom=False, height=460,
-        title='Supplied category counts, one missing',
+        TitleParams=vi.TitleParams(text='Supplied category counts, one missing'),
         x_label='Supplied bin', y_label='Supplied count',
     ),
     'hist-native': vi.Distribution(
         counts, 'bin', 'count', kind='histogram', theme='ink', zoom=False, height=460,
-        title='Native bin color',
+        TitleParams=vi.TitleParams(text='Native bin color'),
         x_label='Supplied bin', y_label='Supplied count',
         native={'series': [{'itemStyle': {'color': '#B4532A'}}]},
     ),
     'density-groups': vi.Distribution(
         curves, 'x', 'y', group='cohort', kind='density', theme='aurora', zoom=False, height=460,
-        title='Two supplied curves',
+        TitleParams=vi.TitleParams(text='Two supplied curves'),
         x_label='Supplied x', y_label='Supplied ordinate',
     ),
     'density-tail': vi.Distribution(
         curves.filter(pl.col('cohort') == 'North'), 'x', 'y', kind='density', theme='editorial',
-        zoom=False, height=460, title='Supplied ordinates and supplied bounds',
+        zoom=False, height=460, TitleParams=vi.TitleParams(text='Supplied ordinates and supplied bounds'),
         x_label='Supplied x', y_label='Supplied ordinate',
         native={'series': [{
             'markLine': x_line(threshold['name'], threshold['x0']),
@@ -82,33 +82,33 @@ charts = {
     ),
     'boxes': vi.Boxes(
         boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper',
-        theme='ink', height=460, title='Supplied five-number summaries',
+        theme='ink', height=460, TitleParams=vi.TitleParams(text='Supplied five-number summaries'),
     ),
     'boxes-compact': vi.Boxes(
         boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper',
-        theme='nocturne', height=240, labels=False, title='Compact supplied summaries',
+        theme='nocturne', height=240, labels=False, TitleParams=vi.TitleParams(text='Compact supplied summaries'),
         native={'toolbox': {'show': False}},
     ),
     'residuals': vi.Diagnostics(
         residuals, 'fitted', 'residual', kind='residuals', theme='studio', zoom=False, height=460,
-        title='Supplied residuals. The dashed line is the origin, not a fit.',
+        TitleParams=vi.TitleParams(text='Supplied residuals. The dashed line is the origin, not a fit.'),
         x_label='Supplied fitted', y_label='Supplied residual',
     ),
     'calibration': vi.Diagnostics(
         calibration, 'predicted', 'observed', kind='calibration', theme='copper', zoom=False, height=460,
-        title='Supplied calibration and a supplied diagonal',
+        TitleParams=vi.TitleParams(text='Supplied calibration and a supplied diagonal'),
         x_label='Supplied predicted', y_label='Supplied observed',
         native={'series': [{'markLine': segment(diagonal['name'], diagonal['x0'], diagonal['y0'], diagonal['x1'], diagonal['y1'])}]},
     ),
     'roc': vi.Diagnostics(
         roc, 'fpr', 'tpr', kind='roc', theme='editorial', zoom=False, height=460,
-        title='Supplied ROC coordinates and a supplied diagonal',
+        TitleParams=vi.TitleParams(text='Supplied ROC coordinates and a supplied diagonal'),
         x_label='Supplied false positive share', y_label='Supplied true positive share',
         native={'series': [{'markLine': segment(diagonal['name'], diagonal['x0'], diagonal['y0'], diagonal['x1'], diagonal['y1'])}]},
     ),
     'qq': vi.Distribution(
         qq, 'theoretical', 'observed', kind='qq', theme='copper', zoom=False, height=460,
-        title='Supplied quantile pairs, one missing',
+        TitleParams=vi.TitleParams(text='Supplied quantile pairs, one missing'),
         x_label='Supplied theoretical', y_label='Supplied observed',
     ),
 }

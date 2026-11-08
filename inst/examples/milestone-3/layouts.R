@@ -6,13 +6,13 @@ data<-data.table::data.table(id=paste0("u",0:11),x=c(-0,1+2^-52,2:11),
 data.table::fwrite(data,file.path(out,"supplied.csv"))
 themes<-c("studio","nocturne","aurora","editorial","copper","ink")
 for(theme in themes){
- trend<-Lines(data=data,x="x",y=c("observed","context"),theme=theme,title="Supplied trajectories",height=440)
- relation<-Points(data=data,x="x",y="context",theme=theme,title="Unit relationship",height=340)
+ trend<-Lines(data=data,x="x",y=c("observed","context"),theme=theme,TitleParams=TitleParams(text="Supplied trajectories"),height=440)
+ relation<-Points(data=data,x="x",y="context",theme=theme,TitleParams=TitleParams(text="Unit relationship"),height=340)
  trend<-vi_selection(trend,keys="id",mode="multiple")
  relation<-vi_selection(relation,keys="id",mode="multiple")
- bars<-Bars(data=data,x="id",y="context",theme=theme,title="Supplied categories",height=340)
+ bars<-Bars(data=data,x="id",y="context",theme=theme,TitleParams=TitleParams(text="Supplied categories"),height=340)
  heatdata<-data.table::data.table(x=c("A","B","A","B"),y=c("P","P","Q","Q"),v=c(-1,0,NA,1))
- intensity<-Heatmap(data=heatdata,x="x",y="y",value="v",domain=c(-1,1),theme=theme,title="Supplied cells",height=340)
+ intensity<-Heatmap(data=heatdata,x="x",y="y",value="v",domain=c(-1,1),theme=theme,TitleParams=TitleParams(text="Supplied cells"),height=340)
  support<-Display(relationship=relation,categories=bars,columns=1,link="m3-units")
  board<-Display(main=trend,support=support,cells=intensity,
   layout=c("main main support","cells cells support"),widths=c(1,1,1),
@@ -29,7 +29,7 @@ for(theme in themes){
   vi_export(edited,file.path(out,"edited"))
   vi_export(Display(trend,relation,bars,intensity,columns=2),file.path(out,"automatic"))
   vi_export(Display(primary=trend,detail=vi_tabs(list(relation,bars),titles=c("Relationship","Categories")),columns=2),file.path(out,"nested-tabs"))
-  vi_export(Lines(data=data,x="x",y=c("observed","context"),group="cohort",theme=theme,title="Supplied trajectories",height=440,display=list(type="grid",columns=2)),file.path(out,"facets"))
+  vi_export(Lines(data=data,x="x",y=c("observed","context"),group="cohort",theme=theme,TitleParams=TitleParams(text="Supplied trajectories"),height=440,display=list(type="grid",columns=2)),file.path(out,"facets"))
   shifted<-vi_relayout(board,layout=c("main main cells","support support support"),widths=NULL)
   stopifnot(identical(shifted$panels[[1]],board$panels[[1]]))
   vi_export(shifted,file.path(out,"relayout"))

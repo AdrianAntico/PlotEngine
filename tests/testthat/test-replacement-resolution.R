@@ -1,9 +1,9 @@
 test_that("full replacement reuses admitted recipe but additional intent still resolves", {
  d<-data.table::data.table(x=c("a","b","c"),y=c(-0,1+2^-52,3))
- before<-Bars(data=d,x="x",y="y",title="before")
- replacement<-Bars(data=d,x="x",y="y",title="replacement")
+ before<-Bars(data=d,x="x",y="y",TitleParams=TitleParams(text="before"))
+ replacement<-Bars(data=d,x="x",y="y",TitleParams=TitleParams(text="replacement"))
  expect_identical(Update(before,replacement=replacement),replacement)
- expect_identical(PlotOption(Update(before,replacement=replacement,title="extra"))$title$text,"extra")
+ expect_identical(PlotOption(Update(before,replacement=replacement,TitleParams=TitleParams(text="extra")))$title$text,"extra")
  expect_error(Update(before,replacement=list()),"newly constructed")
  expect_error(Update(before,replacement=replacement,height=-1),"size")
  expect_error(Update(before,replacement=replacement,replaceMerge="invalid"),"canonical")
@@ -21,8 +21,8 @@ test_that("immutable component-map reuse preserves explicit native updates", {
 
 test_that("cached title-only construction matches a fresh resolution and owns options", {
  d<-data.table::data.table(x=c("a","b"),y=c(1,2))
- invisible(Bars(data=d,x="x",y="y",title="first"))
- cached<-Bars(data=d,x="x",y="y",title="second")
+ invisible(Bars(data=d,x="x",y="y",TitleParams=TitleParams(text="first")))
+ cached<-Bars(data=d,x="x",y="y",TitleParams=TitleParams(text="second"))
  fresh<-cached;fresh$resolution<-NULL
  expect_equal(PlotOption(cached),PlotOption(fresh))
  option<-PlotOption(cached);option$title$text<-"caller edit"

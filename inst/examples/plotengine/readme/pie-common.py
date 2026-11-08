@@ -18,5 +18,5 @@ chart = pe.Pie(
     TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
-    radius=['55%', '75%'],
+    SeriesParams=pe.SeriesParams(radius=['55%', '75%']),
 )

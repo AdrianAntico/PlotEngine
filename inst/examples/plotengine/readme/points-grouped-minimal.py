@@ -31,5 +31,5 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )

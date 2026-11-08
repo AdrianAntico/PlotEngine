@@ -14,7 +14,7 @@ line = vi.Lines(
     keys='step',
     selection_group='supplied-step',
     theme='nocturne',
-    title='Select a supplied observation',
+    TitleParams=vi.TitleParams(text='Select a supplied observation'),
 )
 relationship = vi.Points(
     data=data,
@@ -23,7 +23,7 @@ relationship = vi.Points(
     keys='step',
     selection_group='supplied-step',
     theme='nocturne',
-    title='Same identity, another supplied view',
+    TitleParams=vi.TitleParams(text='Same identity, another supplied view'),
 )
 experience = vi.Display(
     line,

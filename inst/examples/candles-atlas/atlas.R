@@ -52,7 +52,7 @@ charts$thin <- Candles(thin_dt, "day")
 rng <- range(dense_dt$low, dense_dt$high)
 charts$custom <- Candles(
   dense_dt, "day",
-  title = "Supplied readings",
+  TitleParams = TitleParams(text = "Supplied readings"),
   zoom = "both",
   font_family = "Georgia",
   viewport = list(x = c(30, 70)),
@@ -67,8 +67,8 @@ charts$custom <- Candles(
 prepared <- vi_prepare_data(base, list(units = lapply(c("open", "close", "low", "high"), function(name) {
   list(ref = vi_ref(name), unit = "USD")
 })))
-charts$units <- Candles(prepared, "day", title = "Supplied OHLC")
-charts$authored <- vi_navigate(Candles(dense_dt, "day", zoom = "x", title = "Authored window"), x = c(30, 70))
+charts$units <- Candles(prepared, "day", TitleParams = TitleParams(text = "Supplied OHLC"))
+charts$authored <- vi_navigate(Candles(dense_dt, "day", zoom = "x", TitleParams = TitleParams(text = "Authored window")), x = c(30, 70))
 
 minimal_option <- vi_plot_option(charts$minimal)
 stopifnot(identical(axis_one(minimal_option$yAxis)$scale, TRUE))
@@ -105,7 +105,7 @@ stopifnot(vi_viewport(charts$authored)$x$start == 30)
 same_rows(charts$minimal, base)
 same_rows(charts$dense, dense_dt)
 same_rows(charts$gap, gap_dt)
-other <- Candles(base, "day", title = "Other")
+other <- Candles(base, "day", TitleParams = TitleParams(text = "Other"))
 changed <- vi_customize(charts$minimal, title = "Retitled")
 stopifnot(identical(vi_plot_option(other)$title$text, "Other"))
 stopifnot(identical(vi_plot_option(changed)$series[[1L]]$data[[1L]][[2L]], minimal_option$series[[1L]]$data[[1L]][[2L]]))

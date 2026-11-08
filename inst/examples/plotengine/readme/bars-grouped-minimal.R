@@ -30,5 +30,5 @@ chart <- Bars(
   x = "month",
   y = "amount",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )

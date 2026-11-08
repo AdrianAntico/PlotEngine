@@ -15,5 +15,5 @@ chart <- Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = "Shelf area"
+  TitleParams = TitleParams(text = "Shelf area")
 )

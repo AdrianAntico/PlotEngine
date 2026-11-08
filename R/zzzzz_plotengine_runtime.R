@@ -170,6 +170,16 @@
   ss<-.vi_config_components(before$series);after<-.vi_config_components(option$series)
   for(i in seq_along(ss))for(k in c('stack','stackStrategy'))if(!is.null(after[[i]][[k]]))ss[[i]][k]<-list(after[[i]][[k]])
   before$series<-ss
+  # Grouped series are rebuilt from the specification. A construction-time stack
+  # id has to be on that series or the canonical admission check treats it as a
+  # replaced mapping. This does not enable the signed-stack shortcut.
+  if(inherits(chart,'vi_visualization')&&identical(chart$specification$kind,'grouped')&&length(after)) {
+   stacks<-lapply(after,function(s)s[['stack']]);strategies<-lapply(after,function(s)s[['stackStrategy']])
+   if(any(!vapply(stacks,is.null,logical(1)))||any(!vapply(strategies,is.null,logical(1)))) {
+    chart$specification$authored_stack<-stacks
+    chart$specification$authored_stack_strategy<-strategies
+   }
+  }
   if(inherits(chart,'vi_visualization')&&length(chart$specification$composition$series)) {
    for(i in seq_along(chart$specification$composition$series)) {
     component<-chart$specification$composition$series[[i]]

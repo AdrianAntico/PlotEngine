@@ -29,13 +29,13 @@ long_links = read_links('long-links.csv', 'flow')
 flows = read_links('flows.csv', 'value')
 stages = read_links('stages.csv', 'value')
 charts = {
-    'network-circular': vi.Network(nodes, links, label='label', value='flow', layout='circular', theme='studio', height=560, title='Supplied directed links'),
-    'network-placed': vi.Network(placed_nodes, placed_links, label='label', x='x', y='y', value='flow', theme='nocturne', height=560, title='Supplied coordinates'),
-    'network-long': vi.Network(long_nodes, long_links, label='label', x='x', y='y', value='flow', theme='copper', height=560, title='Supplied long labels'),
-    'sankey-flows': vi.Sankey(flows, 'source', 'target', 'value', theme='editorial', height=560, title='Supplied flows, including a zero'),
-    'sankey-stages': vi.Sankey(stages, 'source', 'target', 'value', theme='aurora', height=560, title='Supplied flows across stages'),
+    'network-circular': vi.Network(nodes, links, label='label', value='flow', layout='circular', theme='studio', height=560, TitleParams=vi.TitleParams(text='Supplied directed links')),
+    'network-placed': vi.Network(placed_nodes, placed_links, label='label', x='x', y='y', value='flow', theme='nocturne', height=560, TitleParams=vi.TitleParams(text='Supplied coordinates')),
+    'network-long': vi.Network(long_nodes, long_links, label='label', x='x', y='y', value='flow', theme='copper', height=560, TitleParams=vi.TitleParams(text='Supplied long labels')),
+    'sankey-flows': vi.Sankey(flows, 'source', 'target', 'value', theme='editorial', height=560, TitleParams=vi.TitleParams(text='Supplied flows, including a zero')),
+    'sankey-stages': vi.Sankey(stages, 'source', 'target', 'value', theme='aurora', height=560, TitleParams=vi.TitleParams(text='Supplied flows across stages')),
     'sankey-native': vi.Sankey(
-        flows, 'source', 'target', 'value', theme='ink', height=560, title='Native node color',
+        flows, 'source', 'target', 'value', theme='ink', height=560, TitleParams=vi.TitleParams(text='Native node color'),
         native={'series': [{'itemStyle': {'color': '#112233'}}]},
     ),
 }

@@ -185,10 +185,15 @@ def test_all_native_keyword_conflicts_have_exact_deterministic_formals():
 def test_native_stacking_at_construction_and_3d_axis_configuration(tmp_path):
     import pytest
     d = pl.DataFrame({'x': ['A', 'B'], 'a': [1.0, 2.0], 'b': [3.0, 4.0]})
-    c = pe.Areas(d, x='x', y=['a', 'b'], stack='total')
+    c = pe.Areas(d, x='x', y=['a', 'b'], SeriesParams=pe.SeriesParams(stack='total'))
     assert [s['stack'] for s in pe.PlotOption(c)['series']] == ['total', 'total']
     with pytest.raises(Exception, match='mapping/data changed'):
-        pe.Update(c, stack='other')
+        pe.Update(c, SeriesParams=pe.SeriesParams(stack='other'))
+    g = pl.DataFrame({'month': ['Jan', 'Feb'], 'region': ['Harbor', 'Market'], 'amount': [18.0, 16.0]})
+    grouped = pe.Areas(g, x='month', y='amount', group='region', SeriesParams=pe.SeriesParams(stack='total'))
+    assert [(s['stack'], s.get('stackStrategy')) for s in pe.PlotOption(grouped)['series']] == [('total', None), ('total', None)]
+    signed = pe.Bars(g, x='month', y='amount', group='region', stacked=True)
+    assert [(s['stack'], s.get('stackStrategy')) for s in pe.PlotOption(signed)['series']] == [('supplied', None), ('supplied', None)]
     pe.Save(c, tmp_path / 'stack.json')
     assert pe.PlotOption(pe.Open(tmp_path / 'stack.json')) == pe.PlotOption(c)
     d = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'z': [1.0, 2.0, 3.0, 4.0]})

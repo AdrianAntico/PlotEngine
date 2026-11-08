@@ -17,7 +17,7 @@ presentation_loadings <- Bars(
   XVar = "indicator",
   YVar = "loading",
   group = "scenario",
-  title = "Returned loadings",
+  TitleParams = TitleParams(text = "Returned loadings"),
   x_label = "Indicator",
   y_label = "Loading",
   legend = "bottom",
@@ -33,7 +33,7 @@ presentation_style <- function(title, design) {
       XVar = "indicator",
       YVar = "loading",
       group = "scenario",
-      title = title,
+      TitleParams = TitleParams(text = title),
       legend = "bottom",
       tooltip_digits = 6L,
       native = list(animation = FALSE)

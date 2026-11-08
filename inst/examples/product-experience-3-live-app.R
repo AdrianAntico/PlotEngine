@@ -11,8 +11,8 @@ process<-vi_process_structure(vi_prepare_relationship_frames(f,vi_prepare_frames
 ui<-fluidPage(actionButton("restyle","Restyle all frames"),actionButton("nextstate","Seek Stress at 9"),actionButton("reject","Try invalid style"),actionButton("shared","Apply shared spec"),verbatimTextOutput("status"),fluidRow(column(6,plotengineOutput("bars",height="500px")),column(6,plotengineOutput("scene",height="500px"))))
 server<-function(input,output,session) {
  vi_config(trust = TRUE)
- b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",title="Supplied scenarios"),"id")
- s<-Scene(process,title="Supplied process",node_width=55,node_height=10)
+ b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",TitleParams=TitleParams(text="Supplied scenarios")),"id")
+ s<-Scene(process,TitleParams=TitleParams(text="Supplied process"),node_width=55,node_height=10)
  output$bars<-renderVisualizationintelligence(vi_render(b));output$scene<-renderVisualizationintelligence(vi_render(s))
  pb<-vi_proxy("bars",session,b);ps<-vi_proxy("scene",session,s)
  session$onFlushed(function(){vi_bind_frames(pb,f,interval=300,playback_group="product3");vi_bind_frames(ps,process,interval=300,playback_group="product3")},once=TRUE)

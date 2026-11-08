@@ -20,5 +20,5 @@ chart <- Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = "Cafe roles"
+  TitleParams = TitleParams(text = "Cafe roles")
 )

@@ -27,5 +27,5 @@ chart <- Pie(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  roseType = "area"
+  SeriesParams = SeriesParams(roseType = "area")
 )

@@ -29,5 +29,5 @@ chart = pe.Tree(
         text='Cafe roles',
     ),
     theme='editorial',
-    layout='radial',
+    SeriesParams=pe.SeriesParams(layout='radial'),
 )

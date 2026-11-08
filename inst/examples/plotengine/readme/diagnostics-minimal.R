@@ -30,5 +30,5 @@ chart <- Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = "Residuals"
+  TitleParams = TitleParams(text = "Residuals")
 )

@@ -25,5 +25,5 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title='Cafe roles',
+    TitleParams=pe.TitleParams(text='Cafe roles'),
 )

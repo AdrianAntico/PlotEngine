@@ -27,7 +27,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  symbolSize = 16,
+  SeriesParams = SeriesParams(symbolSize = 16),
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),

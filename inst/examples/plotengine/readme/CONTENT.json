@@ -2173,7 +2173,7 @@
             "vi_update"
           ],
           "shot": true,
-          "note": "Update(chart, data=revised, title=...) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit."
+          "note": "Update(chart, data=revised, TitleParams=TitleParams(text=...)) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit."
         },
         {
           "id": "data-only-interval",

@@ -23,5 +23,5 @@ chart <- Scene(
   nodes,
   links,
   layout = "layered",
-  title = "Scene"
+  TitleParams = TitleParams(text = "Scene")
 )

@@ -26,7 +26,7 @@ for theme in vi.designs().inspect():
             ),
         ],
         theme=theme,
-        title="Revenue and supplied plan",
+        TitleParams=vi.TitleParams(text="Revenue and supplied plan"),
         y_label="Revenue",
         height=350,
     )
@@ -35,7 +35,7 @@ for theme in vi.designs().inspect():
         x="sample",
         y="response",
         theme=theme,
-        title="A closer view of the signal",
+        TitleParams=vi.TitleParams(text="A closer view of the signal"),
         y_label="Supplied response",
         height=350,
     )
@@ -47,7 +47,7 @@ for theme in vi.designs().inspect():
         selection_group="units",
         symbol_size=12,
         theme=theme,
-        title="Trade-offs across supplied units",
+        TitleParams=vi.TitleParams(text="Trade-offs across supplied units"),
         x_label="Cost",
         y_label="Value",
         height=350,
@@ -58,7 +58,7 @@ for theme in vi.designs().inspect():
         YVar="channel",
         ZVar="intensity",
         theme=theme,
-        title="Supplied channel intensity",
+        TitleParams=vi.TitleParams(text="Supplied channel intensity"),
         height=350,
     )
     dashboard = vi.Display(
@@ -74,7 +74,7 @@ for theme in vi.designs().inspect():
         x="quantile",
         y="density",
         theme=theme,
-        title="Assumed normal density",
+        TitleParams=vi.TitleParams(text="Assumed normal density"),
         x_label="Supplied quantile",
         y_label="Density",
         height=350,
@@ -84,7 +84,7 @@ for theme in vi.designs().inspect():
         x="quantile",
         y="cumulative",
         theme=theme,
-        title="Distribution mass, not confidence",
+        TitleParams=vi.TitleParams(text="Distribution mass, not confidence"),
         x_label="Supplied quantile",
         y_label="Cumulative mass",
         height=350,

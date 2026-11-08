@@ -16,5 +16,5 @@ chart <- Pie(
   TitleParams = TitleParams(
     text = "Counter mix"
   ),
-  radius = c("55%", "75%")
+  SeriesParams = SeriesParams(radius = c("55%", "75%"))
 )

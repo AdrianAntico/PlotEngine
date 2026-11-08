@@ -322,6 +322,10 @@ vi_grouped <- function(data,x,y,group=NULL,type=c("line","bar","area","scatter")
     names<-vapply(series,function(q)q$name,"")
     if(anyDuplicated(names)).vi_chart_stop("SERIES_IDENTITY","layers","base groups and layer names must be distinct")
   }
+  if(!is.null(s$authored_stack)&&length(s$authored_stack)==length(series))for(i in seq_along(series)) {
+   if(!is.null(s$authored_stack[[i]]))series[[i]]$stack<-s$authored_stack[[i]]
+   if(!is.null(s$authored_stack_strategy)&&length(s$authored_stack_strategy)>=i&&!is.null(s$authored_stack_strategy[[i]]))series[[i]]$stackStrategy<-s$authored_stack_strategy[[i]]
+  }
   o<-vi_cartesian_option(series,vi_axis_spec(s$x_type,.vi_label_unit(d,s$x),data=if(is.null(cats))NULL else unname(cats)),if(length(axes)==1L)axes[[1L]] else axes,title=s$title,options=s$options)
   .vi_finish_option(o,d,if(s$stack)"Signed stack: positive and negative values accumulate separately; no normalization" else NULL)
 }

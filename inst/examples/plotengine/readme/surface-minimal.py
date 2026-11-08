@@ -26,5 +26,5 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title='Brew temperature',
+    TitleParams=pe.TitleParams(text='Brew temperature'),
 )

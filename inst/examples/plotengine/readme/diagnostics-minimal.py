@@ -21,5 +21,5 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title='Residuals',
+    TitleParams=pe.TitleParams(text='Residuals'),
 )

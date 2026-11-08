@@ -28,5 +28,5 @@ chart <- Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = "Grid"
+  TitleParams = TitleParams(text = "Grid")
 )

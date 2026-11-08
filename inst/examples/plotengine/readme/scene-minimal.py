@@ -37,5 +37,5 @@ chart = pe.Scene(
     nodes,
     links,
     layout='layered',
-    title='Scene',
+    TitleParams=pe.TitleParams(text='Scene'),
 )

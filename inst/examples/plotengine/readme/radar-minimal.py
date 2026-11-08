@@ -24,5 +24,5 @@ chart = pe.Radar(
         'speed': [0, 10],
     },
     label='profile',
-    title='Profiles',
+    TitleParams=pe.TitleParams(text='Profiles'),
 )

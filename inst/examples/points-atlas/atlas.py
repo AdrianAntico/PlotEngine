@@ -16,28 +16,28 @@ name = reference['name'][0]
 charts = {
     'point-cloud': vi.Points(
         data=d, x='x', y='y', theme='nocturne', zoom=False,
-        title='Supplied points, one missing y',
+        TitleParams=vi.TitleParams(text='Supplied points, one missing y'),
     ),
     'point-groups': vi.Points(
         data=d, x='x', y='y', group='cohort', theme='editorial', zoom=False,
-        title='Supplied cohorts',
+        TitleParams=vi.TitleParams(text='Supplied cohorts'),
     ),
     'point-bubble': vi.Points(
         data=d, x='x', y='y', color_by='score', size_by='mass',
         color_limits=(0, 10), size_limits=(0, 16), theme='aurora', zoom=False,
-        title='Supplied score and mass',
+        TitleParams=vi.TitleParams(text='Supplied score and mass'),
     ),
     'point-labels': vi.Points(
         data=labels, x='x', y='y', label_by='id', theme='copper', zoom=False,
-        title='Twelve supplied labels',
+        TitleParams=vi.TitleParams(text='Twelve supplied labels'),
     ),
     'point-cohort': vi.Points(
         data=d, x='x', y='y', color_by='cohort', theme='studio', zoom=False,
-        title='Supplied cohort colors',
+        TitleParams=vi.TitleParams(text='Supplied cohort colors'),
     ),
     'point-reference': vi.Points(
         data=d, x='x', y='y', theme='editorial', zoom=False,
-        title='A supplied level, not a fitted line',
+        TitleParams=vi.TitleParams(text='A supplied level, not a fitted line'),
         native={'series': [{'markLine': {
             'symbol': 'none',
             'lineStyle': {'type': 'dashed'},
@@ -46,11 +46,11 @@ charts = {
     ),
     'point-select': vi.Points(
         data=labels, x='x', y='y', keys='id', selection='single', theme='studio',
-        labels=False, zoom=False, title='Select a supplied point',
+        labels=False, zoom=False, TitleParams=vi.TitleParams(text='Select a supplied point'),
     ),
     'point-symbol': vi.Points(
         data=labels, x='x', y='y', theme='ink', zoom=False,
-        title='Native symbol and size',
+        TitleParams=vi.TitleParams(text='Native symbol and size'),
         native={'series': [{'symbol': 'diamond', 'symbolSize': 16}]},
     ),
 }

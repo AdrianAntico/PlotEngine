@@ -115,7 +115,7 @@ def build_charts():
         reading_frame(),
         "x",
         "z",
-        title="Quiet forecast",
+        TitleParams=vi.TitleParams(text="Quiet forecast"),
         x_label="x",
         y_label="z",
         legend=False,
@@ -132,7 +132,7 @@ def build_charts():
         "x",
         "y",
         "z",
-        title="Supplied tetrahedron",
+        TitleParams=vi.TitleParams(text="Supplied tetrahedron"),
         legend=False,
         design=vi.design(mode="dark", style="scientific"),
         native={

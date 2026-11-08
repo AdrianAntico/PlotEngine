@@ -22,5 +22,5 @@ chart <- Radar(
     speed = c(0, 10)
   ),
   label = "profile",
-  title = "Profiles"
+  TitleParams = TitleParams(text = "Profiles")
 )

@@ -31,7 +31,7 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),

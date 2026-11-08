@@ -189,7 +189,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -219,7 +219,7 @@ chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -663,7 +663,7 @@ chart = pe.Lines(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -696,7 +696,7 @@ chart <- Lines(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -983,7 +983,7 @@ chart = pe.Lines(
     x='month',
     y='amount',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )
 ```
 
@@ -1029,7 +1029,7 @@ chart <- Lines(
   x = "month",
   y = "amount",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )
 ```
 
@@ -1303,7 +1303,7 @@ chart = pe.Lines(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -1352,7 +1352,7 @@ chart <- Lines(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -2116,7 +2116,7 @@ chart = pe.Bars(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -2149,7 +2149,7 @@ chart <- Bars(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -2436,7 +2436,7 @@ chart = pe.Bars(
     x='month',
     y='amount',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )
 ```
 
@@ -2482,7 +2482,7 @@ chart <- Bars(
   x = "month",
   y = "amount",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )
 ```
 
@@ -2640,7 +2640,7 @@ chart = pe.Bars(
         text='Stacked counters',
     ),
     theme='ink',
-    stack='total',
+    SeriesParams=pe.SeriesParams(stack='total'),
 )
 ```
 
@@ -2690,7 +2690,7 @@ chart <- Bars(
     text = "Stacked counters"
   ),
   theme = "ink",
-  stack = "total"
+  SeriesParams = SeriesParams(stack = "total")
 )
 ```
 
@@ -2750,7 +2750,7 @@ chart = pe.Bars(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -2799,7 +2799,7 @@ chart <- Bars(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -3107,7 +3107,7 @@ chart = pe.Areas(
     data=sales,
     x='month',
     y='amount',
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -3140,7 +3140,7 @@ chart <- Areas(
   data = sales,
   x = "month",
   y = "amount",
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -3427,7 +3427,7 @@ chart = pe.Areas(
     x='month',
     y='amount',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )
 ```
 
@@ -3473,7 +3473,7 @@ chart <- Areas(
   x = "month",
   y = "amount",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )
 ```
 
@@ -3631,7 +3631,7 @@ chart = pe.Areas(
         text='Stacked counters',
     ),
     theme='ink',
-    stack='total',
+    SeriesParams=pe.SeriesParams(stack='total'),
     AreaStyleParams=pe.AreaStyleParams(
         opacity=0.45,
     ),
@@ -3684,7 +3684,7 @@ chart <- Areas(
     text = "Stacked counters"
   ),
   theme = "ink",
-  stack = "total",
+  SeriesParams = SeriesParams(stack = "total"),
   AreaStyleParams = AreaStyleParams(
     opacity = 0.45
   )
@@ -3747,7 +3747,7 @@ chart = pe.Areas(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )
 ```
 
@@ -3796,7 +3796,7 @@ chart <- Areas(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Counter takings"
+  TitleParams = TitleParams(text = "Counter takings")
 )
 ```
 
@@ -4109,7 +4109,7 @@ chart = pe.Points(
     data=orders,
     x='amount',
     y='plan',
-    title='Tickets and plan',
+    TitleParams=pe.TitleParams(text='Tickets and plan'),
 )
 ```
 
@@ -4151,7 +4151,7 @@ chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = "Tickets and plan"
+  TitleParams = TitleParams(text = "Tickets and plan")
 )
 ```
 
@@ -4205,7 +4205,7 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
@@ -4252,7 +4252,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  symbolSize = 16,
+  SeriesParams = SeriesParams(symbolSize = 16),
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
@@ -4463,7 +4463,7 @@ chart = pe.Points(
     x='amount',
     y='plan',
     group='region',
-    title='By counter',
+    TitleParams=pe.TitleParams(text='By counter'),
 )
 ```
 
@@ -4506,7 +4506,7 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )
 ```
 
@@ -4569,7 +4569,7 @@ chart = pe.Points(
         top='middle',
         orient='vertical',
     ),
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
 )
 ```
 
@@ -4621,7 +4621,7 @@ chart <- Points(
     top = "middle",
     orient = "vertical"
   ),
-  symbolSize = 16
+  SeriesParams = SeriesParams(symbolSize = 16)
 )
 ```
 
@@ -4797,7 +4797,7 @@ chart = pe.Points(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Tickets and plan',
+    TitleParams=pe.TitleParams(text='Tickets and plan'),
 )
 ```
 
@@ -4843,7 +4843,7 @@ chart <- Points(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Tickets and plan"
+  TitleParams = TitleParams(text = "Tickets and plan")
 )
 ```
 
@@ -5129,7 +5129,7 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title='Counter mix',
+    TitleParams=pe.TitleParams(text='Counter mix'),
 )
 ```
 
@@ -5158,7 +5158,7 @@ chart <- Pie(
   data = pie,
   label = "name",
   value = "n",
-  title = "Counter mix"
+  TitleParams = TitleParams(text = "Counter mix")
 )
 ```
 
@@ -5197,7 +5197,7 @@ chart = pe.Pie(
     TitleParams=pe.TitleParams(
         text='Counter mix',
     ),
-    radius=['55%', '75%'],
+    SeriesParams=pe.SeriesParams(radius=['55%', '75%']),
 )
 ```
 
@@ -5229,7 +5229,7 @@ chart <- Pie(
   TitleParams = TitleParams(
     text = "Counter mix"
   ),
-  radius = c("55%", "75%")
+  SeriesParams = SeriesParams(radius = c("55%", "75%"))
 )
 ```
 
@@ -5284,7 +5284,7 @@ chart = pe.Pie(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    roseType='area',
+    SeriesParams=pe.SeriesParams(roseType='area'),
 )
 ```
 
@@ -5327,7 +5327,7 @@ chart <- Pie(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  roseType = "area"
+  SeriesParams = SeriesParams(roseType = "area")
 )
 ```
 
@@ -5375,7 +5375,7 @@ chart = pe.Funnel(
     data=funnel_a,
     label='stage',
     value='n',
-    title='Visits to commits',
+    TitleParams=pe.TitleParams(text='Visits to commits'),
 )
 ```
 
@@ -5404,7 +5404,7 @@ chart <- Funnel(
   data = funnel_a,
   label = "stage",
   value = "n",
-  title = "Visits to commits"
+  TitleParams = TitleParams(text = "Visits to commits")
 )
 ```
 
@@ -5445,7 +5445,7 @@ chart = pe.Funnel(
     TitleParams=pe.TitleParams(
         text='Visits to commits',
     ),
-    sort='descending',
+    SeriesParams=pe.SeriesParams(sort='descending'),
 )
 ```
 
@@ -5636,7 +5636,7 @@ chart = pe.Gauge(
     label='name',
     min=0,
     max=100,
-    title='Roaster',
+    TitleParams=pe.TitleParams(text='Roaster'),
 )
 ```
 
@@ -5667,7 +5667,7 @@ chart <- Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = "Roaster"
+  TitleParams = TitleParams(text = "Roaster")
 )
 ```
 
@@ -5887,7 +5887,7 @@ chart = pe.Histogram(
     lower='lower',
     upper='upper',
     count='count',
-    title='Counts',
+    TitleParams=pe.TitleParams(text='Counts'),
 )
 ```
 
@@ -5918,7 +5918,7 @@ chart <- Histogram(
   lower = "lower",
   upper = "upper",
   count = "count",
-  title = "Counts"
+  TitleParams = TitleParams(text = "Counts")
 )
 ```
 
@@ -6153,7 +6153,7 @@ chart = pe.Distribution(
     x='x',
     y='y',
     kind='density',
-    title='Curve',
+    TitleParams=pe.TitleParams(text='Curve'),
 )
 ```
 
@@ -6186,7 +6186,7 @@ chart <- Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = "Curve"
+  TitleParams = TitleParams(text = "Curve")
 )
 ```
 
@@ -6458,7 +6458,7 @@ chart = pe.Boxes(
     median='median',
     q3='q3',
     upper='upper',
-    title='Summaries',
+    TitleParams=pe.TitleParams(text='Summaries'),
 )
 ```
 
@@ -6495,7 +6495,7 @@ chart <- Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = "Summaries"
+  TitleParams = TitleParams(text = "Summaries")
 )
 ```
 
@@ -6763,7 +6763,7 @@ chart = pe.Forest(
     estimate='estimate',
     lower='lower',
     upper='upper',
-    title='Supplied effects',
+    TitleParams=pe.TitleParams(text='Supplied effects'),
 )
 ```
 
@@ -6799,7 +6799,7 @@ chart <- Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = "Supplied effects"
+  TitleParams = TitleParams(text = "Supplied effects")
 )
 ```
 
@@ -7033,7 +7033,7 @@ chart = pe.Diagnostics(
     data=diag,
     x='fitted',
     y='residual',
-    title='Residuals',
+    TitleParams=pe.TitleParams(text='Residuals'),
 )
 ```
 
@@ -7079,7 +7079,7 @@ chart <- Diagnostics(
   data = diag,
   x = "fitted",
   y = "residual",
-  title = "Residuals"
+  TitleParams = TitleParams(text = "Residuals")
 )
 ```
 
@@ -7224,7 +7224,7 @@ chart = pe.Diagnostics(
     TitleParams=pe.TitleParams(
         text='Residuals',
     ),
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
 )
 ```
 
@@ -7273,7 +7273,7 @@ chart <- Diagnostics(
   TitleParams = TitleParams(
     text = "Residuals"
   ),
-  symbolSize = 16
+  SeriesParams = SeriesParams(symbolSize = 16)
 )
 ```
 
@@ -7348,7 +7348,7 @@ chart = pe.Heatmap(
     x='x',
     y='y',
     value='value',
-    title='Grid',
+    TitleParams=pe.TitleParams(text='Grid'),
 )
 ```
 
@@ -7392,7 +7392,7 @@ chart <- Heatmap(
   x = "x",
   y = "y",
   value = "value",
-  title = "Grid"
+  TitleParams = TitleParams(text = "Grid")
 )
 ```
 
@@ -7666,7 +7666,7 @@ chart = pe.Parallel(
     data=par,
     variables=['ticket', 'wait', 'remake', 'score'],
     id='id',
-    title='Service measures',
+    TitleParams=pe.TitleParams(text='Service measures'),
 )
 ```
 
@@ -7698,7 +7698,7 @@ chart <- Parallel(
   data = par,
   variables = c("ticket", "wait", "remake", "score"),
   id = "id",
-  title = "Service measures"
+  TitleParams = TitleParams(text = "Service measures")
 )
 ```
 
@@ -8094,7 +8094,7 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title='Sessions',
+    TitleParams=pe.TitleParams(text='Sessions'),
 )
 ```
 
@@ -8128,7 +8128,7 @@ print(candles)
 chart <- Candles(
   data = candles,
   x = "day",
-  title = "Sessions"
+  TitleParams = TitleParams(text = "Sessions")
 )
 ```
 
@@ -8404,7 +8404,7 @@ chart = pe.Radar(
         'speed': [0, 10],
     },
     label='profile',
-    title='Profiles',
+    TitleParams=pe.TitleParams(text='Profiles'),
 )
 ```
 
@@ -8442,7 +8442,7 @@ chart <- Radar(
     speed = c(0, 10)
   ),
   label = "profile",
-  title = "Profiles"
+  TitleParams = TitleParams(text = "Profiles")
 )
 ```
 
@@ -9191,7 +9191,7 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    title='Brew temperature',
+    TitleParams=pe.TitleParams(text='Brew temperature'),
 )
 ```
 
@@ -9222,7 +9222,7 @@ chart <- Surface3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Brew temperature"
+  TitleParams = TitleParams(text = "Brew temperature")
 )
 ```
 
@@ -9605,7 +9605,7 @@ chart = pe.Bar3D(
     x='x',
     y='y',
     z='z',
-    title='Heights',
+    TitleParams=pe.TitleParams(text='Heights'),
 )
 ```
 
@@ -9637,7 +9637,7 @@ chart <- Bar3D(
   x = "x",
   y = "y",
   z = "z",
-  title = "Heights"
+  TitleParams = TitleParams(text = "Heights")
 )
 ```
 
@@ -9874,7 +9874,7 @@ print(links)
 chart = pe.Network(
     nodes,
     links,
-    title='Cafe routes',
+    TitleParams=pe.TitleParams(text='Cafe routes'),
 )
 ```
 
@@ -9912,7 +9912,7 @@ print(links)
 chart <- Network(
   nodes,
   links,
-  title = "Cafe routes"
+  TitleParams = TitleParams(text = "Cafe routes")
 )
 ```
 
@@ -10169,7 +10169,7 @@ print(links)
 chart = pe.Chord(
     nodes,
     links,
-    title='Route mass',
+    TitleParams=pe.TitleParams(text='Route mass'),
 )
 ```
 
@@ -10207,7 +10207,7 @@ print(links)
 chart <- Chord(
   nodes,
   links,
-  title = "Route mass"
+  TitleParams = TitleParams(text = "Route mass")
 )
 ```
 
@@ -10459,7 +10459,7 @@ chart = pe.Treemap(
     data=tree,
     roots=['root'],
     label='label',
-    title='Shelf area',
+    TitleParams=pe.TitleParams(text='Shelf area'),
 )
 ```
 
@@ -10490,7 +10490,7 @@ chart <- Treemap(
   data = tree,
   roots = c("root"),
   label = "label",
-  title = "Shelf area"
+  TitleParams = TitleParams(text = "Shelf area")
 )
 ```
 
@@ -10702,7 +10702,7 @@ chart = pe.Tree(
     parent='parent',
     label='label',
     value='value',
-    title='Cafe roles',
+    TitleParams=pe.TitleParams(text='Cafe roles'),
 )
 ```
 
@@ -10738,7 +10738,7 @@ chart <- Tree(
   parent = "parent",
   label = "label",
   value = "value",
-  title = "Cafe roles"
+  TitleParams = TitleParams(text = "Cafe roles")
 )
 ```
 
@@ -10787,7 +10787,7 @@ chart = pe.Tree(
     TitleParams=pe.TitleParams(
         text='Cafe roles',
     ),
-    orient='TB',
+    SeriesParams=pe.SeriesParams(orient='TB'),
 )
 ```
 
@@ -10826,7 +10826,7 @@ chart <- Tree(
   TitleParams = TitleParams(
     text = "Cafe roles"
   ),
-  orient = "TB"
+  SeriesParams = SeriesParams(orient = "TB")
 )
 ```
 
@@ -10878,7 +10878,7 @@ chart = pe.Tree(
         text='Cafe roles',
     ),
     theme='editorial',
-    layout='radial',
+    SeriesParams=pe.SeriesParams(layout='radial'),
 )
 ```
 
@@ -10989,7 +10989,7 @@ chart = pe.Scene(
     nodes,
     links,
     layout='layered',
-    title='Scene',
+    TitleParams=pe.TitleParams(text='Scene'),
 )
 ```
 
@@ -11028,7 +11028,7 @@ chart <- Scene(
   nodes,
   links,
   layout = "layered",
-  title = "Scene"
+  TitleParams = TitleParams(text = "Scene")
 )
 ```
 
@@ -11402,7 +11402,7 @@ chart = pe.Calendar(
     data=calendar_days,
     date='day',
     value='n',
-    title='January',
+    TitleParams=pe.TitleParams(text='January'),
 )
 ```
 
@@ -11434,7 +11434,7 @@ chart <- Calendar(
   data = calendar_days,
   date = "day",
   value = "n",
-  title = "January"
+  TitleParams = TitleParams(text = "January")
 )
 ```
 
@@ -11666,7 +11666,7 @@ chart = pe.Transitions(
     states,
     trans,
     value='value',
-    title='States',
+    TitleParams=pe.TitleParams(text='States'),
 )
 ```
 
@@ -11705,7 +11705,7 @@ chart <- Transitions(
   source = "from",
   target = "to",
   value = "value",
-  title = "States"
+  TitleParams = TitleParams(text = "States")
 )
 ```
 
@@ -12082,7 +12082,14 @@ chart = pe.World(
     keys='id',
     interval=1000,
     emphasize='none',
-    views=[pe.Points(data=evo, x='x', y='y', title='Counter positions')],
+    views=[
+        pe.Points(
+            data=evo,
+            x='x',
+            y='y',
+            TitleParams=pe.TitleParams(text='Counter positions'),
+        ),
+    ],
     columns=1,
 )
 ```
@@ -12123,7 +12130,7 @@ chart <- World(
       data = evo,
       x = "x",
       y = "y",
-      title = "Counter positions"
+      TitleParams = TitleParams(text = "Counter positions")
     )
   ),
   columns = 1
@@ -12466,13 +12473,13 @@ chart = pe.World(
             data=base,
             x='region',
             y='amount',
-            title='Takings',
+            TitleParams=pe.TitleParams(text='Takings'),
         ),
         pe.Bars(
             data=base,
             x='region',
             y='plan',
-            title='Plan',
+            TitleParams=pe.TitleParams(text='Plan'),
         ),
     ],
 )
@@ -12536,13 +12543,13 @@ chart <- World(
       data = base,
       x = "region",
       y = "amount",
-      title = "Takings"
+      TitleParams = TitleParams(text = "Takings")
     ),
     Bars(
       data = base,
       x = "region",
       y = "plan",
-      title = "Plan"
+      TitleParams = TitleParams(text = "Plan")
     )
   )
 )
@@ -12895,13 +12902,13 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            title='Takings',
+            TitleParams=pe.TitleParams(text='Takings'),
         ),
         pe.Bars(
             data=sales,
             x='month',
             y='plan',
-            title='Plan',
+            TitleParams=pe.TitleParams(text='Plan'),
         ),
     ],
     columns=2,
@@ -12940,13 +12947,13 @@ chart <- Display(
       data = sales,
       x = "month",
       y = "amount",
-      title = "Takings"
+      TitleParams = TitleParams(text = "Takings")
     ),
     Bars(
       data = sales,
       x = "month",
       y = "plan",
-      title = "Plan"
+      TitleParams = TitleParams(text = "Plan")
     )
   ),
   columns = 2,
@@ -13746,7 +13753,7 @@ chart <- Lines(
 <details>
 <summary><a id="example-update-continue"></a>Replace the table and keep editing</summary>
 
-Update(chart, data=revised, title=...) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
+Update(chart, data=revised, TitleParams=TitleParams(text=...)) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
 
 <details>
 <summary>Python / Polars</summary>
@@ -19711,7 +19718,10 @@ chart = pe.Bars(
 with pe.Live(chart) as live:
     print(live.url)
     live.wait_ready()
-    receipt = pe.Update(live, title='Live supplied bars')
+    receipt = pe.Update(
+        live,
+        TitleParams=pe.TitleParams(text='Live supplied bars'),
+    )
     live.wait_painted(receipt)
     observed = pe.Snapshot(live)
 ```
@@ -19755,7 +19765,9 @@ server <- function(input, output, session) {
   observeEvent(input$rename, {
     Update(
       live,
-      title="Live supplied bars"
+      TitleParams=TitleParams(
+        text="Live supplied bars"
+      )
     )
   })
 }

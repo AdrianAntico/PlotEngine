@@ -116,9 +116,16 @@ test_that("typed native construction and explicit data updates reuse admitted li
 
 test_that("canonical constructor stack and native 3D axis formals remain usable", {
     d <- data.table::data.table(x = c("A", "B"), a = c(1, 2), b = c(3, 4))
-    c <- Areas(d, x = "x", y = c("a", "b"), stack = "total")
+    c <- Areas(d, x = "x", y = c("a", "b"), SeriesParams = SeriesParams(stack = "total"))
     expect_equal(vapply(PlotOption(c)$series, `[[`, "", "stack"), c("total", "total"))
-    expect_error(Update(c, stack = "other"), "cannot replace admitted")
+    expect_error(Update(c, SeriesParams = SeriesParams(stack = "other")), "cannot replace admitted")
+    g <- data.table::data.table(month = c("Jan", "Feb"), region = c("Harbor", "Market"), amount = c(18, 16))
+    grouped <- Areas(g, x = "month", y = "amount", group = "region", SeriesParams = SeriesParams(stack = "total"))
+    expect_equal(unname(vapply(PlotOption(grouped)$series, `[[`, "", "stack")), c("total", "total"))
+    expect_true(all(vapply(PlotOption(grouped)$series, function(s) is.null(s$stackStrategy), logical(1))))
+    signed <- Bars(g, x = "month", y = "amount", group = "region", stacked = TRUE)
+    expect_equal(unname(vapply(PlotOption(signed)$series, `[[`, "", "stack")), c("supplied", "supplied"))
+    expect_equal(unname(vapply(PlotOption(signed)$series, `[[`, "", "stackStrategy")), c("samesign", "samesign"))
     f <- tempfile(fileext = ".rds")
     Save(c, f)
     expect_equal(PlotOption(Open(f)), PlotOption(c))

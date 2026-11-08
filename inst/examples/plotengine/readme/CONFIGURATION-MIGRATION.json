@@ -1,12 +1,12 @@
 {
   "baseline": "8232ff86197828a4bf38e565204d4fb1d0168d28",
   "prior_presentation_code_sha256": "f6794ce2da72e8a5fc525b41967dc8302d7d0ab0a430431413a86c4503ef6a9a",
-  "current_presentation_code_sha256": "f11e8976636b5cd6b8602930c90c661740cbf30e629fe96e76d01bdbc5860c25",
+  "current_presentation_code_sha256": "dae1f1b0a5e079cc3700ee3d07b9aad9bb0a42235ff3dbc39c31b2513be63bb4",
   "preserved_mappings": 266,
   "preserved_programs": 344,
   "preserved_images": 326,
   "preserved_themes": 32,
-  "installed_executed_changed_programs": 122,
+  "installed_executed_changed_programs": 210,
   "changes": [
     {
       "source": "inst/examples/plotengine/readme/lines-single-common.py",
@@ -193,14 +193,14 @@
     {
       "source": "inst/examples/plotengine/readme/points-single-common.py",
       "before_sha256": "1b27152f88c2f2fe1b1d0da7515ed1e3375b5b9bb0bc913fec15302c8b6eccf8",
-      "after_sha256": "804b3f8bfab94ad01c234c9a0b174e98d9766d5d5b31a46bfa69512a8bc9d1d4",
+      "after_sha256": "0713f07e83c628cefe89cbd824892a38ea67958257bf5d242e31cd2faf2260aa",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-single-common.R",
       "before_sha256": "99a205b735cc2734fb7188b20ed0760350f8a3d5af9f10cfb6aeba0d79141618",
-      "after_sha256": "02e9f9a21e48da4b40b7de60aa2a1fb8f0b2ca66b40280e113ec21264549a87e",
+      "after_sha256": "f724f596dbbcfc41c72d7ca98318af87480060cad1d99ba2982ab745cdbbf94f",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
@@ -861,6 +861,622 @@
       "after_sha256": "9802588ae5c93c1dc6c9749fe9e00614dfa35637371278004c313f124eff641e",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-minimal.py",
+      "before_sha256": "952dad54a8b8e02d65dc68194e0e97d470a55c64a656e0a8280f3acbaed2cd86",
+      "after_sha256": "b34593e621529d4a6d9171c2018248c71d65ba590e4bd4fb96c70cc8ee566999",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-single-minimal.R",
+      "before_sha256": "6b38d635273fe255ecc3650e754388b6e754690835fda99f044e7e7827d463f3",
+      "after_sha256": "dc689eee30b032b523a612385c77a96044ebd527fe82a468de2991adbf448350",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-minimal.py",
+      "before_sha256": "c2f303766855d8a40448442620da03f90659a146c13960c0d503bae0e2062073",
+      "after_sha256": "8598ee7a05bd45c59daf7326fef0de8fad306c6f3e440734ef99b6e8d4aba824",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-grouped-minimal.R",
+      "before_sha256": "0446ef0c1ca1528e37d7ada3a606eb4a8ac3bbf7668be9bbe35ef1226d36e9b0",
+      "after_sha256": "39337f18d4a6b4ccba1f78f3834cea6c79159264cf25b13ecfa4899676084ae5",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.py",
+      "before_sha256": "a7995842637b7505e6df1200c030f9765e1e7d58bf457333fcc8957c90e060fc",
+      "after_sha256": "4d702b3d6eab316a0adf76d6b4881e87bf825b171c7f5d0df14a6c66b27c4b94",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/lines-facet-minimal.R",
+      "before_sha256": "fd4f7d84c6c11960e8c1ea6479f6c0d9410cc95d4ae160152e5cfc94585fc4ce",
+      "after_sha256": "cb02d5602e7a7fc755d6d137e980165380d2e2e635ef38fc58006e36e86db522",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-minimal.py",
+      "before_sha256": "fa07b186b5ce8a36501990b3c892e50b70e5451df57b8f74720cad8269ab982f",
+      "after_sha256": "0d41192499cabeeb70bcdce9c2fb45b52bd86121ffb27ad3ac050938c3186fd3",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-single-minimal.R",
+      "before_sha256": "d2535f417b5c00f52057085e4adb036c5424a0c594594f50dd12d28499754436",
+      "after_sha256": "699d4800cececea115c8bc27f864a7fadaeb94fa7faa0c2d76ef5d13538a3c84",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-minimal.py",
+      "before_sha256": "9cb780c82c22afbe24bff1c94092eec5f87fbf275e76c3a3910057a18584a58f",
+      "after_sha256": "f9516851eb149b386735029c18e9c5a3c3b4b10cdf60532c5e3af05df845d81c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-minimal.R",
+      "before_sha256": "3ff043aba0a58406c777bee46a57cbc0e8954f90fecd147fb42f88659df50e33",
+      "after_sha256": "ea79859639d9c382e1bcdeff22a7babd1b965ca0b0a2e19314eb366400b97929",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-advanced.py",
+      "before_sha256": "ea3c97b187b2f38283d7e679ad883f7b973e024469abc36ac63a27c05f941749",
+      "after_sha256": "5aefa55ea75488b42c724f0423ac68d462b84ff3031cc175a7b4ba26fc2b13a5",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-grouped-advanced.R",
+      "before_sha256": "3745fc9ac1f279df7890d7a040b7db2cfc55f131a2bdd5ae47250128352ec205",
+      "after_sha256": "ab952cfd7b2c7866425f600cef6a9807c807efac7f3dd6f8e7868e0f692213ee",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.py",
+      "before_sha256": "234168b75cf264ee1b27ad30d61d7f377e30d805984ef5765b86a366b050a07b",
+      "after_sha256": "4f41b0a847595066ddbb8aa45e06c4c2b4978e697524d673d4d80ca0366ba8fd",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bars-facet-minimal.R",
+      "before_sha256": "6a6b6ca5a1e2073aafd70647fc8ba83de4daf37cd587bfade93c48fcfa9ea7c6",
+      "after_sha256": "9a6361cf66b563b36c7e4006179c35c5c744f83bd3f5b5a5b44257ba7c5787fc",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-minimal.py",
+      "before_sha256": "4efe3179f3b5504ae41900a880e91b3854e28e3f597851e0c6e359870f28432b",
+      "after_sha256": "b99b9422123ca0fad77a561c0e55f7e09016ff03a7f92ec23a541fb6f3a6a148",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-single-minimal.R",
+      "before_sha256": "42fbdcce1a83afe5f1c30086a82253d96f0fdf2af25f75d7b425b719883f2994",
+      "after_sha256": "80d73e9bc98bafb73a569d6e3cef42276a9424fa00afa0f153dbb399040d46b9",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-minimal.py",
+      "before_sha256": "77e5c61b3f29c6d28bad6d31712e2ba0a1d5e07e6b13495d976fa15e799ed5cc",
+      "after_sha256": "ef0e6149616c0356d41568c23c026caba780cca232e2b201f9a2ff1ded854dbe",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-minimal.R",
+      "before_sha256": "c28a9593f748bff0f009ad6db66ef39660dee0e83e311d5dc15f3bf88f780a28",
+      "after_sha256": "aeca7031bdf54ffe15980bd7af0f3184e2b87697982f4800920092087bb2791e",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-advanced.py",
+      "before_sha256": "6e2d31c9ad29c394ffd404a7778959c2fc3b86ca1f279597f8289b1cae315bcf",
+      "after_sha256": "403238b9d94ed313e5075d6848bc43bb9fe475e63c9350352d882c1b0436d3c1",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-grouped-advanced.R",
+      "before_sha256": "23959382581656c2e77243d09240c6d8d20bca6eb39f20f3fc2852d9aa916e96",
+      "after_sha256": "e0176556db727345672386e2c006cb025232801f69dbf45dffb96b290ca880ea",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.py",
+      "before_sha256": "be1f60b822f79963efc90117fb58f2d98bbe6ab9ee2ea49d1935b51b8775de69",
+      "after_sha256": "2cbf2afd1d601d001686a1269d97bc8a79c743fe5d1daa0825d6c7ee4fc24309",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/areas-facet-minimal.R",
+      "before_sha256": "93f0a2d2bef06a307e9120a9bc375e736aeb8719575753d03675d52346640d17",
+      "after_sha256": "ab15e7b582488476a8c612a62eedfe3a4680d75b40dc262ef828f136477c2751",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-minimal.py",
+      "before_sha256": "2731fd927af8b9c25105f6acb1418bf0cb09af1bac437eb1e02b30f502fe0685",
+      "after_sha256": "295a57ad6bfa783c7aa9f85ffa21b25da79b1ee362dd1870a034c4ef570a7363",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-single-minimal.R",
+      "before_sha256": "ff1203016289c3f64e497afc2382142cb30c4e9aedbf56a1ba794eb2f4d5033f",
+      "after_sha256": "8addb83095878f935d535887960080cbde18d61d92c9d76b607d72be0f61d2a7",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-minimal.py",
+      "before_sha256": "830b7299015599efc36b0484a4b90a6d142843ba5db18d2f702348bcb0e2d6ab",
+      "after_sha256": "333eb41787522070ecdc7c560b918e165355b5fdc4873bfa02bb8b913ed8d846",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-minimal.R",
+      "before_sha256": "d50bd8686b4bc3f750b44a1f3a6846b04cb4f7e0a37d3b255dc546b9dee726e2",
+      "after_sha256": "061c059554800f08f256b9eec92da2c0187d7965c23c0fd6bd7b287e4bba4c14",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-common.py",
+      "before_sha256": "a2bfd12f1d151908ced150034b21c267fbb5896e0314aab59fa8066e0fcc86e5",
+      "after_sha256": "9d3b3f3fba4d037a64a5c7a6a6109c07ea3f5080bd97399233d9dd395b84b8f3",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-grouped-common.R",
+      "before_sha256": "2c38e77db13f6fc52af886dcee5655ecba6e58455d4ef6d671f866ded2c4c055",
+      "after_sha256": "3b979e4b082e594eee03b057f70626e3e00cc8138d9a8935c9d2bd51c9285e6e",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.py",
+      "before_sha256": "624b20d05b7a4e0f09af2b2be76bd89e2c6b9b6d09f842a0d88135fb350c85fa",
+      "after_sha256": "599322afd3456bb2a03a11b8deebf44d0d51903e5bc9e63e759ce2725a9204dc",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/points-facet-minimal.R",
+      "before_sha256": "ac020578be69de783ca0ff64e0de09f10426a2e75d75045a239dda7977bea661",
+      "after_sha256": "11955dc7eb64b814030b0b6ebf899133eaa6a2fd885f8331bdddad8b8237a53c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-minimal.py",
+      "before_sha256": "55241c7a15c23f6cc8b1bfa27076a0c558635bcfc75c9ff5c46d04c7d0a7b40e",
+      "after_sha256": "3d998ac72910a1a8eeed4d169f4a13f5dae1cf1c5291fc4c4052d3819c3ee692",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-minimal.R",
+      "before_sha256": "147faf7d4ef1dbcfb2629446714a23a646153e43fb886d1c9a1bb6ad4bbd7cb1",
+      "after_sha256": "756b2fc4cb56aaf94c0d2697681a5c0bcee22cb9bb59fe5bce8ead6a9c8ae113",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-common.py",
+      "before_sha256": "18fac26785397b4fa81617823fef5fde6c729c893c48321ec81705d55d907416",
+      "after_sha256": "f1e3d95c99269ede6c2fb6908b059f5e2d218f017dc05d4e75f88d1344dc1871",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-common.R",
+      "before_sha256": "4b61b228a5e99cfb7bccc4bdb70bd67bebf3cef85aa67038945bd529cdaa7202",
+      "after_sha256": "fb20702f143256ef38030f120675bcd6d90ea44777256662b69fae1ff23e94b8",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.py",
+      "before_sha256": "76ac38715ef9b4f52977aed91393c41dcd6c4721a16d1b9354e484b50aa35973",
+      "after_sha256": "54097e35d2f10dddae0122f7a38fe216f1b8bdaf5c95ca2517c4d66d963aab41",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/pie-advanced.R",
+      "before_sha256": "2665512f4d425e85b67f019c2f3feffe3f51f5dffa99a7415b95fe736423489f",
+      "after_sha256": "54f0bc76fcc3e45f8bb3bad89188ad6e1d2c53ebe19fe8fe231070b434137128",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-minimal.py",
+      "before_sha256": "76d6d2fdac5f787a3c65aea73d7ba7a5ef81243c4e7c0ecec10eaa9eb0164d51",
+      "after_sha256": "35ddb245ff3e362f0df8fd77017fd61dd5ccacbb7cd0195db06793b5c407a016",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-minimal.R",
+      "before_sha256": "9134637f95ed37536ddc3b2596a95053b5dbe20d46316fe34016c357854e92f4",
+      "after_sha256": "ecaaea80c6708f9a28cc4ac303b1f25a3238f5b91a6bb415f192e2258ca54f78",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/funnel-common.py",
+      "before_sha256": "458c90921f4dd9c6cf923aac5eee1c2d8ed3c937239dfe4d1b4d87f0110c5964",
+      "after_sha256": "5d36dbe2a266edf56133738c0c71167b1b4fe499969d495a7d6d08708b6df99d",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-minimal.py",
+      "before_sha256": "f9282191bbabcc0e7ad16a9ce80359b7213fb0fc525f36331f9176400a948172",
+      "after_sha256": "642512d15ed3d5c8da95d14f6a565c84579f806f1dcdabb524d484e68c369bc0",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/gauge-minimal.R",
+      "before_sha256": "737279a247150ccda05af756eee969248c3631f6755906a843d3dc19f3f3efb6",
+      "after_sha256": "5dd95f8bddd4e3de02d59f460c98e011f7bd9e5c415cbfa7d6afdfd47cd210cd",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-minimal.py",
+      "before_sha256": "d1109bf68245b07457b32b5e2060647eecbb01a1b6d39b35198a9ad40ab91283",
+      "after_sha256": "160ff84d8298bf7f5e8af5152c39dbf44042811be6a466a6f62a80ae9cad5668",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/histogram-minimal.R",
+      "before_sha256": "a806e849fcbb18cab81e6b52ce0557edd70bf010e73daf9710b077e519e36275",
+      "after_sha256": "5fd117313a1fda87a43aa85e3532ceaa9113ddea44fd08ea7a00408ad3dac01d",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-minimal.py",
+      "before_sha256": "842f6e1ce3ffccb41b0093043dd9ec916c5ea5960bedcf0d5aa64c168fd1d2e4",
+      "after_sha256": "c73e33777eb1f79125b966afdf0b205833dbd40e279c1410e9f17581e9295495",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/boxes-minimal.R",
+      "before_sha256": "f516249b917551a4ac5810f0044d8972095bf26b703f0367788e9f59a7dc85bf",
+      "after_sha256": "44eb96fd6229adb89027891ee2eed5af15da945b1e47a52f8d3b5addb071ab19",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-minimal.py",
+      "before_sha256": "500244dfa945309868605c773cf864563bd2f35753e4fa078ca9f4656ef95295",
+      "after_sha256": "b801e37bad47be0604cb8e92e474c6338d9bb103fb4752c3cfde160006f23c55",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/distribution-minimal.R",
+      "before_sha256": "130897935c138189a4978b4d1a81f41045805881e8008b7787d2c7426f3b907f",
+      "after_sha256": "41f2f5c784e590cbf64caf25690ef2f8bc73d77b4810af673c81d1841a7db63f",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-minimal.py",
+      "before_sha256": "83fa197d986b9161ca9f89332d418d15a426338c2faca9ed1ba0b20d0266a219",
+      "after_sha256": "6c35c04ca0ea163ea196d1ec3f2538d6f1fb1a6e88924d4757c8b387119203a9",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/heatmap-minimal.R",
+      "before_sha256": "d527bb7fff4fee05f24fef006b0a0c3c888e68b83d807a8f3d3d6ef45727d03d",
+      "after_sha256": "bd794f7b4b2a48263bb55252dd03fe7a6877b7a52a9ad8459efd1f8d37da363d",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-minimal.py",
+      "before_sha256": "91a8e231d17050169b3c06ab71c8981228a83ec3163eef3cea1eeaaa504bbf70",
+      "after_sha256": "250ae7ba613dea90dd255461b3d9ded4fe6be26cf60312b12d52ad024da80be9",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/candles-minimal.R",
+      "before_sha256": "9d776fe633c49557ae3b59a77528f642092e546c96137e9075b522a7c18807f9",
+      "after_sha256": "078d0a3fa9d890d3148b2e0739eb2883c24db94abc079de815ae1a07d90a9205",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-minimal.py",
+      "before_sha256": "c4daf06f5cad19581c55cb0feffadf189edefe38221f47f1cc5a2b9aac16ec81",
+      "after_sha256": "09a607d09e0d188cc896e3d03bca223f393ffe0444711ce1b7c89c0fee48075c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/forest-minimal.R",
+      "before_sha256": "d59985c66c5654b50c2a7f4d918041d24ccf72349c1b2e906d6089a013d4efec",
+      "after_sha256": "c3b783bada3966e35cdfa7ae16e3578b839078aa1716c5dc50760f381681a26c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-minimal.py",
+      "before_sha256": "0ef7461fd281f2b209a679f6b562fcd52642e00d2b79257625498f2dd070a7e2",
+      "after_sha256": "8fb78b24854ce3d2e5920cf0afaef2ea237df4a0f5087d0077c44d4c2561579e",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/treemap-minimal.R",
+      "before_sha256": "768441af72b21a8119ad70f0fa3c87f8407bc6b641e001a648a47271e1a2e34e",
+      "after_sha256": "73633791a63f1dd6d422b1de3562476bb3c11e099871692d05504ac11da7c439",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-minimal.py",
+      "before_sha256": "ea32a109ffe41a04397b78ff6d374c40137e976f28086a2393ab6a1094d0b102",
+      "after_sha256": "fe28fb9954978a5fc38d68d798aea875b9e7b00cd14e95eea51d4f0358039a21",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/parallel-minimal.R",
+      "before_sha256": "264d83519bd06f2f5edb2c113e37b43e80e4401f496437fb67cb229eabe0a125",
+      "after_sha256": "174d5a35b78441e86ace059ff53fbb935b5fbcffcb0515b05dba650065a11c9c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-minimal.py",
+      "before_sha256": "c8ef2617225e441d98b10d25b111c612849e811e95f2ba704ddff3b88a8fed71",
+      "after_sha256": "8b2f60c1e00a79092b77904038f10dd21dcdbb331c3410956ec335a43b705b8c",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-minimal.R",
+      "before_sha256": "f1763b7459c0f62abbd847493e1311f025e1c43b00c9729b05c8e53a72085ee8",
+      "after_sha256": "227858ccdd30e08ef1c1c0300162ac3a05dc4f200fc08515f76c9f864c8e9175",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-advanced.py",
+      "before_sha256": "bf6b11759a5db8f0bbace5055c7227eea6aff5be0dedc7436da6faa53af99fb0",
+      "after_sha256": "217e626c812e75a7047e2bc460abee7019f4fdc1dda8fe162729b77307e63990",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/diagnostics-advanced.R",
+      "before_sha256": "4dcf1ecc6e8cbe40ac93afa9dd1f45898162acd67ae3bb1f12eafe4696c676c7",
+      "after_sha256": "25b7360f6e1698858d647edfac7d9cc04db57c34fbdb3998dc451b8f74627cda",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-minimal.py",
+      "before_sha256": "dae4573809c7869db008eda1a79094630078bf01c86fe4ed72d3f22caa839ef0",
+      "after_sha256": "275fa54863b02e7a54032a2b9747b771ade28675e3ea803e242108ca3f5b8516",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/surface-minimal.R",
+      "before_sha256": "8b3a74bc698203aade180480ea42d5b9f3f2c82ba9c0c3098740aefec37a523b",
+      "after_sha256": "e23b0c4e806241363089cd2105b17fac102f53295fef51b0629bdfc097bdaa6b",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-minimal.py",
+      "before_sha256": "3e97f8019ead2af765177b6ef01ef69f64cdb127445ed287aa0cad011140536a",
+      "after_sha256": "ad90757f3ca0927271d8632269f12806458f963508b6e101aa6c6971d25e6bd9",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/radar-minimal.R",
+      "before_sha256": "85fd89acdf173c0495d99b9f7233fae6f4025b3a9203ea9e1109925022bfb296",
+      "after_sha256": "455542116afe5a8a3f8d4f7a47cb5212b980fe01a6cdddf020b28487030c6d25",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-minimal.py",
+      "before_sha256": "912b9f0ef9154f826f282ffe92caa68e2b56e27a45c8bf6a1e937f3a3d8d02bc",
+      "after_sha256": "f1ff153e19b0b83b1eed4c150530c071793a540747a5c2bd8d45dcb5113d067e",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/bar3d-minimal.R",
+      "before_sha256": "5407347ea8e3004ef708066c12ead113735e84f772e9850809727532c1f682fd",
+      "after_sha256": "107aa02b606e73a24e4736ef8b3196637339e84336419d0a8dcfa791e0637194",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-minimal.py",
+      "before_sha256": "55925fa57a1fb811edbb9273535c8eb986984a4c7a0f0106fb9ec87f282924b5",
+      "after_sha256": "f2f80598be99a7704d06001f9b5d85ece656e8c2fa421e113f3ccd441d085834",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/network-minimal.R",
+      "before_sha256": "c14f28fa01ce6e5c0e9e6cd527241d2a4c35e266d8668da173264a1be64f2b01",
+      "after_sha256": "4c95567a121c6587b63ca5a132b9d0f2d9cbca13702d63e3acc85ef9585ad5f4",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-minimal.py",
+      "before_sha256": "a5b5005c62fd311b677bd47f4b4ec822b78d33e66d69806e5cb9291136f3aded",
+      "after_sha256": "1606b715a056dcea29713a93221de9624926a48bdb0204d2786a30f8d2d15086",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/chord-minimal.R",
+      "before_sha256": "0c9677faa02abb26a2e6bd5ece4a3af37b33dbc06bc3935ce16c1da7a09a9ff7",
+      "after_sha256": "06c9284af7aaf6ea6b70cdc1a077d01e1aca54cd6bf5ebbad35272a3f2cf2d53",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-minimal.py",
+      "before_sha256": "52411fa5126717f6332cb394d423a597e67c6a04d1e21a1b131b07fe88168e7a",
+      "after_sha256": "13953b2823c770f7d2705d9044b49567d028d231581c46ee72b49e8558f0033b",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/calendar-minimal.R",
+      "before_sha256": "9ea8c2ea4c8ea10c06138ad64d7ccd2e066330ac765a421fa3d90a8187580fde",
+      "after_sha256": "2ab95863bde1ea25c7f751c5ce6910ccce2c77a248bf3b6d1a1e7f1e613761b0",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-minimal.py",
+      "before_sha256": "a6a7082660d732866d83734e5bb20827250c501f3416c036439fbe91f1a751d0",
+      "after_sha256": "e7a4aa512bb003af0c7d5ae690dc0957143c0f797b8d1197c91855396fa01941",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-minimal.R",
+      "before_sha256": "004bbe51437d31e641722c551a249666d18fd74736bbebf1a520dd84109b4edb",
+      "after_sha256": "1358489827e02bda4a045ca0892ca0e110b430ecd80b53e9ac5c40df074789e0",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-common.py",
+      "before_sha256": "588ee860d9587ce078c3ba4823f0982b630a99657e5aacf864ded28dfcffe7ba",
+      "after_sha256": "ace1bd6c1f17a01759dcc8759171f46c234891db1a0c1e0fb83c008effe06a45",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-common.R",
+      "before_sha256": "c8b0cf33093b8b910aa1ee550af0ab619d60446f0ef1028036f7962281173db9",
+      "after_sha256": "730a730233cac880cea38d4856a7746dee7c8ac9cba701ae67a46afbb7d507ec",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/tree-advanced.py",
+      "before_sha256": "109f8a1d00c8821715f5880155e4f69d5b7d03dcbf2dbc5e4a35b22cbba65172",
+      "after_sha256": "d97966593115c90bc5b0a7f5e422d2d69abcfae4d1b2042edbd3072b9d4bf455",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-minimal.py",
+      "before_sha256": "7be709b784f7c2c724721c4c311f1720b1b7285ecc5335b22cc63d5c4cc96fa3",
+      "after_sha256": "fd9740ae41495dcc9eab12596b19f678f1e03b32f6edbd338c26b2d984ad3186",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/scene-minimal.R",
+      "before_sha256": "6cf898be8d789db8df4e3bdd3bf4d1da6bbfbf7d58c579220474dd2f0920f358",
+      "after_sha256": "d3a8fa8d1fb2736ce806cc4214f109a97c8198b8b736b0eeaad29720bcaf5ddb",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-minimal.py",
+      "before_sha256": "8b2751b99299df7f179ad02a86db4fc531343e9451f3ddd3a8413b4f6fe92636",
+      "after_sha256": "718d8bd23ff21ffcdeba5686544e7df82f44eae12ab53351e173bfab61b34ed3",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/transitions-minimal.R",
+      "before_sha256": "9603b2cab06cdfe649adc85e98c3f5397f8fdfd0ace4b665819ce68e8af1cbbd",
+      "after_sha256": "8d2d2de5ca45810c203b56e145bd45b7e02ea6667ffa1541063911b0c0713963",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-minimal.py",
+      "before_sha256": "61d5a2dc84dd8e65882d8b0911d28826ed9bf234a5bd61bf93bc0cd52ddf2d78",
+      "after_sha256": "08ee4614ce8602239f1321f5a5acc42b82bcce12400544f8b6f730d4c1b86cb5",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/evolution-minimal.R",
+      "before_sha256": "d74ee49ff411fad46c2995930f1d06c690b5b01ba2c4303bf7ffd138835ca96a",
+      "after_sha256": "a7a0e11a5df6f1f7173406a307b28e040c695bd3f3835270bf0d7c2e98095d88",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-minimal.py",
+      "before_sha256": "c301fdde5654d4fad3969d83b74514a22a2c019eee0cbfb4225687464b3295a7",
+      "after_sha256": "c98df16f18b2b6ec3220734b77388c5029371698feed18f6b481acb2e6944bba",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/world-minimal.R",
+      "before_sha256": "96ad90ce51067cb5b9190a1291903422b783d9d0c6ebd071f01993f58d53592f",
+      "after_sha256": "8a4638d77424d2a29bf7e6af661e9554610e016532b4fcd2bdddbcefac455035",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-minimal.py",
+      "before_sha256": "c111d5df11b6152e0a41ed90bdd5598f795eebe05eea00a77119fbbb0d3c7f41",
+      "after_sha256": "34ec844703efc69184c33da08379035b3128ef828a0e41f8d45d704c1d86c455",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
+    },
+    {
+      "source": "inst/examples/plotengine/readme/display-minimal.R",
+      "before_sha256": "b3bdf0bc9676f7a2634445c3dfce65fc443b5c7d2053a8676cb67832dd393100",
+      "after_sha256": "120864c498f132a3601da0f4a7ea710b5d3c1cb0da4e3511a9d442ca0ef2a23f",
+      "installed_execution": true,
+      "images": "retained; typed helper migration preserves native presentation; representative browser verified"
     }
   ],
   "scope": "Canonical typed configuration migration; supplied prepared-table literals and image references protected by existing regression tests. No screenshot regeneration: public syntax lowers into existing native options; current responsive native behavior verified separately."

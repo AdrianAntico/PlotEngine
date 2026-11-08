@@ -36,5 +36,5 @@ chart <- Points(
     top = "middle",
     orient = "vertical"
   ),
-  symbolSize = 16
+  SeriesParams = SeriesParams(symbolSize = 16)
 )

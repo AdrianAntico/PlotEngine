@@ -22,23 +22,23 @@ def pairs(table):
 charts = {
     'pie-shares': vi.Pie(
         shares, 'name', 'value', theme='studio', zoom=False, height=460,
-        title='Supplied channel values',
+        TitleParams=vi.TitleParams(text='Supplied channel values'),
     ),
     'donut': vi.Pie(
         donut, 'name', 'value', hole=58, theme='nocturne', zoom=False, height=460,
-        title='Supplied regional values',
+        TitleParams=vi.TitleParams(text='Supplied regional values'),
     ),
     'pie-many': vi.Pie(
         many, 'name', 'value', theme='editorial', zoom=False, height=460,
-        title='Supplied channel values, including a zero',
+        TitleParams=vi.TitleParams(text='Supplied channel values, including a zero'),
     ),
     'rose': vi.Pie(
         rose, 'name', 'value', rose='radius', theme='copper', zoom=False, height=460,
-        title='Supplied quarter values',
+        TitleParams=vi.TitleParams(text='Supplied quarter values'),
     ),
     'pie-native': vi.Pie(
         shares, 'name', 'value', theme='ink', zoom=False, height=460,
-        title='Native slice colors',
+        TitleParams=vi.TitleParams(text='Native slice colors'),
         native={
             'color': NATIVE,
             'series': [{'itemStyle': {'borderColor': '#1C1917'}}],
@@ -46,7 +46,7 @@ charts = {
     ),
     'pie-aurora': vi.Pie(
         aurora, 'name', 'value', theme='aurora', zoom=False, height=460,
-        title='Supplied owned, partner, and field values',
+        TitleParams=vi.TitleParams(text='Supplied owned, partner, and field values'),
     ),
 }
 

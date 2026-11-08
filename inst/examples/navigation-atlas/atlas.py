@@ -27,13 +27,13 @@ short = pl.DataFrame({"x": [1, 2, 3], "y": [4.0, 7.0, 6.0]})
 windowed = pl.DataFrame({"x": list(range(1, 13)), "y": [float(v) for v in range(90, 102)]})
 
 charts = {
-    "long_adaptive": vi.Lines(long, "x", "y", title="Supplied series"),
-    "thin_band": vi.Lines(thin, "x", "y", title="Thin band"),
-    "negative_band": vi.Lines(negative, "x", "y", title="Negative band"),
-    "both": vi.Lines(mixed, "x", ["a", "b"], zoom="both", title="Both axes"),
-    "short_x": vi.Lines(short, "x", "y", zoom="x", title="Explicit horizontal"),
-    "short_clean": vi.Lines(short, "x", "y", title="Short series"),
-    "authored": vi.Lines(windowed, "x", "y", zoom="both", title="Authored window").navigate(x=(10, 40), y=(20, 70)),
+    "long_adaptive": vi.Lines(long, "x", "y", TitleParams=vi.TitleParams(text="Supplied series")),
+    "thin_band": vi.Lines(thin, "x", "y", TitleParams=vi.TitleParams(text="Thin band")),
+    "negative_band": vi.Lines(negative, "x", "y", TitleParams=vi.TitleParams(text="Negative band")),
+    "both": vi.Lines(mixed, "x", ["a", "b"], zoom="both", TitleParams=vi.TitleParams(text="Both axes")),
+    "short_x": vi.Lines(short, "x", "y", zoom="x", TitleParams=vi.TitleParams(text="Explicit horizontal")),
+    "short_clean": vi.Lines(short, "x", "y", TitleParams=vi.TitleParams(text="Short series")),
+    "authored": vi.Lines(windowed, "x", "y", zoom="both", TitleParams=vi.TitleParams(text="Authored window")).navigate(x=(10, 40), y=(20, 70)),
 }
 
 assert charts["long_adaptive"].viewport()["x"]["enabled"]

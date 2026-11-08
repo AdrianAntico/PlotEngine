@@ -34,5 +34,5 @@ chart <- Bars(
     text = "Stacked counters"
   ),
   theme = "ink",
-  stack = "total"
+  SeriesParams = SeriesParams(stack = "total")
 )

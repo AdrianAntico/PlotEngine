@@ -15,11 +15,11 @@ def views(theme):
     def linked(chart):
         spec=chart.to_spec();spec['interactions']=interactions
         return vi.from_spec(spec,{name:chart.data(name) for name in chart.data_refs})
-    trend=linked(vi.Lines(data=data,x='x',y=['observed','context'],theme=theme,title='Supplied trajectories',height=440))
-    relation=linked(vi.Points(data=data,x='x',y='context',theme=theme,title='Unit relationship',height=340))
-    bars=vi.Bars(data=data,x='id',y='context',theme=theme,title='Supplied categories',height=340)
+    trend=linked(vi.Lines(data=data,x='x',y=['observed','context'],theme=theme,TitleParams=vi.TitleParams(text='Supplied trajectories'),height=440))
+    relation=linked(vi.Points(data=data,x='x',y='context',theme=theme,TitleParams=vi.TitleParams(text='Unit relationship'),height=340))
+    bars=vi.Bars(data=data,x='id',y='context',theme=theme,TitleParams=vi.TitleParams(text='Supplied categories'),height=340)
     intensity=vi.Heatmap(data=pl.DataFrame({'x':['A','B','A','B'],'y':['P','P','Q','Q'],'v':[-1.,0.,None,1.]}),
-                         x='x',y='y',value='v',domain=[-1,1],theme=theme,title='Supplied cells',height=340)
+                         x='x',y='y',value='v',domain=[-1,1],theme=theme,TitleParams=vi.TitleParams(text='Supplied cells'),height=340)
     return trend,relation,bars,intensity
 themes=['studio','nocturne','aurora','editorial','copper','ink']
 for theme in themes:
@@ -42,7 +42,7 @@ for theme in themes:
         edited.export(out/'edited.html')
         vi.Display(trend,relation,bars,intensity,columns=2).export(out/'automatic.html')
         vi.Display(primary=trend,detail=vi.Tabs(relation,bars,titles=['Relationship','Categories']),columns=2).export(out/'nested-tabs.html')
-        vi.Lines(data=data,x='x',y=['observed','context'],group='cohort',theme=theme,title='Supplied trajectories',height=440,display={'type':'grid','columns':2}).export(out/'facets.html')
+        vi.Lines(data=data,x='x',y=['observed','context'],group='cohort',theme=theme,TitleParams=vi.TitleParams(text='Supplied trajectories'),height=440,display={'type':'grid','columns':2}).export(out/'facets.html')
         relocated=board.relayout(layout=['main main cells','support support support'],widths=None)
         assert relocated.charts[0] is trend
         relocated.export(out/'relayout.html')

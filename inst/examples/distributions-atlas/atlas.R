@@ -37,15 +37,15 @@ north_chart <- vi_customize(north_chart, native=list(series=list(list(
   markArea=list(silent=TRUE, itemStyle=list(color='rgba(154,52,18,0.16)'), label=list(show=TRUE, position='insideTop', formatter=tail$name[[1]]), data=list(list(list(name=tail$name[[1]], xAxis=tail$x0[[1]]), list(xAxis=tail$x1[[1]]))))
 ))))
 plots <- list(
-  'hist-width'=Histogram(bins, 'lower', 'upper', 'count', ClosureVar='closure', design='studio', height=460, zoom=FALSE, title='Supplied bin widths and counts'),
-  'hist-native'=Histogram(bins, 'lower', 'upper', 'count', ClosureVar='closure', design='ink', height=460, zoom=FALSE, title='Native bin color', native=list(series=list(list(itemStyle=list(color='#B4532A', borderColor='#1C1917'))))),
+  'hist-width'=Histogram(bins, 'lower', 'upper', 'count', ClosureVar='closure', design='studio', height=460, zoom=FALSE, TitleParams=TitleParams(text='Supplied bin widths and counts')),
+  'hist-native'=Histogram(bins, 'lower', 'upper', 'count', ClosureVar='closure', design='ink', height=460, zoom=FALSE, TitleParams=TitleParams(text='Native bin color'), native=list(series=list(list(itemStyle=list(color='#B4532A', borderColor='#1C1917'))))),
   'density-tail'=north_chart,
   'density-south'=curve(south, 'A second supplied curve', 'aurora'),
-  'boxes'=Boxes(boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper', outliers=outliers, design='copper', height=460, title='Supplied five-number summaries'),
-  'boxes-compact'=Boxes(boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper', design='nocturne', height=240, labels=FALSE, title='Compact supplied summaries', native=list(toolbox=list(show=FALSE))),
-  'residuals'=Diagnostics(residuals, 'fitted', 'residual', kind='residuals', design='nocturne', height=460, zoom=FALSE, title='Supplied residuals. The dashed line is the origin, not a fit.'),
-  'calibration'=Diagnostics(calibration, 'predicted', 'observed', kind='calibration', design='aurora', height=460, zoom=FALSE, title='Supplied calibration and a supplied diagonal', native=list(series=list(list(markLine=supplied_line(diagonal$name[[1]], diagonal$x0[[1]], diagonal$y0[[1]], diagonal$x1[[1]], diagonal$y1[[1]]))))),
-  'roc'=Diagnostics(roc, 'fpr', 'tpr', kind='roc', design='ink', height=460, zoom=FALSE, title='Supplied ROC coordinates and a supplied diagonal', native=list(series=list(list(markLine=supplied_line(diagonal$name[[1]], diagonal$x0[[1]], diagonal$y0[[1]], diagonal$x1[[1]], diagonal$y1[[1]]))))),
+  'boxes'=Boxes(boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper', outliers=outliers, design='copper', height=460, TitleParams=TitleParams(text='Supplied five-number summaries')),
+  'boxes-compact'=Boxes(boxes, 'label', 'lower', 'q1', 'median', 'q3', 'upper', design='nocturne', height=240, labels=FALSE, TitleParams=TitleParams(text='Compact supplied summaries'), native=list(toolbox=list(show=FALSE))),
+  'residuals'=Diagnostics(residuals, 'fitted', 'residual', kind='residuals', design='nocturne', height=460, zoom=FALSE, TitleParams=TitleParams(text='Supplied residuals. The dashed line is the origin, not a fit.')),
+  'calibration'=Diagnostics(calibration, 'predicted', 'observed', kind='calibration', design='aurora', height=460, zoom=FALSE, TitleParams=TitleParams(text='Supplied calibration and a supplied diagonal'), native=list(series=list(list(markLine=supplied_line(diagonal$name[[1]], diagonal$x0[[1]], diagonal$y0[[1]], diagonal$x1[[1]], diagonal$y1[[1]]))))),
+  'roc'=Diagnostics(roc, 'fpr', 'tpr', kind='roc', design='ink', height=460, zoom=FALSE, TitleParams=TitleParams(text='Supplied ROC coordinates and a supplied diagonal'), native=list(series=list(list(markLine=supplied_line(diagonal$name[[1]], diagonal$x0[[1]], diagonal$y0[[1]], diagonal$x1[[1]], diagonal$y1[[1]]))))),
   'qq'={
     chart <- vi_distribution(vi_prepare_distribution(qq, 'qq'), 'qq', title='Supplied quantile pairs')
     chart <- vi_design_apply(chart, 'studio')

@@ -14,7 +14,7 @@ source={'package':'supplied-system-fixture','version':'1.0','commit':hashlib.sha
 qualification='Illustrative supplied value and bounds, not an estimate, confidence level, optimizer result or authority to act.'
 records=[evidence('outcome-'+row['id'].lower(),'Supplied outcome '+row['id'],row['outcome'],'outcome index',None,'positive',qualification,source) for row in selected.to_dicts()]
 ids=[r['evidence_id'] for r in records]
-line=vi.Lines(selected,'cost','outcome',title='Supplied resource / outcome states')
+line=vi.Lines(selected,'cost','outcome',TitleParams=vi.TitleParams(text='Supplied resource / outcome states'))
 interval=vi.Chart(vi.data_only_option(selected,label='id',estimate='outcome',lower='lower',upper='upper',title='Supplied bounds; no confidence level'))
 interval.save(out/'interval.vi');interval=vi.open_chart(out/'interval.vi')
 charts=[chart_from_visualization('supplied-path','Supplied path; visual joining only',line,ids,unit='outcome index'),chart_from_visualization('supplied-interval','Supplied bounds',interval,ids,unit='outcome index')]

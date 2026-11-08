@@ -79,23 +79,23 @@ for theme in themes:
     charts[f"path-{theme}"] = vi.Path3D(path, "x", "y", "z", theme=theme)
     charts[f"vectors-{theme}"] = vi.Vectors3D(vectors, "x", "y", "z", "xe", "ye", "ze", theme=theme)
 charts["surface-custom"] = vi.Surface3D(
-    surface, "x", "y", "z", title="Supplied elevation",
+    surface, "x", "y", "z", TitleParams=vi.TitleParams(text="Supplied elevation"),
     x_label="easting", y_label="northing", z_label="elevation, m", height=640,
     native={"grid3D": {"viewControl": {"alpha": 32, "beta": 50, "distance": 260}}},
 )
 charts["points-custom"] = vi.Points3D(
-    points, "x", "y", "z", title="Supplied observations", theme="editorial", symbol_size=12,
+    points, "x", "y", "z", TitleParams=vi.TitleParams(text="Supplied observations"), theme="editorial", symbol_size=12,
     native={"grid3D": {"viewControl": {"alpha": 28, "beta": 46, "distance": 210}}},
 )
 charts["path-custom"] = vi.Path3D(
-    path, "x", "y", "z", title="Supplied trajectory", theme="copper",
+    path, "x", "y", "z", TitleParams=vi.TitleParams(text="Supplied trajectory"), theme="copper",
     native={
         "grid3D": {"viewControl": {"alpha": 36, "beta": 24, "distance": 220}},
         "series": [{"id": "vi:geometry", "lineStyle": {"color": "#aa0000", "width": 4}}],
     },
 )
 charts["vectors-custom"] = vi.Vectors3D(
-    vectors, "x", "y", "z", "xe", "ye", "ze", id="name", title="Supplied vectors", theme="aurora",
+    vectors, "x", "y", "z", "xe", "ye", "ze", id="name", TitleParams=vi.TitleParams(text="Supplied vectors"), theme="aurora",
     native={"series": [{"id": "vector:short", "lineStyle": {"color": "#7c3aed", "width": 3}}], "grid3D": {"viewControl": {"alpha": 20, "beta": 55, "distance": 200}}},
 )
 started = time.perf_counter()
@@ -105,7 +105,7 @@ started = time.perf_counter()
 charts["vectors-dense"] = vi.Vectors3D(dense_vectors, "x", "y", "z", "xe", "ye", "ze", theme="nocturne")
 vectors_sec = time.perf_counter() - started
 hole = surface.head(2)
-charts["surface-incomplete"] = vi.Surface3D(hole, "x", "y", "z", title="Incomplete grid, no invented cells")
+charts["surface-incomplete"] = vi.Surface3D(hole, "x", "y", "z", TitleParams=vi.TitleParams(text="Incomplete grid, no invented cells"))
 
 opened = {name: save_open(chart, name) for name, chart in charts.items()}
 assert opened["surface-minimal"].option["series"][0]["data"] == opened["surface-studio"].option["series"][0]["data"]

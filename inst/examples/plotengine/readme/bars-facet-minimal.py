@@ -37,5 +37,5 @@ chart = pe.Bars(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    title='Counter takings',
+    TitleParams=pe.TitleParams(text='Counter takings'),
 )

@@ -10,25 +10,25 @@ reference <- data.table::fread(file.path(here, 'reference.csv'))
 level <- reference$level[[1]]
 mark <- reference$name[[1]]
 plots <- list(
-  'point-cloud'=Points(data=d, x='x', y='y', theme='nocturne', zoom=FALSE, height=460, title='Supplied points, one missing y'),
-  'point-groups'=Points(data=d, x='x', y='y', group='cohort', theme='editorial', zoom=FALSE, height=460, title='Supplied cohorts'),
+  'point-cloud'=Points(data=d, x='x', y='y', theme='nocturne', zoom=FALSE, height=460, TitleParams=TitleParams(text='Supplied points, one missing y')),
+  'point-groups'=Points(data=d, x='x', y='y', group='cohort', theme='editorial', zoom=FALSE, height=460, TitleParams=TitleParams(text='Supplied cohorts')),
   'point-bubble'=Points(
     data=d, x='x', y='y', color_by='score', size_by='mass',
     color_limits=c(0, 10), size_limits=c(0, 16), theme='aurora', zoom=FALSE, height=460,
-    title='Supplied score and mass'
+    TitleParams=TitleParams(text='Supplied score and mass')
   ),
-  'point-labels'=Points(data=labels, x='x', y='y', label_by='id', theme='copper', zoom=FALSE, height=460, title='Twelve supplied labels'),
-  'point-cohort'=Points(data=d, x='x', y='y', color_by='cohort', theme='studio', zoom=FALSE, height=460, title='Supplied cohort colors'),
+  'point-labels'=Points(data=labels, x='x', y='y', label_by='id', theme='copper', zoom=FALSE, height=460, TitleParams=TitleParams(text='Twelve supplied labels')),
+  'point-cohort'=Points(data=d, x='x', y='y', color_by='cohort', theme='studio', zoom=FALSE, height=460, TitleParams=TitleParams(text='Supplied cohort colors')),
   'point-reference'=Points(
-    data=d, x='x', y='y', theme='editorial', zoom=FALSE, height=460, title='A supplied level, not a fitted line',
+    data=d, x='x', y='y', theme='editorial', zoom=FALSE, height=460, TitleParams=TitleParams(text='A supplied level, not a fitted line'),
     native=list(series=list(list(markLine=list(symbol='none', lineStyle=list(type='dashed'), data=list(list(yAxis=level, name=mark))))))
   ),
   'point-select'=vi_selection(
-    Points(data=labels, x='x', y='y', theme='studio', labels=FALSE, zoom=FALSE, height=460, title='Select a supplied point'),
+    Points(data=labels, x='x', y='y', theme='studio', labels=FALSE, zoom=FALSE, height=460, TitleParams=TitleParams(text='Select a supplied point')),
     keys='id', mode='single'
   ),
   'point-symbol'=Points(
-    data=labels, x='x', y='y', theme='ink', zoom=FALSE, height=460, title='Native symbol and size',
+    data=labels, x='x', y='y', theme='ink', zoom=FALSE, height=460, TitleParams=TitleParams(text='Native symbol and size'),
     native=list(series=list(list(symbol='diamond', symbolSize=16)))
   )
 )

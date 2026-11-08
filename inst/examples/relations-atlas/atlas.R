@@ -35,13 +35,13 @@ long_links <- read_table("long-links.csv", c("source", "target"), "flow")
 flows <- read_table("flows.csv", c("source", "target"), "value")
 stages <- read_table("stages.csv", c("source", "target"), "value")
 plots <- list(
-  "network-circular" = Network(nodes, links, label = "label", weight = "flow", layout = "circular", design = "studio", height = 560, title = "Supplied directed links"),
-  "network-placed" = Network(placed_nodes, placed_links, label = "label", x = "x", y = "y", weight = "flow", design = "nocturne", height = 560, title = "Supplied coordinates"),
-  "network-long" = Network(long_nodes, long_links, label = "label", x = "x", y = "y", weight = "flow", design = "copper", height = 560, title = "Supplied long labels"),
-  "network-dense" = Network(dense_nodes(), dense_links(), label = "label", layout = "circular", design = "ink", height = 560, title = "Supplied ring of thirty nodes"),
-  "sankey-flows" = Sankey(flows, design = "editorial", height = 560, title = "Supplied flows, including a zero"),
-  "sankey-stages" = Sankey(stages, design = "aurora", height = 560, title = "Supplied flows across stages"),
-  "sankey-native" = Sankey(flows, design = "ink", height = 560, title = "Native node color", native = list(series = list(list(itemStyle = list(color = "#112233")))))
+  "network-circular" = Network(nodes, links, label = "label", weight = "flow", layout = "circular", design = "studio", height = 560, TitleParams = TitleParams(text = "Supplied directed links")),
+  "network-placed" = Network(placed_nodes, placed_links, label = "label", x = "x", y = "y", weight = "flow", design = "nocturne", height = 560, TitleParams = TitleParams(text = "Supplied coordinates")),
+  "network-long" = Network(long_nodes, long_links, label = "label", x = "x", y = "y", weight = "flow", design = "copper", height = 560, TitleParams = TitleParams(text = "Supplied long labels")),
+  "network-dense" = Network(dense_nodes(), dense_links(), label = "label", layout = "circular", design = "ink", height = 560, TitleParams = TitleParams(text = "Supplied ring of thirty nodes")),
+  "sankey-flows" = Sankey(flows, design = "editorial", height = 560, TitleParams = TitleParams(text = "Supplied flows, including a zero")),
+  "sankey-stages" = Sankey(stages, design = "aurora", height = 560, TitleParams = TitleParams(text = "Supplied flows across stages")),
+  "sankey-native" = Sankey(flows, design = "ink", height = 560, TitleParams = TitleParams(text = "Native node color"), native = list(series = list(list(itemStyle = list(color = "#112233")))))
 )
 for (name in names(plots)) {
   path <- file.path(out, paste0(name, ".rds"))

@@ -24,7 +24,7 @@ def test_clear_replace_and_reintroduce_components_keep_science(tmp_path):
         assert pe.PlotOption(pe.Open(path)) == pe.PlotOption(chart)
     with pytest.raises(ValueError, match='canonical native'):
         pe.Update(c, replaceMerge=['notAComponent'])
-    optional = pe.Update(c, title=None)
+    optional = pe.Update(c, TitleParams=pe.TitleParams(text=None))
     assert pe.PlotOption(optional)['title'] == []
     assert pe.PlotOption(optional)['dataset'] == before['dataset']
 

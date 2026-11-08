@@ -7,9 +7,9 @@ supplied<-data.table::data.table(label=LETTERS[1:12],
  lo=c(-.8,-.1,.2,-.5,.1,.2,-.2,-.7,0,.4,-.4,.2),
  hi=c(-.2,.3,.6,.1,.5,.8,.2,-.1,.4,.8,.2,.6))
 triangle<-data.table::data.table(a=c(1,0,0,.2),b=c(0,1,0,.3),c=c(0,0,1,.5))
-surface<-Surface3D(mesh,"x","y","z",title="Supplied nine-cell surface",design="nocturne")
-intervals<-Forest(supplied,"label","estimate","lo","hi",title="Supplied interval endpoints - fixture",design="nocturne")
-phase<-Ternary(triangle,"a","b","c",title="Supplied compositions",design="nocturne")
+surface<-Surface3D(mesh,"x","y","z",TitleParams=TitleParams(text="Supplied nine-cell surface"),design="nocturne")
+intervals<-Forest(supplied,"label","estimate","lo","hi",TitleParams=TitleParams(text="Supplied interval endpoints - fixture"),design="nocturne")
+phase<-Ternary(triangle,"a","b","c",TitleParams=TitleParams(text="Supplied compositions"),design="nocturne")
 support<-Display(phase=phase,aspects=list(phase=1))
 board<-Display(surface=surface,intervals=intervals,context=support,
  layout=c("surface surface intervals","context context intervals"),

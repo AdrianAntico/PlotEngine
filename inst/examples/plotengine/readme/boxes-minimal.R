@@ -21,5 +21,5 @@ chart <- Boxes(
   median = "median",
   q3 = "q3",
   upper = "upper",
-  title = "Summaries"
+  TitleParams = TitleParams(text = "Summaries")
 )

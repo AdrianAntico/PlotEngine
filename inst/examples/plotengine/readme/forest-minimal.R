@@ -20,5 +20,5 @@ chart <- Forest(
   estimate = "estimate",
   lower = "lower",
   upper = "upper",
-  title = "Supplied effects"
+  TitleParams = TitleParams(text = "Supplied effects")
 )

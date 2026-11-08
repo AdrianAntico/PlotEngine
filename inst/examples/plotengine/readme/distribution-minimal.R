@@ -17,5 +17,5 @@ chart <- Distribution(
   x = "x",
   y = "y",
   kind = "density",
-  title = "Curve"
+  TitleParams = TitleParams(text = "Curve")
 )

@@ -8,7 +8,7 @@ plots<-list(
      x="step",
      y="alpha",
      theme="nocturne",
-     title="A luminous supplied signal"
+     TitleParams=TitleParams(text="A luminous supplied signal")
  ),
  area_overlap=vi_customize(
      Areas(
@@ -16,7 +16,7 @@ plots<-list(
      x="step",
      y=c("alpha","beta","gamma"),
      theme="aurora",
-     title="Three supplied signals"
+     TitleParams=TitleParams(text="Three supplied signals")
  ),
      fill_opacity=.55,
      area_gradient=TRUE
@@ -26,9 +26,9 @@ plots<-list(
      data=d,
      x="step",
      y=c("beta","gamma"),
-     stack="total",
+     SeriesParams=SeriesParams(stack="total"),
      theme="copper",
-     title="Supplied composition"
+     TitleParams=TitleParams(text="Supplied composition")
  ),
      fill_opacity=.8,
      area_gradient=FALSE
@@ -41,7 +41,7 @@ plots<-list(
      domain=c(-1,1),
      palette=c("#3182bd","#F8FAFC","#ef6a55"),
      theme="nocturne",
-     title="Signed supplied matrix",
+     TitleParams=TitleParams(text="Signed supplied matrix"),
      height=540
  ),
  heat_editorial=Heatmap(
@@ -51,7 +51,7 @@ plots<-list(
      value="intensity",
      domain=c(-1,1),
      theme="editorial",
-     title="A temporal matrix",
+     TitleParams=TitleParams(text="A temporal matrix"),
      height=540
  ),
  heat_annotated=Heatmap(
@@ -61,7 +61,7 @@ plots<-list(
      value="intensity",
      domain=c(-1,1),
      theme="copper",
-     title="Supplied cell values",
+     TitleParams=TitleParams(text="Supplied cell values"),
      labels=TRUE,
      height=540
  ))

@@ -13,7 +13,7 @@ chart = pe.Surface3D(
     x='x',
     y='y',
     z='z',
-    shading='realistic',
+    SeriesParams=pe.SeriesParams(shading='realistic'),
     theme='nocturne',
     TitleParams=pe.TitleParams(
         text='Explore a supplied surface',

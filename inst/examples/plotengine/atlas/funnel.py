@@ -17,6 +17,5 @@ customized = pe.Update(
     chart,
     TitleParams=pe.TitleParams(text='Visits to commits', TextStyleParams=pe.TextStyleParams(fontSize=24)),
     TooltipParams=pe.TooltipParams(confine=True),
-    top=118,
-    bottom=28,
+    SeriesParams=pe.SeriesParams(top=118, bottom=28),
 )

@@ -64,7 +64,7 @@ for(theme in themes) {
   charts[[paste0("vectors-", theme)]] <- vi_vectors_3d(vectors, "x", "y", "z", "xe", "ye", "ze", design = theme)
 }
 charts[["surface-custom"]] <- Surface3D(
-  surface, "x", "y", "z", title = "Supplied elevation",
+  surface, "x", "y", "z", TitleParams = TitleParams(text = "Supplied elevation"),
   x_label = "easting", y_label = "northing", z_label = "elevation, m",
   height = 640, camera_distance = 260,
   native = list(grid3D = list(viewControl = list(alpha = 32, beta = 50, distance = 260)))

@@ -42,7 +42,7 @@ test_that("ambiguous flattening keeps canonical typed native hierarchy", {
 
 test_that("constructor stack remains an admitted role after reopening", {
     d <- data.table::data.table(x = c("A", "B"), a = c(1, 2), b = c(3, 4))
-    c <- Areas(d, x = "x", y = c("a", "b"), stack = "total", stackStrategy = "all", TitleParams = ComponentsParams(TitleParams(id = "main",
+    c <- Areas(d, x = "x", y = c("a", "b"), SeriesParams = SeriesParams(stack = "total", stackStrategy = "all"), TitleParams = ComponentsParams(TitleParams(id = "main",
         text = "Stack"), TitleParams(id = "note", text = "Supplied measures")))
     f <- tempfile(fileext = ".rds")
     Save(c, f)

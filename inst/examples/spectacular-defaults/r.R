@@ -11,7 +11,7 @@ for (theme in names(vi_designs()$entries)) {
     x="month",
     y="revenue",
     theme=theme,
-    title="Revenue and supplied plan",
+    TitleParams=TitleParams(text="Revenue and supplied plan"),
     height=350
   )
   points <- Points(
@@ -19,7 +19,7 @@ for (theme in names(vi_designs()$entries)) {
     x="cost",
     y="value",
     theme=theme,
-    title="Trade-offs across supplied units",
+    TitleParams=TitleParams(text="Trade-offs across supplied units"),
     height=350
   )
   experience <- Display(
@@ -37,14 +37,14 @@ density <- Areas(
   x="quantile",
   y="density",
   theme="nocturne",
-  title="Assumed normal density"
+  TitleParams=TitleParams(text="Assumed normal density")
 )
 mass <- Lines(
   data=states,
   x="quantile",
   y="cumulative",
   theme="nocturne",
-  title="Distribution mass, not confidence"
+  TitleParams=TitleParams(text="Distribution mass, not confidence")
 )
 world <- vi_world(
   data=states,

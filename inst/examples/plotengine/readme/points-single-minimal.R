@@ -26,5 +26,5 @@ chart <- Points(
   data = orders,
   x = "amount",
   y = "plan",
-  title = "Tickets and plan"
+  TitleParams = TitleParams(text = "Tickets and plan")
 )

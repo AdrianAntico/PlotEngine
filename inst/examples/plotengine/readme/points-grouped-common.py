@@ -40,5 +40,5 @@ chart = pe.Points(
         top='middle',
         orient='vertical',
     ),
-    symbolSize=16,
+    SeriesParams=pe.SeriesParams(symbolSize=16),
 )

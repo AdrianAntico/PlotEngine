@@ -60,7 +60,7 @@ low = float(min(dense_dt["low"].min(), dense_dt["high"].min()))
 high = float(max(dense_dt["low"].max(), dense_dt["high"].max()))
 charts["custom"] = vi.Candles(
     dense_dt, "day",
-    title="Supplied readings",
+    TitleParams=vi.TitleParams(text="Supplied readings"),
     zoom="both",
     font_family="Georgia",
     viewport={"x": (30, 70)},
@@ -70,7 +70,7 @@ charts["custom"] = vi.Candles(
         "borderColor": "#145C4A", "borderColor0": "#8C3A4E",
     }}]},
 )
-charts["authored"] = vi.Candles(dense_dt, "day", zoom="x", title="Authored window").navigate(x=(30, 70))
+charts["authored"] = vi.Candles(dense_dt, "day", zoom="x", TitleParams=vi.TitleParams(text="Authored window")).navigate(x=(30, 70))
 
 minimal = charts["minimal"].option
 assert axis_one(minimal["yAxis"]).get("scale") is True
@@ -105,7 +105,7 @@ assert charts["gap"].data().select("open").equals(gap_dt.select("open"))
 assert charts["authored"].viewport()["x"]["start"] == 30
 assert charts["minimal"].data().equals(base)
 assert charts["dense"].data().equals(dense_dt)
-other = vi.Candles(base, "day", title="Other")
+other = vi.Candles(base, "day", TitleParams=vi.TitleParams(text="Other"))
 changed = charts["minimal"].customize(title="Retitled")
 assert other.option["title"]["text"] == "Other"
 assert changed.option["series"][0]["data"][0][0] == minimal["series"][0]["data"][0][0]

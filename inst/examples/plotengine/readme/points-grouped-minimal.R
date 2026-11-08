@@ -27,5 +27,5 @@ chart <- Points(
   x = "amount",
   y = "plan",
   group = "region",
-  title = "By counter"
+  TitleParams = TitleParams(text = "By counter")
 )

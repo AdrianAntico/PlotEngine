@@ -81,6 +81,13 @@ def test_axis_and_zoom_signatures_name_their_constructors():
     assert 'index' in inspect.signature(pe.YAxisParams).parameters
     native = pe.XAxisParams(name='Month', index=0).native()
     assert native['name'] == 'Month' and 'index' not in native
+    assert list(inspect.signature(pe.TitleParams).parameters)[:3] == ['show', 'text', 'subtext']
+    assert list(inspect.signature(pe.LegendParams).parameters)[0] == 'show'
+    assert 'title' not in lines.parameters
+    for name in ('Network', 'Transitions', 'Update'):
+        assert 'layout' in inspect.signature(getattr(pe, name)).parameters
+    y_axis = list(inspect.signature(pe.YAxisParams).parameters)
+    assert y_axis[0] == 'show' and 'index' in y_axis and y_axis.index('show') < y_axis.index('index')
 
 
 def test_acceptance_example_resolves_named_children():

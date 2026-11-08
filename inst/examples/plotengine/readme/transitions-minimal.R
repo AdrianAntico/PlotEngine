@@ -23,5 +23,5 @@ chart <- Transitions(
   source = "from",
   target = "to",
   value = "value",
-  title = "States"
+  TitleParams = TitleParams(text = "States")
 )

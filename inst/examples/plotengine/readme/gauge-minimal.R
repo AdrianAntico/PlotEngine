@@ -15,5 +15,5 @@ chart <- Gauge(
   label = "name",
   min = 0,
   max = 100,
-  title = "Roaster"
+  TitleParams = TitleParams(text = "Roaster")
 )

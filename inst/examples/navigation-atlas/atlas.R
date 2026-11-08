@@ -24,13 +24,13 @@ same_rows <- function(chart, table, columns) {
 }
 
 charts <- list(
-  long_adaptive = Lines(long, "x", "y", title = "Supplied series"),
-  thin_band = Lines(thin, "x", "y", title = "Thin band"),
-  negative_band = Lines(negative, "x", "y", title = "Negative band"),
-  both = Lines(mixed, "x", c("a", "b"), zoom = "both", title = "Both axes"),
-  short_x = Lines(short, "x", "y", zoom = "x", title = "Explicit horizontal"),
-  short_clean = Lines(short, "x", "y", title = "Short series"),
-  authored = vi_navigate(Lines(windowed, "x", "y", zoom = "both", title = "Authored window"), x = c(10, 40), y = c(20, 70))
+  long_adaptive = Lines(long, "x", "y", TitleParams = TitleParams(text = "Supplied series")),
+  thin_band = Lines(thin, "x", "y", TitleParams = TitleParams(text = "Thin band")),
+  negative_band = Lines(negative, "x", "y", TitleParams = TitleParams(text = "Negative band")),
+  both = Lines(mixed, "x", c("a", "b"), zoom = "both", TitleParams = TitleParams(text = "Both axes")),
+  short_x = Lines(short, "x", "y", zoom = "x", TitleParams = TitleParams(text = "Explicit horizontal")),
+  short_clean = Lines(short, "x", "y", TitleParams = TitleParams(text = "Short series")),
+  authored = vi_navigate(Lines(windowed, "x", "y", zoom = "both", TitleParams = TitleParams(text = "Authored window")), x = c(10, 40), y = c(20, 70))
 )
 
 stopifnot(vi_viewport(charts$long_adaptive)$x$enabled)

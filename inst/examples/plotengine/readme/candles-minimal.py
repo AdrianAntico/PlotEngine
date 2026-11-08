@@ -32,5 +32,5 @@ print(candles)
 chart = pe.Candles(
     data=candles,
     x='day',
-    title='Sessions',
+    TitleParams=pe.TitleParams(text='Sessions'),
 )

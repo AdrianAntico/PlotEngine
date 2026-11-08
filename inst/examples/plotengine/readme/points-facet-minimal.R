@@ -30,5 +30,5 @@ chart <- Points(
   DisplayParams = DisplayParams(
     type = "grid"
   ),
-  title = "Tickets and plan"
+  TitleParams = TitleParams(text = "Tickets and plan")
 )

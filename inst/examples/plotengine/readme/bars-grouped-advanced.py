@@ -38,5 +38,5 @@ chart = pe.Bars(
         text='Stacked counters',
     ),
     theme='ink',
-    stack='total',
+    SeriesParams=pe.SeriesParams(stack='total'),
 )

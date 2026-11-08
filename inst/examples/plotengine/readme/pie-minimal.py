@@ -15,5 +15,5 @@ chart = pe.Pie(
     data=pie,
     label='name',
     value='n',
-    title='Counter mix',
+    TitleParams=pe.TitleParams(text='Counter mix'),
 )

@@ -46,13 +46,13 @@ chart <- World(
       data = base,
       x = "region",
       y = "amount",
-      title = "Takings"
+      TitleParams = TitleParams(text = "Takings")
     ),
     Bars(
       data = base,
       x = "region",
       y = "plan",
-      title = "Plan"
+      TitleParams = TitleParams(text = "Plan")
     )
   )
 )

@@ -55,13 +55,13 @@ chart = pe.World(
             data=base,
             x='region',
             y='amount',
-            title='Takings',
+            TitleParams=pe.TitleParams(text='Takings'),
         ),
         pe.Bars(
             data=base,
             x='region',
             y='plan',
-            title='Plan',
+            TitleParams=pe.TitleParams(text='Plan'),
         ),
     ],
 )

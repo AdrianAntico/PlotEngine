@@ -25,6 +25,13 @@ chart = pe.World(
     keys='id',
     interval=1000,
     emphasize='none',
-    views=[pe.Points(data=evo, x='x', y='y', title='Counter positions')],
+    views=[
+        pe.Points(
+            data=evo,
+            x='x',
+            y='y',
+            TitleParams=pe.TitleParams(text='Counter positions'),
+        ),
+    ],
     columns=1,
 )

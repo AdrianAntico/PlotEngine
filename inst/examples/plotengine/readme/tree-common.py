@@ -28,5 +28,5 @@ chart = pe.Tree(
     TitleParams=pe.TitleParams(
         text='Cafe roles',
     ),
-    orient='TB',
+    SeriesParams=pe.SeriesParams(orient='TB'),
 )

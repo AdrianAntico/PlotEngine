@@ -32,5 +32,5 @@ chart = pe.Pie(
     DisplayParams=pe.DisplayParams(
         type='grid',
     ),
-    roseType='area',
+    SeriesParams=pe.SeriesParams(roseType='area'),
 )

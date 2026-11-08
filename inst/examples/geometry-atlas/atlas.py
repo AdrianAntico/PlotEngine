@@ -32,15 +32,15 @@ many = pl.DataFrame({
 charts = {
     "forest-sparse-studio": vi.Forest(
         sparse, "label", "estimate", "lower", "upper", reference=0,
-        title="Supplied intervals", theme="studio", height=520,
+        TitleParams=vi.TitleParams(text="Supplied intervals"), theme="studio", height=520,
     ),
     "forest-long-editorial": vi.Forest(
         long, "label", "estimate", "lower", "upper", reference=0,
-        title="Supplied long labels", theme="editorial", height=520,
+        TitleParams=vi.TitleParams(text="Supplied long labels"), theme="editorial", height=520,
     ),
     "forest-dense-nocturne": vi.Forest(
         many, "label", "estimate", "lower", "upper", reference=0,
-        title="Supplied dense intervals", theme="nocturne", height=560,
+        TitleParams=vi.TitleParams(text="Supplied dense intervals"), theme="nocturne", height=560,
     ),
 }
 
@@ -108,7 +108,7 @@ for theme in themes:
     opened.export(OUT / f"forest-theme-{theme}.html")
 custom = vi.Forest(
     sparse, "label", "estimate", "lower", "upper",
-    reference=0, title="Supplied intervals", height=520, x_label="effect, supplied units",
+    reference=0, TitleParams=vi.TitleParams(text="Supplied intervals"), height=520, x_label="effect, supplied units",
     native={"series": [{"itemStyle": {"color": "#aa0000"}}]},
 )
 custom.save(OUT / "forest-custom.vi")

@@ -2,7 +2,7 @@ test_that('group composition helper remains serializable without title rewriting
  restored<-unserialize(serialize(.vi_present_groups,NULL))
  expect_identical(base::body(restored),base::body(.vi_present_groups))
  d<-data.table::data.table(x=1:2,y=1:2,g=c('\u6771\u4eac','Lab Y'))
- c<-Lines(d,'x','y',group='g',title='Keep',DisplayParams=DisplayParams(type='grid'))
+ c<-Lines(d,'x','y',group='g',TitleParams=TitleParams(text='Keep'),DisplayParams=DisplayParams(type='grid'))
  expect_identical(c$partition_labels,d$g)
  expect_identical(PlotOption(c$panels[[1]]$chart)$title$text,'Keep')
 })
