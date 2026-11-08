@@ -1,26 +1,25 @@
 \encoding{UTF-8}
 \name{AxisParams}
 \alias{AxisParams}
-\title{AxisParams typed configuration}
-\description{AxisParams is one container of named axis roles. Each child parameter matches its constructor.}
-\usage{AxisParams(`XAxisParams` = .pe_missing, `YAxisParams` = .pe_missing, `AngleAxisParams` = .pe_missing, `RadiusAxisParams` = .pe_missing, `SingleAxisParams` = .pe_missing, `ParallelAxisParams` = .pe_missing, `XAxis3DParams` = .pe_missing, `YAxis3DParams` = .pe_missing, `ZAxis3DParams` = .pe_missing)}
+\title{Vectorized axis configuration}
+\description{AxisParams configures one or more axes in a single call. axis selects the axis types. A repeated type numbers from zero. A scalar applies to every target. A vector has one entry per target and is never recycled. A native array stays one value.}
+\usage{AxisParams(axis = c("y", "y", "x"), name = c("Revenue", "Margin", "Month"), position = c("left", "right", "bottom"), nameGap = 25, ...)}
 \arguments{
-\item{XAxisParams}{One XAxisParams value, or ComponentsParams of XAxisParams when several x axes are required.}
-\item{YAxisParams}{One YAxisParams value, or ComponentsParams of YAxisParams.}
-\item{AngleAxisParams}{One AngleAxisParams value, or ComponentsParams of AngleAxisParams.}
-\item{RadiusAxisParams}{One RadiusAxisParams value, or ComponentsParams of RadiusAxisParams.}
-\item{SingleAxisParams}{One SingleAxisParams value, or ComponentsParams of SingleAxisParams.}
-\item{ParallelAxisParams}{One ParallelAxisParams value, or ComponentsParams of ParallelAxisParams.}
-\item{XAxis3DParams}{One XAxis3DParams value, or ComponentsParams of XAxis3DParams.}
-\item{YAxis3DParams}{One YAxis3DParams value, or ComponentsParams of YAxis3DParams.}
-\item{ZAxis3DParams}{One ZAxis3DParams value, or ComponentsParams of ZAxis3DParams.}
+\item{axis}{Axis type or types: x, y, angle, radius, single, parallel, x3D, y3D or z3D.}
+\item{index}{Optional zero-based slot for each target. Omission numbers repeated types from zero.}
+\item{name}{Axis name. A scalar broadcasts. A vector assigns one name per target.}
+\item{position}{Axis position. A scalar broadcasts. A vector assigns one position per target.}
+\item{nameGap}{Gap between the axis name and the axis line.}
+\item{...}{Remaining fields match the targeted axis role. Every supplied property must be valid for every targeted axis.}
 }
-\details{index belongs to the role constructor and is not a native ECharts property. Empty ComponentsParams() of a role retires that role. Chart-level AxisParams is not a ComponentsParams collection.}
+\details{Direct XAxisParams, YAxisParams, AngleAxisParams, RadiusAxisParams, SingleAxisParams, ParallelAxisParams, XAxis3DParams, YAxis3DParams and ZAxis3DParams remain chart arguments. One AxisParams call and a direct constructor must not configure the same axis. A value that is both a native array and one entry per axis refuses. Use perTarget(values=...) with one positional value per axis for that case. index is not emitted as a native ECharts property. Supplied ids select an existing axis and are not reordered.}
 \value{An immutable typed configuration value.}
 \examples{
 AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
+  axis = c("y", "y", "x"),
+  name = c("Revenue", "Margin", "Month"),
+  position = c("left", "right", "bottom"),
+  nameGap = 25
 )
 }
-\seealso{\code{Update}, \code{Lines}}
+\seealso{\code{Update}, \code{Lines}, \code{XAxisParams}, \code{YAxisParams}}

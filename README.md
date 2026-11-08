@@ -25,17 +25,17 @@ Regenerate with `python tools/build_readme_m6.py`. [Build and verification instr
 
 ## Expanded plot types
 
-17 additional named plot types use shared native engines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use local synthetic CC0 regions; no online map service is required.
+12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use local synthetic CC0 regions; no online map service is required.
 
-| Geographic | Native flow and symbols | Matrix and polar | Shared-family variants |
+| Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |
 | --- | --- | --- | --- |
-| <a href="docs/NATIVE-DOMAINS.md#choropleth"><img src="man/figures/domains/Choropleth-python.png" width="172" alt="Choropleth installed native preview"></a><br>[`Choropleth`](docs/NATIVE-DOMAINS.md#choropleth) | <a href="docs/NATIVE-DOMAINS.md#themeriver"><img src="man/figures/domains/ThemeRiver-python.png" width="172" alt="ThemeRiver installed native preview"></a><br>[`ThemeRiver`](docs/NATIVE-DOMAINS.md#themeriver) | <a href="docs/NATIVE-DOMAINS.md#matrixheatmap"><img src="man/figures/domains/MatrixHeatmap-python.png" width="172" alt="MatrixHeatmap installed native preview"></a><br>[`MatrixHeatmap`](docs/NATIVE-DOMAINS.md#matrixheatmap) | <a href="docs/NATIVE-DOMAINS.md#groupedbars"><img src="man/figures/domains/GroupedBars-python.png" width="172" alt="GroupedBars installed native preview"></a><br>[`GroupedBars`](docs/NATIVE-DOMAINS.md#groupedbars) |
-| <a href="docs/NATIVE-DOMAINS.md#geopoints"><img src="man/figures/domains/GeoPoints-python.png" width="172" alt="GeoPoints installed native preview"></a><br>[`GeoPoints`](docs/NATIVE-DOMAINS.md#geopoints) | <a href="docs/NATIVE-DOMAINS.md#pictorialbar"><img src="man/figures/domains/PictorialBar-python.png" width="172" alt="PictorialBar installed native preview"></a><br>[`PictorialBar`](docs/NATIVE-DOMAINS.md#pictorialbar) | <a href="docs/NATIVE-DOMAINS.md#polarlines"><img src="man/figures/domains/PolarLines-python.png" width="172" alt="PolarLines installed native preview"></a><br>[`PolarLines`](docs/NATIVE-DOMAINS.md#polarlines) | <a href="docs/NATIVE-DOMAINS.md#stackedbars"><img src="man/figures/domains/StackedBars-python.png" width="172" alt="StackedBars installed native preview"></a><br>[`StackedBars`](docs/NATIVE-DOMAINS.md#stackedbars) |
-| <a href="docs/NATIVE-DOMAINS.md#geobubbles"><img src="man/figures/domains/GeoBubbles-python.png" width="172" alt="GeoBubbles installed native preview"></a><br>[`GeoBubbles`](docs/NATIVE-DOMAINS.md#geobubbles) | <a href="docs/NATIVE-DOMAINS.md#effectscatter"><img src="man/figures/domains/EffectScatter-python.png" width="172" alt="EffectScatter installed native preview"></a><br>[`EffectScatter`](docs/NATIVE-DOMAINS.md#effectscatter) | <a href="docs/NATIVE-DOMAINS.md#polarbars"><img src="man/figures/domains/PolarBars-python.png" width="172" alt="PolarBars installed native preview"></a><br>[`PolarBars`](docs/NATIVE-DOMAINS.md#polarbars) | <a href="docs/NATIVE-DOMAINS.md#stackedareas"><img src="man/figures/domains/StackedAreas-python.png" width="172" alt="StackedAreas installed native preview"></a><br>[`StackedAreas`](docs/NATIVE-DOMAINS.md#stackedareas) |
-| <a href="docs/NATIVE-DOMAINS.md#georoutes"><img src="man/figures/domains/GeoRoutes-python.png" width="172" alt="GeoRoutes installed native preview"></a><br>[`GeoRoutes`](docs/NATIVE-DOMAINS.md#georoutes) | <a href="docs/NATIVE-DOMAINS.md#flowgl"><img src="man/figures/domains/FlowGL-python.png" width="172" alt="FlowGL installed native preview"></a><br>[`FlowGL`](docs/NATIVE-DOMAINS.md#flowgl) | <a href="docs/NATIVE-DOMAINS.md#polarscatter"><img src="man/figures/domains/PolarScatter-python.png" width="172" alt="PolarScatter installed native preview"></a><br>[`PolarScatter`](docs/NATIVE-DOMAINS.md#polarscatter) | <a href="docs/NATIVE-DOMAINS.md#steplines"><img src="man/figures/domains/StepLines-python.png" width="172" alt="StepLines installed native preview"></a><br>[`StepLines`](docs/NATIVE-DOMAINS.md#steplines) |
-|  |  |  | <a href="docs/NATIVE-DOMAINS.md#smoothlines"><img src="man/figures/domains/SmoothLines-python.png" width="172" alt="SmoothLines installed native preview"></a><br>[`SmoothLines`](docs/NATIVE-DOMAINS.md#smoothlines) |
+| <a href="docs/NATIVE-DOMAINS.md#choropleth"><img src="man/figures/domains/Choropleth-python.png" width="172" alt="Choropleth installed native preview"></a><br>[`Choropleth`](docs/NATIVE-DOMAINS.md#choropleth) | <a href="docs/NATIVE-DOMAINS.md#themeriver"><img src="man/figures/domains/ThemeRiver-python.png" width="172" alt="ThemeRiver installed native preview"></a><br>[`ThemeRiver`](docs/NATIVE-DOMAINS.md#themeriver) | <a href="docs/NATIVE-DOMAINS.md#matrixheatmap"><img src="man/figures/domains/MatrixHeatmap-python.png" width="172" alt="MatrixHeatmap installed native preview"></a><br>[`MatrixHeatmap`](docs/NATIVE-DOMAINS.md#matrixheatmap) | <a href="docs/NATIVE-DOMAINS.md#groupedbars"><img src="man/figures/domains/GroupedBars-python.png" width="172" alt="Grouped bars installed native preview"></a><br>[`Grouped bars`](docs/NATIVE-DOMAINS.md#groupedbars) |
+| <a href="docs/NATIVE-DOMAINS.md#geopoints"><img src="man/figures/domains/GeoPoints-python.png" width="172" alt="GeoPoints installed native preview"></a><br>[`GeoPoints`](docs/NATIVE-DOMAINS.md#geopoints) | <a href="docs/NATIVE-DOMAINS.md#pictorialbar"><img src="man/figures/domains/PictorialBar-python.png" width="172" alt="PictorialBar installed native preview"></a><br>[`PictorialBar`](docs/NATIVE-DOMAINS.md#pictorialbar) | <a href="docs/NATIVE-DOMAINS.md#polarlines"><img src="man/figures/domains/PolarLines-python.png" width="172" alt="PolarLines installed native preview"></a><br>[`PolarLines`](docs/NATIVE-DOMAINS.md#polarlines) | <a href="docs/NATIVE-DOMAINS.md#stackedbars"><img src="man/figures/domains/StackedBars-python.png" width="172" alt="Stacked bars installed native preview"></a><br>[`Stacked bars`](docs/NATIVE-DOMAINS.md#stackedbars) |
+| <a href="docs/NATIVE-DOMAINS.md#geobubbles"><img src="man/figures/domains/GeoBubbles-python.png" width="172" alt="GeoBubbles installed native preview"></a><br>[`GeoBubbles`](docs/NATIVE-DOMAINS.md#geobubbles) | <a href="docs/NATIVE-DOMAINS.md#effectscatter"><img src="man/figures/domains/EffectScatter-python.png" width="172" alt="EffectScatter installed native preview"></a><br>[`EffectScatter`](docs/NATIVE-DOMAINS.md#effectscatter) | <a href="docs/NATIVE-DOMAINS.md#polarbars"><img src="man/figures/domains/PolarBars-python.png" width="172" alt="PolarBars installed native preview"></a><br>[`PolarBars`](docs/NATIVE-DOMAINS.md#polarbars) | <a href="docs/NATIVE-DOMAINS.md#stackedareas"><img src="man/figures/domains/StackedAreas-python.png" width="172" alt="Stacked areas installed native preview"></a><br>[`Stacked areas`](docs/NATIVE-DOMAINS.md#stackedareas) |
+| <a href="docs/NATIVE-DOMAINS.md#georoutes"><img src="man/figures/domains/GeoRoutes-python.png" width="172" alt="GeoRoutes installed native preview"></a><br>[`GeoRoutes`](docs/NATIVE-DOMAINS.md#georoutes) | <a href="docs/NATIVE-DOMAINS.md#flowgl"><img src="man/figures/domains/FlowGL-python.png" width="172" alt="FlowGL installed native preview"></a><br>[`FlowGL`](docs/NATIVE-DOMAINS.md#flowgl) | <a href="docs/NATIVE-DOMAINS.md#polarscatter"><img src="man/figures/domains/PolarScatter-python.png" width="172" alt="PolarScatter installed native preview"></a><br>[`PolarScatter`](docs/NATIVE-DOMAINS.md#polarscatter) | <a href="docs/NATIVE-DOMAINS.md#steplines"><img src="man/figures/domains/StepLines-python.png" width="172" alt="Step lines installed native preview"></a><br>[`Step lines`](docs/NATIVE-DOMAINS.md#steplines) |
+|  |  |  | <a href="docs/NATIVE-DOMAINS.md#smoothlines"><img src="man/figures/domains/SmoothLines-python.png" width="172" alt="Smooth lines installed native preview"></a><br>[`Smooth lines`](docs/NATIVE-DOMAINS.md#smoothlines) |
 
-[Capability ledger](inst/examples/plotengine/domains/CAPABILITIES.json): 28 distinct native series rendering types across the established adapters and this expansion; 50 named public plot types (33 established plus 17 new). Source-specific qualification and remaining outcomes are recorded separately.
+[Capability ledger](inst/examples/plotengine/domains/CAPABILITIES.json): 28 distinct native series rendering types across the established adapters and this expansion; 45 named public plot constructors (33 families plus 12 domain constructors). Source-specific qualification and remaining outcomes are recorded separately.
 
 ## Chart gallery
 
@@ -232,7 +232,7 @@ chart <- Lines(
 <a id="three-levels"></a>
 
 1. **Construct** a supplied-data chart with `Lines`, `Bars`, `Forest`, or another family. `group` and `display` arrange supplied series or independent panels; they do not aggregate.
-2. **Customize and continue** with typed parameters such as `TitleParams=TitleParams(...)`, `LineStyleParams=LineStyleParams(...)`, and `AxisParams=AxisParams(YAxisParams=YAxisParams(...))`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
+2. **Customize and continue** with typed parameters such as `TitleParams=TitleParams(...)`, `LineStyleParams=LineStyleParams(...)`, and `AxisParams=AxisParams(axis=["y", "y", "x"], name=["Revenue", "Margin", "Month"], position=["left", "right", "bottom"], nameGap=25)`. One axis can also use `YAxisParams=YAxisParams(name="Revenue")`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
 3. **Compose native configuration** with nested constructors or `NativeChart`. Native arrays remain arrays; incompatible fields and unsupported values refuse rather than being silently dropped. Python reserved words alone receive `_`, for example `global_`.
 
 Typed configuration parameters and their constructors share the same PascalCase `Params` name, recursively. Ordinary values keep native descriptive names; callbacks use explicit `JS`-suffixed arguments and still require Trust. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
@@ -299,10 +299,7 @@ chart = pe.Update(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 ```
 
@@ -359,10 +356,7 @@ chart <- Update(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 ```
 
@@ -377,7 +371,7 @@ chart <- Update(
 <details>
 <summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
 
-NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(YAxisParams=YAxisParams(name="Takings")) to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
+NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
 <details>
 <summary>Python / Polars</summary>
@@ -413,10 +407,8 @@ chart = pe.NativeChart(
             data=sales['amount'].to_list(),
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
-  YAxisParams=pe.YAxisParams(type='value')
-),
+    XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
+    YAxisParams=pe.YAxisParams(type='value'),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -424,9 +416,7 @@ chart = pe.NativeChart(
 
 chart = pe.Update(
     chart,
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -462,10 +452,8 @@ chart <- NativeChart(
       data = sales[["amount"]]
     )
   ),
-  AxisParams = AxisParams(
   XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
-  YAxisParams = YAxisParams(type = "value")
-),
+  YAxisParams = YAxisParams(type = "value"),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -473,9 +461,7 @@ chart <- NativeChart(
 
 chart <- Update(
   chart,
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -552,9 +538,7 @@ chart = pe.Update(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -616,9 +600,7 @@ chart <- Update(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -766,10 +748,7 @@ chart = pe.Lines(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 ```
 
@@ -808,10 +787,7 @@ chart <- Lines(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 ```
 
@@ -878,10 +854,7 @@ chart = pe.Lines(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 chart = pe.Update(
@@ -944,10 +917,7 @@ chart <- Lines(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 
 chart <- Update(
@@ -1444,9 +1414,7 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -1499,9 +1467,7 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -2235,10 +2201,7 @@ chart = pe.Bars(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 ```
 
@@ -2277,10 +2240,7 @@ chart <- Bars(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 ```
 
@@ -2347,10 +2307,7 @@ chart = pe.Bars(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 chart = pe.Update(
@@ -2413,10 +2370,7 @@ chart <- Bars(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 
 chart <- Update(
@@ -2907,9 +2861,7 @@ chart = pe.Bars(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -2962,9 +2914,7 @@ chart <- Bars(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -3242,10 +3192,7 @@ chart = pe.Areas(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 ```
 
@@ -3284,10 +3231,7 @@ chart <- Areas(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 ```
 
@@ -3354,10 +3298,7 @@ chart = pe.Areas(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 chart = pe.Update(
@@ -3420,10 +3361,7 @@ chart <- Areas(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 
 chart <- Update(
@@ -3920,9 +3858,7 @@ chart = pe.Areas(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -3975,9 +3911,7 @@ chart <- Areas(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -4275,10 +4209,7 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Ticket'),
-  YAxisParams=pe.YAxisParams(name='Plan')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Ticket', 'Plan']),
 )
 ```
 
@@ -4325,10 +4256,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Ticket"),
-  YAxisParams = YAxisParams(name = "Plan")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Ticket", "Plan"))
 )
 ```
 
@@ -4400,10 +4328,7 @@ chart = pe.Points(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Ticket'),
-  YAxisParams=pe.YAxisParams(name='Plan')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Ticket', 'Plan']),
 )
 
 chart = pe.Update(
@@ -4475,10 +4400,7 @@ chart <- Points(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Ticket"),
-  YAxisParams = YAxisParams(name = "Plan")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Ticket", "Plan"))
 )
 
 chart <- Update(
@@ -4980,9 +4902,7 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Plan')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Plan'),
 )
 ```
 
@@ -5032,9 +4952,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Plan")
-)
+  AxisParams = AxisParams(axis = "y", name = "Plan")
 )
 ```
 
@@ -6043,10 +5961,7 @@ chart = pe.Update(
             text='Counts',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Bin'),
-  YAxisParams=pe.YAxisParams(name='Count')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Bin', 'Count']),
 )
 ```
 
@@ -6082,10 +5997,7 @@ chart <- Update(
       text = "Counts"
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Bin"),
-  YAxisParams = YAxisParams(name = "Count")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Bin", "Count"))
 )
 ```
 
@@ -7215,10 +7127,7 @@ chart = pe.Update(
             text='Residuals',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Fitted'),
-  YAxisParams=pe.YAxisParams(name='Residual')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Fitted', 'Residual']),
 )
 ```
 
@@ -7270,10 +7179,7 @@ chart <- Update(
       text = "Residuals"
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Fitted"),
-  YAxisParams = YAxisParams(name = "Residual")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Fitted", "Residual"))
 )
 ```
 
@@ -7544,10 +7450,7 @@ chart = pe.Update(
             text='Grid',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Column'),
-  YAxisParams=pe.YAxisParams(name='Row')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Column', 'Row']),
 )
 ```
 
@@ -7596,10 +7499,7 @@ chart <- Update(
       text = "Grid"
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Column"),
-  YAxisParams = YAxisParams(name = "Row")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Column", "Row"))
 )
 ```
 
@@ -8286,9 +8186,7 @@ chart = pe.Update(
             text='Sessions',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Price')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Price'),
 )
 ```
 
@@ -8327,9 +8225,7 @@ chart <- Update(
       text = "Sessions"
     )
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Price")
-)
+  AxisParams = AxisParams(axis = "y", name = "Price")
 )
 ```
 
@@ -13341,9 +13237,7 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )
 ```
 
@@ -13391,9 +13285,7 @@ chart <- Display(
 chart <- Update(
   chart,
   view = 1,
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )
 ```
 
@@ -13485,10 +13377,7 @@ chart = pe.Update(
             end=60,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 folder = Path(
@@ -13554,10 +13443,7 @@ chart <- Update(
   TitleParams = TitleParams(
     text = "Revised takings"
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-),
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
   DataZoomParams = DataZoomParams(
     InsideZoomParams = InsideZoomParams(
       start = 0,
@@ -20024,7 +19910,7 @@ Expand a related family group; every constructor links to its independent exampl
 | `ThemeRiver / PictorialBar / EffectScatter` | Native stream layout, repeated symbols and ripple emphasis |
 | `MatrixHeatmap / PolarLines / PolarBars / PolarScatter` | Supplied matrix cells and angle/radius geometry |
 | `FlowGL` | Native continuous particles over supplied vectors; no final paint or snapshot guarantee |
-| `GroupedBars / StackedBars / StackedAreas / StepLines / SmoothLines` | Recognizable arrangements sharing existing family implementations |
+| `Bars(group, barGap) / Bars(stacked) / Areas(stacked) / Lines(step, smooth)` | Grouped, stacked, stepped and smoothed charts use the canonical constructors |
 
 ### Advanced native construction
 

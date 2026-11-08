@@ -1,7 +1,7 @@
 {
   "baseline": "8232ff86197828a4bf38e565204d4fb1d0168d28",
   "prior_presentation_code_sha256": "f6794ce2da72e8a5fc525b41967dc8302d7d0ab0a430431413a86c4503ef6a9a",
-  "current_presentation_code_sha256": "6522dc73a64cce7864f3081fd99c88b58639a07c101440c3060fb16cef4dd3a0",
+  "current_presentation_code_sha256": "f11e8976636b5cd6b8602930c90c661740cbf30e629fe96e76d01bdbc5860c25",
   "preserved_mappings": 266,
   "preserved_programs": 344,
   "preserved_images": 326,
@@ -11,56 +11,56 @@
     {
       "source": "inst/examples/plotengine/readme/lines-single-common.py",
       "before_sha256": "466245eea344959b4c1be8a5a5cd96a412c7192f63cc81378a1e2489c00d8c28",
-      "after_sha256": "837d7204be4e76dfeaa5896261753b63bcc004e2dec416bb858f378d157aefc7",
+      "after_sha256": "f772c608abf0c646a472a014d0ab27e6041b7a916a0c080e9e3c9a40c9387e2f",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-single-common.R",
       "before_sha256": "6fd63631385686ceab76d00cf16c0ad6917340c6cb3396e59b83c8401574bcbb",
-      "after_sha256": "94c9c0c0e808491050f935859567e992ff5030ebd3253adb3954deeff15a4d05",
+      "after_sha256": "6b911552e2ea92af6f494437b1c8b298ea1f372ab6affcc4980c918b9e9ee9cd",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-single-advanced.py",
       "before_sha256": "a2f07d0b67936b5f4419ee62a72503705b0a20817e6e02148395b8840b415ba7",
-      "after_sha256": "8dbc63a8ebe16c7cba4267526adc47df4d711fbb7df4973b12ddba88f3fbfe79",
+      "after_sha256": "f5f5db0088a6044a071b0ae1ec1001cef2773041ba4115cc8c41ea9ce38b5501",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-single-advanced.R",
       "before_sha256": "96afe0ec7940713fed1123d1990bd247a7ef0a88c9f59181038813106dc67619",
-      "after_sha256": "19c86dfae720c468037681247e703b23dc3f1bbfffc0d45226ba419367b33041",
+      "after_sha256": "d355434111e509af1ce60095bccea2870bfaed9456d7dbbd3d38e9a3bc088a04",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-facet-common.py",
       "before_sha256": "8835ade3e4b9d2f67c729c24d435a9d893af703c5a45705f7f6a7c5b1af46aab",
-      "after_sha256": "450fc9a635dff3440209b4232dd586d887db4c7cd238ffd4e0349efd22250c46",
+      "after_sha256": "41811980bba0cc5af961099bad5ce3acafad18f55e1c686a643a677e99d73413",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-facet-common.R",
       "before_sha256": "40130ce3a32be01bee96394573b17fdf3c813365b10473bb62c4fe18ab71e7c7",
-      "after_sha256": "cc14e05df8aad6425070dc6bd3c9c17b9deefde203272cfa19d63998de647af1",
+      "after_sha256": "397e9ecdc75cec78558f6a6f84a30438bd013353e9d8bf2e064746f80d387c73",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-facet-advanced.py",
       "before_sha256": "e27c33ce6f11e34da6db93f05ccda61812ad63254ab36abbb310b7748bfffdc8",
-      "after_sha256": "a925388f8d60229a2dfc7da06292dea8837106d99d8bb995d56eac5fc2bb3cef",
+      "after_sha256": "57764728902611c0f1308c17b0b3d459a6303158aa39f1c016c47182a27876ae",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lines-facet-advanced.R",
       "before_sha256": "67e0d48aad8d9c0bc22f3e0d4ad2494aa2dd63429770560435e152f6dfdeeb30",
-      "after_sha256": "2aea18cb78aac96c86a519a62132af66ad3d5be0f4d2124633569d735d0e22a6",
+      "after_sha256": "2cff4b6c61e14648f0f9cab80649e445079c9b0b55358cf8b36715aac0aeab55",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
@@ -81,182 +81,182 @@
     {
       "source": "inst/examples/plotengine/readme/bars-single-common.py",
       "before_sha256": "f260cefe7c55953780f2d764fa4e5f9edd5c1d94ec1b60d988111be9c5a25744",
-      "after_sha256": "9cb3b501ef96022c860740ebae9ab3e0bcd7cdc441e48b845c0cb2dadfd2d0a3",
+      "after_sha256": "43fbcd022ba1613b1a66a7d2f91c6d069f07ad5c44e09a2e727bcaa7e2a44b26",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-single-common.R",
       "before_sha256": "d597e3cc37f80dd9f44b4932db2484105fc08bc3bb91c5894ca307b7f30477d0",
-      "after_sha256": "dad1074ba12c04fd9bda43fc6067da63011a288c541fe661c45097776861a1f7",
+      "after_sha256": "4e065c4e5b69b810231c8fe1752111e3d2f53de0f7a368db9f4ee7a49e8360b1",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-single-advanced.py",
       "before_sha256": "3b291c6582a37435770d33d57670de9e7deffd53437cf5680543249c7d51143d",
-      "after_sha256": "3ff8c2531cffbe69188ef174aacb0e2df743262f5c73f7e3dfa3e4b52b57e605",
+      "after_sha256": "aee69d131800d60efc2c1b2a4c24f512dc67ea33d919fd7ee7d80bb82a9d2b0f",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-single-advanced.R",
       "before_sha256": "bf31dc96c04691f95616c272ec5123de12d791743e283612d0bf1ded7436f4b2",
-      "after_sha256": "da49b0aedcd1ec7e568ed3461c0bd8ef410f0874dff0b93ad9973cb7c49b3b61",
+      "after_sha256": "822d60d31053891ffca1777e998cddfe35155c4cbc118d7a23355dea2fdd1181",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-facet-common.py",
       "before_sha256": "84bfc5ac0141a9e107612d0180ce65eca862d2f461dbcf68f5310a393f142b5f",
-      "after_sha256": "d2ed9bb55af411249c669f4b3821b11bd6a8bc0b98c71929e21952526d4082f5",
+      "after_sha256": "d2532a111803343f70e9a9cc16e3c77487c7979497caac0ac0e64239a638db47",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-facet-common.R",
       "before_sha256": "7cfc740bf5804ce604e0c3e6c55974763ba593759b50cb23a6cec7b5565977a0",
-      "after_sha256": "e774768c3c20bf8108c03b98baa2483feb5875b917a9fbf412a4adf44c693ec5",
+      "after_sha256": "f40380f3b87ee2e85b36c6daa1f1393cd298ad5ae16c4acc71d291256c9e8e88",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-facet-advanced.py",
       "before_sha256": "e5ca51a4a9c3b9274a3cd4747783b7a8b3f1170fd073f5bb293f17a4f7a43d0f",
-      "after_sha256": "8563c8b33ed89f0cb39aa0fb6e8f6166cf783b09fbc2b2df2b01a22e1d6a1bac",
+      "after_sha256": "6d7f6923ce6294b69cfe70d573178b85ef4491099d94a05f621a2c1024fe0d14",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/bars-facet-advanced.R",
       "before_sha256": "dd8a2a8ef0e453824f561300004c0884afa5b83dd60e9bd4770f6642c99c5830",
-      "after_sha256": "65bcf48daee911df6c8b7b54f4add59da6fdf659f805bb5fd0036fca5c129fdd",
+      "after_sha256": "6f10a31d779209b2d68b9c204626d329b986e3466627367fd15514417e949fb7",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-single-common.py",
       "before_sha256": "59aa236acd6c7d8437202857f07fbd8bc031b35959a72a59185e0d2ee130443e",
-      "after_sha256": "2dcbcc395fc0629abe11682c84dee9b84b1f6b741ad925ce220864170d6c04be",
+      "after_sha256": "e45ff02fbc2979372cddfc6226b1defa1e2ea952bb61fef30f272ba08c9f15c4",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-single-common.R",
       "before_sha256": "b4c22e16178c836c57672f35ce19d2a8b7801591a64477db4267367405944d95",
-      "after_sha256": "106e47c68ce425b02391248cc8370bf4893b9bfff3e0c558e9e71f1798b0c7ce",
+      "after_sha256": "ca47546ba28bccbc89e595519d831d8fc80ec7d272c7421fc1da66ea21a8f7d6",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-single-advanced.py",
       "before_sha256": "e431d693812212b4fad3a31f05b5a30613f94011824d097dbbba4ba6674f6a94",
-      "after_sha256": "af7a7023bd77a4197ad3c771265ba11f8a804fa503a393c2807750a2c3d4729d",
+      "after_sha256": "bd4337929e2effd4ef7c1ee3873d3401eceae766bff982aab6b87dc6adcbd29f",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-single-advanced.R",
       "before_sha256": "4da87eb41e6af82e3f4248db1aa1ce1294b0e4ca5b64639355c91241d290dea3",
-      "after_sha256": "72b363ce1aec34b475111dc5109fbd247d23d65efd5e6abbc6ec7e56dd9d420b",
+      "after_sha256": "d3a66ca05a3e0f0aaf4add291fe794d81e7f2f7d8da09ef828bada1aeb52e7ff",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-facet-common.py",
       "before_sha256": "8d848d34f0363d406dddfcf9bda5c0df7ee9518ed1861599618d672fb6f33cc5",
-      "after_sha256": "63a055068233b4d98838959b83725e1f077ca438b32127e801ab8ace4e6f7894",
+      "after_sha256": "6ddb82f8ae72ea518bfd3cd9fcb3117c063b952a0f1f544436e6f9e25c6ffd3d",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-facet-common.R",
       "before_sha256": "6288712652285d6fe13676915433de23a2609599ca5a7f698d06843809558ae9",
-      "after_sha256": "466bcb37cc4199203be77b686f62d8f3636e7aa4083b47cba459a32be09a293a",
+      "after_sha256": "0162004e4fa6441000fcf0a9166669de56864cdd6c88682c510ab71ef24726b2",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-facet-advanced.py",
       "before_sha256": "8c56e59f08a25d842927654ef9989f8ea75e5fbb500310b6fcfe9eb86d3ec156",
-      "after_sha256": "964c15f16966204c9baf3fa4dda8f8681dd822dca55fa8ee234ea7ac837aee24",
+      "after_sha256": "8c010ab91cd2d938f2c715fcf177a1c1012fa33329cebc57ceb0e0ca0f5b311f",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/areas-facet-advanced.R",
       "before_sha256": "29cbd285edec590c2cf77722044c848590f122cf340ad9fb35d0e76f0e8a058c",
-      "after_sha256": "22f5ac9db80d02798963d321144e6916f26b67096523773338e8897d28699a76",
+      "after_sha256": "cd830b03faeb5c292234aa730673e203c1a461c85ff212417a7c764bef82584c",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-single-common.py",
       "before_sha256": "1b27152f88c2f2fe1b1d0da7515ed1e3375b5b9bb0bc913fec15302c8b6eccf8",
-      "after_sha256": "29e234e7acf09a56b4fec2b1421f23987038eb4dacc3bd4fa6948933ad10ff22",
+      "after_sha256": "804b3f8bfab94ad01c234c9a0b174e98d9766d5d5b31a46bfa69512a8bc9d1d4",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-single-common.R",
       "before_sha256": "99a205b735cc2734fb7188b20ed0760350f8a3d5af9f10cfb6aeba0d79141618",
-      "after_sha256": "fa521902e7b14c7b4464370cd71018787c679abf7454ad35480bec8fad2851a0",
+      "after_sha256": "02e9f9a21e48da4b40b7de60aa2a1fb8f0b2ca66b40280e113ec21264549a87e",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-single-advanced.py",
       "before_sha256": "3e35006fac4dc324ae0cf6d361398aabe6166e6d483769aa852368095fb44bb0",
-      "after_sha256": "f373e50fbd08436b9fed07ad7448f2f27c46b6d102555c09eff411a4bd2a4af5",
+      "after_sha256": "d86309fba16175c086abeda744ab4bc6358bfd39608a29ef30f7be266ea85d2d",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-single-advanced.R",
       "before_sha256": "7fd1cc38e111ff23fc0036d2a342c9ab19bb49fc3f97d685d4e19d1d9e0b8473",
-      "after_sha256": "54e50d8f253a2682c75a35daaf6f399edb1d94fe4b0b3a2ea2f6a20fc383ecf7",
+      "after_sha256": "fb0c27ad92dc1bb3b4fdb21415b0adc4abf3536ee0a2cc32aa2801ef31c181d8",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-grouped-advanced.py",
       "before_sha256": "389552fa9c3f18f3d1e12fa7fb7e407718cd4a6608fdc73a0d4b4216b4e6e710",
-      "after_sha256": "397a27ebafa9e80a00d20ae2bee91852d6b0eafadfb56d4c854714ae106d3f71",
+      "after_sha256": "482bb77d58d128a15fc56a11d2538694477dec9c9e94accd432465a62dbfefeb",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-grouped-advanced.R",
       "before_sha256": "c8dcdc653d86546aa7d70483ae893bf111a339127191bf5f1a5ddd86b05fe050",
-      "after_sha256": "543d4c6e6e9b156d2cb151c0bd6170aa6e5658589c961aad9d468956bb935af0",
+      "after_sha256": "b0459d6fead8d0d9a2d613825414cb8e6e5bd5f0842bbc26624c0eb9603e9a55",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-facet-common.py",
       "before_sha256": "8c18951687ce24a89cdd34d447feaeef970c26084417f09888d47e0531330e34",
-      "after_sha256": "0d872f808f748a63f532b2c8d561c4405504560c6496ac4f01963efb729e64bf",
+      "after_sha256": "6fd2ac07b9ad7c811306cac0623c0af29522cd9080e78a2c9cdc799e51120f78",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-facet-common.R",
       "before_sha256": "84f07cd9880cab7b82e02c106dab6f7bb273212e9cba9ea9c67d41baaef2f604",
-      "after_sha256": "9c9af2b64d39c756351cf8c7abd96064c99179b252f9613e98fa1c0c14a49013",
+      "after_sha256": "60d0f8325a28c91d36f61e2c4bc28e2b18add044a85b86f08321853ee58aafc3",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-facet-advanced.py",
       "before_sha256": "0aaaac7246a7babd7e0193393475354ad74a8a51577af1b6a964cfa37b0e4656",
-      "after_sha256": "0d7679d0df10dff825eaaab62e12e4a585c7d353c83357c0b842d3c2feb78ff2",
+      "after_sha256": "1da8fcf83b439e63dc5be5f3b5204aa039a973c04e726c631533889153882b15",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/points-facet-advanced.R",
       "before_sha256": "eb8960bf2d36c0d206fa2173ad4871d4f32ae3934498a518eb0091155017e5db",
-      "after_sha256": "ce50b6c26650f24d5472136404515f2cf37cc6611369fdec4863eb003a1bcd5a",
+      "after_sha256": "0dbb82a2341912c9ff0c44fa072df2ca61cd481b7e8596243b3ee0a25f712929",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
@@ -277,56 +277,56 @@
     {
       "source": "inst/examples/plotengine/readme/histogram-common.py",
       "before_sha256": "e11fb19bbe524bb90567a2ccc045d88891265b2c26e002d5ab3efde3194d42b5",
-      "after_sha256": "f4d8aa782b0031425f848b22caa9af81e56e2c560f255ab324d750c20418ce09",
+      "after_sha256": "c2cb9a982d32c6007311b60d355c3c4ee74199c6d5fb651ca8fadd86dca3f73c",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/histogram-common.R",
       "before_sha256": "44636b39bf19115955e9f19df08f26dd9695bf04f91f3055d79ebfa62646b704",
-      "after_sha256": "2fb9d1db32a6715b7ae110ef53dbfc020868f6a97202287246d4669562b1df52",
+      "after_sha256": "34c2f7caf3980a703f49815750d510634210103c0bd6e6de6ac266e02f6fda43",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/heatmap-common.py",
       "before_sha256": "4bbca84df6b0e52bf08ccddbfb5597e3484be89e8e3f33597941a6e13c66b7c1",
-      "after_sha256": "1b18484cb25782c409590b1322da31f2d71be7f4f36adef27164a0005992ec3a",
+      "after_sha256": "b8e9c41779fab97443d96de28cc6a1c5bb5ea7ad291c05476e222a759f807cfe",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/heatmap-common.R",
       "before_sha256": "48a4b4b31a806ed008b91a1b134127d64d17f49081ad23cb875f6c38125f7e8a",
-      "after_sha256": "594cf254b7503c1fb0ce46e4c4b41a69f46be23f506e52c605089c91f753452c",
+      "after_sha256": "224cdf16a072f97e6012e4876bd6bae3c1b4ea3306ab8b4ea114c8a3f4f6247d",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/candles-common.py",
       "before_sha256": "9bda2afedaa56349f5caee2caf05b44011b3fa20972a93f8d7c02147b8171ccb",
-      "after_sha256": "bb39e0df3965493f17ae807f8d5fe016dd252f7b451cb1644f6490a48661feb0",
+      "after_sha256": "9f36d32ca5dfa45a9f78c79d72cee6250f7cfb31357547c870b1f0af2dbf76fc",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/candles-common.R",
       "before_sha256": "09a1e2503df04baedb28cc526e823e15d7865fe89d6deef586b075c26a27f71e",
-      "after_sha256": "04590c949b80551f377c89f5efc60459fe6d0847b1e99f8b81957ee522d70906",
+      "after_sha256": "bc133793df1fa2ecda80fea7ef4957a810be83742c5b025b11c11ffbf3f0967e",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/diagnostics-common.py",
       "before_sha256": "989174eb8862363c9c22c15f682e251471fc2bec9f5549fd69349d64e59d89bd",
-      "after_sha256": "d0e95000c69b82673590374f904892f507de57c7928453423c90468ca5607a3f",
+      "after_sha256": "54a6e01712956fd5b8c43c91b6145bb5285fd1b8db2c0a2f963f82c7f12172f0",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/diagnostics-common.R",
       "before_sha256": "48b8b3b9ccc98fb7d213b9864cb61adc1cb1417c5f6a07d5f057fe2d8e1bce33",
-      "after_sha256": "8fe625636784ff047757dca27df0f1b188fc1a25da53464133347be1d685f0a9",
+      "after_sha256": "b6d8a8d27bb803c9c5c72502124eff5aa6a3341fbc6cdf5d3fabe453860cf521",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
@@ -347,70 +347,70 @@
     {
       "source": "inst/examples/plotengine/readme/tabs-advanced.py",
       "before_sha256": "21562b838d1856ad202b41a8111ed33e583b111c2fe73348d225375770bca357",
-      "after_sha256": "2617a66579d3bd4a21c1ffdb624dcbd15ba70c28dd56797d63e86bf29fc6e352",
+      "after_sha256": "1cd6cc9e151eb974f4d21868d02b4cb832eb7f318d1454eb5140fe8010ba3a13",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/tabs-advanced.R",
       "before_sha256": "2274688559a6d008524d42c359fc46abf8872f5979f6111a443d232e518b6c57",
-      "after_sha256": "e1b0bc05fdab32c0454eda35b89683aa249e5e88f88116cb536f053596ee5b59",
+      "after_sha256": "b4ee57cdc915fcc254997a4521439aa5cf5df7329657b568c928c90b83f9cf69",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lifecycle.py",
       "before_sha256": "1f995e180a6a683075c407f3f7263012e68a9f99d2ff446fe1068dfdadfd3638",
-      "after_sha256": "bdecb9d8ae48f4ff5a05f8a3683d8c37a8b2476ec03bbce25f96afe47b0a2caa",
+      "after_sha256": "b4a2a405cef7a342cb31fb94a971232b4a151e5642899c8f0796d5766aa7a091",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/lifecycle.R",
       "before_sha256": "50bfc568b8043535b3ffc72a821ed5a46909d5bc26c3a09974edb833edb889f9",
-      "after_sha256": "c8922c2c066c39381a8d930059fe53587dd29dc8225d13164f64ed932f5b2801",
+      "after_sha256": "282700386289aef1db3a20c9ac2ecaced5d63841cd2c5d633dfab743cc3894aa",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-customize.py",
       "before_sha256": "15949dce740d2a05f3b646b68a3e76c50a5c2715dd052733160078cefaad55d2",
-      "after_sha256": "c0ecc1d59272088a301452f7722fac3d601d94f9f27ef5b3c46b930dfb759575",
+      "after_sha256": "18a1e943e50a39724349a663a4765cd83397abcfb34b82ddd36a6fd3ebfe179c",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-customize.R",
       "before_sha256": "57472cafe6b7013458ba421dd079a5ab9617388c78a9538e9716a31f8fb4d1d1",
-      "after_sha256": "031a8c4c2c2c8821be76c3447bd8bd567b49c5f5b5b4fd82b55f92a0eb3ab11e",
+      "after_sha256": "8bca99cd0852828512581c96da4640672dd35020e337aa401f9b8dc926837881",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-spec.py",
       "before_sha256": "6bd8beb21165151af297bd09b494331c7f3339c893977f9582088c9dec5574b7",
-      "after_sha256": "8e2f7c8a4ad336c4ffaa6c7ff49e43725c0bb290f04bf0eb758eaffacb337be4",
+      "after_sha256": "f9ea2b940b60520e979f8a29d91ead659eec370d7c9efd7f535efc61df5df6c5",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-spec.R",
       "before_sha256": "c517be445046dfc88d98e4c568c69ab9a3e074f277dc814325d4300d86b22024",
-      "after_sha256": "76b008a1e2e60d51afdb1cdc68958382bfe542388945f4dc2e9cde72b96fd6df",
+      "after_sha256": "ed88cd546fa5af3c46bbe47757b85722fa6fed1db0fc9a21ae1f3816b491043d",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-native.py",
       "before_sha256": "b384adb4c81b7ae5b9000a2862e9dc8cfa1c5d96f5d2d2a28f1a9712c7bec3e0",
-      "after_sha256": "cf9f5c2575b8107804f31bc893b8173533b285d50da6945e00be53c7b2fc59cc",
+      "after_sha256": "52d65d41171327f50d42f14b0ce410dfc55180569ae3d5e6a60491e24c711e52",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/api-level-native.R",
       "before_sha256": "70227db70c99605f4bd2550b1e44c576798eb70c81f90d8950fb0997b12969c2",
-      "after_sha256": "1d1ecdb71eec0e55b5f70428d2d8056249145f9244fb2565efc566f9732c8f1d",
+      "after_sha256": "5c9ecc52394753ee5697d78b560b502d96bc376d8649fc33b9c94c59503ff3f7",
       "installed_execution": true,
       "images": "retained; typed configuration lowering preserves native values; representative current native browser verified"
     },

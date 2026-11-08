@@ -49,10 +49,7 @@ chart = pe.Points(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Ticket'),
-  YAxisParams=pe.YAxisParams(name='Plan')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Ticket', 'Plan']),
 )
 
 chart = pe.Update(

@@ -44,10 +44,7 @@ chart = pe.Lines(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 chart = pe.Update(

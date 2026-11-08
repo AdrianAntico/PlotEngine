@@ -6,10 +6,11 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.StepLines(
+chart = pe.Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    step='end',
     TitleParams=pe.TitleParams(text="StepLines"),
 )

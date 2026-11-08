@@ -9,14 +9,11 @@ test_that("DisplayParams is explicit on every original family and named variant"
         expect_true("DisplayParams" %in% f, info = n)
         expect_false("display" %in% f, info = n)
     }
-    for (n in c("GroupedBars", "StackedBars", "StackedAreas", "StepLines", "SmoothLines")) expect_true("DisplayParams" %in%
-        names(formals(get(n))))
 })
 
 test_that("typed displays preserve supplied values and persistence", {
     d <- display_data()
-    for (n in c("Areas", "Lines", "Bars", "Points", "GroupedBars", "StackedBars", "StackedAreas", "StepLines",
-        "SmoothLines")) {
+    for (n in c("Areas", "Lines", "Bars", "Points")) {
         c <- do.call(get(n), list(data = d, x = "x", y = "y", group = "g", DisplayParams = DisplayParams(type = "grid",
             columns = 1, gap = 12)))
         expect_s3_class(c, "vi_board")

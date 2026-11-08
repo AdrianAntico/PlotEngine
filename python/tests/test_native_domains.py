@@ -54,8 +54,14 @@ def test_matrix_and_recognizable_variants(tmp_path):
     matrix=pe.MatrixHeatmap(d,'x','y','v')
     assert matrix.option['series'][0]['coordinateSystem']=='matrix'
     assert matrix.data().equals(d)
-    for name,key,value in [('GroupedBars','barGap','10%'),('StackedBars','stack','supplied'),('StackedAreas','stack','supplied'),('StepLines','step','end'),('SmoothLines','smooth',True)]:
-        c=getattr(pe,name)(d,'x','v',group='g')
+    cases=[
+        ('grouped', pe.Bars(d,'x','v',group='g', barGap='10%'), 'barGap', '10%'),
+        ('stacked-bars', pe.Bars(d,'x','v',group='g', stacked=True), 'stack', 'supplied'),
+        ('stacked-areas', pe.Areas(d,'x','v',group='g', stacked=True), 'stack', 'supplied'),
+        ('step', pe.Lines(d,'x','v',group='g', step='end'), 'step', 'end'),
+        ('smooth', pe.Lines(d,'x','v',group='g', smooth=True), 'smooth', True),
+    ]
+    for name,c,key,value in cases:
         assert len(c.option['series'])==2
         assert all(s[key]==value for s in c.option['series'])
         assert c.data().equals(d)

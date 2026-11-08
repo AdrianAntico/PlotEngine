@@ -7,10 +7,7 @@ acceptance_areas <- function() {
     y = "amount",
     TitleParams = TitleParams(text = "Counter takings"),
     LabelParams = LabelParams(show = TRUE, color = "#ff0033"),
-    AxisParams = AxisParams(
-      XAxisParams = XAxisParams(name = "Month"),
-      YAxisParams = YAxisParams(name = "Takings")
-    ),
+    AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
     DataZoomParams = DataZoomParams(
       InsideZoomParams = InsideZoomParams(filterMode = "none"),
       SliderZoomParams = SliderZoomParams(filterMode = "none", bottom = 38)
@@ -21,7 +18,11 @@ acceptance_areas <- function() {
 component <- function(value) if (is.null(names(value))) value[[1]] else value
 
 test_that("acceptance constructors name axis and zoom children", {
-  expect_identical(names(formals(AxisParams)), c("XAxisParams", "YAxisParams", "AngleAxisParams", "RadiusAxisParams", "SingleAxisParams", "ParallelAxisParams", "XAxis3DParams", "YAxis3DParams", "ZAxis3DParams"))
+  expect_identical(names(formals(AxisParams))[1:5], c("axis", "index", "name", "position", "nameGap"))
+  expect_false(any(c("XAxisParams", "YAxisParams", "AngleAxisParams", "RadiusAxisParams", "SingleAxisParams", "ParallelAxisParams", "XAxis3DParams", "YAxis3DParams", "ZAxis3DParams") %in% names(formals(AxisParams))))
+  expect_true(all(c("XAxisParams", "YAxisParams", "stacked") %in% names(formals(Bars))))
+  expect_true(all(c("step", "smooth", "XAxisParams") %in% names(formals(Lines))))
+  expect_false(any(c("GroupedBars", "StackedBars", "StackedAreas", "StepLines", "SmoothLines") %in% getNamespaceExports("PlotEngine")))
   expect_identical(names(formals(DataZoomParams))[1:2], c("InsideZoomParams", "SliderZoomParams"))
   expect_false("inside" %in% names(formals(DataZoomParams)))
   expect_false("slider" %in% names(formals(DataZoomParams)))
@@ -51,7 +52,7 @@ test_that("acceptance constructors name axis and zoom children", {
   expect_identical(writeBin(vi_widget(chart)$x$option$dataset$source$amount, raw(), size = 8), writeBin(sales()$amount, raw(), size = 8))
   lines <- Lines(
     data = sales(), x = "month", y = "amount",
-    AxisParams = AxisParams(XAxisParams = XAxisParams(name = "Month"), YAxisParams = YAxisParams(name = "Takings")),
+    AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
     DataZoomParams = DataZoomParams(InsideZoomParams = InsideZoomParams(filterMode = "none"), SliderZoomParams = SliderZoomParams(filterMode = "none", bottom = 38)),
     LabelParams = LabelParams(show = TRUE)
   )
@@ -60,27 +61,31 @@ test_that("acceptance constructors name axis and zoom children", {
 })
 
 test_that("obsolete axis and zoom pathways are rejected", {
-  expect_error(AxisParams(axis = "y", name = "Takings"), "unused argument")
+  expect_identical(PlotEngine:::.pe_native(AxisParams(axis = "y", name = "Takings"))$yAxis$name, "Takings")
+  expect_error(AxisParams(XAxisParams = XAxisParams(name = "Month")), "unused argument")
   expect_error(DataZoomParams(inside = InsideZoomParams()), "unused argument")
   expect_error(DataZoomParams(slider = SliderZoomParams()), "unused argument")
   expect_error(DataZoomParams(InsideZoomParams = SliderZoomParams()), "InsideZoomParams")
-  expect_error(Lines(data = sales(), x = "month", y = "amount", AxisParams = ComponentsParams(AxisParams(YAxisParams = YAxisParams(name = "Takings")))), "container|typed|AxisParams")
-  expect_error(Lines(data = sales(), x = "month", y = "amount", AxisParams = NULL), "Clear one axis role")
+  expect_error(Lines(data = sales(), x = "month", y = "amount", AxisParams = ComponentsParams(AxisParams(axis = "y", name = "Takings"))), "container|typed|AxisParams")
+  expect_error(Lines(data = sales(), x = "month", y = "amount", AxisParams = NULL), "axis types")
 })
 
 test_that("repeated y axes keep order and an empty collection retires them", {
   frame <- data.table::data.table(month = c("Jan", "Feb"), actual = c(1, 2), plan = c(3, 4))
   chart <- Lines(
     data = frame, x = "month", y = c("actual", "plan"), y_axis = c(0L, 1L),
-    AxisParams = AxisParams(YAxisParams = ComponentsParams(YAxisParams(name = "Actual"), YAxisParams(name = "Plan")))
+    AxisParams = AxisParams(axis = c("y", "y"), name = c("Actual", "Plan"))
   )
   expect_identical(vapply(PlotOption(chart)$yAxis, function(axis) axis$name, character(1)), c("Actual", "Plan"))
   expect_error(Lines(
     data = frame, x = "month", y = c("actual", "plan"), y_axis = c(0L, 1L),
-    AxisParams = AxisParams(YAxisParams = ComponentsParams(YAxisParams(name = "Actual", index = 0), YAxisParams(name = "Plan", index = 0)))
+    AxisParams = AxisParams(
+      axis = c("y", "y"),
+      name = c("Actual", "Plan"),
+      index = c(0, 0),
+    )
   ), "duplicate")
-  retired <- Update(chart, AxisParams = AxisParams(YAxisParams = ComponentsParams()))
-  expect_length(PlotOption(retired)$yAxis, 0)
+  expect_error(Update(chart, AxisParams = AxisParams(YAxisParams = ComponentsParams())), "unused argument")
 })
 
 test_that("explicit line labels anchor and unlabeled lines stay unmarked", {

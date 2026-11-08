@@ -14,10 +14,7 @@ def test_explicit_complete_display_signatures():
     from plotengine._configuration import SCHEMA
     for name in SCHEMA['public_api']['family_roles']:
         sig=inspect.signature(getattr(pe,name));assert 'DisplayParams' in sig.parameters and 'display' not in sig.parameters,name
-    for name in ['GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines']:
-        assert 'DisplayParams' in inspect.signature(getattr(pe,name)).parameters
-
-@pytest.mark.parametrize('family',['Areas','Lines','Bars','Points','GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines'])
+@pytest.mark.parametrize('family',['Areas','Lines','Bars','Points'])
 def test_partition_defaults_values_and_roundtrip(family,tmp_path):
     d=data();c=getattr(pe,family)(d,'x','y',group='g',DisplayParams=pe.DisplayParams(type='grid',columns=1,gap=12))
     assert isinstance(c,Composition) and c.columns==1 and c._placement_args['gap']==12

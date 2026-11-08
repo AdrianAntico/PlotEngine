@@ -32,7 +32,5 @@ chart <- Display(
 chart <- Update(
   chart,
   view = 1,
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )

@@ -7,7 +7,7 @@ from plotengine.display import html_document
 
 def supplied():return pl.DataFrame({'x':[1,2,1,2],'y':[-0.,1.0000000000000002,3.,4.],'lab':['Lab X','Lab X','Lab Y','Lab Y']})
 
-@pytest.mark.parametrize('family',['Lines','Areas','Bars','Points','GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines'])
+@pytest.mark.parametrize('family',['Lines','Areas','Bars','Points'])
 def test_external_headers_preserve_native_title_subtitle_and_values(family,tmp_path):
     d=supplied();params=pe.TitleParams(text='Summaries',subtext='Quarterly distribution')
     c=getattr(pe,family)(d,'x','y',group='lab',TitleParams=params,DisplayParams=pe.DisplayParams(type='grid'))

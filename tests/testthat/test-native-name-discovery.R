@@ -14,7 +14,9 @@ test_that("native parameter names are exported callable constructors", {
     } else expect_true(all(c(unlist(authority[[name]]$targets),names(authority[[name]]$properties))%in%covered),info=name)
     expect_true(all(names(fields)%in%names(formals(fn))),info=public)
     expect_false("..."%in%names(formals(fn)),info=name)
-    if(name%in%c('insideZoom','sliderZoom'))expect_identical(PlotEngine:::.pe_native(fn())$type,if(name=='insideZoom')'inside' else 'slider')else expect_length(PlotEngine:::.pe_native(fn()),0L)
+    if(name=='axis')expect_error(fn(),"axis types")
+    else if(name%in%c('insideZoom','sliderZoom'))expect_identical(PlotEngine:::.pe_native(fn())$type,if(name=='insideZoom')'inside' else 'slider')
+    else expect_length(PlotEngine:::.pe_native(fn()),0L)
   }
   expect_false("Grid3DStyle"%in%getNamespaceExports("PlotEngine"))
   expect_equal(Grid3DParams(ViewControlParams=ViewControlParams(alpha=32,beta=35,distance=260))$viewControl$distance,260)
@@ -34,9 +36,21 @@ test_that("native named targeted updates preserve values and saved state", {
 test_that("axis union refuses fields belonging to a different native component", {
   expect_error(XAxisParams(grid3DIndex=0),"unused argument")
   expect_error(XAxis3DParams(gridIndex=0),"unused argument")
-  native3d<-PlotEngine:::.pe_native(AxisParams(XAxis3DParams=XAxis3DParams(grid3DIndex=0,min=-2,max=5)))
+  native3d<-PlotEngine:::.pe_native(AxisParams(
+    axis = "x3D",
+    grid3DIndex = 0,
+    min = -2,
+    max = 5,
+  ))
   expect_identical(native3d$xAxis3D[c("grid3DIndex","min","max")],list(grid3DIndex=0,min=-2,max=5))
-  native<-PlotEngine:::.pe_native(AxisParams(XAxisParams=XAxisParams(gridIndex=0,min=-2,max=5)))
+  native<-PlotEngine:::.pe_native(AxisParams(
+    axis = "x",
+    gridIndex = 0,
+    min = -2,
+    max = 5,
+  ))
   expect_identical(native$xAxis[c("gridIndex","min","max")],list(gridIndex=0,min=-2,max=5))
-  expect_true("XAxis3DParams"%in%names(formals(AxisParams)))
+  expect_true("axis"%in%names(formals(AxisParams)))
+  expect_false("XAxis3DParams"%in%names(formals(AxisParams)))
+  expect_true(exists("XAxis3DParams", mode="function"))
 })

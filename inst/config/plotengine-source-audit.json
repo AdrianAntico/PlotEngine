@@ -1,7 +1,7 @@
 {
   "contract": "Params/JS 2.0.0",
   "scope": "Independent source/formal/type-name check only; no exhaustive runtime or browser claim.",
-  "source_schema_sha256": "894e79302070579e7910d78be2abc1cb6363dd719f0342c4491f8335420ce7b7",
+  "source_schema_sha256": "ef7b91b846496387a45a15fcbb0fbdf8cec8a794b37a648be5f0b3de648d5349",
   "constructors": 238,
   "operations": 43,
   "native_fields": 6338,
@@ -75,8 +75,8 @@
     {
       "name": "AxisParams",
       "kind": "configuration",
-      "R_formals": 9,
-      "Python_formals": 9
+      "R_formals": 96,
+      "Python_formals": 96
     },
     {
       "name": "AxisLabelParams",
@@ -1443,14 +1443,14 @@
     {
       "name": "Areas",
       "kind": "operation",
-      "R_formals": 135,
-      "Python_formals": 135
+      "R_formals": 142,
+      "Python_formals": 142
     },
     {
       "name": "Bar3D",
       "kind": "operation",
-      "R_formals": 114,
-      "Python_formals": 114
+      "R_formals": 120,
+      "Python_formals": 120
     },
     {
       "name": "BarLayer",
@@ -1461,14 +1461,14 @@
     {
       "name": "Bars",
       "kind": "operation",
-      "R_formals": 129,
-      "Python_formals": 129
+      "R_formals": 136,
+      "Python_formals": 136
     },
     {
       "name": "Boxes",
       "kind": "operation",
-      "R_formals": 115,
-      "Python_formals": 115
+      "R_formals": 121,
+      "Python_formals": 121
     },
     {
       "name": "BoxplotLayer",
@@ -1479,14 +1479,14 @@
     {
       "name": "Calendar",
       "kind": "operation",
-      "R_formals": 116,
-      "Python_formals": 116
+      "R_formals": 122,
+      "Python_formals": 122
     },
     {
       "name": "Candles",
       "kind": "operation",
-      "R_formals": 114,
-      "Python_formals": 114
+      "R_formals": 120,
+      "Python_formals": 120
     },
     {
       "name": "CandlestickLayer",
@@ -1497,20 +1497,20 @@
     {
       "name": "Chord",
       "kind": "operation",
-      "R_formals": 122,
-      "Python_formals": 122
+      "R_formals": 128,
+      "Python_formals": 128
     },
     {
       "name": "Diagnostics",
       "kind": "operation",
-      "R_formals": 131,
-      "Python_formals": 131
+      "R_formals": 137,
+      "Python_formals": 137
     },
     {
       "name": "Distribution",
       "kind": "operation",
-      "R_formals": 134,
-      "Python_formals": 134
+      "R_formals": 140,
+      "Python_formals": 140
     },
     {
       "name": "EffectScatterLayer",
@@ -1521,32 +1521,32 @@
     {
       "name": "Forest",
       "kind": "operation",
-      "R_formals": 121,
-      "Python_formals": 121
+      "R_formals": 127,
+      "Python_formals": 127
     },
     {
       "name": "Funnel",
       "kind": "operation",
-      "R_formals": 118,
-      "Python_formals": 118
+      "R_formals": 124,
+      "Python_formals": 124
     },
     {
       "name": "Gauge",
+      "kind": "operation",
+      "R_formals": 128,
+      "Python_formals": 128
+    },
+    {
+      "name": "Heatmap",
       "kind": "operation",
       "R_formals": 122,
       "Python_formals": 122
     },
     {
-      "name": "Heatmap",
-      "kind": "operation",
-      "R_formals": 116,
-      "Python_formals": 116
-    },
-    {
       "name": "Histogram",
       "kind": "operation",
-      "R_formals": 129,
-      "Python_formals": 129
+      "R_formals": 135,
+      "Python_formals": 135
     },
     {
       "name": "LineLayer",
@@ -1557,62 +1557,62 @@
     {
       "name": "Lines",
       "kind": "operation",
-      "R_formals": 135,
-      "Python_formals": 135
+      "R_formals": 141,
+      "Python_formals": 141
     },
     {
       "name": "NativeChart",
       "kind": "operation",
-      "R_formals": 273,
-      "Python_formals": 273
+      "R_formals": 279,
+      "Python_formals": 279
     },
     {
       "name": "Network",
       "kind": "operation",
-      "R_formals": 156,
-      "Python_formals": 156
+      "R_formals": 162,
+      "Python_formals": 162
     },
     {
       "name": "Parallel",
       "kind": "operation",
-      "R_formals": 113,
-      "Python_formals": 113
+      "R_formals": 119,
+      "Python_formals": 119
     },
     {
       "name": "Path3D",
       "kind": "operation",
-      "R_formals": 99,
-      "Python_formals": 99
+      "R_formals": 105,
+      "Python_formals": 105
     },
     {
       "name": "Pie",
       "kind": "operation",
-      "R_formals": 131,
-      "Python_formals": 131
+      "R_formals": 137,
+      "Python_formals": 137
     },
     {
       "name": "Points",
       "kind": "operation",
-      "R_formals": 132,
-      "Python_formals": 132
+      "R_formals": 138,
+      "Python_formals": 138
     },
     {
       "name": "Points3D",
       "kind": "operation",
-      "R_formals": 103,
-      "Python_formals": 103
+      "R_formals": 109,
+      "Python_formals": 109
     },
     {
       "name": "Radar",
       "kind": "operation",
-      "R_formals": 116,
-      "Python_formals": 116
+      "R_formals": 122,
+      "Python_formals": 122
     },
     {
       "name": "Sankey",
       "kind": "operation",
-      "R_formals": 128,
-      "Python_formals": 128
+      "R_formals": 134,
+      "Python_formals": 134
     },
     {
       "name": "ScatterLayer",
@@ -1623,74 +1623,74 @@
     {
       "name": "Scene",
       "kind": "operation",
-      "R_formals": 155,
-      "Python_formals": 155
+      "R_formals": 161,
+      "Python_formals": 161
     },
     {
       "name": "Sunburst",
       "kind": "operation",
-      "R_formals": 118,
-      "Python_formals": 118
+      "R_formals": 124,
+      "Python_formals": 124
     },
     {
       "name": "Surface3D",
       "kind": "operation",
-      "R_formals": 107,
-      "Python_formals": 107
+      "R_formals": 113,
+      "Python_formals": 113
     },
     {
       "name": "SurfaceViews",
       "kind": "operation",
-      "R_formals": 149,
-      "Python_formals": 149
+      "R_formals": 155,
+      "Python_formals": 155
     },
     {
       "name": "Ternary",
       "kind": "operation",
-      "R_formals": 134,
-      "Python_formals": 134
+      "R_formals": 140,
+      "Python_formals": 140
     },
     {
       "name": "Theme",
       "kind": "operation",
-      "R_formals": 271,
-      "Python_formals": 271
+      "R_formals": 277,
+      "Python_formals": 277
     },
     {
       "name": "Transitions",
       "kind": "operation",
-      "R_formals": 160,
-      "Python_formals": 160
+      "R_formals": 166,
+      "Python_formals": 166
     },
     {
       "name": "Tree",
       "kind": "operation",
-      "R_formals": 134,
-      "Python_formals": 134
+      "R_formals": 140,
+      "Python_formals": 140
     },
     {
       "name": "Treemap",
       "kind": "operation",
-      "R_formals": 134,
-      "Python_formals": 134
+      "R_formals": 140,
+      "Python_formals": 140
     },
     {
       "name": "Update",
       "kind": "operation",
-      "R_formals": 284,
-      "Python_formals": 283
+      "R_formals": 290,
+      "Python_formals": 289
     },
     {
       "name": "Vectors",
       "kind": "operation",
-      "R_formals": 122,
-      "Python_formals": 122
+      "R_formals": 128,
+      "Python_formals": 128
     },
     {
       "name": "Vectors3D",
       "kind": "operation",
-      "R_formals": 106,
-      "Python_formals": 106
+      "R_formals": 112,
+      "Python_formals": 112
     }
   ],
   "errors": []

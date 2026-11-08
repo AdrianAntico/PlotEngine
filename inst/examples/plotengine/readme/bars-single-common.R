@@ -23,8 +23,5 @@ chart <- Bars(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )

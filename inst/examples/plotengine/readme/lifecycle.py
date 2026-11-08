@@ -47,10 +47,7 @@ chart = pe.Update(
             end=60,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
 
 folder = Path(

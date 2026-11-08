@@ -17,8 +17,8 @@ def test_vector_aspect_is_explicit_retained_and_persistent(tmp_path):
     with pytest.raises(ValueError,match="equal or auto"):pe.Update(g,aspect="stretch")
     with pytest.raises(ValueError,match="Vectors only"):pe.Update(pe.Points(pl.DataFrame(dict(x=[0.0],y=[1.0])),x="x",y="y"),aspect="equal")
 
-    with pytest.raises(ValueError,match="linear value axes"):pe.Update(g,AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type="log")))
-    independent=pe.Update(g,aspect="auto",AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type="log")))
+    with pytest.raises(ValueError,match="linear value axes"):pe.Update(g,AxisParams=pe.AxisParams(axis='x', type="log"))
+    independent=pe.Update(g,aspect="auto",AxisParams=pe.AxisParams(axis='x', type="log"))
     axis=pe.PlotOption(independent)["xAxis"]
     assert (axis[0] if isinstance(axis,list) else axis)["type"]=="log"
 

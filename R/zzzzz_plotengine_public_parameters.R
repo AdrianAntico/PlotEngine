@@ -39,6 +39,11 @@
    if(!is.null(value)&&(!is.character(value)||length(value)!=1L||inherits(value,'JS_EVAL')))stop('title requires a string; use TitleParams',call.=FALSE)
    shortcut<-value;next
   }
+  if(identical(kind,'config')&&identical(name,'axis')&&identical(mode,'params')&&is.list(value)&&!inherits(value,c('pe_configuration','pe_components_params','pe_per_target','pe_named_components_params'))&&(is.null(names(value))||!any(nzchar(names(value))))) {
+   ctor<-field$constructor
+   if(!length(value)||!all(vapply(value,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires one ',key,' value per axis',call.=FALSE)
+   out[native]<-list(value);assigned[[native]]<-key;next
+  }
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
   if(mode=='params')value<-.pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)

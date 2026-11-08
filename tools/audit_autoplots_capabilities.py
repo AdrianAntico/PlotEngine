@@ -48,7 +48,7 @@ def audit(extracted,reference):
    parts=native_name.split('.');head=parts[0];path=[];at=None
    axis_roles={'xAxis':'XAxisParams','yAxis':'YAxisParams','radiusAxis':'RadiusAxisParams','angleAxis':'AngleAxisParams','singleAxis':'SingleAxisParams','parallelAxis':'ParallelAxisParams'}
    if head in axis_roles and len(parts)>1:
-    role=axis_roles[head];at=head;path=['AxisParams('+role+'='+role+'(']
+    role=axis_roles[head];at=head;path=[role+'(']
    elif head in pub and len(parts)>1:
     at=head;path=[pname(head)+'(']
     if head=='dataZoom':

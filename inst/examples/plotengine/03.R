@@ -15,7 +15,9 @@ chart <- Lines(
   y = c("Revenue", "Volume"),
   y_axis = c(0L, 1L),
   AxisParams = AxisParams(
-  YAxisParams = YAxisParams(index = 1L, name = "Volume")
-)
+    axis = "y",
+    index = 1L,
+    name = "Volume",
+  )
 )
 chart

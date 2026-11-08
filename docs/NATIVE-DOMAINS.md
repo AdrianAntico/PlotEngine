@@ -6,17 +6,19 @@ These are actual installed R and Python outputs. Construction keeps supplied val
 
 MapDefinition is a detached local GeoJSON resource, not an application-global map registry. It supports named Polygon/MultiPolygon FeatureCollections in longitude/latitude, with content-addressed native identity. The synthetic CC0 fixture is illustrative, not an actual country. Unknown regions, duplicate choropleth rows and invalid geographic coordinates refuse.
 
-ThemeRiver requires a complete supplied x/category grid and nonnegative magnitudes. Typed dates/datetimes select native time axes; numeric ordered x selects a value axis. Textual dates require explicit SingleAxisParams(type="time"). Missing observations are never filled with zero. MatrixHeatmap consumes supplied cells, not correlations. Polar angles default to degrees over 0–360. GeoBubbles maps supplied magnitudes to a native diameter range; diameter is not area or a newly computed observation. Stacks never normalize. SmoothLines is graphical interpolation, not fitting.
+ThemeRiver requires a complete supplied x/category grid and nonnegative magnitudes. Typed dates/datetimes select native time axes; numeric ordered x selects a value axis. Textual dates require explicit SingleAxisParams(type="time"). Missing observations are never filled with zero. MatrixHeatmap consumes supplied cells, not correlations. Polar angles default to degrees over 0–360. GeoBubbles maps supplied magnitudes to a native diameter range; diameter is not area or a newly computed observation. Stacks never normalize. Lines(smooth=TRUE) is graphical interpolation, not fitting.
 
 FlowGL uses the locally bundled GL extension and native continuous particle advection over supplied vector components. Its graphical interpolation/trajectories are not scientific estimates. Actual native particles can remain model_applied indefinitely; wait_painted/Snapshot completion is not promised for continuous animation. No completion acknowledgment is fabricated. Static PNG export of GL is not newly qualified.
 
-The new native-domain R objects retain their supplied table in supplied_data. Python charts expose data(). The delegated Bars/Areas/Lines variants keep those families’ established retained representation. Save/Open and HTML Export are verified in both hosts. Native map selection is distinct from arbitrary linked scientific identities; universal linked selection and atomic camera/zoom capture are not claimed.
+The new native-domain R objects retain their supplied table in supplied_data. Python charts expose data(). Grouped, stacked, stepped and smoothed demonstrations keep the Bars, Areas and Lines retained representation. Save/Open and HTML Export are verified in both hosts. Native map selection is distinct from arbitrary linked scientific identities; universal linked selection and atomic camera/zoom capture are not claimed.
 
 ## Customize, compose and continue
 
 Use SeriesParams for compatible native presentation, matching coordinate Params for domains/axes and TitleParams for headings. Constructor-owned data and coordinate resource identities cannot be replaced through a style object. Display composes these ordinary charts. Update applies retained/targeted presentation through the existing lifecycle; use explicit full replacement when replacing native-domain observations. The new constructors do not silently reroute a presentation update through data resend.
 
 ## Choropleth
+
+<a id="choropleth"></a>
 
 Color named local regions using caller-supplied values, without regional aggregation.
 
@@ -122,6 +124,8 @@ chart <- Choropleth(
 
 ## GeoPoints
 
+<a id="geopoints"></a>
+
 Place supplied longitude/latitude locations over a local map.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -225,6 +229,8 @@ chart <- GeoPoints(
 </details>
 
 ## GeoRoutes
+
+<a id="georoutes"></a>
 
 Draw directed supplied origin/destination segments; no route finding.
 
@@ -334,6 +340,8 @@ chart <- GeoRoutes(
 
 ## ThemeRiver
 
+<a id="themeriver"></a>
+
 Show supplied category magnitudes as a native stream layout.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -390,6 +398,8 @@ chart <- ThemeRiver(
 
 ## PictorialBar
 
+<a id="pictorialbar"></a>
+
 Represent supplied category magnitudes through repeated native symbols.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -444,6 +454,8 @@ chart <- PictorialBar(
 
 ## EffectScatter
 
+<a id="effectscatter"></a>
+
 Emphasize exact Cartesian points with native hover-triggered ripples.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -497,6 +509,8 @@ chart <- EffectScatter(
 </details>
 
 ## MatrixHeatmap
+
+<a id="matrixheatmap"></a>
 
 Display supplied labeled matrix cells without computing correlations or covariances.
 
@@ -554,6 +568,8 @@ chart <- MatrixHeatmap(
 
 ## PolarLines
 
+<a id="polarlines"></a>
+
 Connect supplied angle/radius observations in native polar coordinates.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -607,6 +623,8 @@ chart <- PolarLines(
 </details>
 
 ## PolarBars
+
+<a id="polarbars"></a>
 
 Display supplied radial magnitudes at declared angles.
 
@@ -662,6 +680,8 @@ chart <- PolarBars(
 
 ## PolarScatter
 
+<a id="polarscatter"></a>
+
 Place supplied points in angle/radius coordinates.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
@@ -714,16 +734,18 @@ chart <- PolarScatter(
 
 </details>
 
-## GroupedBars
+## Grouped bars
+
+<a id="groupedbars"></a>
 
 Compare supplied groups side by side through the existing Bars engine.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
 
-[![Installed GroupedBars Python](../man/figures/domains/GroupedBars-python.png)](../man/figures/domains/GroupedBars-python.png)
+[![Installed Grouped bars Python](../man/figures/domains/GroupedBars-python.png)](../man/figures/domains/GroupedBars-python.png)
 
 <details>
-<summary>Python / Polars — complete GroupedBars program</summary>
+<summary>Python / Polars — complete Grouped bars program</summary>
 
 ```python
 import plotengine as pe
@@ -734,11 +756,12 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.GroupedBars(
+chart = pe.Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    barGap='10%',
     TitleParams=pe.TitleParams(text="GroupedBars"),
 )
 ```
@@ -746,7 +769,7 @@ chart = pe.GroupedBars(
 </details>
 
 <details>
-<summary>R / data.table — complete GroupedBars program</summary>
+<summary>R / data.table — complete Grouped bars program</summary>
 
 ```r
 library(PlotEngine)
@@ -757,29 +780,32 @@ data <- data.table(
 )
 print(data)
 
-chart <- GroupedBars(
+chart <- Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    barGap='10%',
     TitleParams=TitleParams(text="GroupedBars")
 )
 ```
 
-![Installed GroupedBars R](../man/figures/domains/GroupedBars-r.png)
+![Installed Grouped bars R](../man/figures/domains/GroupedBars-r.png)
 
 </details>
 
-## StackedBars
+## Stacked bars
+
+<a id="stackedbars"></a>
 
 Stack supplied group magnitudes without inferring a denominator.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
 
-[![Installed StackedBars Python](../man/figures/domains/StackedBars-python.png)](../man/figures/domains/StackedBars-python.png)
+[![Installed Stacked bars Python](../man/figures/domains/StackedBars-python.png)](../man/figures/domains/StackedBars-python.png)
 
 <details>
-<summary>Python / Polars — complete StackedBars program</summary>
+<summary>Python / Polars — complete Stacked bars program</summary>
 
 ```python
 import plotengine as pe
@@ -790,11 +816,12 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.StackedBars(
+chart = pe.Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=True,
     TitleParams=pe.TitleParams(text="StackedBars"),
 )
 ```
@@ -802,7 +829,7 @@ chart = pe.StackedBars(
 </details>
 
 <details>
-<summary>R / data.table — complete StackedBars program</summary>
+<summary>R / data.table — complete Stacked bars program</summary>
 
 ```r
 library(PlotEngine)
@@ -813,29 +840,32 @@ data <- data.table(
 )
 print(data)
 
-chart <- StackedBars(
+chart <- Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=TRUE,
     TitleParams=TitleParams(text="StackedBars")
 )
 ```
 
-![Installed StackedBars R](../man/figures/domains/StackedBars-r.png)
+![Installed Stacked bars R](../man/figures/domains/StackedBars-r.png)
 
 </details>
 
-## StackedAreas
+## Stacked areas
+
+<a id="stackedareas"></a>
 
 Stack supplied areas using the existing native graphical layout.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
 
-[![Installed StackedAreas Python](../man/figures/domains/StackedAreas-python.png)](../man/figures/domains/StackedAreas-python.png)
+[![Installed Stacked areas Python](../man/figures/domains/StackedAreas-python.png)](../man/figures/domains/StackedAreas-python.png)
 
 <details>
-<summary>Python / Polars — complete StackedAreas program</summary>
+<summary>Python / Polars — complete Stacked areas program</summary>
 
 ```python
 import plotengine as pe
@@ -846,11 +876,12 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.StackedAreas(
+chart = pe.Areas(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=True,
     TitleParams=pe.TitleParams(text="StackedAreas"),
 )
 ```
@@ -858,7 +889,7 @@ chart = pe.StackedAreas(
 </details>
 
 <details>
-<summary>R / data.table — complete StackedAreas program</summary>
+<summary>R / data.table — complete Stacked areas program</summary>
 
 ```r
 library(PlotEngine)
@@ -869,29 +900,32 @@ data <- data.table(
 )
 print(data)
 
-chart <- StackedAreas(
+chart <- Areas(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=TRUE,
     TitleParams=TitleParams(text="StackedAreas")
 )
 ```
 
-![Installed StackedAreas R](../man/figures/domains/StackedAreas-r.png)
+![Installed Stacked areas R](../man/figures/domains/StackedAreas-r.png)
 
 </details>
 
-## StepLines
+## Step lines
+
+<a id="steplines"></a>
 
 Use native piecewise-constant drawing between supplied observations.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
 
-[![Installed StepLines Python](../man/figures/domains/StepLines-python.png)](../man/figures/domains/StepLines-python.png)
+[![Installed Step lines Python](../man/figures/domains/StepLines-python.png)](../man/figures/domains/StepLines-python.png)
 
 <details>
-<summary>Python / Polars — complete StepLines program</summary>
+<summary>Python / Polars — complete Step lines program</summary>
 
 ```python
 import plotengine as pe
@@ -902,11 +936,12 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.StepLines(
+chart = pe.Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    step='end',
     TitleParams=pe.TitleParams(text="StepLines"),
 )
 ```
@@ -914,7 +949,7 @@ chart = pe.StepLines(
 </details>
 
 <details>
-<summary>R / data.table — complete StepLines program</summary>
+<summary>R / data.table — complete Step lines program</summary>
 
 ```r
 library(PlotEngine)
@@ -925,29 +960,32 @@ data <- data.table(
 )
 print(data)
 
-chart <- StepLines(
+chart <- Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    step="end",
     TitleParams=TitleParams(text="StepLines")
 )
 ```
 
-![Installed StepLines R](../man/figures/domains/StepLines-r.png)
+![Installed Step lines R](../man/figures/domains/StepLines-r.png)
 
 </details>
 
-## SmoothLines
+## Smooth lines
+
+<a id="smoothlines"></a>
 
 Use native graphical curve interpolation without analytical resampling or fitting.
 
 Supplied-data construction, targeted presentation, save/reopen and responsive native scene; scientific estimation excluded
 
-[![Installed SmoothLines Python](../man/figures/domains/SmoothLines-python.png)](../man/figures/domains/SmoothLines-python.png)
+[![Installed Smooth lines Python](../man/figures/domains/SmoothLines-python.png)](../man/figures/domains/SmoothLines-python.png)
 
 <details>
-<summary>Python / Polars — complete SmoothLines program</summary>
+<summary>Python / Polars — complete Smooth lines program</summary>
 
 ```python
 import plotengine as pe
@@ -958,11 +996,12 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.SmoothLines(
+chart = pe.Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    smooth=True,
     TitleParams=pe.TitleParams(text="SmoothLines"),
 )
 ```
@@ -970,7 +1009,7 @@ chart = pe.SmoothLines(
 </details>
 
 <details>
-<summary>R / data.table — complete SmoothLines program</summary>
+<summary>R / data.table — complete Smooth lines program</summary>
 
 ```r
 library(PlotEngine)
@@ -981,20 +1020,23 @@ data <- data.table(
 )
 print(data)
 
-chart <- SmoothLines(
+chart <- Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    smooth=TRUE,
     TitleParams=TitleParams(text="SmoothLines")
 )
 ```
 
-![Installed SmoothLines R](../man/figures/domains/SmoothLines-r.png)
+![Installed Smooth lines R](../man/figures/domains/SmoothLines-r.png)
 
 </details>
 
 ## GeoBubbles
+
+<a id="geobubbles"></a>
 
 Encode supplied geographic magnitudes with an explicit native diameter range.
 
@@ -1101,6 +1143,8 @@ chart <- GeoBubbles(
 </details>
 
 ## FlowGL
+
+<a id="flowgl"></a>
 
 Animate native graphical particles over a supplied vector field.
 

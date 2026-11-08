@@ -263,30 +263,31 @@ AriaParams <- function(`DataParams`=.pe_missing,`DecalParams`=.pe_missing,`descr
 #' AtmosphereParams(show=TRUE)
 #' @export
 AtmosphereParams <- function(`ColorParams`=.pe_missing,`color`=.pe_missing,`glowPower`=.pe_missing,`innerGlowPower`=.pe_missing,`offset`=.pe_missing,`show`=.pe_missing) .pe_configuration("atmosphere",.pe_public_values("config:atmosphere",as.list(environment())))
-#' AxisParams is one container of named axis roles.
+#' AxisParams configures one or more axes in a single call.
 #'
-#' Each child parameter is the constructor it accepts. Several axes of one role
-#' use ComponentsParams of that role constructor. index on the child selects an
-#' existing axis and is not emitted as a native ECharts property. None/NULL clears
-#' one role; empty ComponentsParams() retires it; omission leaves it unchanged.
-#' @param XAxisParams XAxisParams or ComponentsParams of XAxisParams.
-#' @param YAxisParams YAxisParams or ComponentsParams of YAxisParams.
-#' @param AngleAxisParams AngleAxisParams or ComponentsParams of AngleAxisParams.
-#' @param RadiusAxisParams RadiusAxisParams or ComponentsParams of RadiusAxisParams.
-#' @param SingleAxisParams SingleAxisParams or ComponentsParams of SingleAxisParams.
-#' @param ParallelAxisParams ParallelAxisParams or ComponentsParams of ParallelAxisParams.
-#' @param XAxis3DParams XAxis3DParams or ComponentsParams of XAxis3DParams.
-#' @param YAxis3DParams YAxis3DParams or ComponentsParams of YAxis3DParams.
-#' @param ZAxis3DParams ZAxis3DParams or ComponentsParams of ZAxis3DParams.
+#' axis selects the axis types, for example axis = c("y", "y", "x"). A repeated
+#' type numbers from zero. A scalar applies to every target. A vector has one
+#' entry per target and is never recycled. A native array stays one value.
+#' A value that is both a native array and one entry per axis refuses; use
+#' perTarget(values=...) with one positional value per axis. Direct
+#' XAxisParams, YAxisParams and the other role constructors remain
+#' available on the chart.
+#' @param axis Axis type or types. Repeated types number from zero.
+#' @param index Optional zero-based slot for each target.
+#' @param name Axis name. A scalar broadcasts. A vector assigns one name per target.
+#' @param position Axis position. A scalar broadcasts. A vector assigns one position per target.
+#' @param nameGap Gap between the axis name and the axis line.
 #' @return An immutable typed configuration value.
-#' @seealso [Update()], [Lines()]
+#' @seealso [Update()], [Lines()], [XAxisParams()], [YAxisParams()]
 #' @examples
 #' AxisParams(
-#'   XAxisParams = XAxisParams(name = "Month"),
-#'   YAxisParams = YAxisParams(name = "Takings")
+#'   axis = c("y", "y", "x"),
+#'   name = c("Revenue", "Margin", "Month"),
+#'   position = c("left", "right", "bottom"),
+#'   nameGap = 25
 #' )
 #' @export
-AxisParams <- function(`XAxisParams`=.pe_missing,`YAxisParams`=.pe_missing,`AngleAxisParams`=.pe_missing,`RadiusAxisParams`=.pe_missing,`SingleAxisParams`=.pe_missing,`ParallelAxisParams`=.pe_missing,`XAxis3DParams`=.pe_missing,`YAxis3DParams`=.pe_missing,`ZAxis3DParams`=.pe_missing) .pe_configuration('axis', .pe_public_values('config:axis', as.list(environment())))
+AxisParams <- function(`axis`=.pe_missing,`index`=.pe_missing,`name`=.pe_missing,`position`=.pe_missing,`nameGap`=.pe_missing,`AxisLabelParams`=.pe_missing,`AxisLineParams`=.pe_missing,`AxisPointerParams`=.pe_missing,`AxisTickParams`=.pe_missing,`BreakAreaParams`=.pe_missing,`BreakLabelLayoutParams`=.pe_missing,`BreaksParams`=.pe_missing,`CategorySortInfoParams`=.pe_missing,`DataParams`=.pe_missing,`MinorSplitLineParams`=.pe_missing,`MinorTickParams`=.pe_missing,`NameTextStyleParams`=.pe_missing,`NameTruncateParams`=.pe_missing,`PositionParams`=.pe_missing,`SplitAreaParams`=.pe_missing,`SplitLineParams`=.pe_missing,`TooltipParams`=.pe_missing,`alignTicks`=.pe_missing,`animation`=.pe_missing,`animationDelay`=.pe_missing,`animationDelayJS`=.pe_missing,`animationDelayUpdate`=.pe_missing,`animationDelayUpdateJS`=.pe_missing,`animationDuration`=.pe_missing,`animationDurationJS`=.pe_missing,`animationDurationUpdate`=.pe_missing,`animationDurationUpdateJS`=.pe_missing,`animationEasing`=.pe_missing,`animationEasingJS`=.pe_missing,`animationEasingUpdate`=.pe_missing,`animationEasingUpdateJS`=.pe_missing,`animationThreshold`=.pe_missing,`boundaryGap`=.pe_missing,`containShape`=.pe_missing,`coord`=.pe_missing,`coordinateSystem`=.pe_missing,`coordinateSystemUsage`=.pe_missing,`data`=.pe_missing,`dataMax`=.pe_missing,`dataMin`=.pe_missing,`deduplication`=.pe_missing,`gridId`=.pe_missing,`gridIndex`=.pe_missing,`id`=.pe_missing,`interval`=.pe_missing,`inverse`=.pe_missing,`jitter`=.pe_missing,`jitterMargin`=.pe_missing,`jitterOverlap`=.pe_missing,`logBase`=.pe_missing,`mainType`=.pe_missing,`max`=.pe_missing,`maxInterval`=.pe_missing,`maxJS`=.pe_missing,`min`=.pe_missing,`minInterval`=.pe_missing,`minJS`=.pe_missing,`nameLocation`=.pe_missing,`nameMoveOverlap`=.pe_missing,`nameRotate`=.pe_missing,`offset`=.pe_missing,`scale`=.pe_missing,`show`=.pe_missing,`silent`=.pe_missing,`splitNumber`=.pe_missing,`startValue`=.pe_missing,`triggerEvent`=.pe_missing,`type`=.pe_missing,`z`=.pe_missing,`zlevel`=.pe_missing,`clockwise`=.pe_missing,`endAngle`=.pe_missing,`polarId`=.pe_missing,`polarIndex`=.pe_missing,`startAngle`=.pe_missing,`bottom`=.pe_missing,`calendarId`=.pe_missing,`calendarIndex`=.pe_missing,`height`=.pe_missing,`left`=.pe_missing,`matrixId`=.pe_missing,`matrixIndex`=.pe_missing,`orient`=.pe_missing,`right`=.pe_missing,`top`=.pe_missing,`width`=.pe_missing,`AreaSelectStyleParams`=.pe_missing,`dim`=.pe_missing,`parallelIndex`=.pe_missing,`realtime`=.pe_missing,`grid3DIndex`=.pe_missing) .pe_configuration('axis', .pe_public_values('config:axis', as.list(environment())))
 
 
 #' AxisLabelParams typed configuration

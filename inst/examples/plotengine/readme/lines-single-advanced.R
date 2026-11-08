@@ -36,10 +36,7 @@ chart <- Lines(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 
 chart <- Update(

@@ -211,7 +211,7 @@ test_that('generated vertical unit context wraps without dropping scientific wor
  expect_false(grepl('unit unspecified',axis$name,fixed=TRUE))
  expect_match(axis$name,'Revenue',fixed=TRUE)
  expect_match(axis$name,'Forecast',fixed=TRUE)
- own<-Lines(d,x='Month',y=c('Revenue','Forecast'),theme='nocturne',AxisParams=AxisParams(YAxisParams=YAxisParams(name='Author exact (unit unspecified)')))
+ own<-Lines(d,x='Month',y=c('Revenue','Forecast'),theme='nocturne',AxisParams=AxisParams(axis = "y", name = 'Author exact (unit unspecified)'))
  expect_identical(get('.vi_config_components',asNamespace('PlotEngine'))(PlotOption(own)$yAxis)[[1L]]$name,'Author exact (unit unspecified)')
  expect_identical(PlotOption(own)$dataset,o$dataset)
 })

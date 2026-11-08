@@ -6,10 +6,11 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.GroupedBars(
+chart = pe.Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    barGap='10%',
     TitleParams=pe.TitleParams(text="GroupedBars"),
 )

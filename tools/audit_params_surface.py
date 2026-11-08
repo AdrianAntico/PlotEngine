@@ -40,7 +40,23 @@ def check(root,write=True):
   needed=set(schema['public_api']['constructors'][native]['properties'])|set(schema['public_api']['constructors'][native]['targets'])
   if native not in ('dataZoom','axis') and needed-{v['native'] for v in fields.values()}:errors.append(name+' loses native fields')
  roles=['XAxisParams','YAxisParams','AngleAxisParams','RadiusAxisParams','SingleAxisParams','ParallelAxisParams','XAxis3DParams','YAxis3DParams','ZAxis3DParams']
- if list(interface['constructors']['axis'])!=roles:errors.append('AxisParams roles drifted: '+str(list(interface['constructors']['axis'])))
+ axis_fields=interface['constructors']['axis']
+ if list(axis_fields)[:5]!=['axis','index','name','position','nameGap']:errors.append('AxisParams vector head drifted: '+str(list(axis_fields)[:5]))
+ if axis_fields.get('axis',{}).get('kind')!='model':errors.append('AxisParams.axis is the vectorized target selector')
+ for role in roles:
+  if role in axis_fields:errors.append('AxisParams still nests '+role)
+ direct={'XAxisParams':'xAxis','YAxisParams':'yAxis','AngleAxisParams':'angleAxis','RadiusAxisParams':'radiusAxis','SingleAxisParams':'singleAxis','ParallelAxisParams':'parallelAxis'}
+ for name,fields in interface['operations'].items():
+  if 'AxisParams' not in fields:continue
+  for label,native in direct.items():
+   field=fields.get(label) or {}
+   if field.get('array') or field.get('kind')!='params' or field.get('constructor')!=native or field.get('native')!=native:errors.append(name+'.'+label+' is not a direct axis constructor')
+ for name in ('Bars','Areas'):
+  field=interface['operations'][name].get('stacked') or {}
+  if field.get('kind')!='model' or field.get('native')!='stacked':errors.append(name+'.stacked did not replace the stacked constructor')
+ init_text=(root/'python/src/plotengine/__init__.py').read_text(encoding='utf-8')
+ for name in ('GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines'):
+  if name in exports or name in init_text:errors.append(name+' remains exported')
  zoom=interface['constructors']['dataZoom']
  if list(zoom)[:2]!=['InsideZoomParams','SliderZoomParams'] or 'inside' in zoom or 'slider' in zoom:errors.append('DataZoomParams children drifted: '+str(list(zoom)))
  for kind in ('constructors','operations'):

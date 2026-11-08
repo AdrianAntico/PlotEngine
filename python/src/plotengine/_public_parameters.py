@@ -62,6 +62,10 @@ def _public_values(operation,values):
         if mode=='title':
             if value is not None and not isinstance(value,str):raise TypeError('title requires a string; use TitleParams for typed configuration')
             shortcut=value;continue
+        if kind=='config' and name=='axis' and mode=='params' and isinstance(value,(list,tuple)) and not isinstance(value,ComponentsParams):
+            ctor=field['constructor']
+            if not value or any(not isinstance(item,Configuration) or item._name!=ctor for item in value):raise TypeError(public+' requires one '+public+' value per axis')
+            out[native]=list(value);assigned[native]=public;continue
         if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
         if mode=='params':value=_lower_typed(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')

@@ -6,10 +6,11 @@ data <- data.table(
 )
 print(data)
 
-chart <- StackedAreas(
+chart <- Areas(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=TRUE,
     TitleParams=TitleParams(text="StackedAreas")
 )

@@ -20,10 +20,8 @@ chart <- NativeChart(
       data = sales[["amount"]]
     )
   ),
-  AxisParams = AxisParams(
   XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
-  YAxisParams = YAxisParams(type = "value")
-),
+  YAxisParams = YAxisParams(type = "value"),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -31,7 +29,5 @@ chart <- NativeChart(
 
 chart <- Update(
   chart,
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )

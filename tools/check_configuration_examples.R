@@ -21,7 +21,7 @@ visit<-function(x,file) {
   if(!is.null(f)&&f$kind%in%c('params','display','guide')&&is.call(supplied)&&identical(supplied[[1]],as.name('list')))issues<<-c(issues,paste(file,head,n[j],'anonymous configuration through helper variable'))
   if(!is.null(f)&&identical(f$kind,'params')&&is.call(v)&&identical(v[[1]],as.name('list')))issues<<-c(issues,paste(file,head,n[j],'anonymous configuration list'))
   if(n[j]=='guide'&&is.call(v)&&identical(v[[1]],as.name('list')))issues<<-c(issues,paste(file,'obsolete guide mapping'))
-  if(head=='DataZoomParams'&&nzchar(n[j])&&!n[j]%in%c('inside','slider','ComponentsParams'))issues<<-c(issues,paste(file,'obsolete DataZoomParams',n[j]))
+  if(head=='DataZoomParams'&&nzchar(n[j])&&!n[j]%in%c('InsideZoomParams','SliderZoomParams','ComponentsParams'))issues<<-c(issues,paste(file,'obsolete DataZoomParams',n[j]))
   if(!identical(v,quote(expr=)))visit(v,file)
  }
  calls<<-calls+1L

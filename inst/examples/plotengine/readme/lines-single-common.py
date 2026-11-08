@@ -31,8 +31,5 @@ chart = pe.Lines(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Month'),
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )

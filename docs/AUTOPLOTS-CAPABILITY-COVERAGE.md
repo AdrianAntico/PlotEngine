@@ -693,100 +693,100 @@ Full source/function locations and verification tiers are in the [machine-readab
 | `visualMax` | 1 | visualMax |
 | `visualMin` | 1 | visualMin |
 | `x` | 1 | x |
-| `xAxis.axisLabel.align` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / align=... |
-| `xAxis.axisLabel.backgroundColor` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / BackgroundColorParams / backgroundColor=... |
-| `xAxis.axisLabel.borderColor` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / BorderColorParams / borderColor=... |
-| `xAxis.axisLabel.borderRadius` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / borderRadius=... |
-| `xAxis.axisLabel.borderType` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / borderType=... |
-| `xAxis.axisLabel.borderWidth` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / borderWidth=... |
-| `xAxis.axisLabel.color` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / ColorParams / color / colorJS=... |
-| `xAxis.axisLabel.fontFamily` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / fontFamily=... |
-| `xAxis.axisLabel.fontSize` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / fontSize=... |
-| `xAxis.axisLabel.fontStyle` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / fontStyle=... |
-| `xAxis.axisLabel.fontWeight` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / fontWeight=... |
-| `xAxis.axisLabel.margin` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / margin=... |
-| `xAxis.axisLabel.overflow` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / overflow=... |
-| `xAxis.axisLabel.padding` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / padding=... |
-| `xAxis.axisLabel.rotate` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / rotate=... |
-| `xAxis.axisLabel.shadowBlur` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / shadowBlur=... |
-| `xAxis.axisLabel.shadowColor` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / shadowColor=... |
-| `xAxis.axisLabel.shadowOffsetX` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / shadowOffsetX=... |
-| `xAxis.axisLabel.shadowOffsetY` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / shadowOffsetY=... |
-| `xAxis.axisLabel.textBorderColor` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textBorderColor=... |
-| `xAxis.axisLabel.textBorderType` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textBorderType=... |
-| `xAxis.axisLabel.textBorderWidth` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textBorderWidth=... |
-| `xAxis.axisLabel.textShadowBlur` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textShadowBlur=... |
-| `xAxis.axisLabel.textShadowColor` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textShadowColor=... |
-| `xAxis.axisLabel.textShadowOffsetX` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textShadowOffsetX=... |
-| `xAxis.axisLabel.textShadowOffsetY` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / textShadowOffsetY=... |
-| `xAxis.axisLabel.verticalAlign` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisLabelParams( / verticalAlign=... |
-| `xAxis.axisTick.customValues` | 2 | AxisParams(XAxisParams=XAxisParams( / AxisTickParams( / customValues=... |
-| `xAxis.max` | 2 | AxisParams(XAxisParams=XAxisParams( / max / maxJS=... |
-| `xAxis.min` | 2 | AxisParams(XAxisParams=XAxisParams( / min / minJS=... |
-| `xAxis.nameLocation` | 2 | AxisParams(XAxisParams=XAxisParams( / nameLocation=... |
-| `xAxis.nameTextStyle.align` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / align=... |
-| `xAxis.nameTextStyle.color` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / ColorParams / color=... |
-| `xAxis.nameTextStyle.fontFamily` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / fontFamily=... |
-| `xAxis.nameTextStyle.fontSize` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / fontSize=... |
-| `xAxis.nameTextStyle.fontStyle` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / fontStyle=... |
-| `xAxis.nameTextStyle.fontWeight` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / fontWeight=... |
-| `xAxis.nameTextStyle.padding` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / padding=... |
-| `xAxis.nameTextStyle.textShadowBlur` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / textShadowBlur=... |
-| `xAxis.nameTextStyle.textShadowColor` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / textShadowColor=... |
-| `xAxis.nameTextStyle.textShadowOffsetX` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / textShadowOffsetX=... |
-| `xAxis.nameTextStyle.textShadowOffsetY` | 2 | AxisParams(XAxisParams=XAxisParams( / NameTextStyleParams( / textShadowOffsetY=... |
-| `xAxis.position` | 2 | AxisParams(XAxisParams=XAxisParams( / PositionParams / position=... |
-| `xAxis.splitNumber` | 2 | AxisParams(XAxisParams=XAxisParams( / splitNumber=... |
-| `xAxis.title` | 2 | AxisParams(XAxisParams=XAxisParams( / name=... |
-| `xAxis.values` | 2 | AxisParams(XAxisParams=XAxisParams( / DataParams / data=... |
+| `xAxis.axisLabel.align` | 2 | XAxisParams( / AxisLabelParams( / align=... |
+| `xAxis.axisLabel.backgroundColor` | 2 | XAxisParams( / AxisLabelParams( / BackgroundColorParams / backgroundColor=... |
+| `xAxis.axisLabel.borderColor` | 2 | XAxisParams( / AxisLabelParams( / BorderColorParams / borderColor=... |
+| `xAxis.axisLabel.borderRadius` | 2 | XAxisParams( / AxisLabelParams( / borderRadius=... |
+| `xAxis.axisLabel.borderType` | 2 | XAxisParams( / AxisLabelParams( / borderType=... |
+| `xAxis.axisLabel.borderWidth` | 2 | XAxisParams( / AxisLabelParams( / borderWidth=... |
+| `xAxis.axisLabel.color` | 2 | XAxisParams( / AxisLabelParams( / ColorParams / color / colorJS=... |
+| `xAxis.axisLabel.fontFamily` | 2 | XAxisParams( / AxisLabelParams( / fontFamily=... |
+| `xAxis.axisLabel.fontSize` | 2 | XAxisParams( / AxisLabelParams( / fontSize=... |
+| `xAxis.axisLabel.fontStyle` | 2 | XAxisParams( / AxisLabelParams( / fontStyle=... |
+| `xAxis.axisLabel.fontWeight` | 2 | XAxisParams( / AxisLabelParams( / fontWeight=... |
+| `xAxis.axisLabel.margin` | 2 | XAxisParams( / AxisLabelParams( / margin=... |
+| `xAxis.axisLabel.overflow` | 2 | XAxisParams( / AxisLabelParams( / overflow=... |
+| `xAxis.axisLabel.padding` | 2 | XAxisParams( / AxisLabelParams( / padding=... |
+| `xAxis.axisLabel.rotate` | 2 | XAxisParams( / AxisLabelParams( / rotate=... |
+| `xAxis.axisLabel.shadowBlur` | 2 | XAxisParams( / AxisLabelParams( / shadowBlur=... |
+| `xAxis.axisLabel.shadowColor` | 2 | XAxisParams( / AxisLabelParams( / shadowColor=... |
+| `xAxis.axisLabel.shadowOffsetX` | 2 | XAxisParams( / AxisLabelParams( / shadowOffsetX=... |
+| `xAxis.axisLabel.shadowOffsetY` | 2 | XAxisParams( / AxisLabelParams( / shadowOffsetY=... |
+| `xAxis.axisLabel.textBorderColor` | 2 | XAxisParams( / AxisLabelParams( / textBorderColor=... |
+| `xAxis.axisLabel.textBorderType` | 2 | XAxisParams( / AxisLabelParams( / textBorderType=... |
+| `xAxis.axisLabel.textBorderWidth` | 2 | XAxisParams( / AxisLabelParams( / textBorderWidth=... |
+| `xAxis.axisLabel.textShadowBlur` | 2 | XAxisParams( / AxisLabelParams( / textShadowBlur=... |
+| `xAxis.axisLabel.textShadowColor` | 2 | XAxisParams( / AxisLabelParams( / textShadowColor=... |
+| `xAxis.axisLabel.textShadowOffsetX` | 2 | XAxisParams( / AxisLabelParams( / textShadowOffsetX=... |
+| `xAxis.axisLabel.textShadowOffsetY` | 2 | XAxisParams( / AxisLabelParams( / textShadowOffsetY=... |
+| `xAxis.axisLabel.verticalAlign` | 2 | XAxisParams( / AxisLabelParams( / verticalAlign=... |
+| `xAxis.axisTick.customValues` | 2 | XAxisParams( / AxisTickParams( / customValues=... |
+| `xAxis.max` | 2 | XAxisParams( / max / maxJS=... |
+| `xAxis.min` | 2 | XAxisParams( / min / minJS=... |
+| `xAxis.nameLocation` | 2 | XAxisParams( / nameLocation=... |
+| `xAxis.nameTextStyle.align` | 2 | XAxisParams( / NameTextStyleParams( / align=... |
+| `xAxis.nameTextStyle.color` | 2 | XAxisParams( / NameTextStyleParams( / ColorParams / color=... |
+| `xAxis.nameTextStyle.fontFamily` | 2 | XAxisParams( / NameTextStyleParams( / fontFamily=... |
+| `xAxis.nameTextStyle.fontSize` | 2 | XAxisParams( / NameTextStyleParams( / fontSize=... |
+| `xAxis.nameTextStyle.fontStyle` | 2 | XAxisParams( / NameTextStyleParams( / fontStyle=... |
+| `xAxis.nameTextStyle.fontWeight` | 2 | XAxisParams( / NameTextStyleParams( / fontWeight=... |
+| `xAxis.nameTextStyle.padding` | 2 | XAxisParams( / NameTextStyleParams( / padding=... |
+| `xAxis.nameTextStyle.textShadowBlur` | 2 | XAxisParams( / NameTextStyleParams( / textShadowBlur=... |
+| `xAxis.nameTextStyle.textShadowColor` | 2 | XAxisParams( / NameTextStyleParams( / textShadowColor=... |
+| `xAxis.nameTextStyle.textShadowOffsetX` | 2 | XAxisParams( / NameTextStyleParams( / textShadowOffsetX=... |
+| `xAxis.nameTextStyle.textShadowOffsetY` | 2 | XAxisParams( / NameTextStyleParams( / textShadowOffsetY=... |
+| `xAxis.position` | 2 | XAxisParams( / PositionParams / position=... |
+| `xAxis.splitNumber` | 2 | XAxisParams( / splitNumber=... |
+| `xAxis.title` | 2 | XAxisParams( / name=... |
+| `xAxis.values` | 2 | XAxisParams( / DataParams / data=... |
 | `x_index` | 5 | Reference helper/model argument, not a distinct plotting presentation capability; no flattened helper interface is reproduced. |
 | `y` | 1 | y |
-| `yAxis.axisLabel.align` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / align=... |
-| `yAxis.axisLabel.backgroundColor` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / BackgroundColorParams / backgroundColor=... |
-| `yAxis.axisLabel.borderColor` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / BorderColorParams / borderColor=... |
-| `yAxis.axisLabel.borderRadius` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / borderRadius=... |
-| `yAxis.axisLabel.borderType` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / borderType=... |
-| `yAxis.axisLabel.borderWidth` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / borderWidth=... |
-| `yAxis.axisLabel.color` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / ColorParams / color / colorJS=... |
-| `yAxis.axisLabel.fontFamily` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / fontFamily=... |
-| `yAxis.axisLabel.fontSize` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / fontSize=... |
-| `yAxis.axisLabel.fontStyle` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / fontStyle=... |
-| `yAxis.axisLabel.fontWeight` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / fontWeight=... |
-| `yAxis.axisLabel.margin` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / margin=... |
-| `yAxis.axisLabel.overflow` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / overflow=... |
-| `yAxis.axisLabel.padding` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / padding=... |
-| `yAxis.axisLabel.rotate` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / rotate=... |
-| `yAxis.axisLabel.shadowBlur` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / shadowBlur=... |
-| `yAxis.axisLabel.shadowColor` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / shadowColor=... |
-| `yAxis.axisLabel.shadowOffsetX` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / shadowOffsetX=... |
-| `yAxis.axisLabel.shadowOffsetY` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / shadowOffsetY=... |
-| `yAxis.axisLabel.textBorderColor` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textBorderColor=... |
-| `yAxis.axisLabel.textBorderType` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textBorderType=... |
-| `yAxis.axisLabel.textBorderWidth` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textBorderWidth=... |
-| `yAxis.axisLabel.textShadowBlur` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textShadowBlur=... |
-| `yAxis.axisLabel.textShadowColor` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textShadowColor=... |
-| `yAxis.axisLabel.textShadowOffsetX` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textShadowOffsetX=... |
-| `yAxis.axisLabel.textShadowOffsetY` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / textShadowOffsetY=... |
-| `yAxis.axisLabel.verticalAlign` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisLabelParams( / verticalAlign=... |
-| `yAxis.axisTick.customValues` | 2 | AxisParams(YAxisParams=YAxisParams( / AxisTickParams( / customValues=... |
-| `yAxis.max` | 2 | AxisParams(YAxisParams=YAxisParams( / max / maxJS=... |
-| `yAxis.min` | 2 | AxisParams(YAxisParams=YAxisParams( / min / minJS=... |
-| `yAxis.nameLocation` | 2 | AxisParams(YAxisParams=YAxisParams( / nameLocation=... |
-| `yAxis.nameTextStyle.align` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / align=... |
-| `yAxis.nameTextStyle.color` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / ColorParams / color=... |
-| `yAxis.nameTextStyle.fontFamily` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / fontFamily=... |
-| `yAxis.nameTextStyle.fontSize` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / fontSize=... |
-| `yAxis.nameTextStyle.fontStyle` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / fontStyle=... |
-| `yAxis.nameTextStyle.fontWeight` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / fontWeight=... |
-| `yAxis.nameTextStyle.padding` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / padding=... |
-| `yAxis.nameTextStyle.textShadowBlur` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / textShadowBlur=... |
-| `yAxis.nameTextStyle.textShadowColor` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / textShadowColor=... |
-| `yAxis.nameTextStyle.textShadowOffsetX` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / textShadowOffsetX=... |
-| `yAxis.nameTextStyle.textShadowOffsetY` | 2 | AxisParams(YAxisParams=YAxisParams( / NameTextStyleParams( / textShadowOffsetY=... |
-| `yAxis.position` | 2 | AxisParams(YAxisParams=YAxisParams( / PositionParams / position=... |
-| `yAxis.splitNumber` | 2 | AxisParams(YAxisParams=YAxisParams( / splitNumber=... |
-| `yAxis.title` | 2 | AxisParams(YAxisParams=YAxisParams( / name=... |
-| `yAxis.values` | 2 | AxisParams(YAxisParams=YAxisParams( / DataParams / data=... |
+| `yAxis.axisLabel.align` | 2 | YAxisParams( / AxisLabelParams( / align=... |
+| `yAxis.axisLabel.backgroundColor` | 2 | YAxisParams( / AxisLabelParams( / BackgroundColorParams / backgroundColor=... |
+| `yAxis.axisLabel.borderColor` | 2 | YAxisParams( / AxisLabelParams( / BorderColorParams / borderColor=... |
+| `yAxis.axisLabel.borderRadius` | 2 | YAxisParams( / AxisLabelParams( / borderRadius=... |
+| `yAxis.axisLabel.borderType` | 2 | YAxisParams( / AxisLabelParams( / borderType=... |
+| `yAxis.axisLabel.borderWidth` | 2 | YAxisParams( / AxisLabelParams( / borderWidth=... |
+| `yAxis.axisLabel.color` | 2 | YAxisParams( / AxisLabelParams( / ColorParams / color / colorJS=... |
+| `yAxis.axisLabel.fontFamily` | 2 | YAxisParams( / AxisLabelParams( / fontFamily=... |
+| `yAxis.axisLabel.fontSize` | 2 | YAxisParams( / AxisLabelParams( / fontSize=... |
+| `yAxis.axisLabel.fontStyle` | 2 | YAxisParams( / AxisLabelParams( / fontStyle=... |
+| `yAxis.axisLabel.fontWeight` | 2 | YAxisParams( / AxisLabelParams( / fontWeight=... |
+| `yAxis.axisLabel.margin` | 2 | YAxisParams( / AxisLabelParams( / margin=... |
+| `yAxis.axisLabel.overflow` | 2 | YAxisParams( / AxisLabelParams( / overflow=... |
+| `yAxis.axisLabel.padding` | 2 | YAxisParams( / AxisLabelParams( / padding=... |
+| `yAxis.axisLabel.rotate` | 2 | YAxisParams( / AxisLabelParams( / rotate=... |
+| `yAxis.axisLabel.shadowBlur` | 2 | YAxisParams( / AxisLabelParams( / shadowBlur=... |
+| `yAxis.axisLabel.shadowColor` | 2 | YAxisParams( / AxisLabelParams( / shadowColor=... |
+| `yAxis.axisLabel.shadowOffsetX` | 2 | YAxisParams( / AxisLabelParams( / shadowOffsetX=... |
+| `yAxis.axisLabel.shadowOffsetY` | 2 | YAxisParams( / AxisLabelParams( / shadowOffsetY=... |
+| `yAxis.axisLabel.textBorderColor` | 2 | YAxisParams( / AxisLabelParams( / textBorderColor=... |
+| `yAxis.axisLabel.textBorderType` | 2 | YAxisParams( / AxisLabelParams( / textBorderType=... |
+| `yAxis.axisLabel.textBorderWidth` | 2 | YAxisParams( / AxisLabelParams( / textBorderWidth=... |
+| `yAxis.axisLabel.textShadowBlur` | 2 | YAxisParams( / AxisLabelParams( / textShadowBlur=... |
+| `yAxis.axisLabel.textShadowColor` | 2 | YAxisParams( / AxisLabelParams( / textShadowColor=... |
+| `yAxis.axisLabel.textShadowOffsetX` | 2 | YAxisParams( / AxisLabelParams( / textShadowOffsetX=... |
+| `yAxis.axisLabel.textShadowOffsetY` | 2 | YAxisParams( / AxisLabelParams( / textShadowOffsetY=... |
+| `yAxis.axisLabel.verticalAlign` | 2 | YAxisParams( / AxisLabelParams( / verticalAlign=... |
+| `yAxis.axisTick.customValues` | 2 | YAxisParams( / AxisTickParams( / customValues=... |
+| `yAxis.max` | 2 | YAxisParams( / max / maxJS=... |
+| `yAxis.min` | 2 | YAxisParams( / min / minJS=... |
+| `yAxis.nameLocation` | 2 | YAxisParams( / nameLocation=... |
+| `yAxis.nameTextStyle.align` | 2 | YAxisParams( / NameTextStyleParams( / align=... |
+| `yAxis.nameTextStyle.color` | 2 | YAxisParams( / NameTextStyleParams( / ColorParams / color=... |
+| `yAxis.nameTextStyle.fontFamily` | 2 | YAxisParams( / NameTextStyleParams( / fontFamily=... |
+| `yAxis.nameTextStyle.fontSize` | 2 | YAxisParams( / NameTextStyleParams( / fontSize=... |
+| `yAxis.nameTextStyle.fontStyle` | 2 | YAxisParams( / NameTextStyleParams( / fontStyle=... |
+| `yAxis.nameTextStyle.fontWeight` | 2 | YAxisParams( / NameTextStyleParams( / fontWeight=... |
+| `yAxis.nameTextStyle.padding` | 2 | YAxisParams( / NameTextStyleParams( / padding=... |
+| `yAxis.nameTextStyle.textShadowBlur` | 2 | YAxisParams( / NameTextStyleParams( / textShadowBlur=... |
+| `yAxis.nameTextStyle.textShadowColor` | 2 | YAxisParams( / NameTextStyleParams( / textShadowColor=... |
+| `yAxis.nameTextStyle.textShadowOffsetX` | 2 | YAxisParams( / NameTextStyleParams( / textShadowOffsetX=... |
+| `yAxis.nameTextStyle.textShadowOffsetY` | 2 | YAxisParams( / NameTextStyleParams( / textShadowOffsetY=... |
+| `yAxis.position` | 2 | YAxisParams( / PositionParams / position=... |
+| `yAxis.splitNumber` | 2 | YAxisParams( / splitNumber=... |
+| `yAxis.title` | 2 | YAxisParams( / name=... |
+| `yAxis.values` | 2 | YAxisParams( / DataParams / data=... |
 | `y_index` | 5 | Reference helper/model argument, not a distinct plotting presentation capability; no flattened helper interface is reproduced. |
 | `z` | 1 | z |
 | `zAxis.title` | 2 | ZAxis3DParams( / name=... |

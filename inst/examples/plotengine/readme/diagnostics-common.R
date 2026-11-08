@@ -36,8 +36,5 @@ chart <- Update(
       text = "Residuals"
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Fitted"),
-  YAxisParams = YAxisParams(name = "Residual")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Fitted", "Residual"))
 )

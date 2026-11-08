@@ -23,7 +23,5 @@ chart <- Update(
       text = "Sessions"
     )
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Price")
-)
+  AxisParams = AxisParams(axis = "y", name = "Price")
 )

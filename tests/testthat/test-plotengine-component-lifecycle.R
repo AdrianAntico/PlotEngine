@@ -31,8 +31,10 @@ test_that("plain World component updates keep retained and widget references cur
         keys = "id")
     before <- w$panels[[2L]]
     edited <- Update(w, view = 1L, LegendParams = NULL, AxisParams = AxisParams(
-  YAxisParams = YAxisParams(min = -1, max = 4)
-))
+      axis = "y",
+      min = -1,
+      max = 4,
+    ))
     option <- PlotOption(edited)[[1L]]
     expect_length(option$legend, 0L)
     axis <- .vi_config_components(option$yAxis)[[1L]]
@@ -64,7 +66,11 @@ test_that("Live on a materialized World uses sparse frame style without duplicat
         proxy <- Live("chart", session, chart = player)
         expect_null(proxy$frame_source)
         initial_wire <- player$jsHooks$render[[.vi_evolution_hook(player)]]$data$wire
-        Update(proxy, LegendParams = NULL, AxisParams = AxisParams(YAxisParams = YAxisParams(min = -1, max = 4)))
+        Update(proxy, LegendParams = NULL, AxisParams = AxisParams(
+          axis = "y",
+          min = -1,
+          max = 4,
+        ))
         message <- jsonlite::fromJSON(session$wire, simplifyVector = FALSE)$x
         expect_identical(message$op, "frame_style")
         expect_identical(message$collection, proxy$frame_collection)

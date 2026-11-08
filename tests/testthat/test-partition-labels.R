@@ -1,7 +1,7 @@
 partition_data <- function()data.table::data.table(x=rep(1:2,2),y=c(-0,1.0000000000000002,3,4),lab=rep(c('Lab X','Lab Y'),each=2))
 test_that('partition grids own labels and preserve authored native titles', {
  d<-partition_data()
- for(f in c('Lines','Areas','Bars','Points','GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines')) {
+ for(f in c('Lines','Areas','Bars','Points')) {
   c<-do.call(get(f),list(data=d,x='x',y='y',group='lab',TitleParams=TitleParams(text='Summaries',subtext='Quarterly distribution'),DisplayParams=DisplayParams(type='grid')))
   expect_identical(c$partition_labels,c('Lab X','Lab Y'))
   for(i in 1:2){o<-PlotOption(c$panels[[i]]$chart);expect_identical(o$title$text,'Summaries');expect_identical(o$title$subtext,'Quarterly distribution');expect_identical(serialize(c$panels[[i]]$chart$prepared$data$y,NULL),serialize(d$y[((i-1)*2+1):(i*2)],NULL))}

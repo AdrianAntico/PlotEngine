@@ -6,10 +6,11 @@ data <- data.table(
 )
 print(data)
 
-chart <- SmoothLines(
+chart <- Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    smooth=TRUE,
     TitleParams=TitleParams(text="SmoothLines")
 )

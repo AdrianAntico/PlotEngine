@@ -36,7 +36,7 @@ test_that("native typed records and easing literals match Python", {
     expect_error(OptionParams(animationEasing = "invented"), "accepted values")
     expect_equal(.pe_native(DataParams(type = "min"))$type, "min")
     expect_false(.pe_native(YAxisParams(boundaryGap = FALSE))$boundaryGap)
-    expect_equal(.pe_native(AxisParams(YAxisParams = YAxisParams(boundaryGap = list(0, "10%"))))$yAxis$boundaryGap, list(0, "10%"))
+    expect_equal(.pe_native(AxisParams(axis = "y", boundaryGap = list(0, "10%")))$yAxis$boundaryGap, list(0, "10%"))
     expect_identical(names(.pe_native(LegendParams(selected = list()))$selected), character())
 })
 
@@ -116,10 +116,8 @@ test_that("recovered native array items preserve exact data through update and a
     items <- ComponentsParams(DataParams(name = "A", value = -0, ItemStyleParams = ItemStyleParams(color = "#ff5500")),
         DataParams(name = "B", value = 1))
     c <- NativeChart(SeriesParams = SeriesParams(type = "bar", id = "native-bars", DataParams = items),
-        AxisParams = AxisParams(
-  XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
-  YAxisParams = YAxisParams(type = "value")
-))
+        XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
+        YAxisParams = YAxisParams(type = "value"))
     before <- PlotOption(c)
     edited <- Update(c, SeriesParams = SeriesParams(target = "native-bars", ItemStyleParams = ItemStyleParams(opacity = 0.6)))
     after <- PlotOption(edited)
@@ -137,9 +135,10 @@ test_that("native mapped visual channels have explicit fields and preserve scien
     mapping <- VisualMapParams(min = 0, max = 1, InRangeParams = range)
     c <- NativeChart(SeriesParams = SeriesParams(type = "heatmap", id = "native-map", data = list(list(0,
         0, -0), list(1, 1, 1))), AxisParams = AxisParams(
-  XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
-  YAxisParams = YAxisParams(type = "category", data = c("C", "D"))
-), VisualMapParams = mapping)
+          axis = c("x", "y"),
+          type = "category",
+          data = c(c("A", "B"), c("C", "D")),
+        ), VisualMapParams = mapping)
     expect_identical(unlist(.vi_config_components(PlotOption(c)$visualMap)[[1]]$inRange$color), c("#112233",
         "#aabbcc"))
     before <- PlotOption(c)$series
@@ -180,10 +179,8 @@ test_that("GL arrays and positive geometry dimensions preserve supplied values",
 
 test_that("native browser expressions stay explicit and unsafe for data-only export", {
     value <- ColorParams(imageJS = htmlwidgets::JS("document.createElement('canvas')"), `repeat` = "repeat")
-    c <- NativeChart(SeriesParams = SeriesParams(type = "bar", id = "host-bars", data = c(1, 2)), AxisParams = AxisParams(
-  XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
-  YAxisParams = YAxisParams(type = "value")
-), ItemStyleParams = ItemStyleParams(ColorParams = value))
+    c <- NativeChart(SeriesParams = SeriesParams(type = "bar", id = "host-bars", data = c(1, 2)), XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
+    YAxisParams = YAxisParams(type = "value"), ItemStyleParams = ItemStyleParams(ColorParams = value))
     changed <- Update(c, ItemStyleParams = ItemStyleParams(ColorParams = value))
     expect_s3_class(PlotOption(changed)$series[[1]]$itemStyle$color$image, "JS_EVAL")
     expect_error(DataOnlyOption(changed))
@@ -204,7 +201,11 @@ test_that("native callback methods keep canonical property names", {
 })
 
 test_that("finite native mapped keys and supplied category values are typed", {
-    axis <- AxisParams(XAxisParams = XAxisParams(type = "category", DataParams = ComponentsParams(DataParams(value = 1))))
+    axis <- AxisParams(
+      axis = "x",
+      type = "category",
+      DataParams = ComponentsParams(DataParams(value = 1)),
+    )
     expect_identical(.pe_native(axis)$xAxis$data[[1]]$value, 1)
     legend <- LegendParams(ItemStyleParams = ItemStyleParams(color = "inherit", borderWidth = "auto"),
         LineStyleParams = LineStyleParams(width = "auto", color = "inherit"))

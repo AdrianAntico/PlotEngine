@@ -60,7 +60,7 @@ def test_theme_update_does_not_treat_generated_axis_paint_as_authored():
     axes = lambda c: c._option['yAxis'][0] if isinstance(c._option['yAxis'], list) else c._option['yAxis']
     assert axes(light)['axisLabel']['color'] == axes(fresh)['axisLabel']['color']
     assert axes(light)['nameTextStyle']['color'] == axes(fresh)['nameTextStyle']['color']
-    authored = pe.Lines(d, x='x', y='y', AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(AxisLabelParams=pe.AxisLabelParams(color='#123456'))))
+    authored = pe.Lines(d, x='x', y='y', AxisParams=pe.AxisParams(axis='y', AxisLabelParams=pe.AxisLabelParams(color='#123456')))
     assert axes(pe.Update(authored, theme='editorial'))['axisLabel']['color'] == '#123456'
 
 def test_supplied_scene_default_boxes_fit_coordinate_scale_without_moving_nodes():

@@ -309,6 +309,21 @@ vi_config_update <- function(config,...) {
   # replacement, not a silent geometry edit. Dataset and series stay protected.
   axis_roles<-c("xAxis","yAxis","angleAxis","radiusAxis","singleAxis","parallelAxis","xAxis3D","yAxis3D","zAxis3D")
   for(key in intersect(replace_merge,axis_roles)){a[[key]]<-NULL;b[[key]]<-NULL}
+  # A typed axis call may add a slot or replace an engine id. Supplied axis
+  # data, scale binding, and the original slot order remain protected.
+  for(key in axis_roles) {
+    left<-a[[key]];right<-b[[key]]
+    if(length(right)<length(left))next
+    protected<-c("type","data","gridIndex","gridId","polarIndex","polarId")
+    aligned<-TRUE
+    for(i in seq_along(left))for(field in protected)if(!identical(left[[i]][[field]],right[[i]][[field]]))aligned<-FALSE
+    if(length(right)>length(left)&&any(vapply(right[seq.int(length(left)+1L,length(right))],function(axis)!is.null(axis$data),logical(1))))aligned<-FALSE
+    if(!aligned)next
+    if(!length(left)){a[[key]]<-NULL;b[[key]]<-NULL;next}
+    normalized<-right[seq_along(left)]
+    for(i in seq_along(normalized))normalized[[i]]["id"]<-list(left[[i]]$id)
+    b[[key]]<-normalized
+  }
   if(!identical(a,b))
     .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
       "Use explicit constructor/composition/domain arguments or Update(replacement=...)")

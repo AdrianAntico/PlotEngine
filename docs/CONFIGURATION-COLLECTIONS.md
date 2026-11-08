@@ -25,10 +25,10 @@ component: `FeatureParams(ToolboxZoomParams=ToolboxZoomParams(...))`.
 ## Arbitrary repeated components
 
 `ComponentsParams(first, second, ...)` contains typed values in argument order.
-Use it for several axes of one role, repeated titles, legends, visual maps, color stops,
-mark objects, media queries, responsive breakpoint/aspect records and other declared arrays.
-Known semantic roles are named parameters: `AxisParams(XAxisParams=..., YAxisParams=...)`
-and `DataZoomParams(InsideZoomParams=..., SliderZoomParams=...)`.
+Use it for repeated titles, legends, visual maps, color stops, mark objects, media queries,
+responsive breakpoint/aspect records and other declared arrays. Several axes are one
+`AxisParams(axis=..., ...)` call. One axis can also use `XAxisParams(...)` or `YAxisParams(...)`.
+Zoom modes stay named: `DataZoomParams(InsideZoomParams=..., SliderZoomParams=...)`.
 The enclosing named parameter checks the exact child type and native context.
 It does not accept anonymous lists, mixed types or duplicate authored native ids.
 A singleton matching constructor remains the simple default. No recycling occurs.
@@ -36,17 +36,11 @@ Omitted ids use native positional semantics; author `id` on each component when
 stable native identity is required. Reordering is explicit, never inferred.
 
 ```r
-AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Amount")
-)
+AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Amount"))
 ```
 
 ```python
-AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name="Month"),
-  YAxisParams=pe.YAxisParams(name="Amount")
-)
+AxisParams=pe.AxisParams(axis=['x', 'y'], name=["Month", "Amount"])
 ```
 
 Additional zoom modes use `DataZoomParams(ComponentsParams=ComponentsParams(

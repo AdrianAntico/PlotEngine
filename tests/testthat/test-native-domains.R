@@ -31,9 +31,11 @@ test_that("map definitions remain local and portable", {
 test_that("matrix and named variants use shared native family implementations", {
  d<-data.table::data.table(x=c('A','B','A','B'),y=c('p','p','q','q'),v=c(1,2,3,4),g=c('one','one','two','two'))
  c<-MatrixHeatmap(d,'x','y','v');expect_equal(c$option$series[[1]]$coordinateSystem,'matrix')
- for(n in c('GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines')) {
-  c<-get(n)(d,'x','v',group='g');expect_length(PlotOption(c)$series,2L)
- }
+ expect_length(PlotOption(Bars(d,'x','v',group='g',barGap='10%'))$series,2L)
+ expect_identical(PlotOption(Bars(d,'x','v',group='g',stacked=TRUE))$series[[1]]$stack,'supplied')
+ expect_identical(PlotOption(Areas(d,'x','v',group='g',stacked=TRUE))$series[[1]]$stack,'supplied')
+ expect_identical(PlotOption(Lines(d,'x','v',group='g',step='end'))$series[[1]]$step,'end')
+ expect_true(PlotOption(Lines(d,'x','v',group='g',smooth=TRUE))$series[[1]]$smooth)
 })
 
 

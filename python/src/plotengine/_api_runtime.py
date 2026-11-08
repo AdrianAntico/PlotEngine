@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
 import re, math
-from ._configuration import UNSET,Configuration,SCHEMA,_native,_configuration,_shape_matches,_resolve_target,_has_assignments
+from ._configuration import UNSET,ComponentsParams,Configuration,SCHEMA,_native,_configuration,_shape_matches,_resolve_target,_has_assignments
 from .design import merge, native_overlay
 
 @dataclass(frozen=True)
@@ -20,36 +20,66 @@ def _items(value,name):
     if isinstance(value,(list,tuple)) and all(isinstance(x,Configuration) for x in value):return list(value)
     raise TypeError(name+' requires a typed '+name+' value or ordered collection')
 
-def _axis_roles(config):
-    """Expand one AxisParams container into native axis roles, indexes and children."""
+_DIRECT_AXES={'xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis'}
+_ENGINE_AXIS_ID=re.compile(r'^pe-[A-Za-z0-9]+-\d+$')
+
+def _axis_entries(config):
+    """One vectorized AxisParams, or one direct role constructor, as (role, index, child)."""
+    if isinstance(config,Configuration) and config._name in _DIRECT_AXES:
+        index=config._values.get('index',0)
+        return [(config._name,index,config)]
     if not isinstance(config,Configuration) or config._name!='axis':raise TypeError('axis requires AxisParams(...)')
     found=[]
     for key,value in config._values.items():
-        if value is None:
-            found.append((key,None,None));continue
         items=list(value) if isinstance(value,(list,tuple)) else [value]
-        if isinstance(value,(list,tuple)) and not items:
-            found.append((key,'empty',None));continue
-        used=set()
-        for position,item in enumerate(items):
-            index=item._values.get('index',position)
+        for item in items:
+            index=item._values.get('index',0)
             if type(index) is not int or isinstance(index,bool) or index<0:raise ValueError(key+' index is a zero-based nonnegative integer')
-            if index in used:raise ValueError('duplicate '+key+' index '+str(index))
-            used.add(index)
             found.append((key,index,item))
     return found
 
+def _axis_original(option,key):
+    original=option.get(key,[])
+    if isinstance(original,dict):return [original]
+    if isinstance(original,list):return original
+    return []
+
 def _apply_axis_roles(option,root,config):
-    for key,index,item in _axis_roles(config):
-        if index is None:
-            root[key]=None;continue
-        if index=='empty':
-            root[key]=[];continue
-        original=option.get(key,[]);original=original if isinstance(original,list) else ([original] if original else [])
-        if index>=len(original):raise ValueError(key+' index does not exist in the supplied chart')
-        result=root.setdefault(key,[{} for _ in original])
-        ident=dict(id=original[index]['id']) if isinstance(original[index],dict) and original[index].get('id') else {}
-        result[index]=merge(merge(result[index],ident),item.native())
+    grouped={}
+    for key,index,item in _axis_entries(config):
+        grouped.setdefault(key,[]).append((index,item))
+    for key,pairs in grouped.items():
+        if key in root:raise ValueError(key+' is configured by both AxisParams and a direct axis constructor')
+        if key not in option and key not in root:raise ValueError(key+' is not an axis on this chart')
+        original=_axis_original(option,key)
+        natives=[item.native() for _,item in pairs]
+        supplied=[native.get('id') for native in natives]
+        if any(item is not None for item in supplied) and any(item is None for item in supplied):raise ValueError(key+' ids must identify every targeted axis, or none of them')
+        resolved=[]
+        for (index,item),native,supplied_id in zip(pairs,natives,supplied):
+            if supplied_id is not None:
+                hits=[i for i,axis in enumerate(original) if isinstance(axis,dict) and axis.get('id')==supplied_id]
+                if len(hits)>1:raise ValueError(key+' id '+str(supplied_id)+' matches more than one axis')
+                if len(hits)==1:index=hits[0]
+                else:
+                    slot=original[index] if index<len(original) and isinstance(original[index],dict) else None
+                    existing=None if slot is None else slot.get('id')
+                    if existing and not _ENGINE_AXIS_ID.match(str(existing)):raise ValueError(key+' id '+str(supplied_id)+' does not match an existing axis')
+            if index>len(original):raise ValueError(key+' index '+str(index)+' skips an axis')
+            if index==len(original):
+                native=dict(native)
+                if 'type' not in native:
+                    sibling=original[0] if original and isinstance(original[0],dict) else {}
+                    native['type']=sibling.get('type','value')
+                original=original+[{'type':native['type']}]
+            resolved.append((index,native))
+        if len({index for index,_ in resolved})!=len(resolved):raise ValueError('duplicate '+key+' target')
+        # Cover every existing slot. An empty object keeps that axis unchanged.
+        width=len(original)
+        parts=[{} for _ in range(width)]
+        for index,native in resolved:parts[index]=native
+        single=option.get(key)
+        root[key]=parts[0] if width==1 and isinstance(single,dict) else parts
 
 def _anchor_line_labels(option,patch):
     """ECharts anchors line and area labels on a symbol graphic.
@@ -137,9 +167,13 @@ def _patch(option,values,components):
     for k,v in values.items():
         if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects','aspect'):continue
         if k=='axis':
-            if v is None:raise ValueError('Clear one axis role with AxisParams(YAxisParams=None), not an unspecified AxisParams')
-            if isinstance(v,(list,tuple)):raise TypeError('AxisParams is one container of named axis roles, not a ComponentsParams collection')
-            axes.extend(_items(v,'axis'));continue
+            if v is None:raise ValueError('AxisParams.axis requires the axis types to configure')
+            if isinstance(v,(list,tuple)) or (isinstance(v,ComponentsParams)):raise TypeError('AxisParams is one vectorized configuration, not a list or ComponentsParams')
+            if not isinstance(v,Configuration) or v._name!='axis':raise TypeError('AxisParams requires AxisParams(...)')
+            axes.append(v);continue
+        if k in _DIRECT_AXES:
+            if not isinstance(v,Configuration) or v._name!=k:raise TypeError(k+' requires its matching axis constructor')
+            axes.append(v);continue
         if k=='series':targeted.extend(_items(v,'series'));continue
         if k in SCHEMA['public_api']['root_components']:
             native=SCHEMA['public_api']['root_components'][k];spec=SCHEMA['nodes']['EChartsOption']['keys'][native]
@@ -201,7 +235,13 @@ def _patch(option,values,components):
     if entries:
         # Address by stable id. No data/encode arrays are copied into a presentation patch.
         root['series']=[entries.get(i,{}) for i in range(max(entries)+1)]
-    for config in axes:_apply_axis_roles(option,root,config)
+    claimed=set()
+    for config in axes:
+        keys={key for key,_,_ in _axis_entries(config)}
+        overlap=keys&claimed
+        if overlap:raise ValueError(', '.join(sorted(overlap))+' is configured by both AxisParams and a direct axis constructor')
+        claimed.update(keys)
+        _apply_axis_roles(option,root,config)
     # Keep required supplied/source context visible when a local subtitle is authored.
     authored=root.get('title');prior=option.get('title')
     if isinstance(prior,list):prior=prior[0] if len(prior)==1 else None
@@ -432,7 +472,13 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
 def _construct(family,values):
     from .core import Chart
     from .charts import _cartesian,_native_label_dimensions
-    values=_present(values);data=values.get('data');x=values.get('x');y=values.get('y',UNSET)
+    values=_present(values)
+    stacked=values.pop('stacked',UNSET)
+    if stacked is not UNSET and stacked is not None:
+        if type(stacked) is not bool:raise TypeError('stacked requires true or false')
+        if 'stack' in values:raise ValueError('stacked and stack configure the same series stack')
+        if stacked:values['stack']='supplied'
+    data=values.get('data');x=values.get('x');y=values.get('y',UNSET)
     if isinstance(data,Chart):raise TypeError(family+' constructs from supplied observations; use Update for an existing chart')
     if not isinstance(x,str) or not x:raise ValueError('x requires one supplied column')
     ys=[y] if isinstance(y,str) else list(y) if y is not UNSET else []
@@ -457,7 +503,7 @@ def _construct(family,values):
         native=merge(l.option,{'id':l.id} if l.id is not None else {})
         if multiple:native=merge(native,dict(type={'CandlestickLayer':'candlestick','BoxplotLayer':'boxplot'}[l.family],encode=dict(x=x,y=list(l.y))))
         encoded.append(dict(y=l.y[0] if multiple else l.y,type={'LineLayer':'line','BarLayer':'bar','AreaLayer':'area','ScatterLayer':'scatter','EffectScatterLayer':'scatter','CandlestickLayer':'scatter','BoxplotLayer':'scatter'}[l.family],axis=0,name=l.name or (' / '.join(l.y) if multiple else l.y),native=native))
-    initial=_patch({'series':[]},dict({k:v for k,v in values.items() if k not in ('axis','series')},_applicable_types=[SCHEMA['public_api']['charts'][family]['native']]+[SCHEMA['public_api']['charts'][l.family]['native'] for l in layers]),SCHEMA['public_api']['charts'][family]['components'])
+    initial=_patch({'series':[]},dict({k:v for k,v in values.items() if k not in ('axis','series') and k not in _DIRECT_AXES},_applicable_types=[SCHEMA['public_api']['charts'][family]['native']]+[SCHEMA['public_api']['charts'][l.family]['native'] for l in layers]),SCHEMA['public_api']['charts'][family]['components'])
     def validate_branches(parent):
         for branch in _nested_presentations(parent):
             protected=set(SCHEMA['representation_policy']['scientific_series_fields'])|{'id'}
@@ -691,9 +737,15 @@ def _native_chart(values):
         if not kinds or option.get('type') not in kinds:raise ValueError('Use the typed constructor for an installed native series type')
         series.append(option)
     option={'series':series}
-    for config in _items(values['axis'],'axis') if values.get('axis',UNSET) is not UNSET and values['axis'] is not None else []:
-        for key,index,item in _axis_roles(config):
+    for config in [values['axis']] if isinstance(values.get('axis'),Configuration) else []:
+        for key,index,item in _axis_entries(config):
             if not isinstance(index,int):continue
+            items=option.setdefault(key,[])
+            while len(items)<=index:items.append({'type':'value'})
+    for key in _DIRECT_AXES:
+        config=values.get(key)
+        if isinstance(config,Configuration) and config._name==key:
+            index=config._values.get('index',0)
             items=option.setdefault(key,[])
             while len(items)<=index:items.append({'type':'value'})
     configs={k:v for k,v in values.items() if k not in ('series','metadata','renderer')}

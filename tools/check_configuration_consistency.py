@@ -24,7 +24,7 @@ def inventory():
                 if mode=='params':
                     child=f['constructor'][0].upper()+f['constructor'][1:]+'Params'
                     disposition='named typed child'
-                    if f.get('array'):disposition+='; ComponentsParams preserves arbitrary multiplicity/order/native ids' if f['constructor']!='dataZoom' else '; named inside/slider parent plus additional typed modes'
+                    if f.get('array'):disposition+='; ComponentsParams preserves arbitrary multiplicity/order/native ids' if f['constructor']!='dataZoom' else '; named InsideZoomParams and SliderZoomParams plus ComponentsParams'
                     if f.get('record'):disposition+='; NamedComponentsParams preserves exact native record keys'
                     routes.setdefault(child,[]).append(public+'.'+key)
                 elif mode=='zoom':disposition='explicit named specialized native zoom mode; no type string'
@@ -70,7 +70,7 @@ def inventory():
                     if f.get('kind')=='params' and isinstance(assigned,(ast.List,ast.Tuple,ast.Dict)):issues.append(str(node.lineno)+': anonymous configuration through helper variable '+kw.value.id)
                     if f.get('kind')=='params' and isinstance(kw.value,(ast.List,ast.Tuple,ast.Dict)):issues.append(str(node.lineno)+': '+kw.arg+' anonymous configuration')
                     if kw.arg=='guide' and isinstance(kw.value,ast.Dict):issues.append(str(node.lineno)+': obsolete guide mapping')
-                if owner=='DataZoomParams' and any(k.arg not in ('inside','slider','ComponentsParams') for k in node.keywords):issues.append(str(node.lineno)+': obsolete zoom arguments')
+                if owner=='DataZoomParams' and any(k.arg not in ('InsideZoomParams','SliderZoomParams','ComponentsParams') for k in node.keywords):issues.append(str(node.lineno)+': obsolete zoom arguments')
             examples.append(dict(source=path.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),parsed=True,issues=issues));errors.extend(path.name+': '+i for i in issues)
     return dict(contract='Typed configuration consistency 1.0',baseline='8232ff86197828a4bf38e565204d4fb1d0168d28',scope='All exported public signatures, every declared configuration/operation field, host Params, delegated families and maintained Python examples. R parsed-example and installed signature results recorded separately. This is NOT exhaustive native runtime qualification.',native_constructors=len(interface['constructors']),original_families=len(api['family_roles']),fields=rows,exports=exported,discovery_routes=routes,examples=examples,exceptions=['Prepared data, coordinate/category/color arrays, GeoJSON and native observation records retain their supplied-data semantics.','Native identity-keyed perTarget assignments remain explicit data records; no arbitrary option dictionaries.','Display chart collections, typed layers, World retained templates and replacement charts are model objects, not hidden configuration schemas.','ECharts runtime outputs/PlotOption and safe exports are representations, not authoring constructors.','Historical provenance/qualification inventories retain source-specific obsolete syntax, never current usage instructions.'],errors=errors)
 if __name__=='__main__':

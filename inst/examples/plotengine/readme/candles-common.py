@@ -37,7 +37,5 @@ chart = pe.Update(
             text='Sessions',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Price')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Price'),
 )

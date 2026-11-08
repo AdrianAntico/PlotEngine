@@ -6,10 +6,11 @@ data <- data.table(
 )
 print(data)
 
-chart <- GroupedBars(
+chart <- Bars(
     data=data,
     x='x',
     y='value',
     group='group',
+    barGap='10%',
     TitleParams=TitleParams(text="GroupedBars")
 )

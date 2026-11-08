@@ -32,7 +32,7 @@ def test_complete_explicit_params_and_callback_signatures():
 
 def test_ordinary_title_composes_without_ambiguity_and_preserves_values(tmp_path):
     supplied = data()
-    chart = pe.Lines(supplied, x='month', y=['actual', 'plan'], title='Revenue', TitleParams=pe.TitleParams(subtext='Supplied comparison', TextStyleParams=pe.TextStyleParams(fontSize=24)), AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(name='Value')), LegendParams=pe.LegendParams(show=True), DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams()))
+    chart = pe.Lines(supplied, x='month', y=['actual', 'plan'], title='Revenue', TitleParams=pe.TitleParams(subtext='Supplied comparison', TextStyleParams=pe.TextStyleParams(fontSize=24)), AxisParams=pe.AxisParams(axis='y', name='Value'), LegendParams=pe.LegendParams(show=True), DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams()))
     before = pe.PlotOption(chart)
     assert before['title']['text'] == 'Revenue'
     assert before['title']['textStyle']['fontSize'] == 24
@@ -68,7 +68,8 @@ def test_js_names_remain_explicit_mutually_exclusive_and_trusted():
         pe.JS('function(p){return p.name;}')
 
 def test_typed_native_layers_and_role_collision():
-    native = pe.NativeChart(SeriesParams=pe.SeriesParams(type='line', data=[1.0, 2.0]), AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', data=['a', 'b']), YAxisParams=pe.YAxisParams(type='value')), title='Native')
+    native = pe.NativeChart(SeriesParams=pe.SeriesParams(type='line', data=[1.0, 2.0]), XAxisParams=pe.XAxisParams(type='category', data=['a', 'b']),
+    YAxisParams=pe.YAxisParams(type='value'), title='Native')
     assert pe.PlotOption(native)['title']['text'] == 'Native'
     supplied = pl.DataFrame({'study': ['A', 'B'], 'estimate': [1.0, 2.0], 'lower': [0.5, 1.5], 'upper': [1.5, 2.5]})
     forest = pe.Forest(supplied, label='study', estimate='estimate', lower='lower', upper='upper', LabelParams=pe.LabelParams(fontSize=16))
@@ -102,7 +103,7 @@ def test_supplied_label_role_defaults_do_not_become_presentation_defaults():
     assert inspect.signature(pe.Network).parameters['LabelParams'].default is inspect.signature(pe.Network).parameters['TitleParams'].default
 
 def test_axis_selector_routes_only_native_components():
-    with pytest.raises(TypeError):
+    with pytest.raises(ValueError, match='axis type'):
         pe.AxisParams(axis='legacyMinMaxDontInverse')
     chart = pe.Lines(data=pl.DataFrame({'x': [1.0, 2.0], 'y': [3.0, 4.0]}), x='x', y='y', legacyMinMaxDontInverseAxis=True)
     assert pe.PlotOption(chart)['legacyMinMaxDontInverseAxis'] is True

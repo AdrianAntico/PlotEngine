@@ -54,7 +54,5 @@ chart = pe.Update(
             bottom=38,
         ),
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )

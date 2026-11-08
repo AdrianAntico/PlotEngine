@@ -20,8 +20,5 @@ chart <- Update(
       text = "Counts"
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Bin"),
-  YAxisParams = YAxisParams(name = "Count")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Bin", "Count"))
 )

@@ -172,23 +172,122 @@ perTarget <- function(values) {
  for(shape in shapes)for(group in shape$intersection)out<-c(out,.pe_intersection_shapes(group))
  out
 }
+.pe_axis_role_name <- function(native) paste0(toupper(substring(native,1L,1L)),substring(native,2L),'Params')
+.pe_axis_tokens <- function(value) {
+ if(!is.character(value)||!length(value)||anyNA(value))stop('AxisParams.axis requires axis types such as "y" or c("y", "y", "x")',call.=FALSE)
+ targets<-.pe_authority()$axis_targets
+ bad<-value[!value%in%names(targets)]
+ if(length(bad)||any(!nzchar(value)))stop('AxisParams.axis type must be one of ',paste(names(targets),collapse=', '),'; received ',deparse(bad[[1L]]),call.=FALSE)
+ unname(unlist(targets[value],use.names=FALSE))
+}
+.pe_axis_missing <- function(value) {
+ if(is.null(value))return(TRUE)
+ if(is.numeric(value)&&length(value)==1L&&(is.na(value)||is.nan(value)||is.infinite(value)))return(TRUE)
+ is.character(value)&&length(value)==1L&&is.na(value)
+}
+.pe_axis_vector <- function(value) {
+ if(is.null(value)||inherits(value,c('pe_configuration','JS_EVAL','pe_per_target','pe_components_params')))return(FALSE)
+ if(is.list(value))return(is.null(names(value))||!any(nzchar(names(value))))
+ is.atomic(value)&&length(value)>1L&&is.null(names(value))
+}
+.pe_axis_author_kind <- function(value) {
+ if(inherits(value,'JS_EVAL'))return('js')
+ if(inherits(value,'pe_configuration'))return('params')
+ if(.pe_axis_vector(value)&&length(value)) {
+  items<-as.list(value)
+  if(all(vapply(items,inherits,logical(1),'JS_EVAL')))return('js')
+  if(all(vapply(items,inherits,logical(1),'pe_configuration')))return('params')
+ }
+ 'ordinary'
+}
+.pe_axis_public_name <- function(native,key,value=NULL,supplied=FALSE) {
+ fields<-.pe_authority()$public_api$interface$constructors[[native]];matches<-list()
+ for(label in names(fields))if(identical(fields[[label]]$native,key))matches[[label]]<-fields[[label]]
+ if(!length(matches))return(key)
+ want<-if(isTRUE(supplied)).pe_axis_author_kind(value) else 'ordinary'
+ if(identical(want,'params')) {
+  items<-if(.pe_axis_vector(value))as.list(value) else list(value)
+  ctors<-unique(vapply(items,function(item)if(inherits(item,'pe_configuration'))attr(item,'pe_constructor') else '',character(1)))
+  for(label in names(matches))if(identical(matches[[label]]$kind,'params')&&matches[[label]]$constructor%in%ctors)return(label)
+ }
+ for(label in names(matches))if(identical(matches[[label]]$kind,want))return(label)
+ names(matches)[[1L]]
+}
+.pe_axis_accepts <- function(role,props) {
+ child<-tryCatch(do.call(get(.pe_axis_role_name(role),mode='function'),props),error=function(e)e)
+ !inherits(child,'error')&&!.pe_has_assignments(child)
+}
+.pe_expand_axis <- function(values) {
+ if(!'axis'%in%names(values))stop('AxisParams.axis requires the axis types to configure, for example axis=c("y", "y", "x")',call.=FALSE)
+ roles<-.pe_axis_tokens(values$axis);n<-length(roles)
+ if('index'%in%names(values)) {
+  explicit<-values$index
+  scalar<-n==1L&&is.numeric(explicit)&&length(explicit)==1L&&!is.na(explicit)&&is.finite(explicit)&&explicit>=0&&explicit==as.integer(explicit)
+  vector<-.pe_axis_vector(explicit)&&length(explicit)==n&&is.numeric(explicit)&&!anyNA(explicit)&&all(is.finite(explicit))&&all(explicit>=0)&&all(explicit==as.integer(explicit))
+  if(!scalar&&!vector)stop('AxisParams.index requires one zero-based integer per axis target',call.=FALSE)
+  indexes<-as.integer(explicit)
+ } else {
+  counts<-list();indexes<-integer(n)
+  for(i in seq_len(n)){role<-roles[[i]];indexes[[i]]<-if(is.null(counts[[role]]))0L else counts[[role]];counts[[role]]<-indexes[[i]]+1L}
+ }
+ seen<-paste(roles,indexes,sep='\r');dup<-anyDuplicated(seen)
+ if(dup)stop('duplicate ',roles[[dup]],' index ',indexes[[dup]],call.=FALSE)
+ supplied<-values[setdiff(names(values),c('axis','index'))]
+ if('id'%in%names(supplied)) {
+  idv<-supplied$id;ids<-if(.pe_axis_vector(idv))as.list(idv) else rep(list(idv),n)
+  ok<-length(ids)==n&&all(vapply(ids,function(item)is.character(item)&&length(item)==1L&&!is.na(item)&&nzchar(item),logical(1)))
+  if(!ok)stop('AxisParams.id requires one nonempty id per axis when any id is supplied',call.=FALSE)
+  if(length(unique(unlist(ids)))!=length(ids))stop('AxisParams.id values must be unique',call.=FALSE)
+ }
+ assigned<-rep(list(setNames(list(),character())),n)
+ for(key in names(supplied)) {
+  value<-supplied[[key]];public<-.pe_axis_public_name(roles[[1L]],key,value,TRUE)
+  if(inherits(value,'pe_per_target')) {
+   items<-value$values
+   if(!is.null(names(items))&&any(nzchar(names(items))))stop('AxisParams.',public,' perTarget values are positional, one complete value per axis target',call.=FALSE)
+   elements<-as.list(items)
+   if(length(elements)!=n||any(vapply(elements,.pe_axis_missing,logical(1))))stop('AxisParams.',public,' perTarget requires one value per axis target, with no missing values',call.=FALSE)
+   for(i in seq_len(n)) {
+    props<-list(index=indexes[[i]]);props[.pe_axis_public_name(roles[[i]],key,elements[[i]],TRUE)]<-list(elements[[i]])
+    if(!.pe_axis_accepts(roles[[i]],props))stop('AxisParams.',public,' is not valid for every targeted axis',call.=FALSE)
+    assigned[[i]][key]<-list(elements[[i]])
+   }
+   next
+  }
+  if(.pe_axis_vector(value)) {
+   if(any(vapply(as.list(value),.pe_axis_missing,logical(1))))stop('AxisParams.',public,' contains a missing value. Omission leaves a property unchanged.',call.=FALSE)
+  } else if(is.null(value)) {
+   for(i in seq_len(n))assigned[[i]][key]<-list(NULL);next
+  } else if(.pe_axis_missing(value))stop('AxisParams.',public,' is missing. Omission leaves a property unchanged.',call.=FALSE)
+  per_axis<-FALSE;broadcast<-FALSE
+  if(.pe_axis_vector(value)) {
+   elements<-as.list(value)
+   if(length(elements)==n)per_axis<-all(vapply(seq_len(n),function(i){props<-list(index=indexes[[i]]);props[.pe_axis_public_name(roles[[i]],key,elements[[i]],TRUE)]<-list(elements[[i]]);.pe_axis_accepts(roles[[i]],props)},logical(1)))
+   broadcast<-all(vapply(seq_len(n),function(i){props<-list(index=indexes[[i]]);props[.pe_axis_public_name(roles[[i]],key,value,TRUE)]<-list(value);.pe_axis_accepts(roles[[i]],props)},logical(1)))
+   if(per_axis&&broadcast)stop('AxisParams.',public,' is ambiguous between one native array and one value per axis. Pass one array to broadcast it, or perTarget(values=...) with one value per axis.',call.=FALSE)
+   if(!per_axis&&!broadcast)stop('AxisParams.',public,' does not match ',n,' axis targets, and it is not one native value for every targeted axis',call.=FALSE)
+  } else {
+   broadcast<-all(vapply(seq_len(n),function(i){props<-list(index=indexes[[i]]);props[.pe_axis_public_name(roles[[i]],key,value,TRUE)]<-list(value);.pe_axis_accepts(roles[[i]],props)},logical(1)))
+   if(!broadcast)stop('AxisParams.',public,' is not valid for every targeted axis',call.=FALSE)
+  }
+  if(per_axis){elements<-as.list(value);for(i in seq_len(n))assigned[[i]][key]<-list(elements[[i]])}
+  else for(i in seq_len(n))assigned[[i]][key]<-list(value)
+ }
+ grouped<-list()
+ for(i in seq_len(n)) {
+  role<-roles[[i]];props<-assigned[[i]];public<-list(index=indexes[[i]])
+  for(key in names(props))public[.pe_axis_public_name(role,key,props[[key]],TRUE)]<-list(props[[key]])
+  child<-do.call(get(.pe_axis_role_name(role),mode='function'),public)
+  slot<-grouped[[role]]
+  if(is.null(slot))grouped[[role]]<-child
+  else if(inherits(slot,'pe_configuration'))grouped[[role]]<-list(slot,child)
+  else grouped[[role]][[length(slot)+1L]]<-child
+ }
+ structure(grouped,class=c('pe_configuration','list'),pe_constructor='axis')
+}
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
- if(name=='axis') {
-  roles<-c(xAxis='XAxisParams',yAxis='YAxisParams',angleAxis='AngleAxisParams',radiusAxis='RadiusAxisParams',singleAxis='SingleAxisParams',parallelAxis='ParallelAxisParams',xAxis3D='XAxis3DParams',yAxis3D='YAxis3DParams',zAxis3D='ZAxis3DParams')
-  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
-  bad<-setdiff(provided,names(roles))
-  if(length(bad))stop('AxisParams accepts named axis roles XAxisParams, YAxisParams, AngleAxisParams, RadiusAxisParams, SingleAxisParams, ParallelAxisParams, XAxis3DParams, YAxis3DParams and ZAxis3DParams; unknown ',paste(bad,collapse=', '),call.=FALSE)
-  out<-list()
-  for(k in provided) {
-   v<-values[[k]]
-   if(is.null(v)){out[k]<-list(NULL);next}
-   items<-if(inherits(v,'pe_configuration'))list(v) else v
-   if(!is.list(items)||!all(vapply(items,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),k),logical(1))))stop('AxisParams.',roles[[k]],' requires ',roles[[k]],' or ComponentsParams of that constructor',call.=FALSE)
-   out[k]<-list(v)
-  }
-  return(structure(out,class=c('pe_configuration','list'),pe_constructor='axis'))
- }
+ if(name=='axis')return(.pe_expand_axis(values))
  if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
   kind<-values$type
   node<-if(is.character(kind)&&length(kind)==1L).pe_authority()$series_types[[kind]] else NULL

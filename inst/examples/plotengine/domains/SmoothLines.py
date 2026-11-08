@@ -6,10 +6,11 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.SmoothLines(
+chart = pe.Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    smooth=True,
     TitleParams=pe.TitleParams(text="SmoothLines"),
 )

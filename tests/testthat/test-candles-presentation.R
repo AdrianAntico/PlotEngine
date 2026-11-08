@@ -119,7 +119,11 @@ testthat::test_that("Candles keep the default value heading beside the plot and 
  o<-PlotOption(c);y<-axis_one(o$yAxis)
  testthat::expect_identical(y$nameLocation,"middle")
  testthat::expect_equal(y$nameGap,44)
- own<-Candles(d,x="day",AxisParams=AxisParams(YAxisParams=YAxisParams(nameLocation="end", nameGap=18)))
+ own<-Candles(d,x="day",AxisParams=AxisParams(
+   axis = "y",
+   nameLocation = "end",
+   nameGap = 18,
+ ))
  testthat::expect_identical(axis_one(PlotOption(own)$yAxis)$nameLocation,"end")
  testthat::expect_equal(axis_one(PlotOption(own)$yAxis)$nameGap,18)
  testthat::expect_identical(PlotOption(own)$series,o$series)

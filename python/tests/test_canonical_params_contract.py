@@ -21,11 +21,11 @@ ROLES = [
     'SingleAxisParams', 'ParallelAxisParams', 'XAxis3DParams', 'YAxis3DParams', 'ZAxis3DParams',
 ]
 FORBIDDEN = (
-    re.compile(r'AxisParams\s*\(\s*axis\s*='),
+    re.compile(r'AxisParams\s*\(\s*(?:pe\.)?(?:XAxisParams|YAxisParams|AngleAxisParams|RadiusAxisParams|SingleAxisParams|ParallelAxisParams|XAxis3DParams|YAxis3DParams|ZAxis3DParams)\s*='),
     re.compile(r'DataZoomParams\s*\(\s*inside\s*='),
     re.compile(r'DataZoomParams\s*\(\s*slider\s*='),
     re.compile(r'ComponentsParams\s*\(\s*(?:pe\.)?AxisParams\s*\('),
-    re.compile(r'One AxisParams value or ComponentsParams\(AxisParams'),
+    re.compile(r'\b(?:pe\.)?(?:GroupedBars|StackedBars|StackedAreas|StepLines|SmoothLines)\s*\('),
 )
 
 
@@ -40,10 +40,7 @@ def acceptance(**extra):
         y='amount',
         TitleParams=pe.TitleParams(text='Counter takings'),
         LabelParams=pe.LabelParams(show=True, color='#ff0033'),
-        AxisParams=pe.AxisParams(
-            XAxisParams=pe.XAxisParams(name='Month'),
-            YAxisParams=pe.YAxisParams(name='Takings'),
-        ),
+        AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
         DataZoomParams=pe.DataZoomParams(
             InsideZoomParams=pe.InsideZoomParams(filterMode='none'),
             SliderZoomParams=pe.SliderZoomParams(filterMode='none', bottom=38),
@@ -63,8 +60,18 @@ def component(option, key):
 
 def test_axis_and_zoom_signatures_name_their_constructors():
     axis = inspect.signature(pe.AxisParams)
-    assert list(axis.parameters) == ROLES
+    params = list(axis.parameters)
+    assert params[:5] == ['axis', 'index', 'name', 'position', 'nameGap']
+    assert not any(name in params for name in ROLES)
+    assert all(hasattr(pe, name) for name in ROLES)
     assert all(p.kind is inspect.Parameter.KEYWORD_ONLY for p in axis.parameters.values())
+    lines = inspect.signature(pe.Lines)
+    assert 'XAxisParams' in lines.parameters and 'YAxisParams' in lines.parameters
+    assert 'stacked' in inspect.signature(pe.Bars).parameters
+    assert 'stacked' in inspect.signature(pe.Areas).parameters
+    assert 'step' in lines.parameters and 'smooth' in lines.parameters
+    for name in ('GroupedBars', 'StackedBars', 'StackedAreas', 'StepLines', 'SmoothLines'):
+        assert not hasattr(pe, name)
     zoom = inspect.signature(pe.DataZoomParams)
     assert list(zoom.parameters)[:3] == ['InsideZoomParams', 'SliderZoomParams', 'ComponentsParams']
     assert 'inside' not in zoom.parameters and 'slider' not in zoom.parameters
@@ -99,8 +106,9 @@ def test_acceptance_example_resolves_named_children():
 
 
 def test_obsolete_axis_and_zoom_pathways_are_rejected():
+    assert pe.AxisParams(axis='y', name='Takings').native()['yAxis']['name'] == 'Takings'
     with pytest.raises(TypeError):
-        pe.AxisParams(axis='y', name='Takings')
+        pe.AxisParams(XAxisParams=pe.XAxisParams(name='Month'))
     with pytest.raises(TypeError):
         pe.DataZoomParams(inside=pe.InsideZoomParams())
     with pytest.raises(TypeError):
@@ -109,8 +117,8 @@ def test_obsolete_axis_and_zoom_pathways_are_rejected():
         pe.DataZoomParams(InsideZoomParams=pe.SliderZoomParams())
     with pytest.raises(TypeError):
         pe.Lines(**acceptance(AxisParams=pe.ComponentsParams(
-            pe.AxisParams(XAxisParams=pe.XAxisParams(name='Month')),
-            pe.AxisParams(YAxisParams=pe.YAxisParams(name='Takings')),
+            pe.AxisParams(axis='x', name='Month'),
+            pe.AxisParams(axis='y', name='Takings'),
         )))
     with pytest.raises(ValueError):
         pe.Lines(**acceptance(AxisParams=None))
@@ -120,22 +128,20 @@ def test_repeated_role_axes_keep_order_and_refuse_duplicates():
     frame = pl.DataFrame({'month': ['Jan', 'Feb'], 'actual': [1.0, 2.0], 'plan': [3.0, 4.0]})
     chart = pe.Lines(
         data=frame, x='month', y=['actual', 'plan'], y_axis=[0, 1],
-        AxisParams=pe.AxisParams(YAxisParams=pe.ComponentsParams(
-            pe.YAxisParams(name='Actual'),
-            pe.YAxisParams(name='Plan'),
-        )),
+        AxisParams=pe.AxisParams(axis=['y', 'y'], name=['Actual', 'Plan']),
     )
     assert [axis['name'] for axis in pe.PlotOption(chart)['yAxis']] == ['Actual', 'Plan']
     with pytest.raises(ValueError, match='duplicate'):
         pe.Lines(
             data=frame, x='month', y=['actual', 'plan'], y_axis=[0, 1],
-            AxisParams=pe.AxisParams(YAxisParams=pe.ComponentsParams(
-                pe.YAxisParams(name='Actual', index=0),
-                pe.YAxisParams(name='Plan', index=0),
-            )),
+            AxisParams=pe.AxisParams(
+                axis=['y', 'y'],
+                index=[0, 0],
+                name=['Actual', 'Plan'],
+            ),
         )
-    retired = pe.Update(chart, AxisParams=pe.AxisParams(YAxisParams=pe.ComponentsParams()))
-    assert pe.PlotOption(retired)['yAxis'] == []
+    with pytest.raises(TypeError):
+        pe.Update(chart, AxisParams=pe.AxisParams(YAxisParams=pe.ComponentsParams()))
 
 
 def test_explicit_line_labels_anchor_without_flipping_unlabeled_lines():

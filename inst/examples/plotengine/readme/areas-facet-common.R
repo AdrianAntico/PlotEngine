@@ -37,7 +37,5 @@ chart <- Areas(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )

@@ -12,10 +12,10 @@ def test_ordinary_connections_and_group_names_are_deliberate():
 
 def test_authored_axis_and_media_layout_remain_owned():
     d=pl.DataFrame({'x':['a','b'],'y':[-0.,1.0000000000000002]})
-    c=pe.Lines(d,x='x',y='y',AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(nameGap=91)))
+    c=pe.Lines(d,x='x',y='y',AxisParams=pe.AxisParams(axis='y', nameGap=91))
     a=c.option['yAxis'];a=a[0] if isinstance(a,list) else a
     assert a['nameGap']==91 and a['viLayoutOwned'] is True
-    c=pe.Update(c,AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(nameGap=31)))
+    c=pe.Update(c,AxisParams=pe.AxisParams(axis='y', nameGap=31))
     a=c.option['yAxis'];a=a[0] if isinstance(a,list) else a
     assert a['nameGap']==31 and a['viLayoutOwned'] is True
     assert c.data().equals(d)

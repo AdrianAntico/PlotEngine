@@ -45,10 +45,7 @@ chart <- Points(
       bottom = 38
     )
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Ticket"),
-  YAxisParams = YAxisParams(name = "Plan")
-)
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Ticket", "Plan"))
 )
 
 chart <- Update(

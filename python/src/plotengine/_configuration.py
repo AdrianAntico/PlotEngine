@@ -87,7 +87,9 @@ class perTarget:
 
     values: complete positional list/tuple, or selective target-name dictionary.
     An entry of None explicitly clears only that target. Native arrays otherwise
-    retain their ECharts meaning. Use only within series(target=[...]).
+    retain their ECharts meaning. Series uses this with target=[...]. AxisParams
+    uses a positional perTarget when one sequence is both a native array and one
+    value per axis.
     """
     __slots__=('values',)
     def __init__(self, values: Sequence[NativeValue] | Mapping[str, NativeValue]) -> None:
@@ -251,24 +253,148 @@ def _shape_matches(value,shapes,*,missing=False,depth=0):
     return any(match(shape) for shape in shapes)
 
 
+def _axis_role_class(native):
+    from . import styles
+    return getattr(styles,native[0].upper()+native[1:]+'Params')
+
+def _axis_author_kind(value):
+    """Choose ordinary, typed, or JS authoring for one native axis property."""
+    from .core import JS
+    if isinstance(value,JS):return 'js'
+    if isinstance(value,Configuration):return 'params'
+    if isinstance(value,(list,tuple)) and value and not isinstance(value,(str,bytes)):
+        if all(isinstance(item,JS) for item in value):return 'js'
+        if all(isinstance(item,Configuration) for item in value):return 'params'
+    return 'ordinary'
+
+def _axis_public_name(native,key,value=UNSET):
+    """Public argument for a native key. Ordinary and typed fields can share it."""
+    matches=[(label,field) for label,field in SCHEMA['public_api']['interface']['constructors'][native].items() if field.get('native')==key]
+    if not matches:return key
+    want=_axis_author_kind(value) if value is not UNSET else 'ordinary'
+    if want=='params':
+        items=list(value) if isinstance(value,(list,tuple)) and not isinstance(value,Configuration) else [value]
+        names={item._name for item in items if isinstance(item,Configuration)}
+        for label,field in matches:
+            if field['kind']=='params' and field.get('constructor') in names:return label
+    for label,field in matches:
+        if field['kind']==want:return label
+    return matches[0][0]
+
+def _axis_tokens(value):
+    if isinstance(value,str):value=[value]
+    elif isinstance(value,(list,tuple)):value=list(value)
+    else:raise TypeError('AxisParams.axis requires axis types such as "y" or ["y", "y", "x"]')
+    if not value:raise ValueError('AxisParams.axis requires at least one axis type')
+    targets=SCHEMA['axis_targets']
+    roles=[]
+    for token in value:
+        if not isinstance(token,str) or not token or token not in targets:raise ValueError('AxisParams.axis type must be one of '+', '.join(targets)+'; received '+repr(token))
+        roles.append(targets[token])
+    return roles
+
+def _axis_missing(value):
+    if value is None:return True
+    if isinstance(value,float) and not math.isfinite(value):return True
+    if isinstance(value,str) and value=='':return False
+    return False
+
+def _axis_vector(value):
+    from .core import JS
+    if isinstance(value,(str,bytes,Configuration,JS)):return False
+    return isinstance(value,(list,tuple))
+
+def _axis_accepts(role,props):
+    """A value is native only when the role constructor keeps it as one value.
+
+    A list of scalars can also be stored as a series per-target assignment.
+    That storage is not a native array and must not count as a broadcast.
+    """
+    try:child=_axis_role_class(role)(**props)
+    except (TypeError,ValueError):return False
+    return not _has_assignments(child)
+
+def _expand_axis(values):
+    """Split one AxisParams call into role constructors.
+
+    Repeated axis types number from zero. Scalars broadcast. A vector must
+    have one entry per target. A native array stays one value unless every
+    target is given its own array. Ambiguous values refuse.
+    """
+    if 'axis' not in values:raise ValueError('AxisParams.axis requires the axis types to configure, for example axis=["y", "y", "x"]')
+    roles=_axis_tokens(values['axis']);n=len(roles)
+    explicit=values.get('index',UNSET)
+    if explicit is UNSET:indexes=[]
+    else:
+        if n==1 and type(explicit) is int and not isinstance(explicit,bool):indexes=[explicit]
+        elif _axis_vector(explicit):
+            if len(explicit)!=n or any(type(item) is not int or isinstance(item,bool) or item<0 for item in explicit):raise ValueError('AxisParams.index requires one zero-based integer per axis target')
+            indexes=list(explicit)
+        else:raise ValueError('AxisParams.index requires one zero-based integer per axis target')
+        explicit=True
+    if not indexes:
+        counts={};indexes=[]
+        for role in roles:
+            indexes.append(counts.get(role,0));counts[role]=counts.get(role,0)+1
+    seen=set()
+    for role,index in zip(roles,indexes):
+        if (role,index) in seen:raise ValueError('duplicate '+role+' index '+str(index))
+        seen.add((role,index))
+    supplied={k:v for k,v in values.items() if k not in ('axis','index')}
+    id_values=supplied.get('id',UNSET)
+    if id_values is not UNSET:
+        ids=list(id_values) if _axis_vector(id_values) else [id_values]*n
+        if len(ids)!=n or any(not isinstance(item,str) or not item for item in ids):raise ValueError('AxisParams.id requires one nonempty id per axis when any id is supplied')
+        if len(set(ids))!=len(ids):raise ValueError('AxisParams.id values must be unique')
+    assigned=[{} for _ in roles]
+    for key,value in supplied.items():
+        public=_axis_public_name(roles[0],key,value)
+        if isinstance(value,perTarget):
+            items=value.values
+            if isinstance(items,Mapping):raise ValueError('AxisParams.'+public+' perTarget values are positional, one complete value per axis target')
+            items=list(items)
+            if len(items)!=n or any(_axis_missing(item) for item in items):raise ValueError('AxisParams.'+public+' perTarget requires one value per axis target, with no missing values')
+            for role,index,item,bucket in zip(roles,indexes,items,assigned):
+                if not _axis_accepts(role,{_axis_public_name(role,key,item):item,'index':index}):raise ValueError('AxisParams.'+public+' is not valid for every targeted axis')
+                bucket[key]=item
+            continue
+        # A single None clears that property on every target. A missing element does not.
+        if _axis_vector(value):
+            if any(_axis_missing(item) for item in value):raise ValueError('AxisParams.'+public+' contains a missing value. Omission leaves a property unchanged.')
+        elif value is None:
+            for bucket in assigned:bucket[key]=None
+            continue
+        elif _axis_missing(value):raise ValueError('AxisParams.'+public+' is missing. Omission leaves a property unchanged.')
+        per_axis=False;broadcast=False
+        if _axis_vector(value):
+            if any(_axis_missing(item) for item in value):raise ValueError('AxisParams.'+public+' contains a missing value')
+            if len(value)==n:per_axis=all(_axis_accepts(role,{_axis_public_name(role,key,item):item, 'index':index}) for role,index,item in zip(roles,indexes,value))
+            broadcast=all(_axis_accepts(role,{_axis_public_name(role,key,value):value, 'index':index}) for role,index in zip(roles,indexes))
+            if per_axis and broadcast:raise ValueError('AxisParams.'+public+' is ambiguous between one native array and one value per axis. Pass one array to broadcast it, or perTarget(values=...) with one value per axis.')
+            if not per_axis and not broadcast:raise ValueError('AxisParams.'+public+' does not match '+str(n)+' axis targets, and it is not one native value for every targeted axis')
+        else:
+            broadcast=all(_axis_accepts(role,{_axis_public_name(role,key,value):value, 'index':index}) for role,index in zip(roles,indexes))
+            if not broadcast:raise ValueError('AxisParams.'+public+' is not valid for every targeted axis')
+        if per_axis:
+            for bucket,item in zip(assigned,value):bucket[key]=item
+        else:
+            for bucket in assigned:bucket[key]=value
+    grouped={}
+    for role,index,props in zip(roles,indexes,assigned):
+        public={_axis_public_name(role,key,item):item for key,item in props.items()}
+        public['index']=index
+        child=_axis_role_class(role)(**public)
+        slot=grouped.get(role)
+        if slot is None:grouped[role]=child
+        elif isinstance(slot,list):slot.append(child)
+        else:grouped[role]=[slot,child]
+    return grouped
+
 def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
     if name=='axis':
-        roles={native:public for public,native in (
-            ('XAxisParams','xAxis'),('YAxisParams','yAxis'),('AngleAxisParams','angleAxis'),
-            ('RadiusAxisParams','radiusAxis'),('SingleAxisParams','singleAxis'),('ParallelAxisParams','parallelAxis'),
-            ('XAxis3DParams','xAxis3D'),('YAxis3DParams','yAxis3D'),('ZAxis3DParams','zAxis3D'))}
-        stored={}
-        for key,value in values.items():
-            if value is UNSET:continue
-            if key not in roles:raise TypeError('AxisParams accepts XAxisParams, YAxisParams, AngleAxisParams, RadiusAxisParams, SingleAxisParams, ParallelAxisParams, XAxis3DParams, YAxis3DParams and ZAxis3DParams; unknown '+key)
-            if value is None:
-                stored[key]=None;continue
-            items=list(value) if isinstance(value,(list,tuple)) else [value]
-            if any(not isinstance(item,Configuration) or item._name!=key for item in items):raise TypeError('AxisParams.'+roles[key]+' requires '+roles[key]+' or ComponentsParams of that constructor')
-            stored[key]=value
-        return stored
+        return _expand_axis(values)
     if name=='series' and values.get('type',UNSET) not in (UNSET,None):
         kind=values['type'];node=SCHEMA['series_types'].get(kind) if isinstance(kind,str) else None
         if node is None:raise ValueError('series type is not an installed native series')

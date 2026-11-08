@@ -7,9 +7,10 @@ test_that("typed public API preserves direct scientific construction and targete
     c <- Lines(d, x = "Month", y = c("Revenue", "Forecast"), y_axis = c(0L, 1L), TitleParams = TitleParams(text = "Revenue Performance",
         TextStyleParams = TextStyleParams(fontSize = 22)), LineStyleParams = LineStyleParams(width = 3),
         AxisParams = AxisParams(
-  YAxisParams = ComponentsParams(YAxisParams(index = 0L, name = "Revenue"),
-YAxisParams(index = 1L, name = "Rate"))
-), SeriesParams = SeriesParams(target = "Forecast", LineStyleParams = LineStyleParams(width = 2,
+          axis = c("y", "y"),
+          index = c(0L, 1L),
+          name = c("Revenue", "Rate"),
+        ), SeriesParams = SeriesParams(target = "Forecast", LineStyleParams = LineStyleParams(width = 2,
             type = "dashed")), layers = list(BarLayer(y = "Volume", axis = 1L, id = "volume", ItemStyleParams = ItemStyleParams(opacity = 0.65))))
     o <- PlotOption(c)
     stopifnot(length(o$series) == 3L, length(o$yAxis) == 2L, o$title$textStyle$fontSize == 22)
@@ -97,10 +98,8 @@ test_that("typed presentation cannot replace supplied observations or existing i
 
 test_that("typed native construction and explicit data updates reuse admitted lifecycles", {
     c <- NativeChart(SeriesParams = ComponentsParams(SeriesParams(type = "line", data = c(1, 2, 3))),
-        AxisParams = AxisParams(
-  XAxisParams = XAxisParams(type = "category", data = c("A", "B", "C")),
-  YAxisParams = YAxisParams(type = "value")
-))
+        XAxisParams = XAxisParams(type = "category", data = c("A", "B", "C")),
+        YAxisParams = YAxisParams(type = "value"))
     expect_identical(PlotOption(c)$series[[1L]]$type, "line")
     expect_equal(PlotOption(c)$series[[1L]]$data, c(1, 2, 3))
     f <- tempfile(fileext = ".rds")
@@ -125,8 +124,10 @@ test_that("canonical constructor stack and native 3D axis formals remain usable"
     expect_equal(PlotOption(Open(f)), PlotOption(c))
     d <- data.table::data.table(x = c(0, 0, 1, 1), y = c(0, 1, 0, 1), z = c(1, 2, 3, 4))
     c <- Surface3D(d, x = "x", y = "y", z = "z", AxisParams = AxisParams(
-  ZAxis3DParams = ZAxis3DParams(name = "Supplied height", nameGap = 24)
-), Grid3DParams = Grid3DParams(ViewControlParams = ViewControlParams(distance = 210)))
+      axis = "z3D",
+      name = "Supplied height",
+      nameGap = 24,
+    ), Grid3DParams = Grid3DParams(ViewControlParams = ViewControlParams(distance = 210)))
     z <- PlotOption(c)$zAxis3D
     if (is.null(names(z)))
         z <- z[[1L]]

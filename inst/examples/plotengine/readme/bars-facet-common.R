@@ -37,7 +37,5 @@ chart <- Bars(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = AxisParams(
-  YAxisParams = YAxisParams(name = "Takings")
-)
+  AxisParams = AxisParams(axis = "y", name = "Takings")
 )

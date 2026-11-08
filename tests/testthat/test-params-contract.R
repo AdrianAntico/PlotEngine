@@ -22,8 +22,8 @@ test_that("relationship label roles retain their supplied defaults", {
 
 test_that("normalized omission differs from explicit axis clearing", {
     expect_length(PlotEngine:::.pe_native(YAxisParams()), 0L)
-    expect_length(PlotEngine:::.pe_native(AxisParams(YAxisParams = YAxisParams()))$yAxis, 0L)
-    expect_error(AxisParams(axis = NULL), "unused argument")
+    expect_length(PlotEngine:::.pe_native(AxisParams(axis = "y"))$yAxis, 0L)
+    expect_error(AxisParams(axis = NULL), "axis types")
 })
 
 test_that("explicit title metrics and legend placement outrank generated media", {
@@ -60,7 +60,7 @@ test_that("retained title edits cannot be undone by a generated fallback", {
 })
 
 test_that("axis routing excludes ordinary native boolean flags", {
-    expect_error(AxisParams(axis = "legacyMinMaxDontInverse"), "unused argument")
+    expect_error(AxisParams(axis = "legacyMinMaxDontInverse"), "axis type")
     d <- data.table::data.table(x = 1:2, y = 3:4)
     g <- Lines(data = d, x = "x", y = "y", legacyMinMaxDontInverseAxis = TRUE)
     expect_true(PlotOption(g)$legacyMinMaxDontInverseAxis)

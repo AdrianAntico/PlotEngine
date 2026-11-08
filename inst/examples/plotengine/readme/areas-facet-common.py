@@ -41,7 +41,5 @@ chart = pe.Areas(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.AxisParams(
-  YAxisParams=pe.YAxisParams(name='Takings')
-),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
 )

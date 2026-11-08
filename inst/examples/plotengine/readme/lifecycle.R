@@ -25,10 +25,7 @@ chart <- Update(
   TitleParams = TitleParams(
     text = "Revised takings"
   ),
-  AxisParams = AxisParams(
-  XAxisParams = XAxisParams(name = "Month"),
-  YAxisParams = YAxisParams(name = "Takings")
-),
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
   DataZoomParams = DataZoomParams(
     InsideZoomParams = InsideZoomParams(
       start = 0,

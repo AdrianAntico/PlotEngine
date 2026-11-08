@@ -299,6 +299,70 @@
  invisible(NULL)
 }
 
+.pe_axis_entries <- function(config) {
+ direct<-c('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis')
+ ctor<-attr(config,'pe_constructor')
+ if(ctor%in%direct) {
+  index<-config$index;if(is.null(index))index<-0L
+  if(!is.numeric(index)||length(index)!=1L||is.na(index)||index<0||index!=as.integer(index))stop(ctor,' index is a zero-based nonnegative integer',call.=FALSE)
+  return(list(list(role=ctor,index=as.integer(index),item=config)))
+ }
+ if(!identical(ctor,'axis'))stop('axis requires AxisParams(...)',call.=FALSE)
+ found<-list()
+ for(key in names(config)) {
+  value<-config[[key]];items<-if(inherits(value,'pe_configuration'))list(value) else value
+  for(item in items) {
+   if(!inherits(item,'pe_configuration'))stop(key,' requires a typed axis constructor',call.=FALSE)
+   index<-item$index;if(is.null(index))index<-0L
+   if(!is.numeric(index)||length(index)!=1L||is.na(index)||!is.finite(index)||index<0||index!=as.integer(index))stop(key,' index is a zero-based nonnegative integer',call.=FALSE)
+   found[[length(found)+1L]]<-list(role=key,index=as.integer(index),item=item)
+  }
+ }
+ found
+}
+.pe_apply_axis_roles <- function(option,root,config) {
+ entries<-.pe_axis_entries(config)
+ roles<-unique(vapply(entries,function(entry)entry$role,character(1)))
+ for(key in roles) {
+  if(key%in%names(root))stop(key,' is configured by both AxisParams and a direct axis constructor',call.=FALSE)
+  if(!key%in%names(option)&&!key%in%names(root))stop(key,' is not an axis on this chart',call.=FALSE)
+  pairs<-Filter(function(entry)identical(entry$role,key),entries)
+  original<-.vi_config_components(option[[key]])
+  natives<-lapply(pairs,function(entry).pe_native(entry$item))
+  supplied<-lapply(natives,function(native)native$id)
+  has<-vapply(supplied,function(item)!is.null(item),logical(1))
+  if(any(has)&&any(!has))stop(key,' ids must identify every targeted axis, or none of them',call.=FALSE)
+  resolved<-list()
+  for(i in seq_along(pairs)) {
+   index<-pairs[[i]]$index;native<-natives[[i]];supplied_id<-supplied[[i]]
+   if(!is.null(supplied_id)) {
+    hits<-which(vapply(original,function(axis)is.list(axis)&&identical(axis$id,supplied_id),logical(1)))
+    if(length(hits)>1L)stop(key,' id ',supplied_id,' matches more than one axis',call.=FALSE)
+    if(length(hits)==1L)index<-hits[[1L]]-1L else {
+     slot<-if(index<length(original))original[[index+1L]] else NULL
+     existing<-if(is.list(slot))slot$id else NULL
+     if(!is.null(existing)&&!grepl('^pe-[A-Za-z0-9]+-[0-9]+$',as.character(existing)))stop(key,' id ',supplied_id,' does not match an existing axis',call.=FALSE)
+    }
+   }
+   if(index>length(original))stop(key,' index ',index,' skips an axis',call.=FALSE)
+   if(index==length(original)) {
+    if(is.null(native$type)) {
+     sibling<-if(length(original)&&is.list(original[[1L]]))original[[1L]] else list()
+     native$type<-if(is.null(sibling$type))'value' else sibling$type
+    }
+    original[[length(original)+1L]]<-list(type=native$type)
+   }
+   resolved[[length(resolved)+1L]]<-list(index=index,native=native)
+  }
+  indexes<-vapply(resolved,function(entry)entry$index,integer(1))
+  if(length(unique(indexes))!=length(indexes))stop('duplicate ',key,' target',call.=FALSE)
+  parts<-rep(list(setNames(list(),character())),length(original))
+  for(entry in resolved)parts[[entry$index+1L]]<-entry$native
+  single<-option[[key]]
+  root[[key]]<-if(length(original)==1L&&.vi_cfg_is_object(single))parts[[1L]] else parts
+ }
+ root
+}
 .pe_patch <- function(option,values,components) {
  root<-common<-list();axes<-targeted<-list();ss<-.vi_config_components(option$series)
  if('aspect'%in%names(values)&&!identical(values$aspect,.pe_missing)) {
@@ -310,12 +374,18 @@
  provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
  for(k in setdiff(provided,c('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','replacement','replaceMerge','.pe_applicable_types','session','columns','widths','breakpoints','min_column','row_height','aspects','aspect'))) {
   v<-values[[k]]
-  if(k%in%c('axis','series')) {
-   if(is.null(v))stop(if(k=='axis')'Clear one axis role with AxisParams(YAxisParams=NULL)' else 'series needs a typed target',call.=FALSE)
-   if(k=='axis'&&!inherits(v,'pe_configuration'))stop('AxisParams is one container of named axis roles, not a ComponentsParams collection',call.=FALSE)
+  if(identical(k,'axis')) {
+   if(is.null(v))stop('AxisParams.axis requires the axis types to configure',call.=FALSE)
+   if(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),'axis'))stop('AxisParams requires AxisParams(...)',call.=FALSE)
+   axes[[length(axes)+1L]]<-v
+  } else if(k%in%c('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis')) {
+   if(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k))stop(k,' requires its matching axis constructor',call.=FALSE)
+   axes[[length(axes)+1L]]<-v
+  } else if(identical(k,'series')) {
+   if(is.null(v))stop('series needs a typed target',call.=FALSE)
    items<-if(inherits(v,'pe_configuration'))list(v) else v
    if(!is.list(items)||!all(vapply(items,inherits,logical(1),'pe_configuration')))stop(k,' needs typed configuration objects',call.=FALSE)
-   if(k=='axis')axes<-c(axes,items) else targeted<-c(targeted,items)
+   targeted<-c(targeted,items)
   } else if(k%in%names(.pe_authority()$public_api$root_components)) {
    native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
    roots<-.pe_authority()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
@@ -387,27 +457,13 @@
   # Positional placeholders remain when a native component has no authored id.
   root$series<-entries
  }
+ claimed<-character()
  for(config in axes) {
-  if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use AxisParams(...)',call.=FALSE)
-  for(key in names(config)) {
-   value<-config[[key]]
-   if(is.null(value)){root[key]<-list(NULL);next}
-   items<-if(inherits(value,'pe_configuration'))list(value) else value
-   if(!length(items)){root[[key]]<-list();next}
-   original<-.vi_config_components(option[[key]]);used<-integer()
-   for(position in seq_along(items)) {
-    item<-items[[position]]
-    index<-if(is.null(item$index))position-1L else item$index
-    if(!is.numeric(index)||length(index)!=1L||!is.finite(index)||index<0||index!=as.integer(index))stop(key,' index is a zero-based nonnegative integer',call.=FALSE)
-    index<-as.integer(index)
-    if(index%in%used)stop('duplicate ',key,' index ',index,call.=FALSE)
-    used<-c(used,index);i<-index+1L
-    if(i>length(original))stop(key,' index does not exist in the supplied chart',call.=FALSE)
-    if(is.null(root[[key]]))root[[key]]<-lapply(original,function(a)list(type=a$type))
-    if(!is.null(original[[i]]$id))root[[key]][[i]]$id<-original[[i]]$id
-    root[[key]][[i]]<-.vi_object_merge(root[[key]][[i]],.pe_native(item))
-   }
-  }
+  keys<-unique(vapply(.pe_axis_entries(config),function(entry)entry$role,character(1)))
+  overlap<-intersect(keys,claimed)
+  if(length(overlap))stop(paste(overlap,collapse=', '),' is configured by both AxisParams and a direct axis constructor',call.=FALSE)
+  claimed<-union(claimed,keys)
+  root<-.pe_apply_axis_roles(option,root,config)
  }
  # A local subtitle composes with retained scientific/source context. The
  # existing mapping guard still refuses hiding, clearing or moving that context.
@@ -465,6 +521,14 @@
 }
 .pe_construct <- function(family,values) {
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
+ if('stacked'%in%names(values)) {
+  stacked<-values$stacked;values$stacked<-NULL
+  if(!is.null(stacked)) {
+   if(!is.logical(stacked)||length(stacked)!=1L||is.na(stacked))stop('stacked requires true or false',call.=FALSE)
+   if('stack'%in%names(values)&&!is.null(values$stack))stop('stacked and stack configure the same series stack',call.=FALSE)
+   if(isTRUE(stacked))values$stack<-'supplied'
+  }
+ }
  data<-values$data;x<-values$x;y<-values$y
  if(inherits(data,c('vi_chart','vi_visualization','htmlwidget')))stop(family,' creates a new chart; use Update for existing charts',call.=FALSE)
  if(!is.character(x)||length(x)!=1L||!is.character(y)||!length(y)||anyDuplicated(y))stop('x/y require distinct supplied column names',call.=FALSE)
@@ -827,7 +891,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  })
  option<-list(series=ss)
  if(!is.null(values$axis)) {
-  if(!inherits(values$axis,'pe_configuration'))stop('NativeChart.AxisParams is one container of named axis roles',call.=FALSE)
+  if(!inherits(values$axis,'pe_configuration')||!identical(attr(values$axis,'pe_constructor'),'axis'))stop('NativeChart.AxisParams requires AxisParams(...)',call.=FALSE)
   for(key in names(values$axis)) {
    value<-values$axis[[key]]
    items<-if(inherits(value,'pe_configuration'))list(value) else value
@@ -837,6 +901,14 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
     if(is.null(option[[key]]))option[[key]]<-list()
     while(length(option[[key]])<i)option[[key]][[length(option[[key]])+1L]]<-list(type='value')
    }
+  }
+ }
+ for(key in c('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis')) {
+  config<-values[[key]]
+  if(inherits(config,'pe_configuration')&&identical(attr(config,'pe_constructor'),key)) {
+   i<-if(is.null(config$index))1L else as.integer(config$index)+1L
+   if(is.null(option[[key]]))option[[key]]<-list()
+   while(length(option[[key]])<i)option[[key]][[length(option[[key]])+1L]]<-list(type='value')
   }
  }
  configs<-values[setdiff(names(values),c('series','metadata','renderer','dataset'))]

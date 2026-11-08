@@ -6,10 +6,11 @@ data <- data.table(
 )
 print(data)
 
-chart <- StepLines(
+chart <- Lines(
     data=data,
     x='x',
     y='value',
     group='group',
+    step="end",
     TitleParams=TitleParams(text="StepLines")
 )

@@ -37,8 +37,5 @@ chart = pe.Update(
             text='Grid',
         ),
     ),
-    AxisParams=pe.AxisParams(
-  XAxisParams=pe.XAxisParams(name='Column'),
-  YAxisParams=pe.YAxisParams(name='Row')
-),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Column', 'Row']),
 )

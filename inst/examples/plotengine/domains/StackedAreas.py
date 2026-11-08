@@ -6,10 +6,11 @@ data = pl.DataFrame(
 )
 print(data)
 
-chart = pe.StackedAreas(
+chart = pe.Areas(
     data=data,
     x='x',
     y='value',
     group='group',
+    stacked=True,
     TitleParams=pe.TitleParams(text="StackedAreas"),
 )

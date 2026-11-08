@@ -61,8 +61,8 @@ configuration; compose its independently constructed charts using `Display`.
 ## Cross-family audit
 
 All 33 established chart constructors replace the untyped public `display` argument
-with typed `DisplayParams`. The five delegated variants GroupedBars, StackedBars,
-StackedAreas, StepLines and SmoothLines also expose it explicitly. Supported grouped
+with typed `DisplayParams`. Grouped, stacked, stepped and smoothed charts use
+`Bars`, `Areas` and `Lines`; they are not separate constructors. Supported grouped
 families reuse their existing partitioning; unsupported families refuse. The 12
 additional native-domain constructors do not partition observations and do not add an
 ineffective argument. Standalone Display and layout Update retain their operation

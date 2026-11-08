@@ -19,7 +19,11 @@ def test_every_exported_configuration_has_explicit_resolvable_signature():
                 assert any(key in PUBLIC[role]['properties'] for role in roles), key
             else:assert any(v['native']==key and (k+'_' if __import__('keyword').iskeyword(k) else k) in params for k,v in SCHEMA['public_api']['interface']['constructors'][name].items())
         expected=[] if name=='dataZoom' else {'type':'inside' if name=='insideZoom' else 'slider'} if name in ('insideZoom','sliderZoom') else {}
-        assert constructor().native()==expected
+        if name=='axis':
+            with pytest.raises(ValueError, match='axis types'):
+                constructor()
+        else:
+            assert constructor().native()==expected
     assert not hasattr(pe,'Grid3DStyle')
     assert not hasattr(pe,'ViewControlStyle')
 
@@ -58,6 +62,18 @@ def test_axis_union_uses_its_declared_native_component_context():
         pe.XAxisParams(grid3DIndex=0)
     with pytest.raises(TypeError):
         pe.XAxis3DParams(gridIndex=0)
-    assert pe.AxisParams(XAxis3DParams=pe.XAxis3DParams(grid3DIndex=0, min=-2, max=5)).native()=={'xAxis3D':{'grid3DIndex':0,'max':5,'min':-2}}
-    assert pe.AxisParams(XAxisParams=pe.XAxisParams(gridIndex=0, min=-2, max=5)).native()=={'xAxis':{'gridIndex':0,'max':5,'min':-2}}
-    assert 'XAxis3DParams' in inspect.signature(pe.AxisParams).parameters
+    assert pe.AxisParams(
+        axis='x3D',
+        grid3DIndex=0,
+        min=-2,
+        max=5,
+    ).native()=={'xAxis3D':{'grid3DIndex':0,'max':5,'min':-2}}
+    assert pe.AxisParams(
+        axis='x',
+        gridIndex=0,
+        min=-2,
+        max=5,
+    ).native()=={'xAxis':{'gridIndex':0,'max':5,'min':-2}}
+    assert 'axis' in inspect.signature(pe.AxisParams).parameters
+    assert 'XAxis3DParams' not in inspect.signature(pe.AxisParams).parameters
+    assert hasattr(pe, 'XAxis3DParams')
