@@ -57,8 +57,10 @@ test_that("native runtime accepts recovered data unions and preserves rejection 
     vi_config_validate(raw)
     c <- vi_chart(raw)
     expect_identical(c$option$series[[1L]]$data, raw$series[[1L]]$data)
-    typed <- NativeChart(SeriesParams = SeriesParams(type = "line", data = c(-0, 1)), AxisParams = ComponentsParams(AxisParams(axis = "x",
-        type = "category"), AxisParams(axis = "y", type = "value")))
+    typed <- NativeChart(SeriesParams = SeriesParams(type = "line", data = c(-0, 1)), AxisParams = AxisParams(
+  XAxisParams = XAxisParams(type = "category"),
+  YAxisParams = YAxisParams(type = "value")
+))
     expect_identical(PlotOption(typed)$series[[1L]]$data, raw$series[[1L]]$data)
     bad <- raw
     bad$series[[1L]]$data <- list(list(value = Inf))

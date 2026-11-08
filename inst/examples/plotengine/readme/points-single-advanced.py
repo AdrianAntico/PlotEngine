@@ -41,24 +41,18 @@ chart = pe.Points(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Ticket',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Plan',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Ticket'),
+  YAxisParams=pe.YAxisParams(name='Plan')
+),
 )
 
 chart = pe.Update(

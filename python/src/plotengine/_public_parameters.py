@@ -65,7 +65,11 @@ def _public_values(operation,values):
         if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
         if mode=='params':value=_lower_typed(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
-        if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):raise TypeError(public+' configuration objects require its named Params constructor')
+        if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):
+            shapes=SCHEMA['public_api']['constructors'].get(name,{}).get('properties',{}).get(native,{}).get('accepted_shapes') or []
+            # A declared record (magicType title keys, icon maps) is ordinary data.
+            # A mapping with no record shape is a configuration object and stays refused.
+            if not any(isinstance(shape,Mapping) and 'record' in shape for shape in shapes):raise TypeError(public+' configuration objects require its named Params constructor')
         if mode=='ordinary' and _contains(value,(Configuration,ComponentsParams,JS)):raise TypeError(public+' is an ordinary value; use its Params or JS argument')
         if native in assigned:raise ValueError(assigned[native]+' and '+public+' are mutually exclusive')
         assigned[native]=public

@@ -23,10 +23,13 @@ def check(root,write=True):
   if name not in exports:errors.append(name+' missing R export')
   annotations={a.arg:a.annotation for a in fn.args.args+fn.args.kwonlyargs}
   for key,field in fields.items():
-   if field['kind']!='params' or 'Python' not in field.get('hosts',['R','Python']):continue
+   if field['kind'] not in ('params','zoom') or 'Python' not in field.get('hosts',['R','Python']):continue
+   if 'constructor' not in field:continue
    expected=names[field['constructor']];annotation=annotations.get(pyname(key))
    found={n.id for n in ast.walk(annotation) if isinstance(n,ast.Name) and n.id in public} if annotation else set()
    if key!=expected or found!={expected}:errors.append(name+'.'+key+' does not match its typed constructor')
+   if field['kind']=='params' and not field.get('array') and annotation is not None and any(isinstance(n,ast.Name) and n.id=='ComponentsParams' for n in ast.walk(annotation)):
+    errors.append(name+'.'+key+' hides a known semantic child in ComponentsParams')
   rows.append({'name':name,'kind':kind,'R_formals':len(fields),'Python_formals':len(pyexpected)})
  for native,fields in interface['constructors'].items():
   name=names[native];cls=classes.get(name)
@@ -35,7 +38,16 @@ def check(root,write=True):
   if fn is None:errors.append('Missing initializer '+name);continue
   verify(name,fields,fn,rstyles,'configuration')
   needed=set(schema['public_api']['constructors'][native]['properties'])|set(schema['public_api']['constructors'][native]['targets'])
-  if native!='dataZoom' and needed-{v['native'] for v in fields.values()}:errors.append(name+' loses native fields')
+  if native not in ('dataZoom','axis') and needed-{v['native'] for v in fields.values()}:errors.append(name+' loses native fields')
+ roles=['XAxisParams','YAxisParams','AngleAxisParams','RadiusAxisParams','SingleAxisParams','ParallelAxisParams','XAxis3DParams','YAxis3DParams','ZAxis3DParams']
+ if list(interface['constructors']['axis'])!=roles:errors.append('AxisParams roles drifted: '+str(list(interface['constructors']['axis'])))
+ zoom=interface['constructors']['dataZoom']
+ if list(zoom)[:2]!=['InsideZoomParams','SliderZoomParams'] or 'inside' in zoom or 'slider' in zoom:errors.append('DataZoomParams children drifted: '+str(list(zoom)))
+ for kind in ('constructors','operations'):
+  for name,fields in interface[kind].items():
+   for label,constructor in (('AxisParams','axis'),('DataZoomParams','dataZoom')):
+    field=fields.get(label)
+    if field and field.get('constructor')==constructor and (field.get('array') or field.get('collection')):errors.append(kind+' '+name+'.'+label+' is a semantic container, not a ComponentsParams collection')
  for name,fields in interface['operations'].items():
   if name not in ops:errors.append('Missing '+name);continue
   verify(name,fields,ops[name],rapi,'operation')

@@ -20,6 +20,64 @@ def _items(value,name):
     if isinstance(value,(list,tuple)) and all(isinstance(x,Configuration) for x in value):return list(value)
     raise TypeError(name+' requires a typed '+name+' value or ordered collection')
 
+def _axis_roles(config):
+    """Expand one AxisParams container into native axis roles, indexes and children."""
+    if not isinstance(config,Configuration) or config._name!='axis':raise TypeError('axis requires AxisParams(...)')
+    found=[]
+    for key,value in config._values.items():
+        if value is None:
+            found.append((key,None,None));continue
+        items=list(value) if isinstance(value,(list,tuple)) else [value]
+        if isinstance(value,(list,tuple)) and not items:
+            found.append((key,'empty',None));continue
+        used=set()
+        for position,item in enumerate(items):
+            index=item._values.get('index',position)
+            if type(index) is not int or isinstance(index,bool) or index<0:raise ValueError(key+' index is a zero-based nonnegative integer')
+            if index in used:raise ValueError('duplicate '+key+' index '+str(index))
+            used.add(index)
+            found.append((key,index,item))
+    return found
+
+def _apply_axis_roles(option,root,config):
+    for key,index,item in _axis_roles(config):
+        if index is None:
+            root[key]=None;continue
+        if index=='empty':
+            root[key]=[];continue
+        original=option.get(key,[]);original=original if isinstance(original,list) else ([original] if original else [])
+        if index>=len(original):raise ValueError(key+' index does not exist in the supplied chart')
+        result=root.setdefault(key,[{} for _ in original])
+        ident=dict(id=original[index]['id']) if isinstance(original[index],dict) and original[index].get('id') else {}
+        result[index]=merge(merge(result[index],ident),item.native())
+
+def _anchor_line_labels(option,patch):
+    """ECharts anchors line and area labels on a symbol graphic.
+
+    The line default hides symbols, which also hides an explicit label. Give
+    that label an anchor. Visible markers stay only when the caller asked for
+    them; an explicit showSymbol false keeps markers hidden via a zero size.
+    """
+    series=_series(option)
+    incoming=_series(patch) if isinstance(patch,dict) else []
+    changed=False
+    for i,s in enumerate(series):
+        if not isinstance(s,dict) or s.get('type')!='line':continue
+        label=s.get('label')
+        if not isinstance(label,dict) or label.get('show') is not True:continue
+        inc=incoming[i] if i<len(incoming) and isinstance(incoming[i],dict) else {}
+        explicit_symbol='showSymbol' in inc
+        explicit_size='symbolSize' in inc
+        hidden=explicit_symbol and inc.get('showSymbol') is False
+        if hidden or (not explicit_symbol and s.get('showSymbol') is not True):
+            s['showSymbol']=True
+            if not explicit_size:s['symbolSize']=0
+            label.setdefault('position','top')
+            s['label']=label
+            changed=True
+    if changed and isinstance(option.get('series'),list):option['series']=series
+    return option
+
 def _present(values):return {k:v for k,v in values.items() if v is not UNSET}
 
 def _layer(family,values):
@@ -79,7 +137,8 @@ def _patch(option,values,components):
     for k,v in values.items():
         if k in ('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','name','extends','replacement','replaceMerge','_applicable_types','columns','widths','breakpoints','min_column','row_height','aspects','aspect'):continue
         if k=='axis':
-            if v is None:raise ValueError('Clear an axis property using axis(axis=...,index=...,name=None), not an unspecified axis')
+            if v is None:raise ValueError('Clear one axis role with AxisParams(YAxisParams=None), not an unspecified AxisParams')
+            if isinstance(v,(list,tuple)):raise TypeError('AxisParams is one container of named axis roles, not a ComponentsParams collection')
             axes.extend(_items(v,'axis'));continue
         if k=='series':targeted.extend(_items(v,'series'));continue
         if k in SCHEMA['public_api']['root_components']:
@@ -142,15 +201,7 @@ def _patch(option,values,components):
     if entries:
         # Address by stable id. No data/encode arrays are copied into a presentation patch.
         root['series']=[entries.get(i,{}) for i in range(max(entries)+1)]
-    for config in axes:
-        if config._name!='axis':raise TypeError('axis requires axis(...)')
-        axis=config._values.get('axis','y');index=config._values.get('index',0)
-        key=SCHEMA['axis_targets'].get(axis)
-        if key is None:raise ValueError('axis.axis is x, y, radius, angle, single or parallel')
-        original=option.get(key,[]);original=original if isinstance(original,list) else [original]
-        if index>=len(original):raise ValueError('axis index does not exist in supplied chart')
-        result=root.setdefault(key,[{} for _ in original]);result[index]=merge(result[index],dict(id=original[index]['id']) if original[index].get('id') else {})
-        result[index]=merge(result[index],config.native())
+    for config in axes:_apply_axis_roles(option,root,config)
     # Keep required supplied/source context visible when a local subtitle is authored.
     authored=root.get('title');prior=option.get('title')
     if isinstance(prior,list):prior=prior[0] if len(prior)==1 else None
@@ -375,6 +426,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         signatures={tuple((x.get('id'),x.get('type')) for x in f['widget']['option'].get('series',[])) for f in chart._frames['frames']}
         if len(signatures)>1 and any(op['path'][0]=='series' for op in operations):raise ValueError('Frame series identities vary; author the style in the supplied collection')
         result._frame_ops=prior
+    result._option=_anchor_line_labels(result._option,patch)
     return result
 
 def _construct(family,values):
@@ -640,10 +692,10 @@ def _native_chart(values):
         series.append(option)
     option={'series':series}
     for config in _items(values['axis'],'axis') if values.get('axis',UNSET) is not UNSET and values['axis'] is not None else []:
-        key=SCHEMA['axis_targets'].get(config._values.get('axis','y'))
-        if key is None:raise ValueError('Unknown native axis selector')
-        index=config._values.get('index',0);items=option.setdefault(key,[])
-        while len(items)<=index:items.append({'type':'value'})
+        for key,index,item in _axis_roles(config):
+            if not isinstance(index,int):continue
+            items=option.setdefault(key,[])
+            while len(items)<=index:items.append({'type':'value'})
     configs={k:v for k,v in values.items() if k not in ('series','metadata','renderer')}
     components={}
     for rec in SCHEMA['public_api']['charts'].values():components.update(rec['components'])

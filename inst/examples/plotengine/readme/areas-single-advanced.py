@@ -36,24 +36,18 @@ chart = pe.Areas(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 
 chart = pe.Update(

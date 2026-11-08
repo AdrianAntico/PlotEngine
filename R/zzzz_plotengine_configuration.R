@@ -12,13 +12,13 @@ NamedComponentsParams <- function(names,ComponentsParams) {
  if(!inherits(ComponentsParams,'pe_components_params')||length(names)!=length(ComponentsParams$items))stop('NamedComponentsParams names and typed components require equal lengths',call.=FALSE)
  structure(list(names=unname(names),items=ComponentsParams$items),class='pe_named_components_params')
 }
-.pe_zoom_configuration <- function(inside,slider,components) {
+.pe_zoom_configuration <- function(InsideZoomParams,SliderZoomParams,components) {
  parts<-list()
- for(name in c('inside','slider')) {
-  v<-if(name=='inside')inside else slider
+ for(name in c('InsideZoomParams','SliderZoomParams')) {
+  v<-if(name=='InsideZoomParams')InsideZoomParams else SliderZoomParams
   if(identical(v,.pe_missing)||is.null(v))next
-  expected<-if(name=='inside')'insideZoom' else 'sliderZoom'
-  if(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),expected))stop('DataZoomParams.',name,' requires ',if(name=='inside')'InsideZoomParams' else 'SliderZoomParams',call.=FALSE)
+  expected<-if(name=='InsideZoomParams')'insideZoom' else 'sliderZoom'
+  if(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),expected))stop('DataZoomParams.',name,' requires ',name,call.=FALSE)
   parts<-c(parts,list(v))
  }
  if(!identical(components,.pe_missing)&&!is.null(components)) {
@@ -175,15 +175,19 @@ perTarget <- function(values) {
 .pe_configuration <- function(name,values) {
  rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
  if(name=='axis') {
-  selector<-if('axis'%in%names(values))values$axis else .pe_missing
-  if(identical(selector,.pe_missing))selector<-'y'
-  native<-if(is.character(selector)&&length(selector)==1L).pe_authority()$axis_targets[[selector]] else NULL
-  if(is.null(native))stop('axis selector must be one of ',paste(names(.pe_authority()$axis_targets),collapse=', '),call.=FALSE)
-  properties<-.pe_authority()$public_api$constructors[[native]]$properties
+  roles<-c(xAxis='XAxisParams',yAxis='YAxisParams',angleAxis='AngleAxisParams',radiusAxis='RadiusAxisParams',singleAxis='SingleAxisParams',parallelAxis='ParallelAxisParams',xAxis3D='XAxis3DParams',yAxis3D='YAxis3DParams',zAxis3D='ZAxis3DParams')
   provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
-  bad<-setdiff(provided,c(names(properties),unlist(rec$targets)))
-  if(length(bad))stop('axis ',selector,' properties not applicable to native ',native,': ',paste(bad,collapse=', '),call.=FALSE)
-  rec$properties<-properties
+  bad<-setdiff(provided,names(roles))
+  if(length(bad))stop('AxisParams accepts named axis roles XAxisParams, YAxisParams, AngleAxisParams, RadiusAxisParams, SingleAxisParams, ParallelAxisParams, XAxis3DParams, YAxis3DParams and ZAxis3DParams; unknown ',paste(bad,collapse=', '),call.=FALSE)
+  out<-list()
+  for(k in provided) {
+   v<-values[[k]]
+   if(is.null(v)){out[k]<-list(NULL);next}
+   items<-if(inherits(v,'pe_configuration'))list(v) else v
+   if(!is.list(items)||!all(vapply(items,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),k),logical(1))))stop('AxisParams.',roles[[k]],' requires ',roles[[k]],' or ComponentsParams of that constructor',call.=FALSE)
+   out[k]<-list(v)
+  }
+  return(structure(out,class=c('pe_configuration','list'),pe_constructor='axis'))
  }
  if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
   kind<-values$type

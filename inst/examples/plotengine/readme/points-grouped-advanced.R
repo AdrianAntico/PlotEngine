@@ -32,10 +32,10 @@ chart <- Points(
   ),
   theme = "editorial",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )

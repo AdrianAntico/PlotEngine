@@ -1,7 +1,7 @@
 test_that("Params match typed constructors and template dimensions", {
     d <- data.table::data.table(x = c("A", "B"), y = c(1, -0), caption = c("First", "Second"))
     g <- Bars(data = d, x = "x", y = "y", title = "Revenue", TitleParams = TitleParams(TextStyleParams = TextStyleParams(fontSize = 24)),
-        DataZoomParams = DataZoomParams(inside = InsideZoomParams(), slider = SliderZoomParams()), LabelParams = LabelParams(formatter = "{@y}"))
+        DataZoomParams = DataZoomParams(InsideZoomParams = InsideZoomParams(), SliderZoomParams = SliderZoomParams()), LabelParams = LabelParams(formatter = "{@y}"))
     expect_equal(PlotOption(g)$title$text, "Revenue")
     expect_error(Update(g, LabelParams = LabelParams(formatter = "{@caption}")), "unencoded dimension")
     expect_error(Bars(data = d, x = "x", y = "y", LabelParams = LabelParams(formatter = "{@[3]}")), "unencoded dimension")
@@ -21,8 +21,9 @@ test_that("relationship label roles retain their supplied defaults", {
 })
 
 test_that("normalized omission differs from explicit axis clearing", {
-    expect_length(PlotEngine:::.pe_native(AxisParams()), 0L)
-    expect_error(AxisParams(axis = NULL), "axis selector")
+    expect_length(PlotEngine:::.pe_native(YAxisParams()), 0L)
+    expect_length(PlotEngine:::.pe_native(AxisParams(YAxisParams = YAxisParams()))$yAxis, 0L)
+    expect_error(AxisParams(axis = NULL), "unused argument")
 })
 
 test_that("explicit title metrics and legend placement outrank generated media", {
@@ -59,7 +60,7 @@ test_that("retained title edits cannot be undone by a generated fallback", {
 })
 
 test_that("axis routing excludes ordinary native boolean flags", {
-    expect_error(AxisParams(axis = "legacyMinMaxDontInverse"), "axis selector")
+    expect_error(AxisParams(axis = "legacyMinMaxDontInverse"), "unused argument")
     d <- data.table::data.table(x = 1:2, y = 3:4)
     g <- Lines(data = d, x = "x", y = "y", legacyMinMaxDontInverseAxis = TRUE)
     expect_true(PlotOption(g)$legacyMinMaxDontInverseAxis)

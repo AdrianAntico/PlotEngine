@@ -286,7 +286,7 @@ vi_config_update <- function(config,...) {
     keys=c("type","dimension","seriesIndex","min","max","pieces","categories"))
   out
 }
-.vi_config_mapping_check <- function(before,after,visual_domains=FALSE,visual_mapping=FALSE) {
+.vi_config_mapping_check <- function(before,after,visual_domains=FALSE,visual_mapping=FALSE,replace_merge=character()) {
   a<-.vi_config_projection(before);b<-.vi_config_projection(after)
   # Conditional color/size on already supplied Cartesian dimensions is native
   # presentation. The public compiler validates dimension metadata separately;
@@ -305,6 +305,10 @@ vi_config_update <- function(config,...) {
     if(is.null(left$data)&&is.null(right$data)&&left$type%in%c("value","log")&&right$type%in%c("value","log"))b[[key]][[i]]$type<-left$type
   }
   if(visual_domains)for(n in c("a","b")){p<-get(n);p$visualMap<-lapply(p$visualMap,function(m){m$min<-NULL;m$max<-NULL;m});assign(n,p)}
+  # An explicit replaceMerge of one axis role is authored retirement or
+  # replacement, not a silent geometry edit. Dataset and series stay protected.
+  axis_roles<-c("xAxis","yAxis","angleAxis","radiusAxis","singleAxis","parallelAxis","xAxis3D","yAxis3D","zAxis3D")
+  for(key in intersect(replace_merge,axis_roles)){a[[key]]<-NULL;b[[key]]<-NULL}
   if(!identical(a,b))
     .vi_parameter_error("native options","cannot replace admitted data, roles, axes or analytical geometry",
       "Use explicit constructor/composition/domain arguments or Update(replacement=...)")

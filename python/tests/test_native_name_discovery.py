@@ -14,6 +14,9 @@ def test_every_exported_configuration_has_explicit_resolvable_signature():
         for key in record['properties']:
             if name=='dataZoom':
                 assert key=='type' or any(key in PUBLIC[n]['properties'] for n in ('insideZoom','sliderZoom','toolboxZoom'))
+            elif name=='axis':
+                roles=('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D')
+                assert any(key in PUBLIC[role]['properties'] for role in roles), key
             else:assert any(v['native']==key and (k+'_' if __import__('keyword').iskeyword(k) else k) in params for k,v in SCHEMA['public_api']['interface']['constructors'][name].items())
         expected=[] if name=='dataZoom' else {'type':'inside' if name=='insideZoom' else 'slider'} if name in ('insideZoom','sliderZoom') else {}
         assert constructor().native()==expected
@@ -51,10 +54,10 @@ def test_native_names_targeting_theme_precision_and_archive(tmp_path):
 
 
 def test_axis_union_uses_its_declared_native_component_context():
-    with pytest.raises(ValueError,match='not applicable'):
-        pe.AxisParams(axis='x',grid3DIndex=0)
-    with pytest.raises(ValueError,match='not applicable'):
-        pe.AxisParams(axis='x3D',gridIndex=0)
-    assert pe.AxisParams(axis='x3D',grid3DIndex=0,min=-2,max=5).native()=={'grid3DIndex':0,'max':5,'min':-2}
-    assert pe.AxisParams(axis='x',gridIndex=0,min=-2,max=5).native()=={'gridIndex':0,'max':5,'min':-2}
-    assert 'x3D' in str(inspect.signature(pe.AxisParams))
+    with pytest.raises(TypeError):
+        pe.XAxisParams(grid3DIndex=0)
+    with pytest.raises(TypeError):
+        pe.XAxis3DParams(gridIndex=0)
+    assert pe.AxisParams(XAxis3DParams=pe.XAxis3DParams(grid3DIndex=0, min=-2, max=5)).native()=={'xAxis3D':{'grid3DIndex':0,'max':5,'min':-2}}
+    assert pe.AxisParams(XAxisParams=pe.XAxisParams(gridIndex=0, min=-2, max=5)).native()=={'xAxis':{'gridIndex':0,'max':5,'min':-2}}
+    assert 'XAxis3DParams' in inspect.signature(pe.AxisParams).parameters

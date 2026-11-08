@@ -40,10 +40,10 @@ chart <- Areas(
   ),
   theme = "aurora",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )

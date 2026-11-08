@@ -37,24 +37,18 @@ chart <- Points(
     confine = TRUE
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Ticket"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Plan"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Ticket"),
+  YAxisParams = YAxisParams(name = "Plan")
+)
 )
 
 chart <- Update(

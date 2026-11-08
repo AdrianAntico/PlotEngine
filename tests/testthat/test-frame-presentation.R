@@ -83,7 +83,7 @@ test_that("widget hooks keep compact design edits when later events require full
 
 test_that("responsive defaults contain axis names and retain explicit native layouts", {
  d<-data.frame(x=c("a","b"),y=c(1,2))
- c<-vi_plot_option(Bars(d,x="x",y="y",AxisParams=AxisParams(axis="y",AxisLabelParams=AxisLabelParams(formatter="{value} very long units"))))
+ c<-vi_plot_option(Bars(d,x="x",y="y",AxisParams=AxisParams(YAxisParams=YAxisParams(AxisLabelParams=AxisLabelParams(formatter="{value} very long units")))))
  expect_false(c$grid$containLabel);expect_identical(c$grid$outerBoundsContain,"all")
  expect_true(all(vapply(c$media,function(m){g<-PlotEngine:::.vi_object_merge(c$grid,if(is.null(m$option$grid))list()else m$option$grid);identical(g$outerBoundsContain,"all")&&!g$containLabel},logical(1))))
  explicit<-list(grid=list(left=91,containLabel=TRUE,outerBoundsMode="none"))

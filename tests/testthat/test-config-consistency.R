@@ -16,11 +16,11 @@ test_that("all declared public configuration surfaces have installed signatures"
  expect_gt(seen,1300L)
 })
 test_that("zoom children and native lowering preserve independent supplied settings", {
- expect_named(formals(DataZoomParams),c('inside','slider','ComponentsParams'))
+ expect_named(formals(DataZoomParams),c('InsideZoomParams','SliderZoomParams','ComponentsParams'))
  expect_error(DataZoomParams(type='inside'),'unused argument')
  expect_error(InsideZoomParams(bottom=38),'unused argument')
  d<-data.table::data.table(x=1:120,y=c(-0,1.0000000000000002,as.numeric(3:120)))
- z<-DataZoomParams(inside=InsideZoomParams(id='inside',filterMode='none',start=5),slider=SliderZoomParams(id='slider',filterMode='none',bottom=38))
+ z<-DataZoomParams(InsideZoomParams=InsideZoomParams(id='inside',filterMode='none',start=5),SliderZoomParams=SliderZoomParams(id='slider',filterMode='none',bottom=38))
  chart<-Lines(d,'x','y',DataZoomParams=z);o<-PlotOption(chart)
  expect_identical(vapply(o$dataZoom,`[[`,'','type'),c('inside','slider'));expect_equal(o$dataZoom[[2]]$bottom,38)
  path<-tempfile(fileext='.rds');Save(chart,path);expect_equal(PlotOption(Open(path)),o)

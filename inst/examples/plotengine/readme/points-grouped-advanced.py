@@ -36,10 +36,10 @@ chart = pe.Points(
     ),
     theme='editorial',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),

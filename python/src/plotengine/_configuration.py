@@ -67,11 +67,12 @@ class NamedComponentsParams:
     def __setattr__(self,name,value):raise TypeError('NamedComponentsParams is immutable')
     def __deepcopy__(self,memo):return self
 
-def _zoom_initialize(self,inside,slider,components):
+def _zoom_initialize(self,InsideZoomParams,SliderZoomParams,components):
     parts=[]
-    for v,name in [(inside,'insideZoom'),(slider,'sliderZoom')]:
+    for v,name in [(InsideZoomParams,'insideZoom'),(SliderZoomParams,'sliderZoom')]:
         if v is UNSET or v is None:continue
-        if not isinstance(v,Configuration) or v._name!=name:raise TypeError('DataZoomParams.'+('inside' if name=='insideZoom' else 'slider')+' requires '+('InsideZoomParams' if name=='insideZoom' else 'SliderZoomParams'))
+        label='InsideZoomParams' if name=='insideZoom' else 'SliderZoomParams'
+        if not isinstance(v,Configuration) or v._name!=name:raise TypeError('DataZoomParams.'+label+' requires '+label)
         parts.append(v)
     if components is not UNSET and components is not None:
         if not isinstance(components,ComponentsParams):raise TypeError('DataZoomParams.ComponentsParams requires ComponentsParams(...)')
@@ -254,13 +255,20 @@ def _configuration(name,values):
     from .core import JS
     rec=PUBLIC[name];out={}
     if name=='axis':
-        selector=values.get('axis',UNSET);selector='y' if selector is UNSET else selector
-        native=SCHEMA['axis_targets'].get(selector) if isinstance(selector,str) else None
-        if native is None:raise ValueError('axis selector must be one of '+', '.join(SCHEMA['axis_targets']))
-        properties=PUBLIC[native]['properties']
-        bad={k for k,v in values.items() if v is not UNSET}-set(properties)-set(rec['targets'])
-        if bad:raise ValueError('axis '+selector+' properties not applicable to native '+native+': '+','.join(sorted(bad)))
-        rec=dict(rec,properties=properties)
+        roles={native:public for public,native in (
+            ('XAxisParams','xAxis'),('YAxisParams','yAxis'),('AngleAxisParams','angleAxis'),
+            ('RadiusAxisParams','radiusAxis'),('SingleAxisParams','singleAxis'),('ParallelAxisParams','parallelAxis'),
+            ('XAxis3DParams','xAxis3D'),('YAxis3DParams','yAxis3D'),('ZAxis3DParams','zAxis3D'))}
+        stored={}
+        for key,value in values.items():
+            if value is UNSET:continue
+            if key not in roles:raise TypeError('AxisParams accepts XAxisParams, YAxisParams, AngleAxisParams, RadiusAxisParams, SingleAxisParams, ParallelAxisParams, XAxis3DParams, YAxis3DParams and ZAxis3DParams; unknown '+key)
+            if value is None:
+                stored[key]=None;continue
+            items=list(value) if isinstance(value,(list,tuple)) else [value]
+            if any(not isinstance(item,Configuration) or item._name!=key for item in items):raise TypeError('AxisParams.'+roles[key]+' requires '+roles[key]+' or ComponentsParams of that constructor')
+            stored[key]=value
+        return stored
     if name=='series' and values.get('type',UNSET) not in (UNSET,None):
         kind=values['type'];node=SCHEMA['series_types'].get(kind) if isinstance(kind,str) else None
         if node is None:raise ValueError('series type is not an installed native series')

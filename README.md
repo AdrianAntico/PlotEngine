@@ -232,7 +232,7 @@ chart <- Lines(
 <a id="three-levels"></a>
 
 1. **Construct** a supplied-data chart with `Lines`, `Bars`, `Forest`, or another family. `group` and `display` arrange supplied series or independent panels; they do not aggregate.
-2. **Customize and continue** with typed parameters such as `TitleParams=TitleParams(...)`, `LineStyleParams=LineStyleParams(...)`, and `AxisParams=AxisParams(axis="y", ...)`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
+2. **Customize and continue** with typed parameters such as `TitleParams=TitleParams(...)`, `LineStyleParams=LineStyleParams(...)`, and `AxisParams=AxisParams(YAxisParams=YAxisParams(...))`. `Update` applies incremental configuration, data replacements and targeted panel edits. Omission inherits; explicit `None`/`NULL` clears.
 3. **Compose native configuration** with nested constructors or `NativeChart`. Native arrays remain arrays; incompatible fields and unsupported values refuse rather than being silently dropped. Python reserved words alone receive `_`, for example `global_`.
 
 Typed configuration parameters and their constructors share the same PascalCase `Params` name, recursively. Ordinary values keep native descriptive names; callbacks use explicit `JS`-suffixed arguments and still require Trust. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
@@ -291,24 +291,18 @@ chart = pe.Update(
         orient='horizontal',
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -357,24 +351,18 @@ chart <- Update(
     orient = "horizontal"
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -389,7 +377,7 @@ chart <- Update(
 <details>
 <summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
 
-NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
+NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(YAxisParams=YAxisParams(name="Takings")) to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
 <details>
 <summary>Python / Polars</summary>
@@ -425,17 +413,10 @@ chart = pe.NativeChart(
             data=sales['amount'].to_list(),
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            type='category',
-            data=sales['month'].to_list(),
-        ),
-        pe.AxisParams(
-            axis='y',
-            type='value',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
+  YAxisParams=pe.YAxisParams(type='value')
+),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -444,9 +425,8 @@ chart = pe.NativeChart(
 chart = pe.Update(
     chart,
     AxisParams=pe.AxisParams(
-        axis='y',
-        name='Takings',
-    ),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -482,17 +462,10 @@ chart <- NativeChart(
       data = sales[["amount"]]
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      type = "category",
-      data = sales[["month"]]
-    ),
-    AxisParams(
-      axis = "y",
-      type = "value"
-    )
-  ),
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
+  YAxisParams = YAxisParams(type = "value")
+),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -501,9 +474,8 @@ chart <- NativeChart(
 chart <- Update(
   chart,
   AxisParams = AxisParams(
-    axis = "y",
-    name = "Takings"
-  )
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -572,20 +544,17 @@ chart = pe.Update(
         orient='horizontal',
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -639,20 +608,17 @@ chart <- Update(
     orient = "horizontal"
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -800,16 +766,10 @@ chart = pe.Lines(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -848,16 +808,10 @@ chart <- Lines(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -916,24 +870,18 @@ chart = pe.Lines(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 
 chart = pe.Update(
@@ -988,24 +936,18 @@ chart <- Lines(
     confine = TRUE
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 
 chart <- Update(
@@ -1502,12 +1444,9 @@ chart = pe.Lines(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -1560,12 +1499,9 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -1630,10 +1566,10 @@ chart = pe.Lines(
     ),
     theme='aurora',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
@@ -1693,10 +1629,10 @@ chart <- Lines(
   ),
   theme = "aurora",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -2299,16 +2235,10 @@ chart = pe.Bars(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -2347,16 +2277,10 @@ chart <- Bars(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -2415,24 +2339,18 @@ chart = pe.Bars(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 
 chart = pe.Update(
@@ -2487,24 +2405,18 @@ chart <- Bars(
     confine = TRUE
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 
 chart <- Update(
@@ -2995,12 +2907,9 @@ chart = pe.Bars(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -3053,12 +2962,9 @@ chart <- Bars(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -3123,10 +3029,10 @@ chart = pe.Bars(
     ),
     theme='aurora',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
@@ -3186,10 +3092,10 @@ chart <- Bars(
   ),
   theme = "aurora",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -3336,16 +3242,10 @@ chart = pe.Areas(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -3384,16 +3284,10 @@ chart <- Areas(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -3452,24 +3346,18 @@ chart = pe.Areas(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 
 chart = pe.Update(
@@ -3524,24 +3412,18 @@ chart <- Areas(
     confine = TRUE
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 
 chart <- Update(
@@ -4038,12 +3920,9 @@ chart = pe.Areas(
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -4096,12 +3975,9 @@ chart <- Areas(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -4166,10 +4042,10 @@ chart = pe.Areas(
     ),
     theme='aurora',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
@@ -4229,10 +4105,10 @@ chart <- Areas(
   ),
   theme = "aurora",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -4399,16 +4275,10 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Ticket',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Plan',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Ticket'),
+  YAxisParams=pe.YAxisParams(name='Plan')
+),
 )
 ```
 
@@ -4455,16 +4325,10 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Ticket"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Plan"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Ticket"),
+  YAxisParams = YAxisParams(name = "Plan")
+)
 )
 ```
 
@@ -4528,24 +4392,18 @@ chart = pe.Points(
         confine=True,
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Ticket',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Plan',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Ticket'),
+  YAxisParams=pe.YAxisParams(name='Plan')
+),
 )
 
 chart = pe.Update(
@@ -4609,24 +4467,18 @@ chart <- Points(
     confine = TRUE
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Ticket"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Plan"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Ticket"),
+  YAxisParams = YAxisParams(name = "Plan")
+)
 )
 
 chart <- Update(
@@ -4904,10 +4756,10 @@ chart = pe.Points(
     ),
     theme='editorial',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
@@ -4959,10 +4811,10 @@ chart <- Points(
   ),
   theme = "editorial",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -5128,12 +4980,9 @@ chart = pe.Points(
     TitleParams=pe.TitleParams(
         text='Tickets and plan',
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Plan',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Plan')
+),
 )
 ```
 
@@ -5183,12 +5032,9 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Plan"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Plan")
+)
 )
 ```
 
@@ -5250,10 +5096,10 @@ chart = pe.Points(
     ),
     theme='aurora',
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             filterMode='none',
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             filterMode='none',
             bottom=38,
         ),
@@ -5310,10 +5156,10 @@ chart <- Points(
   ),
   theme = "aurora",
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
@@ -6197,16 +6043,10 @@ chart = pe.Update(
             text='Counts',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Bin',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Count',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Bin'),
+  YAxisParams=pe.YAxisParams(name='Count')
+),
 )
 ```
 
@@ -6242,16 +6082,10 @@ chart <- Update(
       text = "Counts"
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Bin"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Count"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Bin"),
+  YAxisParams = YAxisParams(name = "Count")
+)
 )
 ```
 
@@ -7381,16 +7215,10 @@ chart = pe.Update(
             text='Residuals',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Fitted',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Residual',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Fitted'),
+  YAxisParams=pe.YAxisParams(name='Residual')
+),
 )
 ```
 
@@ -7442,16 +7270,10 @@ chart <- Update(
       text = "Residuals"
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Fitted"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Residual"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Fitted"),
+  YAxisParams = YAxisParams(name = "Residual")
+)
 )
 ```
 
@@ -7722,16 +7544,10 @@ chart = pe.Update(
             text='Grid',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Column',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Row',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Column'),
+  YAxisParams=pe.YAxisParams(name='Row')
+),
 )
 ```
 
@@ -7780,16 +7596,10 @@ chart <- Update(
       text = "Grid"
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Column"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Row"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Column"),
+  YAxisParams = YAxisParams(name = "Row")
+)
 )
 ```
 
@@ -8476,12 +8286,9 @@ chart = pe.Update(
             text='Sessions',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Price',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Price')
+),
 )
 ```
 
@@ -8520,12 +8327,9 @@ chart <- Update(
       text = "Sessions"
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Price"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Price")
+)
 )
 ```
 
@@ -13537,12 +13341,9 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 ```
 
@@ -13590,12 +13391,9 @@ chart <- Display(
 chart <- Update(
   chart,
   view = 1,
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )
 ```
 
@@ -13678,25 +13476,19 @@ chart = pe.Update(
         text='Revised takings',
     ),
     DataZoomParams=pe.DataZoomParams(
-        inside=pe.InsideZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
             start=0,
             end=60,
         ),
-        slider=pe.SliderZoomParams(
+        SliderZoomParams=pe.SliderZoomParams(
             start=0,
             end=60,
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )
 
 folder = Path(
@@ -13762,22 +13554,16 @@ chart <- Update(
   TitleParams = TitleParams(
     text = "Revised takings"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  ),
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       start = 0,
       end = 60
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       start = 0,
       end = 60
     )

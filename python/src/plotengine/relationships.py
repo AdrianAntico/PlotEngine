@@ -26,7 +26,7 @@ def Chord(nodes,relationships,*,id='id',label='label',source='source',target='ta
     if len(set(keys))!=len(keys):raise VIError('VI_RELATIONSHIP_IDENTITY: distinct relationship IDs required for parallel edges')
     if role and e[role].null_count():raise VIError('VI_RELATIONSHIP_IDENTITY: missing relationship IDs are unsupported')
     nk=identity(n,[id]);marks=[dict(id=v,name=names[i],viKey=nk[i]) for i,v in enumerate(ids)]
-    links=[dict(id=keys[i],viKey=keys[i],source=a,target=b,value=weights[i],viLabel=str(e[role][i]) if role else a+' ? '+b) for i,(a,b) in enumerate(zip(src,dst))]
+    links=[dict(id=keys[i],viKey=keys[i],source=a,target=b,value=weights[i],viLabel=str(e[role][i]) if role else a+' -> '+b) for i,(a,b) in enumerate(zip(src,dst))]
     option=dict(tooltip=dict(trigger='item',confine=True,formatter=library_js('function(p){return VIGraphRelations.tooltip(p);}')),series=[dict(id='vi:chord',type='chord',selectedMode='multiple',data=marks,links=links)])
     args=dict(nodes={'data_ref':'nodes'},relationships={'data_ref':'relationships'},id=id,label=label,source=source,target=target,value=value,relationship_id=relationship_id)
     c=_chart(option,'Chord',{'nodes':n,'relationships':e},args=args,title=title,**settings)

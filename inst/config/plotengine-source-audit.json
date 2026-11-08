@@ -1,7 +1,7 @@
 {
   "contract": "Params/JS 2.0.0",
   "scope": "Independent source/formal/type-name check only; no exhaustive runtime or browser claim.",
-  "source_schema_sha256": "b6e6b90cf85296679d20cbf21ce5b36404b41c3a1f7857b798e7cc401f28018b",
+  "source_schema_sha256": "894e79302070579e7910d78be2abc1cb6363dd719f0342c4491f8335420ce7b7",
   "constructors": 238,
   "operations": 43,
   "native_fields": 6338,
@@ -39,8 +39,8 @@
     {
       "name": "AngleAxisParams",
       "kind": "configuration",
-      "R_formals": 72,
-      "Python_formals": 72
+      "R_formals": 73,
+      "Python_formals": 73
     },
     {
       "name": "AreaColorParams",
@@ -75,8 +75,8 @@
     {
       "name": "AxisParams",
       "kind": "configuration",
-      "R_formals": 96,
-      "Python_formals": 96
+      "R_formals": 9,
+      "Python_formals": 9
     },
     {
       "name": "AxisLabelParams",
@@ -99,8 +99,8 @@
     {
       "name": "AxisPointerParams",
       "kind": "configuration",
-      "R_formals": 31,
-      "Python_formals": 31
+      "R_formals": 30,
+      "Python_formals": 30
     },
     {
       "name": "AxisTickParams",
@@ -945,8 +945,8 @@
     {
       "name": "ParallelAxisParams",
       "kind": "configuration",
-      "R_formals": 71,
-      "Python_formals": 71
+      "R_formals": 72,
+      "Python_formals": 72
     },
     {
       "name": "ParallelAxisDefaultParams",
@@ -1023,8 +1023,8 @@
     {
       "name": "RadiusAxisParams",
       "kind": "configuration",
-      "R_formals": 69,
-      "Python_formals": 69
+      "R_formals": 70,
+      "Python_formals": 70
     },
     {
       "name": "RealisticMaterialParams",
@@ -1167,8 +1167,8 @@
     {
       "name": "SingleAxisParams",
       "kind": "configuration",
-      "R_formals": 80,
-      "Python_formals": 80
+      "R_formals": 81,
+      "Python_formals": 81
     },
     {
       "name": "SizeParams",
@@ -1389,14 +1389,14 @@
     {
       "name": "XAxisParams",
       "kind": "configuration",
-      "R_formals": 73,
-      "Python_formals": 73
+      "R_formals": 74,
+      "Python_formals": 74
     },
     {
       "name": "XAxis3DParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "YParams",
@@ -1407,14 +1407,14 @@
     {
       "name": "YAxisParams",
       "kind": "configuration",
-      "R_formals": 73,
-      "Python_formals": 73
+      "R_formals": 74,
+      "Python_formals": 74
     },
     {
       "name": "YAxis3DParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "YearParams",
@@ -1431,8 +1431,8 @@
     {
       "name": "ZAxis3DParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "AreaLayer",

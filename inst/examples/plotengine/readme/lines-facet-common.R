@@ -37,10 +37,7 @@ chart <- Lines(
   TitleParams = TitleParams(
     text = "Counter takings"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )

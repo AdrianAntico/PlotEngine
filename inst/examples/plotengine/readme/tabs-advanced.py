@@ -40,10 +40,7 @@ chart = pe.Display(
 chart = pe.Update(
     chart,
     view='Takings',
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )

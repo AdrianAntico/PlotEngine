@@ -23,14 +23,8 @@ chart <- Lines(
   LabelParams = LabelParams(
     show = TRUE
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Month"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )

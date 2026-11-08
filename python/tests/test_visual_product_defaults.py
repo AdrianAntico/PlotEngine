@@ -60,7 +60,7 @@ def test_theme_update_does_not_treat_generated_axis_paint_as_authored():
     axes = lambda c: c._option['yAxis'][0] if isinstance(c._option['yAxis'], list) else c._option['yAxis']
     assert axes(light)['axisLabel']['color'] == axes(fresh)['axisLabel']['color']
     assert axes(light)['nameTextStyle']['color'] == axes(fresh)['nameTextStyle']['color']
-    authored = pe.Lines(d, x='x', y='y', AxisParams=pe.AxisParams(axis='y', AxisLabelParams=pe.AxisLabelParams(color='#123456')))
+    authored = pe.Lines(d, x='x', y='y', AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(AxisLabelParams=pe.AxisLabelParams(color='#123456'))))
     assert axes(pe.Update(authored, theme='editorial'))['axisLabel']['color'] == '#123456'
 
 def test_supplied_scene_default_boxes_fit_coordinate_scale_without_moving_nodes():
@@ -121,14 +121,20 @@ def test_heatmap_readings_use_theme_paper_and_explicit_labels_win(tmp_path):
 def test_authored_category_windows_replay_without_generic_slider_reposition(tmp_path):
     d = pl.DataFrame({'x': ['A', 'B', 'A', 'B'], 'y': ['r1', 'r1', 'r2', 'r2'], 'v': [-0.0, 1.0000000000000002, 3.0, 4.0]})
     c = pe.Heatmap(d, x='x', y='y', value='v')
-    units = [pe.DataZoomParams(slider=pe.SliderZoomParams(id='vi-category-' + a + '-' + kind, startValue=1, endValue=1)) for a in ('x', 'y') for kind in ('inside', 'slider')]
-    q = pe.Update(c, DataZoomParams=units)
+    q = pe.Update(c, DataZoomParams=pe.DataZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(id='vi-category-x-inside', startValue=1, endValue=1),
+        SliderZoomParams=pe.SliderZoomParams(id='vi-category-x-slider', startValue=1, endValue=1),
+        ComponentsParams=pe.ComponentsParams(
+            pe.InsideZoomParams(id='vi-category-y-inside', startValue=1, endValue=1),
+            pe.SliderZoomParams(id='vi-category-y-slider', startValue=1, endValue=1),
+        ),
+    ))
     path = tmp_path / 'window.json'
     pe.Save(q, path)
     r = pe.Open(path)
     assert pe.PlotOption(r) == pe.PlotOption(q) and r.data().equals(d)
     assert pe.PlotOption(q)['grid']['viCategoryAuto'] is False
-    own = pe.Update(c, DataZoomParams=pe.DataZoomParams(slider=pe.SliderZoomParams(id='vi-category-y-slider', startValue=1, endValue=1, top=160, bottom=80, show=True)))
+    own = pe.Update(c, DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(id='vi-category-y-slider', startValue=1, endValue=1, top=160, bottom=80, show=True)))
     assert next((z for z in pe.PlotOption(own)['dataZoom'] if z['id'] == 'vi-category-y-slider'))['top'] == 160
 
 def test_treemap_ink_does_not_cover_native_tile_rectangles(tmp_path):

@@ -15,9 +15,7 @@ chart = pe.Lines(
     y=["Revenue", "Volume"],
     y_axis=[0, 1],
     AxisParams=pe.AxisParams(
-        axis="y",
-        index=1,
-        name="Volume",
-    ),
+  YAxisParams=pe.YAxisParams(index=1, name="Volume")
+),
 )
 chart

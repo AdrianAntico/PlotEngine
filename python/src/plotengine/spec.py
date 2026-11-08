@@ -210,6 +210,12 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
         elif isinstance(x,list):
             for v in x:refs(v)
     refs(s);c._datasets={k:frame(data[k]) for k in used if k in data}
+    # Theme replay merges authored native over the constructed option and can
+    # restore the hidden line-symbol default. Re-anchor explicit labels after it.
+    if isinstance(getattr(c,'_option',None),dict):
+        from ._api_runtime import _anchor_line_labels
+        authored=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
+        c._option=_anchor_line_labels(c._option,authored if isinstance(authored,dict) else {})
     return c
 
 

@@ -129,25 +129,35 @@ test_that("authored category navigation survives save and reopen", {
     d <- data.table::data.table(x = c("A", "B", "A", "B"), y = c("r1", "r1", "r2", "r2"), v = c(-0, 1,
         3, 4))
     c <- Heatmap(d, x = "x", y = "y", value = "v")
-    units <- unlist(lapply(c("x", "y"), function(a) lapply(c("inside", "slider"), function(k) DataZoomParams(slider = SliderZoomParams(id = paste0("vi-category-",
-        a, "-", k), startValue = 1, endValue = 1)))), recursive = FALSE)
-    q <- Update(c, DataZoomParams = units)
+    q <- Update(c, DataZoomParams = DataZoomParams(
+        InsideZoomParams = InsideZoomParams(id = "vi-category-x-inside", startValue = 1, endValue = 1),
+        SliderZoomParams = SliderZoomParams(id = "vi-category-x-slider", startValue = 1, endValue = 1),
+        ComponentsParams = ComponentsParams(
+            InsideZoomParams(id = "vi-category-y-inside", startValue = 1, endValue = 1),
+            SliderZoomParams(id = "vi-category-y-slider", startValue = 1, endValue = 1)
+        )
+    ))
     f <- tempfile(fileext = ".rds")
     Save(q, f)
     expect_equal(PlotOption(Open(f)), PlotOption(q))
     expect_identical(Open(f)$prepared$data$v, d$v)
 })
 
-test_that("public facet titles preserve the Unicode separator and caller punctuation", {
+test_that("public facet titles stay authored and group ids stay in partition headers", {
     d <- data.table::data.table(x = c(1, 2, 1, 2), y = c(-0, 1, 3, 4), g = c("A", "A", "B", "B"))
     for (title in c("Supplied", "Why?")) {
-        c <- Lines(d, x = "x", y = "y", group = "g", display = "grid", title = title)
-        expect_equal(PlotOption(c$panels[[1]]$chart)$title$text, paste0(title, " <U+2014> A"))
-        expect_equal(PlotOption(c$panels[[2]]$chart)$title$text, paste0(title, " <U+2014> B"))
+        c <- Lines(d, x = "x", y = "y", group = "g", DisplayParams = DisplayParams(type = "grid"),
+            TitleParams = TitleParams(text = title))
+        expect_identical(vapply(c$panels, function(panel) PlotOption(panel$chart)$title$text, character(1)),
+            c(title, title))
+        html <- paste(as.character(vi_board_html(c)), collapse = "")
+        expect_match(html, "<h3 class=\"vi-partition-header\"[^>]*>A</h3>")
+        expect_match(html, "<h3 class=\"vi-partition-header\"[^>]*>B</h3>")
         f <- tempfile(fileext = ".rds")
         Save(c, f)
         r <- Open(f)
-        expect_equal(PlotOption(r$panels[[1]]$chart)$title$text, PlotOption(c$panels[[1]]$chart)$title$text)
+        expect_identical(vapply(r$panels, function(panel) PlotOption(panel$chart)$title$text, character(1)),
+            c(title, title))
     }
 })
 

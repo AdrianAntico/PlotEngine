@@ -7,7 +7,11 @@ test_that("native parameter names are exported callable constructors", {
     fields<-PlotEngine:::.pe_authority()$public_api$interface$constructors[[name]]
     covered<-vapply(fields,function(field)field$native,character(1))
     if(name=='dataZoom')covered<-c('type',unlist(lapply(authority[c('insideZoom','sliderZoom','toolboxZoom')],function(r)names(r$properties)),use.names=FALSE))
-    expect_true(all(c(unlist(authority[[name]]$targets),names(authority[[name]]$properties))%in%covered),info=name)
+    if(name=='axis'){
+      roles<-c('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D')
+      role_props<-unique(unlist(lapply(authority[roles],function(r)names(r$properties)),use.names=FALSE))
+      expect_true(all(names(authority[[name]]$properties)%in%role_props),info=name)
+    } else expect_true(all(c(unlist(authority[[name]]$targets),names(authority[[name]]$properties))%in%covered),info=name)
     expect_true(all(names(fields)%in%names(formals(fn))),info=public)
     expect_false("..."%in%names(formals(fn)),info=name)
     if(name%in%c('insideZoom','sliderZoom'))expect_identical(PlotEngine:::.pe_native(fn())$type,if(name=='insideZoom')'inside' else 'slider')else expect_length(PlotEngine:::.pe_native(fn()),0L)
@@ -28,15 +32,11 @@ test_that("native named targeted updates preserve values and saved state", {
 })
 
 test_that("axis union refuses fields belonging to a different native component", {
-  expect_error(AxisParams(axis="x",grid3DIndex=0),"not applicable")
-  expect_error(AxisParams(axis="x3D",gridIndex=0),"not applicable")
-  for(selector in c("x3D","x")) {
-    key<-if(selector=="x3D")"grid3DIndex" else "gridIndex"
-    args<-list(axis=selector,min=-2,max=5);args[[key]]<-0
-    native<-PlotEngine:::.pe_native(do.call(AxisParams,args))
-    expect_setequal(names(native),c(key,"max","min"))
-    expect_identical(native[[key]],0)
-    expect_identical(native$min,-2)
-    expect_identical(native$max,5)
-  }
+  expect_error(XAxisParams(grid3DIndex=0),"unused argument")
+  expect_error(XAxis3DParams(gridIndex=0),"unused argument")
+  native3d<-PlotEngine:::.pe_native(AxisParams(XAxis3DParams=XAxis3DParams(grid3DIndex=0,min=-2,max=5)))
+  expect_identical(native3d$xAxis3D[c("grid3DIndex","min","max")],list(grid3DIndex=0,min=-2,max=5))
+  native<-PlotEngine:::.pe_native(AxisParams(XAxisParams=XAxisParams(gridIndex=0,min=-2,max=5)))
+  expect_identical(native$xAxis[c("gridIndex","min","max")],list(gridIndex=0,min=-2,max=5))
+  expect_true("XAxis3DParams"%in%names(formals(AxisParams)))
 })

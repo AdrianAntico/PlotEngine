@@ -14,7 +14,7 @@ def audit(extracted,reference):
   if isinstance(record['arguments'],str):record['arguments']=[record['arguments']]
  names=sorted({k for r in records for k in r['arguments']})
  upstream={'AddGLM','AggMethod','AreaMetric','CorrVarTrans','CorrVars','CostMatrixWeights','DualYVarTrans','MaxLags','MaxNAPercent','Method','Metrics','NumLevels_X','NumLevels_Y','NumberBins','PreAgg','RateDenom','RateNumer','SampleSize','TimeUnit','XVarTrans','YVarTrans','ZVarTrans'}
- roles={'dt':'data','d':'data','XVar':'x','YVar':'y','ZVar':'z','GroupVar':'group','GroupVars':'group','DualYVar':'y + y_axis','DateVar':'Calendar(date=...)','Width':'width','Height':'height','Theme':'theme','ShowSymbol':'showSymbol','Smooth':'smooth','DarkMode':'darkMode','FacetCols':'Display(columns=...)','FacetRows':'Display(layout=...)','FacetLevels':'group + display','MouseScroll':'DataZoomParams(inside=InsideZoomParams())','ShowLabels':'LabelParams(show=...)','TimeLine':'World(time=..., keys=...)'}
+ roles={'dt':'data','d':'data','XVar':'x','YVar':'y','ZVar':'z','GroupVar':'group','GroupVars':'group','DualYVar':'y + y_axis','DateVar':'Calendar(date=...)','Width':'width','Height':'height','Theme':'theme','ShowSymbol':'showSymbol','Smooth':'smooth','DarkMode':'darkMode','FacetCols':'Display(columns=...)','FacetRows':'Display(layout=...)','FacetLevels':'group + display','MouseScroll':'DataZoomParams(InsideZoomParams=InsideZoomParams())','ShowLabels':'LabelParams(show=...)','TimeLine':'World(time=..., keys=...)'}
  def pname(n):return n[0].upper()+n[1:]+'Params'
  for name in names:
   native_name=name
@@ -45,14 +45,17 @@ def audit(extracted,reference):
   elif name in {'grid.silent','legend.shadowBlur','legend.shadowColor','legend.shadowOffsetX','legend.shadowOffsetY'}:
    item.update(classification=5,reason='Historical helper passes this field, but it is absent from the current native GridOption/LegendOption contract. It is not treated as supported merely because an arbitrary native property can be authored; supported axis/series interaction and item/text shadow controls remain available.')
   else:
-   parts=native_name.split('.');head=parts[0];path=[];selector=''
-   if head in ('xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis'):
-    selector='axis='+repr(head[:-4]);head='axis'
-   if head in pub and len(parts)>1:
-    at=head;valid=True;path=[pname(head)+'('+selector]
+   parts=native_name.split('.');head=parts[0];path=[];at=None
+   axis_roles={'xAxis':'XAxisParams','yAxis':'YAxisParams','radiusAxis':'RadiusAxisParams','angleAxis':'AngleAxisParams','singleAxis':'SingleAxisParams','parallelAxis':'ParallelAxisParams'}
+   if head in axis_roles and len(parts)>1:
+    role=axis_roles[head];at=head;path=['AxisParams('+role+'='+role+'(']
+   elif head in pub and len(parts)>1:
+    at=head;path=[pname(head)+'(']
     if head=='dataZoom':
      at=next((n for n in ('insideZoom','sliderZoom','toolboxZoom') if parts[1] in pub[n]['properties']),head)
-     path=['DataZoomParams('+('inside=' if at=='insideZoom' else 'slider=' if at=='sliderZoom' else '')+pname(at)+'(']
+     path=['DataZoomParams('+('InsideZoomParams=' if at=='insideZoom' else 'SliderZoomParams=' if at=='sliderZoom' else '')+pname(at)+'(']
+   if at is not None:
+    valid=True;exposure='axis' if head in axis_roles else head
     for field in parts[1:]:
      if field not in pub[at]['properties']:valid=False;break
      if field in pub and field!=parts[-1]:at=field;path.append(pname(field)+'(')
@@ -60,7 +63,7 @@ def audit(extracted,reference):
       variants=[k for k,v in schema['public_api']['interface']['constructors'][at].items() if v['native']==field]
       path.append(' / '.join(variants)+'=...')
     if valid:
-     high=[op for op,fields in ops.items() if op not in ('NativeChart','Theme','Update') and not op.endswith('Layer') and any(f['native']==head and f['kind']=='params' for f in fields.values())]
+     high=[op for op,fields in ops.items() if op not in ('NativeChart','Theme','Update') and not op.endswith('Layer') and any(f['native']==exposure and f['kind']=='params' for f in fields.values())]
      if high:item.update(classification=2,route=' / '.join(path),signature_exposure=high,reason='Nested typed configuration on ordinary constructors; enclosing native context remains authoritative.',verification='schema path and public signature; runtime combinations not implied')
    if item['classification']==6 and len(parts)==1:
     matches=[(op,k) for op,fields in ops.items() if op not in ('NativeChart','Theme','Update') and not op.endswith('Layer') for k,f in fields.items() if f['native']==name]

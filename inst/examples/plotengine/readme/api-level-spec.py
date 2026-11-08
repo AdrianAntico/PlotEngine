@@ -28,17 +28,10 @@ chart = pe.NativeChart(
             data=sales['amount'].to_list(),
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            type='category',
-            data=sales['month'].to_list(),
-        ),
-        pe.AxisParams(
-            axis='y',
-            type='value',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
+  YAxisParams=pe.YAxisParams(type='value')
+),
     TitleParams=pe.TitleParams(
         text='Counter takings',
     ),
@@ -47,7 +40,6 @@ chart = pe.NativeChart(
 chart = pe.Update(
     chart,
     AxisParams=pe.AxisParams(
-        axis='y',
-        name='Takings',
-    ),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )

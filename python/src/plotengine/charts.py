@@ -393,9 +393,16 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         declared=ls[si%len(ls)]
         if s['type'] in ('line','scatter'):s['emphasis']=merge(dict(focus='series' if len(series)>1 else 'self'),s.get('emphasis',{}))
         if s['type']=='line':
-            if 'show_symbol' not in declared and 'showSymbol' not in declared.get('native',{}):s['showSymbol']=bool(key_cols)
+            authored_symbol='show_symbol' in declared or 'showSymbol' in declared.get('native',{})
+            if not authored_symbol:s['showSymbol']=bool(key_cols)
             if axis_type=='category':s.setdefault('showAllSymbol','auto')
             s.setdefault('symbolSize',7);s.setdefault('emphasis',{}).setdefault('lineStyle',{}).setdefault('width',4)
+            # Point labels need a symbol graphic. Hidden default markers stay hidden.
+            point_label=s.get('label') if isinstance(s.get('label'),dict) else None
+            if point_label and point_label.get('show') is True and not authored_symbol and s.get('showSymbol') is not True:
+                s['showSymbol']=True
+                if 'symbol_size' not in declared and 'symbolSize' not in declared.get('native',{}):s['symbolSize']=0
+                point_label.setdefault('position','top')
         if s['type']=='bar':s['label']=merge(dict(show=d.height<=24 and all(l['type']=='bar' for l in ls),position='outside',color=base.get('textStyle',{}).get('color','#14253d')),s.get('label',{}));s.setdefault('labelLayout',dict(hideOverlap=True));s.setdefault('barMaxWidth',96 if len(series)==1 and d.height<=8 else 52);s.setdefault('emphasis',dict(focus='series' if len(series)>1 else 'self',itemStyle=dict(shadowBlur=12,shadowColor='rgba(20,40,70,0.18)')))
         if s['type']=='scatter':
             # A paper-colored rim keeps overlapping supplied marks separable.

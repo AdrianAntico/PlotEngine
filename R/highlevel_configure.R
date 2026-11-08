@@ -465,7 +465,8 @@
     resolved$option$grid$top<-100
     if(is.null(actual_native$toolbox$top)&&is.list(resolved$option$toolbox))resolved$option$toolbox$top<-74
   }
-  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native))
+  replaced<-if(is.list(config$native))names(Filter(function(v)inherits(v,"vi_replace"),config$native)) else character()
+  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native),replace_merge=replaced)
   resolved
 }
 # Position-dependent fingerprint of the inputs that determine a derived option.
@@ -547,7 +548,10 @@
   # Serialized time instants use UTC. Native useUTC=FALSE remains explicit intent.
   if(is.null(out$useUTC)&&any(vapply(.vi_config_components(out$xAxis),function(a)identical(a$type,"time"),logical(1))))out$useUTC<-TRUE
   out <- .vi_root_header_media(out,authored_native)
-  .vi_relation_present(.vi_sunburst_present(out))
+  out <- .vi_relation_present(.vi_sunburst_present(out))
+  # Theme and navigator resolution can restore the hidden line-symbol default.
+  # An explicit label still needs its anchor after that resolution.
+  .pe_anchor_line_labels(out, if (is.list(authored_native)) authored_native else list())
 }
 
 # Attach the option just derived from this chart. Call only after the

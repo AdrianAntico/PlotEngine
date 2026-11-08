@@ -38,18 +38,15 @@ chart <- Update(
     orient = "horizontal"
   ),
   DataZoomParams = DataZoomParams(
-    inside = InsideZoomParams(
+    InsideZoomParams = InsideZoomParams(
       filterMode = "none"
     ),
-    slider = SliderZoomParams(
+    SliderZoomParams = SliderZoomParams(
       filterMode = "none",
       bottom = 38
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Takings"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Takings")
+)
 )

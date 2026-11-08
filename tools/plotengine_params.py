@@ -27,7 +27,10 @@ def has_ordinary(spec):
 
 def spec_fields(schema,name,properties,components=(),targets=(),models=()):
  public=schema['public_api']['constructors'];out={}
- if name=='dataZoom':return {'inside':{'native':'inside','kind':'zoom','constructor':'insideZoom'},'slider':{'native':'slider','kind':'zoom','constructor':'sliderZoom'},'ComponentsParams':{'native':'components','kind':'collection'}}
+ if name=='dataZoom':return {'InsideZoomParams':{'native':'inside','kind':'zoom','constructor':'insideZoom'},'SliderZoomParams':{'native':'slider','kind':'zoom','constructor':'sliderZoom'},'ComponentsParams':{'native':'components','kind':'collection'}}
+ if name=='axis':
+  roles=[('XAxisParams','xAxis'),('YAxisParams','yAxis'),('AngleAxisParams','angleAxis'),('RadiusAxisParams','radiusAxis'),('SingleAxisParams','singleAxis'),('ParallelAxisParams','parallelAxis'),('XAxis3DParams','xAxis3D'),('YAxis3DParams','yAxis3D'),('ZAxis3DParams','zAxis3D')]
+  return {public:{'native':native,'kind':'params','constructor':native,'array':True,'record':False} for public,native in roles}
  for key in dict.fromkeys(list(targets)+list(properties)+list(components)):
   if key in models or key in targets:
    out[key]={'native':key,'kind':'model'};continue
@@ -36,7 +39,13 @@ def spec_fields(schema,name,properties,components=(),targets=(),models=()):
    native=schema['public_api']['root_components'].get(key,key)
    sp=schema['nodes']['EChartsOption']['keys'].get(native,{})
   typed=key in public and (key in components or schema['public_api']['naming']['property_nodes'].get(key))
-  if typed:out[params_name('toolboxZoom' if name=='feature' and key=='dataZoom' else key)]={'native':key,'kind':'params','constructor':'toolboxZoom' if name=='feature' and key=='dataZoom' else key,'array':bool(sp.get('array') or sp.get('component_array') or key in ('series','axis')),'record':any('record' in sh for sh in sp.get('accepted_shapes',[]))}
+  # axisPointer.axis is an ordinary selector string. The AxisParams constructor is the named-role container, exposed only where axis is an explicit component.
+  if key=='axis' and key not in components:typed=False
+  if typed:
+   constructor='toolboxZoom' if name=='feature' and key=='dataZoom' else key
+   # dataZoom is one named-child container. Repeated zoom modes live inside it.
+   array=False if constructor=='dataZoom' else bool(sp.get('array') or sp.get('component_array') or key=='series')
+   out[params_name(constructor)]={'native':key,'kind':'params','constructor':constructor,'array':array,'record':any('record' in sh for sh in sp.get('accepted_shapes',[]))}
   if key not in components and (not typed or has_ordinary(sp)):
    if not has_function(sp) or has_ordinary(sp):out[key]={'native':key,'kind':'ordinary'}
   if has_function(sp):out[key+'JS']={'native':key,'kind':'js'}

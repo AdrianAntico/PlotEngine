@@ -29,22 +29,23 @@ def test_complete_public_configuration_signatures_and_collection_admission():
                 if f.get('record'):
                     native=_public_values(context,{key:pe.NamedComponentsParams(names=['supplied'],ComponentsParams=pe.ComponentsParams(child))})
                     assert list(native[f['native']])==['supplied'];count+=1
-    assert count>1400
+    expected=sum((int(bool(f.get('array') and f['constructor']!='dataZoom'))+int(bool(f.get('record')))) for kind in ('constructors','operations') for fields in SCHEMA['public_api']['interface'][kind].values() for f in fields.values() if f['kind']=='params')
+    assert count==expected>1300
 
 def test_zoom_parent_and_specialized_modes_are_explicit_and_independent(tmp_path):
-    assert set(inspect.signature(pe.DataZoomParams).parameters)=={'inside','slider','ComponentsParams'}
+    assert set(inspect.signature(pe.DataZoomParams).parameters)=={'InsideZoomParams','SliderZoomParams','ComponentsParams'}
     assert 'type' not in inspect.signature(pe.InsideZoomParams).parameters
     with pytest.raises(TypeError):pe.InsideZoomParams(bottom=38)
     with pytest.raises(TypeError):pe.DataZoomParams(type='inside')
-    with pytest.raises(TypeError):pe.DataZoomParams(inside=pe.SliderZoomParams())
+    with pytest.raises(TypeError):pe.DataZoomParams(InsideZoomParams=pe.SliderZoomParams())
     data=pl.DataFrame({'x':list(range(120)),'a':[-0.,1.0000000000000002]+[float(i) for i in range(118)]})
-    z=pe.DataZoomParams(inside=pe.InsideZoomParams(id='inside',filterMode='none',start=5,end=90),slider=pe.SliderZoomParams(id='slider',filterMode='none',bottom=38,start=10,end=80),ComponentsParams=pe.ComponentsParams(pe.SliderZoomParams(id='extra',xAxisIndex=0,top=0,height=12)))
+    z=pe.DataZoomParams(InsideZoomParams=pe.InsideZoomParams(id='inside',filterMode='none',start=5,end=90),SliderZoomParams=pe.SliderZoomParams(id='slider',filterMode='none',bottom=38,start=10,end=80),ComponentsParams=pe.ComponentsParams(pe.SliderZoomParams(id='extra',xAxisIndex=0,top=0,height=12)))
     chart=pe.Lines(data,'x','a',DataZoomParams=z)
     native=pe.PlotOption(chart);assert [x['type'] for x in native['dataZoom']]==['inside','slider','slider']
     assert native['dataZoom'][1]['bottom']==38
     assert native['dataZoom'][0]['filterMode']=='none'
     assert native['dataset'][0]['source']['a']==data['a'].to_list()
-    edited=pe.Update(chart,DataZoomParams=pe.DataZoomParams(slider=pe.SliderZoomParams(id='slider',bottom=44)),replaceMerge=['dataZoom'])
+    edited=pe.Update(chart,DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(id='slider',bottom=44)),replaceMerge=['dataZoom'])
     assert len(pe.PlotOption(edited)['dataZoom'])==1
     pe.Save(edited,tmp_path/'typed.pe');assert pe.PlotOption(pe.Open(tmp_path/'typed.pe'))==pe.PlotOption(edited)
     assert pe.PlotOption(edited)['dataset']==native['dataset']

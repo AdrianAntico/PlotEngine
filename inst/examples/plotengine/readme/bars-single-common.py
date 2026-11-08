@@ -31,14 +31,8 @@ chart = pe.Bars(
     LabelParams=pe.LabelParams(
         show=True,
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Month',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Takings',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Month'),
+  YAxisParams=pe.YAxisParams(name='Takings')
+),
 )

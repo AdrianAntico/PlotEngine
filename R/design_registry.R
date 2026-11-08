@@ -626,6 +626,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    chart$option<-.vi_native_resolve(chart$option,user=.vi_object_merge(if(is.null(prior))list() else prior,native))
   }
   if(!is.null(chart$scene))chart$scene$design<-design
+  if(is.list(chart$option))chart$option<-.pe_anchor_line_labels(chart$option, if(is.list(native)) native else list())
  }
  chart
 }

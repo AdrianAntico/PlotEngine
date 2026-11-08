@@ -33,14 +33,8 @@ chart <- Update(
       text = "Grid"
     )
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "x",
-      name = "Column"
-    ),
-    AxisParams(
-      axis = "y",
-      name = "Row"
-    )
-  )
+  AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Column"),
+  YAxisParams = YAxisParams(name = "Row")
+)
 )

@@ -34,10 +34,7 @@ chart <- Points(
   TitleParams = TitleParams(
     text = "Tickets and plan"
   ),
-  AxisParams = ComponentsParams(
-    AxisParams(
-      axis = "y",
-      name = "Plan"
-    )
-  )
+  AxisParams = AxisParams(
+  YAxisParams = YAxisParams(name = "Plan")
+)
 )

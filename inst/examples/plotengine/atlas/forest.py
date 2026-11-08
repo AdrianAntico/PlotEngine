@@ -25,10 +25,6 @@ customized = pe.Update(
     TitleParams=pe.TitleParams(text='Supplied effects', TextStyleParams=pe.TextStyleParams(fontSize=24)),
     TooltipParams=pe.TooltipParams(confine=True),
     AxisParams=pe.AxisParams(
-        axis='x',
-        index=0,
-        min=-1,
-        max=2.5,
-        scale=True,
-    ),
+  XAxisParams=pe.XAxisParams(index=0, min=-1, max=2.5, scale=True)
+),
 )

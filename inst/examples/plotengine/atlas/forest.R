@@ -24,10 +24,6 @@ customized <- Update(
   TitleParams = TitleParams(text = "Supplied effects", TextStyleParams = TextStyleParams(fontSize = 24)),
   TooltipParams = TooltipParams(confine = TRUE),
   AxisParams = AxisParams(
-    axis = 'x',
-    index = 0,
-    min = -1,
-    max = 2.5,
-    scale = TRUE
-  )
+  XAxisParams = XAxisParams(index = 0, min = -1, max = 2.5, scale = TRUE)
+)
 )

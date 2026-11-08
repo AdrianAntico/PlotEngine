@@ -6,15 +6,15 @@ its distinct modes with explicit, autocomplete-discoverable children:
 
 ```r
 DataZoomParams(
-  inside = InsideZoomParams(filterMode = "none"),
-  slider = SliderZoomParams(filterMode = "none", bottom = 38)
+  InsideZoomParams = InsideZoomParams(filterMode = "none"),
+  SliderZoomParams = SliderZoomParams(filterMode = "none", bottom = 38)
 )
 ```
 
 ```python
 pe.DataZoomParams(
-    inside=pe.InsideZoomParams(filterMode="none"),
-    slider=pe.SliderZoomParams(filterMode="none", bottom=38),
+    InsideZoomParams=pe.InsideZoomParams(filterMode="none"),
+    SliderZoomParams=pe.SliderZoomParams(filterMode="none", bottom=38),
 )
 ```
 
@@ -25,8 +25,10 @@ component: `FeatureParams(ToolboxZoomParams=ToolboxZoomParams(...))`.
 ## Arbitrary repeated components
 
 `ComponentsParams(first, second, ...)` contains typed values in argument order.
-Use it for repeated axes, titles, legends, visual maps, color stops, mark objects,
-media queries, responsive breakpoint/aspect records and other declared arrays.
+Use it for several axes of one role, repeated titles, legends, visual maps, color stops,
+mark objects, media queries, responsive breakpoint/aspect records and other declared arrays.
+Known semantic roles are named parameters: `AxisParams(XAxisParams=..., YAxisParams=...)`
+and `DataZoomParams(InsideZoomParams=..., SliderZoomParams=...)`.
 The enclosing named parameter checks the exact child type and native context.
 It does not accept anonymous lists, mixed types or duplicate authored native ids.
 A singleton matching constructor remains the simple default. No recycling occurs.
@@ -34,22 +36,22 @@ Omitted ids use native positional semantics; author `id` on each component when
 stable native identity is required. Reordering is explicit, never inferred.
 
 ```r
-AxisParams = ComponentsParams(
-  AxisParams(axis = "x", name = "Month"),
-  AxisParams(axis = "y", name = "Amount")
+AxisParams = AxisParams(
+  XAxisParams = XAxisParams(name = "Month"),
+  YAxisParams = YAxisParams(name = "Amount")
 )
 ```
 
 ```python
-AxisParams=pe.ComponentsParams(
-    pe.AxisParams(axis="x", name="Month"),
-    pe.AxisParams(axis="y", name="Amount"),
+AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name="Month"),
+  YAxisParams=pe.YAxisParams(name="Amount")
 )
 ```
 
 Additional zoom modes use `DataZoomParams(ComponentsParams=ComponentsParams(
 InsideZoomParams(id="touch", ...), SliderZoomParams(id="overview", ...)))`.
-Named inside/slider modes come first, in that order; additional modes follow.
+InsideZoomParams and SliderZoomParams come first, in that order; additional modes follow.
 There is no two-component limit. Duplicate ids across named/additional modes refuse.
 
 ## Named configuration records

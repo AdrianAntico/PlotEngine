@@ -10,14 +10,17 @@ def test_signatures_and_keywords():
         s = inspect.signature(fn)
         assert not any((p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD) for p in s.parameters.values()))
     assert 'LineStyleParams' in inspect.signature(pe.Lines).parameters
-    assert 'AxisLabelParams' in inspect.signature(pe.AxisParams).parameters
+    assert 'XAxisParams' in inspect.signature(pe.AxisParams).parameters
+    assert 'YAxisParams' in inspect.signature(pe.AxisParams).parameters
+    assert 'AxisLabelParams' in inspect.signature(pe.XAxisParams).parameters
+    assert 'AxisLabelParams' in inspect.signature(pe.YAxisParams).parameters
     assert 'global_' in inspect.signature(pe.BackgroundColorParams).parameters
     assert pe.BackgroundColorParams(global_=True).native()['global'] is True
     assert not any((n.startswith('vi_') for n in pe.__all__))
 
 def test_multi_y_axes_series_layers_and_update(tmp_path):
     d = supplied()
-    c = pe.Lines(d, x='Month', y=['Revenue', 'Forecast'], y_axis=[0, 1], TitleParams=pe.TitleParams(text='Revenue Performance', TextStyleParams=pe.TextStyleParams(fontSize=22)), LineStyleParams=pe.LineStyleParams(width=3), AxisParams=pe.ComponentsParams(pe.AxisParams(axis='y', index=0, name='Revenue'), pe.AxisParams(axis='y', index=1, name='Rate')), SeriesParams=pe.SeriesParams(target='Forecast', LineStyleParams=pe.LineStyleParams(width=2, type='dashed')), layers=[pe.BarLayer(y='Volume', axis=1, id='volume', ItemStyleParams=pe.ItemStyleParams(opacity=0.65))])
+    c = pe.Lines(d, x='Month', y=['Revenue', 'Forecast'], y_axis=[0, 1], TitleParams=pe.TitleParams(text='Revenue Performance', TextStyleParams=pe.TextStyleParams(fontSize=22)), LineStyleParams=pe.LineStyleParams(width=3), AxisParams=pe.AxisParams(YAxisParams=pe.ComponentsParams(pe.YAxisParams(index=0, name='Revenue'), pe.YAxisParams(index=1, name='Rate'))), SeriesParams=pe.SeriesParams(target='Forecast', LineStyleParams=pe.LineStyleParams(width=2, type='dashed')), layers=[pe.BarLayer(y='Volume', axis=1, id='volume', ItemStyleParams=pe.ItemStyleParams(opacity=0.65))])
     o = pe.PlotOption(c)
     assert [x['yAxisIndex'] for x in o['series']] == [0, 1, 1]
     assert o['title']['textStyle']['fontSize'] == 22
@@ -45,7 +48,7 @@ def test_invalid_and_omission():
     with pytest.raises(ValueError):
         pe.LineStyleParams(opacity=2)
     with pytest.raises(TypeError):
-        pe.AxisParams(AxisLabelParams={'rotate': 30})
+        pe.AxisParams(YAxisParams=pe.YAxisParams(AxisLabelParams={'rotate': 30}))
     assert pe.LineStyleParams().native() == {}
     assert pe.LineStyleParams(color=None).native() == {'color': None}
 
@@ -104,8 +107,8 @@ def test_native_literal_contracts_and_portable_typed_theme(tmp_path):
     with pytest.raises(ValueError, match='accepted values'):
         pe.LegendParams(orient='diagonal')
     assert pe.LegendParams(orient='vertical').native()['orient'] == 'vertical'
-    assert pe.AxisParams(axis='x', position='top').native()['position'] == 'top'
-    assert pe.AxisParams(axis='y', position='left').native()['position'] == 'left'
+    assert pe.AxisParams(XAxisParams=pe.XAxisParams(position='top')).native()['xAxis']['position'] == 'top'
+    assert pe.AxisParams(YAxisParams=pe.YAxisParams(position='left')).native()['yAxis']['position'] == 'left'
     base = pe.Theme('nocturne')
     custom = pe.Theme('custom', extends=base, LineStyleParams=pe.LineStyleParams(width=7), TitleParams=pe.TitleParams(TextStyleParams=pe.TextStyleParams(fontSize=24)))
     pe.Save(custom, tmp_path / 'custom-theme.json')
@@ -136,7 +139,7 @@ def test_typed_presentation_cannot_override_supplied_science_or_identity():
     assert pe.PlotOption(chart) == before
 
 def test_native_typed_series_and_explicit_data_update(tmp_path):
-    c = pe.NativeChart(SeriesParams=pe.ComponentsParams(pe.SeriesParams(type='line', data=[1.0, 2.0, 3.0])), AxisParams=pe.ComponentsParams(pe.AxisParams(axis='x', type='category', data=['A', 'B', 'C']), pe.AxisParams(axis='y', type='value')))
+    c = pe.NativeChart(SeriesParams=pe.ComponentsParams(pe.SeriesParams(type='line', data=[1.0, 2.0, 3.0])), AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', data=['A', 'B', 'C']), YAxisParams=pe.YAxisParams(type='value')))
     assert pe.PlotOption(c)['series'][0]['type'] == 'line'
     assert pe.PlotOption(c)['series'][0]['data'] == [1.0, 2.0, 3.0]
     pe.Save(c, tmp_path / 'native.json')
@@ -161,6 +164,10 @@ def test_all_native_keyword_conflicts_have_exact_deterministic_formals():
             if name=='dataZoom':
                 assert native=='type' or any(native in SCHEMA['public_api']['constructors'][n]['properties'] for n in ('insideZoom','sliderZoom','toolboxZoom'))
                 continue
+            if name=='axis':
+                roles=('xAxis','yAxis','angleAxis','radiusAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D')
+                assert any(native in SCHEMA['public_api']['constructors'][role]['properties'] for role in roles), (name, native)
+                continue
             public = native + '_' if keyword.iskeyword(native) else native
             assert any((v['native'] == native and (k + '_' if keyword.iskeyword(k) else k) in parameters for k, v in SCHEMA['public_api']['interface']['constructors'][name].items())), (name, native)
             if keyword.iskeyword(native):
@@ -179,7 +186,7 @@ def test_native_stacking_at_construction_and_3d_axis_configuration(tmp_path):
     pe.Save(c, tmp_path / 'stack.json')
     assert pe.PlotOption(pe.Open(tmp_path / 'stack.json')) == pe.PlotOption(c)
     d = pl.DataFrame({'x': [0.0, 0.0, 1.0, 1.0], 'y': [0.0, 1.0, 0.0, 1.0], 'z': [1.0, 2.0, 3.0, 4.0]})
-    c = pe.Surface3D(d, x='x', y='y', z='z', AxisParams=pe.AxisParams(axis='z3D', name='Supplied height', nameGap=24), Grid3DParams=pe.Grid3DParams(ViewControlParams=pe.ViewControlParams(distance=210)))
+    c = pe.Surface3D(d, x='x', y='y', z='z', AxisParams=pe.AxisParams(ZAxis3DParams=pe.ZAxis3DParams(name='Supplied height', nameGap=24)), Grid3DParams=pe.Grid3DParams(ViewControlParams=pe.ViewControlParams(distance=210)))
     z = pe.PlotOption(c)['zAxis3D']
     z = z[0] if isinstance(z, list) else z
     assert z['name'] == 'Supplied height' and z['nameGap'] == 24

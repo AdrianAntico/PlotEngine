@@ -22,14 +22,8 @@ chart = pe.Update(
             text='Counts',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Bin',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Count',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Bin'),
+  YAxisParams=pe.YAxisParams(name='Count')
+),
 )

@@ -32,7 +32,7 @@ def test_world_component_retirement_domains_and_saved_frames(tmp_path):
     d = pl.DataFrame({'t': [0.0, 0.0, 1.0, 1.0], 'id': ['a', 'b', 'a', 'b'], 'x': ['A', 'B', 'A', 'B'], 'y': [-0.0, 1.0000000000000002, 2.0, 3.0]})
     first = d.filter(pl.col('t') == 0)
     w = pe.World(d, [pe.Lines(first, x='x', y='y'), pe.Points(first, x='x', y='y')], time='t', keys='id')
-    changed = pe.Update(w, view=0, LegendParams=None, AxisParams=pe.AxisParams(axis='y', min=-1, max=4))
+    changed = pe.Update(w, view=0, LegendParams=None, AxisParams=pe.AxisParams(YAxisParams=pe.YAxisParams(min=-1, max=4)))
     assert changed.charts[1] is w.charts[1] and changed.charts[0]._frames is w.charts[0]._frames
     assert changed.charts[0]._option['legend'] == []
     axis = changed.charts[0]._option['yAxis']

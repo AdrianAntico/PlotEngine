@@ -42,7 +42,15 @@
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
   if(mode=='params')value<-.pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
-  if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode'))stop(key,' configuration objects require its named Params constructor',call.=FALSE)
+  if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode')){
+   ctor<-.pe_authority()$public_api$constructors[[name]]
+   props<-if(is.null(ctor))NULL else ctor$properties
+   spec<-if(is.null(props))NULL else props[[native]]
+   shapes<-if(is.null(spec))NULL else spec$accepted_shapes
+   # A declared record (magicType title keys, icon maps) is ordinary data.
+   # A named list with no record shape is a configuration object and stays refused.
+   if(!is.list(shapes)||!length(shapes)||!any(vapply(shapes,function(s)is.list(s)&&'record'%in%names(s),logical(1))))stop(key,' configuration objects require its named Params constructor',call.=FALSE)
+  }
   if(mode=='ordinary'&&.pe_public_contains(value,c('pe_configuration','JS_EVAL')))stop(key,' is an ordinary value; use its Params or JS argument',call.=FALSE)
   if(native%in%names(assigned))stop(assigned[[native]],' and ',key,' are mutually exclusive',call.=FALSE)
   assigned[[native]]<-key

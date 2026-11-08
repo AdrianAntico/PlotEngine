@@ -27,14 +27,8 @@ chart = pe.Update(
             text='Residuals',
         ),
     ),
-    AxisParams=pe.ComponentsParams(
-        pe.AxisParams(
-            axis='x',
-            name='Fitted',
-        ),
-        pe.AxisParams(
-            axis='y',
-            name='Residual',
-        ),
-    ),
+    AxisParams=pe.AxisParams(
+  XAxisParams=pe.XAxisParams(name='Fitted'),
+  YAxisParams=pe.YAxisParams(name='Residual')
+),
 )

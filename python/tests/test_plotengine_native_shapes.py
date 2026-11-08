@@ -17,10 +17,10 @@ def test_nested_gradient_stops_have_native_element_types():
         pe.AreaColorParams(ColorStopsParams=pe.ComponentsParams(pe.TitleParams(text='wrong object')))
 
 def test_native_fixed_length_tuples():
-    assert pe.DataZoomParams(slider=pe.SliderZoomParams(rangeMode=['value', 'percent'])).native()['rangeMode'] == ['value', 'percent']
+    assert pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(rangeMode=['value', 'percent'])).native()[0]['rangeMode'] == ['value', 'percent']
     for value in (['value'], ['value', 'percent', 'value'], ['value', 'bad']):
         with pytest.raises(ValueError, match='union/array/tuple'):
-            pe.DataZoomParams(slider=pe.SliderZoomParams(rangeMode=value))
+            pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(rangeMode=value))
 
 def test_pinned_gl_camera_and_material_unions():
     control = pe.ViewControlParams(projection='isometric', center=[1, 2, 3], rotateSensitivity=[0.5, 1.5])
@@ -41,8 +41,8 @@ def test_native_records_and_pinned_easing_literals():
     with pytest.raises(ValueError, match='accepted values'):
         pe.OptionParams(animationEasing='invented')
     assert pe.DataParams(type='min').native()['type'] == 'min'
-    assert pe.AxisParams(boundaryGap=False).native()['boundaryGap'] is False
-    assert pe.AxisParams(boundaryGap=[0, '10%']).native()['boundaryGap'] == [0, '10%']
+    assert pe.YAxisParams(boundaryGap=False).native()['boundaryGap'] is False
+    assert pe.AxisParams(YAxisParams=pe.YAxisParams(boundaryGap=[0, '10%'])).native()['yAxis']['boundaryGap'] == [0, '10%']
 
 def test_concrete_generic_line_states_construct_update_and_reopen(tmp_path):
     import polars as pl
@@ -104,8 +104,8 @@ def test_source_conditionals_intersections_dates_and_explicit_clears():
 
 def test_recovered_native_array_items_update_and_archive_exact_values(tmp_path):
     import struct
-    items = [pe.DataParams(name='A', value=-0.0, ItemStyleParams=pe.ItemStyleParams(color='#ff5500')), pe.DataParams(name='B', value=1.0000000000000002)]
-    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='native-bars', DataParams=items), AxisParams=pe.ComponentsParams(pe.AxisParams(axis='x', type='category', data=['A', 'B']), pe.AxisParams(axis='y', type='value')))
+    items = pe.ComponentsParams(pe.DataParams(name='A', value=-0.0, ItemStyleParams=pe.ItemStyleParams(color='#ff5500')), pe.DataParams(name='B', value=1.0000000000000002))
+    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='native-bars', DataParams=items), AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', data=['A', 'B']), YAxisParams=pe.YAxisParams(type='value')))
     before = pe.PlotOption(c)
     edited = pe.Update(c, SeriesParams=pe.SeriesParams(target='native-bars', ItemStyleParams=pe.ItemStyleParams(opacity=0.6)))
     after = pe.PlotOption(edited)
@@ -121,7 +121,7 @@ def test_recovered_native_array_items_update_and_archive_exact_values(tmp_path):
 def test_mapped_native_visual_channels_are_explicit_and_keep_science(tmp_path):
     range_ = pe.InRangeParams(color=['#112233', '#aabbcc'], opacity=[0.2, 0.9])
     mapping = pe.VisualMapParams(min=0, max=1, InRangeParams=range_)
-    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='heatmap', id='native-map', data=[[0, 0, -0.0], [1, 1, 1.0000000000000002]]), AxisParams=pe.ComponentsParams(pe.AxisParams(axis='x', type='category', data=['A', 'B']), pe.AxisParams(axis='y', type='category', data=['C', 'D'])), VisualMapParams=mapping)
+    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='heatmap', id='native-map', data=[[0, 0, -0.0], [1, 1, 1.0000000000000002]]), AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', data=['A', 'B']), YAxisParams=pe.YAxisParams(type='category', data=['C', 'D'])), VisualMapParams=mapping)
     assert pe.PlotOption(c)['visualMap']['inRange']['color'] == ['#112233', '#aabbcc']
     old = pe.PlotOption(c)['series']
     updated = pe.Update(c, VisualMapParams=pe.VisualMapParams(InRangeParams=pe.InRangeParams(color=['#ff0000', '#0000ff'])))
@@ -143,7 +143,7 @@ def test_upstream_open_data_values_have_portable_guards_not_opaque_options():
     with pe.Trust(True):
         wrapped = pe.TooltipParams(formatterJS=pe.JS('function(){return "value";}'))
         assert pe.GridParams(TooltipParams=wrapped).native()['tooltip']['formatter'] is wrapped.native()['formatter']
-    with pytest.raises(TypeError, match='opaque dictionary'):
+    with pytest.raises(TypeError, match='named Params constructor'):
         pe.GridParams(tooltip={'formatter': 'bad bag'})
 
 def test_gl_typed_arrays_and_positive_geometry_shape_preserve_values():
@@ -156,14 +156,20 @@ def test_gl_typed_arrays_and_positive_geometry_shape_preserve_values():
     with pytest.raises(ValueError):
         pe.SeriesParams(type='scatter3D', symbolSize=[4, 'bad'])
     for key in ('data', 'nodes', 'edges', 'links'):
-        value = [getattr(pe, key[0].upper() + key[1:] + 'Params')(source='a', target='b', value=1.0000000000000002)] if key in ('edges', 'links') else [[0, 1, -0.0]]
+        if key in ('edges', 'links'):
+            item = getattr(pe, key[0].upper() + key[1:] + 'Params')(source='a', target='b', value=1.0000000000000002)
+            value = pe.ComponentsParams(item)
+            expected = [item.native()]
+        else:
+            value = [[0, 1, -0.0]]
+            expected = value
         cfg = pe.SeriesParams(type='graphGL', **{key[0].upper() + key[1:] + 'Params' if key in ('edges', 'links') else key: value})
-        assert cfg.native()[key] == [v.native() if hasattr(v, 'native') else v for v in value]
+        assert cfg.native()[key] == expected
 
 def test_host_object_expressions_reuse_explicit_trust_and_safe_export_boundary(tmp_path):
     with pe.Trust(True):
         value = pe.ColorParams(imageJS=pe.JS("document.createElement('canvas')"), repeat='repeat')
-        c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='host-bars', data=[1.0, 2.0]), AxisParams=pe.ComponentsParams(pe.AxisParams(axis='x', type='category', data=['A', 'B']), pe.AxisParams(axis='y', type='value')), ItemStyleParams=pe.ItemStyleParams(ColorParams=value))
+        c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='host-bars', data=[1.0, 2.0]), AxisParams=pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', data=['A', 'B']), YAxisParams=pe.YAxisParams(type='value')), ItemStyleParams=pe.ItemStyleParams(ColorParams=value))
         changed = pe.Update(c, ItemStyleParams=pe.ItemStyleParams(ColorParams=value))
         pe.Save(changed, tmp_path / 'host.json')
     assert isinstance(pe.PlotOption(changed)['series'][0]['itemStyle']['color']['image'], pe.JS)
@@ -192,8 +198,8 @@ def test_native_methods_use_canonical_names_not_parameter_artifacts():
 
 def test_finite_native_mapped_keys_and_nested_category_values():
     item = pe.DataParams(value=1.0000000000000002)
-    axis = pe.AxisParams(axis='x', type='category', DataParams=pe.ComponentsParams(item))
-    assert axis.native()['data'][0]['value'] == 1.0000000000000002
+    axis = pe.AxisParams(XAxisParams=pe.XAxisParams(type='category', DataParams=pe.ComponentsParams(item)))
+    assert axis.native()['xAxis']['data'][0]['value'] == 1.0000000000000002
     legend = pe.LegendParams(ItemStyleParams=pe.ItemStyleParams(color='inherit', borderWidth='auto'), LineStyleParams=pe.LineStyleParams(width='auto', color='inherit'))
     assert legend.native()['itemStyle']['borderWidth'] == 'auto'
     formatter = pe.FormatterParams(year='{yyyy}', MonthParams=pe.MonthParams(day='{dd}'))

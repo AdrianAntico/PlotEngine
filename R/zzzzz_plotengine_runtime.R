@@ -91,6 +91,36 @@
  })
  option
 }
+
+.pe_anchor_line_labels <- function(option, patch) {
+  original <- option$series
+  ss <- .vi_config_components(original)
+  incoming <- .vi_config_components(if(is.list(patch)) patch$series else NULL)
+  changed <- FALSE
+  for(i in seq_along(ss)) {
+    s <- ss[[i]]
+    if(!identical(s$type, 'line')) next
+    label <- s$label
+    if(!is.list(label) || !isTRUE(label$show)) next
+    inc <- if(i <= length(incoming) && is.list(incoming[[i]])) incoming[[i]] else list()
+    explicit_symbol <- 'showSymbol' %in% names(inc)
+    explicit_size <- 'symbolSize' %in% names(inc)
+    hidden <- explicit_symbol && identical(inc$showSymbol, FALSE)
+    if(hidden || (!explicit_symbol && !isTRUE(s$showSymbol))) {
+      s$showSymbol <- TRUE
+      if(!explicit_size) s$symbolSize <- 0
+      if(is.null(label$position)) label$position <- 'top'
+      s$label <- label
+      ss[[i]] <- s
+      changed <- TRUE
+    }
+  }
+  if(isTRUE(changed)) {
+    if(is.list(original) && is.null(names(original))) option$series <- ss
+    else if(length(ss) == 1L) option$series <- ss[[1L]]
+  }
+  option
+}
 .pe_retained_patch <- function(chart,patch,constructing=FALSE,replace_merge=character()) {
  geometry<-c("top","bottom","left","right","width","height","center","radius")
  if(is.list(patch$grid)&&any(c("containLabel","outerBoundsMode","outerBounds","outerBoundsContain","outerBoundsClampWidth","outerBoundsClampHeight")%in%names(patch$grid)))patch$grid$viLayoutOwned<-TRUE
@@ -117,7 +147,7 @@
    .pe_validate_label_dimensions(metadata,patch)
   }
  }
- option<-.pe_typed_merge(before,patch,replace_merge)
+ option<-.pe_anchor_line_labels(.pe_typed_merge(before,patch,replace_merge),patch)
  if(isTRUE(option$viEqualUnit))for(dim in c('xAxis','yAxis')) {
   axis<-.vi_config_components(option[[dim]])
   if(!length(axis)||!identical(axis[[1L]]$type,'value'))stop('Vectors equal aspect requires linear value axes; use aspect="auto" for independent scales',call.=FALSE)
@@ -152,7 +182,7 @@
    }
   }
  }
- .vi_config_mapping_check(before,option,visual_mapping="visualMap"%in%names(patch))
+ .vi_config_mapping_check(before,option,visual_mapping="visualMap"%in%names(patch),replace_merge=replace_merge)
  check_nested<-function(p) {
   branches<-c(if(is.list(p$baseOption))list(p$baseOption) else list(),p$options,lapply(p$media,function(m)m$option))
   for(branch in branches)if(is.list(branch)) {
@@ -281,7 +311,8 @@
  for(k in setdiff(provided,c('data','x','y','y_axis','group','display','keys','selection_group','layers','theme','width','height','chart','view','timeout','replacement','replaceMerge','.pe_applicable_types','session','columns','widths','breakpoints','min_column','row_height','aspects','aspect'))) {
   v<-values[[k]]
   if(k%in%c('axis','series')) {
-   if(is.null(v))stop(k,' needs a typed target; clear an explicit leaf instead',call.=FALSE)
+   if(is.null(v))stop(if(k=='axis')'Clear one axis role with AxisParams(YAxisParams=NULL)' else 'series needs a typed target',call.=FALSE)
+   if(k=='axis'&&!inherits(v,'pe_configuration'))stop('AxisParams is one container of named axis roles, not a ComponentsParams collection',call.=FALSE)
    items<-if(inherits(v,'pe_configuration'))list(v) else v
    if(!is.list(items)||!all(vapply(items,inherits,logical(1),'pe_configuration')))stop(k,' needs typed configuration objects',call.=FALSE)
    if(k=='axis')axes<-c(axes,items) else targeted<-c(targeted,items)
@@ -358,14 +389,25 @@
  }
  for(config in axes) {
   if(!identical(attr(config,'pe_constructor'),'axis'))stop('Use AxisParams(...)',call.=FALSE)
-  axis<-config$axis;if(is.null(axis))axis<-'y';index<-config$index;if(is.null(index))index<-0L
-  key<-.pe_authority()$axis_targets[[axis]]
-  if(is.null(key))stop('Unknown axis target',call.=FALSE)
-  original<-.vi_config_components(option[[key]]);i<-as.integer(index)+1L
-  if(i>length(original))stop('axis index does not exist',call.=FALSE)
-  if(is.null(root[[key]]))root[[key]]<-lapply(original,function(a)list(type=a$type))
-  if(!is.null(original[[i]]$id))root[[key]][[i]]$id<-original[[i]]$id
-  root[[key]][[i]]<-.vi_object_merge(root[[key]][[i]],.pe_native(config))
+  for(key in names(config)) {
+   value<-config[[key]]
+   if(is.null(value)){root[key]<-list(NULL);next}
+   items<-if(inherits(value,'pe_configuration'))list(value) else value
+   if(!length(items)){root[[key]]<-list();next}
+   original<-.vi_config_components(option[[key]]);used<-integer()
+   for(position in seq_along(items)) {
+    item<-items[[position]]
+    index<-if(is.null(item$index))position-1L else item$index
+    if(!is.numeric(index)||length(index)!=1L||!is.finite(index)||index<0||index!=as.integer(index))stop(key,' index is a zero-based nonnegative integer',call.=FALSE)
+    index<-as.integer(index)
+    if(index%in%used)stop('duplicate ',key,' index ',index,call.=FALSE)
+    used<-c(used,index);i<-index+1L
+    if(i>length(original))stop(key,' index does not exist in the supplied chart',call.=FALSE)
+    if(is.null(root[[key]]))root[[key]]<-lapply(original,function(a)list(type=a$type))
+    if(!is.null(original[[i]]$id))root[[key]][[i]]$id<-original[[i]]$id
+    root[[key]][[i]]<-.vi_object_merge(root[[key]][[i]],.pe_native(item))
+   }
+  }
  }
  # A local subtitle composes with retained scientific/source context. The
  # existing mapping guard still refuses hiding, clearing or moving that context.
@@ -785,13 +827,16 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  })
  option<-list(series=ss)
  if(!is.null(values$axis)) {
-  axes<-if(inherits(values$axis,'pe_configuration'))list(values$axis) else values$axis
-  for(axis in axes) {
-   key<-.pe_authority()$axis_targets[[if(is.null(axis$axis))'y' else axis$axis]]
-   if(is.null(key))stop('Unknown native axis selector',call.=FALSE)
-   i<-if(is.null(axis$index))1L else as.integer(axis$index)+1L
-   if(is.null(option[[key]]))option[[key]]<-list()
-   while(length(option[[key]])<i)option[[key]][[length(option[[key]])+1L]]<-list(type='value')
+  if(!inherits(values$axis,'pe_configuration'))stop('NativeChart.AxisParams is one container of named axis roles',call.=FALSE)
+  for(key in names(values$axis)) {
+   value<-values$axis[[key]]
+   items<-if(inherits(value,'pe_configuration'))list(value) else value
+   for(item in items) {
+    if(!inherits(item,'pe_configuration'))next
+    i<-if(is.null(item$index))1L else as.integer(item$index)+1L
+    if(is.null(option[[key]]))option[[key]]<-list()
+    while(length(option[[key]])<i)option[[key]][[length(option[[key]])+1L]]<-list(type='value')
+   }
   }
  }
  configs<-values[setdiff(names(values),c('series','metadata','renderer','dataset'))]
