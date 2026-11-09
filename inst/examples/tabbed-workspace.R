@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 library(data.table)
 d<-data.table(t=rep(c(0,5),each=3),entity=rep(c("A","B","C"),2),x=rep(1:3,2),value=c(1+2^-52,-1/Inf,4,3,7,2))

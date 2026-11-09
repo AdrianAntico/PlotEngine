@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(shiny)
 library(PlotEngine)
 n<-data.frame(t=c(rep(1,3),rep(2,3)),id=c("ingest","fit","review","review","ingest","publish"),label=c("Prepare","Prepare","Review","Review","Prepare","Publish"),member=c("source","model","root","root","source","root"),x=c(10,45,80,80,10,115),y=20,value=c(1.0000000000000002,2,3,4,5,6))

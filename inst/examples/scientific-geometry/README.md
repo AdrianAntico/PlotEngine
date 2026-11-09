@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied scientific visualization examples
 
 Two installed public capabilities: `vi_vector_field()` and `vi_contour_geometry()`.

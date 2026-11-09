@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 Current installed catalog: **0.3.0**, 163 current capability records preserving all 146 original IDs, with [implemented workflow overview](OVERVIEW-0.3.0.md) and [sprint examples](../FOUR_HOUR_PRODUCT_SPRINT.md). Current discovery is `Discover()`. Radar, Tree, Calendar, Bar3D, and Chord are installed public constructors; their 0.3.0 records say so. The 0.1.1 inventory below is retained historical context. Its ROADMAP and deferred rows, including radar, tree, calendar, and bar3D, do not describe the current constructors.
 
 # PlotEngine capability catalog 0.1.1

@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Follow one supplied entity across many marks
 
 Run `source(system.file("examples/entity-evolution.R",package="PlotEngine"))` for the linked process/stacked-observation/scatter board. Run `shiny::runApp(system.file("examples/entity-evolution-app.R",package="PlotEngine"))` for named R selection, registered absent identities and callback integration. `Rscript entity-evolution.R NEW_DIRECTORY` saves the offline board.

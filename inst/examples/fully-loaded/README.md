@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Minimal, Fully Loaded and Adaptive: reproducible VI experiments
 
 These are comparison programs, not three new public profiles. Ordinary calls still use automatic defaults. All non-Fourier tables are explicitly illustrative prepared display fixtures; no distribution fitting, inference, optimization or scientific result is performed by VI. Fourier states reuse the existing `../spectacular-worlds/phase.csv` MathI fixture: direction/shift are parameters, not calendar time; confidence is not established. Only three original supplied states are selected for the motion task.

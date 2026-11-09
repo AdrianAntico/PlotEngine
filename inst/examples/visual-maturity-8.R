@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Visual maturity 8.0. Shared dark ink, scientific readings, narrow composition,
 # and a dark 3D theme. The numbers below are supplied demonstration values.
 # They are not new estimates from the Intelligence packages.

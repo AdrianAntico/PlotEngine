@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Configuration basis 1.0.0
 
 Atomic configuration rules for PlotEngine. R reads these tables with data.table. Python reads the same files with Polars. Regenerate them with `tools/build_config_basis.py` from `inst/schema/echarts-option-6.1.0.json`. Do not hand-edit the generated rows.

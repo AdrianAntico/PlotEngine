@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 ## Four-hour product sprint: implemented public workflows
 
 Current implementation through `7ce6c0b48c5b67cf41f34d22c7d8c702ccd5d296`: scenario/time playback, ordinary R frame builders, mixed named layers, grouped/stacked constructors, supplied-data facets, repeated/latent entity selection, identity-only board/tab/section/facet linking and named live aesthetics. Integrated owner work adds 3D supplied geometry, interval fans/forest plots, surface sections, event-time views, rectangle regions, phase/operating-point/response-surface/density workflows.

@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Live customization and identity-only links
 
 Implementation: `a5a3048` (integrated main `e87531a611293b9e7ecd2550adcca5ed841add80`).

@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Ordinary mixed analytical layers
 
 Run `source(system.file("examples/layered-workbench.R",package="PlotEngine"))` to view the board, or `Rscript layered-workbench.R NEW_EXPORT_DIRECTORY` to save a portable offline copy.

@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Hierarchies
 
 Create, customize, save, and reopen through the installed public R package. These are chart experiences. The tables are illustrative display fixtures. A label prints the supplied name and the supplied value. The charts do not compute a share, a total, a remainder, or a probability.

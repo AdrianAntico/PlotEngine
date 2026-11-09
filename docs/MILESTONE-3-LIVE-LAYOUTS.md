@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Milestone 3 integration completion
 
 Built on Grok's combined M2/M3/M5 commit `3a67f1ba0965f2b9ee44159eef57c25d706f77c2`. Grok owns main integration. This branch adds layout-only transport, not chart-family, theme, scientific, or renderer changes.

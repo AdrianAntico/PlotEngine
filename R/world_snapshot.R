@@ -36,7 +36,7 @@
     scope="Last acknowledged ordinary native paint and retained recipe; not atomic browser/camera/zoom/native-edit capture")
   return(widget)
  }
- if(is.null(widget))stop("VI_SNAPSHOT_RECIPE: initialize vi_proxy(chart=player, frames=...) or bind supplied frames; native changes require a fresh binding",call.=FALSE)
+ if(is.null(widget))stop("VI_SNAPSHOT_RECIPE: Snapshot requires a World player or a Live handle with bound supplied frames. Native changes require a fresh binding.",call.=FALSE)
  if(!identical(ack$status,"applied")||!identical(ack$stage,"render_finished")||isTRUE(ack$recovery_required)||!is.null(ack$error)||
     !identical(p$playing,FALSE)||!isTRUE(p$in_sync)||!is.null(p$error)||proxy$sequence>proxy$ack_sequence||
     !is.null(proxy$frame_pending_sequence)||!is.null(proxy$frame_style_pending_sequence)||identical(ack$visual_state$phase,"interpolating"))

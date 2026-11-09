@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied density profiles across scenarios
 
 The installed example compares a supplied prior profile and two supplied model-result profiles across two scenarios. `density_board()` partitions the supplied table with `vi_partition_series()` and composes ordinary `vi_area()` charts with `Display()`. Each panel is its own chart.

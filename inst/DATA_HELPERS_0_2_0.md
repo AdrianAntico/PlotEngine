@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Data and analytical helpers 0.2.0
 
 Six additive helpers consume native data.table/data.frame and preserve the prepared schema0.1.0. They do not change rendering or analytical ownership. Installed examples: examples/data-helpers-0.2.0.R. Package use is library(PlotEngine), never sourcing implementation files.

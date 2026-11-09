@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Direct supplied-table evolution
 
 Runtime `8c8b0ea`, integrated main `1b777d1e89357a42a5baa41566ff8cda46da2320`.

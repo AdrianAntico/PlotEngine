@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # shiny::runApp(system.file("examples","product-experience-3-live-app.R",package="PlotEngine"))
 library(shiny)
 library(PlotEngine)

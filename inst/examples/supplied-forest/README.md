@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied horizontal effect comparisons
 
 `vi_forest(data, label, estimate, lower, upper, ...)` draws supplied estimates and horizontal interval endpoints, in supplied row order. The ordinary native chart uses the existing rendering, board, export and live-update lifecycle. It adds no statistical estimator or independent model.

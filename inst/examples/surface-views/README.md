@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied analytical fields and exact cross-sections
 
 `vi_surface_views()` displays supplied joint-density, probability, elasticity or other scalar grid values with two exact selected cross-sections. This is a coordinated workflow over existing heatmap/line primitives, not a new rendering engine. The included synthetic density and intervention-elasticity results are supplied CSV values; VI does not fit, normalize, differentiate, marginalize or infer values.

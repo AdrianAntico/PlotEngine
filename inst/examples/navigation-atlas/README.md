@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Exploratory navigation
 
 Horizontal and vertical navigation use ECharts `dataZoom`. There is no second navigator. The window is display-only: `filterMode` is `none`, including the range brush. Supplied rows, identities, units, intervals, and explicit axis limits stay as they were given.

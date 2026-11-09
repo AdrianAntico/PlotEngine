@@ -1,3 +1,5 @@
+> Engine contract record. Not current user or agent instructions. Call `Discover()` and the exported constructors. Names below are internal engine history, not exported calls.
+
 # PlotEngine public contracts and source-specific engine history
 
 The current R/Python authoring contract is the [README](README.md),

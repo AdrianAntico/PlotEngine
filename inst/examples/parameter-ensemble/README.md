@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied parameter ensembles
 
 `vi_parallel()` adds a public parallel-coordinate view over supplied multivariate observations. The installed workflow pairs it with `vi_scatter()` and public cohort/parameter selectors. These are illustrative upstream candidates, not fitted or posterior estimates computed by VI.

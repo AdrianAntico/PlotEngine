@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Internal native lifecycle regression fixture. Current public programs are in plotengine/.
 library(PlotEngine)
 d<-data.frame(t=rep(c(0,5,9),each=4),id=rep(LETTERS[1:4],3),x=rep(c(0,1,0,1),3),y=rep(c(0,0,1,1),3),z=rep(c(1+2^-52,-1/Inf,3,4),3))

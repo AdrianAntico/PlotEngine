@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Existing native charts in the supplied-state player
 
 Run `source(system.file("examples/frame-builders.R",package="PlotEngine"))`, or `Rscript frame-builders.R NEW_DIRECTORY` to export it offline. The R function receives one existing selected frame and returns an ordinary native `vi_chart`. The same interface accepts existing scientific adapter calls; no new rendering or analytical data model is required.

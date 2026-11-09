@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Points, scatter, and bubble
 
 Create, customize, save, and reopen through the installed public R and Python packages. Bubble size is a column on `Points`. These are chart experiences. The tables are illustrative display fixtures.

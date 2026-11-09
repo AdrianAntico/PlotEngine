@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 source(system.file("examples/agent-effectiveness/fixtures.R",package="PlotEngine",mustWork=TRUE))
 original_inputs <- data.table::copy(inputs)

@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 inputs <- list(heatmap=data.table::data.table(x=c("A","B"),y=c("row","row"),value=c(0,7)),
  histogram=data.table::data.table(lower=c(0,1),upper=c(1,3),count=c(2,5)))

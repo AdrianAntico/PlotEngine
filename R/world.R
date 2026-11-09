@@ -17,7 +17,7 @@ vi_world <- function(data,...,time,keys,scenario=NULL,columns=2L,interval=1000,
  playback_group=NULL,selection_group=NULL,linked_selection=TRUE,height=640,metadata=list(),caption=NULL,guide=NULL) {
  views<-list(...)
  if(!length(views)||any(!vapply(views,inherits,logical(1),"vi_visualization")))
-  stop("VI_WORLD: supply retained mapped chart templates; process/native views use existing vi_evolution",call.=FALSE)
+  stop("VI_WORLD: supply retained charts from exported constructors. World does not accept a process scene or a native option as a view.",call.=FALSE)
  .vi_parameter_flag(linked_selection,"linked_selection")
  .vi_parameter_text(caption,"caption")
  .vi_parameter_number(columns,"columns",1,integer=TRUE)

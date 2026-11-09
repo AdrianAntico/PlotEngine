@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Living Scientific Worlds: one reusable public lifecycle
 
 `World` (Python) and `vi_world` (R) bind ordinary retained chart templates to a prepared supplied state table. They return existing editable displays, not a second scientific system. Time, persistent keys and scenario columns are explicit. VI does not estimate states, optimize allocations, calculate uncertainty, assess feasibility or infer causal motion.

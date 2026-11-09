@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Editable supplied scientific worlds
 
 `editable.R OUTPUT` and `editable.py OUTPUT` run with installed VI. Reopen the saved player, restyle it, replace supplied states without repeating mappings, revise timing, save and reopen. These are retained edits, not claims of live application or capture of a browser's current selection/position. Use `vi_update()`/`LiveSession.update()` explicitly for a live consumer.

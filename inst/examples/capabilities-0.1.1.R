@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Public installed0.1.1 examples. All numbers below are supplied demonstration
 # quantities, not estimates or qualified scientific findings. No random generator.
 library(PlotEngine)

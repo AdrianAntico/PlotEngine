@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Fresh process: reopen the Studio chart and apply Aurora.
 # The saved chart contains the package tooltip. A later theme change authorizes that JavaScript.
 library(PlotEngine)

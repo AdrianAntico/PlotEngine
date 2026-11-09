@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 args<-commandArgs(TRUE);source<-args[1];out<-args[2];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 p<-data.table::fread(file.path(source,"phase.csv"),colClasses=c(frequency="character"));d<-data.table::fread(file.path(source,"probability.csv"))

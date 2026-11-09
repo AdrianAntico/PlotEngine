@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Installed VI; compose existing reproducible source-bound examples.
 library(PlotEngine)
 args<-commandArgs(TRUE);out<-args[[1]];if(dir.exists(out))stop("Use a fresh output directory");dir.create(out,recursive=TRUE)

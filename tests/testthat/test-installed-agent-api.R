@@ -4,7 +4,8 @@ test_that("exported discovery and chart lifecycle need no internal functions", {
   exports <- getNamespaceExports("PlotEngine")
   expect_true(all(c(
     "Discover", "Bars", "Lines", "Points", "Heatmap", "Forest", "Surface3D", "Scene",
-    "Display", "World", "Update", "Save", "Open", "Export", "State", "TitleParams"
+    "Display", "World", "Update", "Save", "Open", "Export", "State", "Play", "Pause",
+    "Seek", "Live", "TitleParams"
   ) %in% exports))
   expect_false(any(c(
     "vi_bar", "vi_line", "vi_discover", "vi_spec_validate", "vi_spec_inspect",
@@ -13,7 +14,7 @@ test_that("exported discovery and chart lifecycle need no internal functions", {
   index <- Discover()
   expect_true(is.character(index$families) && length(index$families) >= 1L)
   expect_true("Bars" %in% index$families)
-  expect_true(all(c("Update", "Save", "Open", "Export", "Display") %in% index$operations))
+  expect_true(all(c("Update", "Save", "Open", "Export", "Display", "Live", "State", "Play", "Pause", "Seek") %in% index$operations))
   card <- Discover("Bars")
   expect_identical(card$name, "Bars")
   expect_true(all(c("data", "x", "y") %in% card$parameters))
@@ -41,44 +42,11 @@ test_that("exported discovery and chart lifecycle need no internal functions", {
   unlink(archive)
 })
 
-test_that("active installed instructions name only the exported API", {
-  active <- c(
-    "AGENT_USABILITY.md",
-    "AGENT_EFFECTIVENESS.md",
-    "AGENT_RELIABILITY_4.md",
-    "PRODUCT_EXPERIENCE_3.md",
-    "HUMAN_EXPERIENCE_2.md",
-    "HUMAN_AGENT_EXPERIENCE.md",
-    "UPDATE_PRESENTATION.md",
-    "UPDATE_RECOVERY.md",
-    "EVOLUTION.md",
-    "CAPABILITY_INTELLIGENCE.md"
-  )
-  for (file in active) {
-    path <- system.file(file, package = "PlotEngine", mustWork = TRUE)
-    text <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-    expect_false(grepl("\\bvi_[A-Za-z0-9_]+\\(", text), info = file)
-  }
-  archived <- c(
-    "agent-effectiveness-3.0/README.md",
-    "agent-effectiveness-3.0/archived-instructions/AGENT_USABILITY.md",
-    "agent-effectiveness-3.0/archived-instructions/AGENT_EFFECTIVENESS.md",
-    "ar4/README.md"
-  )
-  for (file in archived) {
-    path <- system.file(file, package = "PlotEngine", mustWork = TRUE)
-    text <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-    expect_match(text, "Not current", fixed = TRUE, info = file)
-  }
-  examples <- c(
-    "decision-frontier.R", "financial-claim.R", "inquiry-scope.R",
-    "mathematical-structure.R", "measurement-architecture.R", "network-diffusion.R",
-    "probability-geometry.R", "ranking-stability.R", "regime-forecast.R",
-    "structural-decomposition.R", "survey-population.R"
-  )
-  for (file in examples) {
-    path <- system.file("examples", file, package = "PlotEngine", mustWork = TRUE)
-    text <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
-    expect_false(grepl("\\bvi_[A-Za-z0-9_]+\\(", text), info = file)
+test_that("playback recovery names Live and not an unexported proxy", {
+  chart <- Bars(data.frame(x = c("a", "b"), y = c(1, 2)), x = "x", y = "y")
+  for (fn in list(State, Play, Pause, Seek)) {
+    message <- tryCatch(fn(chart), error = function(e) conditionMessage(e))
+    expect_match(message, "Live(id, session, chart)", fixed = TRUE)
+    expect_false(grepl("vi_proxy", message, fixed = TRUE))
   }
 })

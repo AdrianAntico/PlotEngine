@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Adaptive presentation from a minimal specification.
 # The series below are supplied display fixtures, not fitted results.
 # Close loadings, a quiet sigma window, long stage names, and a declared USD

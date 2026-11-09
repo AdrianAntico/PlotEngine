@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Installed public VI. These tables are supplied fixtures, not estimates.
 # The chart does not fill a skipped day, add a candle, or compute a return.
 library(PlotEngine)

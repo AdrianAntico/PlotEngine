@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Installed public VI. The CSVs are illustrative display fixtures, not estimates.
 library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)

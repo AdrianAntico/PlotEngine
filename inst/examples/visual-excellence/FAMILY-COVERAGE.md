@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Family coverage
 
 Visual design status for the public chart families. The repository README is the current constructor and example record. This note is an earlier visual-design pass. Layout, including retained and live relayout, is installed. Where a parity sentence below disagrees with the README, the README was executed later.

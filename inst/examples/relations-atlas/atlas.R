@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Installed public VI. The tables are illustrative relationship fixtures.
 # Endpoints, labels, coordinates, and weights are the supplied columns.
 library(PlotEngine)

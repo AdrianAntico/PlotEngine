@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Permanent incremental update requirement 1.0
 
 Historical requirement record. The installed product now has `chart.update` and `vi_update` for replacing a retained table, including through a live session. This file's "naming candidate, not implemented" sentence describes the inspected commit below, not the current README lifecycle. The broader requirement in this document is not restated as complete.

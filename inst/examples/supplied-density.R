@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Run after installing this checkout: Rscript supplied-density.R NEW_EXPORT_DIRECTORY
 library(PlotEngine)
 source(system.file("examples","supplied-density","workflow.R",package="PlotEngine"))

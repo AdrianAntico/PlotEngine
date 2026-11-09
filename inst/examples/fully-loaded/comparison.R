@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Runnable VI-only experiments, not a new experience-profile API.
 library(PlotEngine)
 args<-commandArgs(TRUE);out<-args[[1]];fixtures<-args[[2]]

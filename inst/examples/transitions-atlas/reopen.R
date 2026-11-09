@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Fresh process: reopen a saved transition board, change its theme, keep the supplied weights.
 # The saved board contains the package's label and tooltip formatters. A later
 # theme change authorizes that existing JavaScript; it does not rebuild the states.

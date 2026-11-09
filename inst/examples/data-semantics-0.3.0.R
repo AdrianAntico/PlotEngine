@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 library(data.table)
 d <- data.table(week=rep(1:2,each=4), region=rep(c("North","North","South","South"),2), value=c(2,4,10,20,3,5,11,21))

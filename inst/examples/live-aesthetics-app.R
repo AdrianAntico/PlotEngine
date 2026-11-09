@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(id=c("A","B","C"),x=1:3,y=c(1+2^-52,-1/Inf,4),mass=c(1,4,9),region=c("East","West","East"))

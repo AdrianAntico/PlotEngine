@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Fresh process: reopen a saved donut, edit the theme, keep the slices and the funnel.
 library(PlotEngine)
 args <- commandArgs(trailingOnly = TRUE)

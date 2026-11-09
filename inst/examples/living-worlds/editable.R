@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 out<-commandArgs(TRUE)[1];dir.create(out,recursive=TRUE,showWarnings=FALSE)
 d<-data.frame(t=rep(c(0,2,7),each=2),id=rep(c("A","B"),3),x=rep(c(-0,1.0000000000000002),3),y=1:6)

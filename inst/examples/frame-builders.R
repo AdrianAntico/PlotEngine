@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 invisible(vi_config(trust = TRUE))
 d<-data.frame(t=c(0,0,5,5),id=c("A","B","A","B"),y=c(1+2^-52,-0,6,8))

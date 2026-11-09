@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Parallel coordinates
 
 Create, customize, save, and reopen through the installed public R package. These are chart experiences. The tables are illustrative coordinate fixtures. Each axis prints one supplied variable on that variable's own range. The charts do not compute a shared scale, a normalization, a mean, a correlation, or a probability.

@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Explore supplied transition systems
 
 This is a new coordinated end-user workflow over existing VI heatmap, graph, line, board and live-update primitives. It is not a new rendering engine, transition estimator or graph model.

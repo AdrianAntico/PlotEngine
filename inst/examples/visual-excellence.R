@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Visual excellence from a minimal specification.
 # These series are supplied display fixtures, not fitted results.
 # The digit pair differs past eight significant digits. The surface

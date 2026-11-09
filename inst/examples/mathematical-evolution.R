@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # One supplied scenario/time state drives six views.
 # The tables are built here. The charts draw those rows.
 # This example explicitly opts into visual-only matched-vertex motion.

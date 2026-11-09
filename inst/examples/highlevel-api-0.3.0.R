@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Eight executable public API tasks; uses the installed package only.
 # Set VI_API_EXAMPLE_OUTPUT to retain the local HTML/RDS gallery outside tempdir().
 library(PlotEngine)

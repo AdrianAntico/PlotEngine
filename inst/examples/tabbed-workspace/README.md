@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # One analytical workspace across boards and sections
 
 Layout integration `41e5ea0`; composed-player sizing correction `2387b4aeb75d3aecc939aa7d3d8ce33beefc068d`.

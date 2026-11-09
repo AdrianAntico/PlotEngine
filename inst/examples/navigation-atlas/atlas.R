@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Installed public VI. These tables are display fixtures, not estimates.
 # Navigation changes the visible window. It does not drop or recompute rows.
 library(PlotEngine)

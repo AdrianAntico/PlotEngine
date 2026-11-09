@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Networks and flows
 
 Create, customize, save, and reopen through the installed public packages. These are chart experiences. The tables are illustrative relationship fixtures. A link prints the supplied endpoints and the supplied weight. The charts do not compute centrality, a community, a path length, a flow total, a conserved balance, or a transition probability.

@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 d<-data.frame(id=c("A","B","C"),x=1:3,y=c(1,3,2))
 build<-function(data,title)vi_selection(vi_scatter(data,"x","y",label_by="id",title=title),"id")

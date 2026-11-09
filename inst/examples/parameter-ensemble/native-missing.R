@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 .libPaths(c("C:/Users/Bizon/Documents/Codex/2026-10-23/task-3/transition-views/library-final",.libPaths()))
 library(PlotEngine)
 w<-vi_render(vi_chart(list(animation=FALSE,dataset=list(dimensions=list("a","b","c","d"),

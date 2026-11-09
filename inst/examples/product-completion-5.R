@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Clean installed session: source(system.file("examples", "product-completion-5.R",
 # package="PlotEngine")); product_completion_5("my-analysis")
 product_completion_5 <- function(directory) {

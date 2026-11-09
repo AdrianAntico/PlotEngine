@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 args<-commandArgs(TRUE);e<-args[1];dir.create(e,recursive=TRUE,showWarnings=FALSE)
 library(PlotEngine)
 library(shiny)

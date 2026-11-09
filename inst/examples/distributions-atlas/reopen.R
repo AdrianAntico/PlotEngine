@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Fresh process: reopen a saved histogram, edit the theme, keep the bins.
 library(PlotEngine)
 args <- commandArgs(trailingOnly=TRUE)

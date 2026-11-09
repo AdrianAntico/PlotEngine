@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supported updates across dynamically mounted Shiny outputs
 
 Run `shiny::runApp(system.file("examples/dynamic-outputs-app.R",package="PlotEngine"))`.

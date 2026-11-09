@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Rscript commercial-evaluation-demo.R reference/results.json defaulting/results.json mutation/results.json NEW_EXPORT_DIRECTORY
 # Receipts must be authorized public-demo results. No task inputs or answer keys are read.
 library(PlotEngine)

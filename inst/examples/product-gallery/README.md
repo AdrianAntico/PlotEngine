@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Installed R/Python visual cookbook
 
 Run from an authorized repository checkout after installing VI. Use fresh output directories; existing archives are never silently overwritten.

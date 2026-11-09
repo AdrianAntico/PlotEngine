@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine);library(shiny)
 source(system.file("examples/entity-evolution.R",package="PlotEngine"),local=TRUE)
 points<-vi_customize(points,tooltip_formatter="function(p){return p.value.entity+' / '+p.value.observation+': '+String(p.value.value);}")

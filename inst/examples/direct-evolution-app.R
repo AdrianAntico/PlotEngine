@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 library(PlotEngine)
 library(shiny)
 d<-data.table::data.table(t=as.Date(rep(c("2026-01-01","2026-01-05"),each=3,times=2)),

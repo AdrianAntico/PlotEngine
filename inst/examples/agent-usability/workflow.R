@@ -1,3 +1,7 @@
+# Historical record. Not current instructions.
+# Current calls are Discover(), the exported constructors, typed *Params, Update(), Display(), World(), Save(), Open(), and Export().
+# This file keeps an earlier unexported interface as evidence. It is not an active example.
+
 # Compact metadata and shared VI specifications only. R data stays external.
 agent_fixture <- function() {
   list(effects=data.table::data.table(term=c("A","B"),effect=c(.8,1.3),adjusted=c(.9,1.2),lower=c(.6,1.1),upper=c(1,1.6)),

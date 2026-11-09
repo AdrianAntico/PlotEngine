@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied scenario/time navigation
 
 Run `source(system.file("examples/scenario-evolution.R",package="PlotEngine"))` for the ordinary board, or `Rscript scenario-evolution.R NEW_DIRECTORY` for a portable offline display. Run `shiny::runApp(system.file("examples/scenario-evolution-app.R",package="PlotEngine"))` for the public R/Shiny commands.

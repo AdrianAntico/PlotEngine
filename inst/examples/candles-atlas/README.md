@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Candlesticks
 
 A minimal `Candles` call draws the supplied open, close, low, and high. Rise is a close at or above the open. That comparison is the supplied pair. The chart does not compute a return, a volume bar, a moving average, or a missing period.

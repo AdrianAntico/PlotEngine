@@ -85,7 +85,7 @@
 }
 .vi_proxy_check <- function(proxy) {
   if(!inherits(proxy,"vi_proxy")||!is.environment(proxy)||!is.function(proxy$session$sendCustomMessage))
-    stop("VI_PROXY: use vi_proxy() with a live Shiny session",call.=FALSE)
+    stop("VI_PROXY: State, Play, Seek, and Pause require the handle from Live(id, session, chart) inside a Shiny session. Pass that handle, not the chart.",call.=FALSE)
   invisible(proxy)
 }
 #' Target an existing live chart in a Shiny consumer
@@ -99,10 +99,10 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   frames<-.vi_evolution_frames(frames,time,keys,scenario,frame_registry,metadata,names(match.call()))
   .vi_parameter_text(output_id,"output_id",FALSE)
   if(is.null(session)) {
-    if(!requireNamespace("shiny",quietly=TRUE))stop("VI_PROXY: supply a Shiny session",call.=FALSE)
+    if(!requireNamespace("shiny",quietly=TRUE))stop("VI_PROXY: Live requires a Shiny session. Install shiny and pass that session to Live(id, session, chart).",call.=FALSE)
     session<-shiny::getDefaultReactiveDomain()
   }
-  if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: a Shiny session is required",call.=FALSE)
+  if(is.null(session)||!is.function(session$sendCustomMessage))stop("VI_PROXY: Live requires a Shiny session. Pass it to Live(id, session, chart).",call.=FALSE)
   player<-NULL
   if(inherits(chart,"plotengine")) {
     player<-chart;retained<-attr(player,"vi_evolution_recipe")
@@ -112,7 +112,7 @@ vi_proxy <- function(output_id,session=NULL,chart=NULL,frames=NULL,time=NULL,key
   }
   recipe<-chart
   if(is.function(chart)){if(is.null(frames))stop("VI_PROXY: frame builders require supplied frames",call.=FALSE);chart<-.vi_frame_chart(chart,frames,1L)}
-  if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: chart must be a retained VI chart",call.=FALSE)
+  if(!is.null(chart)&&!inherits(chart,c("vi_visualization","vi_chart")))stop("VI_PROXY: Live requires a chart built by an exported constructor.",call.=FALSE)
   out<-new.env(parent=emptyenv());out$id<-if(is.function(session$ns))session$ns(output_id) else output_id
   out$session<-session;out$chart<-chart;out$sequence<-0L;out$input_id<-paste0(output_id,"_vi_state")
   out$ack<-NULL;out$ack_sequence<-0L

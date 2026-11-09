@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Explore supplied phase-space states
 
 Run the installed `examples/phase-explorer.R NEW_EXPORT_DIRECTORY` for a portable three-view player, or `examples/phase-explorer-app.R [PORT]` for the Shiny workflow. Both use the same public VI evolution lifecycle and ordinary chart builders; no additional player or data model is introduced.

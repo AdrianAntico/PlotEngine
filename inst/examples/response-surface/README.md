@@ -1,3 +1,5 @@
+> Historical record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`. This file is not an active example.
+
 # Supplied response-surface explorer
 
 Four coordinated views show one supplied scenario: a Cartesian 3D mesh, a 2D value map and two exact grid cross-sections. The complete workflow reuses `vi_surface_3d()`, `vi_surface_views()` and `vi_update_many()`; it adds no estimator, renderer or data model.
