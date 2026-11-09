@@ -6,9 +6,9 @@ EX=ROOT/'inst/examples/plotengine/domains'
 MARK='<!-- native-domains-gallery -->'
 DISPLAY={'GroupedBars':'Grouped bars','StackedBars':'Stacked bars','StackedAreas':'Stacked areas','StepLines':'Step lines','SmoothLines':'Smooth lines'}
 
-def index(prefix=''):
+def index(prefix='', heading='## Expanded plot types'):
     catalog=json.loads((EX/'CAPABILITIES.json').read_text(encoding='utf-8'))
-    lines=['## Expanded plot types','','12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds]('+prefix+'docs/NATIVE-DOMAINS.md). Geographic examples use a locally bundled Natural Earth 110m country map. SVG maps are not accepted. No online map service is required.','','| Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |','| --- | --- | --- | --- |']
+    lines=[heading,'','12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds]('+prefix+'docs/NATIVE-DOMAINS.md). Geographic examples use a locally bundled Natural Earth 110m country map. SVG maps are not accepted. No online map service is required.','','| Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |','| --- | --- | --- | --- |']
     groups=[['Choropleth','GeoPoints','GeoBubbles','GeoRoutes'],['ThemeRiver','PictorialBar','EffectScatter','FlowGL'],['MatrixHeatmap','PolarLines','PolarBars','PolarScatter'],['GroupedBars','StackedBars','StackedAreas','StepLines','SmoothLines']]
     for i in range(5):
         cells=[]

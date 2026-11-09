@@ -45,12 +45,14 @@ The historical atlases and source-specific runtime qualification remain intact. 
 
 ## README navigation and progressive disclosure
 
-The maintained generator groups gallery previews into seven visual categories and
-32 themes into six browsing collections. The family and theme indexes stay visible;
-examples, host programs, and technical workflows expand independently. The maximum
-nesting is three disclosures: family/example/language or collection/theme/language.
-Family links land on visible descriptions; theme and example anchors can reveal
-collapsed ancestors in supporting browsers. Browser Find provides another route.
+The maintained generator emits one product guide. The reading order is the product,
+the real-world visual gallery, quick start, core concepts, chart types, display
+types, customization, themes, interaction, advanced composition, the API index,
+and R/Python parity with known limitations. Family examples, host programs, and
+theme collections stay in collapsed disclosures. The maximum nesting is three:
+family/example/language or collection/theme/language. Family links land on visible
+descriptions; theme and example anchors can reveal collapsed ancestors in
+supporting browsers. Browser Find provides another route.
 
 Presentation-only changes use `python tools/build_readme_m6.py`; do not rerun
 package execution or screenshot capture when the programs and assets are unchanged.

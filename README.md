@@ -4,169 +4,42 @@
 
 **Prepared values. Intelligent presentation. Native ECharts power.**
 
-33 chart families, 32 themes, typed configuration, responsive compositions and editable scientific state in R and Python. Start with a table and the columns; reveal only the examples you need.
+PlotEngine turns a prepared table into an interactive chart in R and Python. Name the columns. The values on the chart are the values you supplied.
 
-<details>
-<summary>How PlotEngine treats supplied values, scientific context and provenance</summary>
+- 33 chart families, 12 geographic and native variants, and 32 themes.
+- R uses data.table. Python uses Polars.
+- Lines, Bars, Forest, Choropleth, Surface3D, and the other family constructors draw the chart.
+- TitleParams, AxisParams, SeriesParams, LegendParams, TooltipParams, and VisualMapParams customize it. The parameter name is the constructor name. Update edits the chart you hold.
+- Display and DisplayParams place charts and grouped panels. Save and Open keep an editable object. Export writes browser HTML. Nocturne is the default theme.
 
-PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
-
-A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.
-
-The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. Within grouped constructors, use `DisplayParams=DisplayParams(...)`; [typed display settings](docs/DISPLAY-PARAMS.md) expose grids, tabs, sections and responsive layouts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
-
-This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/bb42b5f25b908d25706591798ade181985b570a1/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.
-
-</details>
-
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
 Regenerate with `python tools/build_readme_m6.py`. [Build and verification instructions](docs/BUILD-VISUAL-ATLAS.md).
 
-## Display showcase
+## Visual gallery
 
-Explore how PlotEngine arranges independently constructed charts. These are actual rendered examples, with complete R and Python programs further below.
+Ten interactive charts drawn from public measurements retrieved 8 November 2026. Each picture links to its interactive HTML. GitHub shows that file. A clone opens `real-world-gallery/index.html`, where zoom, hover, and filtering run in the browser. Licenses, filters, and display encodings are in [SOURCES.md](real-world-gallery/SOURCES.md). The programs are `real-world-gallery/gallery.py` and `real-world-gallery/gallery.R`.
 
-| Display type | Preview and example |
+| Chart | What it shows |
 | --- | --- |
-| **Side-by-side charts** | [![Two charts](man/figures/readme-14/display-minimal-python.png)](#example-display-minimal) [R/Python example](#example-display-minimal) |
-| **Configured composition** | [![Configured display](man/figures/readme-14/display-common-python.png)](#example-display-common) [R/Python example](#example-display-common) |
-| **Editable responsive layout** | [![Display relayout](man/figures/readme-14/display-relayout-python.png)](#example-display-relayout) [R/Python example](#example-display-relayout) |
+| <a href="real-world-gallery/html/earthquakes/index.html"><img src="real-world-gallery/screenshots/earthquakes.png" width="520" alt="Earthquakes of magnitude 5 and larger"></a> | **[Earthquakes of magnitude 5 and larger](real-world-gallery/html/earthquakes/index.html)**<br>A year of magnitude 5 and larger earthquakes traces the plate boundaries, with the deepest events concentrated along the subduction zones of the western Pacific.<br>USGS, 1 Nov 2025 through 31 Oct 2026. Public domain. |
+| <a href="real-world-gallery/html/storms/index.html"><img src="real-world-gallery/screenshots/storms.png" width="520" alt="North Atlantic named storms, 2025"></a> | **[North Atlantic named storms, 2025](real-world-gallery/html/storms/index.html)**<br>The 2025 named storms arc from the eastern Atlantic into the Caribbean, the Gulf, and the higher latitudes. Color identifies the storm.<br>NOAA IBTrACS. Public domain. |
+| <a href="real-world-gallery/html/yields/index.html"><img src="real-world-gallery/screenshots/yields.png" width="520" alt="US Treasury yields, month by month"></a> | **[US Treasury yields, month by month](real-world-gallery/html/yields/index.html)**<br>The curve month-end shape from 1990 through October 2026, including the long stretch of near-zero short rates and the 2022-2023 rise.<br>FRED constant maturity. |
+| <a href="real-world-gallery/html/temperature/index.html"><img src="real-world-gallery/screenshots/temperature.png" width="520" alt="Global temperature anomaly, month by month"></a> | **[Global temperature anomaly, month by month](real-world-gallery/html/temperature/index.html)**<br>Monthly global temperature anomalies shift from the cool blues of the early record to a nearly unbroken run of warm months after the 1990s.<br>NASA GISTEMP. Public domain. |
+| <a href="real-world-gallery/html/carbon/index.html"><img src="real-world-gallery/screenshots/carbon.png" width="520" alt="Mauna Loa carbon dioxide"></a> | **[Mauna Loa carbon dioxide](real-world-gallery/html/carbon/index.html)**<br>The monthly record keeps its seasonal breath while the published trend climbs past 400 ppm and on toward 430.<br>NOAA Global Monitoring Laboratory. Public domain. |
+| <a href="real-world-gallery/html/electricity/index.html"><img src="real-world-gallery/screenshots/electricity.png" width="520" alt="World electricity by source"></a> | **[World electricity by source](real-world-gallery/html/electricity/index.html)**<br>Generation grows by orders of magnitude after 1950. Coal is still the thick base, and wind and solar become visible wedges only in the last two decades.<br>Our World in Data and Ember. CC BY. |
+| <a href="real-world-gallery/html/planets/index.html"><img src="real-world-gallery/screenshots/planets.png" width="520" alt="Confirmed planets"></a> | **[Confirmed planets](real-world-gallery/html/planets/index.html)**<br>Confirmed planets pile up at short periods and a few Earth radii. Color shows when each world was reported.<br>NASA Exoplanet Archive. Public domain. |
+| <a href="real-world-gallery/html/wellbeing/index.html"><img src="real-world-gallery/screenshots/wellbeing.png" width="520" alt="Income and length of life, 2023"></a> | **[Income and length of life, 2023](real-world-gallery/html/wellbeing/index.html)**<br>In 2023, higher income still accompanies longer lives, and the largest populations sit in Asia. Python sizes each bubble from the square root of population. The R export colors each region and uses one bubble size.<br>World Bank. CC BY 4.0. |
+| <a href="real-world-gallery/html/longevity/index.html"><img src="real-world-gallery/screenshots/longevity.png" width="520" alt="Life expectancy, 2023"></a> | **[Life expectancy, 2023](real-world-gallery/html/longevity/index.html)**<br>National life expectancy in 2023 still differs by more than twenty years, with the longest lives concentrated in Europe, East Asia, and Australia.<br>World Bank. CC BY 4.0. |
+| <a href="real-world-gallery/html/population/index.html"><img src="real-world-gallery/screenshots/population.png" width="520" alt="Where the world lived, 2023"></a> | **[Where the world lived, 2023](real-world-gallery/html/population/index.html)**<br>Most of the people counted by the World Bank in 2023 live in Asia. Click a region to open it.<br>World Bank. CC BY 4.0. |
 
-For grid, tab, section and responsive layout controls, see [DisplayParams](docs/DISPLAY-PARAMS.md) and the [full composition examples](#composition). The previews above illustrate installed examples; they do not claim to exhaust every supported layout.
+## Quick start
 
-## Expanded plot types
+<a id="start-here"></a>
 
-12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use a locally bundled Natural Earth 110m country map. SVG maps are not accepted. No online map service is required.
+From this repository, install Python with `python -m pip install ./python` and R with `R CMD INSTALL .`. The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.
 
-| Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |
-| --- | --- | --- | --- |
-| <a href="docs/NATIVE-DOMAINS.md#choropleth"><img src="man/figures/domains/Choropleth-python.png" width="172" alt="Choropleth installed native preview"></a><br>[`Choropleth`](docs/NATIVE-DOMAINS.md#choropleth) | <a href="docs/NATIVE-DOMAINS.md#themeriver"><img src="man/figures/domains/ThemeRiver-python.png" width="172" alt="ThemeRiver installed native preview"></a><br>[`ThemeRiver`](docs/NATIVE-DOMAINS.md#themeriver) | <a href="docs/NATIVE-DOMAINS.md#matrixheatmap"><img src="man/figures/domains/MatrixHeatmap-python.png" width="172" alt="MatrixHeatmap installed native preview"></a><br>[`MatrixHeatmap`](docs/NATIVE-DOMAINS.md#matrixheatmap) | <a href="docs/NATIVE-DOMAINS.md#groupedbars"><img src="man/figures/domains/GroupedBars-python.png" width="172" alt="Grouped bars installed native preview"></a><br>[`Grouped bars`](docs/NATIVE-DOMAINS.md#groupedbars) |
-| <a href="docs/NATIVE-DOMAINS.md#geopoints"><img src="man/figures/domains/GeoPoints-python.png" width="172" alt="GeoPoints installed native preview"></a><br>[`GeoPoints`](docs/NATIVE-DOMAINS.md#geopoints) | <a href="docs/NATIVE-DOMAINS.md#pictorialbar"><img src="man/figures/domains/PictorialBar-python.png" width="172" alt="PictorialBar installed native preview"></a><br>[`PictorialBar`](docs/NATIVE-DOMAINS.md#pictorialbar) | <a href="docs/NATIVE-DOMAINS.md#polarlines"><img src="man/figures/domains/PolarLines-python.png" width="172" alt="PolarLines installed native preview"></a><br>[`PolarLines`](docs/NATIVE-DOMAINS.md#polarlines) | <a href="docs/NATIVE-DOMAINS.md#stackedbars"><img src="man/figures/domains/StackedBars-python.png" width="172" alt="Stacked bars installed native preview"></a><br>[`Stacked bars`](docs/NATIVE-DOMAINS.md#stackedbars) |
-| <a href="docs/NATIVE-DOMAINS.md#geobubbles"><img src="man/figures/domains/GeoBubbles-python.png" width="172" alt="GeoBubbles installed native preview"></a><br>[`GeoBubbles`](docs/NATIVE-DOMAINS.md#geobubbles) | <a href="docs/NATIVE-DOMAINS.md#effectscatter"><img src="man/figures/domains/EffectScatter-python.png" width="172" alt="EffectScatter installed native preview"></a><br>[`EffectScatter`](docs/NATIVE-DOMAINS.md#effectscatter) | <a href="docs/NATIVE-DOMAINS.md#polarbars"><img src="man/figures/domains/PolarBars-python.png" width="172" alt="PolarBars installed native preview"></a><br>[`PolarBars`](docs/NATIVE-DOMAINS.md#polarbars) | <a href="docs/NATIVE-DOMAINS.md#stackedareas"><img src="man/figures/domains/StackedAreas-python.png" width="172" alt="Stacked areas installed native preview"></a><br>[`Stacked areas`](docs/NATIVE-DOMAINS.md#stackedareas) |
-| <a href="docs/NATIVE-DOMAINS.md#georoutes"><img src="man/figures/domains/GeoRoutes-python.png" width="172" alt="GeoRoutes installed native preview"></a><br>[`GeoRoutes`](docs/NATIVE-DOMAINS.md#georoutes) | <a href="docs/NATIVE-DOMAINS.md#flowgl"><img src="man/figures/domains/FlowGL-python.png" width="172" alt="FlowGL installed native preview"></a><br>[`FlowGL`](docs/NATIVE-DOMAINS.md#flowgl) | <a href="docs/NATIVE-DOMAINS.md#polarscatter"><img src="man/figures/domains/PolarScatter-python.png" width="172" alt="PolarScatter installed native preview"></a><br>[`PolarScatter`](docs/NATIVE-DOMAINS.md#polarscatter) | <a href="docs/NATIVE-DOMAINS.md#steplines"><img src="man/figures/domains/StepLines-python.png" width="172" alt="Step lines installed native preview"></a><br>[`Step lines`](docs/NATIVE-DOMAINS.md#steplines) |
-|  |  |  | <a href="docs/NATIVE-DOMAINS.md#smoothlines"><img src="man/figures/domains/SmoothLines-python.png" width="172" alt="Smooth lines installed native preview"></a><br>[`Smooth lines`](docs/NATIVE-DOMAINS.md#smoothlines) |
-
-[Capability ledger](inst/examples/plotengine/domains/CAPABILITIES.json): 28 distinct native series rendering types across the established adapters and this expansion; 45 named public plot constructors (33 families plus 12 domain constructors). Source-specific qualification and remaining outcomes are recorded separately.
-
-## Chart gallery
-
-
-Each full-sized picture introduces a family. Follow its link to minimal, labeled, grouped, themed and advanced examples in this README. These are actual installed outputs, not decorative concepts.
-
-Find a family below, or expand one category for visual previews. Every preview links to its full-size image. Family links land on a labeled disclosure; individual examples and themes also have direct anchors. Browser Find can reveal text inside disclosures.
-
-| See the result | Find your task and chart family |
-| --- | --- |
-| <a href="man/figures/readme-14/lines-single-minimal-python.png"><img src="man/figures/readme-14/lines-single-minimal-python.png" width="176" alt="Foundational visualizations - full-size native chart"></a> | **[Foundational visualizations](#gallery-foundational)**<br>Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.<br>[Areas](#areas) / [Bars](#bars) / [Funnel](#funnel) / [Gauge](#gauge) / [Lines](#lines) / [Pie](#pie) / [Points](#points) |
-| <a href="man/figures/readme-14/histogram-minimal-python.png"><img src="man/figures/readme-14/histogram-minimal-python.png" width="176" alt="Statistical and distribution visualizations - full-size native chart"></a> | **[Statistical and distribution visualizations](#gallery-statistical)**<br>Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.<br>[Boxes](#boxes) / [Diagnostics](#diagnostics) / [Distribution](#distribution) / [Forest](#forest) / [Histogram](#histogram) |
-| <a href="man/figures/readme-14/heatmap-minimal-python.png"><img src="man/figures/readme-14/heatmap-minimal-python.png" width="176" alt="Multivariate and scientific visualizations - full-size native chart"></a> | **[Multivariate and scientific visualizations](#gallery-scientific)**<br>Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.<br>[Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
-| <a href="man/figures/readme-14/network-minimal-python.png"><img src="man/figures/readme-14/network-minimal-python.png" width="176" alt="Relationships and hierarchies - full-size native chart"></a> | **[Relationships and hierarchies](#gallery-relationships)**<br>Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.<br>[Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
-| <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" width="176" alt="Temporal and dynamic visualization - full-size native chart"></a> | **[Temporal and dynamic visualization](#gallery-temporal)**<br>Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.<br>[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
-| <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" width="176" alt="Composition and display - full-size native chart"></a> | **[Composition and display](#gallery-composition)**<br>group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.<br>[Display, tabs, and sections](#composition) |
-| <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" width="176" alt="Customization and advanced APIs - full-size native chart"></a> | **[Customization and advanced APIs](#gallery-advanced)**<br>Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.<br>[Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
-
-<a id="gallery-foundational"></a>
-<details>
-<summary>Foundational visualizations - visual previews</summary>
-
-Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.
-
-| Preview | Preview |
-| --- | --- |
-| **[Lines](#lines)**<br>[![Lines](man/figures/readme-14/lines-single-minimal-python.png)](man/figures/readme-14/lines-single-minimal-python.png)<br>A line keeps every supplied point. A missing y stays missing. | **[Bars](#bars)**<br>[![Bars](man/figures/readme-14/bars-single-minimal-python.png)](man/figures/readme-14/bars-single-minimal-python.png)<br>Bars keep the supplied category order. Nothing is ranked unless you order the rows. |
-| **[Areas](#areas)**<br>[![Areas](man/figures/readme-14/areas-single-minimal-python.png)](man/figures/readme-14/areas-single-minimal-python.png)<br>An area is a line with a fill. The y values stay the values you supplied. | **[Points](#points)**<br>[![Points](man/figures/readme-14/points-single-minimal-python.png)](man/figures/readme-14/points-single-minimal-python.png)<br>Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated. |
-| **[Pie](#pie)**<br>[![Pie](man/figures/readme-14/pie-minimal-python.png)](man/figures/readme-14/pie-minimal-python.png)<br>Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you. | **[Funnel](#funnel)**<br>[![Funnel](man/figures/readme-14/funnel-minimal-python.png)](man/figures/readme-14/funnel-minimal-python.png)<br>Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display. |
-| **[Gauge](#gauge)**<br>[![Gauge](man/figures/readme-14/gauge-minimal-python.png)](man/figures/readme-14/gauge-minimal-python.png)<br>One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent. | [Explore Foundational visualizations](#foundational) |
-
-</details>
-
-<a id="gallery-statistical"></a>
-<details>
-<summary>Statistical and distribution visualizations - visual previews</summary>
-
-Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.
-
-| Preview | Preview |
-| --- | --- |
-| **[Histogram](#histogram)**<br>[![Histogram](man/figures/readme-14/histogram-minimal-python.png)](man/figures/readme-14/histogram-minimal-python.png)<br>Bins are the lower, upper, and count you supply. The chart does not bin raw observations. | **[Distribution](#distribution)**<br>[![Distribution](man/figures/readme-14/distribution-minimal-python.png)](man/figures/readme-14/distribution-minimal-python.png)<br>A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. DisplayParams=DisplayParams(type="grid") builds one chart per series. |
-| **[Boxes](#boxes)**<br>[![Boxes](man/figures/readme-14/boxes-minimal-python.png)](man/figures/readme-14/boxes-minimal-python.png)<br>Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers. | **[Forest](#forest)**<br>[![Forest](man/figures/readme-14/forest-minimal-python.png)](man/figures/readme-14/forest-minimal-python.png)<br>Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated. |
-| **[Diagnostics](#diagnostics)**<br>[![Diagnostics](man/figures/readme-14/diagnostics-minimal-python.png)](man/figures/readme-14/diagnostics-minimal-python.png)<br>Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model. | [Explore Statistical and distribution visualizations](#statistical) |
-
-</details>
-
-<a id="gallery-scientific"></a>
-<details>
-<summary>Multivariate and scientific visualizations - visual previews</summary>
-
-Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.
-
-| Preview | Preview |
-| --- | --- |
-| **[Heatmap](#heatmap)**<br>[![Heatmap](man/figures/readme-14/heatmap-minimal-python.png)](man/figures/readme-14/heatmap-minimal-python.png)<br>Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers. | **[Parallel coordinates](#parallel)**<br>[![Parallel coordinates](man/figures/readme-14/parallel-minimal-python.png)](man/figures/readme-14/parallel-minimal-python.png)<br>Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page. |
-| **[Candles](#candles)**<br>[![Candles](man/figures/readme-14/candles-minimal-python.png)](man/figures/readme-14/candles-minimal-python.png)<br>Each category has one open, close, low, and high. The chart does not repair an incomplete session. | **[Radar](#radar)**<br>[![Radar](man/figures/readme-14/radar-minimal-python.png)](man/figures/readme-14/radar-minimal-python.png)<br>One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized. |
-| **[Ternary](#ternary)**<br>[![Ternary](man/figures/readme-14/ternary-python.png)](man/figures/readme-14/ternary-python.png)<br>a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them. | **[Planar vectors](#vectors)**<br>[![Planar vectors](man/figures/readme-14/vectors-planar-python.png)](man/figures/readme-14/vectors-planar-python.png)<br>Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated. |
-| **[Surface, points, and paths](#surface)**<br>[![Surface, points, and paths](man/figures/readme-14/surface-minimal-python.png)](man/figures/readme-14/surface-minimal-python.png)<br>Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections. | **[Bar3D](#bar3d)**<br>[![Bar3D](man/figures/readme-14/bar3d-minimal-python.png)](man/figures/readme-14/bar3d-minimal-python.png)<br>Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned. |
-
-</details>
-
-<a id="gallery-relationships"></a>
-<details>
-<summary>Relationships and hierarchies - visual previews</summary>
-
-Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.
-
-| Preview | Preview |
-| --- | --- |
-| **[Network and Sankey](#network)**<br>[![Network and Sankey](man/figures/readme-14/network-minimal-python.png)](man/figures/readme-14/network-minimal-python.png)<br>Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated. | **[Chord](#chord)**<br>[![Chord](man/figures/readme-14/chord-minimal-python.png)](man/figures/readme-14/chord-minimal-python.png)<br>Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total. |
-| **[Treemap and sunburst](#hierarchy)**<br>[![Treemap and sunburst](man/figures/readme-14/treemap-minimal-python.png)](man/figures/readme-14/treemap-minimal-python.png)<br>id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents. | **[Tree](#tree)**<br>[![Tree](man/figures/readme-14/tree-minimal-python.png)](man/figures/readme-14/tree-minimal-python.png)<br>id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial. |
-| **[Scene](#scene)**<br>[![Scene](man/figures/readme-14/scene-minimal-python.png)](man/figures/readme-14/scene-minimal-python.png)<br>A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. | [Explore Relationships and hierarchies](#relationships) |
-
-</details>
-
-<a id="gallery-temporal"></a>
-<details>
-<summary>Temporal and dynamic visualization - visual previews</summary>
-
-Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
-
-| Preview | Preview |
-| --- | --- |
-| **[Calendar](#calendar)**<br>[![Calendar](man/figures/readme-14/calendar-minimal-python.png)](man/figures/readme-14/calendar-minimal-python.png)<br>Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day. | **[Transitions](#transitions)**<br>[![Transitions](man/figures/readme-14/transitions-minimal-python.png)](man/figures/readme-14/transitions-minimal-python.png)<br>The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart. |
-| **[Evolution](#evolution)**<br>[![Evolution](man/figures/readme-14/evolution-minimal-python.png)](man/figures/readme-14/evolution-minimal-python.png)<br>Playback walks supplied states. time and keys are required. The player does not interpolate a new observation. | **[World](#world)**<br>[![World](man/figures/readme-14/world-minimal-python.png)](man/figures/readme-14/world-minimal-python.png)<br>A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays. |
-
-</details>
-
-<a id="gallery-composition"></a>
-<details>
-<summary>Composition and display - visual previews</summary>
-
-group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
-
-| Preview | Preview |
-| --- | --- |
-| **[Display, tabs, and sections](#composition)**<br>[![Display, tabs, and sections](man/figures/readme-14/display-minimal-python.png)](man/figures/readme-14/display-minimal-python.png)<br>Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition. | [Explore Composition and display](#composition) |
-
-</details>
-
-<a id="gallery-advanced"></a>
-<details>
-<summary>Customization and advanced APIs - visual previews</summary>
-
-Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
-
-| Preview | Preview |
-| --- | --- |
-| **[Lifecycle, discovery, parameters, and themes](#lifecycle)**<br>[![Lifecycle, discovery, parameters, and themes](man/figures/readme-14/lifecycle-python.png)](man/figures/readme-14/lifecycle-python.png)<br>The same chart object is what you customize, save, and reopen. | [Explore Customization and advanced APIs](#advanced) |
-
-</details>
-
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
-
-## Start here
-
-
-A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings. Omit `theme` to use Nocturne.
+A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings.
 
 ![Start here - Python](man/figures/readme-14/lines-single-minimal-python.png)
 
@@ -239,7 +112,7 @@ chart <- Lines(
 
 </details>
 
-## Three levels of control
+## Core concepts
 
 <a id="three-levels"></a>
 
@@ -249,378 +122,134 @@ chart <- Lines(
 
 Typed configuration parameters and their constructors share the same PascalCase `Params` name, recursively. Ordinary values keep native descriptive names; callbacks use explicit `JS`-suffixed arguments and still require Trust. Axes use the explicit `axis` selector to route an x/y axis or secondary index. There is no `native` dictionary escape hatch or retired `customize` method in these programs.
 
-The same counter ledger, with more control each time.
+A chart type is the geometry: a line, a map, a tree. A display type is the placement: one chart, a grid, tabs, sections, or a board. [Display types](#display-types) shows every placement. Chart families follow.
 
 <details>
-<summary><a id="example-api-level-customize"></a>Retained labels, legend, zoom, and theme</summary>
+<summary>How PlotEngine treats supplied values, scientific context and provenance</summary>
 
-Update and Update edit the retained chart. The series are not rebuilt from the table.
+PlotEngine draws a chart from a table you have already prepared. It is for R and Python analysts who want the scientific numbers to stay the numbers they supplied, and who still want a chart they can title, zoom, group, save, and reopen.
 
-<details>
-<summary>Python / Polars</summary>
+A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.
 
-```python
-import polars as pl
+The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. Within grouped constructors, use `DisplayParams=DisplayParams(...)`; [typed display settings](docs/DISPLAY-PARAMS.md) expose grids, tabs, sections and responsive layouts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
 
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.Lines(
-    data=sales,
-    x='month',
-    y='amount',
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-)
-
-chart = pe.Update(
-    chart,
-    theme='editorial',
-    LegendParams=pe.LegendParams(
-        show=True,
-        left='center',
-        top=None,
-        bottom=8,
-        orient='horizontal',
-    ),
-    DataZoomParams=pe.DataZoomParams(
-        InsideZoomParams=pe.InsideZoomParams(
-            filterMode='none',
-        ),
-        SliderZoomParams=pe.SliderZoomParams(
-            filterMode='none',
-            bottom=38,
-        ),
-    ),
-    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
-)
-```
-
-![Retained labels, legend, zoom, and theme - Python / Polars](man/figures/readme-14/api-level-customize-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-customize.py)
+This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/bb42b5f25b908d25706591798ade181985b570a1/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.
 
 </details>
 
+Axis fitting, straight connections, legend names, and provenance captions are stated in [Default presentation contracts](#default-presentation-contracts).
+
+## Chart types
+
+<a id="chart-gallery"></a>
+
+Each full-sized picture introduces a family. Follow its link to minimal, labeled, grouped, themed and advanced examples in this README. These are actual installed outputs, not decorative concepts.
+
+Find a family below, or expand one category for visual previews. Every preview links to its full-size image. Family links land on a labeled disclosure; individual examples and themes also have direct anchors. Browser Find can reveal text inside disclosures.
+
+| See the result | Find your task and chart family |
+| --- | --- |
+| <a href="man/figures/readme-14/lines-single-minimal-python.png"><img src="man/figures/readme-14/lines-single-minimal-python.png" width="176" alt="Foundational visualizations - full-size native chart"></a> | **[Foundational visualizations](#gallery-foundational)**<br>Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.<br>[Areas](#areas) / [Bars](#bars) / [Funnel](#funnel) / [Gauge](#gauge) / [Lines](#lines) / [Pie](#pie) / [Points](#points) |
+| <a href="man/figures/readme-14/histogram-minimal-python.png"><img src="man/figures/readme-14/histogram-minimal-python.png" width="176" alt="Statistical and distribution visualizations - full-size native chart"></a> | **[Statistical and distribution visualizations](#gallery-statistical)**<br>Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.<br>[Boxes](#boxes) / [Diagnostics](#diagnostics) / [Distribution](#distribution) / [Forest](#forest) / [Histogram](#histogram) |
+| <a href="man/figures/readme-14/heatmap-minimal-python.png"><img src="man/figures/readme-14/heatmap-minimal-python.png" width="176" alt="Multivariate and scientific visualizations - full-size native chart"></a> | **[Multivariate and scientific visualizations](#gallery-scientific)**<br>Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.<br>[Bar3D](#bar3d) / [Candles](#candles) / [Heatmap](#heatmap) / [Parallel](#parallel) / [Path3D](#surface) / [Points3D](#surface) / [Radar](#radar) / [Surface3D](#surface) / [SurfaceViews](#surface) / [Ternary](#ternary) / [Vectors](#vectors) / [Vectors3D](#surface) |
+| <a href="#geographic-and-native-charts"><img src="man/figures/domains/Choropleth-python.png" width="176" alt="Geographic and native charts"></a> | **[Geographic and native charts](#geographic-and-native-charts)**<br>Maps, streams, polar geometry, matrix cells, and grouped, stacked, stepped, and smoothed drawings on the shared engines.<br>[Choropleth](docs/NATIVE-DOMAINS.md#choropleth) / [GeoPoints](docs/NATIVE-DOMAINS.md#geopoints) / [GeoBubbles](docs/NATIVE-DOMAINS.md#geobubbles) / [GeoRoutes](docs/NATIVE-DOMAINS.md#georoutes) / [Open the set](#geographic-and-native-charts) |
+| <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" width="176" alt="Temporal and dynamic visualization - full-size native chart"></a> | **[Temporal and dynamic visualization](#gallery-temporal)**<br>Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.<br>[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world) |
+| <a href="man/figures/readme-14/network-minimal-python.png"><img src="man/figures/readme-14/network-minimal-python.png" width="176" alt="Relationships and hierarchies - full-size native chart"></a> | **[Relationships and hierarchies](#gallery-relationships)**<br>Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.<br>[Chord](#chord) / [Network](#network) / [Sankey](#network) / [Scene](#scene) / [Sunburst](#hierarchy) / [Tree](#tree) / [Treemap](#hierarchy) |
+| <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" width="176" alt="Composition and display - full-size native chart"></a> | **[Composition and display](#gallery-composition)**<br>group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.<br>[Display, tabs, and sections](#composition) |
+| <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" width="176" alt="Customization and advanced APIs - full-size native chart"></a> | **[Customization and advanced APIs](#gallery-advanced)**<br>Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.<br>[Lifecycle, discovery, parameters, and themes](#lifecycle-examples) |
+
+<a id="gallery-foundational"></a>
 <details>
-<summary>R / data.table</summary>
+<summary>Foundational visualizations - visual previews</summary>
 
-```r
-library(PlotEngine)
+Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary first calls: a table, the columns, and a title.
 
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- Lines(
-  data = sales,
-  x = "month",
-  y = "amount",
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
-)
-
-chart <- Update(
-  chart,
-  theme = "editorial",
-  LegendParams = LegendParams(
-    show = TRUE,
-    left = "center",
-    top = NULL,
-    bottom = 8,
-    orient = "horizontal"
-  ),
-  DataZoomParams = DataZoomParams(
-    InsideZoomParams = InsideZoomParams(
-      filterMode = "none"
-    ),
-    SliderZoomParams = SliderZoomParams(
-      filterMode = "none",
-      bottom = 38
-    )
-  ),
-  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
-)
-```
-
-![Retained labels, legend, zoom, and theme - R / data.table](man/figures/readme-14/api-level-customize-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-customize.R)
+| Preview | Preview |
+| --- | --- |
+| **[Lines](#lines)**<br>[![Lines](man/figures/readme-14/lines-single-minimal-python.png)](man/figures/readme-14/lines-single-minimal-python.png)<br>A line keeps every supplied point. A missing y stays missing. | **[Bars](#bars)**<br>[![Bars](man/figures/readme-14/bars-single-minimal-python.png)](man/figures/readme-14/bars-single-minimal-python.png)<br>Bars keep the supplied category order. Nothing is ranked unless you order the rows. |
+| **[Areas](#areas)**<br>[![Areas](man/figures/readme-14/areas-single-minimal-python.png)](man/figures/readme-14/areas-single-minimal-python.png)<br>An area is a line with a fill. The y values stay the values you supplied. | **[Points](#points)**<br>[![Points](man/figures/readme-14/points-single-minimal-python.png)](man/figures/readme-14/points-single-minimal-python.png)<br>Points plot supplied coordinates. The examples use group for series colors and the ordinary symbolSize value for marker sizing; no score is estimated. |
+| **[Pie](#pie)**<br>[![Pie](man/figures/readme-14/pie-minimal-python.png)](man/figures/readme-14/pie-minimal-python.png)<br>Slice size is the supplied value. A hole makes a donut. A rose keeps one outer radius. No share is computed for you. | **[Funnel](#funnel)**<br>[![Funnel](man/figures/readme-14/funnel-minimal-python.png)](man/figures/readme-14/funnel-minimal-python.png)<br>Stage names are unique inside one funnel. The examples order the supplied rows before construction; native sorting after admission is protected as geometry. Grouped stages can form independent charts, and separately constructed funnels compose with Display. |
+| **[Gauge](#gauge)**<br>[![Gauge](man/figures/readme-14/gauge-minimal-python.png)](man/figures/readme-14/gauge-minimal-python.png)<br>One row is one gauge. min and max are the scale you supply. The value is not clipped into that scale, and it is not turned into a percent. | [Explore Foundational visualizations](#foundational) |
 
 </details>
 
-</details>
-
+<a id="gallery-statistical"></a>
 <details>
-<summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
+<summary>Statistical and distribution visualizations - visual previews</summary>
 
-NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
+Histograms, supplied curves, boxes, forests, and diagnostics. The numbers are the ones you supply. The chart does not bin, estimate, or recalculate an interval.
 
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(
-        pe.SeriesParams(
-            type='line',
-            data=sales['amount'].to_list(),
-        ),
-    ),
-    XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
-    YAxisParams=pe.YAxisParams(type='value'),
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-)
-
-chart = pe.Update(
-    chart,
-    AxisParams=pe.AxisParams(axis='y', name='Takings'),
-)
-```
-
-![The same chart with typed native configuration - Python / Polars](man/figures/readme-14/api-level-spec-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-spec.py)
+| Preview | Preview |
+| --- | --- |
+| **[Histogram](#histogram)**<br>[![Histogram](man/figures/readme-14/histogram-minimal-python.png)](man/figures/readme-14/histogram-minimal-python.png)<br>Bins are the lower, upper, and count you supply. The chart does not bin raw observations. | **[Distribution](#distribution)**<br>[![Distribution](man/figures/readme-14/distribution-minimal-python.png)](man/figures/readme-14/distribution-minimal-python.png)<br>A density here is a supplied curve, not a density estimated from raw points. kind selects density, histogram, or qq and draws it with Lines, Bars, or Points. group overlays series. DisplayParams=DisplayParams(type="grid") builds one chart per series. |
+| **[Boxes](#boxes)**<br>[![Boxes](man/figures/readme-14/boxes-minimal-python.png)](man/figures/readme-14/boxes-minimal-python.png)<br>Each row is one five-number summary you already computed. Outliers are a second supplied table, matched on the box label. They are not estimated. A grouped box chart does not take that outlier table; build one chart per group, or compose charts that already have their own outliers. | **[Forest](#forest)**<br>[![Forest](man/figures/readme-14/forest-minimal-python.png)](man/figures/readme-14/forest-minimal-python.png)<br>Each row is one named study, a supplied estimate, and a supplied interval. label is the name. estimate, lower, and upper are preserved. The interval is not pooled or recalculated. |
+| **[Diagnostics](#diagnostics)**<br>[![Diagnostics](man/figures/readme-14/diagnostics-minimal-python.png)](man/figures/readme-14/diagnostics-minimal-python.png)<br>Residuals, calibration, and ROC views plot the coordinates you supply. The kind selects the presentation, not a model. | [Explore Statistical and distribution visualizations](#statistical) |
 
 </details>
 
+<a id="gallery-scientific"></a>
 <details>
-<summary>R / data.table</summary>
+<summary>Multivariate and scientific visualizations - visual previews</summary>
 
-```r
-library(PlotEngine)
+Heatmaps, parallel axes, candles, radar profiles, ternary components, planar and spatial vectors, surfaces, and 3D bars. Geometry stays on the supplied coordinates.
 
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- NativeChart(
-  SeriesParams = ComponentsParams(
-    SeriesParams(
-      type = "line",
-      data = sales[["amount"]]
-    )
-  ),
-  XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
-  YAxisParams = YAxisParams(type = "value"),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
-)
-
-chart <- Update(
-  chart,
-  AxisParams = AxisParams(axis = "y", name = "Takings")
-)
-```
-
-![The same chart with typed native configuration - R / data.table](man/figures/readme-14/api-level-spec-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-spec.R)
+| Preview | Preview |
+| --- | --- |
+| **[Heatmap](#heatmap)**<br>[![Heatmap](man/figures/readme-14/heatmap-minimal-python.png)](man/figures/readme-14/heatmap-minimal-python.png)<br>Each cell is a supplied x, y, and value. The color scale is display, not a normalization of the numbers. | **[Parallel coordinates](#parallel)**<br>[![Parallel coordinates](man/figures/readme-14/parallel-minimal-python.png)](man/figures/readme-14/parallel-minimal-python.png)<br>Each column is one supplied measurement and keeps its own range. ticket, wait, remake, and score are not rescaled onto one axis. Five or more axes keep that rule and use the dense axis treatment on a narrower page. |
+| **[Candles](#candles)**<br>[![Candles](man/figures/readme-14/candles-minimal-python.png)](man/figures/readme-14/candles-minimal-python.png)<br>Each category has one open, close, low, and high. The chart does not repair an incomplete session. | **[Radar](#radar)**<br>[![Radar](man/figures/readme-14/radar-minimal-python.png)](man/figures/readme-14/radar-minimal-python.png)<br>One row is one profile. Every variable needs an explicit min and max, and every value must sit inside those bounds. Values are not normalized. |
+| **[Ternary](#ternary)**<br>[![Ternary](man/figures/readme-14/ternary-python.png)](man/figures/readme-14/ternary-python.png)<br>a, b, and c are supplied fractional components. The chart does not check that they sum to one, and it does not normalize them. | **[Planar vectors](#vectors)**<br>[![Planar vectors](man/figures/readme-14/vectors-planar-python.png)](man/figures/readme-14/vectors-planar-python.png)<br>Each row is a supplied origin and endpoint on a plane. The segment is the two points. Nothing is integrated. |
+| **[Surface, points, and paths](#surface)**<br>[![Surface, points, and paths](man/figures/readme-14/surface-minimal-python.png)](man/figures/readme-14/surface-minimal-python.png)<br>Scientific geometry uses the coordinates you supply. The Path3D examples explicitly name trajectory and vertex-order columns in both languages. SurfaceViews composes the supplied grid and two supplied sections. | **[Bar3D](#bar3d)**<br>[![Bar3D](man/figures/readme-14/bar3d-minimal-python.png)](man/figures/readme-14/bar3d-minimal-python.png)<br>Each bar is a supplied x, y, and signed height. Duplicate positions are refused. Nothing is binned. |
 
 </details>
 
-</details>
-
+<a id="gallery-temporal"></a>
 <details>
-<summary><a id="example-api-level-native"></a>Native legend gap, then a retained legend move</summary>
+<summary>Temporal and dynamic visualization - visual previews</summary>
 
-legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line.
+Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
 
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.Lines(
-    data=sales,
-    x='month',
-    y='amount',
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-    LegendParams=pe.LegendParams(
-        itemGap=28,
-    ),
-    TooltipParams=pe.TooltipParams(
-        confine=True,
-    ),
-)
-
-chart = pe.Update(
-    chart,
-    LegendParams=pe.LegendParams(
-        show=True,
-        left='center',
-        top=None,
-        bottom=8,
-        orient='horizontal',
-    ),
-    DataZoomParams=pe.DataZoomParams(
-        InsideZoomParams=pe.InsideZoomParams(
-            filterMode='none',
-        ),
-        SliderZoomParams=pe.SliderZoomParams(
-            filterMode='none',
-            bottom=38,
-        ),
-    ),
-    AxisParams=pe.AxisParams(axis='y', name='Takings'),
-)
-```
-
-![Native legend gap, then a retained legend move - Python / Polars](man/figures/readme-14/api-level-native-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-native.py)
+| Preview | Preview |
+| --- | --- |
+| **[Calendar](#calendar)**<br>[![Calendar](man/figures/readme-14/calendar-minimal-python.png)](man/figures/readme-14/calendar-minimal-python.png)<br>Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day. | **[Transitions](#transitions)**<br>[![Transitions](man/figures/readme-14/transitions-minimal-python.png)](man/figures/readme-14/transitions-minimal-python.png)<br>The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart. |
+| **[Evolution](#evolution)**<br>[![Evolution](man/figures/readme-14/evolution-minimal-python.png)](man/figures/readme-14/evolution-minimal-python.png)<br>Playback walks supplied states. time and keys are required. The player does not interpolate a new observation. | **[World](#world)**<br>[![World](man/figures/readme-14/world-minimal-python.png)](man/figures/readme-14/world-minimal-python.png)<br>A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays. |
 
 </details>
 
+<a id="gallery-relationships"></a>
 <details>
-<summary>R / data.table</summary>
+<summary>Relationships and hierarchies - visual previews</summary>
 
-```r
-library(PlotEngine)
+Networks, chords, Sankey flows, trees, treemaps, sunbursts, and process scenes. Parents, endpoints, and values come from the tables.
 
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- Lines(
-  data = sales,
-  x = "month",
-  y = "amount",
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  ),
-  LegendParams = LegendParams(
-    itemGap = 28
-  ),
-  TooltipParams = TooltipParams(
-    confine = TRUE
-  )
-)
-
-chart <- Update(
-  chart,
-  LegendParams = LegendParams(
-    show = TRUE,
-    left = "center",
-    top = NULL,
-    bottom = 8,
-    orient = "horizontal"
-  ),
-  DataZoomParams = DataZoomParams(
-    InsideZoomParams = InsideZoomParams(
-      filterMode = "none"
-    ),
-    SliderZoomParams = SliderZoomParams(
-      filterMode = "none",
-      bottom = 38
-    )
-  ),
-  AxisParams = AxisParams(axis = "y", name = "Takings")
-)
-```
-
-![Native legend gap, then a retained legend move - R / data.table](man/figures/readme-14/api-level-native-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-native.R)
+| Preview | Preview |
+| --- | --- |
+| **[Network and Sankey](#network)**<br>[![Network and Sankey](man/figures/readme-14/network-minimal-python.png)](man/figures/readme-14/network-minimal-python.png)<br>Nodes and links are the rows you supply. A zero weight stays zero. Nothing is balanced or aggregated. | **[Chord](#chord)**<br>[![Chord](man/figures/readme-14/chord-minimal-python.png)](man/figures/readme-14/chord-minimal-python.png)<br>Each ribbon is a supplied nonnegative mass. The angles are the chord layout. The chart does not add those masses into a node total. |
+| **[Treemap and sunburst](#hierarchy)**<br>[![Treemap and sunburst](man/figures/readme-14/treemap-minimal-python.png)](man/figures/readme-14/treemap-minimal-python.png)<br>id and parent are the structure. value is supplied shelf area, and the chart keeps that number. roots must name every parentless id. A child total above its parent is refused. The parent is not replaced by the sum of its children. These charts are not partitioned by group: splitting the table would drop parents. | **[Tree](#tree)**<br>[![Tree](man/figures/readme-14/tree-minimal-python.png)](man/figures/readme-14/tree-minimal-python.png)<br>id and parent are the reporting lines. A missing parent is a root. value is the people in that role, not a subtree total. The layout is orthogonal or radial. |
+| **[Scene](#scene)**<br>[![Scene](man/figures/readme-14/scene-minimal-python.png)](man/figures/readme-14/scene-minimal-python.png)<br>A scene places the supplied process. Relationship endpoints must exist on the node table. Layout is supplied coordinates, layered ranks, circular, or force. R force and circular accept plain nodes and relationships. Groups, annotations, and custom node dimensions stay on supplied and layered scenes. | [Explore Relationships and hierarchies](#relationships) |
 
 </details>
+
+<a id="gallery-composition"></a>
+<details>
+<summary>Composition and display - visual previews</summary>
+
+group and DisplayParams on a constructor build series or one chart per group. Display, tabs, and sections place charts you already built, including different families.
+
+| Preview | Preview |
+| --- | --- |
+| **[Display, tabs, and sections](#composition)**<br>[![Display, tabs, and sections](man/figures/readme-14/display-minimal-python.png)](man/figures/readme-14/display-minimal-python.png)<br>Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition. | [Explore Composition and display](#composition) |
+
+</details>
+
+<a id="gallery-advanced"></a>
+<details>
+<summary>Customization and advanced APIs - visual previews</summary>
+
+Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
+
+| Preview | Preview |
+| --- | --- |
+| **[Lifecycle, discovery, parameters, and themes](#lifecycle)**<br>[![Lifecycle, discovery, parameters, and themes](man/figures/readme-14/lifecycle-python.png)](man/figures/readme-14/lifecycle-python.png)<br>The same chart object is what you customize, save, and reopen. | [Explore Customization and advanced APIs](#advanced) |
 
 </details>
 
@@ -639,7 +268,7 @@ Lines, bars, areas, points, pies, funnels, and gauges. These are the ordinary fi
 A line keeps every supplied point. A missing y stays missing.
 
 <details>
-<summary>Explore Lines - 13 examples, from minimal to advanced</summary>
+<summary>Explore Lines - 7 examples, from minimal to advanced</summary>
 
 <details>
 <summary><a id="example-lines-single-minimal"></a>Single series, minimal</summary>
@@ -1262,718 +891,6 @@ chart <- Lines(
 ![Grouped series, stacked or layered - R / data.table](man/figures/readme-14/lines-grouped-advanced-r.png)
 
 [Complete executable R / data.table](inst/examples/plotengine/readme/lines-grouped-advanced.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-facet-minimal"></a>One chart per counter</summary>
-
-group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    DisplayParams=pe.DisplayParams(
-        type='grid',
-    ),
-    TitleParams=pe.TitleParams(text='Counter takings'),
-)
-```
-
-![One chart per counter - Python / Polars](man/figures/readme-14/lines-facet-minimal-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-minimal.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  DisplayParams = DisplayParams(
-    type = "grid"
-  ),
-  TitleParams = TitleParams(text = "Counter takings")
-)
-```
-
-![One chart per counter - R / data.table](man/figures/readme-14/lines-facet-minimal-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-minimal.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-facet-common"></a>Three columns of independent charts</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    DisplayParams=pe.DisplayParams(
-        type='grid',
-        columns=3,
-    ),
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-    AxisParams=pe.AxisParams(axis='y', name='Takings'),
-)
-```
-
-![Three columns of independent charts - Python / Polars](man/figures/readme-14/lines-facet-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  DisplayParams = DisplayParams(
-    type = "grid",
-    columns = 3
-  ),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  ),
-  AxisParams = AxisParams(axis = "y", name = "Takings")
-)
-```
-
-![Three columns of independent charts - R / data.table](man/figures/readme-14/lines-facet-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-facet-advanced"></a>Independent charts, one column</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    DisplayParams=pe.DisplayParams(
-        type='grid',
-        columns=1,
-        gap=12,
-    ),
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-    theme='aurora',
-    DataZoomParams=pe.DataZoomParams(
-        InsideZoomParams=pe.InsideZoomParams(
-            filterMode='none',
-        ),
-        SliderZoomParams=pe.SliderZoomParams(
-            filterMode='none',
-            bottom=38,
-        ),
-    ),
-)
-```
-
-![Independent charts, one column - Python / Polars](man/figures/readme-14/lines-facet-advanced-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-advanced.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  DisplayParams = DisplayParams(
-    type = "grid",
-    columns = 1,
-    gap = 12
-  ),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  ),
-  theme = "aurora",
-  DataZoomParams = DataZoomParams(
-    InsideZoomParams = InsideZoomParams(
-      filterMode = "none"
-    ),
-    SliderZoomParams = SliderZoomParams(
-      filterMode = "none",
-      bottom = 38
-    )
-  )
-)
-```
-
-![Independent charts, one column - R / data.table](man/figures/readme-14/lines-facet-advanced-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-advanced.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-display-tabs"></a>Independent charts in tabs</summary>
-
-Each tab is its own chart, with its own zoom, legend, and toolbox.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    DisplayParams=pe.DisplayParams(
-        type='tabs',
-    ),
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-)
-```
-
-![Independent charts in tabs - Python / Polars](man/figures/readme-14/lines-display-tabs-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-tabs.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  DisplayParams = DisplayParams(
-    type = "tabs"
-  ),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
-)
-```
-
-![Independent charts in tabs - R / data.table](man/figures/readme-14/lines-display-tabs-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-tabs.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-display-sections"></a>Independent charts in sections</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    DisplayParams=pe.DisplayParams(
-        type='sections',
-    ),
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-)
-```
-
-![Independent charts in sections - Python / Polars](man/figures/readme-14/lines-display-sections-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-sections.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  DisplayParams = DisplayParams(
-    type = "sections"
-  ),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
-)
-```
-
-![Independent charts in sections - R / data.table](man/figures/readme-14/lines-display-sections-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-sections.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-lines-display-layout"></a>Asymmetric responsive layout</summary>
-
-The layout names are the group levels. At 700px the span clears and the three charts stack.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales_region = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
-            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
-            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
-            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
-            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
-        ],
-    },
-)
-
-print(sales_region)
-
-chart = pe.Lines(
-    data=sales_region,
-    x='month',
-    y='amount',
-    group='region',
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-    DisplayParams=pe.DisplayParams(
-        type='grid',
-        layout=['Harbor Harbor', 'Market Garden'],
-        widths=[2, 1],
-        breakpoints=pe.ComponentsParams(
-            pe.DisplayBreakpointParams(
-                max_width=700,
-                layout=['Harbor', 'Market', 'Garden'],
-            ),
-        ),
-    ),
-)
-```
-
-![Asymmetric responsive layout - Python / Polars](man/figures/readme-14/lines-display-layout-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-layout.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales_region <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
-    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
-    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
-    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
-  )
-)
-
-print(sales_region)
-
-chart <- Lines(
-  data = sales_region,
-  x = "month",
-  y = "amount",
-  group = "region",
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  ),
-  DisplayParams = DisplayParams(
-    type = "grid",
-    layout = c("Harbor Harbor", "Market Garden"),
-    widths = c(2, 1),
-    breakpoints = ComponentsParams(
-      DisplayBreakpointParams(
-        max_width = 700,
-        layout = c("Harbor", "Market", "Garden")
-      )
-    )
-  )
-)
-```
-
-![Asymmetric responsive layout - R / data.table](man/figures/readme-14/lines-display-layout-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-layout.R)
 
 </details>
 
@@ -5854,7 +4771,7 @@ chart <- Gauge(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
 ## Statistical and distribution visualizations
 
@@ -7300,7 +6217,7 @@ chart <- Diagnostics(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
 ## Multivariate and scientific visualizations
 
@@ -9820,7 +8737,1515 @@ chart <- Bar3D(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
+
+## Geographic and native charts
+
+12 additional named plot types use shared native engines. Grouped, stacked, stepped and smoothed charts are parameters of Bars, Areas and Lines. [Full-size views, complete R/Python programs and bounds](docs/NATIVE-DOMAINS.md). Geographic examples use a locally bundled Natural Earth 110m country map. SVG maps are not accepted. No online map service is required.
+
+| Geographic | Native flow and symbols | Matrix and polar | Grouped, stacked, stepped, smoothed |
+| --- | --- | --- | --- |
+| <a href="docs/NATIVE-DOMAINS.md#choropleth"><img src="man/figures/domains/Choropleth-python.png" width="172" alt="Choropleth installed native preview"></a><br>[`Choropleth`](docs/NATIVE-DOMAINS.md#choropleth) | <a href="docs/NATIVE-DOMAINS.md#themeriver"><img src="man/figures/domains/ThemeRiver-python.png" width="172" alt="ThemeRiver installed native preview"></a><br>[`ThemeRiver`](docs/NATIVE-DOMAINS.md#themeriver) | <a href="docs/NATIVE-DOMAINS.md#matrixheatmap"><img src="man/figures/domains/MatrixHeatmap-python.png" width="172" alt="MatrixHeatmap installed native preview"></a><br>[`MatrixHeatmap`](docs/NATIVE-DOMAINS.md#matrixheatmap) | <a href="docs/NATIVE-DOMAINS.md#groupedbars"><img src="man/figures/domains/GroupedBars-python.png" width="172" alt="Grouped bars installed native preview"></a><br>[`Grouped bars`](docs/NATIVE-DOMAINS.md#groupedbars) |
+| <a href="docs/NATIVE-DOMAINS.md#geopoints"><img src="man/figures/domains/GeoPoints-python.png" width="172" alt="GeoPoints installed native preview"></a><br>[`GeoPoints`](docs/NATIVE-DOMAINS.md#geopoints) | <a href="docs/NATIVE-DOMAINS.md#pictorialbar"><img src="man/figures/domains/PictorialBar-python.png" width="172" alt="PictorialBar installed native preview"></a><br>[`PictorialBar`](docs/NATIVE-DOMAINS.md#pictorialbar) | <a href="docs/NATIVE-DOMAINS.md#polarlines"><img src="man/figures/domains/PolarLines-python.png" width="172" alt="PolarLines installed native preview"></a><br>[`PolarLines`](docs/NATIVE-DOMAINS.md#polarlines) | <a href="docs/NATIVE-DOMAINS.md#stackedbars"><img src="man/figures/domains/StackedBars-python.png" width="172" alt="Stacked bars installed native preview"></a><br>[`Stacked bars`](docs/NATIVE-DOMAINS.md#stackedbars) |
+| <a href="docs/NATIVE-DOMAINS.md#geobubbles"><img src="man/figures/domains/GeoBubbles-python.png" width="172" alt="GeoBubbles installed native preview"></a><br>[`GeoBubbles`](docs/NATIVE-DOMAINS.md#geobubbles) | <a href="docs/NATIVE-DOMAINS.md#effectscatter"><img src="man/figures/domains/EffectScatter-python.png" width="172" alt="EffectScatter installed native preview"></a><br>[`EffectScatter`](docs/NATIVE-DOMAINS.md#effectscatter) | <a href="docs/NATIVE-DOMAINS.md#polarbars"><img src="man/figures/domains/PolarBars-python.png" width="172" alt="PolarBars installed native preview"></a><br>[`PolarBars`](docs/NATIVE-DOMAINS.md#polarbars) | <a href="docs/NATIVE-DOMAINS.md#stackedareas"><img src="man/figures/domains/StackedAreas-python.png" width="172" alt="Stacked areas installed native preview"></a><br>[`Stacked areas`](docs/NATIVE-DOMAINS.md#stackedareas) |
+| <a href="docs/NATIVE-DOMAINS.md#georoutes"><img src="man/figures/domains/GeoRoutes-python.png" width="172" alt="GeoRoutes installed native preview"></a><br>[`GeoRoutes`](docs/NATIVE-DOMAINS.md#georoutes) | <a href="docs/NATIVE-DOMAINS.md#flowgl"><img src="man/figures/domains/FlowGL-python.png" width="172" alt="FlowGL installed native preview"></a><br>[`FlowGL`](docs/NATIVE-DOMAINS.md#flowgl) | <a href="docs/NATIVE-DOMAINS.md#polarscatter"><img src="man/figures/domains/PolarScatter-python.png" width="172" alt="PolarScatter installed native preview"></a><br>[`PolarScatter`](docs/NATIVE-DOMAINS.md#polarscatter) | <a href="docs/NATIVE-DOMAINS.md#steplines"><img src="man/figures/domains/StepLines-python.png" width="172" alt="Step lines installed native preview"></a><br>[`Step lines`](docs/NATIVE-DOMAINS.md#steplines) |
+|  |  |  | <a href="docs/NATIVE-DOMAINS.md#smoothlines"><img src="man/figures/domains/SmoothLines-python.png" width="172" alt="Smooth lines installed native preview"></a><br>[`Smooth lines`](docs/NATIVE-DOMAINS.md#smoothlines) |
+
+[Capability ledger](inst/examples/plotengine/domains/CAPABILITIES.json): 28 distinct native series rendering types across the established adapters and this expansion; 45 named public plot constructors (33 families plus 12 domain constructors). Source-specific qualification and remaining outcomes are recorded separately.
+
+
+## Temporal and dynamic visualization
+
+<a id="temporal"></a>
+
+Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
+
+[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world)
+
+<a id="calendar"></a>
+
+### Calendar <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" align="right" width="160" alt="Calendar - open full-size rendered example"></a>
+
+Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
+
+<details>
+<summary>Explore Calendar - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-calendar-minimal"></a>Supplied days</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
+
+print(calendar_days)
+
+chart = pe.Calendar(
+    data=calendar_days,
+    date='day',
+    value='n',
+    TitleParams=pe.TitleParams(text='January'),
+)
+```
+
+![Supplied days - Python / Polars](man/figures/readme-14/calendar-minimal-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-minimal.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+calendar_days <- data.table(
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
+)
+
+print(calendar_days)
+
+chart <- Calendar(
+  data = calendar_days,
+  date = "day",
+  value = "n",
+  TitleParams = TitleParams(text = "January")
+)
+```
+
+![Supplied days - R / data.table](man/figures/readme-14/calendar-minimal-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-minimal.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-calendar-common"></a>An explicit month</summary>
+
+date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
+
+print(calendar_days)
+
+chart = pe.Calendar(
+    data=calendar_days,
+    date='day',
+    value='n',
+    date_range=['2026-01-01', '2026-01-31'],
+    TitleParams=pe.TitleParams(
+        text='January',
+    ),
+    theme='editorial',
+)
+```
+
+![An explicit month - Python / Polars](man/figures/readme-14/calendar-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+calendar_days <- data.table(
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
+)
+
+print(calendar_days)
+
+chart <- Calendar(
+  data = calendar_days,
+  date = "day",
+  value = "n",
+  date_range = c("2026-01-01", "2026-01-31"),
+  TitleParams = TitleParams(
+    text = "January"
+  ),
+  theme = "editorial"
+)
+```
+
+![An explicit month - R / data.table](man/figures/readme-14/calendar-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-calendar-advanced"></a>A native cell size</summary>
+
+ECharts resolves fixed opposite edges before cellSize. Clear the generated right/bottom and width/height constraints to author actual 18-pixel cells; the supplied dates and values stay unchanged.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+calendar_days = pl.DataFrame(
+    {
+        'day': [
+            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
+            '2026-01-20', '2026-01-27',
+        ],
+        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
+    },
+)
+
+print(calendar_days)
+
+chart = pe.Calendar(
+    data=calendar_days,
+    date='day',
+    value='n',
+    TitleParams=pe.TitleParams(
+        text='January',
+    ),
+    CalendarParams=pe.CalendarParams(
+        cellSize=[18, 18],
+        right=None,
+        bottom=None,
+        width=None,
+        height=None,
+    ),
+)
+```
+
+![A native cell size - Python / Polars](man/figures/readme-14/calendar-advanced-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-advanced.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+calendar_days <- data.table(
+  day = c(
+    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
+    "2026-01-27"
+  ),
+  n = c(12, 18, 9, 22, 15, 11)
+)
+
+print(calendar_days)
+
+chart <- Calendar(
+  data = calendar_days,
+  date = "day",
+  value = "n",
+  TitleParams = TitleParams(
+    text = "January"
+  ),
+  CalendarParams = CalendarParams(
+    cellSize = c(18, 18),
+    right = NULL,
+    bottom = NULL,
+    width = NULL,
+    height = NULL
+  )
+)
+```
+
+![A native cell size - R / data.table](man/figures/readme-14/calendar-advanced-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-advanced.R)
+
+</details>
+
+</details>
+
+</details>
+<br clear="all">
+
+<a id="transitions"></a>
+
+### Transitions <a href="man/figures/readme-14/transitions-minimal-python.png"><img src="man/figures/readme-14/transitions-minimal-python.png" align="right" width="160" alt="Transitions - open full-size rendered example"></a>
+
+The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
+
+<details>
+<summary>Explore Transitions - 4 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-transitions-minimal"></a>One directed graph</summary>
+
+Python source/target and R from/to name the supplied edge columns in these examples. Omitted DisplayParams selects the single directed graph; DisplayParams(type="grid") selects the existing state board.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
+
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
+
+print(states)
+
+print(trans)
+
+chart = pe.Transitions(
+    states,
+    trans,
+    value='value',
+    TitleParams=pe.TitleParams(text='States'),
+)
+```
+
+![One directed graph - Python / Polars](man/figures/readme-14/transitions-minimal-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-minimal.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+states <- data.table(
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
+)
+
+trans_r <- data.table(
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
+)
+
+print(states)
+
+print(trans_r)
+
+chart <- Transitions(
+  states,
+  trans_r,
+  source = "from",
+  target = "to",
+  value = "value",
+  TitleParams = TitleParams(text = "States")
+)
+```
+
+![One directed graph - R / data.table](man/figures/readme-14/transitions-minimal-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-minimal.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-transitions-common"></a>Board</summary>
+
+display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
+
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
+
+print(states)
+
+print(trans)
+
+chart = pe.Transitions(
+    states,
+    trans,
+    value='value',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
+    TitleParams=pe.TitleParams(
+        text='States',
+    ),
+)
+```
+
+![Board - Python / Polars](man/figures/readme-14/transitions-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+states <- data.table(
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
+)
+
+trans_r <- data.table(
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
+)
+
+print(states)
+
+print(trans_r)
+
+chart <- Transitions(
+  states,
+  trans_r,
+  source = "from",
+  target = "to",
+  value = "value",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
+  TitleParams = TitleParams(
+    text = "States"
+  )
+)
+```
+
+![Board - R / data.table](man/figures/readme-14/transitions-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-transitions-focus"></a>Focus one state</summary>
+
+focus must be a supplied state id. On a board, the same argument highlights that state in the views.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
+
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
+
+print(states)
+
+print(trans)
+
+chart = pe.Transitions(
+    states,
+    trans,
+    value='value',
+    focus='a',
+    TitleParams=pe.TitleParams(
+        text='States',
+    ),
+)
+```
+
+![Focus one state - Python / Polars](man/figures/readme-14/transitions-focus-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-focus.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+states <- data.table(
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
+)
+
+trans_r <- data.table(
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
+)
+
+print(states)
+
+print(trans_r)
+
+chart <- Transitions(
+  states,
+  trans_r,
+  source = "from",
+  target = "to",
+  value = "value",
+  focus = "a",
+  TitleParams = TitleParams(
+    text = "States"
+  )
+)
+```
+
+![Focus one state - R / data.table](man/figures/readme-14/transitions-focus-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-focus.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-transitions-reopen"></a>Save the graph and reopen it</summary>
+
+The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+states = pl.DataFrame(
+    {
+        'id': ['a', 'b', 'c', 'd'],
+        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
+    },
+)
+
+trans = pl.DataFrame(
+    {
+        'source': ['a', 'b', 'c', 'b', 'c'],
+        'target': ['b', 'c', 'd', 'b', 'b'],
+        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
+    },
+)
+
+print(states)
+
+print(trans)
+
+import tempfile
+
+from pathlib import Path
+
+chart = pe.Transitions(
+    states,
+    trans,
+    value='value',
+    TitleParams=pe.TitleParams(
+        text='States',
+    ),
+)
+
+folder = Path(
+    tempfile.mkdtemp(),
+)
+
+pe.Save(
+    chart,
+    folder / 'states.json',
+)
+
+chart = pe.Open(
+    folder / 'states.json',
+)
+```
+
+![Save the graph and reopen it - Python / Polars](man/figures/readme-14/transitions-reopen-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-reopen.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+states <- data.table(
+  id = c("a", "b", "c", "d"),
+  label = c("Arrive", "Queue", "Serve", "Leave")
+)
+
+trans_r <- data.table(
+  from = c("a", "b", "c", "b", "c"),
+  to = c("b", "c", "d", "b", "b"),
+  value = c(8, 6, 5, 2, 1)
+)
+
+print(states)
+
+print(trans_r)
+
+chart <- Transitions(
+  states,
+  trans_r,
+  source = "from",
+  target = "to",
+  value = "value"
+)
+
+folder <- tempfile()
+
+dir.create(
+  folder
+)
+
+archive <- file.path(
+  folder,
+  "states.rds"
+)
+
+Save(
+  chart,
+  archive
+)
+
+chart <- Open(
+  archive
+)
+```
+
+![Save the graph and reopen it - R / data.table](man/figures/readme-14/transitions-reopen-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-reopen.R)
+
+</details>
+
+</details>
+
+</details>
+<br clear="all">
+
+<a id="evolution"></a>
+
+### Evolution <a href="man/figures/readme-14/evolution-minimal-python.png"><img src="man/figures/readme-14/evolution-minimal-python.png" align="right" width="160" alt="Evolution - open full-size rendered example"></a>
+
+Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
+
+<details>
+<summary>Explore Evolution - 3 examples, from minimal to advanced</summary>
+
+The retired `Evolution` constructor is represented by a single-view `World`. Supplied state, cadence and scenario roles remain explicit. No calendar or interpolation meaning is inferred.
+
+<details>
+<summary><a id="example-evolution-minimal"></a>Supplied states</summary>
+
+t is the supplied state, 0 through 3. id is Harbor, Market, or Garden. x and y are the supplied position in that state. The player does not insert a state between them.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+evo = pl.DataFrame(
+    {
+        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+        'id': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+        'y': [
+            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
+            30.0, 21.0,
+        ],
+    },
+)
+
+print(evo)
+
+chart = pe.World(
+    evo,
+    time='t',
+    keys='id',
+    interval=1000,
+    emphasize='none',
+    views=[
+        pe.Points(
+            data=evo,
+            x='x',
+            y='y',
+            TitleParams=pe.TitleParams(text='Counter positions'),
+        ),
+    ],
+    columns=1,
+)
+```
+
+![Supplied states - Python / Polars](man/figures/readme-14/evolution-minimal-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-minimal.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+evo <- data.table(
+  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
+  id = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden"
+  ),
+  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
+  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
+)
+
+print(evo)
+
+chart <- World(
+  evo,
+  time = "t",
+  keys = "id",
+  interval = 1000,
+  views = list(
+    Points(
+      data = evo,
+      x = "x",
+      y = "y",
+      TitleParams = TitleParams(text = "Counter positions")
+    )
+  ),
+  columns = 1
+)
+```
+
+![Supplied states - R / data.table](man/figures/readme-14/evolution-minimal-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-minimal.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-evolution-common"></a>A bar player with a slower interval</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+evo = pl.DataFrame(
+    {
+        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+        'id': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
+        'y': [
+            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
+            30.0, 21.0,
+        ],
+    },
+)
+
+print(evo)
+
+chart = pe.World(
+    evo,
+    time='t',
+    keys='id',
+    interval=1500,
+    emphasize='none',
+    views=[
+        pe.Bars(
+            data=evo,
+            x='x',
+            y='y',
+            TitleParams=pe.TitleParams(
+                text='States',
+            ),
+        ),
+    ],
+    columns=1,
+)
+```
+
+![A bar player with a slower interval - Python / Polars](man/figures/readme-14/evolution-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+evo <- data.table(
+  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
+  id = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden"
+  ),
+  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
+  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
+)
+
+print(evo)
+
+chart <- World(
+  evo,
+  time = "t",
+  keys = "id",
+  interval = 1500,
+  views = list(
+    Bars(
+      data = evo,
+      x = "x",
+      y = "y",
+      TitleParams = TitleParams(
+        text = "States"
+      )
+    )
+  ),
+  columns = 1
+)
+```
+
+![A bar player with a slower interval - R / data.table](man/figures/readme-14/evolution-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-evolution-advanced"></a>Emphasize values that differ from the previous state</summary>
+
+emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
+
+print(panel)
+
+chart = pe.World(
+    panel,
+    time='month',
+    keys='region',
+    interval=1000,
+    emphasize='change',
+    scenario='scenario',
+    views=[
+        pe.Lines(
+            data=panel,
+            x='region',
+            y='amount',
+            TitleParams=pe.TitleParams(
+                text='Takings',
+            ),
+        ),
+    ],
+    columns=1,
+)
+```
+
+![Emphasize values that differ from the previous state - Python / Polars](man/figures/readme-14/evolution-advanced-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-advanced.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+panel <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
+)
+
+print(panel)
+
+chart <- World(
+  panel,
+  time = "month",
+  keys = "region",
+  interval = 1000,
+  scenario = "scenario",
+  views = list(
+    Lines(
+      data = panel,
+      x = "region",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    )
+  ),
+  columns = 1
+)
+```
+
+![Emphasize values that differ from the previous state - R / data.table](man/figures/readme-14/evolution-advanced-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-advanced.R)
+
+</details>
+
+</details>
+
+</details>
+<br clear="all">
+
+<a id="world"></a>
+
+### World <a href="man/figures/readme-14/world-minimal-python.png"><img src="man/figures/readme-14/world-minimal-python.png" align="right" width="160" alt="World - open full-size rendered example"></a>
+
+A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
+
+<details>
+<summary>Explore World - 3 examples, from minimal to advanced</summary>
+
+<details>
+<summary><a id="example-world-minimal"></a>Two views, one table</summary>
+
+This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
+
+print(panel)
+
+base = panel.filter(
+    pl.col('scenario') == 'base',
+)
+
+chart = pe.World(
+    base,
+    time='month',
+    keys='region',
+    views=[
+        pe.Lines(
+            data=base,
+            x='region',
+            y='amount',
+            TitleParams=pe.TitleParams(text='Takings'),
+        ),
+        pe.Bars(
+            data=base,
+            x='region',
+            y='plan',
+            TitleParams=pe.TitleParams(text='Plan'),
+        ),
+    ],
+)
+```
+
+![Two views, one table - Python / Polars](man/figures/readme-14/world-minimal-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/world-minimal.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+panel <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
+)
+
+print(panel)
+
+base <- panel[scenario == "base"]
+
+chart <- World(
+  base,
+  time = "month",
+  keys = "region",
+  views = list(
+    Lines(
+      data = base,
+      x = "region",
+      y = "amount",
+      TitleParams = TitleParams(text = "Takings")
+    ),
+    Bars(
+      data = base,
+      x = "region",
+      y = "plan",
+      TitleParams = TitleParams(text = "Plan")
+    )
+  )
+)
+```
+
+![Two views, one table - R / data.table](man/figures/readme-14/world-minimal-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/world-minimal.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-world-common"></a>Two scenarios</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+panel = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
+            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
+            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
+            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
+        ],
+        'plan': [
+            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
+            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
+            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
+            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
+        ],
+        'scenario': [
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
+            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
+            'alt', 'alt', 'alt',
+        ],
+    },
+)
+
+print(panel)
+
+chart = pe.World(
+    panel,
+    time='month',
+    keys='region',
+    scenario='scenario',
+    columns=2,
+    views=[
+        pe.Lines(
+            data=panel,
+            x='region',
+            y='amount',
+            TitleParams=pe.TitleParams(
+                text='Takings',
+            ),
+        ),
+        pe.Bars(
+            data=panel,
+            x='region',
+            y='plan',
+            TitleParams=pe.TitleParams(
+                text='Plan',
+            ),
+        ),
+    ],
+)
+```
+
+![Two scenarios - Python / Polars](man/figures/readme-14/world-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/world-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+panel <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
+    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
+    "May", "May", "May", "Jun", "Jun", "Jun"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
+    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
+  ),
+  plan = c(
+    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
+    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
+  ),
+  scenario = c(
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "base", "base", "base", "base", "base", "base", "base", "base", "base",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
+    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
+  )
+)
+
+print(panel)
+
+chart <- World(
+  panel,
+  time = "month",
+  keys = "region",
+  scenario = "scenario",
+  columns = 2,
+  views = list(
+    Lines(
+      data = panel,
+      x = "region",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    ),
+    Bars(
+      data = panel,
+      x = "region",
+      y = "plan",
+      TitleParams = TitleParams(
+        text = "Plan"
+      )
+    )
+  )
+)
+```
+
+![Two scenarios - R / data.table](man/figures/readme-14/world-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/world-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-world-advanced"></a>A guide on a numeric view</summary>
+
+The guide reads the first supplied observation of each state. It does not add a state.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+guide_frame = pl.DataFrame(
+    {
+        't': [1, 2, 3],
+        'id': ['a', 'a', 'a'],
+        'x': [0.0, 1.0, 2.0],
+        'y': [3.0, 5.0, 4.0],
+        'heading': ['Open', 'Next', 'Later'],
+        'note': ['Start', 'Middle', 'Close'],
+        'xmin': [0.0, 0.0, 0.0],
+        'xmax': [3.0, 3.0, 3.0],
+        'ymin': [0.0, 0.0, 0.0],
+        'ymax': [8.0, 8.0, 8.0],
+        'px': [0.0, 1.0, 2.0],
+        'py': [3.0, 5.0, 4.0],
+        'plabel': ['A', 'A', 'A'],
+    },
+)
+
+print(guide_frame)
+
+chart = pe.World(
+    guide_frame,
+    time='t',
+    keys='id',
+    GuideParams=pe.GuideParams(
+        heading='heading',
+        text='note',
+        xlim=['xmin', 'xmax'],
+        ylim=['ymin', 'ymax'],
+        point=['px', 'py', 'plabel'],
+    ),
+    views=[
+        pe.Points(
+            data=guide_frame,
+            x='x',
+            y='y',
+            TitleParams=pe.TitleParams(
+                text='Position',
+            ),
+        ),
+    ],
+    columns=1,
+)
+```
+
+![A guide on a numeric view - Python / Polars](man/figures/readme-14/world-advanced-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/world-advanced.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+guide_frame <- data.table(
+  t = c(1, 2, 3),
+  id = c("a", "a", "a"),
+  x = c(0, 1, 2),
+  y = c(3, 5, 4),
+  heading = c("Open", "Next", "Later"),
+  note = c("Start", "Middle", "Close"),
+  xmin = c(0, 0, 0),
+  xmax = c(3, 3, 3),
+  ymin = c(0, 0, 0),
+  ymax = c(8, 8, 8),
+  px = c(0, 1, 2),
+  py = c(3, 5, 4),
+  plabel = c("A", "A", "A")
+)
+
+print(guide_frame)
+
+chart <- World(
+  guide_frame,
+  time = "t",
+  keys = "id",
+  GuideParams = GuideParams(
+    heading = "heading",
+    text = "note",
+    xlim = c("xmin", "xmax"),
+    ylim = c("ymin", "ymax"),
+    point = c("px", "py", "plabel")
+  ),
+  views = list(
+    Points(
+      data = guide_frame,
+      x = "x",
+      y = "y",
+      TitleParams = TitleParams(
+        text = "Position"
+      )
+    )
+  ),
+  columns = 1
+)
+```
+
+![A guide on a numeric view - R / data.table](man/figures/readme-14/world-advanced-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/world-advanced.R)
+
+</details>
+
+</details>
+
+</details>
+<br clear="all">
+
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
 ## Relationships and hierarchies
 
@@ -11368,1515 +11793,478 @@ chart <- Scene(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
-## Temporal and dynamic visualization
-
-<a id="temporal"></a>
-
-Calendars, transition graphs and boards, evolution players, and worlds. Playback walks supplied states. It does not invent a new observation.
-
-[Calendar](#calendar) / [Transitions](#transitions) / [Evolution](#evolution) / [World](#world)
-
-<a id="calendar"></a>
-
-### Calendar <a href="man/figures/readme-14/calendar-minimal-python.png"><img src="man/figures/readme-14/calendar-minimal-python.png" align="right" width="160" alt="Calendar - open full-size rendered example"></a>
-
-Each row is one supplied day and one supplied value. Missing days stay missing. They are not filled with zero. The range must contain every supplied day.
-
-<details>
-<summary>Explore Calendar - 3 examples, from minimal to advanced</summary>
-
-<details>
-<summary><a id="example-calendar-minimal"></a>Supplied days</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-calendar_days = pl.DataFrame(
-    {
-        'day': [
-            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
-            '2026-01-20', '2026-01-27',
-        ],
-        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
-    },
-)
-
-print(calendar_days)
-
-chart = pe.Calendar(
-    data=calendar_days,
-    date='day',
-    value='n',
-    TitleParams=pe.TitleParams(text='January'),
-)
-```
-
-![Supplied days - Python / Polars](man/figures/readme-14/calendar-minimal-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-minimal.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-calendar_days <- data.table(
-  day = c(
-    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
-    "2026-01-27"
-  ),
-  n = c(12, 18, 9, 22, 15, 11)
-)
-
-print(calendar_days)
-
-chart <- Calendar(
-  data = calendar_days,
-  date = "day",
-  value = "n",
-  TitleParams = TitleParams(text = "January")
-)
-```
-
-![Supplied days - R / data.table](man/figures/readme-14/calendar-minimal-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-minimal.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-calendar-common"></a>An explicit month</summary>
-
-date_range is the display window. Days outside it are refused. Days inside it that have no row stay empty.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-calendar_days = pl.DataFrame(
-    {
-        'day': [
-            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
-            '2026-01-20', '2026-01-27',
-        ],
-        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
-    },
-)
-
-print(calendar_days)
-
-chart = pe.Calendar(
-    data=calendar_days,
-    date='day',
-    value='n',
-    date_range=['2026-01-01', '2026-01-31'],
-    TitleParams=pe.TitleParams(
-        text='January',
-    ),
-    theme='editorial',
-)
-```
-
-![An explicit month - Python / Polars](man/figures/readme-14/calendar-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-calendar_days <- data.table(
-  day = c(
-    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
-    "2026-01-27"
-  ),
-  n = c(12, 18, 9, 22, 15, 11)
-)
-
-print(calendar_days)
-
-chart <- Calendar(
-  data = calendar_days,
-  date = "day",
-  value = "n",
-  date_range = c("2026-01-01", "2026-01-31"),
-  TitleParams = TitleParams(
-    text = "January"
-  ),
-  theme = "editorial"
-)
-```
-
-![An explicit month - R / data.table](man/figures/readme-14/calendar-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-calendar-advanced"></a>A native cell size</summary>
-
-ECharts resolves fixed opposite edges before cellSize. Clear the generated right/bottom and width/height constraints to author actual 18-pixel cells; the supplied dates and values stay unchanged.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-calendar_days = pl.DataFrame(
-    {
-        'day': [
-            '2026-01-02', '2026-01-05', '2026-01-09', '2026-01-14',
-            '2026-01-20', '2026-01-27',
-        ],
-        'n': [12.0, 18.0, 9.0, 22.0, 15.0, 11.0],
-    },
-)
-
-print(calendar_days)
-
-chart = pe.Calendar(
-    data=calendar_days,
-    date='day',
-    value='n',
-    TitleParams=pe.TitleParams(
-        text='January',
-    ),
-    CalendarParams=pe.CalendarParams(
-        cellSize=[18, 18],
-        right=None,
-        bottom=None,
-        width=None,
-        height=None,
-    ),
-)
-```
-
-![A native cell size - Python / Polars](man/figures/readme-14/calendar-advanced-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/calendar-advanced.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-calendar_days <- data.table(
-  day = c(
-    "2026-01-02", "2026-01-05", "2026-01-09", "2026-01-14", "2026-01-20",
-    "2026-01-27"
-  ),
-  n = c(12, 18, 9, 22, 15, 11)
-)
-
-print(calendar_days)
-
-chart <- Calendar(
-  data = calendar_days,
-  date = "day",
-  value = "n",
-  TitleParams = TitleParams(
-    text = "January"
-  ),
-  CalendarParams = CalendarParams(
-    cellSize = c(18, 18),
-    right = NULL,
-    bottom = NULL,
-    width = NULL,
-    height = NULL
-  )
-)
-```
-
-![A native cell size - R / data.table](man/figures/readme-14/calendar-advanced-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/calendar-advanced.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-<a id="transitions"></a>
-
-### Transitions <a href="man/figures/readme-14/transitions-minimal-python.png"><img src="man/figures/readme-14/transitions-minimal-python.png" align="right" width="160" alt="Transitions - open full-size rendered example"></a>
-
-The single display is one directed graph, including a self-loop. The board display adds the matrix and the other supplied views. Holding and population tables belong on the board, not on the single graph. Save and reopen use the same archive as any other chart.
-
-<details>
-<summary>Explore Transitions - 4 examples, from minimal to advanced</summary>
-
-<details>
-<summary><a id="example-transitions-minimal"></a>One directed graph</summary>
-
-Python source/target and R from/to name the supplied edge columns in these examples. Omitted DisplayParams selects the single directed graph; DisplayParams(type="grid") selects the existing state board.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-states = pl.DataFrame(
-    {
-        'id': ['a', 'b', 'c', 'd'],
-        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
-    },
-)
-
-trans = pl.DataFrame(
-    {
-        'source': ['a', 'b', 'c', 'b', 'c'],
-        'target': ['b', 'c', 'd', 'b', 'b'],
-        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
-    },
-)
-
-print(states)
-
-print(trans)
-
-chart = pe.Transitions(
-    states,
-    trans,
-    value='value',
-    TitleParams=pe.TitleParams(text='States'),
-)
-```
-
-![One directed graph - Python / Polars](man/figures/readme-14/transitions-minimal-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-minimal.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-states <- data.table(
-  id = c("a", "b", "c", "d"),
-  label = c("Arrive", "Queue", "Serve", "Leave")
-)
-
-trans_r <- data.table(
-  from = c("a", "b", "c", "b", "c"),
-  to = c("b", "c", "d", "b", "b"),
-  value = c(8, 6, 5, 2, 1)
-)
-
-print(states)
-
-print(trans_r)
-
-chart <- Transitions(
-  states,
-  trans_r,
-  source = "from",
-  target = "to",
-  value = "value",
-  TitleParams = TitleParams(text = "States")
-)
-```
-
-![One directed graph - R / data.table](man/figures/readme-14/transitions-minimal-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-minimal.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-transitions-common"></a>Board</summary>
-
-display is single, board, grid, tabs, or sections. board and grid are the matrix-and-graph board. tabs and sections place those same views.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-states = pl.DataFrame(
-    {
-        'id': ['a', 'b', 'c', 'd'],
-        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
-    },
-)
-
-trans = pl.DataFrame(
-    {
-        'source': ['a', 'b', 'c', 'b', 'c'],
-        'target': ['b', 'c', 'd', 'b', 'b'],
-        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
-    },
-)
-
-print(states)
-
-print(trans)
-
-chart = pe.Transitions(
-    states,
-    trans,
-    value='value',
-    DisplayParams=pe.DisplayParams(
-        type='grid',
-    ),
-    TitleParams=pe.TitleParams(
-        text='States',
-    ),
-)
-```
-
-![Board - Python / Polars](man/figures/readme-14/transitions-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-states <- data.table(
-  id = c("a", "b", "c", "d"),
-  label = c("Arrive", "Queue", "Serve", "Leave")
-)
-
-trans_r <- data.table(
-  from = c("a", "b", "c", "b", "c"),
-  to = c("b", "c", "d", "b", "b"),
-  value = c(8, 6, 5, 2, 1)
-)
-
-print(states)
-
-print(trans_r)
-
-chart <- Transitions(
-  states,
-  trans_r,
-  source = "from",
-  target = "to",
-  value = "value",
-  DisplayParams = DisplayParams(
-    type = "grid"
-  ),
-  TitleParams = TitleParams(
-    text = "States"
-  )
-)
-```
-
-![Board - R / data.table](man/figures/readme-14/transitions-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-transitions-focus"></a>Focus one state</summary>
-
-focus must be a supplied state id. On a board, the same argument highlights that state in the views.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-states = pl.DataFrame(
-    {
-        'id': ['a', 'b', 'c', 'd'],
-        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
-    },
-)
-
-trans = pl.DataFrame(
-    {
-        'source': ['a', 'b', 'c', 'b', 'c'],
-        'target': ['b', 'c', 'd', 'b', 'b'],
-        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
-    },
-)
-
-print(states)
-
-print(trans)
-
-chart = pe.Transitions(
-    states,
-    trans,
-    value='value',
-    focus='a',
-    TitleParams=pe.TitleParams(
-        text='States',
-    ),
-)
-```
-
-![Focus one state - Python / Polars](man/figures/readme-14/transitions-focus-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-focus.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-states <- data.table(
-  id = c("a", "b", "c", "d"),
-  label = c("Arrive", "Queue", "Serve", "Leave")
-)
-
-trans_r <- data.table(
-  from = c("a", "b", "c", "b", "c"),
-  to = c("b", "c", "d", "b", "b"),
-  value = c(8, 6, 5, 2, 1)
-)
-
-print(states)
-
-print(trans_r)
-
-chart <- Transitions(
-  states,
-  trans_r,
-  source = "from",
-  target = "to",
-  value = "value",
-  focus = "a",
-  TitleParams = TitleParams(
-    text = "States"
-  )
-)
-```
-
-![Focus one state - R / data.table](man/figures/readme-14/transitions-focus-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-focus.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-transitions-reopen"></a>Save the graph and reopen it</summary>
-
-The reopened object is the same directed graph. The archive is editable. HTML remains a snapshot.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-states = pl.DataFrame(
-    {
-        'id': ['a', 'b', 'c', 'd'],
-        'label': ['Arrive', 'Queue', 'Serve', 'Leave'],
-    },
-)
-
-trans = pl.DataFrame(
-    {
-        'source': ['a', 'b', 'c', 'b', 'c'],
-        'target': ['b', 'c', 'd', 'b', 'b'],
-        'value': [8.0, 6.0, 5.0, 2.0, 1.0],
-    },
-)
-
-print(states)
-
-print(trans)
-
-import tempfile
-
-from pathlib import Path
-
-chart = pe.Transitions(
-    states,
-    trans,
-    value='value',
-    TitleParams=pe.TitleParams(
-        text='States',
-    ),
-)
-
-folder = Path(
-    tempfile.mkdtemp(),
-)
-
-pe.Save(
-    chart,
-    folder / 'states.json',
-)
-
-chart = pe.Open(
-    folder / 'states.json',
-)
-```
-
-![Save the graph and reopen it - Python / Polars](man/figures/readme-14/transitions-reopen-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/transitions-reopen.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-states <- data.table(
-  id = c("a", "b", "c", "d"),
-  label = c("Arrive", "Queue", "Serve", "Leave")
-)
-
-trans_r <- data.table(
-  from = c("a", "b", "c", "b", "c"),
-  to = c("b", "c", "d", "b", "b"),
-  value = c(8, 6, 5, 2, 1)
-)
-
-print(states)
-
-print(trans_r)
-
-chart <- Transitions(
-  states,
-  trans_r,
-  source = "from",
-  target = "to",
-  value = "value"
-)
-
-folder <- tempfile()
-
-dir.create(
-  folder
-)
-
-archive <- file.path(
-  folder,
-  "states.rds"
-)
-
-Save(
-  chart,
-  archive
-)
-
-chart <- Open(
-  archive
-)
-```
-
-![Save the graph and reopen it - R / data.table](man/figures/readme-14/transitions-reopen-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/transitions-reopen.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-<a id="evolution"></a>
-
-### Evolution <a href="man/figures/readme-14/evolution-minimal-python.png"><img src="man/figures/readme-14/evolution-minimal-python.png" align="right" width="160" alt="Evolution - open full-size rendered example"></a>
-
-Playback walks supplied states. time and keys are required. The player does not interpolate a new observation.
-
-<details>
-<summary>Explore Evolution - 3 examples, from minimal to advanced</summary>
-
-The retired `Evolution` constructor is represented by a single-view `World`. Supplied state, cadence and scenario roles remain explicit. No calendar or interpolation meaning is inferred.
-
-<details>
-<summary><a id="example-evolution-minimal"></a>Supplied states</summary>
-
-t is the supplied state, 0 through 3. id is Harbor, Market, or Garden. x and y are the supplied position in that state. The player does not insert a state between them.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-evo = pl.DataFrame(
-    {
-        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
-        'id': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
-        'y': [
-            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
-            30.0, 21.0,
-        ],
-    },
-)
-
-print(evo)
-
-chart = pe.World(
-    evo,
-    time='t',
-    keys='id',
-    interval=1000,
-    emphasize='none',
-    views=[
-        pe.Points(
-            data=evo,
-            x='x',
-            y='y',
-            TitleParams=pe.TitleParams(text='Counter positions'),
-        ),
-    ],
-    columns=1,
-)
-```
-
-![Supplied states - Python / Polars](man/figures/readme-14/evolution-minimal-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-minimal.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-evo <- data.table(
-  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
-  id = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden"
-  ),
-  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
-  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
-)
-
-print(evo)
-
-chart <- World(
-  evo,
-  time = "t",
-  keys = "id",
-  interval = 1000,
-  views = list(
-    Points(
-      data = evo,
-      x = "x",
-      y = "y",
-      TitleParams = TitleParams(text = "Counter positions")
-    )
-  ),
-  columns = 1
-)
-```
-
-![Supplied states - R / data.table](man/figures/readme-14/evolution-minimal-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-minimal.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-evolution-common"></a>A bar player with a slower interval</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-evo = pl.DataFrame(
-    {
-        't': [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3],
-        'id': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'x': [1.0, 2.0, 3.0, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6],
-        'y': [
-            12.0, 18.0, 9.0, 20.0, 16.0, 14.0, 28.0, 22.0, 18.0, 24.0,
-            30.0, 21.0,
-        ],
-    },
-)
-
-print(evo)
-
-chart = pe.World(
-    evo,
-    time='t',
-    keys='id',
-    interval=1500,
-    emphasize='none',
-    views=[
-        pe.Bars(
-            data=evo,
-            x='x',
-            y='y',
-            TitleParams=pe.TitleParams(
-                text='States',
-            ),
-        ),
-    ],
-    columns=1,
-)
-```
-
-![A bar player with a slower interval - Python / Polars](man/figures/readme-14/evolution-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-evo <- data.table(
-  t = c(0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3),
-  id = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden"
-  ),
-  x = c(1, 2, 3, 1.4, 2.2, 3.1, 1.8, 2.5, 3.4, 2.2, 2.8, 3.6),
-  y = c(12, 18, 9, 20, 16, 14, 28, 22, 18, 24, 30, 21)
-)
-
-print(evo)
-
-chart <- World(
-  evo,
-  time = "t",
-  keys = "id",
-  interval = 1500,
-  views = list(
-    Bars(
-      data = evo,
-      x = "x",
-      y = "y",
-      TitleParams = TitleParams(
-        text = "States"
-      )
-    )
-  ),
-  columns = 1
-)
-```
-
-![A bar player with a slower interval - R / data.table](man/figures/readme-14/evolution-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-evolution-advanced"></a>Emphasize values that differ from the previous state</summary>
-
-emphasize='change' rings a point whose supplied value differs from the previous state in that scenario. The ring is display-only.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-panel = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
-            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
-            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
-            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
-        ],
-        'plan': [
-            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
-            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
-            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
-            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
-        ],
-        'scenario': [
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt',
-        ],
-    },
-)
-
-print(panel)
-
-chart = pe.World(
-    panel,
-    time='month',
-    keys='region',
-    interval=1000,
-    emphasize='change',
-    scenario='scenario',
-    views=[
-        pe.Lines(
-            data=panel,
-            x='region',
-            y='amount',
-            TitleParams=pe.TitleParams(
-                text='Takings',
-            ),
-        ),
-    ],
-    columns=1,
-)
-```
-
-![Emphasize values that differ from the previous state - Python / Polars](man/figures/readme-14/evolution-advanced-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/evolution-advanced.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-panel <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
-    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
-    "May", "May", "May", "Jun", "Jun", "Jun"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
-    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
-  ),
-  plan = c(
-    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
-    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
-  ),
-  scenario = c(
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
-  )
-)
-
-print(panel)
-
-chart <- World(
-  panel,
-  time = "month",
-  keys = "region",
-  interval = 1000,
-  scenario = "scenario",
-  views = list(
-    Lines(
-      data = panel,
-      x = "region",
-      y = "amount",
-      TitleParams = TitleParams(
-        text = "Takings"
-      )
-    )
-  ),
-  columns = 1
-)
-```
-
-![Emphasize values that differ from the previous state - R / data.table](man/figures/readme-14/evolution-advanced-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/evolution-advanced.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-<a id="world"></a>
-
-### World <a href="man/figures/readme-14/world-minimal-python.png"><img src="man/figures/readme-14/world-minimal-python.png" align="right" width="160" alt="World - open full-size rendered example"></a>
-
-A world binds one supplied table to ordinary chart templates and returns a display. Templates must be retained charts, not displays.
-
-<details>
-<summary>Explore World - 3 examples, from minimal to advanced</summary>
-
-<details>
-<summary><a id="example-world-minimal"></a>Two views, one table</summary>
-
-This call keeps one scenario, so each counter is a single row in a month. The next example keeps both scenarios.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-panel = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
-            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
-            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
-            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
-        ],
-        'plan': [
-            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
-            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
-            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
-            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
-        ],
-        'scenario': [
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt',
-        ],
-    },
-)
-
-print(panel)
-
-base = panel.filter(
-    pl.col('scenario') == 'base',
-)
-
-chart = pe.World(
-    base,
-    time='month',
-    keys='region',
-    views=[
-        pe.Lines(
-            data=base,
-            x='region',
-            y='amount',
-            TitleParams=pe.TitleParams(text='Takings'),
-        ),
-        pe.Bars(
-            data=base,
-            x='region',
-            y='plan',
-            TitleParams=pe.TitleParams(text='Plan'),
-        ),
-    ],
-)
-```
-
-![Two views, one table - Python / Polars](man/figures/readme-14/world-minimal-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/world-minimal.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-panel <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
-    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
-    "May", "May", "May", "Jun", "Jun", "Jun"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
-    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
-  ),
-  plan = c(
-    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
-    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
-  ),
-  scenario = c(
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
-  )
-)
-
-print(panel)
-
-base <- panel[scenario == "base"]
-
-chart <- World(
-  base,
-  time = "month",
-  keys = "region",
-  views = list(
-    Lines(
-      data = base,
-      x = "region",
-      y = "amount",
-      TitleParams = TitleParams(text = "Takings")
-    ),
-    Bars(
-      data = base,
-      x = "region",
-      y = "plan",
-      TitleParams = TitleParams(text = "Plan")
-    )
-  )
-)
-```
-
-![Two views, one table - R / data.table](man/figures/readme-14/world-minimal-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/world-minimal.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-world-common"></a>Two scenarios</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-panel = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
-            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
-        ],
-        'region': [
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
-        ],
-        'amount': [
-            18.0, 24.0, 12.0, 22.0, 26.0, 16.0, 28.0, 30.0, 20.0, 34.0,
-            33.0, 24.0, 40.0, 36.0, 27.0, 36.0, 34.0, 22.0, 21.0, 27.0,
-            15.0, 26.0, 29.0, 19.0, 33.0, 34.0, 23.0, 39.0, 37.0, 28.0,
-            46.0, 40.0, 31.0, 41.0, 38.0, 26.0,
-        ],
-        'plan': [
-            20.0, 25.0, 14.0, 23.0, 27.0, 17.0, 27.0, 29.0, 19.0, 32.0,
-            32.0, 23.0, 38.0, 35.0, 26.0, 37.0, 35.0, 24.0, 22.0, 26.0,
-            16.0, 25.0, 28.0, 18.0, 31.0, 33.0, 22.0, 36.0, 35.0, 26.0,
-            42.0, 38.0, 29.0, 40.0, 37.0, 27.0,
-        ],
-        'scenario': [
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'base', 'base', 'base', 'base', 'base', 'base',
-            'base', 'base', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt', 'alt',
-            'alt', 'alt', 'alt',
-        ],
-    },
-)
-
-print(panel)
-
-chart = pe.World(
-    panel,
-    time='month',
-    keys='region',
-    scenario='scenario',
-    columns=2,
-    views=[
-        pe.Lines(
-            data=panel,
-            x='region',
-            y='amount',
-            TitleParams=pe.TitleParams(
-                text='Takings',
-            ),
-        ),
-        pe.Bars(
-            data=panel,
-            x='region',
-            y='plan',
-            TitleParams=pe.TitleParams(
-                text='Plan',
-            ),
-        ),
-    ],
-)
-```
-
-![Two scenarios - Python / Polars](man/figures/readme-14/world-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/world-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-panel <- data.table(
-  month = c(
-    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
-    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jan", "Jan",
-    "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr", "Apr", "Apr",
-    "May", "May", "May", "Jun", "Jun", "Jun"
-  ),
-  region = c(
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
-    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
-    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
-    "Garden"
-  ),
-  amount = c(
-    18, 24, 12, 22, 26, 16, 28, 30, 20, 34, 33, 24, 40, 36, 27, 36, 34, 22,
-    21, 27, 15, 26, 29, 19, 33, 34, 23, 39, 37, 28, 46, 40, 31, 41, 38, 26
-  ),
-  plan = c(
-    20, 25, 14, 23, 27, 17, 27, 29, 19, 32, 32, 23, 38, 35, 26, 37, 35, 24,
-    22, 26, 16, 25, 28, 18, 31, 33, 22, 36, 35, 26, 42, 38, 29, 40, 37, 27
-  ),
-  scenario = c(
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "base", "base", "base", "base", "base", "base", "base", "base", "base",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt",
-    "alt", "alt", "alt", "alt", "alt", "alt", "alt", "alt"
-  )
-)
-
-print(panel)
-
-chart <- World(
-  panel,
-  time = "month",
-  keys = "region",
-  scenario = "scenario",
-  columns = 2,
-  views = list(
-    Lines(
-      data = panel,
-      x = "region",
-      y = "amount",
-      TitleParams = TitleParams(
-        text = "Takings"
-      )
-    ),
-    Bars(
-      data = panel,
-      x = "region",
-      y = "plan",
-      TitleParams = TitleParams(
-        text = "Plan"
-      )
-    )
-  )
-)
-```
-
-![Two scenarios - R / data.table](man/figures/readme-14/world-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/world-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-world-advanced"></a>A guide on a numeric view</summary>
-
-The guide reads the first supplied observation of each state. It does not add a state.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-guide_frame = pl.DataFrame(
-    {
-        't': [1, 2, 3],
-        'id': ['a', 'a', 'a'],
-        'x': [0.0, 1.0, 2.0],
-        'y': [3.0, 5.0, 4.0],
-        'heading': ['Open', 'Next', 'Later'],
-        'note': ['Start', 'Middle', 'Close'],
-        'xmin': [0.0, 0.0, 0.0],
-        'xmax': [3.0, 3.0, 3.0],
-        'ymin': [0.0, 0.0, 0.0],
-        'ymax': [8.0, 8.0, 8.0],
-        'px': [0.0, 1.0, 2.0],
-        'py': [3.0, 5.0, 4.0],
-        'plabel': ['A', 'A', 'A'],
-    },
-)
-
-print(guide_frame)
-
-chart = pe.World(
-    guide_frame,
-    time='t',
-    keys='id',
-    GuideParams=pe.GuideParams(
-        heading='heading',
-        text='note',
-        xlim=['xmin', 'xmax'],
-        ylim=['ymin', 'ymax'],
-        point=['px', 'py', 'plabel'],
-    ),
-    views=[
-        pe.Points(
-            data=guide_frame,
-            x='x',
-            y='y',
-            TitleParams=pe.TitleParams(
-                text='Position',
-            ),
-        ),
-    ],
-    columns=1,
-)
-```
-
-![A guide on a numeric view - Python / Polars](man/figures/readme-14/world-advanced-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/world-advanced.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-guide_frame <- data.table(
-  t = c(1, 2, 3),
-  id = c("a", "a", "a"),
-  x = c(0, 1, 2),
-  y = c(3, 5, 4),
-  heading = c("Open", "Next", "Later"),
-  note = c("Start", "Middle", "Close"),
-  xmin = c(0, 0, 0),
-  xmax = c(3, 3, 3),
-  ymin = c(0, 0, 0),
-  ymax = c(8, 8, 8),
-  px = c(0, 1, 2),
-  py = c(3, 5, 4),
-  plabel = c("A", "A", "A")
-)
-
-print(guide_frame)
-
-chart <- World(
-  guide_frame,
-  time = "t",
-  keys = "id",
-  GuideParams = GuideParams(
-    heading = "heading",
-    text = "note",
-    xlim = c("xmin", "xmax"),
-    ylim = c("ymin", "ymax"),
-    point = c("px", "py", "plabel")
-  ),
-  views = list(
-    Points(
-      data = guide_frame,
-      x = "x",
-      y = "y",
-      TitleParams = TitleParams(
-        text = "Position"
-      )
-    )
-  ),
-  columns = 1
-)
-```
-
-![A guide on a numeric view - R / data.table](man/figures/readme-14/world-advanced-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/world-advanced.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
-
-## Composition and display
+## Display types
 
 <a id="composition"></a>
 
-group and DisplayParams on a constructor build series or one chart per group. Display boards, tabs, and sections place charts you already built, including different families.
+Display types place charts. They are separate from chart types. Inside a constructor, `DisplayParams` accepts `type`, `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `height`, and `label`. `type` is single, grid, tabs, or sections. Spatial fields require grid. `label` requires tabs.
 
-[Display, tabs, and sections](#composition)
+Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `theme`, `height`, `width`, `kind`, and `titles`. `kind` is board, tabs, or sections. Layout strings, widths, breakpoints, and aspects belong to a board. [Typed display settings](docs/DISPLAY-PARAMS.md).
 
-### Display, tabs, and sections <a href="man/figures/readme-14/display-minimal-python.png"><img src="man/figures/readme-14/display-minimal-python.png" align="right" width="160" alt="Display, tabs, and sections - open full-size rendered example"></a>
+| Placement | What you see |
+| --- | --- |
+| <a href="#example-lines-grouped-minimal"><img src="man/figures/readme-14/lines-grouped-minimal-python.png" width="360" alt="Grouped series on one chart"></a> | **[Single](#example-lines-grouped-minimal)**<br>`group` draws one series per level on one chart. Omitting DisplayParams keeps type single. |
+| <a href="#example-lines-facet-minimal"><img src="man/figures/readme-14/lines-facet-minimal-python.png" width="360" alt="One chart per group"></a> | **[Grid](#example-lines-facet-minimal)**<br>`DisplayParams(type="grid")` builds one independent chart per group level. |
+| <a href="#example-lines-facet-common"><img src="man/figures/readme-14/lines-facet-common-python.png" width="360" alt="Three columns of charts"></a> | **[Columns](#example-lines-facet-common)**<br>`columns` sets the grid width. This grid uses three columns. |
+| <a href="#example-lines-display-tabs"><img src="man/figures/readme-14/lines-display-tabs-python.png" width="360" alt="Grouped charts in tabs"></a> | **[Tabs](#example-lines-display-tabs)**<br>`type="tabs"` gives each level its own chart, zoom, and legend. `label` names the tab strip. |
+| <a href="#example-lines-display-sections"><img src="man/figures/readme-14/lines-display-sections-python.png" width="360" alt="Grouped charts in sections"></a> | **[Sections](#example-lines-display-sections)**<br>`type="sections"` stacks one chart per level under its own heading. |
+| <a href="#example-lines-display-layout"><img src="man/figures/readme-14/lines-display-layout-python.png" width="360" alt="Asymmetric responsive grid"></a> | **[Bento](#example-lines-display-layout)**<br>`layout` names cells, `widths` sets their weights, and `breakpoints` restacks them under a max width. |
+| <a href="#example-display-minimal"><img src="man/figures/readme-14/display-minimal-python.png" width="360" alt="Two finished charts side by side"></a> | **[Board](#example-display-minimal)**<br>`Display` places charts you already built. `kind` defaults to board. `columns` and `titles` set the frame. |
+| <a href="#example-display-common"><img src="man/figures/readme-14/display-common-python.png" width="360" alt="Named two-row layout"></a> | **[Named layout](#example-display-common)**<br>A layout row such as main main side spans named charts. `widths` weights the columns. |
+| <a href="#example-display-relayout"><img src="man/figures/readme-14/display-relayout-python.png" width="360" alt="The same board stacked"></a> | **[Relayout](#example-display-relayout)**<br>`Update` replaces the retained layout. Clearing widths drops the previous column weights. |
+| <a href="#example-tabs-advanced"><img src="man/figures/readme-14/tabs-advanced-python.png" width="360" alt="Tabs of finished charts"></a> | **[Composed tabs](#example-tabs-advanced)**<br>`Display(..., kind="tabs")` puts finished charts in tabs. `kind="sections"` does the same with headings. Grid fields belong on a nested board. |
 
-Display places charts you already built, including boards, tabs, and sections. Update changes retained placement through layout and sizing parameters; the relayout example below shows the resulting retained composition.
+The programs for the grid, the column count, constructor tabs, constructor sections, and a two-chart board follow. Bento layout, named boards, relayout, and composed tabs are in [Advanced composition](#advanced-composition). The single-chart group program remains with [Lines](#lines).
 
 <details>
-<summary>Explore Display, tabs, and sections - 4 examples, from minimal to advanced</summary>
+<summary><a id="example-lines-facet-minimal"></a>One chart per counter</summary>
+
+group names the column. DisplayParams=DisplayParams(type="grid") builds one independent chart per observed level. It does not aggregate. The container identifies each group outside the plot; authored titles and subtitles remain separate.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+    ),
+    TitleParams=pe.TitleParams(text='Counter takings'),
+)
+```
+
+![One chart per counter - Python / Polars](man/figures/readme-14/lines-facet-minimal-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-minimal.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  DisplayParams = DisplayParams(
+    type = "grid"
+  ),
+  TitleParams = TitleParams(text = "Counter takings")
+)
+```
+
+![One chart per counter - R / data.table](man/figures/readme-14/lines-facet-minimal-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-minimal.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-lines-facet-common"></a>Three columns of independent charts</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=3,
+    ),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
+)
+```
+
+![Three columns of independent charts - Python / Polars](man/figures/readme-14/lines-facet-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  DisplayParams = DisplayParams(
+    type = "grid",
+    columns = 3
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  AxisParams = AxisParams(axis = "y", name = "Takings")
+)
+```
+
+![Three columns of independent charts - R / data.table](man/figures/readme-14/lines-facet-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-lines-display-tabs"></a>Independent charts in tabs</summary>
+
+Each tab is its own chart, with its own zoom, legend, and toolbox.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    DisplayParams=pe.DisplayParams(
+        type='tabs',
+    ),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+)
+```
+
+![Independent charts in tabs - Python / Polars](man/figures/readme-14/lines-display-tabs-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-tabs.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  DisplayParams = DisplayParams(
+    type = "tabs"
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
+)
+```
+
+![Independent charts in tabs - R / data.table](man/figures/readme-14/lines-display-tabs-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-tabs.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-lines-display-sections"></a>Independent charts in sections</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    DisplayParams=pe.DisplayParams(
+        type='sections',
+    ),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+)
+```
+
+![Independent charts in sections - Python / Polars](man/figures/readme-14/lines-display-sections-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-sections.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  DisplayParams = DisplayParams(
+    type = "sections"
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
+)
+```
+
+![Independent charts in sections - R / data.table](man/figures/readme-14/lines-display-sections-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-sections.R)
+
+</details>
+
+</details>
 
 <details>
 <summary><a id="example-display-minimal"></a>Two charts</summary>
@@ -12981,367 +12369,18 @@ chart <- Display(
 
 </details>
 
-<details>
-<summary><a id="example-display-common"></a>A named layout</summary>
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.Display(
-    {
-        'main': pe.Lines(
-            data=sales,
-            x='month',
-            y='amount',
-            TitleParams=pe.TitleParams(
-                text='Takings',
-            ),
-        ),
-        'side': pe.Bars(
-            data=sales,
-            x='month',
-            y='plan',
-            TitleParams=pe.TitleParams(
-                text='Plan',
-            ),
-        ),
-    },
-    layout=['main main side'],
-    widths=[1, 1, 1],
-)
-```
-
-![A named layout - Python / Polars](man/figures/readme-14/display-common-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/display-common.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- Display(
-  list(
-    main = Lines(
-      data = sales,
-      x = "month",
-      y = "amount",
-      TitleParams = TitleParams(
-        text = "Takings"
-      )
-    ),
-    side = Bars(
-      data = sales,
-      x = "month",
-      y = "plan",
-      TitleParams = TitleParams(
-        text = "Plan"
-      )
-    )
-  ),
-  layout = c("main main side"),
-  widths = c(1, 1, 1)
-)
-```
-
-![A named layout - R / data.table](man/figures/readme-14/display-common-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/display-common.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-display-relayout"></a>Stack the same two charts</summary>
-
-Update(board, layout=..., widths=None) in Python, or widths=NULL in R, replaces the retained placement with two rows and clears the previous column-width weights. This example edits a retained Display; it does not open a browser session or demonstrate live relayout.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-board = pe.Display(
-    {
-        'main': pe.Lines(
-            sales,
-            x='month',
-            y='amount',
-        ),
-        'side': pe.Bars(
-            sales,
-            x='month',
-            y='plan',
-        ),
-    },
-    layout=['main main side'],
-    widths=[1, 1, 1],
-)
-
-chart = pe.Update(
-    board,
-    layout=['main', 'side'],
-    widths=None,
-)
-```
-
-![Stack the same two charts - Python / Polars](man/figures/readme-14/display-relayout-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/display-relayout.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-board <- Display(
-  list(
-    main = Lines(
-      sales,
-      x = "month",
-      y = "amount"
-    ),
-    side = Bars(
-      sales,
-      x = "month",
-      y = "plan"
-    )
-  ),
-  layout = c("main main side"),
-  widths = c(1, 1, 1)
-)
-
-chart <- Update(
-  board,
-  layout = c("main", "side"),
-  widths = NULL
-)
-```
-
-![Stack the same two charts - R / data.table](man/figures/readme-14/display-relayout-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/display-relayout.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-tabs-advanced"></a>Tabs, then edit one view</summary>
-
-Python targets the stable panel title; R Update selects the corresponding panel with one-based view=1. Both edit the existing composed chart.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.Display(
-    {
-        'Takings': pe.Lines(
-            sales,
-            x='month',
-            y='amount',
-        ),
-        'Plan': pe.Bars(
-            sales,
-            x='month',
-            y='plan',
-        ),
-    },
-    kind='tabs',
-)
-
-chart = pe.Update(
-    chart,
-    view='Takings',
-    AxisParams=pe.AxisParams(axis='y', name='Takings'),
-)
-```
-
-![Tabs, then edit one view - Python / Polars](man/figures/readme-14/tabs-advanced-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/tabs-advanced.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- Display(
-  list(
-    Takings = Lines(
-      sales,
-      x = "month",
-      y = "amount"
-    ),
-    Plan = Bars(
-      sales,
-      x = "month",
-      y = "plan"
-    )
-  ),
-  kind = "tabs"
-)
-
-chart <- Update(
-  chart,
-  view = 1,
-  AxisParams = AxisParams(axis = "y", name = "Takings")
-)
-```
-
-![Tabs, then edit one view - R / data.table](man/figures/readme-14/tabs-advanced-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/tabs-advanced.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
-
-## Customization and advanced APIs
+## Customization
 
 <a id="advanced"></a>
 
-Themes, parameter discovery, the editable archive, and replacing the table on a chart you already hold.
+Titles, axes, legends, tooltips, zoom, colors, and annotations are typed parameters. Pass `TitleParams=TitleParams(...)`, not a loose collection. Omission keeps the current value. Explicit None or NULL clears. `Update` changes the chart you already hold. Signature discovery is the next section. Saving, zooming, and export are in [Interaction and lifecycle](#interaction-and-lifecycle).
 
-[Lifecycle, discovery, parameters, and themes](#lifecycle-examples)
-
-<a id="lifecycle-examples"></a>
-
-### Lifecycle, discovery, parameters, and themes <a href="man/figures/readme-14/lifecycle-python.png"><img src="man/figures/readme-14/lifecycle-python.png" align="right" width="160" alt="Lifecycle, discovery, parameters, and themes - open full-size rendered example"></a>
-
-The same chart object is what you customize, save, and reopen.
+The same counter ledger, with more control each time.
 
 <details>
-<summary>Explore Lifecycle, discovery, parameters, and themes - 6 examples, from minimal to advanced</summary>
+<summary><a id="example-api-level-customize"></a>Retained labels, legend, zoom, and theme</summary>
 
-<details>
-<summary><a id="example-lifecycle"></a>Create, configure zoom, save, reopen, edit, and export</summary>
-
-The examples retain month keys, configure zoom and axes with Update, then Save, Open, edit the reopened title, and Export browser HTML. They do not issue a programmatic selection command. The archive remains editable; HTML is a rendered snapshot.
+Update and Update edit the retained chart. The series are not rebuilt from the table.
 
 <details>
 <summary>Python / Polars</summary>
@@ -13370,64 +12409,41 @@ sales = pl.DataFrame(
 
 print(sales)
 
-import tempfile
-
-from pathlib import Path
-
 chart = pe.Lines(
-    sales,
+    data=sales,
     x='month',
     y='amount',
-    keys='month',
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
 )
 
 chart = pe.Update(
     chart,
-    TitleParams=pe.TitleParams(
-        text='Revised takings',
+    theme='editorial',
+    LegendParams=pe.LegendParams(
+        show=True,
+        left='center',
+        top=None,
+        bottom=8,
+        orient='horizontal',
     ),
     DataZoomParams=pe.DataZoomParams(
         InsideZoomParams=pe.InsideZoomParams(
-            start=0,
-            end=60,
+            filterMode='none',
         ),
         SliderZoomParams=pe.SliderZoomParams(
-            start=0,
-            end=60,
+            filterMode='none',
+            bottom=38,
         ),
     ),
     AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
 )
-
-folder = Path(
-    tempfile.mkdtemp(),
-)
-
-pe.Save(
-    chart,
-    folder / 'amounts.json',
-)
-
-chart = pe.Open(
-    folder / 'amounts.json',
-)
-
-chart = pe.Update(
-    chart,
-    TitleParams=pe.TitleParams(
-        text='After reopen',
-    ),
-)
-
-pe.Export(
-    chart,
-    folder / 'amounts',
-)
 ```
 
-![Create, configure zoom, save, reopen, edit, and export - Python / Polars](man/figures/readme-14/lifecycle-python.png)
+![Retained labels, legend, zoom, and theme - Python / Polars](man/figures/readme-14/api-level-customize-python.png)
 
-[Complete executable Python / Polars](inst/examples/plotengine/readme/lifecycle.py)
+[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-customize.py)
 
 </details>
 
@@ -13451,76 +12467,49 @@ sales <- data.table(
 print(sales)
 
 chart <- Lines(
-  sales,
+  data = sales,
   x = "month",
   y = "amount",
-  keys = "month"
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
 )
 
 chart <- Update(
   chart,
-  TitleParams = TitleParams(
-    text = "Revised takings"
+  theme = "editorial",
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
   ),
-  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
   DataZoomParams = DataZoomParams(
     InsideZoomParams = InsideZoomParams(
-      start = 0,
-      end = 60
+      filterMode = "none"
     ),
     SliderZoomParams = SliderZoomParams(
-      start = 0,
-      end = 60
+      filterMode = "none",
+      bottom = 38
     )
-  )
-)
-
-folder <- tempfile()
-
-dir.create(
-  folder
-)
-
-archive <- file.path(
-  folder,
-  "amounts.rds"
-)
-
-Save(
-  chart,
-  archive
-)
-
-chart <- Open(
-  archive
-)
-
-chart <- Update(
-  chart,
-  TitleParams = TitleParams(
-    text = "After reopen"
-  )
-)
-
-Export(
-  chart,
-  file.path(
-    folder,
-    "amounts"
-  )
+  ),
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings"))
 )
 ```
 
-![Create, configure zoom, save, reopen, edit, and export - R / data.table](man/figures/readme-14/lifecycle-r.png)
+![Retained labels, legend, zoom, and theme - R / data.table](man/figures/readme-14/api-level-customize-r.png)
 
-[Complete executable R / data.table](inst/examples/plotengine/readme/lifecycle.R)
+[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-customize.R)
 
 </details>
 
 </details>
 
 <details>
-<summary><a id="example-agent-discover"></a>Ask what the library can draw</summary>
+<summary><a id="example-api-level-spec"></a>The same chart with typed native configuration</summary>
+
+NativeChart builds the line directly from SeriesParams, AxisParams, and TitleParams configuration. The examples supply the category labels and amounts from the same table, then use Update with AxisParams=AxisParams(axis="y", name="Takings") to name the vertical axis. Nocturne is the default; no separate specification renderer or registry argument is needed.
 
 <details>
 <summary>Python / Polars</summary>
@@ -13530,16 +12519,48 @@ import polars as pl
 
 import plotengine as pe
 
-import inspect
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
 
-print(pe.__all__)
+print(sales)
 
-print(inspect.signature(pe.Lines))
+chart = pe.NativeChart(
+    SeriesParams=pe.ComponentsParams(
+        pe.SeriesParams(
+            type='line',
+            data=sales['amount'].to_list(),
+        ),
+    ),
+    XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
+    YAxisParams=pe.YAxisParams(type='value'),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+)
 
-print(inspect.signature(pe.Update))
+chart = pe.Update(
+    chart,
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
+)
 ```
 
-[Complete executable Python / Polars](inst/examples/plotengine/readme/agent-discover.py)
+![The same chart with typed native configuration - Python / Polars](man/figures/readme-14/api-level-spec-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-spec.py)
 
 </details>
 
@@ -13551,14 +12572,179 @@ library(PlotEngine)
 
 library(data.table)
 
-print(getNamespaceExports("PlotEngine"))
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
 
-print(formals(Lines))
+print(sales)
 
-print(formals(Update))
+chart <- NativeChart(
+  SeriesParams = ComponentsParams(
+    SeriesParams(
+      type = "line",
+      data = sales[["amount"]]
+    )
+  ),
+  XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
+  YAxisParams = YAxisParams(type = "value"),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
+)
+
+chart <- Update(
+  chart,
+  AxisParams = AxisParams(axis = "y", name = "Takings")
+)
 ```
 
-[Complete executable R / data.table](inst/examples/plotengine/readme/agent-discover.R)
+![The same chart with typed native configuration - R / data.table](man/figures/readme-14/api-level-spec-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-spec.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-api-level-native"></a>Native legend gap, then a retained legend move</summary>
+
+legend.itemGap and tooltip.confine are ECharts fields. The legend move afterwards does not rebuild the line.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+chart = pe.Lines(
+    data=sales,
+    x='month',
+    y='amount',
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+    LegendParams=pe.LegendParams(
+        itemGap=28,
+    ),
+    TooltipParams=pe.TooltipParams(
+        confine=True,
+    ),
+)
+
+chart = pe.Update(
+    chart,
+    LegendParams=pe.LegendParams(
+        show=True,
+        left='center',
+        top=None,
+        bottom=8,
+        orient='horizontal',
+    ),
+    DataZoomParams=pe.DataZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
+            filterMode='none',
+        ),
+        SliderZoomParams=pe.SliderZoomParams(
+            filterMode='none',
+            bottom=38,
+        ),
+    ),
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
+)
+```
+
+![Native legend gap, then a retained legend move - Python / Polars](man/figures/readme-14/api-level-native-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/api-level-native.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+chart <- Lines(
+  data = sales,
+  x = "month",
+  y = "amount",
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  LegendParams = LegendParams(
+    itemGap = 28
+  ),
+  TooltipParams = TooltipParams(
+    confine = TRUE
+  )
+)
+
+chart <- Update(
+  chart,
+  LegendParams = LegendParams(
+    show = TRUE,
+    left = "center",
+    top = NULL,
+    bottom = 8,
+    orient = "horizontal"
+  ),
+  DataZoomParams = DataZoomParams(
+    InsideZoomParams = InsideZoomParams(
+      filterMode = "none"
+    ),
+    SliderZoomParams = SliderZoomParams(
+      filterMode = "none",
+      bottom = 38
+    )
+  ),
+  AxisParams = AxisParams(axis = "y", name = "Takings")
+)
+```
+
+![Native legend gap, then a retained legend move - R / data.table](man/figures/readme-14/api-level-native-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/api-level-native.R)
 
 </details>
 
@@ -13662,284 +12848,6 @@ option <- PlotOption(
 </details>
 
 </details>
-
-<details>
-<summary><a id="example-theme-installed"></a>Use an installed theme by name</summary>
-
-Theme("nocturne") creates a reusable theme value in both languages. The example prints that value and passes it through theme=. Nocturne is also the default when theme is omitted; Studio is an explicitly selectable built-in theme.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-theme = pe.Theme(
-    'nocturne',
-)
-
-print(theme.inspect())
-
-chart = pe.Lines(
-    sales,
-    x='month',
-    y='amount',
-    theme=theme,
-    TitleParams=pe.TitleParams(
-        text='Counter takings',
-    ),
-)
-```
-
-![Use an installed theme by name - Python / Polars](man/figures/readme-14/theme-installed-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/theme-installed.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-theme <- Theme(
-  "nocturne"
-)
-
-print(theme)
-
-chart <- Lines(
-  sales,
-  x = "month",
-  y = "amount",
-  theme = theme,
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
-)
-```
-
-![Use an installed theme by name - R / data.table](man/figures/readme-14/theme-installed-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/theme-installed.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-update-continue"></a>Replace the table and keep editing</summary>
-
-Update(chart, data=revised, TitleParams=TitleParams(text=...)) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-sales = pl.DataFrame(
-    {
-        'month': [
-            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
-            'Oct', 'Nov', 'Dec',
-        ],
-        'amount': [
-            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
-            52.0, 70.0,
-        ],
-        'plan': [
-            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
-            54.0, 66.0,
-        ],
-    },
-)
-
-print(sales)
-
-chart = pe.Lines(
-    sales,
-    x='month',
-    y='amount',
-)
-
-revised = sales.with_columns(
-    pl.col('amount') + 1,
-)
-
-chart = pe.Update(
-    chart,
-    data=revised,
-    TitleParams=pe.TitleParams(
-        text='Revised takings',
-    ),
-)
-```
-
-![Replace the table and keep editing - Python / Polars](man/figures/readme-14/update-continue-python.png)
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/update-continue.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-sales <- data.table(
-  month = c(
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-    "Nov", "Dec"
-  ),
-  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-)
-
-print(sales)
-
-chart <- Lines(
-  sales,
-  x = "month",
-  y = "amount"
-)
-
-revised <- copy(sales)[, `:=`(amount, amount + 1)]
-
-chart <- Update(
-  chart,
-  data = revised,
-  TitleParams = TitleParams(
-    text = "Revised takings"
-  )
-)
-```
-
-![Replace the table and keep editing - R / data.table](man/figures/readme-14/update-continue-r.png)
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/update-continue.R)
-
-</details>
-
-</details>
-
-<details>
-<summary><a id="example-data-only-interval"></a>Data-only interval option</summary>
-
-The option keeps the supplied estimates and endpoints. It does not add a tooltip formatter or a renderItem. R data_only_option requires a data.frame. The interactive Forest chart is a different object.
-
-<details>
-<summary>Python / Polars</summary>
-
-```python
-import polars as pl
-
-import plotengine as pe
-
-forest = pl.DataFrame(
-    {
-        'label': ['Adams 2019', 'Berg 2020'],
-        'estimate': [1.4, 0.8],
-        'lower': [0.6, 0.1],
-        'upper': [2.2, 1.5],
-    },
-)
-
-print(forest)
-
-option = pe.DataOnlyOption(
-    forest,
-    kind='interval',
-    label='label',
-    estimate='estimate',
-    lower='lower',
-    upper='upper',
-    title='Intervals',
-)
-```
-
-[Complete executable Python / Polars](inst/examples/plotengine/readme/data-only-interval.py)
-
-</details>
-
-<details>
-<summary>R / data.table</summary>
-
-```r
-library(PlotEngine)
-
-library(data.table)
-
-forest <- data.table(
-  label = c("Adams 2019", "Berg 2020"),
-  estimate = c(1.4, 0.8),
-  lower = c(0.6, 0.1),
-  upper = c(2.2, 1.5)
-)
-
-print(forest)
-
-option <- DataOnlyOption(
-  forest,
-  kind = "interval",
-  label = "label",
-  estimate = "estimate",
-  lower = "lower",
-  upper = "upper",
-  title = "Intervals"
-)
-```
-
-[Complete executable R / data.table](inst/examples/plotengine/readme/data-only-interval.R)
-
-</details>
-
-</details>
-
-</details>
-<br clear="all">
-
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Parameter discovery
 
@@ -14580,6 +13488,106 @@ print(PlotOption(chart))
 
 
 All 32 themes use the same supplied measurements and composition below. Each complete program demonstrates the theme on an area chart, bars and points. Themes change paper, type, palette and native presentation; they do not change data. Expand either host example to reproduce its image.
+
+<details>
+<summary><a id="example-theme-installed"></a>Use an installed theme by name</summary>
+
+Theme("nocturne") creates a reusable theme value in both languages. The example prints that value and passes it through theme=. Nocturne is also the default when theme is omitted; Studio is an explicitly selectable built-in theme.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+theme = pe.Theme(
+    'nocturne',
+)
+
+print(theme.inspect())
+
+chart = pe.Lines(
+    sales,
+    x='month',
+    y='amount',
+    theme=theme,
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+)
+```
+
+![Use an installed theme by name - Python / Polars](man/figures/readme-14/theme-installed-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/theme-installed.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+theme <- Theme(
+  "nocturne"
+)
+
+print(theme)
+
+chart <- Lines(
+  sales,
+  x = "month",
+  y = "amount",
+  theme = theme,
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  )
+)
+```
+
+![Use an installed theme by name - R / data.table](man/figures/readme-14/theme-installed-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/theme-installed.R)
+
+</details>
+
+</details>
+
 
 | Installed preview | Visual collection and themes |
 | --- | --- |
@@ -19695,10 +18703,367 @@ chart <- Display(
 
 </details>
 
-## Save, reopen, and live updates
+## Interaction and lifecycle
 
 <a id="lifecycle"></a>
 <a id="save-reopen"></a>
+<a id="lifecycle-examples"></a>
+
+<details>
+<summary><a id="example-lifecycle"></a>Create, configure zoom, save, reopen, edit, and export</summary>
+
+The examples retain month keys, configure zoom and axes with Update, then Save, Open, edit the reopened title, and Export browser HTML. They do not issue a programmatic selection command. The archive remains editable; HTML is a rendered snapshot.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+import tempfile
+
+from pathlib import Path
+
+chart = pe.Lines(
+    sales,
+    x='month',
+    y='amount',
+    keys='month',
+)
+
+chart = pe.Update(
+    chart,
+    TitleParams=pe.TitleParams(
+        text='Revised takings',
+    ),
+    DataZoomParams=pe.DataZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
+            start=0,
+            end=60,
+        ),
+        SliderZoomParams=pe.SliderZoomParams(
+            start=0,
+            end=60,
+        ),
+    ),
+    AxisParams=pe.AxisParams(axis=['x', 'y'], name=['Month', 'Takings']),
+)
+
+folder = Path(
+    tempfile.mkdtemp(),
+)
+
+pe.Save(
+    chart,
+    folder / 'amounts.json',
+)
+
+chart = pe.Open(
+    folder / 'amounts.json',
+)
+
+chart = pe.Update(
+    chart,
+    TitleParams=pe.TitleParams(
+        text='After reopen',
+    ),
+)
+
+pe.Export(
+    chart,
+    folder / 'amounts',
+)
+```
+
+![Create, configure zoom, save, reopen, edit, and export - Python / Polars](man/figures/readme-14/lifecycle-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lifecycle.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+chart <- Lines(
+  sales,
+  x = "month",
+  y = "amount",
+  keys = "month"
+)
+
+chart <- Update(
+  chart,
+  TitleParams = TitleParams(
+    text = "Revised takings"
+  ),
+  AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Takings")),
+  DataZoomParams = DataZoomParams(
+    InsideZoomParams = InsideZoomParams(
+      start = 0,
+      end = 60
+    ),
+    SliderZoomParams = SliderZoomParams(
+      start = 0,
+      end = 60
+    )
+  )
+)
+
+folder <- tempfile()
+
+dir.create(
+  folder
+)
+
+archive <- file.path(
+  folder,
+  "amounts.rds"
+)
+
+Save(
+  chart,
+  archive
+)
+
+chart <- Open(
+  archive
+)
+
+chart <- Update(
+  chart,
+  TitleParams = TitleParams(
+    text = "After reopen"
+  )
+)
+
+Export(
+  chart,
+  file.path(
+    folder,
+    "amounts"
+  )
+)
+```
+
+![Create, configure zoom, save, reopen, edit, and export - R / data.table](man/figures/readme-14/lifecycle-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lifecycle.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-update-continue"></a>Replace the table and keep editing</summary>
+
+Update(chart, data=revised, TitleParams=TitleParams(text=...)) replaces the retained table and changes its title in both languages. The revised table adds 1 to amount explicitly before Update; PlotEngine does not compute that adjustment. No running session is required for this retained edit.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+chart = pe.Lines(
+    sales,
+    x='month',
+    y='amount',
+)
+
+revised = sales.with_columns(
+    pl.col('amount') + 1,
+)
+
+chart = pe.Update(
+    chart,
+    data=revised,
+    TitleParams=pe.TitleParams(
+        text='Revised takings',
+    ),
+)
+```
+
+![Replace the table and keep editing - Python / Polars](man/figures/readme-14/update-continue-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/update-continue.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+chart <- Lines(
+  sales,
+  x = "month",
+  y = "amount"
+)
+
+revised <- copy(sales)[, `:=`(amount, amount + 1)]
+
+chart <- Update(
+  chart,
+  data = revised,
+  TitleParams = TitleParams(
+    text = "Revised takings"
+  )
+)
+```
+
+![Replace the table and keep editing - R / data.table](man/figures/readme-14/update-continue-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/update-continue.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-data-only-interval"></a>Data-only interval option</summary>
+
+The option keeps the supplied estimates and endpoints. It does not add a tooltip formatter or a renderItem. R data_only_option requires a data.frame. The interactive Forest chart is a different object.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+forest = pl.DataFrame(
+    {
+        'label': ['Adams 2019', 'Berg 2020'],
+        'estimate': [1.4, 0.8],
+        'lower': [0.6, 0.1],
+        'upper': [2.2, 1.5],
+    },
+)
+
+print(forest)
+
+option = pe.DataOnlyOption(
+    forest,
+    kind='interval',
+    label='label',
+    estimate='estimate',
+    lower='lower',
+    upper='upper',
+    title='Intervals',
+)
+```
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/data-only-interval.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+forest <- data.table(
+  label = c("Adams 2019", "Berg 2020"),
+  estimate = c(1.4, 0.8),
+  lower = c(0.6, 0.1),
+  upper = c(2.2, 1.5)
+)
+
+print(forest)
+
+option <- DataOnlyOption(
+  forest,
+  kind = "interval",
+  label = "label",
+  estimate = "estimate",
+  lower = "lower",
+  upper = "upper",
+  title = "Intervals"
+)
+```
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/data-only-interval.R)
+
+</details>
+
+</details>
+
 
 `Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture.
 
@@ -19791,33 +19156,656 @@ app <- shinyApp(ui, server)
 
 </details>
 
-## Default presentation contracts
+## Advanced composition
 
-Automatic Cartesian reading space measures native tick glyphs, axis names and adjacent controls in the current viewport. Explicit native geometry and dedicated scientific layouts remain caller-owned. [Scope and limits](docs/AXIS-LAYOUT.md).
-
-Ordinary Lines and Areas use straight connections between supplied observations in both languages. Explicit `smooth=True` / `smooth=TRUE` requests native curved drawing. Supplied density uses its existing shape-preserving policy; empirical steps, events and scientific trajectories retain their own contracts. None of these choices estimate observations.
-
-A sole grouped measure uses the supplied group name for its legend and endpoint label. Additional measures/layers include their measure name. Missing source/currentness metadata remains retained without a repetitive placeholder caption; supplied provenance and family-specific scientific qualifications stay visible.
-
-## Language differences
-
+Complex boards name every cell, restack at a breakpoint, and still update one retained chart. `row_height`, `aspects`, `gap`, and `min_column` control panel space. They do not rescale the supplied values. A responsive breakpoint is `DisplayBreakpointParams` inside `ComponentsParams`.
 
 <details>
-<summary>R/Python host differences and supported boundaries</summary>
+<summary><a id="example-lines-facet-advanced"></a>Independent charts, one column</summary>
 
+<details>
+<summary>Python / Polars</summary>
 
-Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:
+```python
+import polars as pl
 
-- R and Python use matching Params constructor names. R examples attach `PlotEngine` and `data.table`, then call exported constructors directly. Namespace qualification is reserved for real name collisions.
-- Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
-- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts. For editable R charts, use a `.rds` path; other R suffixes select browser HTML.
-- Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
-- Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
-- Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        columns=1,
+        gap=12,
+    ),
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+    theme='aurora',
+    DataZoomParams=pe.DataZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(
+            filterMode='none',
+        ),
+        SliderZoomParams=pe.SliderZoomParams(
+            filterMode='none',
+            bottom=38,
+        ),
+    ),
+)
+```
+
+![Independent charts, one column - Python / Polars](man/figures/readme-14/lines-facet-advanced-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-facet-advanced.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  DisplayParams = DisplayParams(
+    type = "grid",
+    columns = 1,
+    gap = 12
+  ),
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  theme = "aurora",
+  DataZoomParams = DataZoomParams(
+    InsideZoomParams = InsideZoomParams(
+      filterMode = "none"
+    ),
+    SliderZoomParams = SliderZoomParams(
+      filterMode = "none",
+      bottom = 38
+    )
+  )
+)
+```
+
+![Independent charts, one column - R / data.table](man/figures/readme-14/lines-facet-advanced-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-facet-advanced.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-lines-display-layout"></a>Asymmetric responsive layout</summary>
+
+The layout names are the group levels. At 700px the span clears and the three charts stack.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales_region = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Jan', 'Jan', 'Feb', 'Feb', 'Feb', 'Mar', 'Mar', 'Mar',
+            'Apr', 'Apr', 'Apr', 'May', 'May', 'May', 'Jun', 'Jun', 'Jun',
+            'Jul', 'Jul', 'Jul', 'Aug', 'Aug', 'Aug', 'Sep', 'Sep', 'Sep',
+            'Oct', 'Oct', 'Oct', 'Nov', 'Nov', 'Nov', 'Dec', 'Dec', 'Dec',
+        ],
+        'region': [
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+            'Harbor', 'Market', 'Garden', 'Harbor', 'Market', 'Garden',
+        ],
+        'amount': [
+            18.0, 24.0, 12.0, 16.0, 22.0, 14.0, 22.0, 26.0, 18.0, 28.0,
+            30.0, 21.0, 34.0, 33.0, 24.0, 40.0, 36.0, 27.0, 46.0, 39.0,
+            30.0, 44.0, 38.0, 28.0, 36.0, 34.0, 22.0, 30.0, 31.0, 18.0,
+            24.0, 28.0, 15.0, 38.0, 35.0, 26.0,
+        ],
+    },
+)
+
+print(sales_region)
+
+chart = pe.Lines(
+    data=sales_region,
+    x='month',
+    y='amount',
+    group='region',
+    TitleParams=pe.TitleParams(
+        text='Counter takings',
+    ),
+    DisplayParams=pe.DisplayParams(
+        type='grid',
+        layout=['Harbor Harbor', 'Market Garden'],
+        widths=[2, 1],
+        breakpoints=pe.ComponentsParams(
+            pe.DisplayBreakpointParams(
+                max_width=700,
+                layout=['Harbor', 'Market', 'Garden'],
+            ),
+        ),
+    ),
+)
+```
+
+![Asymmetric responsive layout - Python / Polars](man/figures/readme-14/lines-display-layout-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/lines-display-layout.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales_region <- data.table(
+  month = c(
+    "Jan", "Jan", "Jan", "Feb", "Feb", "Feb", "Mar", "Mar", "Mar", "Apr",
+    "Apr", "Apr", "May", "May", "May", "Jun", "Jun", "Jun", "Jul", "Jul",
+    "Jul", "Aug", "Aug", "Aug", "Sep", "Sep", "Sep", "Oct", "Oct", "Oct",
+    "Nov", "Nov", "Nov", "Dec", "Dec", "Dec"
+  ),
+  region = c(
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden", "Harbor", "Market", "Garden", "Harbor", "Market", "Garden",
+    "Harbor", "Market", "Garden", "Harbor", "Market", "Garden", "Harbor",
+    "Market", "Garden", "Harbor", "Market", "Garden", "Harbor", "Market",
+    "Garden"
+  ),
+  amount = c(
+    18, 24, 12, 16, 22, 14, 22, 26, 18, 28, 30, 21, 34, 33, 24, 40, 36, 27,
+    46, 39, 30, 44, 38, 28, 36, 34, 22, 30, 31, 18, 24, 28, 15, 38, 35, 26
+  )
+)
+
+print(sales_region)
+
+chart <- Lines(
+  data = sales_region,
+  x = "month",
+  y = "amount",
+  group = "region",
+  TitleParams = TitleParams(
+    text = "Counter takings"
+  ),
+  DisplayParams = DisplayParams(
+    type = "grid",
+    layout = c("Harbor Harbor", "Market Garden"),
+    widths = c(2, 1),
+    breakpoints = ComponentsParams(
+      DisplayBreakpointParams(
+        max_width = 700,
+        layout = c("Harbor", "Market", "Garden")
+      )
+    )
+  )
+)
+```
+
+![Asymmetric responsive layout - R / data.table](man/figures/readme-14/lines-display-layout-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/lines-display-layout.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-display-common"></a>A named layout</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+chart = pe.Display(
+    {
+        'main': pe.Lines(
+            data=sales,
+            x='month',
+            y='amount',
+            TitleParams=pe.TitleParams(
+                text='Takings',
+            ),
+        ),
+        'side': pe.Bars(
+            data=sales,
+            x='month',
+            y='plan',
+            TitleParams=pe.TitleParams(
+                text='Plan',
+            ),
+        ),
+    },
+    layout=['main main side'],
+    widths=[1, 1, 1],
+)
+```
+
+![A named layout - Python / Polars](man/figures/readme-14/display-common-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/display-common.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+chart <- Display(
+  list(
+    main = Lines(
+      data = sales,
+      x = "month",
+      y = "amount",
+      TitleParams = TitleParams(
+        text = "Takings"
+      )
+    ),
+    side = Bars(
+      data = sales,
+      x = "month",
+      y = "plan",
+      TitleParams = TitleParams(
+        text = "Plan"
+      )
+    )
+  ),
+  layout = c("main main side"),
+  widths = c(1, 1, 1)
+)
+```
+
+![A named layout - R / data.table](man/figures/readme-14/display-common-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/display-common.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-display-relayout"></a>Stack the same two charts</summary>
+
+Update(board, layout=..., widths=None) in Python, or widths=NULL in R, replaces the retained placement with two rows and clears the previous column-width weights. This example edits a retained Display; it does not open a browser session or demonstrate live relayout.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+board = pe.Display(
+    {
+        'main': pe.Lines(
+            sales,
+            x='month',
+            y='amount',
+        ),
+        'side': pe.Bars(
+            sales,
+            x='month',
+            y='plan',
+        ),
+    },
+    layout=['main main side'],
+    widths=[1, 1, 1],
+)
+
+chart = pe.Update(
+    board,
+    layout=['main', 'side'],
+    widths=None,
+)
+```
+
+![Stack the same two charts - Python / Polars](man/figures/readme-14/display-relayout-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/display-relayout.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+board <- Display(
+  list(
+    main = Lines(
+      sales,
+      x = "month",
+      y = "amount"
+    ),
+    side = Bars(
+      sales,
+      x = "month",
+      y = "plan"
+    )
+  ),
+  layout = c("main main side"),
+  widths = c(1, 1, 1)
+)
+
+chart <- Update(
+  board,
+  layout = c("main", "side"),
+  widths = NULL
+)
+```
+
+![Stack the same two charts - R / data.table](man/figures/readme-14/display-relayout-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/display-relayout.R)
+
+</details>
+
+</details>
+
+<details>
+<summary><a id="example-tabs-advanced"></a>Tabs, then edit one view</summary>
+
+Python targets the stable panel title; R Update selects the corresponding panel with one-based view=1. Both edit the existing composed chart.
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+sales = pl.DataFrame(
+    {
+        'month': [
+            'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep',
+            'Oct', 'Nov', 'Dec',
+        ],
+        'amount': [
+            42.0, 39.0, 48.0, 55.0, 61.0, 68.0, 74.0, 71.0, 63.0, 58.0,
+            52.0, 70.0,
+        ],
+        'plan': [
+            44.0, 44.0, 50.0, 54.0, 60.0, 66.0, 70.0, 70.0, 64.0, 58.0,
+            54.0, 66.0,
+        ],
+    },
+)
+
+print(sales)
+
+chart = pe.Display(
+    {
+        'Takings': pe.Lines(
+            sales,
+            x='month',
+            y='amount',
+        ),
+        'Plan': pe.Bars(
+            sales,
+            x='month',
+            y='plan',
+        ),
+    },
+    kind='tabs',
+)
+
+chart = pe.Update(
+    chart,
+    view='Takings',
+    AxisParams=pe.AxisParams(axis='y', name='Takings'),
+)
+```
+
+![Tabs, then edit one view - Python / Polars](man/figures/readme-14/tabs-advanced-python.png)
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/tabs-advanced.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+sales <- data.table(
+  month = c(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+    "Nov", "Dec"
+  ),
+  amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+  plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+)
+
+print(sales)
+
+chart <- Display(
+  list(
+    Takings = Lines(
+      sales,
+      x = "month",
+      y = "amount"
+    ),
+    Plan = Bars(
+      sales,
+      x = "month",
+      y = "plan"
+    )
+  ),
+  kind = "tabs"
+)
+
+chart <- Update(
+  chart,
+  view = 1,
+  AxisParams = AxisParams(axis = "y", name = "Takings")
+)
+```
+
+![Tabs, then edit one view - R / data.table](man/figures/readme-14/tabs-advanced-r.png)
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/tabs-advanced.R)
+
+</details>
 
 </details>
 
 ## Public API index
+
+
+<details>
+<summary><a id="example-agent-discover"></a>Ask what the library can draw</summary>
+
+<details>
+<summary>Python / Polars</summary>
+
+```python
+import polars as pl
+
+import plotengine as pe
+
+import inspect
+
+print(pe.__all__)
+
+print(inspect.signature(pe.Lines))
+
+print(inspect.signature(pe.Update))
+```
+
+[Complete executable Python / Polars](inst/examples/plotengine/readme/agent-discover.py)
+
+</details>
+
+<details>
+<summary>R / data.table</summary>
+
+```r
+library(PlotEngine)
+
+library(data.table)
+
+print(getNamespaceExports("PlotEngine"))
+
+print(formals(Lines))
+
+print(formals(Update))
+```
+
+[Complete executable R / data.table](inst/examples/plotengine/readme/agent-discover.R)
+
+</details>
+
+</details>
 
 
 ### Plot types
@@ -19956,6 +19944,32 @@ Expand a related family group; every constructor links to its independent exampl
 
 [Typed component collections and named zoom modes](docs/CONFIGURATION-COLLECTIONS.md) compose advanced configuration without anonymous containers. All nested configuration constructors are documented in the [Params vocabulary and installed help](docs/PARAMS-REFERENCE.md). Exact installed signatures and IDE completion remain authoritative.
 
+## Default presentation contracts
+
+Automatic Cartesian reading space measures native tick glyphs, axis names and adjacent controls in the current viewport. Explicit native geometry and dedicated scientific layouts remain caller-owned. [Scope and limits](docs/AXIS-LAYOUT.md).
+
+Ordinary Lines and Areas use straight connections between supplied observations in both languages. Explicit `smooth=True` / `smooth=TRUE` requests native curved drawing. Supplied density uses its existing shape-preserving policy; empirical steps, events and scientific trajectories retain their own contracts. None of these choices estimate observations.
+
+A sole grouped measure uses the supplied group name for its legend and endpoint label. Additional measures/layers include their measure name. Missing source/currentness metadata remains retained without a repetitive placeholder caption; supplied provenance and family-specific scientific qualifications stay visible.
+
+## Language differences
+
+
+<details>
+<summary>R/Python host differences and supported boundaries</summary>
+
+
+Both hosts provide the 33 family constructors, typed native components, immutable retained edits, composition, supplied-state Worlds and editable persistence. Deliberate host boundaries remain:
+
+- R and Python use matching Params constructor names. R examples attach `PlotEngine` and `data.table`, then call exported constructors directly. Namespace qualification is reserved for real name collisions.
+- Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
+- R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts. For editable R charts, use a `.rds` path; other R suffixes select browser HTML.
+- Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
+- Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
+- Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.
+
+</details>
+
 ## Limitations
 
 
@@ -19969,5 +19983,6 @@ Expand a related family group; every constructor links to its independent exampl
 - The original 200 full-replacement R/Shiny workload retained all 200 ordered revisions, exact supplied values and one chart instance. Three final-source Windows samples reached genuine final native completion in 6.5979, 5.9408 and 6.0902s; an unmodified repeat measured 4.7103, 4.7011 and 4.6976s. The repeat met the five-second target, but the earlier samples did not. Rprof was enabled; host/run variation is not a demonstrated product optimization. Native paints may coalesce, so this is not 200 separately painted frames or a general frame-rate guarantee.
 - Default single plain 3D titles wrap beside Reset and reserve scene space at narrow widths. Physical camera drag/Reset is verified across Points3D, Path3D and Surface3D. Explicit multi-title, rich and custom layouts remain caller-owned; extremely short or dense scenes are not generally qualified.
 - Documentation execution does not replace independent product qualification. Runtime and scientific contracts are unchanged by this migration. [Current focused closure evidence and bounds](validation/final-closure/README.md).
+- On a grouped scatter, R sends each point as the x and y pair. Python sends the full supplied table when a numeric VisualMap dimension is present at construction, which sizes the income bubbles in the visual gallery by population. The R export of that chart colors each region and uses one bubble size.
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
