@@ -1,0 +1,170 @@
+iso3,country,region,region_name,life_expectancy
+AFG,Afghanistan,"Middle East, North Africa, Afghanistan & Pakistan",Afghanistan,66.035
+ALB,Albania,Europe & Central Asia,Albania,79.602
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Algeria,76.261
+AGO,Angola,Sub-Saharan Africa,Angola,64.617
+ARG,Argentina,Latin America & Caribbean,Argentina,77.395
+ARM,Armenia,Europe & Central Asia,Armenia,77.4658536585366
+AUS,Australia,East Asia & Pacific,Australia,83.0512195121951
+AUT,Austria,Europe & Central Asia,Austria,81.7926829268293
+AZE,Azerbaijan,Europe & Central Asia,Azerbaijan,74.429
+BHS,"Bahamas, The",Latin America & Caribbean,Bahamas,74.552
+BGD,Bangladesh,South Asia,Bangladesh,74.672
+BLR,Belarus,Europe & Central Asia,Belarus,74.1837804878049
+BEL,Belgium,Europe & Central Asia,Belgium,82.4
+BLZ,Belize,Latin America & Caribbean,Belize,73.566
+BEN,Benin,Sub-Saharan Africa,Benin,60.774
+BTN,Bhutan,South Asia,Bhutan,72.975
+BOL,Bolivia,Latin America & Caribbean,Bolivia,68.581
+BIH,Bosnia and Herzegovina,Europe & Central Asia,Bosnia and Herz.,77.85
+BWA,Botswana,Sub-Saharan Africa,Botswana,69.163
+BRA,Brazil,Latin America & Caribbean,Brazil,75.848
+BRN,Brunei Darussalam,East Asia & Pacific,Brunei,75.327
+BGR,Bulgaria,Europe & Central Asia,Bulgaria,75.7560975609756
+BFA,Burkina Faso,Sub-Saharan Africa,Burkina Faso,61.092
+BDI,Burundi,Sub-Saharan Africa,Burundi,63.651
+KHM,Cambodia,East Asia & Pacific,Cambodia,70.668
+CMR,Cameroon,Sub-Saharan Africa,Cameroon,63.7
+CAN,Canada,North America,Canada,81.6263414634146
+CAF,Central African Republic,Sub-Saharan Africa,Central African Rep.,57.408
+TCD,Chad,Sub-Saharan Africa,Chad,55.069
+CHL,Chile,Latin America & Caribbean,Chile,81.167
+CHN,China,East Asia & Pacific,China,77.953
+COL,Colombia,Latin America & Caribbean,Colombia,77.725
+COD,"Congo, Dem. Rep.",Sub-Saharan Africa,Dem. Rep. Congo,61.895
+COG,"Congo, Rep.",Sub-Saharan Africa,Congo,65.772
+CRI,Costa Rica,Latin America & Caribbean,Costa Rica,80.799
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Côte d'Ivoire,61.944
+HRV,Croatia,Europe & Central Asia,Croatia,78.4731707317073
+CUB,Cuba,Latin America & Caribbean,Cuba,78.085
+CYP,Cyprus,Europe & Central Asia,Cyprus,81.648
+CZE,Czechia,Europe & Central Asia,Czechia,79.8268292682927
+DNK,Denmark,Europe & Central Asia,Denmark,81.7536585365854
+DJI,Djibouti,"Middle East, North Africa, Afghanistan & Pakistan",Djibouti,65.987
+DOM,Dominican Republic,Latin America & Caribbean,Dominican Rep.,73.72
+ECU,Ecuador,Latin America & Caribbean,Ecuador,77.392
+EGY,"Egypt, Arab Rep.","Middle East, North Africa, Afghanistan & Pakistan",Egypt,71.633
+SLV,El Salvador,Latin America & Caribbean,El Salvador,72.099
+GNQ,Equatorial Guinea,Sub-Saharan Africa,Eq. Guinea,63.707
+ERI,Eritrea,Sub-Saharan Africa,Eritrea,68.624
+EST,Estonia,Europe & Central Asia,Estonia,78.7926829268293
+SWZ,Eswatini,Sub-Saharan Africa,eSwatini,64.123
+ETH,Ethiopia,Sub-Saharan Africa,Ethiopia,67.315
+FJI,Fiji,East Asia & Pacific,Fiji,67.316
+FIN,Finland,Europe & Central Asia,Finland,81.5853658536585
+FRA,France,Europe & Central Asia,France,82.8317073170732
+GAB,Gabon,Sub-Saharan Africa,Gabon,68.337
+GMB,"Gambia, The",Sub-Saharan Africa,Gambia,65.86
+GEO,Georgia,Europe & Central Asia,Georgia,74.496
+DEU,Germany,Europe & Central Asia,Germany,81.0414634146342
+GHA,Ghana,Sub-Saharan Africa,Ghana,65.498
+GRC,Greece,Europe & Central Asia,Greece,81.7365853658537
+GRL,Greenland,Europe & Central Asia,Greenland,70.9724390243902
+GTM,Guatemala,Latin America & Caribbean,Guatemala,72.602
+GIN,Guinea,Sub-Saharan Africa,Guinea,60.74
+GNB,Guinea-Bissau,Sub-Saharan Africa,Guinea-Bissau,64.085
+GUY,Guyana,Latin America & Caribbean,Guyana,70.18
+HTI,Haiti,Latin America & Caribbean,Haiti,64.936
+HND,Honduras,Latin America & Caribbean,Honduras,72.884
+HUN,Hungary,Europe & Central Asia,Hungary,76.5707317073171
+ISL,Iceland,Europe & Central Asia,Iceland,82.4560975609756
+IND,India,South Asia,India,72.003
+IDN,Indonesia,East Asia & Pacific,Indonesia,71.146
+IRN,"Iran, Islamic Rep.","Middle East, North Africa, Afghanistan & Pakistan",Iran,77.654
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Iraq,72.324
+IRL,Ireland,Europe & Central Asia,Ireland,82.8073170731707
+ISR,Israel,"Middle East, North Africa, Afghanistan & Pakistan",Israel,83.1951219512195
+ITA,Italy,Europe & Central Asia,Italy,83.3512195121951
+JAM,Jamaica,Latin America & Caribbean,Jamaica,71.479
+JPN,Japan,East Asia & Pacific,Japan,84.0412195121951
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Jordan,77.814
+KAZ,Kazakhstan,Europe & Central Asia,Kazakhstan,74.402
+KEN,Kenya,Sub-Saharan Africa,Kenya,63.646
+PRK,"Korea, Dem. People's Rep.",East Asia & Pacific,North Korea,73.642
+KOR,"Korea, Rep.",East Asia & Pacific,South Korea,83.4292682926829
+XKX,Kosovo,Europe & Central Asia,Kosovo,78.033
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",Kuwait,83.1878048780488
+KGZ,Kyrgyz Republic,Europe & Central Asia,Kyrgyzstan,72.2487804878049
+LAO,Lao PDR,East Asia & Pacific,Laos,68.964
+LVA,Latvia,Europe & Central Asia,Latvia,75.4268292682927
+LBN,Lebanon,"Middle East, North Africa, Afghanistan & Pakistan",Lebanon,77.817
+LSO,Lesotho,Sub-Saharan Africa,Lesotho,57.375
+LBR,Liberia,Sub-Saharan Africa,Liberia,62.163
+LBY,Libya,"Middle East, North Africa, Afghanistan & Pakistan",Libya,69.339
+LTU,Lithuania,Europe & Central Asia,Lithuania,77.290243902439
+LUX,Luxembourg,Europe & Central Asia,Luxembourg,83.309756097561
+MDG,Madagascar,Sub-Saharan Africa,Madagascar,63.632
+MWI,Malawi,Sub-Saharan Africa,Malawi,67.353
+MYS,Malaysia,East Asia & Pacific,Malaysia,76.657
+MLI,Mali,Sub-Saharan Africa,Mali,60.439
+MRT,Mauritania,Sub-Saharan Africa,Mauritania,68.484
+MEX,Mexico,Latin America & Caribbean,Mexico,75.069
+MDA,Moldova,Europe & Central Asia,Moldova,71.198
+MNG,Mongolia,East Asia & Pacific,Mongolia,72.1224390243902
+MNE,Montenegro,Europe & Central Asia,Montenegro,77.5878048780488
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Morocco,75.313
+MOZ,Mozambique,Sub-Saharan Africa,Mozambique,63.611
+MMR,Myanmar,East Asia & Pacific,Myanmar,66.889
+NAM,Namibia,Sub-Saharan Africa,Namibia,67.385
+NPL,Nepal,South Asia,Nepal,70.354
+NLD,Netherlands,Europe & Central Asia,Netherlands,81.8634146341464
+NCL,New Caledonia,East Asia & Pacific,New Caledonia,78.766
+NZL,New Zealand,East Asia & Pacific,New Zealand,81.7585365853659
+NIC,Nicaragua,Latin America & Caribbean,Nicaragua,74.947
+NER,Niger,Sub-Saharan Africa,Niger,61.183
+NGA,Nigeria,Sub-Saharan Africa,Nigeria,54.462
+MKD,North Macedonia,Europe & Central Asia,North Macedonia,75.3160975609756
+NOR,Norway,Europe & Central Asia,Norway,83.0121951219512
+OMN,Oman,"Middle East, North Africa, Afghanistan & Pakistan",Oman,80.031
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Pakistan,67.649
+PAN,Panama,Latin America & Caribbean,Panama,79.594
+PNG,Papua New Guinea,East Asia & Pacific,Papua New Guinea,66.134
+PRY,Paraguay,Latin America & Caribbean,Paraguay,73.844
+PER,Peru,Latin America & Caribbean,Peru,77.74
+PHL,Philippines,East Asia & Pacific,Philippines,69.833
+POL,Poland,Europe & Central Asia,Poland,78.2585365853659
+PRT,Portugal,Europe & Central Asia,Portugal,82.3292682926829
+PRI,Puerto Rico (US),Latin America & Caribbean,Puerto Rico,81.69
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",Qatar,82.368
+ROU,Romania,Europe & Central Asia,Romania,76.4048780487805
+RUS,Russian Federation,Europe & Central Asia,Russia,73.2546341463415
+RWA,Rwanda,Sub-Saharan Africa,Rwanda,67.785
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",Saudi Arabia,78.732
+SEN,Senegal,Sub-Saharan Africa,Senegal,68.683
+SRB,Serbia,Europe & Central Asia,Serbia,76.1414634146341
+SLE,Sierra Leone,Sub-Saharan Africa,Sierra Leone,61.786
+SVK,Slovak Republic,Europe & Central Asia,Slovakia,78.119512195122
+SVN,Slovenia,Europe & Central Asia,Slovenia,81.9292682926829
+SLB,Solomon Islands,East Asia & Pacific,Solomon Is.,70.528
+SOM,"Somalia, Fed. Rep.",Sub-Saharan Africa,Somalia,58.816
+ZAF,South Africa,Sub-Saharan Africa,South Africa,66.139
+SSD,South Sudan,Sub-Saharan Africa,S. Sudan,57.617
+ESP,Spain,Europe & Central Asia,Spain,83.9341463414634
+LKA,Sri Lanka,South Asia,Sri Lanka,77.483
+SDN,Sudan,Sub-Saharan Africa,Sudan,66.331
+SUR,Suriname,Latin America & Caribbean,Suriname,73.631
+SWE,Sweden,Europe & Central Asia,Sweden,83.309756097561
+CHE,Switzerland,Europe & Central Asia,Switzerland,84.1560975609756
+SYR,Syrian Arab Republic,"Middle East, North Africa, Afghanistan & Pakistan",Syria,72.12
+TJK,Tajikistan,Europe & Central Asia,Tajikistan,71.79
+TZA,Tanzania,Sub-Saharan Africa,Tanzania,66.995
+THA,Thailand,East Asia & Pacific,Thailand,76.412
+TLS,Timor-Leste,East Asia & Pacific,Timor-Leste,67.689
+TGO,Togo,Sub-Saharan Africa,Togo,62.74
+TTO,Trinidad and Tobago,Latin America & Caribbean,Trinidad and Tobago,73.49
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Tunisia,76.508
+TUR,Turkiye,Europe & Central Asia,Turkey,77.156
+TKM,Turkmenistan,Europe & Central Asia,Turkmenistan,70.073
+UGA,Uganda,Sub-Saharan Africa,Uganda,68.252
+UKR,Ukraine,Europe & Central Asia,Ukraine,73.422
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",United Arab Emirates,82.909
+GBR,United Kingdom,Europe & Central Asia,United Kingdom,81.2380975609756
+USA,United States,North America,United States of America,78.3853658536585
+URY,Uruguay,Latin America & Caribbean,Uruguay,78.138
+UZB,Uzbekistan,Europe & Central Asia,Uzbekistan,72.388
+VUT,Vanuatu,East Asia & Pacific,Vanuatu,71.477
+VEN,"Venezuela, RB",Latin America & Caribbean,Venezuela,72.514
+VNM,Viet Nam,East Asia & Pacific,Vietnam,74.588
+YEM,"Yemen, Rep.","Middle East, North Africa, Afghanistan & Pakistan",Yemen,69.295
+ZMB,Zambia,Sub-Saharan Africa,Zambia,66.349
+ZWE,Zimbabwe,Sub-Saharan Africa,Zimbabwe,62.775

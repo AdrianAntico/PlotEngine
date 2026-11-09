@@ -30,6 +30,29 @@ def test_family(family,data,roles,native,tmp_path):
     assert pe.PlotOption(pe.Open(path))==pe.PlotOption(changed)
 
 
+def test_authored_heatmap_zoom_replaces_the_category_placeholder():
+    months=[f'2020-{i:02d}' for i in range(1,25)]
+    rows={'month':[],'tenor':[],'yield_percent':[]}
+    for month in months:
+        for tenor in ('2 year','10 year'):
+            rows['month'].append(month);rows['tenor'].append(tenor);rows['yield_percent'].append(1.5)
+    frame=pl.DataFrame(rows)
+    plain=pe.PlotOption(pe.Heatmap(frame,x='month',y='tenor',value='yield_percent'))
+    assert plain['grid']['viCategoryAuto'] is True
+    assert all(str(z.get('id','')).startswith('vi-category-') for z in plain['dataZoom'])
+    assert any(z.get('disabled') is True and z.get('endValue')==19 for z in plain['dataZoom'] if z.get('xAxisIndex') is not None)
+    opened=pe.PlotOption(pe.Heatmap(frame,x='month',y='tenor',value='yield_percent',DataZoomParams=pe.DataZoomParams(
+        InsideZoomParams=pe.InsideZoomParams(xAxisIndex=0,start=0,end=100,filterMode='none'),
+        SliderZoomParams=pe.SliderZoomParams(xAxisIndex=0,start=0,end=100,filterMode='none',show=True))))
+    assert [z['type'] for z in opened['dataZoom']]==['inside','slider']
+    assert all(z.get('start')==0 and z.get('end')==100 and 'startValue' not in z and 'endValue' not in z and z.get('disabled') is not True for z in opened['dataZoom'])
+    assert opened['grid']['viCategoryAuto'] is False
+    assert len(opened['series'][0]['data'])==48
+    ordered=frame.with_columns(pl.col('tenor').cast(pl.Enum(['10 year','2 year'])))
+    labels=pe.PlotOption(pe.Heatmap(ordered,x='month',y='tenor',value='yield_percent'))['yAxis']['data']
+    assert labels==['10 year','2 year']
+
+
 def test_supplied_family_roles_are_explicit_and_preserved(tmp_path):
  states=pl.DataFrame({'state':['A','B'],'caption':['Start','End']})
  edges=pl.DataFrame({'origin':['A','B'],'destination':['B','B'],'weight':[1.0000000000000002,-0.0],'edge':['ab','bb']})

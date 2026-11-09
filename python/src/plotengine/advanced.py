@@ -424,7 +424,15 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     presented=compose_groups(lambda part, **kw: Heatmap(data=part, **kw), dt, group, display, child, series=False, family='Heatmap')
     if presented is not None:
         return presented
-    d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar]);xs=list(dict.fromkeys(s[XVar]));ys=list(dict.fromkeys(s[YVar]));xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
+    d=frame(dt);s,_=transport(d,[XVar,YVar,ZVar])
+    def category_order(column, values):
+        seen=list(dict.fromkeys(values))
+        if isinstance(column.dtype, pl.Enum):
+            levels=column.dtype.categories.to_list()
+            ordered=[v for v in levels if v in set(seen)]
+            return ordered+[v for v in seen if v not in set(ordered)]
+        return seen
+    xs=category_order(d[XVar], s[XVar]);ys=category_order(d[YVar], s[YVar]);xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
     rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
     option=dict(xAxis=dict(type='category',data=xs,name=XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,name=YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False)),
                 grid=dict(top=85,bottom=140,left=70,right=44,containLabel=True),tooltip=dict(trigger='item',confine=True),

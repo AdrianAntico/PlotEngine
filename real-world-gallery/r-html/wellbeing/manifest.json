@@ -1,0 +1,96 @@
+{
+  "contract": "plotengine.export",
+  "version": "1.0.0",
+  "package_version": "0.3.0",
+  "echarts_version": "6.1.0",
+  "index": "index.html",
+  "state": "authored snapshot",
+  "checksum": "SHA-256 integrity inventory, not a signature",
+  "files": [
+    {
+      "path": "assets/echarts-6.1.0/echarts.min.js",
+      "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+      "bytes": 1121928
+    },
+    {
+      "path": "assets/echarts-6.1.0/LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+      "bytes": 11560
+    },
+    {
+      "path": "assets/echarts-6.1.0/NOTICE",
+      "sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
+      "bytes": 284
+    },
+    {
+      "path": "assets/echarts-gl-2.1.0/echarts-gl.min.js",
+      "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+      "bytes": 639846
+    },
+    {
+      "path": "assets/echarts-gl-2.1.0/LICENSE",
+      "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
+      "bytes": 1539
+    },
+    {
+      "path": "assets/echarts-gl-2.1.0/package.json",
+      "sha256": "85fc4a1d7951545cd75dfd8ddb3542594b3e087975ae87606448f1bf290a6529",
+      "bytes": 1687
+    },
+    {
+      "path": "assets/htmlwidgets-1.6.4/htmlwidgets.js",
+      "sha256": "4578d2a0732228ac3381eb2b3dfd81d30dc1d8000beb96a1b20e4f2088b2b9a4",
+      "bytes": 33190
+    },
+    {
+      "path": "assets/plotengine-binding-0.3.0/plotengine.js",
+      "sha256": "21c5a36e777df15ae8d1541e2362b12ed4d84056aa2c1fbc8119f8ae8f44f1de",
+      "bytes": 148637
+    },
+    {
+      "path": "assets/vi-live-1.0.0/vi-layout.js",
+      "sha256": "c485dfc4051e2f45b7a06f89e7f03171e8eb3c3fa300153bc6219af5bf516aa3",
+      "bytes": 4453
+    },
+    {
+      "path": "assets/vi-live-1.0.0/vi-live.js",
+      "sha256": "b281c7d89cd7f77b0e116aff91503c4fa3997a4f8d3bd3356c189882737757a4",
+      "bytes": 36151
+    },
+    {
+      "path": "assets/vi-live-1.0.0/vi-player.js",
+      "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
+      "bytes": 22405
+    },
+    {
+      "path": "assets/vi-live-1.0.0/vi-selection.js",
+      "sha256": "a6db67445722849ded7d669a40a03fb3d3e46811df83dc00df4bf2fb578adf71",
+      "bytes": 10113
+    },
+    {
+      "path": "index.html",
+      "sha256": "5041e48a3a57df7a801dba12fe405ba667918b07ed6bdc680416130516a30645",
+      "bytes": 27771
+    },
+    {
+      "path": "notices/htmlwidgets-LICENSE",
+      "sha256": "8eadcd80f6727adb020ad9a116088d2b253c23b033b129facaaee3f740e5e294",
+      "bytes": 109
+    },
+    {
+      "path": "notices/MIT-license-text",
+      "sha256": "dabc720ac4a1dacea5f2d72070cef67e9fafb623e0db6e86aae3ff6e31db0d91",
+      "bytes": 1380
+    },
+    {
+      "path": "notices/PlotEngine-LICENSE",
+      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
+      "bytes": 35184
+    },
+    {
+      "path": "README.txt",
+      "sha256": "70479a095a1e42207fe4110006428117a803cb859b984804f19330d47a9de302",
+      "bytes": 484
+    }
+  ]
+}

@@ -56,6 +56,19 @@
  skip<-c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','options','media')
  for(key in setdiff(intersect(names(patch),names(schema)),c(skip,replace_merge))) {
   if(!isTRUE(schema[[key]]$component_array)||is.null(patch[[key]])||!length(patch[[key]]))next
+  if(identical(key,'dataZoom')&&isTRUE(base$grid$viCategoryAuto)) {
+   zooms<-.vi_config_components(base$dataZoom)
+   generated<-length(zooms)>0L&&all(vapply(zooms,function(z)is.list(z)&&is.character(z$id)&&length(z$id)==1L&&startsWith(z$id,'vi-category-'),logical(1)))
+   incoming<-.vi_config_components(patch$dataZoom)
+   existing_ids<-vapply(zooms,function(z)if(is.character(z$id)&&length(z$id)==1L)z$id else '',character(1))
+   addresses<-length(incoming)>0L&&all(vapply(incoming,function(z)is.list(z)&&is.character(z$id)&&length(z$id)==1L&&z$id%in%existing_ids,logical(1)))
+   if(isTRUE(generated)&&!isTRUE(addresses)) {
+    expanded$dataZoom<-patch$dataZoom
+    if(is.null(expanded$grid))expanded$grid<-list()
+    expanded$grid$viCategoryAuto<-FALSE
+    next
+   }
+  }
   old<-.vi_config_components(base[[key]]);incoming<-.vi_config_components(patch[[key]])
   had_ids<-any(vapply(old,function(x)!is.null(x$id),logical(1)))
   for(i in seq_along(incoming)) {

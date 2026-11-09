@@ -764,6 +764,23 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
       next
     }
     if (component) {
+      # An authored dataZoom replaces the heatmap's generated category window.
+      # That window is a disabled placeholder the widget fits only while
+      # viCategoryAuto remains true. Merging onto it keeps the locked range
+      # after the fitter is turned off.
+      if (identical(nm, "dataZoom") && isTRUE(base$grid$viCategoryAuto)) {
+        zooms <- if (.vi_cfg_is_object(base$dataZoom)) list(base$dataZoom) else if (.vi_cfg_components_of(base$dataZoom)) base$dataZoom else list()
+        generated <- length(zooms) > 0L && all(vapply(zooms, function(z) is.list(z) && is.character(z$id) && length(z$id) == 1L && startsWith(z$id, "vi-category-"), logical(1)))
+        incoming <- if (.vi_cfg_is_object(item)) list(item) else if (.vi_cfg_components_of(item)) item else list()
+        existing_ids <- vapply(zooms, function(z) if (is.character(z$id) && length(z$id) == 1L) z$id else "", character(1))
+        addresses <- length(incoming) > 0L && all(vapply(incoming, function(z) is.list(z) && is.character(z$id) && length(z$id) == 1L && z$id %in% existing_ids, logical(1)))
+        if (isTRUE(generated) && !isTRUE(addresses)) {
+          base$dataZoom <- .vi_basis_copy(item)
+          base$grid$viCategoryAuto <- FALSE
+          if (record) .vi_basis_note(own, child, "tree")
+          next
+        }
+      }
       role <- if (nm %in% axis_keys) "axis" else if (identical(nm, "series")) "series" else NULL
       base[nm] <- list(.vi_basis_merge_components(base[[nm]], item, child, components, seeds, role, own, record, respect, state))
       next

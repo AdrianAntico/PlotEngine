@@ -11,3 +11,4 @@
 
 # Repository acceptance galleries are not R runtime/package inputs.
 ^validation$
+^real-world-gallery$

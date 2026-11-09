@@ -1185,7 +1185,26 @@ def native_overlay(option: dict, patch: dict, *, copy_on_write: bool=False) -> d
     # component instances; native OptionManager replaces their queried list.
     components.difference_update(('media','options'))
     out=dict(option)
+    # The heatmap category window is a disabled placeholder. The widget fits it
+    # only while grid.viCategoryAuto stays on. An authored dataZoom turns that
+    # fitter off, so merging onto the placeholder keeps a locked 20-category
+    # window. The authored collection replaces that placeholder.
+    def generated_category_window(source):
+        grid=source.get('grid');zooms=source.get('dataZoom')
+        if not isinstance(grid,dict) or grid.get('viCategoryAuto') is not True:return False
+        if not isinstance(zooms,list) or not zooms:return False
+        return all(isinstance(z,dict) and str(z.get('id','')).startswith('vi-category-') for z in zooms)
+    authored=patch.get('dataZoom')
+    authored_items=authored if isinstance(authored,list) else [authored] if isinstance(authored,dict) else []
+    existing_ids={z.get('id') for z in (option.get('dataZoom') or []) if isinstance(z,dict)}
+    # Naming the generated windows updates those windows. A new collection replaces them.
+    addresses_generated=bool(authored_items) and all(isinstance(z,dict) and z.get('id') in existing_ids for z in authored_items)
+    release_category_zoom=generated_category_window(option) and bool(authored_items) and not addresses_generated
     for key,value in patch.items():
+        if release_category_zoom and key=='dataZoom':
+            incoming=deepcopy(value if isinstance(value,list) else [value])
+            out['dataZoom']=incoming if isinstance(value,list) or isinstance(option.get('dataZoom'),list) else incoming[0]
+            continue
         if key not in components or not isinstance(value,(dict,list)):
             out=combine(out,{key:value});continue
         if isinstance(value,list) and not value:out[key]=[];continue
@@ -1206,6 +1225,8 @@ def native_overlay(option: dict, patch: dict, *, copy_on_write: bool=False) -> d
             while len(existing)<=at:existing.append({})
             existing[at]=combine(existing[at],part) if isinstance(existing[at],dict) and isinstance(part,dict) else deepcopy(part)
         out[key]=existing if was_list or isinstance(value,list) else existing[0]
+    if release_category_zoom and isinstance(out.get('grid'),dict):
+        out['grid']=dict(out['grid'],viCategoryAuto=False)
     return out
 
 

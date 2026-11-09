@@ -112,6 +112,26 @@ def test_ordinary_native_symbol_values_are_validated():
     with pytest.raises(ValueError,match='primary data mapping'):pe.Update(c,data=pl.DataFrame({'a':[0.],'r':[9.]}))
 
 
+def test_bubble_color_and_route_groups_keep_supplied_coordinates():
+    m=pe.MapDefinition('local',GEO)
+    points=pl.DataFrame({'lon':[5.,17.],'lat':[5.,5.],'mag':[5.4,6.8],'depth':[12.5,410.]})
+    bubbles=pe.GeoBubbles(points,'lon','lat','mag',map=m,color_value='depth',symbolSize=(6,30))
+    maps=bubbles.option['visualMap']
+    assert isinstance(maps,list) and [item['dimension'] for item in maps]==[2,3]
+    assert maps[0]['inRange']['symbolSize']==[6,30] and 'color' not in maps[0]['inRange']
+    assert maps[1]['inRange']['color'][0]=='#7dd3fc' and 'symbolSize' not in maps[1]['inRange']
+    assert bubbles.option['series'][0]['data'][1]['value']==[17.,5.,6.8,410.]
+    plain=pe.GeoBubbles(points,'lon','lat','mag',map=m)
+    assert plain.option['visualMap']['dimension']==2 and len(plain.option['series'][0]['data'][0]['value'])==3
+    routes=pl.DataFrame({'x':[5.,17.],'y':[5.,5.],'tx':[17.,11.],'ty':[5.,17.],'storm':['Ada','Bea']})
+    grouped=pe.GeoRoutes(routes,'x','y','tx','ty',map=m,group='storm',SeriesParams=pe.SeriesParams(LineStyleParams=pe.LineStyleParams(curveness=0)))
+    assert [series['name'] for series in grouped.option['series']]==['Ada','Bea']
+    assert grouped.option['series'][0]['data'][0]['coords']==[[5.,5.],[17.,5.]]
+    assert grouped.option['series'][0]['lineStyle']['curveness']==0
+    assert grouped.option['series'][0]['lineStyle']['color']!=grouped.option['series'][1]['lineStyle']['color']
+    assert grouped.option['legend']['show'] is True
+
+
 def test_theme_river_typed_dates_are_time_not_numeric(tmp_path):
     from datetime import date
     d=pl.DataFrame({'x':[date(2026,1,1),date(2026,1,1),date(2026,1,2),date(2026,1,2)],'v':[1.,2.,3.,4.],'g':['a','b','a','b']})

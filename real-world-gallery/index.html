@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlotEngine — Real-world gallery</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b1020; color: #e7eefc; font: 17px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header, main, footer { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+  header { padding: 36px 0 8px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: #b7c4dc; max-width: 68ch; }
+  article { margin: 36px 0 48px; }
+  a.shot { display: block; background: #070b16; border-radius: 14px; overflow: hidden; line-height: 0; }
+  a.shot img { width: 100%; height: auto; display: block; }
+  h2 { font-size: 22px; margin: 16px 0 6px; }
+  article p { margin: 0 0 8px; max-width: 78ch; }
+  .meta { color: #93a4c4; font-size: 14px; }
+  .meta a { color: #9ecbff; }
+  footer { padding: 8px 0 48px; color: #93a4c4; font-size: 14px; }
+  footer a { color: #9ecbff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Real-world gallery</h1>
+  <p>Ten interactive charts drawn with PlotEngine from public measurements. Open a picture to zoom, hover, and filter. Sources, licenses, and the exact filters are in the notes at the bottom.</p>
+</header>
+<main>
+  <article>
+    <a class="shot" href="html/earthquakes/index.html"><img src="screenshots/earthquakes.png" alt="World map of magnitude 5 and larger earthquakes, colored by depth"></a>
+    <h2>Earthquakes of magnitude 5 and larger</h2>
+    <p>A year of magnitude 5 and larger earthquakes traces the plate boundaries, with the deepest events concentrated along the subduction zones of the western Pacific.</p>
+    <p class="meta">USGS, 1 Nov 2025 through 31 Oct 2026. <a href="html/earthquakes/index.html">Open the map</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/storms/index.html"><img src="screenshots/storms.png" alt="Tracks of the 2025 North Atlantic named storms"></a>
+    <h2>North Atlantic named storms, 2025</h2>
+    <p>The season’s named storms arc from the eastern Atlantic into the Caribbean, the Gulf, and the higher latitudes.</p>
+    <p class="meta">IBTrACS. <a href="html/storms/index.html">Open the map</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/yields/index.html"><img src="screenshots/yields.png" alt="Heatmap of US Treasury yields by maturity and month"></a>
+    <h2>US Treasury yields, month by month</h2>
+    <p>The curve’s month-end shape from 1990 through October 2026, including the long stretch of near-zero short rates and the 2022–2023 rise.</p>
+    <p class="meta">FRED constant maturity. <a href="html/yields/index.html">Open the heatmap</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/temperature/index.html"><img src="screenshots/temperature.png" alt="Monthly global temperature anomalies from 1880 to 2026"></a>
+    <h2>Global temperature anomaly, month by month</h2>
+    <p>Monthly global temperature anomalies shift from the cool blues of the early record to a nearly unbroken run of warm months after the 1990s.</p>
+    <p class="meta">NASA GISTEMP. <a href="html/temperature/index.html">Open the heatmap</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/carbon/index.html"><img src="screenshots/carbon.png" alt="Mauna Loa monthly carbon dioxide and the deseasonalized trend"></a>
+    <h2>Mauna Loa carbon dioxide</h2>
+    <p>The monthly record keeps its seasonal breath while the published trend climbs past 400 ppm and on toward 430.</p>
+    <p class="meta">NOAA Global Monitoring Laboratory. <a href="html/carbon/index.html">Open the chart</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/electricity/index.html"><img src="screenshots/electricity.png" alt="Stacked area of world electricity generation by source"></a>
+    <h2>World electricity by source</h2>
+    <p>Generation grows by orders of magnitude after 1950. Coal is still the thick base, and wind and solar become visible wedges only in the last two decades.</p>
+    <p class="meta">Our World in Data and Ember. <a href="html/electricity/index.html">Open the chart</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/planets/index.html"><img src="screenshots/planets.png" alt="Confirmed exoplanets by period and radius, colored by discovery year"></a>
+    <h2>Confirmed planets</h2>
+    <p>Confirmed planets pile up at short periods and a few Earth radii. Color shows when each world was reported.</p>
+    <p class="meta">NASA Exoplanet Archive. <a href="html/planets/index.html">Open the chart</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/wellbeing/index.html"><img src="screenshots/wellbeing.png" alt="Bubble chart of 2023 income and life expectancy"></a>
+    <h2>Income and length of life, 2023</h2>
+    <p>In 2023, higher income still accompanies longer lives, and the largest populations sit in Asia.</p>
+    <p class="meta">World Bank. <a href="html/wellbeing/index.html">Open the chart</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/longevity/index.html"><img src="screenshots/longevity.png" alt="World map of 2023 life expectancy"></a>
+    <h2>Life expectancy, 2023</h2>
+    <p>National life expectancy in 2023 still differs by more than twenty years, with the longest lives concentrated in Europe, East Asia, and Australia.</p>
+    <p class="meta">World Bank. <a href="html/longevity/index.html">Open the map</a></p>
+  </article>
+  <article>
+    <a class="shot" href="html/population/index.html"><img src="screenshots/population.png" alt="Sunburst of 2023 world population by region and country"></a>
+    <h2>Where the world’s people lived, 2023</h2>
+    <p>Most of the people counted by the World Bank in 2023 live in Asia. Click a region to open it.</p>
+    <p class="meta">World Bank. <a href="html/population/index.html">Open the sunburst</a></p>
+  </article>
+</main>
+<footer>
+  <p>Retrieved 8 November 2026. Measurements in <code>data/</code> are the published values. Display choices — bubble diameter, storm color, the symmetric temperature scale, the 400 ppm reference line — are named on each chart and in <a href="SOURCES.md">SOURCES.md</a>. Rebuild with <code>gallery.py</code> or <code>gallery.R</code>.</p>
+</footer>
+</body>
+</html>

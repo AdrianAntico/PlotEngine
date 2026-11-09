@@ -63,6 +63,12 @@ MapDefinition <- function(name, geojson) {
  option<-list(series=series,dataset=list(dimensions=as.list(names(data)),source=unname(lapply(seq_len(nrow(data)),function(i)unname(as.list(data[i]))))))
  for(n in names(components)) {
   config<-components[[n]];if(is.null(config))next
+  if(is.list(config)&&!inherits(config,'pe_configuration')) {
+   if(!length(config)||any(!vapply(config,inherits,logical(1),'pe_configuration')))stop(paste(n,'requires its matching typed configuration'),call.=FALSE)
+   if(any(vapply(config,function(item)!identical(attr(item,'pe_constructor'),n),logical(1))))stop(paste(n,'requires its matching typed configuration'),call.=FALSE)
+   option[[n]]<-lapply(config,.pe_native)
+   next
+  }
   if(!inherits(config,'pe_configuration'))stop(paste(n,'requires its matching typed configuration'),call.=FALSE)
   key<-attr(config,'pe_constructor');if(!identical(key,n))stop(paste(n,'requires its matching typed configuration'),call.=FALSE);option[[key]]<-.pe_native(config)
  }
@@ -123,15 +129,32 @@ GeoPoints <- function(data,longitude,latitude,map,value=NULL,symbolSize=12,theme
 #' Supplied-data native visualization
 #' @rdname NativeDomains
 #' @export
-GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL,name=NULL,TooltipParams=NULL,LegendParams=NULL) {
- cols<-c(from_longitude,from_latitude,to_longitude,to_latitude);d<-.pe_domain_table(data,c(cols,name),cols);resource<-.pe_map_resource(map)
+.pe_route_colors <- c('#67e8f9','#fbbf24','#fb7185','#a3e635','#c4b5fd','#fb923c','#34d399','#f9a8d4','#38bdf8','#fde047','#f472b6','#93c5fd','#fdba74','#e879f9','#bef264','#5eead4','#fca5a5','#fcd34d')
+
+GeoRoutes <- function(data,from_longitude,from_latitude,to_longitude,to_latitude,map,theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,TitleParams=NULL,name=NULL,TooltipParams=NULL,LegendParams=NULL,group=NULL) {
+ cols<-c(from_longitude,from_latitude,to_longitude,to_latitude);d<-.pe_domain_table(data,c(cols,name,group),cols);resource<-.pe_map_resource(map)
  for(i in seq_along(cols))if(any(abs(d[[cols[i]]])>c(180,90,180,90)[i]))stop('Routes require geographic longitude/latitude',call.=FALSE)
- labels<-.pe_domain_names(d,name)
- ss<-list(type='lines',id='routes',name='Segments',coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=8,animation=FALSE,lineStyle=list(width=1.6,opacity=0.92,curveness=0.18,color='#67e8f9'),data=lapply(seq_len(nrow(d)),function(i){item<-list(id=as.character(i-1L),coords=list(unname(as.list(d[i,cols[1:2],with=FALSE])),unname(as.list(d[i,cols[3:4],with=FALSE]))));if(!is.null(labels))item$name<-labels[i];item}))
- ss<-.pe_domain_series(ss,SeriesParams)
+ pack <- function(frame,ident) {
+  labels<-.pe_domain_names(frame,name)
+  lapply(seq_len(nrow(frame)),function(i){item<-list(id=paste0(ident,i-1L),coords=list(unname(as.list(frame[i,cols[1:2],with=FALSE])),unname(as.list(frame[i,cols[3:4],with=FALSE]))));if(!is.null(labels))item$name<-labels[i];item})
+ }
+ if(is.null(group)) {
+  ss<-list(.pe_domain_series(list(type='lines',id='routes',name='Segments',coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=8,animation=FALSE,lineStyle=list(width=1.6,opacity=0.92,curveness=0.18,color='#67e8f9'),data=pack(d,'')),SeriesParams))
+  legend<-.pe_quiet_legend(LegendParams)
+ } else {
+  if(!is.character(d[[group]])||anyNA(d[[group]])||any(!nzchar(d[[group]])))stop('group requires nonempty strings',call.=FALSE)
+  categories<-unique(d[[group]])
+  ss<-vector('list',length(categories))
+  for(index in seq_along(categories)) {
+   part<-d[d[[group]]==categories[[index]]]
+   paint<-.pe_route_colors[((index-1L)%%length(.pe_route_colors))+1L]
+   ss[[index]]<-.pe_domain_series(list(type='lines',id=paste0('routes-',index-1L),name=categories[[index]],coordinateSystem='geo',symbol=list('none','arrow'),symbolSize=8,animation=FALSE,lineStyle=list(width=1.6,opacity=0.92,curveness=0.18,color=paint),data=pack(part,paste0(index-1L,'-'))),SeriesParams)
+  }
+  legend<-.pe_domain_defaults(get('LegendParams',mode='function')(show=TRUE,type='scroll',top=64,left='center'),LegendParams)
+ }
  geo<-.pe_domain_defaults(.pe_geo_base(resource$id),GeoParams)
  if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
- .pe_domain_finish(d,list(ss),list(geo=geo,title=TitleParams,tooltip=.pe_item_tooltip(TooltipParams),legend=.pe_quiet_legend(LegendParams)),theme,width,height,list(resource))
+ .pe_domain_finish(d,ss,list(geo=geo,title=TitleParams,tooltip=.pe_item_tooltip(TooltipParams),legend=legend),theme,width,height,list(resource))
 }
 
 #' Supplied-data native visualization
@@ -227,13 +250,27 @@ MatrixHeatmap <- function(data,x,y,value,theme='nocturne',width='100%',height=46
 #' Supplied-data native visualization
 #' @rdname NativeDomains
 #' @export
-GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL,name=NULL,TooltipParams=NULL,LegendParams=NULL) {
- d<-.pe_domain_table(data,c(longitude,latitude,value,name),c(longitude,latitude,value))
+GeoBubbles <- function(data,longitude,latitude,value,map,symbolSize=c(8,40),theme='nocturne',width='100%',height=460,SeriesParams=NULL,GeoParams=NULL,VisualMapParams=NULL,TitleParams=NULL,name=NULL,TooltipParams=NULL,LegendParams=NULL,color_value=NULL) {
+ numeric_cols<-c(longitude,latitude,value,color_value)
+ d<-.pe_domain_table(data,c(longitude,latitude,value,color_value,name),numeric_cols)
  if(any(d[[value]]<0))stop('GeoBubbles requires nonnegative supplied magnitudes',call.=FALSE)
  if(!is.numeric(symbolSize)||length(symbolSize)!=2L||any(!is.finite(symbolSize))||any(symbolSize<=0)||symbolSize[1]>symbolSize[2])stop('symbolSize requires an ordered positive diameter range',call.=FALSE)
- encoding<-InRangeParams(symbolSize=as.list(symbolSize),color=list('#7dd3fc','#fbbf24','#f97316'))
- vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=TRUE,orient='horizontal',left='center',bottom=8,InRangeParams=encoding),VisualMapParams)
- GeoPoints(d,longitude,latitude,map=map,value=value,name=name,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams,TooltipParams=TooltipParams,LegendParams=LegendParams)
+ if(is.null(color_value)) {
+  encoding<-InRangeParams(symbolSize=as.list(symbolSize),color=list('#7dd3fc','#fbbf24','#f97316'))
+  vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=TRUE,orient='horizontal',left='center',bottom=8,InRangeParams=encoding),VisualMapParams)
+  return(GeoPoints(d,longitude,latitude,map=map,value=value,name=name,theme=theme,width=width,height=height,SeriesParams=SeriesParams,GeoParams=GeoParams,VisualMapParams=vm,TitleParams=TitleParams,TooltipParams=TooltipParams,LegendParams=LegendParams))
+ }
+ size_vm<-get('VisualMapParams',mode='function')(id='pe-bubble-size',dimension=2,min=min(d[[value]]),max=max(d[[value]]),show=FALSE,InRangeParams=InRangeParams(symbolSize=as.list(symbolSize)))
+ color_vm<-.pe_domain_defaults(get('VisualMapParams',mode='function')(id='pe-bubble-color',dimension=3,min=min(d[[color_value]]),max=max(d[[color_value]]),show=TRUE,orient='horizontal',left='center',bottom=8,InRangeParams=InRangeParams(color=list('#7dd3fc','#fbbf24','#f97316'))),VisualMapParams)
+ resource<-.pe_map_resource(map)
+ labels<-.pe_domain_names(d,name)
+ cols<-c(longitude,latitude,value,color_value)
+ ss<-list(type='scatter',id='locations',name='Locations',coordinateSystem='geo',symbolSize=symbolSize,selectedMode='multiple',animation=FALSE,itemStyle=list(borderColor='#10202c',borderWidth=1),data=lapply(seq_len(nrow(d)),function(i){item<-list(id=as.character(i-1L),value=unname(as.list(d[i,..cols])));if(!is.null(labels))item$name<-labels[i];item}))
+ if(!is.null(labels)){ss$label<-list(show=TRUE,formatter='{b}',color='#f7fbff',fontSize=11,position='right');ss$labelLayout<-list(hideOverlap=TRUE);ss$emphasis<-list(label=list(show=TRUE),itemStyle=list(borderColor='#f8fafc',borderWidth=1.5))}
+ ss<-.pe_domain_series(ss,SeriesParams)
+ geo<-.pe_domain_defaults(.pe_geo_base(resource$id),GeoParams)
+ if(!identical(geo$map,resource$id))stop('GeoParams.map must match the supplied MapDefinition',call.=FALSE)
+ .pe_domain_finish(d,list(ss),list(geo=geo,visualMap=list(size_vm,color_vm),title=TitleParams,tooltip=.pe_item_tooltip(TooltipParams),legend=.pe_quiet_legend(LegendParams)),theme,width,height,list(resource))
 }
 
 #' Supplied-data native visualization
