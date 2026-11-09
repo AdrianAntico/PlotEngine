@@ -75,7 +75,13 @@
    accent<-if(length(theme$color))theme$color[[1L]] else ink
    paint$inRange<-list(color=list(.vi_wash(accent,.18),accent))
   }
-  patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x)paint)
+  patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x){
+    painted<-paint
+    # A style coat is not an authored zoom. Keeping the generated id lets the
+    # category window merge instead of being replaced by paint alone.
+    if(identical(key,"dataZoom"))for(keep in intersect("id",names(x)))painted[[keep]]<-x[[keep]]
+    painted
+  })
   if(!is.null(names(option[[key]])))patch[[key]]<-patch[[key]][[1L]]
  }
  if(length(option$series))patch$series<-lapply(seq_along(.vi_config_components(option$series)),function(i) {

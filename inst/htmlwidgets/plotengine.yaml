@@ -16,3 +16,4 @@ dependencies:
      - vi-selection.js
      - vi-live.js
      - vi-player.js
+     - vi-resize.js

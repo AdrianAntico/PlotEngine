@@ -72,7 +72,6 @@ Heatmap <- function(dt=NULL,XVar=NULL,YVar=NULL,ZVar=NULL,title=NULL,domain=NULL
  .vi_parameter_number(cell_border_width,"cell_border_width",0)
  if(!is.null(cell_border_color)).vi_hl_text(cell_border_color,"cell_border_color",FALSE)
  count<-if(inherits(dt,"vi_prepared_data"))nrow(dt$data) else nrow(dt)
- if(is.null(height)){tab<-if(is.data.frame(dt))dt else dt$data;height<-max(480,min(760,280+length(unique(tab[[YVar]]))*26))}
  chart<-vi_heatmap(dt,XVar,YVar,ZVar,title=title,domain=domain,labels=if(is.null(labels))count<=100L else isTRUE(labels),series_options=list(itemStyle=Filter(Negate(is.null),list(borderWidth=cell_border_width,borderColor=cell_border_color)),emphasis=list(itemStyle=list(borderWidth=2,borderColor="#94a3b8"))))
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design", "registry", "palette", "legend", "zoom", "labels", "font_size", "font_family", "padding", "background", "foreground", "tooltip_digits", "tooltip_formatter", "description", "on_click", "on_hover", "x_formatter", "y_formatter", "secondary_formatter", "label_overlap", "label_width", "width", "height", "native"),envir=environment(),inherits=FALSE)))
 }
@@ -386,7 +385,6 @@ Sunburst <- function(nodes=NULL,roots=NULL,label=NULL,title=NULL,additive=TRUE,d
   if(is.null(roots)) stop("VI_HIERARCHY: supply explicit roots equal to the parentless ids",call.=FALSE)
   nodes<-vi_prepare_hierarchy(nodes,roots=roots,additive=additive)
  }
- if(is.null(height))height<-max(520,min(760,360+nrow(nodes$data)*12))
  chart<-vi_sunburst(nodes,label=label,title=title)
  do.call(.vi_public_finish,c(list(chart=chart),mget(.vi_public_settings,envir=environment(),inherits=FALSE)))
 }

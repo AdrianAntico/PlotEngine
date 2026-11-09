@@ -8,6 +8,7 @@ files={
  'vi-selection.js':'inst/htmlwidgets/lib/vi-live/vi-selection.js',
  'vi-live.js':'inst/htmlwidgets/lib/vi-live/vi-live.js',
  'vi-layout.js':'inst/htmlwidgets/lib/vi-live/vi-layout.js',
+ 'vi-resize.js':'inst/htmlwidgets/lib/vi-live/vi-resize.js',
  'vi-player.js':'inst/htmlwidgets/lib/vi-live/vi-player.js',
  'plotengine.js':'inst/htmlwidgets/plotengine.js',
  'capabilities.json':'inst/catalog/visualization-capabilities-0.3.0.json',

@@ -41,7 +41,8 @@ def placement(n, *, ids=None, layout=None, widths=None, breakpoints=None, gap=18
     if layout is not None:_,cols=diagram(layout,ids)
     else:cols=None
     if widths is not None:
-        if cols is None or not isinstance(widths,(list,tuple)) or len(widths)!=cols or any(type(x) not in (int,float) or not math.isfinite(x) or x<=0 for x in widths):_fail('positive widths must match diagram columns')
+        if not isinstance(widths,(list,tuple)) or not widths or any(type(x) not in (int,float) or isinstance(x,bool) or not math.isfinite(x) or x<=0 for x in widths):_fail('positive widths required')
+        if cols is not None and len(widths)!=cols:_fail('positive widths must match diagram columns')
     if breakpoints is not None:
         if not isinstance(breakpoints,dict):_fail('breakpoints maps maximum pixel widths to complete diagrams')
         seen=set()
@@ -54,17 +55,12 @@ def placement(n, *, ids=None, layout=None, widths=None, breakpoints=None, gap=18
     return deepcopy(dict(aspects=aspects or {},ids=ids,layout=layout,widths=widths,breakpoints=breakpoints or {},gap=gap,min_column=min_column,row_height=row_height))
 
 def height_hint(chart):
-    # Native envelope structure only: never inspect observations.
+    # Initial panel floor only. Omitted chart height is not a content measurement.
     from .experience import Composition
     if isinstance(chart,Composition):return 320
-    o=chart._option;types={s.get('type') for s in o.get('series',[])}
-    h=chart.height if type(chart.height) in (int,float) else 360
-    if any(str(t).endswith('3D') or t=='surface' for t in types):h=max(h,460)
-    if o.get('radar') or o.get('ternary'):h=max(h,400)
-    y=o.get('yAxis',{})
-    y=y[0] if isinstance(y,list) and y else y
-    if isinstance(y,dict) and y.get('type')=='category':h=max(h,min(1600,100+len(y.get('data',[]))*28))
-    return h
+    h=chart.height
+    if type(h) in (int,float) and not isinstance(h,bool):return h
+    return 460
 
 def board_css(selector,container,config,columns,heights):
     ids=config['ids'];row=config['row_height'];gap=config['gap']
@@ -72,7 +68,11 @@ def board_css(selector,container,config,columns,heights):
         if rows is not None:
             positions,n=diagram(rows,ids);tracks=' '.join(f'{x}fr' for x in weights) if weights else f'repeat({n},minmax(0,1fr))'
         else:
-            positions={};tracks=f'repeat({columns},minmax(0,1fr))' if columns else f'repeat(auto-fit,minmax(min(100%,{config["min_column"]}px),1fr))'
+            positions={}
+            weights=config.get('widths')
+            if weights and columns and len(weights)==columns:tracks=' '.join(f'{x}fr' for x in weights)
+            elif columns:tracks=f'repeat({columns},minmax(0,1fr))'
+            else:tracks=f'repeat(auto-fit,minmax(min(100%,{config["min_column"]}px),1fr))'
         if phone:tracks='minmax(0,1fr)';positions={}
         out=selector+'{grid-template-columns:'+tracks+';gap:'+str(gap)+'px;grid-auto-rows:minmax('+str(row if positions else 0)+'px,auto)}'
         for key,h in zip(ids,heights):

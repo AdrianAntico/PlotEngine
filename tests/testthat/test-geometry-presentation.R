@@ -227,7 +227,7 @@ test_that("minimal constructors carry the readable defaults and explicit control
   expect_identical(forest$option$title$text, "Supplied effect intervals")
   expect_identical(forest$option$title$subtext, "supplied interval; level unspecified")
   expect_identical(forest$option$xAxis$name, "estimate")
-  expect_equal(forest$display$height, 472)
+  expect_null(forest$display$height)
   expect_null(forest$option$series[[2]]$markLine)
   expect_equal(forest$option$series[[2]]$data[[1]]$viEstimate, 1)
   themed <- .pe_family_engines$Forest(rows, "label", "estimate", "lower", "upper", design = "aurora")

@@ -225,7 +225,6 @@ def Forest(dt: Any=None,label: str | None=None,estimate: str | None=None,lower: 
         return presented
     d=frame(dt)
     if title is None:title='Supplied effect intervals'
-    if height is None:height=max(440, min(780, 160+d.height*52))
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     mapped=[estimate,label,lower,upper];extras=[n for n in dict.fromkeys(tooltip_fields or []) if n not in mapped]
     columns(d,key_cols);source,schema=transport(d,mapped+extras)
@@ -450,7 +449,7 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
         z.update(startValue=0,endValue=max(0,min(count,20)-1),rangeMode=['value','value'],disabled=True)
         z.pop('start',None);z.pop('end',None)
         if z['type']=='slider':z['show']=False
-    if 'height' not in settings:settings['height']=max(480,min(760,280+len(ys)*26))
+    if 'height' not in settings:settings['height']=None
     return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
 
 

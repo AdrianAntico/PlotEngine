@@ -58,7 +58,16 @@ grid draws each level in a panel header above its chart. Standalone `Display(tit
 uses that same header on a board. `TitleParams` stays the chart title inside the
 plot. The two are additive: a missing `titles` argument draws no panel header, and
 a missing `TitleParams` leaves the chart title on its existing rule. Tabs and
-sections keep `titles` as their tab or section label. Invalid,
+sections keep `titles` as their tab or section label. Omit width and height and each
+chart fills its panel. Column and row dividers resize the existing grid: a column
+drag keeps the two tracks and stores their weights, and a row drag changes that
+row. Nested boards resize independently. Tabs and sections resize the open panel.
+An external host that sets the box, including an iframe or `data-vi-sizing="host"`,
+is filled without a second handle. `data-vi-resize="off"` hides the handles. The
+standalone box stays at least 160 by 120, and a board track stays at least 100.
+At 560 pixels or narrower a board stacks and its vertical dividers hide. Save does
+not read the browser. Python `chart.capture_size(record)` and R `CaptureSize(chart, record)`
+store the resized box for Save and Open. Invalid,
 misspelled, or incompatible fields refuse. Native caller configuration retains its
 existing precedence. A family that cannot partition refuses non-single display
 configuration; compose its independently constructed charts using `Display`.

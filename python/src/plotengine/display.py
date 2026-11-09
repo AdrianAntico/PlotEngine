@@ -10,7 +10,7 @@ from .core import Chart,dumps,eval_paths
 from .experience import Composition
 from ._data import VIError
 
-_BASE=['vi-layout.js','python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','plotengine.js']
+_BASE=['vi-layout.js','python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','vi-resize.js','plotengine.js']
 
 def chart_payload(chart: Chart) -> dict:
     if isinstance(chart,Composition):raise VIError('VI_LIVE: update individual chart indices with update_many; replacing the DOM composition is not supported')
@@ -81,7 +81,22 @@ def _page_ink(chart: Chart) -> tuple[str,str]:
     values=dict(pair.split(':',1) for pair in _page_style(chart).split(';'))
     return values['--vi-canvas'],values['--vi-ink']
 
-def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None) -> tuple[str,list[str]]:
+def _css_length(value, fallback: str) -> str:
+    if isinstance(value, bool):
+        return fallback
+    if isinstance(value, (int, float)):
+        return (str(int(value)) if value == int(value) else str(value)) + 'px'
+    if value is None or value in ('', 'auto', '100%'):
+        return fallback
+    return str(value)
+
+def _standalone_shell(chart: Chart, inner: str) -> str:
+    """Initial presentation box only. The chart element itself stays at 100%."""
+    width=_css_length(getattr(chart, 'width', None), '100%')
+    height=_css_length(getattr(chart, 'height', None), '460px')
+    return '<div class="vi-resize-host" data-vi-resize="standalone" style="position:relative;box-sizing:border-box;width:'+escape(width,quote=True)+';height:'+escape(height,quote=True)+';min-width:160px;min-height:120px;border:1px solid #2458a659;border-radius:12px">'+inner+'</div>'
+
+def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None, host: bool=False) -> tuple[str,list[str]]:
     records=[];count=0;groups=0;layout_css=[]
     def node(c,fill=False):
         nonlocal count,groups
@@ -94,8 +109,11 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
                 body=node(child,fill=c.kind=='board');panel=f'vi-panel-{group}-{i}'
                 ratio=c._placement_args['aspects'].get(c.ids[i])
                 if ratio is not None:body='<div class="vi-layout-viewport" style="aspect-ratio:'+str(ratio)+'">'+body+'</div>'
-                if c.kind=='sections':children.append('<details open><summary>'+escape(title)+'</summary>'+body+'</details>')
-                elif c.kind=='tabs':children.append((panel,title,body))
+                if c.kind=='sections':
+                    if not isinstance(child, Composition):
+                        body='<div class="vi-resize-section" style="position:relative;height:'+_css_length(getattr(child,'height',None),'460px')+'">'+body+'</div>'
+                    children.append('<details open><summary>'+escape(title)+'</summary>'+body+'</details>')
+                elif c.kind=='tabs':children.append((panel,title,body,_css_length(None if isinstance(child, Composition) else getattr(child,'height',None),'460px')))
                 else:
                     if c.partitioned:
                         from ._layout import height_hint
@@ -107,8 +125,8 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
                     children.append('<section data-vi-panel="'+c.ids[i]+'"'+attrs+'>'+body+'</section>')
             if c.kind=='tabs':
                 tabid='vi-tabs-'+str(group)
-                buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,_) in enumerate(children))
-                panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body) in enumerate(children))
+                buttons=''.join('<button role="tab" id="'+tabid+'-'+str(i)+'" aria-controls="'+pid+'" aria-selected="'+str(i==0).lower()+'" tabindex="'+('0' if i==0 else '-1')+'">'+escape(t)+'</button>' for i,(pid,t,*_) in enumerate(children))
+                panels=''.join('<section role="tabpanel" aria-labelledby="'+tabid+'-'+str(i)+'" id="'+pid+'" style="position:relative;height:'+hint+'"'+(' hidden' if i else '')+'>'+body+'</section>' for i,(pid,_,body,hint) in enumerate(children))
                 return '<div data-vi-tabs style="'+escape(_page_style(c),quote=True)+'"><div role="tablist" aria-label="'+escape(c.label,quote=True)+'">'+buttons+'</div>'+panels+'</div>'
             if c.kind=='board':
                 from ._layout import board_css,height_hint
@@ -121,10 +139,10 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
         ident='vi-python-'+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
-        h='100%' if fill and 'height' not in getattr(c,'_fixed_size',()) else str(c.height)+'px' if isinstance(c.height,(int,float)) else str(c.height)
-        w=str(c.width)+'px' if isinstance(c.width,(int,float)) else str(c.width)
-        return '<div class="plotengine" id="'+ident+'" style="width:'+escape(w,quote=True)+'!important;height:'+escape(h,quote=True)+('!important' if 'height' in getattr(c,'_fixed_size',()) else '')+';min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
+        return '<div class="plotengine" id="'+ident+'" style="width:100%;height:100%;min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
     body=node(chart)
+    if not host and not isinstance(chart, Composition):
+        body=_standalone_shell(chart, body)
     if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
     scripts=list(_BASE)
     if any(any(str(s.get('type','')).endswith('3D') or s.get('type') in ('surface','flowGL','scatterGL','graphGL','linesGL') for s in r['value']['option'].get('series',[])) for r in records):
@@ -155,14 +173,17 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
     css+='\n.vi-layout>section:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0}'
     css+='\n.vi-layout>section:has(>.vi-frame-controls)>.vi-frame-controls,.vi-layout-viewport:has(>.vi-frame-controls)>.vi-frame-controls{position:relative;z-index:2;flex:0 0 auto}'
     css+='\n.vi-layout>section:has(>.vi-frame-controls)>.plotengine,.vi-layout-viewport:has(>.vi-frame-controls)>.plotengine{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;width:100%!important;height:auto!important}\n'+''.join(layout_css)
+    if host:
+        css+='\nhtml,body{height:100%;box-sizing:border-box}body{padding:0}'
     behavior=''
     if 'data-vi-tabs' in body or '<details' in body:
         behavior='<script>'+_COMPOSITION_BEHAVIOR+'</script>'
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotEngine</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'">'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
+    sizing=' data-vi-sizing="host"' if host else ''
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotEngine</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'"'+sizing+'>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
 
-def html_document(chart: Chart, *, inline: bool=True) -> str:
+def html_document(chart: Chart, *, inline: bool=True, host: bool=False) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')
-    return _document(chart,inline=True)[0]
+    return _document(chart,inline=True,host=host)[0]
 
 def export(chart: Chart,path: str | Path,*,overwrite: bool=False) -> Path:
     path=Path(path);inline=path.suffix.lower()=='.html'

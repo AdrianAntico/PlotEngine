@@ -12359,6 +12359,63 @@ chart <- Display(
 
 </details>
 
+
+### Container sizing
+
+Omit `width` and `height` and the chart fills the element around it. A standalone page draws a box you can drag. The right edge changes width, the bottom edge changes height, and the corner changes both. The same chart instance keeps its data, zoom, and selection. An explicit width or height is only the initial size.
+
+A Display board keeps its grid and adds column and row dividers. A column drag keeps the two tracks and writes their weights. A row drag changes that row. Nested boards resize on their own. Tabs and sections resize the open panel, not the tab label. Panel headers stay above the chart title.
+
+When another application owns the box, including an iframe or `data-vi-sizing="host"`, the chart fills that box and does not add a handle. `data-vi-resize="off"` hides handles. The standalone box stays at least 160 by 120. A board track stays at least 100. At 560 pixels or narrower the board stacks and the vertical dividers hide. An aspect panel keeps its ratio. A one-column board follows the container. A spanning cell changes width when a divider on its outer edge moves.
+
+Save does not read the browser. Python `chart.capture_size(record)` and R `CaptureSize(chart, record)` store the box, then Save and Open restore it.
+
+<img src="man/figures/sizing/standalone.png" width="640" alt="Standalone chart enlarged by dragging its box">
+
+<img src="man/figures/sizing/grid.png" width="640" alt="Display grid after dragging a column divider">
+
+<img src="man/figures/sizing/nested.png" width="640" alt="Nested Display after dragging the inner divider">
+
+<img src="man/figures/sizing/heatmap.png" width="640" alt="100 by 100 heatmap after enlarging its box">
+
+<pre><code>import plotengine as pe
+import polars as pl
+
+sales = pl.DataFrame({"month": ["Jan", "Feb", "Mar"], "amount": [42.0, 39.0, 48.0]})
+chart = pe.Lines(sales, x="month", y="amount", TitleParams=pe.TitleParams(text="Monthly takings"))
+record = {"version": 1, "hosts": [{"id": "host-0", "width": 640, "height": 280}], "boards": []}
+kept = chart.capture_size(record)
+pe.Save(kept, "sized.viz")
+
+left = pe.Lines(sales, x="month", y="amount", TitleParams=pe.TitleParams(text="Monthly takings"))
+right = pe.Bars(sales, x="month", y="amount", TitleParams=pe.TitleParams(text="Monthly plan"))
+board = pe.Display([left, right], columns=2, titles=["Counter", "Target"])
+inner = pe.Display([left, right], columns=2, titles=["Inner line", "Inner bars"])
+nested = pe.Display([inner, left], columns=1, titles=["Board", "Line"])
+cells = pl.DataFrame({
+    "x": [f"C{x:02d}" for y in range(100) for x in range(100)],
+    "y": [f"R{y:02d}" for y in range(100) for x in range(100)],
+    "value": [float(y * 100 + x) for y in range(100) for x in range(100)],
+})
+heat = pe.Heatmap(cells, x="x", y="y", value="value")
+</code></pre>
+
+<pre><code>library(PlotEngine)
+sales &lt;- data.frame(month = c("Jan", "Feb", "Mar"), amount = c(42, 39, 48))
+chart &lt;- Lines(sales, x = "month", y = "amount", TitleParams = TitleParams(text = "Monthly takings"))
+record &lt;- list(version = 1, hosts = list(list(id = "host-0", width = 640, height = 280)), boards = list())
+kept &lt;- CaptureSize(chart, record)
+Save(kept, "sized.rds")
+left &lt;- Lines(sales, x = "month", y = "amount", TitleParams = TitleParams(text = "Monthly takings"))
+right &lt;- Bars(sales, x = "month", y = "amount", TitleParams = TitleParams(text = "Monthly plan"))
+board &lt;- Display(list(left, right), columns = 2, titles = c("Counter", "Target"))
+inner &lt;- Display(list(left, right), columns = 2, titles = c("Inner line", "Inner bars"))
+nested &lt;- Display(list(inner, left), columns = 1, titles = c("Board", "Line"))
+cells &lt;- expand.grid(x = sprintf("C%02d", 0:99), y = sprintf("R%02d", 0:99), KEEP.OUT.ATTRS = FALSE)
+cells$value &lt;- seq_len(nrow(cells))
+heat &lt;- Heatmap(cells, x = "x", y = "y", value = "value")
+</code></pre>
+
 ## Customization
 
 <a id="advanced"></a>
@@ -19055,7 +19112,7 @@ option <- DataOnlyOption(
 </details>
 
 
-`Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture.
+`Save` writes an editable archive; `Open` restores it. `Export` writes HTML. The lifecycle examples above include native configuration and edits after reopening. An archive is the retained scientific/presentation object; it is not an atomic browser camera, zoom, active tab or focus capture. A drag resize stays in the browser until Python `chart.capture_size(record)` or R `CaptureSize(chart, record)` stores that box; Save and Open then restore it.
 
 For a running Python view, `Live(chart)` opens the existing local session; `Update(live, view=..., ...)` edits a targeted panel and `Snapshot(live)` reads the last observed native-painted state. R uses `Output`, `Render` and `Live` within Shiny. Those session operations need a connected browser; a noninteractive script cannot manufacture a paint acknowledgment.
 

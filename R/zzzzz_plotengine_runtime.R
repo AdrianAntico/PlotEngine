@@ -730,6 +730,7 @@
  plan<-.pe_component_replacement(patch,values$replaceMerge)
  if(length(plan$patch)).pe_retained_patch(chart,plan$patch,replace_merge=plan$keys) else chart
 }
+CaptureSize <- function(chart, capture) vi_capture_size(chart, capture)
 Save <- function(chart,path,overwrite=FALSE)vi_save(chart,path,overwrite=overwrite)
 Open <- function(path) {
  con<-file(path,'rb');header<-readBin(con,'raw',n=512L);close(con)

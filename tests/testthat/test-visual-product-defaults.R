@@ -17,6 +17,7 @@ test_that("matrix category windows keep all supplied cells and explicit dimensio
     d[, `:=`(value, seq_len(.N))]
     c <- Heatmap(d, x = "x", y = "y", value = "value")
     o <- PlotOption(c)
+    expect_null(c$display$height)
     expect_length(o$series[[1]]$data, 30000L)
     expect_length(o$dataZoom, 4L)
     expect_true(all(vapply(o$dataZoom, function(z) identical(z$filterMode, "none"), logical(1))))
@@ -86,7 +87,7 @@ test_that("hierarchy labels use theme paper plates and respect native overrides"
     d <- data.table::data.table(id = c("root", "a", "b"), parent = c(NA_character_, "root", "root"),
         value = c(10, 6, 4))
     c <- Sunburst(d, roots = "root")
-    expect_equal(c$display$height, 520)
+    expect_null(c$display$height)
     expect_equal(Sunburst(d, roots = "root", height = 420)$display$height, 420)
     o <- PlotOption(c)
     expect_equal(o$series[[1]]$label$backgroundColor, o$backgroundColor)

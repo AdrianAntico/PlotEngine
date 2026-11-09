@@ -217,6 +217,7 @@ vi_board <- function(panels, columns = NULL, link = NULL, min_column = "280px",
     }
   }
   placement_options <- if(adaptive||length(aspects)||!is.null(layout)||length(breakpoints)||!is.null(widths)||!is.null(ids)) .vi_layout_options(length(panels),ids,layout,widths,breakpoints,as.numeric(sub("px$","",gap)),as.numeric(sub("px$","",min_column)),row_height,aspects) else NULL
+  if(!is.null(placement_options)&&!is.null(placement_options$widths)&&is.null(placement_options$layout)&& (is.null(columns)||length(placement_options$widths)!=columns)) .vi_layout_error("positive widths must match column count")
   resolved <- lapply(panels, function(panel) {
     widget <- if(inherits(panel$chart,c("vi_board","vi_tabs","vi_sections"))) .vi_display_map(panel$chart,function(w).vi_board_link_widget(w,link,link_mode)) else .vi_board_link_widget(.vi_board_materialize(panel$chart), link, link_mode)
     if(inherits(widget,"htmlwidget")&&is.null(widget$elementId))widget$elementId<-.vi_composition_id("vi-component-")

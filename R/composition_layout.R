@@ -22,7 +22,10 @@
  for(v in list(gap,min_column,row_height))if(!is.numeric(v)||length(v)!=1||!is.finite(v)||v<0||v>2000) .vi_layout_error("finite pixel sizing required")
  if(min_column<100||row_height<100) .vi_layout_error("min_column/row_height must be at least100")
  cols<-if(!is.null(layout)).vi_layout_diagram(layout,ids)$columns else NULL
- if(!is.null(widths)&&(is.null(cols)||!is.numeric(widths)||length(widths)!=cols||any(!is.finite(widths))||any(widths<=0))) .vi_layout_error("positive widths must match diagram columns")
+ if(!is.null(widths)){
+  if(!is.numeric(widths)||!length(widths)||any(!is.finite(widths))||any(widths<=0)) .vi_layout_error("positive widths required")
+  if(!is.null(cols)&&length(widths)!=cols) .vi_layout_error("positive widths must match diagram columns")
+ }
  if(!is.list(breakpoints)||is.data.frame(breakpoints)) .vi_layout_error("breakpoints requires named complete diagrams")
  if(length(breakpoints)){
   keys<-names(breakpoints)
@@ -32,7 +35,7 @@
  if(!is.list(aspects)||is.data.frame(aspects)||(length(aspects)&&(is.null(names(aspects))||any(!names(aspects)%in%ids)||anyDuplicated(names(aspects))||any(!vapply(aspects,function(v)is.numeric(v)&&length(v)==1&&is.finite(v)&&v>0,logical(1)))))) .vi_layout_error("aspects maps panel ids to positive width/height ratios")
  list(aspects=aspects,ids=unname(ids),layout=layout,widths=widths,breakpoints=breakpoints,gap=gap,min_column=min_column,row_height=row_height)
 }
-.vi_layout_height <- function(chart,fallback=400) {
+.vi_layout_height <- function(chart,fallback=460) {
  if(inherits(chart,c("vi_board","vi_tabs","vi_sections")))return(320)
  h<-chart$display$height
  if(is.numeric(h)&&length(h)==1&&is.finite(h))return(max(100,h))
@@ -42,7 +45,7 @@
  rules<-function(rows=NULL,widths=NULL,phone=FALSE){
   pos<-list()
   if(!is.null(rows)){d<-.vi_layout_diagram(rows,opt$ids);pos<-d$positions;tracks<-if(!is.null(widths))paste0(widths,"fr",collapse=" ") else paste0("repeat(",d$columns,",minmax(0,1fr))")}
-  else tracks<-if(!is.null(columns))paste0("repeat(",columns,",minmax(0,1fr))") else paste0("repeat(auto-fit,minmax(min(100%,",opt$min_column,"px),1fr))")
+  else tracks<-if(!is.null(opt$widths)&&!is.null(columns)&&length(opt$widths)==columns)paste0(opt$widths,"fr",collapse=" ") else if(!is.null(columns))paste0("repeat(",columns,",minmax(0,1fr))") else paste0("repeat(auto-fit,minmax(min(100%,",opt$min_column,"px),1fr))")
   if(phone){tracks<-"minmax(0,1fr)";pos<-list()}
   out<-paste0(selector,"{grid-template-columns:",tracks,";gap:",opt$gap,"px;grid-auto-rows:minmax(",if(length(pos))opt$row_height else 0,"px,auto)}")
   for(i in seq_along(opt$ids)){
@@ -59,7 +62,7 @@
 }
 .vi_layout_board_html <- function(x) {
  key<-if(is.null(x$layout_id)).vi_composition_id("vi-layout-") else x$layout_id;container<-gsub("-","",key);opt<-x$layout_options
- heights<-vapply(x$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
+ heights<-vapply(x$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))460 else h},1)
  css<-paste0(".vi-layout-frame{container-type:inline-size;width:100%;padding:12px;background:var(--vi-canvas,#f5f7fb);box-sizing:border-box;border-radius:16px;}",
  ".vi-layout-grid{display:grid;align-items:stretch;min-width:0;}",
  ".vi-layout-cell.vi-partition{display:flex;flex-direction:column;}.vi-partition-header{flex:0 0 auto;margin:0;padding:12px 16px;border-bottom:1px solid var(--vi-border,#e5edf5);background:var(--vi-soft,#f3f6fa);color:var(--vi-ink,#18263b);font-family:var(--vi-font,system-ui,sans-serif);font-size:14px;font-weight:650;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;}.vi-partition-body{flex:1 1 auto;min-width:0;}",
@@ -186,7 +189,7 @@ vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns
    if(inherits(display$panels[[at]]$widget,c("vi_board","vi_tabs","vi_sections"))) .vi_layout_error("apply aspect to a leaf chart")
   }
   if(is.null(display$layout_id)||!is.function(session$sendCustomMessage)) .vi_layout_error("live relayout requires a current board and Shiny session")
-  heights<-vapply(display$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))400 else h},1)
+  heights<-vapply(display$panels,function(p){h<-suppressWarnings(as.numeric(sub("px$","",p$height)));if(!is.finite(h))460 else h},1)
   key<-display$layout_id;container<-gsub("-","",key)
   message<-list(id=key,panels=unname(o$ids),
    css=.vi_layout_rules(paste0("#",key),container,display$layout_options,display$columns,heights),
@@ -199,12 +202,78 @@ vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns
 
 .vi_layout_widget_height <- function(widget) {
  if(inherits(widget,c("vi_board","vi_tabs","vi_sections")))return(320)
- h<-if(is.numeric(widget$height))widget$height else 400
- o<-widget$x$option
- types<-vapply(o$series,function(s)if(is.null(s$type))"" else s$type,"")
- if(any(grepl("3D$",types)|types=="surface"))h<-max(h,460)
- y<-o$yAxis
- if(is.list(y)&&is.null(names(y))&&length(y))y<-y[[1]]
- if(identical(y$type,"category"))h<-max(h,min(1600,100+length(y$data)*28))
+ h<-if(is.numeric(widget$height)&&length(widget$height)==1L&&is.finite(widget$height))widget$height else 460
  max(100,h)
+}
+
+#' Apply an explicit browser size capture to a retained chart or display.
+#'
+#' The capture list is the browser record with version 1, hosts, and boards.
+#' Standalone width must be at least 160 and height at least 120. Panel
+#' heights must be at least 100. This does not read a live browser by itself.
+#' @param x A retained chart or display.
+#' @param capture A version 1 size record.
+#' @return The same object, with width, height, or board tracks updated.
+vi_capture_size <- function(x, capture) {
+ if(!is.list(capture)||!(identical(capture$version,1)||identical(capture$version,1L))) stop("VI_CAPTURE: version 1 size capture required",call.=FALSE)
+ if(inherits(x,"vi_visualization")&&!inherits(x,c("vi_board","vi_tabs","vi_sections"))) {
+  hosts<-capture$hosts
+  if(!length(hosts)) stop("VI_CAPTURE: standalone size capture required",call.=FALSE)
+  host<-hosts[[1L]]
+  w<-host$width;h<-host$height
+  if(!is.numeric(w)||!is.numeric(h)||length(w)!=1L||length(h)!=1L||!is.finite(w)||!is.finite(h)||w<160||h<120) stop("VI_CAPTURE: standalone capture requires width>=160 and height>=120",call.=FALSE)
+  if(is.null(x$display)) x$display<-list()
+  x$display$width<-w
+  x$display$height<-h
+  x$display$fixed_size<-union(x$display$fixed_size,c("width","height"))
+  return(x)
+ }
+ state<-new.env(parent=emptyenv())
+ state$items<-if(is.null(capture$boards)) list() else capture$boards
+ state$i<-1L
+ return(.vi_capture_walk(x, state))
+}
+
+.vi_capture_walk <- function(node, state) {
+ if(inherits(node,"vi_board")) {
+  if(state$i>length(state$items)) stop("VI_CAPTURE: missing board size capture",call.=FALSE)
+  item<-state$items[[state$i]]
+  state$i<-state$i+1L
+  if(!is.null(item$widths)) {
+   if(is.null(node$layout_options)) .vi_layout_error("size capture requires a board with layout options")
+   widths<-item$widths
+   if(!is.numeric(widths)||!length(widths)||any(!is.finite(widths))||any(widths<=0)) stop("VI_CAPTURE: positive column widths required",call.=FALSE)
+   node$layout_options$widths<-widths
+   if(is.null(node$layout_options$layout)&&!is.null(node$columns)&&length(widths)!=node$columns) .vi_layout_error("positive widths must match column count")
+   node$layout_options<-do.call(.vi_layout_options,c(list(n=length(node$panels)),node$layout_options))
+  }
+  panels<-item$panels
+  if(is.null(panels)) panels<-list()
+  ids<-if(is.null(node$layout_options)) paste0("view_",seq_along(node$panels)) else node$layout_options$ids
+  for(j in seq_along(node$panels)) {
+   hit<-NULL
+   for(panel in panels) if(identical(as.character(panel$id),as.character(ids[[j]]))) hit<-panel
+   if(!is.null(hit)) {
+    h<-hit$height
+    if(!is.numeric(h)||length(h)!=1L||!is.finite(h)||h<100) stop("VI_CAPTURE: panel height must be at least 100",call.=FALSE)
+    node$panels[[j]]$height<-paste0(h,"px")
+    chart<-node$panels[[j]]$chart
+    if(inherits(chart,"vi_visualization")&&!inherits(chart,"vi_board")) {
+     if(is.null(chart$display)) chart$display<-list()
+     chart$display$height<-h
+     node$panels[[j]]$chart<-chart
+    }
+   }
+   child<-node$panels[[j]]$widget
+   if(inherits(child,c("vi_board","vi_tabs","vi_sections"))) {
+    child<-.vi_capture_walk(child, state)
+    node$panels[[j]]$widget<-child
+    if(inherits(node$panels[[j]]$chart,c("vi_board","vi_tabs","vi_sections"))) node$panels[[j]]$chart<-child
+   }
+  }
+  return(node)
+ }
+ if(inherits(node,"vi_tabs")) {node$widgets<-lapply(node$widgets,.vi_capture_walk,state);return(node)}
+ if(inherits(node,"vi_sections")) {node$boards<-lapply(node$boards,.vi_capture_walk,state);return(node)}
+ node
 }

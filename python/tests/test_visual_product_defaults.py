@@ -22,7 +22,7 @@ def test_layer_style_is_local_when_observation_column_is_shared(tmp_path):
 def test_matrix_auto_height_windows_preserve_all_supplied_cells():
     d = pl.DataFrame({'x': [f'C{x}' for y in range(150) for x in range(200)], 'y': [f'R{y}' for y in range(150) for x in range(200)], 'value': [float(y * 200 + x) for y in range(150) for x in range(200)]})
     c = pe.Heatmap(d, x='x', y='y', value='value')
-    assert c.height == 760
+    assert c.height is None
     assert len(c._option['series'][0]['data']) == 30000
     assert {z['id'] for z in c._option['dataZoom']} == {'vi-category-x-inside', 'vi-category-x-slider', 'vi-category-y-inside', 'vi-category-y-slider'}
     assert all((z['filterMode'] == 'none' for z in c._option['dataZoom']))
@@ -89,7 +89,7 @@ def test_hierarchy_label_paper_plate_respects_native_override():
     d = pl.DataFrame({'id': ['root', 'a', 'b'], 'parent': [None, 'root', 'root'], 'value': [10.0, 6.0, 4.0]})
     c = pe.Sunburst(d, roots=['root'])
     assert c._option['series'][0]['label']['backgroundColor'] == c._option['backgroundColor']
-    assert c.height == 520
+    assert c.height is None
     assert pe.Sunburst(d, roots=['root'], height=420).height == 420
     own = pe.Update(c, LabelParams=pe.LabelParams(color='#123456', backgroundColor='#ffffff'))
     assert own._option['series'][0]['label']['color'] == '#123456'

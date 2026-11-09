@@ -1429,7 +1429,19 @@ var viDefinition={
       if (changed) {sourceOption=next;captionKey='';el._viCategoryFitKey='';fitCaption(beforeLayout);fitCartesianAxes(beforeLayout);fitCategoryViewport(beforeLayout,categoryRanges);fitCaption(beforeLayout);fitVectorAspect(beforeLayout);if(next.grid3D)layoutSpatialInstrument(beforeLayout);}
     }
 
+    function fillHostBox() {
+      if (!el.closest) return;
+      if (el.closest(".vi-resize-host, .vi-layout, .vi-layout-grid, [data-vi-panel], [data-vi-tabs], .vi-tabs, .vi-resize-section, [data-vi-sizing='host']")) {
+        el.style.setProperty("width", "100%", "important");
+        el.style.setProperty("height", "100%", "important");
+      }
+    }
+
     function observe() {
+      if (window.PlotEngine && window.PlotEngine.sizing && typeof window.PlotEngine.sizing.prepare === "function") {
+        try { window.PlotEngine.sizing.prepare(el); } catch (ignore) {}
+      }
+      fillHostBox();
       if (observer || typeof ResizeObserver !== "function") {
         return;
       }
@@ -1437,6 +1449,7 @@ var viDefinition={
         if (!chartLive()) {
           return;
         }
+        fillHostBox();
         resizeTo(el.clientWidth, el.clientHeight);
       });
       observer.observe(el);
@@ -2170,6 +2183,13 @@ var viDefinition={
           controls.registerTheme.theme || {}
         );
       }
+      if (window.PlotEngine && window.PlotEngine.sizing && typeof window.PlotEngine.sizing.prepare === "function") {
+        try { window.PlotEngine.sizing.prepare(el); } catch (ignore) {}
+      }
+      if (el.clientWidth > 0 && el.clientHeight > 0) {
+        lastWidth = el.clientWidth;
+        lastHeight = el.clientHeight;
+      }
       try { chart = echarts.init(el, controls.theme || "vi", initOpts); }
       catch (initError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw initError; }
       retainGLExport(chart);
@@ -2512,6 +2532,7 @@ var viDefinition={
         initChart(x, controls);
       },
       resize: function(newWidth, newHeight) {
+        fillHostBox();
         var w = el.clientWidth;
         var h = el.clientHeight;
         if (w > 0 && h > 0) {
@@ -2926,8 +2947,14 @@ function viApplyHostSize(el, size) {
     if(typeof v!=='string'||!v.trim()||/[;{}<>\x00-\x1f]/.test(v)||(window.CSS&&CSS.supports&&!CSS.supports(key,v)))throw Error('PE_UPDATE_SIZE: invalid CSS '+key);
     values[key]=v;
   });
-  Object.keys(values).forEach(function(key){el.style.setProperty(key,values[key],'important');});
-  if(values.height) {
+  var host=el.closest&&el.closest('.vi-resize-host');
+  var target=host||el;
+  Object.keys(values).forEach(function(key){target.style.setProperty(key,values[key],'important');});
+  if(host){
+    el.style.setProperty('width','100%','important');
+    el.style.setProperty('height','100%','important');
+  }
+  if(values.height && !host) {
     var panel=el.parentElement;
     if(panel&&(panel.hasAttribute('data-vi-panel')||panel.classList.contains('vi-board-cell'))) {
       var span=getComputedStyle(panel).gridRowEnd;

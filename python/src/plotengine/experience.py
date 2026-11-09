@@ -22,6 +22,8 @@ class Composition(Chart):
         self.titles=list(titles or [f'View {i+1}' for i in range(len(charts))]);self.label=label
         from ._layout import placement
         self._placement_args=placement(len(charts),ids=ids,layout=layout,widths=widths,breakpoints=breakpoints,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects)
+        if self._placement_args['widths'] is not None and self._placement_args['layout'] is None and (columns is None or len(self._placement_args['widths'])!=columns):
+            raise VIError('VI_LAYOUT: positive widths must match column count')
         self.ids=self._placement_args['ids']
         if any(isinstance(c,Composition) and self.ids[i] in self._placement_args['aspects'] for i,c in enumerate(charts)):raise VIError('VI_LAYOUT: apply aspect to a leaf chart, not a nested composition')
         if type(partitioned) is not bool or (partitioned and any(not isinstance(t,str) or not t for t in self.titles)):raise VIError('VI_DISPLAY: invalid partition labels')
@@ -134,6 +136,49 @@ class Composition(Chart):
         args=dict(self._placement_args);args.update(placement)
         return Composition(list(self.charts),kind=self.kind,columns=self.columns if columns is _UNSET else columns,
             titles=self.titles,height=self.height,width=self.width,label=self.label,partitioned=self.partitioned,**args)
+    def capture_size(self, capture: dict) -> 'Composition':
+        """Write an explicit browser size capture onto a new retained display.
+
+        Column weights and panel heights come from the caller. Dragging in the
+        browser does not infer this record by itself.
+        """
+        import math
+        from copy import copy
+        if not isinstance(capture, dict) or capture.get('version') != 1:
+            raise VIError('VI_CAPTURE: version 1 size capture required')
+        boards=list(capture.get('boards') or [])
+        def panel_height(panel):
+            if not isinstance(panel, dict):raise VIError('VI_CAPTURE: panel height must be at least 100')
+            value=panel.get('height')
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 100:
+                raise VIError('VI_CAPTURE: panel height must be at least 100')
+            return int(value) if value == int(value) else value
+        def visit(node):
+            if not isinstance(node, Composition):return node
+            if node.kind != 'board':
+                return Composition([visit(child) for child in node.charts], kind=node.kind, columns=node.columns, titles=list(node.titles), height=node.height, width=node.width, label=node.label, partitioned=node.partitioned, ids=list(node.ids))
+            if not boards:raise VIError('VI_CAPTURE: missing board size capture')
+            board=boards.pop(0)
+            found={item.get('id'): item for item in (board.get('panels') or []) if isinstance(item, dict)}
+            charts=[]
+            for index, child in enumerate(node.charts):
+                if isinstance(child, Composition):
+                    charts.append(visit(child));continue
+                panel=found.get(node.ids[index])
+                if panel is None:
+                    charts.append(child);continue
+                cloned=copy(child)
+                cloned.height=panel_height(panel)
+                cloned._fixed_size=tuple(dict.fromkeys((*getattr(child, '_fixed_size', ()), 'height')))
+                charts.append(cloned)
+            widths=board.get('widths')
+            args=dict(node._placement_args)
+            if widths is not None:
+                if not isinstance(widths, (list, tuple)) or not widths or any(isinstance(item, bool) or not isinstance(item, (int, float)) or not math.isfinite(item) or item <= 0 for item in widths):
+                    raise VIError('VI_CAPTURE: positive column widths required')
+                args['widths']=list(widths)
+            return Composition(charts, kind='board', columns=node.columns, titles=list(node.titles), height=node.height, width=node.width, label=node.label, partitioned=node.partitioned, ids=list(node.ids), layout=args.get('layout'), widths=args.get('widths'), breakpoints=args.get('breakpoints'), gap=args.get('gap', 18), min_column=args.get('min_column', 280), row_height=args.get('row_height', 220), aspects=args.get('aspects'))
+        return visit(self)
     def inspect(self):return dict(family=self.kind,binding='retained; no live browser update',ids=list(self.ids),layout=deepcopy(self._placement_args),titles=list(self.titles),children=[c.inspect() for c in self.charts])
 
 def Display(*charts: Chart, columns: int | None=2, titles: list[str] | None=None,height='auto',width='100%',

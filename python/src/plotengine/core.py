@@ -807,6 +807,30 @@ class Chart:
         result.width=self.width;result.height=self.height;result._selection_keys=self._selection_keys
         return result
 
+    def capture_size(self, capture: dict) -> 'Chart':
+        """Copy this chart with an explicit standalone box size.
+
+        ``capture`` is the record from the browser sizing capture. Width must
+        be at least 160 and height at least 120. The copy keeps the same data.
+        """
+        import math
+        from copy import copy
+        from .experience import Composition
+        if isinstance(self, Composition):
+            return self.capture_size(capture)
+        if not isinstance(capture, dict) or capture.get('version') != 1:
+            raise VIError('VI_CAPTURE: version 1 size capture required')
+        hosts=capture.get('hosts') or []
+        if not hosts or not isinstance(hosts[0], dict):
+            raise VIError('VI_CAPTURE: standalone size capture required')
+        width, height = hosts[0].get('width'), hosts[0].get('height')
+        if isinstance(width, bool) or isinstance(height, bool) or not isinstance(width, (int, float)) or not isinstance(height, (int, float)) or not math.isfinite(width) or not math.isfinite(height) or width < 160 or height < 120:
+            raise VIError('VI_CAPTURE: standalone capture requires width>=160 and height>=120')
+        result=copy(self)
+        result.width=int(width) if width == int(width) else width
+        result.height=int(height) if height == int(height) else height
+        result._fixed_size=tuple(dict.fromkeys((*getattr(self, '_fixed_size', ()), 'width', 'height')))
+        return result
     def save(self, path: str | Path, *, overwrite: bool = False) -> Path:
         path=Path(path)
         if path.exists() and not overwrite: raise FileExistsError(path)
@@ -824,9 +848,9 @@ class Chart:
         finally:
             if Path(tmp).exists(): Path(tmp).unlink()
         return path
-    def to_html(self, *, inline: bool = True) -> str:
+    def to_html(self, *, inline: bool = True, host: bool = False) -> str:
         from .display import html_document
-        return html_document(self,inline=inline)
+        return html_document(self,inline=inline,host=host)
     def export(self, path: str | Path, *, overwrite: bool = False) -> Path:
         from .display import export
         return export(self,path,overwrite=overwrite)
@@ -835,9 +859,11 @@ class Chart:
         path=Path(tempfile.mkdtemp(prefix='vi-'))/'index.html';self.export(path);webbrowser.open(path.as_uri())
     def iframe(self, *, width: str = '100%', height: int | str | None = None) -> str:
         from html import escape
-        h=self.height if height is None else height
-        h=str(h)+'px' if isinstance(h,(int,float)) else str(h)
-        return '<iframe title="PlotEngine interactive visualization" style="border:0;width:'+escape(width,quote=True)+';height:'+escape(h,quote=True)+'" srcdoc="'+escape(self.to_html(),quote=True)+'"></iframe>'
+        frame=self.height if height is None else height
+        if frame is None or frame in ('auto', '100%'):frame=460
+        frame=str(frame)+'px' if isinstance(frame,(int,float)) else str(frame)
+        # The notebook frame owns the box. The inner chart fills it.
+        return '<iframe title="PlotEngine interactive visualization" style="border:0;width:'+escape(width,quote=True)+';height:'+escape(frame,quote=True)+'" srcdoc="'+escape(self.to_html(host=True),quote=True)+'"></iframe>'
     def _repr_html_(self) -> str:
         return self.iframe()
     def serve(self, *, port: int = 0, host: str = '127.0.0.1'):

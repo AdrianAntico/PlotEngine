@@ -82,7 +82,7 @@ def test_omitted_forest_arguments_use_the_public_defaults():
     bare = _engine_Forest(rows, "label", "estimate", "lower", "upper")
     studio = _engine_Forest(rows, "label", "estimate", "lower", "upper", theme="studio")
     night = _engine_Forest(rows, "label", "estimate", "lower", "upper", theme="nocturne")
-    assert bare.height == 472
+    assert bare.height is None
     assert bare.option["title"]["text"] == "Supplied effect intervals"
     assert bare.option["title"]["subtext"] == "supplied interval; level unspecified"
     assert bare.option["xAxis"]["name"] == "estimate"
