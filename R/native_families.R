@@ -44,6 +44,46 @@ Calendar <- function(dt=NULL,date=NULL,value=NULL,data=NULL,date_range=NULL,doma
  do.call(.vi_public_finish,c(list(chart=chart),mget(c("design","registry","width","height","native"),envir=environment(),inherits=FALSE)))
 }
 
+.pe_calendar_axes <- function(cell) {
+ num1 <- function(v) is.numeric(v) && length(v)==1L && is.finite(v)
+ if(is.numeric(cell) && length(cell)%in%1:2 && all(is.finite(cell))) return(c("x","y"))
+ if(is.list(cell) && length(cell)==2L) {
+  a<-cell[[1]]; b<-cell[[2]]
+  auto<-function(v) identical(v,"auto")
+  if(num1(a)&&num1(b)) return(c("x","y"))
+  if(num1(a)&&auto(b)) return("x")
+  if(auto(a)&&num1(b)) return("y")
+ }
+ character()
+}
+.pe_calendar_items <- function(calendar) {
+ if(!is.list(calendar)||!length(calendar)) return(list())
+ if(!is.null(names(calendar))) return(list(calendar))
+ calendar
+}
+.pe_release_calendar_fill <- function(option, authored=NULL) {
+ if(!is.list(option)||is.null(option$calendar)) return(option)
+ items<-.pe_calendar_items(option$calendar)
+ many<-is.null(names(option$calendar))
+ authored_items<-if(is.null(authored)) list() else .pe_calendar_items(authored)
+ stretch<-list(x=c("right","width"), y=c("bottom","height"))
+ out<-lapply(seq_along(items), function(i) {
+  cal<-items[[i]]
+  if(!is.list(cal)) return(cal)
+  own<-if(i<=length(authored_items)&&is.list(authored_items[[i]])) authored_items[[i]] else list()
+  cell<-if(!is.null(own$cellSize)) own$cellSize else cal$cellSize
+  axes<-.pe_calendar_axes(cell)
+  if(!length(axes)) return(cal)
+  conflicts<-character()
+  for(axis in axes) for(key in stretch[[axis]]) if(key%in%names(own)&&!is.null(own[[key]])) conflicts<-c(conflicts,key)
+  if(length(conflicts)) stop("VI_CALENDAR: cellSize and ",paste(conflicts,collapse=", ")," cannot both own the calendar. Omit ",paste(conflicts,collapse=", ")," to size each cell, or omit cellSize to fill the frame.",call.=FALSE)
+  for(axis in axes) cal[stretch[[axis]]]<-NULL
+  cal
+ })
+ option$calendar<-if(isTRUE(many)) out else out[[1L]]
+ option
+}
+
 Tree <- function(dt=NULL,id="id",parent="parent",label=NULL,value=NULL,data=NULL,orient="LR",layout="orthogonal",title=NULL,group=NULL,display=NULL,design=NULL,registry=NULL,width=NULL,height=NULL,native=list(),theme=NULL) {
  dt<-.vi_role(dt,data,"data")
  presented<-.vi_present_groups(series=FALSE,roles=c("id","parent","label","value","orient","layout"));if(!is.null(presented))return(presented)

@@ -1,16 +1,11 @@
 # Analytical intent to a real VI visualization
 
-`vi_discover()` reads the existing authoritative 0.3.0 capability catalog. It returns compact declared matches, explicit input roles, public-constructor specifications, runnable workflows and limitations. No language model, column-name guessing, scientific estimation, extra registry or MCP server is involved.
+`Discover()` reads the exported public API. `Discover()` lists families, operations and themes. `Discover("Forest")` returns parameter names, required names and data roles. No language model, column-name guessing, scientific estimation, extra registry or MCP server is involved.
 
 ```r
 library(PlotEngine)
-hits <- vi_discover("compare supplied effect intervals")
-spec <- hits[[1]]$constructors[[1]]$minimal_spec
-# Replace example column names explicitly if your table uses different names.
-chart <- vi_spec_render(spec, data=list(supplied=effects), render=FALSE)
-vi_render(chart)
-modified <- vi_spec_modify(spec, args=list(title="Supplied treatment effects"))
-vi_spec_render(modified, data=list(supplied=effects))
+Discover()
+card <- Discover("Forest")
 ```
 
 The catalog remains `catalog/visualization-capabilities-0.3.0.json`; its RDS is a checksum-bound derived cache. Existing capability IDs, historical evidence and statuses remain intact. `discovery` version 1.0.0 appends controlled intent phrases, typed role descriptions, dimensions/geometry, constructor-specific `plotengine.spec` version 1.0 templates, workflow paths, customization/composition/state routes and source-backed ecosystem mappings. Stable IDs with one executable constructor resolve through Codex's compiler; ambiguous IDs require the exact returned constructor. No executable R expression is stored in discovery templates.
@@ -37,18 +32,15 @@ The five current canonical mappings are source-inspected. The optional runtime e
 
 ## Ecosystem experiences
 
-Catalog 0.3.0 now carries eleven `COMPOSED_SPEC` records, `experience.inquiry` through `experience.financial`. Each one names the installed package version observed by the gallery, the returned fields, and the limits of that board. `vi_discover()` on a phrase such as "ranking uncertainty changes the preferred alternative" returns the board specification first. The experience id is ambiguous, so render `constructors[[1]]$minimal_spec` rather than calling `vi_spec()` on the id.
+Catalog 0.3.0 now carries eleven `COMPOSED_SPEC` records, `experience.inquiry` through `experience.financial`. Each one names the installed package version observed by the gallery, the returned fields, and the limits of that board. Current discovery is `Discover()`. It lists exported families, operations, and themes. `Discover("Bars")` returns that constructor's parameter names, required names, and data roles. A phrase is not a discovery query.
 
 ```r
-hit <- vi_discover("survey estimates under different weighting assumptions")
-tables <- vi_experience_tables("experience.survey", list(estimates = calls))
-board <- vi_spec_render(hit[[1]]$constructors[[1]]$minimal_spec, tables, render = FALSE)
-bar <- hit[[1]]$constructors[[2]]$minimal_spec
-bar$args$title <- "Returned totals under the supplied weights"
-vi_spec_render(vi_spec_modify(bar, args = bar$args), tables)
+library(PlotEngine)
+Discover()
+card <- Discover("Bars")
 ```
 
-`vi_experience_tables()` copies fields the caller already received. It does not call the Intelligence package. The package call remains the workflow example, for instance `examples/ranking-stability.R`. `examples/ecosystem-agent.R` discovers ranking, mathematical structure, structural decomposition, survey totals, and a forecast sigma chart, renders them, and changes a title and a visual axis window without a second analytical call.
+The package call remains the workflow example, for instance `examples/ranking-stability.R`. Historical board-spec rendering from a phrase search is archived with the 3.0 agent reports and is not the current API.
 
 A discovered board is the current supplied state. Players, layered inquiry switching, and the forecast scenario pad stay in the workflow examples. `sigma_limits$ymin` and `ymax` include a visual pad; `sigma_min` and `sigma_max` are the returned ends. The pad is not applied until the specification sets those limits. `native` belongs on the specification, beside `args`. The compiler rejects it as a constructor argument.
 

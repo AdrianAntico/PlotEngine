@@ -32,12 +32,12 @@ def test_policy_tables_name_the_three_layers_and_the_removed_checks():
 
 def test_prepared_values_stay_and_nonfinite_transmission_is_refused():
     gap = pl.DataFrame({"x": [1, 2, 3], "y": [1.0, None, -0.0]})
-    chart = Lines(gap, x="x", y="y", TitleParams=TitleParams(text="Gap policy"))
+    chart = Lines(gap, x="x", y="y", title="Gap policy")
     assert math.copysign(1.0, gap["y"][2]) == -1.0
     assert "-0" in dumps({"y": -0.0})
     bad = pl.DataFrame({"x": [1, 2], "y": [1.0, float("inf")]})
     with pytest.raises(VIError, match="VI_NONFINITE"):
-        Lines(bad, x="x", y="y", TitleParams=TitleParams(text="Inf policy"))
+        Lines(bad, x="x", y="y", title="Inf policy")
     assert math.isinf(bad["y"][1])
     with pytest.raises(VIError, match="VI_NONFINITE"):
         dumps({"series": [{"data": [1, math.inf]}]})

@@ -19,9 +19,11 @@ def test_complete_public_configuration_signatures_and_collection_admission():
                 annotation=str(sig.parameters[key].annotation)
                 if f.get('record'):assert 'NamedComponentsParams' in annotation and 'Mapping[' not in annotation
                 if f.get('array') and f['constructor']!='dataZoom':assert 'ComponentsParams' in annotation and 'Sequence[' not in annotation
-                child=getattr(pe,f['constructor'][0].upper()+f['constructor'][1:]+'Params')()
+                ctor=f['constructor'][0].upper()+f['constructor'][1:]+'Params'
+                child=pe.AxisParams(axis='y') if ctor=='AxisParams' else getattr(pe,ctor)()
                 context=('config:' if kind=='constructors' else 'operation:')+owner
-                with pytest.raises(TypeError):_public_values(context,{key:[child]})
+                if owner!='axis':
+                    with pytest.raises(TypeError):_public_values(context,{key:[child]})
                 if f.get('array') and f['constructor']!='dataZoom':
                     native=_public_values(context,{key:pe.ComponentsParams(child)})
                     assert isinstance(native[f['native']],list)

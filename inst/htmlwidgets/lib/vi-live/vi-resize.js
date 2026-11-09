@@ -60,6 +60,17 @@
     handle.addEventListener('pointerup',up);
     handle.addEventListener('pointercancel',up);
   });
+  handle.addEventListener('keydown',function(ev){
+    var step=ev.shiftKey?32:16;
+    var dx=ev.key==='ArrowRight'?step:ev.key==='ArrowLeft'?-step:0;
+    var dy=ev.key==='ArrowDown'?step:ev.key==='ArrowUp'?-step:0;
+    if(!dx&&!dy)return;
+    ev.preventDefault();ev.stopPropagation();
+    var origin={x:0,y:0};
+    if(hooks.down)hooks.down(ev,origin);
+    hooks.move({clientX:dx,clientY:dy,pointerId:null,preventDefault:function(){}},origin);
+    if(hooks.up)hooks.up(ev);
+  });
  }
  function ensureHandles(host){
   if(host.querySelector(':scope > .vi-resize-handle'))return;

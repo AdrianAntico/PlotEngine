@@ -44,6 +44,13 @@
    if(!length(value)||!all(vapply(value,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires one ',key,' value per axis',call.=FALSE)
    out[native]<-list(value);assigned[[native]]<-key;next
   }
+  # Axis data, ticks and breaks are one native array for every targeted axis.
+  # A raw list remains the per-axis form above. ComponentsParams is that array.
+  if(identical(kind,'config')&&identical(name,'axis')&&identical(mode,'params')&&inherits(value,'pe_components_params')&&(isTRUE(field$array)||identical(field$collection,'ComponentsParams'))) {
+   ctor<-field$constructor
+   if(!all(vapply(value$items,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
+   out[native]<-list(value);assigned[[native]]<-key;next
+  }
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
   if(mode=='params')value<-.pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)

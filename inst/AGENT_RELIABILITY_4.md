@@ -4,25 +4,12 @@ This increment improves the existing catalog and shared specification workflow. 
 
 ## Discover, bind, render and modify
 
+The workflow below is an archived record. Current discovery is `Discover()`.
+
 ```r
 library(PlotEngine)
-library(data.table)
-root <- system.file("ar4", package="PlotEngine", mustWork=TRUE)
-tables <- readRDS(file.path(root,"inputs","network.rds"))
-hits <- vi_discover("returned network diffusion summaries", compact=TRUE,
-                   executable=TRUE, data_refs=names(tables))
-card <- Filter(function(x) x$id=="experience.network", hits)[[1]]
-route <- card$constructors[[1]]
-route$bindings       # Dataset names, exact column mappings and declared kinds.
-card$field_contract  # Literal settings versus columns and external references.
-spec <- route$minimal_spec
-vi_spec_validate(spec, data=tables)
-view <- vi_spec_render(spec, data=tables, render=FALSE)
-children <- spec$children
-children[[1]] <- vi_spec_patch(children[[1]],
-  args=list(title="Returned numeric state counts"))
-modified <- vi_spec_modify(spec, children=rev(children))
-vi_spec_render(modified, data=tables)
+Discover()
+Discover("Network")
 ```
 
 Run the installed portable demonstration with a new output directory:

@@ -76,9 +76,9 @@
    paint$inRange<-list(color=list(.vi_wash(accent,.18),accent))
   }
   patch[[key]]<-lapply(.vi_config_components(option[[key]]),function(x){
-    painted<-paint
-    # A style coat is not an authored zoom. Keeping the generated id lets the
-    # category window merge instead of being replaced by paint alone.
+    # Paint is a coat. Zoom type and the generated id stay on the component so
+    # a later authored zoom can still replace the navigator by identity.
+    painted<-if(identical(key,"dataZoom")).vi_object_merge(x,paint) else paint
     if(identical(key,"dataZoom"))for(keep in intersect("id",names(x)))painted[[keep]]<-x[[keep]]
     painted
   })

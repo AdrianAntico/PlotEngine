@@ -37,6 +37,11 @@ test_that("ranking, structure, survey, and forecast projections keep returned va
     imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
     packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
     for(package in packages) skip_if_not_installed(package)
+    ns <- asNamespace("PlotEngine")
+    for (name in ls(ns, all.names = TRUE)) {
+      obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
+      if (is.function(obj)) assign(name, obj, envir = env)
+    }
     sys.source(path, env)
     env
   }
@@ -124,6 +129,11 @@ test_that("probability, decision, measurement, network, and inquiry returns rend
     imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
     packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
     for(package in packages) skip_if_not_installed(package)
+    ns <- asNamespace("PlotEngine")
+    for (name in ls(ns, all.names = TRUE)) {
+      obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
+      if (is.function(obj)) assign(name, obj, envir = env)
+    }
     sys.source(path, env)
     env
   }

@@ -59,6 +59,66 @@ def Calendar(dt=None,date=None,value=None,*,data=None,date_range=None,domain=Non
     return chart
 
 
+def _calendar_axes(cell):
+    """Axes owned by an explicit cell size. Auto on both axes fills the frame."""
+    def number(value):
+        return isinstance(value,(int,float)) and not isinstance(value,bool)
+    if number(cell):
+        return ('x','y')
+    if isinstance(cell,(list,tuple)) and len(cell)==2:
+        if number(cell[0]) and number(cell[1]):
+            return ('x','y')
+        if number(cell[0]) and cell[1]=='auto':
+            return ('x',)
+        if cell[0]=='auto' and number(cell[1]):
+            return ('y',)
+    return ()
+
+
+def release_calendar_fill(option, authored=None):
+    """Let an explicit cell size own its axis.
+
+    ECharts discards cellSize when that axis still has a stretch edge
+    (right/width or bottom/height). Generated and theme edges are removed.
+    A caller-authored edge on the same axis is refused instead of ignored.
+    """
+    if not isinstance(option,dict) or option.get('calendar') is None:
+        return option
+    calendars=option.get('calendar')
+    many=isinstance(calendars,list)
+    items=calendars if many else [calendars]
+    if isinstance(authored,list):
+        authored_items=authored
+    elif isinstance(authored,dict):
+        authored_items=[authored]
+    else:
+        authored_items=[]
+    stretch={'x':('right','width'),'y':('bottom','height')}
+    released=[]
+    for index,cal in enumerate(items):
+        if not isinstance(cal,dict):
+            released.append(cal)
+            continue
+        own=authored_items[index] if index<len(authored_items) and isinstance(authored_items[index],dict) else {}
+        cell=own.get('cellSize',cal.get('cellSize')) if own else cal.get('cellSize')
+        axes=_calendar_axes(cell)
+        if not axes:
+            released.append(cal)
+            continue
+        conflicts=[key for axis in axes for key in stretch[axis] if key in own and own[key] is not None]
+        if conflicts:
+            names=', '.join(conflicts)
+            raise VIError('VI_CALENDAR: cellSize and '+names+' cannot both own the calendar. Omit '+names+' to size each cell, or omit cellSize to fill the frame.')
+        cleaned=dict(cal)
+        for axis in axes:
+            for key in stretch[axis]:
+                cleaned.pop(key,None)
+        released.append(cleaned)
+    option=dict(option)
+    option['calendar']=released if many else released[0]
+    return option
+
+
 def Tree(dt=None,id='id',parent='parent',label=None,value=None,*,data=None,orient='LR',layout='orthogonal',title=None,group=None,display=None,**settings):
     """Explicit parent links; node values are annotations, never inferred subtree totals."""
     dt=_pick(dt,data,'data')

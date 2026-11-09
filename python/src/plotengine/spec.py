@@ -126,9 +126,13 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
                 if key not in native:base.pop(key,None)
             final=native_overlay(base,native,copy_on_write=True)
             final=apply_theme_appearance(final,definition.get('native') or {},{},dict(native=native))
+            from .native_families import release_calendar_fill
+            final=release_calendar_fill(final,(native or {}).get('calendar') if isinstance(native,dict) else None)
             c=Chart(final,designs=designs,width=host.get('width','100%'),height=host.get('height',460))
         elif s.get('style'):
             c=c._customize(design=s['style'])._customize(native=native)
+            from .native_families import release_calendar_fill
+            c._option=release_calendar_fill(c._option,native.get('calendar') if isinstance(native,dict) else None)
     else:
         constructors=_constructors()
         if family not in constructors:
@@ -180,7 +184,10 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
             from .theme_application import apply_theme_appearance
             from .design import native_overlay
             c._option=apply_theme_appearance(c._option,entry.get('native') or {},s.get('args') or {},s)
-            c._option=native_overlay(c._option,_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript))
+            authored_native=_native_refs(s.get('native') or {},data,trust_javascript=trust_javascript)
+            c._option=native_overlay(c._option,authored_native)
+            from .native_families import release_calendar_fill
+            c._option=release_calendar_fill(c._option,authored_native.get('calendar') if isinstance(authored_native,dict) else None)
             c._controls.update(theme=s['design'],registerTheme=dict(name=s['design'],theme=entry.get('native') or {}))
     interactions=_refs(s.get('interactions') or {},data,trust_javascript=trust_javascript);_refuse_imported_handlers(interactions,admitted=trust_javascript)
     series=interactions.get('register_series')

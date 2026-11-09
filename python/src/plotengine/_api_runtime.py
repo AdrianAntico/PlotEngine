@@ -467,6 +467,9 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         if len(signatures)>1 and any(op['path'][0]=='series' for op in operations):raise ValueError('Frame series identities vary; author the style in the supplied collection')
         result._frame_ops=prior
     result._option=_anchor_line_labels(result._option,patch)
+    from .native_families import release_calendar_fill
+    authored=patch.get('calendar') if isinstance(patch,dict) else None
+    result._option=release_calendar_fill(result._option,authored)
     return result
 
 def _construct(family,values):

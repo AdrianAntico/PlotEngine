@@ -1,3 +1,4 @@
+from plotengine.guide_params import GuideParams, _guide_value
 from plotengine.charts import Points as _engine_Points
 from plotengine.design import designs as _engine_designs
 from plotengine.core import open_chart as _engine_open_chart
@@ -9,7 +10,7 @@ def supplied():
 def test_six_annotation_identities_rewind_and_archive_without_changing_science(tmp_path):
     d = supplied()
     for name in _engine_designs().inspect():
-        c = _engine_Points(d, 'x', 'y', theme=name)._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y', theme=name).GuideParams(point=['nx', 'ny', 'note']))
+        c = _engine_Points(d, 'x', 'y', theme=name)._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['nx', 'ny', 'note'])))
         p = c.option['series'][0]['markPoint']['data'][-1]
         t = c.option['tooltip']
         assert p['label']['backgroundColor'] == t['backgroundColor']
@@ -26,7 +27,7 @@ def test_six_annotation_identities_rewind_and_archive_without_changing_science(t
 def test_authored_callout_style_and_literal_text_still_win():
     d = supplied()
     native = {'series': [{'markPoint': {'label': {'color': '#123456', 'backgroundColor': '#fff4cc', 'borderColor': '#667788', 'fontFamily': 'Georgia'}, 'itemStyle': {'color': '#abcdef'}}}]}
-    c = _engine_Points(d, 'x', 'y', theme='nocturne', native=native)._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y', theme='nocturne', native=native).GuideParams(point=['nx', 'ny', 'note']))
+    c = _engine_Points(d, 'x', 'y', theme='nocturne', native=native)._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['nx', 'ny', 'note'])))
     p = c.option['series'][0]['markPoint']['data'][-1]
     for k, v in native['series'][0]['markPoint']['label'].items():
         assert p['label'][k] == v

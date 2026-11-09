@@ -585,51 +585,21 @@ library(PlotEngine)
 
 library(data.table)
 
-data <- data.table(
-  Month = c("Jan", "Feb", "Mar"),
-  Revenue = c(100, 125, 140),
-  Forecast = c(110, 130, 150),
-  Volume = c(10, 12, 14)
-)
+data <- data.table(Month = c("Jan", "Feb", "Mar"), Revenue = c(100, 125, 140), Forecast = c(110, 130,
+    150), Volume = c(10, 12, 14))
 
 print(data)
 
-chart <- Lines(
-  data,
-  x = "Month",
-  y = c("Revenue", "Forecast")
-)
+chart <- Lines(data, x = "Month", y = c("Revenue", "Forecast"))
 
 chart
 
-support <- Bars(
-  data,
-  x = "Month",
-  y = "Volume"
-)
+support <- Bars(data, x = "Month", y = "Volume")
 
-board <- Display(
-  list(
-    main = chart,
-    support = support
-  ),
-  columns = 3L,
-  layout = c("main main support"),
-  breakpoints = ComponentsParams(
-    DisplayBreakpointParams(
-      700L,
-      c("main", "support")
-    )
-  )
-)
+board <- Display(list(main = chart, support = support), columns = 3L, layout = c("main main support"),
+    breakpoints = ComponentsParams(DisplayBreakpointParams(700L, c("main", "support"))))
 
-board <- Update(
-  board,
-  view = "support",
-  TitleParams = TitleParams(
-    text = "Supplied volume"
-  )
-)
+board <- Update(board, view = "support", TitleParams = TitleParams(text = "Supplied volume"))
 
 board
 ```
@@ -643,54 +613,14 @@ board
 
 ```python
 import plotengine as pe
-
 import polars as pl
-
-data = pl.DataFrame(
-    {
-        'Month': ['Jan', 'Feb', 'Mar'],
-        'Revenue': [100.0, 125.0, 140.0],
-        'Forecast': [110.0, 130.0, 150.0],
-        'Volume': [10.0, 12.0, 14.0],
-    },
-)
-
+data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar'], 'Revenue': [100.0, 125.0, 140.0], 'Forecast': [110.0, 130.0, 150.0], 'Volume': [10.0, 12.0, 14.0]})
 print(data)
-
-chart = pe.Lines(
-    data,
-    x='Month',
-    y=['Revenue', 'Forecast'],
-)
-
+chart = pe.Lines(data, x='Month', y=['Revenue', 'Forecast'])
 chart
-
-support = pe.Bars(
-    data,
-    x='Month',
-    y='Volume',
-)
-
-board = pe.Display(
-    {'main': chart, 'support': support},
-    columns=3,
-    layout=['main main support'],
-    breakpoints=pe.ComponentsParams(
-        pe.DisplayBreakpointParams(
-            700,
-            ['main', 'support'],
-        ),
-    ),
-)
-
-board = pe.Update(
-    board,
-    view='support',
-    TitleParams=pe.TitleParams(
-        text='Supplied volume',
-    ),
-)
-
+support = pe.Bars(data, x='Month', y='Volume')
+board = pe.Display({'main': chart, 'support': support}, columns=3, layout=['main main support'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(700, ['main', 'support'])))
+board = pe.Update(board, view='support', TitleParams=pe.TitleParams(text='Supplied volume'))
 board
 ```
 

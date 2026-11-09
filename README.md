@@ -20018,6 +20018,7 @@ Both hosts provide the 33 family constructors, typed native components, immutabl
 - Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
 - Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
 - Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.
+- A Date column and a timezone-aware datetime use a time axis in both languages, so irregular dates are spaced by elapsed time. A timezone-naive Python datetime stays categorical. Character date strings stay categorical. XAxisParams(type="category") or type="time" selects the other axis. Python bar charts keep one category slot per supplied row. An R bar whose x column is Date uses a time axis.
 
 </details>
 

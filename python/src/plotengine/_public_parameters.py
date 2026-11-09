@@ -66,6 +66,12 @@ def _public_values(operation,values):
             ctor=field['constructor']
             if not value or any(not isinstance(item,Configuration) or item._name!=ctor for item in value):raise TypeError(public+' requires one '+public+' value per axis')
             out[native]=list(value);assigned[native]=public;continue
+        # Axis data, ticks and breaks are one native array for every targeted axis.
+        # A list remains the per-axis form above. ComponentsParams is that array.
+        if kind=='config' and name=='axis' and mode=='params' and isinstance(value,ComponentsParams) and (field.get('array') or field.get('collection')=='ComponentsParams'):
+            ctor=field['constructor']
+            if any(not isinstance(item,Configuration) or item._name!=ctor for item in value.items):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
+            out[native]=value;assigned[native]=public;continue
         if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
         if mode=='params':value=_lower_typed(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')

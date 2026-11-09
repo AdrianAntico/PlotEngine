@@ -12,7 +12,8 @@ import polars as pl
 def test_date_readings_keep_domain_values_and_explicit_formatters(tmp_path):
     data = pl.DataFrame({'day': [datetime.date(2025, 12, 31), datetime.date(2026, 1, 1)], 'value': [3., 7.]})
     chart = _engine_Lines(data, 'day', 'value')
-    assert chart.option['xAxis']['type'] == 'category'
+    assert chart.option['xAxis']['type'] == 'time'
+    assert chart.option['useUTC'] is True
     assert chart.option['dataset'][0]['source']['day'] == ['2025-12-31', '2026-01-01']
     assert 'getUTCFullYear' in chart.option['xAxis']['axisLabel']['formatter'].javascript
     chart.save(tmp_path/'calendar.vi')

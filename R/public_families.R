@@ -38,6 +38,7 @@ print.vi_display_chart <- function(x,...) {print(vi_render(x),...);invisible(x)}
  if(!is.null(width))chart$display$width<-width
  if(!is.null(height))chart$display$height<-height
  chart$option<-.vi_clear_identity_ink(chart$option, drop_color=.vi_native_has_series_color(chart$presentation_native)||.vi_native_has_series_color(native))
+ if(is.list(chart$option)) chart$option<-.pe_release_calendar_fill(chart$option, if(is.list(native)) native$calendar else NULL)
  chart<-.vi_public_chart(chart)
  if(!is.null(cache_key))chart<-.vi_design_cache_put(cache_key,chart)
  chart

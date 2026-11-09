@@ -158,9 +158,9 @@ def test_generated_forest_inspector_reserves_space_and_native_geometry_wins(them
 def test_caller_media_is_a_complete_collection_not_component_index_merging(tmp_path):
     d=pl.DataFrame({'term':['A','B'],'estimate':[1.,2.],'lower':[.5,1.5],'upper':[1.5,2.5]})
     c=pe.Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
-    units=[pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=600),OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=18))),pe.MediaParams(OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=500)))]
+    units=pe.ComponentsParams(pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=600),OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=18))),pe.MediaParams(OptionParams=pe.OptionParams(GridParams=pe.GridParams(right=500))))
     edited=pe.Update(c,MediaParams=units)
-    assert pe.PlotOption(edited)['media']==[u.native() for u in units]
+    assert pe.PlotOption(edited)['media']==[u.native() for u in units.items]
     assert [{k:v for k,v in item.items() if k!='viHeaderAuto'} for item in pe.PlotOption(edited)['series']]==[{k:v for k,v in item.items() if k!='viHeaderAuto'} for item in pe.PlotOption(c)['series']]
     assert all(item['viHeaderAuto'] is False for item in pe.PlotOption(edited)['series'])
     path=tmp_path/'media.json';pe.Save(edited,path)

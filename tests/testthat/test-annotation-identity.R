@@ -2,7 +2,7 @@ test_that("six themed callouts retain exact supplied coordinates and native over
     d <- data.frame(t = 0, id = "a", x = -0, y = 1 + .Machine$double.eps, note = "Exact {c}")
     for (n in c("studio", "nocturne", "editorial", "aurora", "copper", "ink")) {
         w <- vi_evolution(.pe_family_engines$Points(d, "x", "y", theme = n), d, time = "t", keys = "id",
-            GuideParams = GuideParams(point = c("x", "y", "note")))
+            guide = .pe_guide_value(GuideParams(point = c("x", "y", "note"))))
         o <- w$x$option
         p <- o$series[[1]]$markPoint$data[[1]]
         expect_equal(p$label$backgroundColor, o$tooltip$backgroundColor)

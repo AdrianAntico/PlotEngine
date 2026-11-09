@@ -24,9 +24,12 @@ def test_clear_replace_and_reintroduce_components_keep_science(tmp_path):
         assert pe.PlotOption(pe.Open(path)) == pe.PlotOption(chart)
     with pytest.raises(ValueError, match='canonical native'):
         pe.Update(c, replaceMerge=['notAComponent'])
-    optional = pe.Update(c, TitleParams=pe.TitleParams(text=None))
+    optional = pe.Update(c, TitleParams=None)
     assert pe.PlotOption(optional)['title'] == []
     assert pe.PlotOption(optional)['dataset'] == before['dataset']
+    cleared_text = pe.Update(c, TitleParams=pe.TitleParams(text=None))
+    assert pe.PlotOption(cleared_text)['title']['text'] is None
+    assert pe.PlotOption(cleared_text)['dataset'] == before['dataset']
 
 def test_world_component_retirement_domains_and_saved_frames(tmp_path):
     d = pl.DataFrame({'t': [0.0, 0.0, 1.0, 1.0], 'id': ['a', 'b', 'a', 'b'], 'x': ['A', 'B', 'A', 'B'], 'y': [-0.0, 1.0000000000000002, 2.0, 3.0]})
@@ -58,7 +61,10 @@ def test_live_empty_option_manager_collections_refuse_before_send():
         def unexpected(*args, **kwargs):
             raise AssertionError('must refuse before transport')
         live._send = unexpected
-        for kwargs in ({'MediaParams': None}, {'MediaParams': []}, {'OptionsParams': None}, {'OptionsParams': []}):
+        for kwargs in ({'MediaParams': None}, {'OptionsParams': None}):
             with pytest.raises(ValueError, match='UPDATE_OPTION_COLLECTION'):
+                pe.Update(live, **kwargs)
+        for kwargs in ({'MediaParams': []}, {'OptionsParams': []}):
+            with pytest.raises(TypeError, match='cardinality'):
                 pe.Update(live, **kwargs)
     assert pe.PlotOption(pe.Update(c, MediaParams=pe.ComponentsParams())).get('media') == []

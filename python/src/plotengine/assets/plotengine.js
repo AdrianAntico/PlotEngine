@@ -1399,6 +1399,53 @@ var viDefinition={
           if(room>0&&Number.isFinite(baseBottom)){patch=patch||{};patch.grid=Object.assign({},patch.grid||{},{bottom:baseBottom+room});applyHeader(patch);}
         }
       }
+      separateEndLabels();
+      }
+      function separateEndLabels() {
+        if(!chartLive()||el._viSeparatingEnds)return;
+        var labels=[];
+        chart.getModel().getSeries().forEach(function(series){
+          if(series.subType!=='line'||series.get('endLabel.show')!==true)return;
+          var view=chart.getViewOfSeriesModel(series),node=view&&view._endLabel;
+          if(!node||node.ignore||node.invisible)return;
+          var box=node.getBoundingRect().clone(),transform=node.getComputedTransform();
+          if(transform)box.applyTransform(transform);
+          if(!(box.width>1)||!(box.height>1))return;
+          labels.push({series:series,box:box,id:series.get('id')});
+        });
+        if(labels.length<2)return;
+        labels.sort(function(a,b){return a.box.y-b.box.y||a.box.x-b.box.x;});
+        var gap=6,shifts=labels.map(function(){return 0;});
+        function hits(a,b){return a.x<b.x+b.width&&b.x<a.x+a.width;}
+        for(var i=1;i<labels.length;i++){
+          var above=labels[i-1].box,top=labels[i].box.y+shifts[i];
+          var floor=above.y+shifts[i-1]+above.height+gap;
+          if(hits(above,labels[i].box)&&top<floor)shifts[i]+=floor-top;
+        }
+        var height=chart.getHeight(),margin=4;
+        var last=labels[labels.length-1];
+        var overflow=last.box.y+shifts[shifts.length-1]+last.box.height+margin-height;
+        if(overflow>0)for(var j=0;j<shifts.length;j++)shifts[j]-=overflow;
+        var underflow=margin-(labels[0].box.y+shifts[0]);
+        if(underflow>0)for(var k=0;k<shifts.length;k++)shifts[k]+=underflow;
+        var changed=false,patchSeries=[];
+        labels.forEach(function(item,i){
+          if(!item.id||Math.abs(shifts[i])<1)return;
+          changed=true;
+          var current=item.series.get('endLabel.offset');
+          var cx=Array.isArray(current)?Number(current[0])||0:0;
+          var cy=Array.isArray(current)?Number(current[1])||0:0;
+          var end={show:true,offset:[cx,cy+shifts[i]]};
+          var formatter=item.series.get('endLabel.formatter');
+          if(formatter!=null)end.formatter=formatter;
+          var distance=item.series.get('endLabel.distance');
+          if(distance!=null)end.distance=distance;
+          patchSeries.push({id:item.id,endLabel:end});
+        });
+        if(!changed)return;
+        el._viSeparatingEnds=true;
+        try{chart.setOption({series:patchSeries});}
+        finally{el._viSeparatingEnds=false;}
       }
       fitFooter();
 
@@ -2151,8 +2198,44 @@ var viDefinition={
       return Object.assign({},option,{series:option.series.map(series)});
     }
 
+    function calendarCellAxes(cell) {
+      function num(v){return typeof v==="number"&&isFinite(v);}
+      if(num(cell))return ["x","y"];
+      if(Array.isArray(cell)&&cell.length===2){
+        if(num(cell[0])&&num(cell[1]))return ["x","y"];
+        if(num(cell[0])&&cell[1]==="auto")return ["x"];
+        if(cell[0]==="auto"&&num(cell[1]))return ["y"];
+      }
+      return [];
+    }
+
+    function releaseCalendarFill(option) {
+      if(!option||!option.calendar)return option;
+      var many=Array.isArray(option.calendar);
+      var items=many?option.calendar:[option.calendar];
+      var stretch={x:["right","width"],y:["bottom","height"]};
+      var changed=false;
+      var out=items.map(function(cal){
+        if(!cal||typeof cal!=="object")return cal;
+        var axes=calendarCellAxes(cal.cellSize);
+        if(!axes.length)return cal;
+        var copy=Object.assign({},cal);
+        axes.forEach(function(axis){
+          stretch[axis].forEach(function(key){
+            if(Object.prototype.hasOwnProperty.call(copy,key)){delete copy[key];changed=true;}
+          });
+        });
+        return copy;
+      });
+      if(!changed)return option;
+      var next=Object.assign({},option);
+      next.calendar=many?out:out[0];
+      return next;
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
+      shown = releaseCalendarFill(shown);
       shown = containPointLabels(boundedTooltips(keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""))));
       if (shown && Object.prototype.hasOwnProperty.call(shown, "viVisualMotion")) {
         var quiet = {};

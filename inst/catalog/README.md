@@ -1,4 +1,4 @@
-Current installed catalog: **0.3.0**, 163 current capability records preserving all 146 original IDs, with [implemented workflow overview](OVERVIEW-0.3.0.md) and [sprint examples](../FOUR_HOUR_PRODUCT_SPRINT.md). `vi_capabilities()` and `vi_discover()` use this current catalog. Radar, Tree, Calendar, Bar3D, and Chord are installed public constructors; their 0.3.0 records say so. The 0.1.1 inventory below is retained historical context. Its ROADMAP and deferred rows, including radar, tree, calendar, and bar3D, do not describe the current constructors.
+Current installed catalog: **0.3.0**, 163 current capability records preserving all 146 original IDs, with [implemented workflow overview](OVERVIEW-0.3.0.md) and [sprint examples](../FOUR_HOUR_PRODUCT_SPRINT.md). Current discovery is `Discover()`. Radar, Tree, Calendar, Bar3D, and Chord are installed public constructors; their 0.3.0 records say so. The 0.1.1 inventory below is retained historical context. Its ROADMAP and deferred rows, including radar, tree, calendar, and bar3D, do not describe the current constructors.
 
 # PlotEngine capability catalog 0.1.1
 
@@ -172,11 +172,10 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 Edit the versioned JSON, run `python tools/codex-refresh-catalog.py`, then `Rscript tools/codex-cache-catalog.R`. Run package tests. The installed reader verifies the JSON/cache checksum. Source snapshots and crosswalks preserve historical evidence; qualified subset evidence does not qualify the entire gallery. No Workstation integration is included.
 
 
-Python `discover(intent, limit=3)` returns compact intent-ranked cards from this
-same catalog. Actual direct callables and argument-compatible shared-spec routes
-are distinct. `capabilities()` retains full catalog access. Discovery never reads
-observations, guesses mappings or selects a scientific method. R uses existing
-`vi_discover(..., compact=TRUE)` against the same authored intents.
+Current discovery is `Discover()` in R and Python. It lists exported families,
+operations, and themes. `Discover("Lines")` returns that constructor's parameter
+names, required names, and data roles. It does not search this historical catalog
+by phrase, read observations, guess mappings, or select a scientific method.
 
 Python retained charts now expose `Chart.evolve()` through the existing supplied
 frame/spec lifecycle, including interval views and explicitly referenced network

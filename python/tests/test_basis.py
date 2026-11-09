@@ -119,7 +119,7 @@ def test_flat_primitive_array_members_match_accepted_types():
     assert data.filter(pl.col("reason") != "").height == 0
     assert not any(path.startswith("series[0].data[") for path in data.get_column("path").to_list())
     frame = pl.DataFrame({"x": [1, 2], "y": [1, 2]})
-    chart = Lines(frame, x="x", y="y", TitleParams=TitleParams(text="Line"))
+    chart = Lines(frame, x="x", y="y", title="Line")
     before = chart.option
     with pytest.raises(VIError, match="toolbox.feature.magicType.type value does not match the option schema"):
         chart._customize(native={"toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}})
@@ -134,7 +134,7 @@ def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
     frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
     with pytest.raises(TypeError):
         Lines(frame, x="x", y="y", not_a_parameter=1)
-    chart = Lines(frame, x="x", y="y", TitleParams=TitleParams(text="Line"))
+    chart = Lines(frame, x="x", y="y", title="Line")
     chart = chart._customize(native={
         "customFutureOption": {"enabled": True},
         "title": {"textStyle": {"fontSize": 18, "futureFlag": 1}},
@@ -162,7 +162,7 @@ def test_unknown_native_passes_through_and_known_mistakes_refuse(tmp_path):
 
 def test_invalid_native_is_refused_and_the_chart_stays():
     frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
-    chart = Lines(frame, x="x", y="y", TitleParams=TitleParams(text="Line"))
+    chart = Lines(frame, x="x", y="y", title="Line")
     before = chart.option
     with pytest.raises(VIError, match="CONFIG_INVALID"):
         chart._customize(native={"title": {"text": ["a", "b"]}})
@@ -171,7 +171,7 @@ def test_invalid_native_is_refused_and_the_chart_stays():
 
 def test_inspect_summarizes_arrays():
     frame = pl.DataFrame({"x": [1, 2, 3, 4], "y": [1, 2, 3, 4]})
-    chart = Lines(frame, x="x", y="y", TitleParams=TitleParams(text="Line"))
+    chart = Lines(frame, x="x", y="y", title="Line")
     fields = config_inspect(chart)
     assert "title" in fields.get_column("path").to_list()
     series = config_inspect(chart, "dataset[0].source.x")

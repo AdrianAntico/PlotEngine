@@ -7,7 +7,9 @@ test_that("native arrays preserve exact element types and literal aliases", {
     expect_error(BrushParams(toolbox = "invented"), "union/array/tuple")
     gradient <- AreaColorParams(type = "linear", x = 0, y = 0, x2 = 1, y2 = 0, global = FALSE, ColorStopsParams = ComponentsParams(ColorStopsParams(offset = 0,
         color = "red"), ColorStopsParams(offset = 1, color = "blue")))
-    expect_equal(.pe_native(gradient)$colorStops[[2]], list(color = "blue", offset = 1))
+    stop_color <- .pe_native(gradient)$colorStops[[2]]
+    expect_equal(stop_color$color, "blue")
+    expect_equal(stop_color$offset, 1)
     expect_error(AreaColorParams(ColorStopsParams = ComponentsParams(TitleParams(text = "wrong object"))),
         "structurally compatible|union/array/tuple|matching")
 })

@@ -8,7 +8,14 @@ test_that("mixed target modes equal successive updates and survive save reopen",
     for (i in seq_along(targets)) sequential <- Update(sequential, SeriesParams = SeriesParams(target = targets[[i]],
         LineStyleParams = LineStyleParams(width = c(4, 2, 3)[[i]], opacity = 0.8)))
     sequential <- Update(sequential, SeriesParams = SeriesParams(target = "Costs", LineStyleParams = LineStyleParams(type = "dashed")))
-    expect_identical(PlotOption(vector), PlotOption(sequential))
+    canon <- function(x) {
+        if (is.list(x) && !is.null(names(x))) {
+            x <- x[order(names(x))]
+            x[] <- lapply(x, canon)
+        } else if (is.list(x)) x[] <- lapply(x, canon)
+        x
+    }
+    expect_identical(canon(PlotOption(vector)), canon(PlotOption(sequential)))
     expect_identical(vapply(PlotOption(vector)$series, function(x) x$lineStyle$width, 0), c(4, 2, 3))
     file <- tempfile(fileext = ".rds")
     Save(vector, file)

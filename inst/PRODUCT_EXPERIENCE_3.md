@@ -1,6 +1,6 @@
 # From prepared data to an editable analytical display
 
-Use `vi_discover()` for a compact start guide, or give a specific analytical intent. Familiar constructors accept tables and variables directly. The same `vi_customize()` and `vi_design_apply()` calls work on retained charts, native scientific views, bound players, boards, tabs, sections, and supported Shiny proxies.
+Use `Discover()` for the current family index, then call the exported constructor. Familiar constructors accept tables and variables directly. `Update` edits a retained chart. `Display` composes charts.
 
 ```r
 library(PlotEngine)

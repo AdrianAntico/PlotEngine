@@ -56,16 +56,19 @@
  skip<-c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','options','media')
  for(key in setdiff(intersect(names(patch),names(schema)),c(skip,replace_merge))) {
   if(!isTRUE(schema[[key]]$component_array)||is.null(patch[[key]])||!length(patch[[key]]))next
-  if(identical(key,'dataZoom')&&isTRUE(base$grid$viCategoryAuto)) {
+  if(identical(key,'dataZoom')) {
    zooms<-.vi_config_components(base$dataZoom)
-   generated<-length(zooms)>0L&&all(vapply(zooms,function(z)is.list(z)&&is.character(z$id)&&length(z$id)==1L&&startsWith(z$id,'vi-category-'),logical(1)))
+   generated_id<-function(z)is.list(z)&&is.character(z$id)&&length(z$id)==1L&&(startsWith(z$id,'vi-nav-')||(isTRUE(base$grid$viCategoryAuto)&&startsWith(z$id,'vi-category-')))
+   generated<-length(zooms)>0L&&all(vapply(zooms,generated_id,logical(1)))
    incoming<-.vi_config_components(patch$dataZoom)
    existing_ids<-vapply(zooms,function(z)if(is.character(z$id)&&length(z$id)==1L)z$id else '',character(1))
    addresses<-length(incoming)>0L&&all(vapply(incoming,function(z)is.list(z)&&is.character(z$id)&&length(z$id)==1L&&z$id%in%existing_ids,logical(1)))
    if(isTRUE(generated)&&!isTRUE(addresses)) {
     expanded$dataZoom<-patch$dataZoom
-    if(is.null(expanded$grid))expanded$grid<-list()
-    expanded$grid$viCategoryAuto<-FALSE
+    if(isTRUE(base$grid$viCategoryAuto)) {
+     if(is.null(expanded$grid))expanded$grid<-list()
+     expanded$grid$viCategoryAuto<-FALSE
+    }
     next
    }
   }
@@ -161,6 +164,7 @@
   }
  }
  option<-.pe_anchor_line_labels(.pe_typed_merge(before,patch,replace_merge),patch)
+ option<-.pe_release_calendar_fill(option, if(is.list(patch)) patch$calendar else NULL)
  if(isTRUE(option$viEqualUnit))for(dim in c('xAxis','yAxis')) {
   axis<-.vi_config_components(option[[dim]])
   if(!length(axis)||!identical(axis[[1L]]$type,'value'))stop('Vectors equal aspect requires linear value axes; use aspect="auto" for independent scales',call.=FALSE)
@@ -205,7 +209,7 @@
    }
   }
  }
- .vi_config_mapping_check(before,option,visual_mapping="visualMap"%in%names(patch),replace_merge=replace_merge)
+ .vi_config_mapping_check(before,option,visual_mapping="visualMap"%in%names(patch),replace_merge=replace_merge,allow_scale=.pe_explicit_axis_type(patch))
  check_nested<-function(p) {
   branches<-c(if(is.list(p$baseOption))list(p$baseOption) else list(),p$options,lapply(p$media,function(m)m$option))
   for(branch in branches)if(is.list(branch)) {

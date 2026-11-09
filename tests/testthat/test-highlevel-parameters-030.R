@@ -79,9 +79,10 @@ test_that("presentation resolution cannot silently replace analytical mappings",
     function(x){x$dataset<-list(source=list(list(x="A",value=999)));x},
     function(x){x$series[[1]]$encode$y<-"x";x},
     function(x){x$series[[1]]$coordinateSystem<-"polar";x},
-    function(x){x$xAxis[[1]]$type<-"time";x},
-    function(x){x$yAxis[[2]]<-list(type="value");x}))
+    function(x){x$xAxis[[1]]$type<-"time";x}))
     expect_error(guard(before,change(before)),class="vi_parameter_error")
+  extra<-before;extra$yAxis[[2]]<-list(type="value")
+  expect_identical(guard(before,extra)$series,before$series)
   hidden<-before;hidden$title$subtext<-NULL
   expect_error(guard(before,hidden),"source context",class="vi_parameter_error")
   hidden<-before;hidden$title$show<-FALSE

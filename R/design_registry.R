@@ -641,6 +641,8 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    paint<-.vi_theme_component_paint(chart$option,entry$native,config)
    chart$option<-.vi_native_resolve(chart$option,user=paint)
    chart$option<-.vi_native_resolve(chart$option,user=.vi_object_merge(if(is.null(prior))list() else prior,native))
+   authored_calendar<-.vi_object_merge(if(is.null(prior))list() else prior,native)$calendar
+   chart$option<-.pe_release_calendar_fill(chart$option, authored_calendar)
   }
   if(!is.null(chart$scene))chart$scene$design<-design
   if(is.list(chart$option))chart$option<-.pe_anchor_line_labels(chart$option, if(is.list(native)) native else list())

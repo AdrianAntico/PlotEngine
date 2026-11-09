@@ -1,3 +1,4 @@
+from plotengine.guide_params import GuideParams, _guide_value
 from plotengine.charts import Lines as _engine_Lines
 from plotengine.charts import Points as _engine_Points
 from plotengine import World as _public_World
@@ -10,7 +11,7 @@ def supplied():
 
 def test_supplied_guide_rewinds_and_persists(tmp_path):
     d = supplied()
-    w = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y').GuideParams(heading='heading', text='text', xlim=['lo', 'hi']))
+    w = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(heading='heading', text='text', xlim=['lo', 'hi'])))
     assert 'First' in w._option['title']['subtext']
     v = w._evolve(index=2)
     assert 'Then' in v._option['title']['subtext']
@@ -29,7 +30,7 @@ def test_world_and_changed_guide_recompile():
     w = _public_World(d, _engine_Points(d, 'x', 'y'), time='t', keys='id', GuideParams=GuideParams(text='text'), height=560)
     assert w.charts[0].height == 560
     assert 'Observe' in w.charts[0]._option['title']['subtext']
-    c = w.charts[0]._evolve(GuideParams=w.charts[0].GuideParams(heading='heading'))
+    c = w.charts[0]._evolve(guide=_guide_value(GuideParams(heading='heading')))
     assert 'First' in c._option['title']['subtext'] and 'Observe' not in c._option['title']['subtext']
 
 @pytest.mark.parametrize('guide', [{'bad': 'text'}, {'text': ['text']}, {'xlim': ['lo']}, {'text': 'missing'}])
@@ -66,7 +67,7 @@ def test_world_dimensions_survive_archive_data_refs_and_live_layout(tmp_path):
 
 def test_supplied_point_annotation_reverses_and_keeps_native_marks(tmp_path):
     d = supplied().with_columns(pl.Series('note', ['Supplied {c} state', 'Another exact state']))
-    w = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'data': [{'name': 'Existing', 'coord': [0, 0]}]}}]})._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'data': [{'name': 'Existing', 'coord': [0, 0]}]}}]}).GuideParams(point=['x', 'y', 'note']))
+    w = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'data': [{'name': 'Existing', 'coord': [0, 0]}]}}]})._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['x', 'y', 'note'])))
 
     def marks(c):
         return c._option['series'][0]['markPoint']['data']
@@ -82,40 +83,40 @@ def test_supplied_point_annotation_reverses_and_keeps_native_marks(tmp_path):
 
 @pytest.mark.parametrize('point', [['x'], ['x', 'y'], ['x', 'y', 'missing']])
 def test_point_role_shape_refuses(point):
-    with pytest.raises(ValueError, match='VI_GUIDE|VI_MAPPING'):
-        _engine_Points(supplied(), 'x', 'y')._evolve(time='t', keys='id', GuideParams=_engine_Points(supplied(), 'x', 'y').GuideParams(point=point))
+    with pytest.raises(ValueError, match='GuideParams|VI_GUIDE|VI_MAPPING'):
+        _engine_Points(supplied(), 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=point)))
 
 @pytest.mark.parametrize('x,y,note', [(None, 1.0, 'partial'), (float('inf'), 1.0, 'infinite'), (0.1, 1.0, 2)])
 def test_point_transport_structure_refuses(x, y, note):
     d = pl.DataFrame(dict(t=[0], id=['A'], x=[0.1], y=[1.0], ax=[x], ay=[y], note=[note]))
     with pytest.raises(ValueError, match='VI_GUIDE'):
-        _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y').GuideParams(point=['ax', 'ay', 'note']))
+        _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['ax', 'ay', 'note'])))
 
 def test_missing_point_cue_preserves_scientific_dataset():
     d = supplied().with_columns(pl.lit(None, dtype=pl.Float64).alias('ax'), pl.lit(None, dtype=pl.Float64).alias('ay'), pl.lit(None, dtype=pl.String).alias('note'))
-    w = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y').GuideParams(point=['ax', 'ay', 'note']))
+    w = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['ax', 'ay', 'note'])))
     assert 'markPoint' not in w._option['series'][0] and w.data().equals(d)
 
 def test_point_style_keeps_explicit_native_presentation_and_scientific_signed_zero():
     import math
     d = pl.DataFrame(dict(t=[0], id=['A'], x=[-0.0], y=[1.0000000000000002], note=['Literal {c}']))
-    w = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'color': '#001122', 'fontSize': 15}, 'symbolSize': 13}}]})._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'color': '#001122', 'fontSize': 15}, 'symbolSize': 13}}]}).GuideParams(point=['x', 'y', 'note']))
+    w = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'color': '#001122', 'fontSize': 15}, 'symbolSize': 13}}]})._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['x', 'y', 'note'])))
     point = w._option['series'][0]['markPoint']['data'][0]
     assert point['label']['color'] == '#001122' and point['label']['fontSize'] == 15 and (point['symbolSize'] == 13)
     assert math.copysign(1, point['coord'][0]) == -1 and point['coord'][1].hex() == d['y'][0].hex()
 
 def test_edge_cues_use_declared_viewport_and_preserve_native_choice():
     d = pl.DataFrame(dict(t=[0, 1, 2], id=['a', 'a', 'a'], x=[-1.0, 1.0, 0.0], y=[0.0, 0.0, 1.0], note=['left', 'right', 'upper'], lo=[-1.2] * 3, hi=[1.2] * 3))
-    c = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y').GuideParams(point=['x', 'y', 'note'], xlim=['lo', 'hi'], ylim=['lo', 'hi']))
+    c = _engine_Points(d, 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['x', 'y', 'note'], xlim=['lo', 'hi'], ylim=['lo', 'hi'])))
     assert [c._evolve(index=i)._option['series'][0]['markPoint']['data'][-1]['label']['position'] for i in (1, 2, 3)] == ['right', 'left', 'bottom']
-    explicit = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'position': 'top'}}}]})._evolve(time='t', keys='id', GuideParams=_engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'position': 'top'}}}]}).GuideParams(point=['x', 'y', 'note'], xlim=['lo', 'hi']))
+    explicit = _engine_Points(d, 'x', 'y', native={'series': [{'markPoint': {'label': {'position': 'top'}}}]})._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=['x', 'y', 'note'], xlim=['lo', 'hi'])))
     assert explicit._option['series'][0]['markPoint']['data'][-1]['label']['position'] == 'top'
     assert c.data().equals(d)
 
 def test_guide_caption_resizes_without_overriding_authored_measure(tmp_path):
     d = supplied()
     base = _engine_Points(d, 'x', 'y', width='100%')
-    w = base._evolve(time='t', keys='id', GuideParams=base.GuideParams(text='text'))
+    w = base._evolve(time='t', keys='id', guide=_guide_value(GuideParams(text='text')))
     assert 'width' not in w.option['title']['subtextStyle']
     assert all(('title' not in m.get('option', {}) for m in w.option.get('media', [])))
     p = tmp_path / 'responsive.vi'
@@ -124,7 +125,7 @@ def test_guide_caption_resizes_without_overriding_authored_measure(tmp_path):
     assert o.data().equals(d)
     assert o.option == w._evolve(index=2).option
     assert o._evolve(index=1).option['title']['subtext'] == w.option['title']['subtext']
-    measured = base._customize(native={'title': {'subtextStyle': {'width': 180}}})._evolve(time='t', keys='id', GuideParams=base._customize(native={'title': {'subtextStyle': {'width': 180}}}).GuideParams(text='text'))
+    measured = base._customize(native={'title': {'subtextStyle': {'width': 180}}})._evolve(time='t', keys='id', guide=_guide_value(GuideParams(text='text')))
     assert measured.option['title']['subtextStyle']['width'] == 180
     measured.save(tmp_path / 'measured.vi')
     assert _engine_open_chart(tmp_path / 'measured.vi').option['title']['subtextStyle']['width'] == 180

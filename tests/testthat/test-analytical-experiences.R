@@ -2,6 +2,11 @@
 
 source_example <- function(file) {
   env <- new.env(parent = globalenv())
+  ns <- asNamespace("PlotEngine")
+  for (name in ls(ns, all.names = TRUE)) {
+    obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
+    if (is.function(obj)) assign(name, obj, envir = env)
+  }
   sys.source(system.file("examples", file, package="PlotEngine", mustWork=TRUE), env)
   env
 }

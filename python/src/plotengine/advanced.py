@@ -71,7 +71,10 @@ def _chart(option, family, datasets, mapping=None, args=None, **settings):
                 mapping=mapping or {},args=dict(args or {},**placement),style=d if isinstance(d,dict) else {},design=d if isinstance(d,str) else None,native=native)
     c=Chart(out,controls=dict(renderer='canvas',theme=theme_name(face['mode'])),recipe=recipe,datasets=datasets,designs=registry,metadata=dict(contract='plotengine.payload',version='0.1.1',supplied=True),**placement)
     if isinstance(d,str) and registry and registry.inspect(d)['kind']=='theme':c._controls.update(theme=d,registerTheme=dict(name=d,theme=registry.inspect(d).get('native') or {}))
-    return c._customize(native=native,**settings)
+    c=c._customize(native=native,**settings)
+    from .native_families import release_calendar_fill
+    c._option=release_calendar_fill(c._option,(native or {}).get('calendar') if isinstance(native,dict) else None)
+    return c
 
 
 def _grid_shape(rows):

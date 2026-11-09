@@ -5,15 +5,16 @@ test_that("numeric Cartesian scale configuration preserves supplied values and b
       type = "log",
       logBase = 10,
     ))
-    expect_equal(PlotOption(c)$yAxis[[1]]$type, "log")
+    expect_equal(.vi_config_components(PlotOption(c)$yAxis)[[1]]$type, "log")
     changed <- Update(c, AxisParams = AxisParams(
       axis = "y",
       type = "value",
       min = 0,
       max = 250,
     ))
-    expect_equal(PlotOption(changed)$yAxis[[1]]$type, "value")
-    expect_equal(PlotOption(changed)$yAxis[[1]]$min, 0)
+    changed_axis <- .vi_config_components(PlotOption(changed)$yAxis)[[1]]
+    expect_equal(changed_axis$type, "value")
+    expect_equal(changed_axis$min, 0)
     expect_identical(changed$prepared$data, c$prepared$data)
     f <- tempfile(fileext = ".rds")
     Save(changed, f)

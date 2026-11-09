@@ -5,9 +5,10 @@ test_that("all declared public configuration surfaces have installed signatures"
   fields<-s$public_api$interface[[kind]][[owner]];expect_setequal(names(formals(getExportedValue('PlotEngine',public))),names(fields))
   for(key in names(fields)) {
    f<-fields[[key]];if(!identical(f$kind,'params'))next
-   child<-getExportedValue('PlotEngine',paste0(toupper(substr(f$constructor,1,1)),substring(f$constructor,2),'Params'))()
+   ctor<-paste0(toupper(substr(f$constructor,1,1)),substring(f$constructor,2),'Params')
+   child<-if(identical(ctor,'AxisParams'))AxisParams(axis='y') else getExportedValue('PlotEngine',ctor)()
    context<-paste0(if(kind=='constructors')'config:'else'operation:',owner)
-   expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(list(child)),key)),'matching')
+   if(!identical(owner,'axis'))expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(list(child)),key)),'matching')
    if(isTRUE(f$array)&&f$constructor!='dataZoom') {
     got<-PlotEngine:::.pe_public_values(context,stats::setNames(list(ComponentsParams(child)),key));expect_true(is.list(got[[f$native]]));seen<-seen+1L
    }

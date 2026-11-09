@@ -17,3 +17,6 @@ __all__ += ["DisplayParams", "DisplayBreakpointParams", "DisplayAspectParams"]
 
 from .guide_params import GuideParams
 __all__ += ["GuideParams"]
+
+from .discover import Discover
+__all__ += ["Discover"]

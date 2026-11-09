@@ -43,7 +43,7 @@ Semantic mode, palettes, flat/gradient marks, typography, spacing, contrast, lab
 
 ## Agent operations
 
-`vi_spec_patch(spec,args=list(title="New"),style=list(mode="dark"))` merges small object patches while preserving unrelated required constructor choices; `vi_spec_modify` retains its existing whole-field replacement semantics. External dataset references, JavaScript nodes, supplied frames, selection and native access use the same existing specification/compiler. [Compact discovery](AGENT_USABILITY.md) declares roles/input kinds/interactions and executable routes without guessing analytical meaning. No MCP server or Python implementation is introduced.
+`vi_spec_patch(spec,args=list(title="New"),style=list(mode="dark"))` merges small object patches while preserving unrelated required constructor choices; `vi_spec_modify` retains its existing whole-field replacement semantics. External dataset references, JavaScript nodes, supplied frames, selection and native access use the same existing specification/compiler. [Compact discovery](AGENT_USABILITY.md) is `Discover()`, which lists exported families and one constructor's roles. No MCP server is included.
 
 ## Runnable results
 

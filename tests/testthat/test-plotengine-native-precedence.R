@@ -46,8 +46,10 @@ test_that("empty typed native configurations are objects and explicit arrays rem
         ComponentsParams = ComponentsParams(RichParams())))))
     expect_identical(as.character(jsonlite::toJSON(rich, auto_unbox = TRUE)), "{\"textStyle\":{\"rich\":{\"note\":{}}}}")
     expect_identical(.pe_native(TitleParams(TextStyleParams = NULL))$textStyle, NULL)
-    expect_identical(as.character(jsonlite::toJSON(.pe_native(SeriesParams(type = "line", data = list())),
-        auto_unbox = TRUE)), "{\"data\":[],\"type\":\"line\"}")
+    empty_series <- jsonlite::fromJSON(as.character(jsonlite::toJSON(.pe_native(SeriesParams(type = "line", data = list())),
+        auto_unbox = TRUE)), simplifyVector = FALSE)
+    expect_identical(empty_series$type, "line")
+    expect_length(empty_series$data, 0L)
     expect_error(TitleParams(TextStyleParams = TextStyleParams(left = 1)), "unused argument|compatible|union")
 })
 

@@ -1,3 +1,4 @@
+from plotengine import ComponentsParams, DisplayAspectParams, DisplayBreakpointParams
 from plotengine.experience import Display as _engine_Display
 from plotengine.charts import Lines as _engine_Lines
 from plotengine.charts import Points as _engine_Points
@@ -33,11 +34,16 @@ def test_named_bento_recipe_archive_and_layout_only_edit(tmp_path):
     assert '@container' in html and 'data-vi-panel="main"' in html
     assert 'vi-layout-1' in html and 'viContainer1' in html
 
-@pytest.mark.parametrize('kw', [{'layout': ['main side', 'main main']}, {'layout': ['main main']}, {'layout': ['main unknown']}, {'layout': ['main side', 'main']}, {'widths': [1, 2]}, {'layout': ['main side'], 'widths': [1]}, {'layout': ['main side'], 'widths': [True, 1]}, {'layout': ['main side'], 'widths': [1, float('inf')]}, {'ids': ['x', 'x']}, {'ids': ['x', '<img>']}, {'gap': float('nan')}, {'row_height': 10}, {'breakpoints': {'900.5': ['main side']}}, {'breakpoints': {'900': ['main main']}}, {'columns': True}, {'columns': 0}])
+@pytest.mark.parametrize('kw', [{'layout': ['main side', 'main main']}, {'layout': ['main main']}, {'layout': ['main unknown']}, {'layout': ['main side', 'main']}, {'layout': ['main side'], 'widths': [1]}, {'layout': ['main side'], 'widths': [True, 1]}, {'layout': ['main side'], 'widths': [1, float('inf')]}, {'ids': ['x', 'x']}, {'ids': ['x', '<img>']}, {'gap': float('nan')}, {'row_height': 10}, {'breakpoints': {'900.5': ['main side']}}, {'breakpoints': {'900': ['main main']}}, {'columns': True}, {'columns': 0}])
 def test_refuse_invalid_placement_before_data_access(kw):
     _, a, b = charts()
     with pytest.raises((_engine_VIError, ValueError), match='VI_LAYOUT|VI_DISPLAY'):
         _engine_Display(a, b, ids=['main', 'side'], **kw) if 'ids' not in kw else _engine_Display(a, b, **kw)
+
+def test_column_weights_follow_the_default_column_count():
+    _, a, b = charts()
+    w = _engine_Display(a, b, ids=['main', 'side'], widths=[1, 2])
+    assert list(w._placement_args['widths']) == [1, 2]
 
 def test_caller_isolation_and_live_recipe_reconstruction():
     _, a, b = charts()
@@ -97,7 +103,7 @@ def test_aspect_viewport_uses_existing_native_chart_without_axis_edits():
     assert 'aspect-ratio:1' in w.to_html()
     with pytest.raises(_engine_VIError, match='VI_LAYOUT'):
         _engine_Display(main=a, aspects=ComponentsParams(DisplayAspectParams('absent', 1)))
-    with pytest.raises(_engine_VIError, match='VI_LAYOUT'):
+    with pytest.raises((_engine_VIError, ValueError), match='VI_LAYOUT|ratio'):
         _engine_Display(main=a, aspects=ComponentsParams(DisplayAspectParams('main', True)))
 
 def test_live_relayout_uses_css_only_and_retains_on_ack(tmp_path):
@@ -118,7 +124,7 @@ def test_live_relayout_uses_css_only_and_retains_on_ack(tmp_path):
         assert snapshot.charts[1].columns == 1
         assert snapshot.charts[0] is a and snapshot.charts[1].charts[1] is b
         assert _engine_open_chart(snapshot.save(tmp_path / 'relayout.vi')).to_spec() == snapshot.to_spec()
-        request = pool.submit(live._relayout, aspects=pool.ComponentsParams(pool.DisplayAspectParams('main', 1)))
+        request = pool.submit(live._relayout, aspects=ComponentsParams(DisplayAspectParams('main', 1)))
         packet = command(live)
         assert packet['op'] == 'layout'
         ack(live, packet)

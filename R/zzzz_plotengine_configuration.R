@@ -192,7 +192,7 @@ perTarget <- function(values) {
 }
 .pe_axis_author_kind <- function(value) {
  if(inherits(value,'JS_EVAL'))return('js')
- if(inherits(value,'pe_configuration'))return('params')
+ if(inherits(value,c('pe_configuration','pe_components_params')))return('params')
  if(.pe_axis_vector(value)&&length(value)) {
   items<-as.list(value)
   if(all(vapply(items,inherits,logical(1),'JS_EVAL')))return('js')
@@ -206,7 +206,7 @@ perTarget <- function(values) {
  if(!length(matches))return(key)
  want<-if(isTRUE(supplied)).pe_axis_author_kind(value) else 'ordinary'
  if(identical(want,'params')) {
-  items<-if(.pe_axis_vector(value))as.list(value) else list(value)
+  items<-if(inherits(value,'pe_components_params'))value$items else if(.pe_axis_vector(value))as.list(value) else list(value)
   ctors<-unique(vapply(items,function(item)if(inherits(item,'pe_configuration'))attr(item,'pe_constructor') else '',character(1)))
   for(label in names(matches))if(identical(matches[[label]]$kind,'params')&&matches[[label]]$constructor%in%ctors)return(label)
  }

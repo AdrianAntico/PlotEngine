@@ -293,10 +293,15 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         if selection_scope=='row' and len(set(encoded))!=len(encoded):raise VIError("VI_SELECTION: duplicate row identities; use selection_scope='entity' for repeated entities")
         d=d.with_columns(pl.Series(key_dimension,encoded))
     schema={n:str(d.schema[n]) for n in dict.fromkeys(cols)}
+    authored_x=(native or {}).get('xAxis')
+    authored_type=authored_x.get('type') if isinstance(authored_x,dict) else None
+    calendar_day=d[XVar].dtype==pl.Date
     axis_type='category' if kind=='bar' or not d[XVar].dtype.is_numeric() else 'value'
-    instant = isinstance(d[XVar].dtype, pl.Datetime) and d[XVar].dtype.time_zone is not None
-    if kind != 'bar' and instant:
-        axis_type = 'time'
+    instant=isinstance(d[XVar].dtype,pl.Datetime) and d[XVar].dtype.time_zone is not None
+    # A Date, and a timezone-aware datetime, are elapsed time unless the caller
+    # already chose a category or value axis. Bars keep one slot per supplied row.
+    if kind!='bar' and authored_type not in ('category','value') and (instant or calendar_day):
+        axis_type='time'
 
     selected=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else None
     base=design_option(selected)
@@ -305,9 +310,9 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if kind=='bar' and all(l['type']=='bar' for l in ls) and (d.height<=24 or settings.get('labels') is True):
         option['yAxis'].setdefault('boundaryGap',[0,.08])
     if axis_type == 'time':option.setdefault('useUTC',True)
-    if d[XVar].dtype == pl.Date:
-        # Presentation only: retain the category domain and exact ISO source.
-        # Explicit native formatters are applied by the final customization.
+    if calendar_day and axis_type!='value':
+        # Exact ISO calendar days. A time axis spaces irregular dates by elapsed
+        # time; an explicit category axis keeps the same UTC day labels.
         labels=option['xAxis'].setdefault('axisLabel',{})
         labels.setdefault('formatter',library_js("function(v){var d=new Date(v);if(!isFinite(d.getTime()))return String(v);return d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+String.fromCharCode(10)+d.getUTCFullYear();}/*viCalendarDate*/"))
         labels.setdefault('hideOverlap',True)

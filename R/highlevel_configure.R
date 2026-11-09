@@ -466,7 +466,7 @@
     if(is.null(actual_native$toolbox$top)&&is.list(resolved$option$toolbox))resolved$option$toolbox$top<-74
   }
   replaced<-if(is.list(config$native))names(Filter(function(v)inherits(v,"vi_replace"),config$native)) else character()
-  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native),replace_merge=replaced)
+  .vi_config_mapping_check(before,resolved$option,visual_domains=!is.null(chart$specification$aesthetics),visual_mapping="visualMap"%in%names(config$native),replace_merge=replaced,allow_scale=.pe_explicit_axis_type(config$native))
   resolved
 }
 # Position-dependent fingerprint of the inputs that determine a derived option.

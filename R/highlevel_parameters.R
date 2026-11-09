@@ -286,7 +286,20 @@ vi_config_update <- function(config,...) {
     keys=c("type","dimension","seriesIndex","min","max","pieces","categories"))
   out
 }
-.vi_config_mapping_check <- function(before,after,visual_domains=FALSE,visual_mapping=FALSE,replace_merge=character()) {
+.pe_explicit_axis_type <- function(patch) {
+ if(!is.list(patch))return(FALSE)
+ nodes<-list(patch)
+ media<-patch$media
+ if(is.list(media))for(item in media)if(is.list(item)&&is.list(item$option))nodes<-c(nodes,list(item$option))
+ for(node in nodes)for(key in c("xAxis","yAxis")) {
+  axes<-node[[key]]
+  if(!is.list(axes))next
+  items<-if(!is.null(names(axes)))list(axes) else axes
+  if(any(vapply(items,function(ax)is.list(ax)&&!is.null(ax$type),logical(1))))return(TRUE)
+ }
+ FALSE
+}
+.vi_config_mapping_check <- function(before,after,visual_domains=FALSE,visual_mapping=FALSE,replace_merge=character(),allow_scale=FALSE) {
   a<-.vi_config_projection(before);b<-.vi_config_projection(after)
   # Conditional color/size on already supplied Cartesian dimensions is native
   # presentation. The public compiler validates dimension metadata separately;
@@ -303,6 +316,9 @@ vi_config_update <- function(config,...) {
   if(ordinary)for(key in c("xAxis","yAxis"))if(length(a[[key]])==length(b[[key]]))for(i in seq_along(a[[key]])) {
     left<-a[[key]][[i]];right<-b[[key]][[i]]
     if(is.null(left$data)&&is.null(right$data)&&left$type%in%c("value","log")&&right$type%in%c("value","log"))b[[key]][[i]]$type<-left$type
+    # An explicit XAxisParams/YAxisParams type chooses category or time.
+    # Supplied axis data and every other protected field stay compared.
+    if(isTRUE(allow_scale)&&identical(left$data,right$data)&&left$type%in%c("time","category")&&right$type%in%c("time","category"))b[[key]][[i]]$type<-left$type
   }
   if(visual_domains)for(n in c("a","b")){p<-get(n);p$visualMap<-lapply(p$visualMap,function(m){m$min<-NULL;m$max<-NULL;m});assign(n,p)}
   # An explicit replaceMerge of one axis role is authored retirement or

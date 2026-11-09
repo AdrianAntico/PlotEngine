@@ -2,7 +2,7 @@
 
 `editable.R OUTPUT` and `editable.py OUTPUT` run with installed VI. Reopen the saved player, restyle it, replace supplied states without repeating mappings, revise timing, save and reopen. These are retained edits, not claims of live application or capture of a browser's current selection/position. Use `vi_update()`/`LiveSession.update()` explicitly for a live consumer.
 
-`vi_discover()` / `discover()` explain when to choose a static view, an interactive view, a supplied timeline, scenario comparison or linked views. They do not inspect observations or choose scientific methods.
+`Discover()` lists the exported families, operations, and themes. `Discover("Lines")` returns that constructor. Discovery does not inspect observations or choose scientific methods.
 
 R mapped players retain a first-frame chart and compact roles. Function-built/legacy players permit timing edits; data replacement needs their original recipe. Process-player replacement uses existing supplied node/relationship frame structures so it cannot silently discard topology. Python displays use `update(data_refs=...)` for heterogeneous data, then `.evolve(interval=...)`; static panels remain unchanged. Callback imports keep existing authorization requirements.
 

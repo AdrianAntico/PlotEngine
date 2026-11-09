@@ -261,7 +261,7 @@ def _axis_author_kind(value):
     """Choose ordinary, typed, or JS authoring for one native axis property."""
     from .core import JS
     if isinstance(value,JS):return 'js'
-    if isinstance(value,Configuration):return 'params'
+    if isinstance(value,Configuration) or isinstance(value,ComponentsParams):return 'params'
     if isinstance(value,(list,tuple)) and value and not isinstance(value,(str,bytes)):
         if all(isinstance(item,JS) for item in value):return 'js'
         if all(isinstance(item,Configuration) for item in value):return 'params'
@@ -273,7 +273,7 @@ def _axis_public_name(native,key,value=UNSET):
     if not matches:return key
     want=_axis_author_kind(value) if value is not UNSET else 'ordinary'
     if want=='params':
-        items=list(value) if isinstance(value,(list,tuple)) and not isinstance(value,Configuration) else [value]
+        items=list(value.items) if isinstance(value,ComponentsParams) else list(value) if isinstance(value,(list,tuple)) and not isinstance(value,Configuration) else [value]
         names={item._name for item in items if isinstance(item,Configuration)}
         for label,field in matches:
             if field['kind']=='params' and field.get('constructor') in names:return label
