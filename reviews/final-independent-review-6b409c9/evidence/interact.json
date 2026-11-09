@@ -1,0 +1,208 @@
+{
+  "standalone": {
+    "errors": [],
+    "before": {
+      "id": "ec_1794203239333",
+      "w": 638,
+      "h": 278,
+      "hostW": 640,
+      "hostH": 280,
+      "handles": [
+        "Resize width",
+        "Resize height",
+        "Resize width and height"
+      ]
+    },
+    "after": {
+      "same": true,
+      "w": 792,
+      "h": 352,
+      "hostW": 794,
+      "hostH": 354,
+      "render": "ready"
+    },
+    "legend": {
+      "same": true,
+      "selected": {
+        "y": false
+      },
+      "n": "y"
+    },
+    "keyboard": {
+      "w0": 740,
+      "w1": 740,
+      "changed": false
+    },
+    "touch": {
+      "w0": 740,
+      "w1": 818,
+      "same": true,
+      "chartW": 738
+    },
+    "min": {
+      "hostW": 160,
+      "hostH": 120,
+      "chartW": 158,
+      "chartH": 118,
+      "same": true,
+      "capture": {
+        "version": 1,
+        "hosts": [
+          {
+            "id": "host-0",
+            "width": 160,
+            "height": 120
+          }
+        ],
+        "boards": []
+      }
+    }
+  },
+  "display": {
+    "errors": [],
+    "before": {
+      "cols": "521px 521px",
+      "rows": "507.297px",
+      "colHandles": 1,
+      "rowHandles": 1,
+      "headers": [
+        "Panel line",
+        "Panel bar"
+      ],
+      "titles": [
+        "Line title",
+        "Bar title"
+      ]
+    },
+    "after": {
+      "cols": "651.766px 390.234px",
+      "rows": "573px",
+      "same": [
+        true,
+        true
+      ],
+      "sizes": [
+        [
+          650,
+          528
+        ],
+        [
+          388,
+          528
+        ]
+      ],
+      "capture": {
+        "version": 1,
+        "hosts": [],
+        "boards": [
+          {
+            "id": "vi-layout-0",
+            "widths": [
+              1.251,
+              0.749
+            ],
+            "panels": [
+              {
+                "id": "view_1",
+                "width": 652,
+                "height": 573
+              },
+              {
+                "id": "view_2",
+                "width": 390,
+                "height": 573
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "phone": {
+    "errors": [],
+    "meta": {
+      "phone": "1",
+      "cols": "380px",
+      "hiddenCols": []
+    }
+  },
+  "nested": {
+    "errors": [],
+    "meta": {
+      "boards": 2,
+      "cols": 1,
+      "rows": 3,
+      "headers": [
+        "Nested board",
+        "Panel line",
+        "Panel bar",
+        "Again"
+      ],
+      "charts": 3
+    }
+  },
+  "tabs": {
+    "errors": [],
+    "meta": {
+      "selected": [
+        "false",
+        "true"
+      ],
+      "hidden": [
+        true,
+        false
+      ],
+      "handle": true
+    }
+  },
+  "host": {
+    "errors": [],
+    "meta": {
+      "handles": 0,
+      "sizing": null,
+      "hosts": 0
+    }
+  },
+  "iframe": {
+    "errors": [],
+    "meta": {
+      "handlesOutside": 0,
+      "handlesInside": 0,
+      "sizing": null,
+      "render": "ready"
+    }
+  },
+  "grouped": {
+    "errors": [],
+    "labels": [
+      {
+        "text": "Harbor",
+        "x": 0,
+        "y": -7,
+        "w": 40,
+        "h": 14
+      },
+      {
+        "text": "Market",
+        "x": 0,
+        "y": -7,
+        "w": 40,
+        "h": 14
+      },
+      {
+        "text": "Harbor",
+        "x": 23,
+        "y": -3,
+        "w": 37,
+        "h": 13
+      },
+      {
+        "text": "Market",
+        "x": 23,
+        "y": -3,
+        "w": 38,
+        "h": 13
+      }
+    ]
+  }
+}

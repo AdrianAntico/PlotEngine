@@ -1,0 +1,719 @@
+{
+  "tasks": [
+    {
+      "name": "discover-context-size",
+      "public_names": 318,
+      "all_chars": 5530,
+      "lines_signature_chars": 6154,
+      "lines_signature_params": 164,
+      "lines_doc_chars": 31624,
+      "update_signature_chars": 8066,
+      "internal_capabilities_query_line_count": 51,
+      "internal_capabilities_bytes": 799283,
+      "capabilities_in_all": false,
+      "note": "Documented discovery is pe.__all__ plus inspect.signature. capabilities() is not a public export.",
+      "ok": true,
+      "seconds": 0.052
+    },
+    {
+      "name": "agent-grouped-lines",
+      "ok": true,
+      "names": [
+        "Harbor",
+        "Market"
+      ],
+      "end_labels": [
+        {
+          "show": true,
+          "formatter": "{a}",
+          "distance": 8
+        },
+        {
+          "show": true,
+          "formatter": "{a}",
+          "distance": 8
+        }
+      ],
+      "label_layout": [
+        {
+          "moveOverlap": "shiftY",
+          "hideOverlap": false
+        },
+        {
+          "moveOverlap": "shiftY",
+          "hideOverlap": false
+        }
+      ],
+      "grid_right": 120,
+      "y_values_harbor": [
+        10.0,
+        12.0,
+        11.0,
+        18.0
+      ],
+      "seconds": 0.2318
+    },
+    {
+      "name": "agent-bad-column-recovery",
+      "invalid": "VIError: VI_MAPPING: missing columns ['missing']",
+      "recovered_series": "line",
+      "ok": true,
+      "seconds": 0.2898
+    },
+    {
+      "name": "agent-forest-exact",
+      "has_neg_zero_text": true,
+      "has_long_float": true,
+      "has_pi": true,
+      "series_types": [
+        "custom"
+      ],
+      "sample": "{\"color\": [\"#4992FF\", \"#7CFFB2\", \"#FDDD60\", \"#FF6E76\", \"#58D9F9\", \"#DD79FF\"], \"backgroundColor\": \"#100C2A\", \"textStyle\": {\"color\": \"#DEEAFC\", \"fontFamily\": \"Segoe UI, system-ui, sans-serif\", \"fontSize\": 14}, \"title\": {\"textStyle\": {\"textShadowBlur\": 10, \"textShadowColor\": \"#5298FF\", \"textShadowOffsetX\": 0, \"textShadowOffsetY\": 0, \"color\": \"#DEEAFC\", \"fontFamily\": \"Segoe UI, system-ui, sans-serif\", \"fontSize\": 28, \"fontWeight\": 700, \"lineHeight\": 34}, \"subtextStyle\": {\"color\": \"#9BAAC2\", \"fontFam",
+      "ok": true,
+      "seconds": 0.1406
+    },
+    {
+      "name": "agent-heatmap-order-and-toolbox",
+      "x_categories": [
+        "Mon",
+        "Tue",
+        "Wed"
+      ],
+      "y_categories": [
+        "Open",
+        "Midday",
+        "Close"
+      ],
+      "toolbox": {
+        "show": true,
+        "right": 20,
+        "top": 74,
+        "itemSize": 17,
+        "feature": {
+          "saveAsImage": {
+            "title": "Save image",
+            "pixelRatio": 2
+          },
+          "restore": {
+            "title": "Reset view"
+          }
+        },
+        "iconStyle": {
+          "borderColor": "#DEEAFC",
+          "borderWidth": 1.25,
+          "opacity": 1
+        },
+        "emphasis": {
+          "iconStyle": {
+            "borderColor": "#91C1FF",
+            "borderWidth": 2,
+            "opacity": 1
+          }
+        },
+        "itemGap": 12,
+        "padding": 4
+      },
+      "grid": {
+        "top": 85,
+        "bottom": 140,
+        "left": 70,
+        "right": 44,
+        "containLabel": true,
+        "viCategoryAuto": true
+      },
+      "n_cells": 9,
+      "dense_cells": 1600,
+      "dense_height": null,
+      "dense_width": "100%",
+      "ok": true,
+      "seconds": 0.3679
+    },
+    {
+      "name": "agent-linestyle-constructor-vs-update",
+      "constructor_top_level": [
+        [
+          "a",
+          {
+            "width": 6,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "dashed"
+          }
+        ],
+        [
+          "b",
+          {
+            "width": 6,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "dashed"
+          }
+        ]
+      ],
+      "constructor_series_target": [
+        [
+          "a",
+          {
+            "width": 6,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "dashed"
+          }
+        ],
+        [
+          "b",
+          {
+            "width": 2,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2
+          }
+        ]
+      ],
+      "update_top_error": null,
+      "update_top_styles": [
+        [
+          "a",
+          {
+            "width": 2,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "solid"
+          }
+        ],
+        [
+          "b",
+          {
+            "width": 2,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "solid"
+          }
+        ]
+      ],
+      "update_series_styles": [
+        [
+          "a",
+          {
+            "width": 6,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "dashed"
+          }
+        ],
+        [
+          "b",
+          {
+            "width": 1,
+            "cap": "round",
+            "join": "round",
+            "shadowBlur": 10,
+            "shadowColor": "#DEEAFC",
+            "shadowOffsetX": 2,
+            "shadowOffsetY": 2,
+            "type": "dotted"
+          }
+        ]
+      ],
+      "option_lineStyle_constructed": null,
+      "ok": true,
+      "seconds": 0.3326
+    },
+    {
+      "name": "agent-display-capture-save",
+      "original_heights": [
+        460,
+        460
+      ],
+      "captured_heights": [
+        280,
+        340
+      ],
+      "captured_widths_arg": [
+        1.4,
+        0.6
+      ],
+      "opened_heights": [
+        280,
+        340
+      ],
+      "opened_data0": [
+        {
+          "x": 1,
+          "y": 4.0
+        },
+        {
+          "x": 2,
+          "y": 5.0
+        },
+        {
+          "x": 3,
+          "y": -0.0
+        }
+      ],
+      "panel_header_in_html": true,
+      "chart_title_in_option": {
+        "textStyle": {
+          "textShadowBlur": 10,
+          "textShadowColor": "#5298FF",
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "lineHeight": 34
+        },
+        "subtextStyle": {
+          "color": "#9BAAC2",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "lineHeight": 20
+        },
+        "left": 24,
+        "top": 22,
+        "itemGap": 8,
+        "text": "Line title"
+      },
+      "explicit_wh": [
+        640,
+        280
+      ],
+      "host_has_resize_host": false,
+      "host_flag": true,
+      "display_has_resize_host": false,
+      "html_bytes_display": 1393621,
+      "html_bytes_one": 1381329,
+      "ok": true,
+      "seconds": 1.0389
+    },
+    {
+      "name": "agent-calendar-cellsize",
+      "base_calendar": {
+        "range": [
+          "2026-01-01",
+          "2026-02-01"
+        ],
+        "orient": "vertical",
+        "left": 64,
+        "right": 24,
+        "top": 138,
+        "bottom": 84,
+        "cellSize": [
+          "auto",
+          "auto"
+        ],
+        "itemStyle": {
+          "color": "#100C2A",
+          "borderColor": "rgba(222,234,252,0.16)",
+          "borderWidth": 1
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "rgba(222,234,252,0.45)",
+            "width": 1
+          }
+        },
+        "dayLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 12
+        },
+        "monthLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 14
+        },
+        "yearLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 20,
+          "position": "top",
+          "margin": 48,
+          "fontWeight": 600
+        }
+      },
+      "sized_calendar": {
+        "range": [
+          "2026-01-01",
+          "2026-02-01"
+        ],
+        "orient": "vertical",
+        "left": 64,
+        "right": 24,
+        "top": 138,
+        "bottom": 84,
+        "cellSize": [
+          "auto",
+          28
+        ],
+        "itemStyle": {
+          "color": "#100C2A",
+          "borderColor": "rgba(222,234,252,0.16)",
+          "borderWidth": 1
+        },
+        "splitLine": {
+          "lineStyle": {
+            "color": "rgba(222,234,252,0.45)",
+            "width": 1
+          }
+        },
+        "dayLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 12
+        },
+        "monthLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 14
+        },
+        "yearLabel": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 20,
+          "position": "top",
+          "margin": 48,
+          "fontWeight": 600
+        }
+      },
+      "base_data": [
+        [
+          "2026-01-01",
+          1.0
+        ],
+        [
+          "2026-01-02",
+          -0.0
+        ],
+        [
+          "2026-01-15",
+          3.5
+        ],
+        [
+          "2026-02-01",
+          8.0
+        ]
+      ],
+      "ok": true,
+      "seconds": 0.3273
+    },
+    {
+      "name": "agent-pie-toolbox",
+      "toolbox": {
+        "show": true,
+        "right": 20,
+        "top": 18,
+        "itemSize": 15,
+        "feature": {
+          "saveAsImage": {
+            "title": "Save image",
+            "pixelRatio": 2
+          },
+          "dataView": {
+            "show": true,
+            "readOnly": true,
+            "title": "Data",
+            "lang": [
+              "Data",
+              "Close",
+              "Refresh"
+            ]
+          },
+          "restore": {
+            "title": "Reset view"
+          }
+        },
+        "iconStyle": {
+          "borderColor": "#DEEAFC",
+          "borderWidth": 1.25,
+          "opacity": 1
+        },
+        "emphasis": {
+          "iconStyle": {
+            "borderColor": "#91C1FF",
+            "borderWidth": 2,
+            "opacity": 1
+          }
+        },
+        "itemGap": 12,
+        "padding": 4
+      },
+      "mentions_stack": false,
+      "series_type": "pie",
+      "ok": true,
+      "seconds": 0.1442
+    },
+    {
+      "name": "agent-bad-theme-and-log-missing-time",
+      "bad_theme": "VIError: VI_DESIGN: unknown registered name 'not-a-theme'",
+      "x_type": {
+        "type": "category",
+        "axisLabel": {
+          "color": "#ABD5FF",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "margin": 14,
+          "hideOverlap": true,
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "nameTextStyle": {
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "fontWeight": 600,
+          "padding": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "textShadowBlur": 0,
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0
+        },
+        "axisLine": {
+          "lineStyle": {
+            "color": "#4E4F69",
+            "width": 1
+          },
+          "show": false
+        },
+        "splitLine": {
+          "show": false,
+          "lineStyle": {
+            "color": "#363448",
+            "type": "dashed",
+            "width": 1
+          }
+        },
+        "axisTick": {
+          "show": false
+        },
+        "name": "t",
+        "nameLocation": "middle",
+        "nameGap": 32
+      },
+      "y_type": [
+        {
+          "type": "log",
+          "nameLocation": "middle",
+          "nameRotate": 90,
+          "nameGap": 42,
+          "axisLabel": {
+            "color": "#ABD5FF",
+            "fontFamily": "Segoe UI, system-ui, sans-serif",
+            "fontSize": 14,
+            "margin": 14,
+            "hideOverlap": true,
+            "textShadowBlur": 0,
+            "textShadowOffsetX": 0,
+            "textShadowOffsetY": 0
+          },
+          "nameTextStyle": {
+            "color": "#DEEAFC",
+            "fontFamily": "Segoe UI, system-ui, sans-serif",
+            "fontSize": 14,
+            "fontWeight": 600,
+            "padding": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "textShadowBlur": 0,
+            "textShadowOffsetX": 0,
+            "textShadowOffsetY": 0
+          },
+          "axisLine": {
+            "lineStyle": {
+              "color": "#4E4F69",
+              "width": 1
+            },
+            "show": false
+          },
+          "splitLine": {
+            "show": true,
+            "lineStyle": {
+              "color": "#363448",
+              "type": "solid",
+              "width": 1
+            }
+          },
+          "axisTick": {
+            "show": false
+          },
+          "name": "y",
+          "id": "pe-y-0",
+          "position": "left",
+          "offset": 0
+        }
+      ],
+      "series_data_or_dataset": {
+        "series0_data": null,
+        "dataset": [
+          {
+            "id": "vi:data:0",
+            "dimensions": [
+              "t",
+              "y"
+            ],
+            "source": {
+              "t": [
+                "2026-01-01",
+                "2026-01-03",
+                "2026-01-10",
+                "2026-02-02"
+              ],
+              "y": [
+                1.5,
+                null,
+                -0.0,
+                1000.0
+              ]
+            }
+          }
+        ]
+      },
+      "ok": true,
+      "seconds": 0.2126
+    },
+    {
+      "name": "agent-categorical-order-bars",
+      "x_data": null,
+      "series_encode": {
+        "x": "region",
+        "y": "value"
+      },
+      "dataset": [
+        {
+          "id": "vi:data:0",
+          "dimensions": [
+            "region",
+            "value"
+          ],
+          "source": {
+            "region": [
+              "West",
+              "East",
+              "North"
+            ],
+            "value": [
+              3.0,
+              1.0,
+              2.0
+            ]
+          }
+        }
+      ],
+      "ok": true,
+      "seconds": 0.1282
+    },
+    {
+      "name": "performance-sample",
+      "line_20k_construct_s": 0.1803,
+      "line_20k_html_s": 0.0258,
+      "line_20k_html_bytes": 1882946,
+      "line_20k_points": 20000,
+      "heat_80_construct_s": 0.1797,
+      "heat_cells": 6400,
+      "heat_80_html_s": 0.0168,
+      "heat_80_html_bytes": 1466945,
+      "display6_s": 0.0277,
+      "display6_html_s": 0.0103,
+      "display6_html_bytes": 1446184,
+      "update20_s": 0.1008,
+      "save_s": 0.0131,
+      "open_s": 0.0411,
+      "opened_title": {
+        "textStyle": {
+          "textShadowBlur": 10,
+          "textShadowColor": "#5298FF",
+          "textShadowOffsetX": 0,
+          "textShadowOffsetY": 0,
+          "color": "#DEEAFC",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 28,
+          "fontWeight": 700,
+          "lineHeight": 34
+        },
+        "subtextStyle": {
+          "color": "#9BAAC2",
+          "fontFamily": "Segoe UI, system-ui, sans-serif",
+          "fontSize": 14,
+          "lineHeight": 20
+        },
+        "left": 24,
+        "top": 22,
+        "itemGap": 8,
+        "text": "Rev 19"
+      },
+      "save_bytes": 14007,
+      "asset_bytes": {
+        "vi-player.js": 22405,
+        "python-mount.js": 7765,
+        "echarts-gl.min.js": 639846,
+        "vi-resize.js": 16750,
+        "echarts.min.js": 1121928,
+        "vi-layout.js": 4391,
+        "plotengine.js": 146848,
+        "vi-live.js": 36151,
+        "vi-selection.js": 10014
+      },
+      "ok": true,
+      "seconds": 1.5456
+    },
+    {
+      "name": "signed-zero-option-roundtrip",
+      "data": [
+        {
+          "x": 1,
+          "y": -0.0
+        },
+        {
+          "x": 2,
+          "y": 1.0000000000000002
+        }
+      ],
+      "dataset_blob": "[{\"id\": \"vi:data:0\", \"dimensions\": [\"x\", \"y\"], \"source\": {\"x\": [1, 2], \"y\": [-0.0, 1.0000000000000002]}}]",
+      "y0_is_neg_zero": "-0.0",
+      "y0_signbit": true,
+      "ok": true,
+      "seconds": 0.2259
+    }
+  ],
+  "notes": []
+}
