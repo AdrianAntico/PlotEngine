@@ -115,10 +115,15 @@
  if(!length(path)) .vi_layout_error("empty view path")
  ids<-if(is.null(display$layout_options))paste0("view_",seq_along(display$panels)) else display$layout_options$ids
  at<-if(is.character(path[[1L]]))match(path[[1L]],ids) else path[[1L]]
- if(is.character(path[[1L]])&&is.na(at)&&is.null(display$layout_options)) {
-  titles<-vapply(display$panels,function(p){text<-p$widget$x$option$title$text;if(is.character(text)&&length(text)==1L&&!is.na(text))text else ""},"")
-  hits<-which(titles==path[[1L]])
+ if(is.character(path[[1L]])&&(length(at)!=1L||is.na(at))) {
+  labels<-display$partition_labels
+  hits<-if(is.character(labels))which(labels==path[[1L]]) else integer()
   if(length(hits)==1L)at<-hits
+  else if(is.null(display$layout_options)) {
+   titles<-vapply(display$panels,function(p){text<-p$widget$x$option$title$text;if(is.character(text)&&length(text)==1L&&!is.na(text))text else ""},"")
+   hits<-which(titles==path[[1L]])
+   if(length(hits)==1L)at<-hits
+  }
  }
  if(!is.numeric(at)||length(at)!=1||is.na(at)||at!=floor(at)||at<1||at>length(ids)) .vi_layout_error("unknown panel id/index")
  p<-display$panels[[at]]
@@ -151,6 +156,11 @@ vi_relayout <- function(display,layout=NULL,widths=NULL,breakpoints=NULL,columns
   path<-if(is.list(view))view else as.list(view)
   if(!length(path)) .vi_layout_error("view must select a nested board")
   at<-if(is.character(path[[1]]))match(path[[1]],display$layout_options$ids) else path[[1]]
+  if(is.character(path[[1]])&&(length(at)!=1L||is.na(at))) {
+   labels<-display$partition_labels
+   hits<-if(is.character(labels))which(labels==path[[1]]) else integer()
+   if(length(hits)==1L)at<-hits
+  }
   if(!is.numeric(at)||length(at)!=1||is.na(at)||at!=floor(at)||at<1||at>length(display$panels)) .vi_layout_error("unknown panel id/index")
   child<-display$panels[[at]]$widget
   if(!inherits(child,"vi_board")) .vi_layout_error("view must select a nested board")

@@ -1455,13 +1455,13 @@
     {
       "source": "inst/examples/plotengine/readme/display-common.py",
       "before_sha256": "6410f8cb2aaa0a20fc2fb16dc09f8f40eb409b1ede3de8e9402bd87e8bdf7cf3",
-      "after_sha256": "3846bd4d3624453f01d2171f0a493b5f3d49d40f70ae67993bf7b4ff838bd171",
+      "after_sha256": "a87857f30e34902e1c2e77c17bef8f791839979068a744a1ef5fd282a8f8a949",
       "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
     },
     {
       "source": "inst/examples/plotengine/readme/display-common.R",
       "before_sha256": "c3ea8ad6784c514a9413137893af4275ce1a16a8d214e1a31e2ece9fc890d2be",
-      "after_sha256": "e0675c448e53da2a63acb4d3e32ff652b0a4072d46996af67ddb784160894692",
+      "after_sha256": "0682bddd762c9670b5c116ca9477981bb6ee96b56e0b278f52edf92371969832",
       "semantic_equivalence": "exact Python AST; R parsed calls after redundant qualification removal and constant text split folding"
     },
     {

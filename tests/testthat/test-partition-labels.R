@@ -25,6 +25,20 @@ test_that('tabs and sections use only existing container labels', {
  }
  single<-Areas(partition_data(),'x','y',group='lab');expect_null(single$partition_labels)
  standalone<-Display(list(single,single));expect_null(standalone$partition_labels)
+ sales<-data.table::data.table(month=c("Jan","Feb"),amount=c(1,2),plan=c(3,4))
+ line<-Lines(sales,x="month",y="amount");bars<-Bars(sales,x="month",y="plan")
+ headers<-Display(list(line,bars),columns=2,titles=c("Takings","Plan"))
+ expect_identical(headers$partition_labels,c("Takings","Plan"))
+ expect_identical(PlotOption(headers)[[1]]$title$text,PlotOption(line)$title$text)
+ expect_true(grepl('class="vi-partition-header"',paste(as.character(vi_board_html(headers)),collapse=''),fixed=TRUE))
+ both<-Display(list(Lines(sales,x="month",y="amount",TitleParams=TitleParams(text="Monthly takings")),Bars(sales,x="month",y="plan",TitleParams=TitleParams(text="Monthly plan"))),columns=2,titles=c("Counter","Target"))
+ expect_identical(both$partition_labels,c("Counter","Target"))
+ expect_identical(PlotOption(both)[[1]]$title$text,"Monthly takings")
+ edited<-Update(both,view="Counter",TitleParams=TitleParams(text="Revised takings"))
+ expect_identical(edited$partition_labels,c("Counter","Target"))
+ expect_identical(PlotOption(edited)[[1]]$title$text,"Revised takings")
+ expect_identical(PlotOption(edited)[[2]]$title$text,"Monthly plan")
+ file<-tempfile(fileext=".rds");Save(headers,file);opened<-Open(file);expect_identical(opened$partition_labels,headers$partition_labels)
 })
 test_that('supported keys keep actual labels, order and missing distinctions', {
  for(v in list(c('NA','????','<script> &'),c(1,1.0000000000000002,2),as.Date('2026-01-01')+0:2,c(TRUE,FALSE,TRUE))) {

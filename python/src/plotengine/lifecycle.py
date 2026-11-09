@@ -56,7 +56,9 @@ def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints
         if ids is not None:raise ValueError('Named charts already provide stable ids')
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
-    board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width)
+    # Explicit board titles are panel headers. They reuse the grouped-grid header
+    # and do not write the child chart title. Omitted titles stay selectors only.
+    board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width,_partitioned=kind=='board' and titles is not None)
     if kind=='board':return board
     return Composition(list(board.charts),kind=kind,columns=columns,titles=board.titles,height=height,width=width,**board._placement_args)
 

@@ -1,7 +1,7 @@
 {
   "baseline": "8232ff86197828a4bf38e565204d4fb1d0168d28",
   "prior_presentation_code_sha256": "f6794ce2da72e8a5fc525b41967dc8302d7d0ab0a430431413a86c4503ef6a9a",
-  "current_presentation_code_sha256": "dae1f1b0a5e079cc3700ee3d07b9aad9bb0a42235ff3dbc39c31b2513be63bb4",
+  "current_presentation_code_sha256": "3e2fa65181aa251a27fb23834d94925b356d3c6028bf0a89d022baea3745443d",
   "preserved_mappings": 266,
   "preserved_programs": 344,
   "preserved_images": 326,
@@ -1467,14 +1467,14 @@
     {
       "source": "inst/examples/plotengine/readme/display-minimal.py",
       "before_sha256": "c111d5df11b6152e0a41ed90bdd5598f795eebe05eea00a77119fbbb0d3c7f41",
-      "after_sha256": "34ec844703efc69184c33da08379035b3128ef828a0e41f8d45d704c1d86c455",
+      "after_sha256": "5683953e997f39a64b7e4f42467060e6e586688285318d2d1abdc09ae227a4ea",
       "installed_execution": true,
       "images": "retained; typed helper migration preserves native presentation; representative browser verified"
     },
     {
       "source": "inst/examples/plotengine/readme/display-minimal.R",
       "before_sha256": "b3bdf0bc9676f7a2634445c3dfce65fc443b5c7d2053a8676cb67832dd393100",
-      "after_sha256": "120864c498f132a3601da0f4a7ea710b5d3c1cb0da4e3511a9d442ca0ef2a23f",
+      "after_sha256": "26a66faab330b7c0b151c6e28b6b86661534f117a28bea97dfec096d3a1517cd",
       "installed_execution": true,
       "images": "retained; typed helper migration preserves native presentation; representative browser verified"
     }

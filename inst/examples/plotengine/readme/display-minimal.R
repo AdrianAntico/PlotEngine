@@ -15,18 +15,8 @@ print(sales)
 
 chart <- Display(
   list(
-    Lines(
-      data = sales,
-      x = "month",
-      y = "amount",
-      TitleParams = TitleParams(text = "Takings")
-    ),
-    Bars(
-      data = sales,
-      x = "month",
-      y = "plan",
-      TitleParams = TitleParams(text = "Plan")
-    )
+    Lines(data = sales, x = "month", y = "amount"),
+    Bars(data = sales, x = "month", y = "plan")
   ),
   columns = 2,
   titles = c("Takings", "Plan")

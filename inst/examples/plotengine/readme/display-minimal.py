@@ -27,13 +27,11 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            TitleParams=pe.TitleParams(text='Takings'),
         ),
         pe.Bars(
             data=sales,
             x='month',
             y='plan',
-            TitleParams=pe.TitleParams(text='Plan'),
         ),
     ],
     columns=2,

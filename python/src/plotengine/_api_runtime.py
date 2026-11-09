@@ -682,7 +682,11 @@ def _construct_family(family,values):
         from .lifecycle import Display
         config=dict(display);mode=config.pop('type');label=config.pop('label',None)
         config.setdefault('ids',list(chart.ids));config.setdefault('height',chart.height);config.setdefault('columns',chart.columns)
+        retained_headers=bool(chart.partitioned)
         chart=Display(list(chart.charts),kind='board' if mode=='grid' else mode,titles=chart.titles,**config)
+        if not retained_headers and chart.partitioned:
+            chart.partitioned=False
+            chart._recipe['args'].pop('partitioned',None)
         if label is not None:chart.label=label
     from .experience import Composition
     if isinstance(chart,Composition):return _update(chart,dict({k:v for k,v in values.items() if k not in roles and k!='data'},**presentation))

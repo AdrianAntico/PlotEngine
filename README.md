@@ -11801,7 +11801,7 @@ chart <- Scene(
 
 Display types place charts. They are separate from chart types. Inside a constructor, `DisplayParams` accepts `type`, `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `height`, and `label`. `type` is single, grid, tabs, or sections. Spatial fields require grid. `label` requires tabs.
 
-Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `theme`, `height`, `width`, `kind`, and `titles`. `kind` is board, tabs, or sections. Layout strings, widths, breakpoints, and aspects belong to a board. [Typed display settings](docs/DISPLAY-PARAMS.md).
+Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `theme`, `height`, `width`, `kind`, and `titles`. `kind` is board, tabs, or sections. On a board, `titles` draws one panel header per chart, using the same header as a grouped grid. That header does not replace `TitleParams`. Supplying both shows both. Tabs and sections use `titles` as the tab or section label. Layout strings, widths, breakpoints, and aspects belong to a board. [Typed display settings](docs/DISPLAY-PARAMS.md).
 
 | Placement | What you see |
 | --- | --- |
@@ -11811,8 +11811,8 @@ Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`
 | <a href="#example-lines-display-tabs"><img src="man/figures/readme-14/lines-display-tabs-python.png" width="360" alt="Grouped charts in tabs"></a> | **[Tabs](#example-lines-display-tabs)**<br>`type="tabs"` gives each level its own chart, zoom, and legend. `label` names the tab strip. |
 | <a href="#example-lines-display-sections"><img src="man/figures/readme-14/lines-display-sections-python.png" width="360" alt="Grouped charts in sections"></a> | **[Sections](#example-lines-display-sections)**<br>`type="sections"` stacks one chart per level under its own heading. |
 | <a href="#example-lines-display-layout"><img src="man/figures/readme-14/lines-display-layout-python.png" width="360" alt="Asymmetric responsive grid"></a> | **[Bento](#example-lines-display-layout)**<br>`layout` names cells, `widths` sets their weights, and `breakpoints` restacks them under a max width. |
-| <a href="#example-display-minimal"><img src="man/figures/readme-14/display-minimal-python.png" width="360" alt="Two finished charts side by side"></a> | **[Board](#example-display-minimal)**<br>`Display` places charts you already built. `kind` defaults to board. `columns` and `titles` set the frame. |
-| <a href="#example-display-common"><img src="man/figures/readme-14/display-common-python.png" width="360" alt="Named two-row layout"></a> | **[Named layout](#example-display-common)**<br>A layout row such as main main side spans named charts. `widths` weights the columns. |
+| <a href="#example-display-minimal"><img src="man/figures/readme-14/display-minimal-python.png" width="360" alt="Two finished charts side by side"></a> | **[Board](#example-display-minimal)**<br>`Display` places charts you already built. `kind` defaults to board. `columns` sets the grid. `titles` are panel headers above the charts. |
+| <a href="#example-display-common"><img src="man/figures/readme-14/display-common-python.png" width="360" alt="Named two-row layout"></a> | **[Named layout](#example-display-common)**<br>A layout row such as main main side spans named charts. `widths` weights the columns. `titles` adds a panel header without replacing TitleParams. |
 | <a href="#example-display-relayout"><img src="man/figures/readme-14/display-relayout-python.png" width="360" alt="The same board stacked"></a> | **[Relayout](#example-display-relayout)**<br>`Update` replaces the retained layout. Clearing widths drops the previous column weights. |
 | <a href="#example-tabs-advanced"><img src="man/figures/readme-14/tabs-advanced-python.png" width="360" alt="Tabs of finished charts"></a> | **[Composed tabs](#example-tabs-advanced)**<br>`Display(..., kind="tabs")` puts finished charts in tabs. `kind="sections"` does the same with headings. Grid fields belong on a nested board. |
 
@@ -12269,6 +12269,8 @@ chart <- Lines(
 <details>
 <summary><a id="example-display-minimal"></a>Two charts</summary>
 
+titles are the panel headers. These charts omit TitleParams. A chart with no TitleParams still keeps its role-derived title inside the plot.
+
 <details>
 <summary>Python / Polars</summary>
 
@@ -12302,13 +12304,11 @@ chart = pe.Display(
             data=sales,
             x='month',
             y='amount',
-            TitleParams=pe.TitleParams(text='Takings'),
         ),
         pe.Bars(
             data=sales,
             x='month',
             y='plan',
-            TitleParams=pe.TitleParams(text='Plan'),
         ),
     ],
     columns=2,
@@ -12343,18 +12343,8 @@ print(sales)
 
 chart <- Display(
   list(
-    Lines(
-      data = sales,
-      x = "month",
-      y = "amount",
-      TitleParams = TitleParams(text = "Takings")
-    ),
-    Bars(
-      data = sales,
-      x = "month",
-      y = "plan",
-      TitleParams = TitleParams(text = "Plan")
-    )
+    Lines(data = sales, x = "month", y = "amount"),
+    Bars(data = sales, x = "month", y = "plan")
   ),
   columns = 2,
   titles = c("Takings", "Plan")
@@ -19427,6 +19417,8 @@ chart <- Lines(
 <details>
 <summary><a id="example-display-common"></a>A named layout</summary>
 
+The panel headers are Counter and Target. The chart titles are Monthly takings and Monthly plan. The two texts stay independent, including when a later edit changes only one chart title.
+
 <details>
 <summary>Python / Polars</summary>
 
@@ -19461,7 +19453,7 @@ chart = pe.Display(
             x='month',
             y='amount',
             TitleParams=pe.TitleParams(
-                text='Takings',
+                text='Monthly takings',
             ),
         ),
         'side': pe.Bars(
@@ -19469,12 +19461,13 @@ chart = pe.Display(
             x='month',
             y='plan',
             TitleParams=pe.TitleParams(
-                text='Plan',
+                text='Monthly plan',
             ),
         ),
     },
     layout=['main main side'],
     widths=[1, 1, 1],
+    titles=['Counter', 'Target'],
 )
 ```
 
@@ -19510,7 +19503,7 @@ chart <- Display(
       x = "month",
       y = "amount",
       TitleParams = TitleParams(
-        text = "Takings"
+        text = "Monthly takings"
       )
     ),
     side = Bars(
@@ -19518,12 +19511,13 @@ chart <- Display(
       x = "month",
       y = "plan",
       TitleParams = TitleParams(
-        text = "Plan"
+        text = "Monthly plan"
       )
     )
   ),
   layout = c("main main side"),
-  widths = c(1, 1, 1)
+  widths = c(1, 1, 1),
+  titles = c("Counter", "Target")
 )
 ```
 

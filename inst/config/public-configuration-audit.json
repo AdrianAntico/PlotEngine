@@ -115723,13 +115723,13 @@
     },
     {
       "source": "inst/examples/plotengine/readme/display-common.py",
-      "sha256": "3846bd4d3624453f01d2171f0a493b5f3d49d40f70ae67993bf7b4ff838bd171",
+      "sha256": "a87857f30e34902e1c2e77c17bef8f791839979068a744a1ef5fd282a8f8a949",
       "parsed": true,
       "issues": []
     },
     {
       "source": "inst/examples/plotengine/readme/display-minimal.py",
-      "sha256": "34ec844703efc69184c33da08379035b3128ef828a0e41f8d45d704c1d86c455",
+      "sha256": "5683953e997f39a64b7e4f42467060e6e586688285318d2d1abdc09ae227a4ea",
       "parsed": true,
       "issues": []
     },

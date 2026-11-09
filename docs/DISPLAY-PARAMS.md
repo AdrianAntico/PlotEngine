@@ -53,7 +53,12 @@ For a bento layout, supply row strings such as `c("a a", "b b")` in R or
 space constraints, never a rescaling of scientific observations.
 
 Spatial fields require `type="grid"`; `label` is the accessible tab-strip name and
-requires `type="tabs"`. Single mode has no independent panel height. Invalid,
+requires `type="tabs"`. Single mode has no independent panel height. A grouped
+grid draws each level in a panel header above its chart. Standalone `Display(titles=...)`
+uses that same header on a board. `TitleParams` stays the chart title inside the
+plot. The two are additive: a missing `titles` argument draws no panel header, and
+a missing `TitleParams` leaves the chart title on its existing rule. Tabs and
+sections keep `titles` as their tab or section label. Invalid,
 misspelled, or incompatible fields refuse. Native caller configuration retains its
 existing precedence. A family that cannot partition refuses non-single display
 configuration; compose its independently constructed charts using `Display`.

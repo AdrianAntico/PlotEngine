@@ -50,6 +50,66 @@ def test_standalone_and_single_have_no_facet_header():
     assert 'class="vi-partition-header"' not in html_document(board)
     assert 'partitioned' not in board.to_spec()['args']
 
+def sales():
+    return pl.DataFrame({'month':['Jan','Feb'],'amount':[1.0,2.0],'plan':[3.0,4.0]})
+
+def _headers(html):
+    return [line for line in html.split('<h3 class="vi-partition-header"')[1:]]
+
+def test_display_titles_are_panel_headers_and_leave_chart_titles(tmp_path):
+    frame=sales()
+    bare_line=pe.Lines(frame,x='month',y='amount')
+    bare_bars=pe.Bars(frame,x='month',y='plan')
+    titled=pe.Lines(frame,x='month',y='amount',TitleParams=pe.TitleParams(text='Monthly takings'))
+    neither=pe.Display([bare_line,bare_bars],columns=2)
+    assert not neither.partitioned
+    assert 'class="vi-partition-header"' not in html_document(neither)
+    assert pe.PlotOption(neither)[0]['title']['text']==pe.PlotOption(bare_line)['title']['text']
+    chart_only=pe.Display([titled,bare_bars],columns=1)
+    assert not chart_only.partitioned
+    assert pe.PlotOption(chart_only)[0]['title']['text']=='Monthly takings'
+    assert 'class="vi-partition-header"' not in html_document(chart_only)
+    headers=pe.Display([bare_line,bare_bars],columns=2,titles=['Takings','Plan'])
+    assert headers.partitioned and headers.titles==['Takings','Plan']
+    assert pe.PlotOption(headers)[0]['title']['text']==pe.PlotOption(bare_line)['title']['text']
+    assert pe.PlotOption(headers)[1]['title']['text']==pe.PlotOption(bare_bars)['title']['text']
+    page=html_document(headers)
+    assert page.count('>Takings</h3>')==1 and page.count('>Plan</h3>')==1
+    assert page.count('class="vi-partition-header"')==2
+    both=pe.Display(
+        [pe.Lines(frame,x='month',y='amount',TitleParams=pe.TitleParams(text='Takings')),
+         pe.Bars(frame,x='month',y='plan',TitleParams=pe.TitleParams(text='Plan'))],
+        columns=2,titles=['Takings','Plan'])
+    assert pe.PlotOption(both)[0]['title']['text']=='Takings'
+    assert html_document(both).count('>Takings</h3>')==1
+    named=pe.Display(
+        {'main':titled,'side':pe.Bars(frame,x='month',y='plan',TitleParams=pe.TitleParams(text='Monthly plan'))},
+        layout=['main main side'],widths=[1,1,1],titles=['Counter','Target'])
+    assert named.ids==['main','side'] and named.titles==['Counter','Target']
+    assert pe.PlotOption(named)[0]['title']['text']=='Monthly takings'
+    nested_child=pe.Display([bare_line,bare_bars],columns=1,titles=['Inner amount','Inner plan'])
+    nested=pe.Display([nested_child,titled],columns=2,titles=['Nest','Chart'])
+    nested_html=html_document(nested)
+    for label in ('Nest','Chart','Inner amount','Inner plan'):
+        assert nested_html.count('>'+label+'</h3>')==1
+    assert pe.PlotOption(pe.PlotOption(nested)[1] if False else nested.charts[1])['title']['text']=='Monthly takings'
+    edited=pe.Update(named,view='Counter',TitleParams=pe.TitleParams(text='Revised takings'))
+    assert edited.titles==['Counter','Target']
+    assert pe.PlotOption(edited)[0]['title']['text']=='Revised takings'
+    assert pe.PlotOption(edited)[1]['title']['text']=='Monthly plan'
+    pe.Save(headers,tmp_path/'headers.pe')
+    opened=pe.Open(tmp_path/'headers.pe')
+    assert opened.partitioned and opened.titles==['Takings','Plan']
+    assert 'class="vi-partition-header"' in html_document(opened)
+    grouped=pe.Lines(pl.DataFrame({'month':['Jan','Feb','Jan','Feb'],'amount':[1.,2.,3.,4.],'shop':['North','North','East','East']}),x='month',y='amount',group='shop',DisplayParams=pe.DisplayParams(type='grid'))
+    group_html=html_document(grouped)
+    group_attrs=group_html.split('class="vi-partition-header"',1)[1].split('>',1)[0]
+    display_attrs=page.split('class="vi-partition-header"',1)[1].split('>',1)[0]
+    assert group_attrs==display_attrs==' id="vi-panel-0-0-group" dir="auto"'
+    rule='.vi-partition-header{'
+    assert group_html.split(rule,1)[1].split('}',1)[0]==page.split(rule,1)[1].split('}',1)[0]
+    assert '@container' in page and 'max-width:560px' in page
+
 @pytest.mark.parametrize('groups',[
     ['NA','None','<script> & \"'],['Long lab '+('\u6750\u6599\U0001f9ea '*30),'\u6771\u4eac','\u0645\u062e\u062a\u0628\u0631'],
     [1.,1.0000000000000002,2.], [date(2026,1,1),date(2026,1,2),date(2026,1,3)], [True,False,True]])

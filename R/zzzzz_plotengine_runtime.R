@@ -619,7 +619,12 @@
  layout_target<-chart
  if(!is.null(values$view)&&inherits(layout_target,'vi_board'))for(part in as.list(values$view)) {
   at<-if(is.character(part))match(part,layout_target$layout_options$ids) else part
-  if(is.na(at)||at<1||at>length(layout_target$panels))stop('Unknown layout view',call.=FALSE)
+  if(is.character(part)&&(length(at)!=1L||is.na(at))) {
+   labels<-layout_target$partition_labels
+   hits<-if(is.character(labels))which(labels==part) else integer()
+   if(length(hits)==1L)at<-hits
+  }
+  if(length(at)!=1L||is.na(at)||at<1||at>length(layout_target$panels))stop('Unknown layout view',call.=FALSE)
   layout_target<-layout_target$panels[[at]]$widget
   if(!inherits(layout_target,'vi_board'))break
  }
@@ -773,8 +778,15 @@ Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=NULL
   section_height<-if(identical(height,'auto'))'400px' else if(is.numeric(height))paste0(height,'px') else height
   return(vi_sections(charts,titles=titles,columns=columns,height=section_height,gap=if(is.numeric(gap))paste0(gap,'px') else gap))
  }
- if(!is.null(titles))names(charts)<-titles
- do.call(.pe_display_engine,c(charts,list(columns=columns,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height)))
+ if(!is.null(titles)) {
+  if(is.list(titles))titles<-unlist(titles,use.names=FALSE)
+  if(!is.character(titles)||length(titles)!=length(charts)||anyNA(titles)||any(!nzchar(titles)))stop('Display titles require one nonempty label per chart',call.=FALSE)
+  titles<-unname(titles)
+ }
+ # Panel ids stay ids. Board titles are the same external headers a grouped grid uses.
+ board<-do.call(.pe_display_engine,c(charts,list(columns=columns,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height)))
+ if(!is.null(titles))board$partition_labels<-titles
+ board
 }
 Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi_panel(chart,row=row,col=col,rowspan=rowspan,colspan=colspan,height=height)
 

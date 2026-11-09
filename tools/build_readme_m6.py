@@ -201,14 +201,14 @@ def render():
   (shots+'lines-display-tabs-python.png','Grouped charts in tabs','#example-lines-display-tabs','Tabs','`type="tabs"` gives each level its own chart, zoom, and legend. `label` names the tab strip.'),
   (shots+'lines-display-sections-python.png','Grouped charts in sections','#example-lines-display-sections','Sections','`type="sections"` stacks one chart per level under its own heading.'),
   (shots+'lines-display-layout-python.png','Asymmetric responsive grid','#example-lines-display-layout','Bento','`layout` names cells, `widths` sets their weights, and `breakpoints` restacks them under a max width.'),
-  (shots+'display-minimal-python.png','Two finished charts side by side','#example-display-minimal','Board','`Display` places charts you already built. `kind` defaults to board. `columns` and `titles` set the frame.'),
-  (shots+'display-common-python.png','Named two-row layout','#example-display-common','Named layout','A layout row such as main main side spans named charts. `widths` weights the columns.'),
+  (shots+'display-minimal-python.png','Two finished charts side by side','#example-display-minimal','Board','`Display` places charts you already built. `kind` defaults to board. `columns` sets the grid. `titles` are panel headers above the charts.'),
+  (shots+'display-common-python.png','Named two-row layout','#example-display-common','Named layout','A layout row such as main main side spans named charts. `widths` weights the columns. `titles` adds a panel header without replacing TitleParams.'),
   (shots+'display-relayout-python.png','The same board stacked','#example-display-relayout','Relayout','`Update` replaces the retained layout. Clearing widths drops the previous column weights.'),
   (shots+'tabs-advanced-python.png','Tabs of finished charts','#example-tabs-advanced','Composed tabs','`Display(..., kind="tabs")` puts finished charts in tabs. `kind="sections"` does the same with headings. Grid fields belong on a nested board.'),
  ]
  display=['## Display types','','<a id="composition"></a>','',
   'Display types place charts. They are separate from chart types. Inside a constructor, `DisplayParams` accepts `type`, `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `height`, and `label`. `type` is single, grid, tabs, or sections. Spatial fields require grid. `label` requires tabs.','',
-  'Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `theme`, `height`, `width`, `kind`, and `titles`. `kind` is board, tabs, or sections. Layout strings, widths, breakpoints, and aspects belong to a board. [Typed display settings](docs/DISPLAY-PARAMS.md).','',
+  'Standalone `Display` accepts `columns`, `layout`, `widths`, `breakpoints`, `ids`, `gap`, `min_column`, `row_height`, `aspects`, `theme`, `height`, `width`, `kind`, and `titles`. `kind` is board, tabs, or sections. On a board, `titles` draws one panel header per chart, using the same header as a grouped grid. That header does not replace `TitleParams`. Supplying both shows both. Tabs and sections use `titles` as the tab or section label. Layout strings, widths, breakpoints, and aspects belong to a board. [Typed display settings](docs/DISPLAY-PARAMS.md).','',
   '| Placement | What you see |','| --- | --- |']
  for src,alt,href,name,blurb in displays:
   display.append('| '+linked_shot(src,alt,href,360)+' | **['+name+']('+href+')**<br>'+blurb+' |')

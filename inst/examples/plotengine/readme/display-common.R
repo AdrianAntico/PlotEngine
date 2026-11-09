@@ -20,7 +20,7 @@ chart <- Display(
       x = "month",
       y = "amount",
       TitleParams = TitleParams(
-        text = "Takings"
+        text = "Monthly takings"
       )
     ),
     side = Bars(
@@ -28,10 +28,11 @@ chart <- Display(
       x = "month",
       y = "plan",
       TitleParams = TitleParams(
-        text = "Plan"
+        text = "Monthly plan"
       )
     )
   ),
   layout = c("main main side"),
-  widths = c(1, 1, 1)
+  widths = c(1, 1, 1),
+  titles = c("Counter", "Target")
 )

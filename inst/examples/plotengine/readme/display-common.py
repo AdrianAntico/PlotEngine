@@ -28,7 +28,7 @@ chart = pe.Display(
             x='month',
             y='amount',
             TitleParams=pe.TitleParams(
-                text='Takings',
+                text='Monthly takings',
             ),
         ),
         'side': pe.Bars(
@@ -36,10 +36,11 @@ chart = pe.Display(
             x='month',
             y='plan',
             TitleParams=pe.TitleParams(
-                text='Plan',
+                text='Monthly plan',
             ),
         ),
     },
     layout=['main main side'],
     widths=[1, 1, 1],
+    titles=['Counter', 'Target'],
 )

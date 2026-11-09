@@ -2028,7 +2028,7 @@
             "Display"
           ],
           "shot": true,
-          "note": ""
+          "note": "titles are the panel headers. These charts omit TitleParams. A chart with no TitleParams still keeps its role-derived title inside the plot."
         },
         {
           "id": "display-common",
@@ -2042,7 +2042,7 @@
             "Display"
           ],
           "shot": true,
-          "note": ""
+          "note": "The panel headers are Counter and Target. The chart titles are Monthly takings and Monthly plan. The two texts stay independent, including when a later edit changes only one chart title."
         },
         {
           "id": "display-relayout",

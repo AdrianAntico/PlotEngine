@@ -57,3 +57,4 @@ def test_transitions_uses_existing_composition():
     states=pl.DataFrame({'id':['a','b'],'label':['A','B']});edges=pl.DataFrame({'source':['a'],'target':['b'],'value':[1.]})
     c=pe.Transitions(states,transitions=edges,DisplayParams=pe.DisplayParams(type='grid',columns=1,gap=12))
     assert isinstance(c,Composition) and c.columns==1 and c._placement_args['gap']==12
+    assert not c.partitioned
