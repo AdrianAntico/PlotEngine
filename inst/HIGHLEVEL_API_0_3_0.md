@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Recommended public API: Create → Customize → Save
 
 Use familiar `Bars`, `Lines`, `Areas`, `Points` with named `data`, `x`, and `y`.

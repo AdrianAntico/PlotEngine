@@ -93,41 +93,26 @@ financial_axes <- paste(
   collapse = ", "
 )
 
-financial_path_chart <- vi_line(
-  financial_paths, "path", "discounted_payoff",
-  title = paste0(
+financial_path_chart <- Lines(
+  financial_paths, x = "path", y = "discounted_payoff",
+  TitleParams = TitleParams(text = paste0(
     "Returned discounted payoffs. Mean ",
     format(financial_mc$summary$mean, digits = 3),
     ". Not permission to trade."
-  ),
-  x_label = "Path", y_label = "Discounted payoff",
-  show_symbol = FALSE,
-  native = list(animation = FALSE)
+  ))
 )
-financial_surface <- vi_heatmap(
-  financial_grid, "volatility", "spot", "value",
+financial_surface <- Heatmap(
+  financial_grid, x = "volatility", y = "spot", value = "value",
   domain = range(financial_grid$value),
-  colors = c("#e7eef8", "#1d4e89"),
-  labels = TRUE,
-  title = "Each cell is a returned fi_bs call value"
+  TitleParams = TitleParams(text = "Each cell is a returned fi_bs call value")
 )
-financial_price_chart <- vi_bar(
-  financial_prices, "contract", "value",
-  title = "Returned call, put, and forward",
-  x_label = "Closed form", y_label = "Value",
-  tooltip_digits = 6L,
-  series_options = financial_bars,
-  native = list(animation = FALSE)
+financial_price_chart <- Bars(
+  financial_prices, x = "contract", y = "value",
+  TitleParams = TitleParams(text = "Returned call, put, and forward")
 )
-financial_greek_chart <- vi_bar(
-  financial_greeks, "greek", "value", group = "source",
-  title = "Analytic greeks and the package finite moves",
-  x_label = "Greek", y_label = "Returned derivative",
-  legend = "bottom",
-  palette = c("#1d4e89", "#e07a2f"),
-  tooltip_digits = 6L,
-  series_options = financial_bars,
-  native = list(animation = FALSE)
+financial_greek_chart <- Bars(
+  financial_greeks, x = "greek", y = "value", group = "source",
+  TitleParams = TitleParams(text = "Analytic greeks and the package finite moves")
 )
 financial_probability_measures <- financial_measures[measure %in% c("DOWNSIDE_PROB", "HITTING")]
 financial_level_text <- paste(
@@ -136,36 +121,25 @@ financial_level_text <- paste(
   }, ""),
   collapse = ". "
 )
-financial_risk_chart <- vi_bar(
-  financial_probability_measures, "measure", "value",
-  title = paste0(
+financial_risk_chart <- Bars(
+  financial_probability_measures, x = "measure", y = "value",
+  TitleParams = TitleParams(text = paste0(
     "Returned ", financial_level_text,
     ". ", financial_risk$convention, "."
+  ))
+)
+financial_compiled <- Bars(
+  financial_prices, x = "contract", y = "value",
+  TitleParams = TitleParams(text = "Returned closed form")
+)
+financial_board <- Display(
+  list(
+    paths = financial_path_chart, surface = financial_surface, prices = financial_price_chart,
+    greeks = financial_greek_chart, risk = financial_risk_chart
   ),
-  x_label = "Probability measure", y_label = "Returned value",
-  y_min = 0, y_max = 1,
-  tooltip_digits = 6L,
-  series_options = financial_bars,
-  native = list(animation = FALSE)
+  columns = 2L
 )
-
-financial_spec <- vi_spec(
-  "Bars", "financial_prices",
-  mapping = list(XVar = "contract", YVar = "value"),
-  args = list(title = "Returned closed form", y_label = "Value")
-)
-financial_compiled <- vi_spec_render(
-  financial_spec, list(financial_prices = financial_prices), render = FALSE
-)
-
-financial_board <- vi_board(list(
-  vi_panel(financial_path_chart, row = 1L, col = 1L, colspan = 2L, height = "420px"),
-  vi_panel(financial_surface, row = 2L, col = 1L, height = "460px"),
-  vi_panel(financial_price_chart, row = 2L, col = 2L, height = "460px"),
-  vi_panel(financial_greek_chart, row = 3L, col = 1L, height = "420px"),
-  vi_panel(financial_risk_chart, row = 3L, col = 2L, height = "420px")
-), columns = 2L)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(financial_board))
+  print(financial_board)
 }

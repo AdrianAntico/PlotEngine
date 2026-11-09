@@ -130,56 +130,26 @@ for (name in names(inquiries)) {
   }
 }
 
-scope_registry <- data.table(inquiry = names(inquiries), marker = "scope")
-scope_frames <- vi_prepare_frames(scope_registry, "inquiry", "marker")
-scope_scene <- vi_evolution(
-  function(frame) {
-    key <- as.character(frame$data$inquiry[[1]])
-    spec <- scope_scenes[[key]]
-    drawn <- lapply(seq_len(nrow(spec$edges)), function(i) {
-      row <- as.list(spec$edges[i])
-      if (!identical(as.character(row$relation), "REALIZES")) row$label <- NULL
-      row
-    })
-    vi_scene(
-      spec$nodes, drawn,
-      annotations = list(
-        list(id = "key-needs", text = "navy needs", x = 0, y = -78, color = "#1d4e89"),
-        list(id = "key-repairs", text = "gold repairs", x = 42, y = -78, color = "#c4962c"),
-        list(id = "key-realizes", text = "teal realizes", x = 86, y = -78, color = "#0e8f7a")
-      ),
-      style = list(route = "orthogonal", background = "#f5f7fb", label_color = "#f8fafc"),
-      title = spec$title, layout = "layered", transition = TRUE
-    )
-  },
-  scope_frames, labels = scope_labels, interval = 900, loop = FALSE, autoplay = FALSE,
-  show_controls = TRUE, playback_group = "inquiry-scope", elementId = "scope-scene",
-  frame_order = "supplied"
-)
-
 scope_outcome_dt <- rbindlist(scope_outcomes)
-scope_feasible <- vi_bar(
-  scope_outcome_dt, "outcome", "feasible", group = "inquiry",
-  title = "Returned outcome feasibility",
-  x_label = "Outcome", y_label = "Feasible (1) or blocked (0)",
-  y_min = 0, y_max = 1, legend = "bottom",
-  native = list(animation = FALSE)
-)
 scope_path_dt <- rbindlist(scope_paths)
-scope_costs <- vi_bar(
-  scope_path_dt, "path", "cost_rank", group = "inquiry",
-  title = "Returned path cost rank",
-  x_label = "Path", y_label = "Cost rank",
-  y_min = 0, legend = "bottom",
-  native = list(animation = FALSE)
+drawn <- scope_scenes[[1]]
+scope_scene <- Scene(
+  drawn$nodes, relationships = drawn$edges[, .(id, source, target)], layout = "layered",
+  TitleParams = TitleParams(text = drawn$title)
 )
-
-scope_board <- vi_board(list(
-  vi_panel(scope_scene, row = 1L, col = 1L, colspan = 2L, height = "720px"),
-  vi_panel(scope_feasible, row = 2L, col = 1L, height = "420px"),
-  vi_panel(scope_costs, row = 2L, col = 2L, height = "420px")
-), columns = 2L)
+scope_feasible <- Bars(
+  scope_outcome_dt, x = "outcome", y = "feasible", group = "inquiry",
+  TitleParams = TitleParams(text = "Returned outcome feasibility")
+)
+scope_costs <- Bars(
+  scope_path_dt, x = "path", y = "cost_rank", group = "inquiry",
+  TitleParams = TitleParams(text = "Returned path cost rank")
+)
+scope_board <- Display(
+  list(scene = scope_scene, feasible = scope_feasible, costs = scope_costs),
+  columns = 2L
+)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(scope_board))
+  print(scope_board)
 }

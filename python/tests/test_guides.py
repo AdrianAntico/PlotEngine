@@ -81,9 +81,9 @@ def test_supplied_point_annotation_reverses_and_keeps_native_marks(tmp_path):
     assert marks(o._evolve(index=1)) == marks(w) and o.data().equals(d)
     assert marks(w)[1]['name'] == 'Supplied {c} state'
 
-@pytest.mark.parametrize('point', [['x'], ['x', 'y'], ['x', 'y', 'missing']])
-def test_point_role_shape_refuses(point):
-    with pytest.raises(ValueError, match='GuideParams|VI_GUIDE|VI_MAPPING'):
+@pytest.mark.parametrize('point,message', [(['x'], 'GuideParams limits/point require exact supplied column tuples'), (['x', 'y'], 'GuideParams limits/point require exact supplied column tuples'), (['x', 'y', 'missing'], 'VI_MAPPING: missing columns')])
+def test_point_role_shape_refuses(point, message):
+    with pytest.raises(ValueError, match=message):
         _engine_Points(supplied(), 'x', 'y')._evolve(time='t', keys='id', guide=_guide_value(GuideParams(point=point)))
 
 @pytest.mark.parametrize('x,y,note', [(None, 1.0, 'partial'), (float('inf'), 1.0, 'infinite'), (0.1, 1.0, 2)])

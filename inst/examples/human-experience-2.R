@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Rscript <installed-package>/examples/human-experience-2.R NEW_OUTPUT_DIRECTORY
 library(PlotEngine)
 library(data.table)

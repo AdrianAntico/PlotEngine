@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # High-level API direction: hybrid
 
 The supported direction is familiar named constructors plus composable layers over one retained representation. This is an engineering selection based on the existing 13-task/91-cell competitive study and working implementations, not a claim that human first-use superiority has been measured. Historical study results and scores remain unchanged.

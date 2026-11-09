@@ -2,12 +2,11 @@
 
 source_example <- function(file) {
   env <- new.env(parent = globalenv())
-  ns <- asNamespace("PlotEngine")
-  for (name in ls(ns, all.names = TRUE)) {
-    obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
-    if (is.function(obj)) assign(name, obj, envir = env)
-  }
-  sys.source(system.file("examples", file, package="PlotEngine", mustWork=TRUE), env)
+  path <- system.file("examples", file, package = "PlotEngine", mustWork = TRUE)
+  imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
+  packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
+  for (package in packages) testthat::skip_if_not_installed(package)
+  sys.source(path, env)
   env
 }
 
@@ -49,7 +48,14 @@ testthat::test_that("probability charts use returned ordinates", {
   testthat::expect_equal(outside, 0)
   testthat::expect_s3_class(env$probability_surface, "vi_chart")
   testthat::expect_identical(env$probability_surface$option$viVisualMotion, FALSE)
-  testthat::expect_identical(env$probability_motion$x$option$viVisualMotion, "matched-vertices")
+  testthat::expect_s3_class(env$probability_motion, "vi_board")
+  testthat::expect_equal(
+    env$probability_scale_dt[time == 1L & vertex == 1L, z],
+    ProbabilityEngine::pe_pdf(
+      ProbabilityEngine::pe_revision("normal", 0, 0.6),
+      env$probability_scale_dt[time == 1L & vertex == 1L, x]
+    )
+  )
   testthat::expect_s3_class(env$probability_board, "vi_board")
 })
 

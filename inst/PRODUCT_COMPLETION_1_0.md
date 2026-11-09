@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Product Completion integration candidate
 
 This candidate integrates Grok scene/composition 37b20ca7b32248914c012a4539c93e038e0dd1cf plus layout/connector successor 075582960076831d1fb436a30775d4793b38d300 and its named-painter prerequisite f2a263b, on PR11 source 16e8c7ff0f88f5b135bc361e868ce2a3255a687f. Dots' supplied relationship/process/frame implementations remain unchanged, including aaa52d27.

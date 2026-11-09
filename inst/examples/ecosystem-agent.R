@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Intent, discovery, supplied package returns, a rendered board, then a presentation change.
 # The Intelligence calls live in the package examples. This script does not recompute them.
 library(PlotEngine)

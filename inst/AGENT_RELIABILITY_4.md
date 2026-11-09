@@ -12,27 +12,16 @@ Discover()
 Discover("Network")
 ```
 
-Run the installed portable demonstration with a new output directory:
+The installed file `examples/agent-reliability.R` is an archived demonstration from this increment. It is not the current procedure. Current construction is `Discover()` plus an exported constructor. A later edit is `Update()`. A multi-chart page is `Display()`. Playback of a retained chart is `World()`. `Save`, `Open`, and `Export` keep and share it.
 
-```r
-example <- system.file("examples","agent-reliability.R",
-                       package="PlotEngine",mustWork=TRUE)
-system2(file.path(R.home("bin"),"Rscript"),
-        c(shQuote(example),shQuote("network-review")))
-```
+The shipped snapshots are actual previously executed package outputs, not fresh package calls on the reader's machine. Their manifests identify versions, the calls that were public then, supplied versus computed fields, and limits.
 
-It registers a semantic design, constructs and modifies the same board, checks supplied-column equality, and exports initial/modified HTML, the portable specification, designs and inspection results. The shipped snapshots are actual previously executed public package outputs, not fresh package calls on the reader's machine. Their manifests identify versions, public calls, supplied versus computed fields and limits.
+Important distinctions from that frozen record:
 
-`data_refs` filters only exact external names already available to the caller. It does not inspect tables, rename columns, infer meanings or validate scientific results. Full and compact cards both carry the same binding requirements. For a changed specification, use the existing `vi_spec_validate()` and `vi_spec_inspect()` interfaces.
-
-Important distinctions:
-
-- `data` is a dataset name; `mapping` values are column names. `args$title` is literal text. An exact `list(data_ref="name")` inside arguments refers to an external object.
 - Numeric ordinates cannot represent categorical node states without a separately supplied numeric representation. The network example uses returned numeric counts, not invented state codes.
-- `design` is a registered name with `designs=registry`. It is not the design object itself.
-- `frames$time`, `keys` and `scenario` are column references. Selecting a supplied time is a separate operation; absent times do not imply interpolation. In `vi_prepare_frames`, a constant supplied state meaning belongs in metadata, while `state_kind` names a column.
-- `vi_spec_modify` replaces complete child/layer lists; `vi_spec_patch` merges named fields. A board's title belongs on its child charts or exported page, not an unsupported board argument.
-- FinancialIntelligence 0.4.4 omits `mc$summary$se`. VI now preserves missingness as `NA` and `se_status="not_supplied"`; it does not estimate a standard error from payoffs.
+- `time`, `keys`, and `scenario` are column references on `World`. Selecting a supplied time is `Seek`. Absent times do not imply interpolation.
+- A display title belongs on its child charts through `TitleParams`, or on `Display(titles=)`.
+- FinancialIntelligence 0.4.4 omits `mc$summary$se`. The financial chart preserves missingness as `NA` and `se_status="not_supplied"`. It does not estimate a standard error from payoffs.
 
 ## Frozen fresh-agent results
 

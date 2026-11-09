@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Trusted inputs and direct plotting - 0.3.0 candidate
 
 Supply data and variable names directly:

@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Optional real-owner example. No owner package is a new VI dependency.
 library(PlotEngine)
 library(data.table)

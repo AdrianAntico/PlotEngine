@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Frozen, actual NetworkIntelligence output snapshot; see its source manifest.
 # This example performs no new analytical estimation or upstream package calls.
 library(PlotEngine)

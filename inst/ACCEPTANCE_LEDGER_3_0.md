@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Acceptance ledger 3.0
 
 This ledger is the source-backed record for the schema, discovery, and qualification-evidence closure. It does not award a readiness score. A passing example, a catalog row, or an implemented constructor is not an exhaustive release qualification.

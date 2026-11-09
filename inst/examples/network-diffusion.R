@@ -50,15 +50,13 @@ structure_nodes <- data.table(
   height = 9,
   group = unname(component_of[network_graph$nodes])
 )
-network_structure <- vi_scene(
-  structure_nodes, scene_edges,
-  style = list(route = "orthogonal", background = "#f5f7fb", label_color = "#f8fafc"),
-  title = paste0(
+network_structure <- Scene(
+  structure_nodes, relationships = scene_edges, layout = "layered",
+  TitleParams = TitleParams(text = paste0(
     network_components$payload$n_components,
     " components. Giant: ",
     paste(network_components$payload$giant, collapse = ", ")
-  ),
-  layout = "layered", transition = FALSE
+  ))
 )
 
 trajectory <- rbindlist(list(
@@ -69,71 +67,42 @@ setnames(trajectory, "t", "time")
 trajectory[, time := as.integer(time)]
 trajectory[, node := as.character(node)]
 trajectory[, state := as.character(state)]
-network_frames <- vi_prepare_frames(trajectory, "time", "node", scenario = "scenario")
-network_state <- vi_evolution(
-  function(frame) {
-    rows <- as.data.table(frame$data)
-    nodes <- data.table(
-      id = rows$node,
-      label = paste0(rows$node, " · ", rows$state),
-      fill = unname(state_fill[rows$state]),
-      height = 9,
-      group = unname(component_of[rows$node])
-    )
-    vi_scene(
-      nodes, scene_edges,
-      style = list(route = "orthogonal", background = "#f5f7fb", label_color = "#f8fafc"),
-      title = paste0(
-        rows$scenario[[1]], " · t = ", rows$time[[1]],
-        " · associative SIR, weight ignored"
-      ),
-      layout = "layered", transition = TRUE
-    )
-  },
-  network_frames,
-  labels = paste0(network_frames$frame_keys$scenario, ", t = ", network_frames$frame_keys$time),
-  interval = 900, loop = FALSE, autoplay = FALSE, show_controls = TRUE,
-  playback_group = "network-diffusion", elementId = "network-state"
+start_rows <- trajectory[scenario == "certain" & time == 0L]
+network_state <- Scene(
+  data.table(id = start_rows$node, label = paste0(start_rows$node, " · ", start_rows$state)),
+  relationships = scene_edges, layout = "layered",
+  TitleParams = TitleParams(text = "certain · t = 0 · associative SIR, weight ignored")
 )
 
 counts <- trajectory[, .N, by = .(scenario, time, state)]
 counts[, series := paste(scenario, state)]
-network_counts <- vi_line(
-  counts, "time", "N", group = "series",
-  title = "Node counts by returned state",
-  x_label = "Step", y_label = "Nodes",
-  x_min = 0, y_min = 0, y_max = 7, legend = "bottom",
-  native = list(animation = FALSE)
+network_counts <- Lines(
+  counts, x = "time", y = "N", group = "series",
+  TitleParams = TitleParams(text = "Node counts by returned state")
 )
 
 reach <- data.table(
   node = names(diffusion_ensemble$payload$reach_frequency),
   reach_frequency = round(unname(diffusion_ensemble$payload$reach_frequency), 4)
 )
-network_reach <- vi_bar(
-  reach, "node", "reach_frequency",
-  title = "Ensemble reach under the assumed process",
-  x_label = "Node", y_label = "Share of seeds reached",
-  y_min = 0, y_max = 1,
-  native = list(animation = FALSE)
+network_reach <- Bars(
+  reach, x = "node", y = "reach_frequency",
+  TitleParams = TitleParams(text = "Ensemble reach under the assumed process")
 )
 network_between <- data.table(node = names(node_betweenness), betweenness = unname(node_betweenness))
-network_betweenness <- vi_bar(
-  network_between, "node", "betweenness",
-  title = "Returned betweenness",
-  x_label = "Node", y_label = "Betweenness",
-  y_min = 0, legend = "bottom",
-  native = list(animation = FALSE)
+network_betweenness <- Bars(
+  network_between, x = "node", y = "betweenness",
+  TitleParams = TitleParams(text = "Returned betweenness")
 )
 
-network_board <- vi_board(list(
-  vi_panel(network_state, row = 1L, col = 1L, height = "640px"),
-  vi_panel(network_structure, row = 1L, col = 2L, height = "640px"),
-  vi_panel(network_counts, row = 2L, col = 1L, height = "420px"),
-  vi_panel(network_reach, row = 2L, col = 2L, height = "420px"),
-  vi_panel(network_betweenness, row = 3L, col = 1L, colspan = 2L, height = "380px")
-), columns = 2L)
+network_board <- Display(
+  list(
+    state = network_state, structure = network_structure, counts = network_counts,
+    reach = network_reach, betweenness = network_betweenness
+  ),
+  columns = 2L
+)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(network_board))
+  print(network_board)
 }

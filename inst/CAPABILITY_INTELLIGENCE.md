@@ -12,9 +12,7 @@ The catalog remains `catalog/visualization-capabilities-0.3.0.json`; its RDS is 
 
 ## Runnable installed demonstrations
 
-Run `Rscript <installed-package>/examples/intent-discovery.R NEW_OUTPUT_DIRECTORY`. It discovers and constructs supplied effect intervals, ternary compositions, surface maps and exact sections, vector geometry, forecast interval fans and contour boundaries, plus an ordinary shared-spec comparison board and supplied-state evolution. Output includes portable HTML bundles, JSON specifications and RDS readback inputs. [Source](examples/intent-discovery.R). [Actual browser evidence](examples/intent-discovery/README.md).
-
-For actual upstream outputs, run `Rscript <installed-package>/examples/ecosystem-discovery.R NEW_OUTPUT_DIRECTORY` with ProbabilityEngine and MathematicalIntelligence installed explicitly. This evaluates their public functions upstream and passes their returned ordinates/trajectory unchanged into the same discovered VI specifications. It does not make either package a VI dependency. [Source](examples/ecosystem-discovery.R).
+Current construction is `Discover()` and the exported constructors. `examples/intent-discovery.R` and `examples/ecosystem-discovery.R` are archived demonstrations of an earlier specification compiler. They are not the procedure to run. Their browser evidence remains under `examples/intent-discovery/`. Upstream packages are not PlotEngine dependencies. Pass their returned ordinates to `Lines`, `Bars`, `Heatmap`, `Forest`, `Surface3D`, `Scene`, or `World` unchanged.
 
 All 16 scientific sprint workflows are linked from discovery records, including example-only composed capabilities. [Complete runnable workflow index](FOUR_HOUR_PRODUCT_SPRINT.md). Historical transition and ensemble workflows remain distinct from new scientific adapters. A `WORKFLOW_ONLY` match directs to an existing workflow rather than pretending it is a standalone shared-spec constructor. `CATALOG_ONLY` records preserve the wider maintained inventory; they do not manufacture executable templates. Default discovery excludes roadmap/deferred records; `include_unavailable=TRUE` retains their explicit status.
 

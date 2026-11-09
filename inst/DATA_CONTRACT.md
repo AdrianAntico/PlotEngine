@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Dots data contract 0.1.0
 
 This contract extends, and does not change, inst/CONTRACT.md. Native preparation returns data.table. Prepared envelopes copy their inputs and carry scientific metadata separately from native ECharts options. Codex accepted the envelope and owns durable high-level envelope retention, inspection and constructor-time vi_validate_data calls. A bare widget/HTML is not the scientific result.

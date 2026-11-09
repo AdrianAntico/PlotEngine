@@ -102,76 +102,44 @@ ranking_hetero <- ranking_hetero[match(ranking_hetero_point$order, item)]
 ranking_point_leader <- ranking_point$order[[1]]
 ranking_probability_leader <- names(ranking_best$probabilities)[[which.max(ranking_best$probabilities)]]
 ranking_expected_leader <- names(ranking_expected$expected_rank)[[which.min(ranking_expected$expected_rank)]]
-ranking_point_chart <- vi_bar(
-  ranking_disagreement, "item", c("point", "p_best"),
-  y_axis = c(0L, 1L),
-  title = paste0(
+ranking_point_chart <- Bars(
+  ranking_disagreement, x = "item", y = c("point", "p_best"), y_axis = c(0L, 1L),
+  TitleParams = TitleParams(text = paste0(
     "Point ", ranking_point_leader,
     ". P(best) ", ranking_probability_leader,
     ". Rank ", ranking_expected_leader, "."
-  ),
-  x_label = "Item", y_label = "Point", secondary_label = "P(best)",
-  legend = "bottom",
-  tooltip_digits = 6L,
-  series_options = ranking_bars,
-  native = list(animation = FALSE)
+  ))
 )
-ranking_heatmap <- vi_heatmap(
-  ranking_pair_table, "other", "item", "probability",
-  domain = c(0, 1), colors = c("#e7eef8", "#1d4e89"),
-  title = "Returned P(item > other), rounded to 4 decimals"
+ranking_heatmap <- Heatmap(
+  ranking_pair_table, x = "other", y = "item", value = "probability",
+  domain = c(0, 1),
+  TitleParams = TitleParams(text = "Returned P(item > other), rounded to 4 decimals")
 )
-ranking_setting_chart <- vi_bar(
-  ranking_settings, "item", "probability", group = "setting",
-  title = "Independence and the supplied Gaussian copula",
-  x_label = "Item", y_label = "P(best)",
-  legend = "bottom",
-  palette = c("#1d4e89", "#e07a2f"),
-  tooltip_digits = 6L,
-  series_options = ranking_bars,
-  metadata = list(units = list(list(ref = vi_ref("probability"), unit = "probability"))),
-  native = list(animation = FALSE)
+ranking_setting_chart <- Bars(
+  ranking_settings, x = "item", y = "probability", group = "setting",
+  TitleParams = TitleParams(text = "Independence and the supplied Gaussian copula")
 )
-ranking_forest <- vi_forest(
+ranking_forest <- Forest(
   ranking_interval, label = "item", estimate = "probability",
   lower = "lower", upper = "upper",
-  kind = "returned copula interval",
-  title = "Copula P(best) and the returned interval ends",
-  x_label = "P(best)"
+  TitleParams = TitleParams(text = "Copula P(best) and the returned interval ends")
 )
-ranking_hetero_chart <- vi_bar(
-  ranking_hetero, "item", c("point", "p_best"),
-  y_axis = c(0L, 1L),
-  title = "Heterogeneous laws. Point and P(best) are both returned.",
-  x_label = "Item", y_label = "Point", secondary_label = "P(best)",
-  legend = "bottom",
-  tooltip_digits = 6L,
-  series_options = ranking_bars,
-  native = list(animation = FALSE)
+ranking_hetero_chart <- Bars(
+  ranking_hetero, x = "item", y = c("point", "p_best"), y_axis = c(0L, 1L),
+  TitleParams = TitleParams(text = "Heterogeneous laws. Point and P(best) are both returned.")
 )
-
-ranking_spec <- vi_spec(
-  "Bars", "ranking_settings",
-  mapping = list(XVar = "item", YVar = "probability"),
-  args = list(
-    group = "setting",
-    title = "Returned probability of being best",
-    y_label = "P(best)",
-    legend = "bottom"
-  )
+ranking_compiled <- Bars(
+  ranking_settings, x = "item", y = "probability", group = "setting",
+  TitleParams = TitleParams(text = "Returned probability of being best")
 )
-ranking_compiled <- vi_spec_render(
-  ranking_spec, list(ranking_settings = ranking_settings), render = FALSE
+ranking_board <- Display(
+  list(
+    point = ranking_point_chart, pairs = ranking_heatmap, settings = ranking_setting_chart,
+    interval = ranking_forest, hetero = ranking_hetero_chart
+  ),
+  columns = 2L
 )
-
-ranking_board <- vi_board(list(
-  vi_panel(ranking_point_chart, row = 1L, col = 1L, height = "460px"),
-  vi_panel(ranking_heatmap, row = 1L, col = 2L, height = "460px"),
-  vi_panel(ranking_setting_chart, row = 2L, col = 1L, height = "440px"),
-  vi_panel(ranking_forest, row = 2L, col = 2L, height = "440px"),
-  vi_panel(ranking_hetero_chart, row = 3L, col = 1L, colspan = 2L, height = "420px")
-), columns = 2L)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(ranking_board))
+  print(ranking_board)
 }

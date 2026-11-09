@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Rscript <installed-package>/examples/product-experience-3.R NEW_DIRECTORY
 library(PlotEngine)
 invisible(vi_config(trust = TRUE))

@@ -1,3 +1,5 @@
+# Archived instructions. Not current. Current discovery is Discover().
+
 # Agent usability 2.0
 
 Discover from declared intent, supplied roles and representation, then use the existing shared specification. No column-name inference, scientific estimation, second registry or compiler is involved.

@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # High-level authoring and capability discovery, 0.1.0
 
 The first public subset authors native ECharts options without a piping grammar.

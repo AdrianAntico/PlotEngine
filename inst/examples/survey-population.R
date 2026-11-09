@@ -64,53 +64,27 @@ if (any(!is.finite(survey_results$total)) || any(!is.finite(survey_results$se)))
 survey_totals <- survey_results[method != "horvitz_thompson_no_psu"]
 survey_errors <- survey_results[method %in% c("horvitz_thompson", "horvitz_thompson_no_psu")]
 
-survey_weight_chart <- vi_bar(
-  survey_design, "unit", "weight", group = "stratum",
-  title = "Supplied weights. These bars are the design, not an estimate.",
-  x_label = "Sample unit", y_label = "Supplied weight",
-  legend = "bottom",
-  palette = c("#1d4e89", "#0e8f7a", "#e07a2f"),
-  native = list(animation = FALSE)
+survey_weight_chart <- Bars(
+  survey_design, x = "unit", y = "weight", group = "stratum",
+  TitleParams = TitleParams(text = "Supplied weights. These bars are the design, not an estimate.")
 )
-survey_total_chart <- vi_bar(
-  survey_totals, "method", "total", group = "design",
-  title = "Returned population totals. GREG has no auxiliary on this install.",
-  x_label = "Estimator", y_label = "Population total",
-  legend = "bottom",
-  palette = c("#1d4e89", "#c4962c"),
-  native = list(animation = FALSE)
+survey_total_chart <- Bars(
+  survey_totals, x = "method", y = "total", group = "design",
+  TitleParams = TitleParams(text = "Returned population totals. GREG has no auxiliary on this install.")
 )
-survey_se_chart <- vi_bar(
-  survey_errors, "method", "se", group = "design",
-  title = "Returned standard errors. No interval was constructed.",
-  x_label = "Horvitz-Thompson call", y_label = "Standard error",
-  legend = "bottom",
-  palette = c("#1d4e89", "#c4962c"),
-  tooltip_digits = 6L,
-  series_options = survey_bars,
-  native = list(animation = FALSE)
+survey_se_chart <- Bars(
+  survey_errors, x = "method", y = "se", group = "design",
+  TitleParams = TitleParams(text = "Returned standard errors. No interval was constructed.")
 )
-
-survey_spec <- vi_spec(
-  "Bars", "survey_totals",
-  mapping = list(XVar = "method", YVar = "total"),
-  args = list(
-    group = "design",
-    title = "Returned population totals",
-    y_label = "Population total",
-    legend = "bottom"
-  )
+survey_compiled <- Bars(
+  survey_totals, x = "method", y = "total", group = "design",
+  TitleParams = TitleParams(text = "Returned population totals")
 )
-survey_compiled <- vi_spec_render(
-  survey_spec, list(survey_totals = survey_totals), render = FALSE
+survey_board <- Display(
+  list(weights = survey_weight_chart, totals = survey_total_chart, errors = survey_se_chart),
+  columns = 2L
 )
-
-survey_board <- vi_board(list(
-  vi_panel(survey_weight_chart, row = 1L, col = 1L, colspan = 2L, height = "440px"),
-  vi_panel(survey_total_chart, row = 2L, col = 1L, height = "460px"),
-  vi_panel(survey_se_chart, row = 2L, col = 2L, height = "460px")
-), columns = 2L)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(survey_board))
+  print(survey_board)
 }

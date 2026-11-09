@@ -1,3 +1,5 @@
+# Archived instructions. Not current. Current discovery is Discover().
+
 # Agent effectiveness 3.0
 
 Start with `vi_discover()` for a short structured guide, then ask for an explicit supplied analytical intent with `compact=TRUE, executable=TRUE`. No column-name guessing or scientific estimation occurs.

@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Runnable installed-package example. Optional argument: NEW export directory.
 library(PlotEngine)
 library(data.table)

@@ -40,31 +40,24 @@ frontier_choices <- rbindlist(lapply(c(8, 12, 16), function(resource) {
   )
 }))
 
-frontier_curve <- vi_line(
-  frontier_states, "resource", "outcome",
-  title = "Returned frontier. A selected state is not permission to act.",
-  x_label = "Resource", y_label = "Outcome",
-  native = list(animation = FALSE)
+frontier_curve <- Lines(
+  frontier_states, x = "resource", y = "outcome",
+  TitleParams = TitleParams(text = "Returned frontier. A selected state is not permission to act.")
 )
-frontier_marginal <- vi_line(
-  frontier_states, "resource", "marginal",
-  title = "Returned marginal outcome",
-  x_label = "Resource", y_label = "Marginal",
-  native = list(animation = FALSE)
+frontier_marginal <- Lines(
+  frontier_states, x = "resource", y = "marginal",
+  TitleParams = TitleParams(text = "Returned marginal outcome")
 )
-frontier_selected <- vi_scatter(
-  frontier_choices, "resource", "outcome", group = "choice", symbol_size = 16,
-  title = "Selections at requested resources 8, 12, and 16",
-  x_label = "Selected resource", y_label = "Selected outcome",
-  legend = "bottom", native = list(animation = FALSE)
+frontier_selected <- Points(
+  frontier_choices, x = "resource", y = "outcome", group = "choice",
+  TitleParams = TitleParams(text = "Selections at requested resources 8, 12, and 16")
 )
 
-frontier_board <- vi_board(list(
-  vi_panel(frontier_curve, row = 1L, col = 1L, height = "460px"),
-  vi_panel(frontier_marginal, row = 1L, col = 2L, height = "460px"),
-  vi_panel(frontier_selected, row = 2L, col = 1L, colspan = 2L, height = "420px")
-), columns = 2L)
+frontier_board <- Display(
+  list(curve = frontier_curve, marginal = frontier_marginal, selected = frontier_selected),
+  columns = 2L
+)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(frontier_board))
+  print(frontier_board)
 }

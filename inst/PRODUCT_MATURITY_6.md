@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Product Maturity 6.0
 
 Status: **PARTIAL; Product-Ready 8+ is not demonstrated.**

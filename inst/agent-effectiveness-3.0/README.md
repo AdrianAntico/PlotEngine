@@ -1,4 +1,6 @@
-# Source-bound agent evidence
+# Archived evidence. Not current instructions.
+
+Source-bound agent evidence. Do not treat the scripts, logs, or copied guidance in this directory as the current API. Current discovery is `Discover()` in `AGENT_USABILITY.md` and `AGENT_EFFECTIVENESS.md`.
 
 Baseline: 10b762b6fd49fd21b33473746c7f237ba3e15687. Follow-up: dab3e220b05548fc9047ea38b680a366ed60ea43. Original scripts/logs/reports are byte-preserved copies; absolute bootstrap paths describe the execution environment and are not portable entry points. Use ../examples/agent-effectiveness scripts for installed execution.
 

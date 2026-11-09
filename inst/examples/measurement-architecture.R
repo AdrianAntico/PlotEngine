@@ -91,67 +91,44 @@ measurement_abilities <- rbindlist(list(
   )
 ))
 
-measurement_reliability_chart <- vi_bar(
-  measurement_reliability, "label", "value",
-  title = paste0(
+measurement_reliability_chart <- Bars(
+  measurement_reliability, x = "label", y = "value",
+  TitleParams = TitleParams(text = paste0(
     measurement_qualification$payload$relation,
     ". Confidence ", measurement_qualification$confidence, "."
-  ),
-  x_label = "Installed example", y_label = "Returned value",
-  tooltip_digits = 6L,
-  series_options = measurement_bars,
-  native = list(animation = FALSE)
+  ))
 )
-measurement_share_chart <- vi_bar(
-  measurement_shares, "component", "variance_share",
-  title = paste0(
+measurement_share_chart <- Bars(
+  measurement_shares, x = "component", y = "variance_share",
+  TitleParams = TitleParams(text = paste0(
     "First share ",
     format(measurement_dim$payload$first_share, digits = 3),
     ". Alpha is not validity."
-  ),
-  x_label = "Component", y_label = "Variance share",
-  tooltip_digits = 6L,
-  series_options = measurement_bars,
-  native = list(animation = FALSE)
+  ))
 )
-measurement_item_chart <- vi_bar(
-  measurement_correlations, "item", "correlation",
-  title = "Corrected item-total correlations",
-  x_label = "Item", y_label = "Correlation",
-  tooltip_digits = 6L,
-  series_options = measurement_bars,
-  native = list(animation = FALSE)
+measurement_item_chart <- Bars(
+  measurement_correlations, x = "item", y = "correlation",
+  TitleParams = TitleParams(text = "Corrected item-total correlations")
 )
-measurement_ability_chart <- vi_scatter(
-  measurement_abilities, "respondent", "ability", group = "model",
-  title = paste0(
+measurement_ability_chart <- Points(
+  measurement_abilities, x = "respondent", y = "ability", group = "model",
+  TitleParams = TitleParams(text = paste0(
     "Returned abilities. ", measurement_omitted,
     " non-finite Rasch MLEs are omitted."
+  ))
+)
+measurement_compiled <- Bars(
+  measurement_reliability, x = "label", y = "value",
+  TitleParams = TitleParams(text = "Returned reliability")
+)
+measurement_board <- Display(
+  list(
+    reliability = measurement_reliability_chart, shares = measurement_share_chart,
+    items = measurement_item_chart, ability = measurement_ability_chart
   ),
-  x_label = "Respondent", y_label = "Ability",
-  x_rotate = 70, legend = "bottom", symbol_size = 9,
-  palette = c("#1d4e89", "#e07a2f"),
-  native = list(animation = FALSE)
+  columns = 2L
 )
-
-measurement_spec <- vi_spec(
-  "Bars", "measurement_reliability",
-  mapping = list(XVar = "label", YVar = "value"),
-  args = list(title = "Returned reliability", y_label = "Returned value")
-)
-measurement_compiled <- vi_spec_render(
-  measurement_spec,
-  list(measurement_reliability = measurement_reliability),
-  render = FALSE
-)
-
-measurement_board <- vi_board(list(
-  vi_panel(measurement_reliability_chart, row = 1L, col = 1L, height = "460px"),
-  vi_panel(measurement_share_chart, row = 1L, col = 2L, height = "460px"),
-  vi_panel(measurement_item_chart, row = 2L, col = 1L, height = "420px"),
-  vi_panel(measurement_ability_chart, row = 2L, col = 2L, height = "420px")
-), columns = 2L)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(measurement_board))
+  print(measurement_board)
 }

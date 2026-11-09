@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Rscript entity-evolution.R NEW_EXPORT_DIRECTORY
 library(PlotEngine);library(data.table)
 registry<-data.table(time=c(0,3,6,9))

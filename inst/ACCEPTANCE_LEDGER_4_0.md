@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 Current disposition: [the 6.0 acceptance register](ACCEPTANCE_LEDGER_6_0.md). This file keeps the 4.0 and 5.0 witnesses. The 6.0 register does not re-award the statuses below.
 
 # Acceptance ledger 4.0

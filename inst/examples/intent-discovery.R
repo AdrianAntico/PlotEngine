@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Rscript <installed>/examples/intent-discovery.R NEW_OUTPUT_DIRECTORY
 # Discovery supplies specifications; the shared compiler supplies every chart.
 library(PlotEngine)

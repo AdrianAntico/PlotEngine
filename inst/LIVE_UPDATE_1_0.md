@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Simple plotting and public live updates
 
 The selected API is hybrid: familiar named charts, composable layers and complete native access. Data and estimates are prepared upstream; VI maps and transmits supplied values without fitting or rechecking statistical correctness.

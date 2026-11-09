@@ -8,7 +8,17 @@ test_that("all declared public configuration surfaces have installed signatures"
    ctor<-paste0(toupper(substr(f$constructor,1,1)),substring(f$constructor,2),'Params')
    child<-if(identical(ctor,'AxisParams'))AxisParams(axis='y') else getExportedValue('PlotEngine',ctor)()
    context<-paste0(if(kind=='constructors')'config:'else'operation:',owner)
-   if(!identical(owner,'axis'))expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(list(child)),key)),'matching')
+   admitted<-tryCatch(PlotEngine:::.pe_public_values(context,stats::setNames(list(list(child)),key)),error=function(e)e)
+   if(identical(owner,'axis')){
+    # A raw list is the per-axis form: one matching child for each targeted axis.
+    expect_false(inherits(admitted,'error'))
+    stored<-admitted[[f$native]]
+    expect_true(is.list(stored))
+    expect_true(all(vapply(stored,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),f$constructor),logical(1))))
+   } else {
+    expect_s3_class(admitted,'error')
+    expect_match(conditionMessage(admitted),'matching')
+   }
    if(isTRUE(f$array)&&f$constructor!='dataZoom') {
     got<-PlotEngine:::.pe_public_values(context,stats::setNames(list(ComponentsParams(child)),key));expect_true(is.list(got[[f$native]]));seen<-seen+1L
    }

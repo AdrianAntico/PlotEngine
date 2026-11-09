@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # PlotEngine 0.1.1: prepared chart capabilities
 
 The public API takes copied, validated `vi_prepared_data` envelopes. Scientific

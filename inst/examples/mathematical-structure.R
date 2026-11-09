@@ -29,26 +29,21 @@ math_states <- rbindlist(list(
   data.table(method = "euler", t = math_euler$payload$times,
     y1 = math_euler$payload$y[, 1], y2 = math_euler$payload$y[, 2])
 ))
-math_phase <- vi_line(
-  math_states, "y1", "y2", group = "method",
-  title = paste0(
+math_phase <- Lines(
+  math_states, x = "y1", y = "y2", group = "method",
+  TitleParams = TitleParams(text = paste0(
     "Returned states. Euler minus RK4 max abs ",
     format(math_rk4$residual$euler_vs_rk4_linf, digits = 4)
-  ),
-  x_label = "State 1", y_label = "State 2",
-  legend = "bottom", theme = "midnight", native = list(animation = FALSE)
+  ))
 )
 math_long <- rbindlist(list(
   math_states[, .(method, t, value = y1, state = "y1")],
   math_states[, .(method, t, value = y2, state = "y2")]
 ))
 math_long[, series := paste(method, state)]
-math_time <- vi_line(
-  math_long, "t", "value", group = "series",
-  title = "Returned state against time",
-  x_label = "Time", y_label = "State",
-  x_min = 0, x_max = 6, legend = "bottom",
-  native = list(animation = FALSE)
+math_time <- Lines(
+  math_long, x = "t", y = "value", group = "series",
+  TitleParams = TitleParams(text = "Returned state against time")
 )
 
 eigen_values <- math_eigen$payload$values
@@ -58,14 +53,12 @@ math_values <- data.table(
   real = Re(eigen_values),
   imag = Im(eigen_values)
 )
-math_spectrum <- vi_scatter(
-  math_values, "real", "imag", group = "pair", symbol_size = 16,
-  title = paste0(
+math_spectrum <- Points(
+  math_values, x = "real", y = "imag", group = "pair",
+  TitleParams = TitleParams(text = paste0(
     "Returned eigenvalues. Max residual ",
     format(math_eigen$residual$max, digits = 3)
-  ),
-  x_label = "Real", y_label = "Imaginary",
-  legend = "bottom", native = list(animation = FALSE)
+  ))
 )
 math_segments <- rbindlist(lapply(seq_len(ncol(eigen_vectors)), function(j) {
   data.table(
@@ -75,34 +68,30 @@ math_segments <- rbindlist(lapply(seq_len(ncol(eigen_vectors)), function(j) {
     imag = c(0, Re(eigen_vectors[2, j]))
   )
 }))
-math_vectors <- vi_line(
-  math_segments, "real", "imag", group = "pair",
-  title = "Returned eigenvectors, drawn from the origin",
-  x_label = "Component 1", y_label = "Component 2",
-  legend = "bottom", native = list(animation = FALSE)
+math_vectors <- Lines(
+  math_segments, x = "real", y = "imag", group = "pair",
+  TitleParams = TitleParams(text = "Returned eigenvectors, drawn from the origin")
 )
 math_steps <- data.table(
   scale = math_sensitivity$payload$scales,
   derivative = math_sensitivity$payload$derivatives
 )
-math_step_chart <- vi_line(
-  math_steps, "scale", "derivative",
-  title = paste0(
+math_step_chart <- Lines(
+  math_steps, x = "scale", y = "derivative",
+  TitleParams = TitleParams(text = paste0(
     "Returned derivative against step scale. Relative spread ",
     format(math_sensitivity$payload$relative_spread, digits = 3)
-  ),
-  x_label = "Step scale", y_label = "Derivative",
-  legend = "bottom", native = list(animation = FALSE)
+  ))
 )
 
-math_board <- vi_board(list(
-  vi_panel(math_phase, row = 1L, col = 1L, height = "460px"),
-  vi_panel(math_time, row = 1L, col = 2L, height = "460px"),
-  vi_panel(math_spectrum, row = 2L, col = 1L, height = "400px"),
-  vi_panel(math_vectors, row = 2L, col = 2L, height = "400px"),
-  vi_panel(math_step_chart, row = 3L, col = 1L, colspan = 2L, height = "380px")
-), columns = 2L)
+math_board <- Display(
+  list(
+    phase = math_phase, time = math_time, spectrum = math_spectrum,
+    vectors = math_vectors, steps = math_step_chart
+  ),
+  columns = 2L
+)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(math_board))
+  print(math_board)
 }

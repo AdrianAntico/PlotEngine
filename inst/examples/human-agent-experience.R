@@ -1,3 +1,4 @@
+# Archived demonstration. Not current instructions. Current calls are Discover(), exported constructors, Update(), Display(), World(), Save(), Open(), and Export().
 # Run against the installed package. Optional argument: NEW output root.
 library(PlotEngine)
 invisible(vi_config(trust = TRUE))

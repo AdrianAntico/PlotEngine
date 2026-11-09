@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # High-level visualization0.2.0
 
 Start with a prepared envelope from the native data helpers. Constructors retain a copied envelope and revalidate it whenever you inspect, render or save. Scientific packages supply their results; these functions do not fit models or calculate uncertainty.

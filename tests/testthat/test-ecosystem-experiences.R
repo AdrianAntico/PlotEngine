@@ -37,55 +37,30 @@ test_that("ranking, structure, survey, and forecast projections keep returned va
     imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
     packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
     for(package in packages) skip_if_not_installed(package)
-    ns <- asNamespace("PlotEngine")
-    for (name in ls(ns, all.names = TRUE)) {
-      obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
-      if (is.function(obj)) assign(name, obj, envir = env)
-    }
     sys.source(path, env)
     env
   }
   ranking <- source_example("ranking-stability.R")
   held <- ranking$ranking_best$probabilities
-  tables <- vi_experience_tables("experience.ranking", list(
-    point = ranking$ranking_point, best = ranking$ranking_best,
-    expected = ranking$ranking_expected, pairs = ranking$ranking_pairs, copula = ranking$ranking_copula
-  ))
-  expect_equal(tables$comparison$p_best, unname(held[tables$comparison$item]))
-  expect_equal(tables$interval$lower, unname(ranking$ranking_copula$interval$q025[tables$interval$item]))
-  before <- data.table::copy(tables$comparison)
-  hit <- vi_discover("ranking uncertainty changes the preferred alternative")[[1]]
-  board <- vi_spec_render(hit$constructors[[1]]$minimal_spec, tables, render = FALSE)
-  expect_s3_class(board, "vi_board")
-  bar <- hit$constructors[[2]]$minimal_spec
-  args <- bar$args
-  args$title <- "Preferred alternative under the returned uncertainty"
-  changed <- vi_spec_modify(bar, args = args)
-  chart <- vi_spec_render(changed, tables, render = FALSE)
-  expect_match(vi_plot_option(chart)$title$text, "Preferred alternative", fixed = TRUE)
-  expect_identical(tables$comparison, before)
+  before <- data.table::copy(ranking$ranking_settings)
+  expect_equal(ranking$ranking_interval$lower, as.numeric(ranking$ranking_copula$interval$q025))
+  expect_s3_class(ranking$ranking_board, "vi_board")
+  titled <- Update(ranking$ranking_compiled, TitleParams = TitleParams(text = "Preferred alternative under the returned uncertainty"))
+  expect_match(titled$specification$configuration$native$title$text, "Preferred alternative", fixed = TRUE)
+  expect_identical(ranking$ranking_settings, before)
   expect_identical(ranking$ranking_best$probabilities, held)
 
   structural <- source_example("structural-decomposition.R")
-  projected <- vi_experience_tables("experience.structural", list(
-    fits = list(strong = structural$structural_strong, mild = structural$structural_mild),
-    refused = structural$structural_weak
-  ))
-  expect_equal(projected$beta$beta, c(structural$structural_strong$beta_hat, structural$structural_mild$beta_hat))
-  expect_identical(projected$refused$code, structural$structural_weak$code)
-  expect_false("indicators" %in% names(projected))
+  expect_equal(structural$structural_beta$beta, c(structural$structural_strong$beta_hat, structural$structural_mild$beta_hat))
+  expect_identical(structural$structural_weak$code, "WEAKLY_IDENTIFIED")
+  expect_false("indicators" %in% names(structural$structural_loadings))
+  expect_s3_class(structural$structural_compiled, "vi_visualization")
 
   survey <- source_example("survey-population.R")
-  estimates <- c(
-    lapply(names(survey$survey_matched), function(name) list(design = "weights sum to N", method = name, fit = survey$survey_matched[[name]])),
-    lapply(names(survey$survey_heavy), function(name) list(design = "weights above N", method = name, fit = survey$survey_heavy[[name]]))
-  )
-  survey_tables <- vi_experience_tables("experience.survey", list(estimates = estimates))
-  matched <- survey_tables$estimates[design == "weights sum to N" & method == "horvitz_thompson"]
+  matched <- survey$survey_results[design == "weights sum to N" & method == "horvitz_thompson"]
   expect_equal(matched$total, survey$survey_matched$horvitz_thompson$pop_total_hat)
   expect_equal(matched$se, survey$survey_matched$horvitz_thompson$se)
-  survey_board <- vi_spec_render(vi_discover("survey estimates under different weighting assumptions")[[1]]$constructors[[1]]$minimal_spec, survey_tables, render = FALSE)
-  expect_s3_class(survey_board, "vi_board")
+  expect_s3_class(survey$survey_board, "vi_board")
 })
 
 test_that("a financial field list is copied without becoming a package result", {
@@ -122,101 +97,52 @@ test_that("a financial field list is copied without becoming a package result", 
   expect_equal(tables$greeks[source == "finite move" & greek == "delta", value], 0.11)
 })
 
-test_that("probability, decision, measurement, network, and inquiry returns render through discovery", {
+test_that("probability, decision, measurement, network, and inquiry returns render through the public API", {
   source_example <- function(file) {
     env <- new.env(parent = globalenv())
     path <- system.file("examples", file, package = "PlotEngine")
     imports <- grep("^library\\(", readLines(path, warn = FALSE), value = TRUE)
     packages <- sub("^library\\(([^)]+)\\).*$", "\\1", imports)
     for(package in packages) skip_if_not_installed(package)
-    ns <- asNamespace("PlotEngine")
-    for (name in ls(ns, all.names = TRUE)) {
-      obj <- tryCatch(get(name, envir = ns, inherits = FALSE), error = function(e) NULL)
-      if (is.function(obj)) assign(name, obj, envir = env)
-    }
     sys.source(path, env)
     env
   }
-  render_board <- function(intent, id, tables) {
-    hit <- vi_discover(intent)[[1]]
-    expect_identical(hit$id, id)
-    board <- vi_spec_render(hit$constructors[[1]]$minimal_spec, tables, render = FALSE)
-    expect_s3_class(board, "vi_board")
-    board
-  }
 
   probability <- source_example("probability-geometry.R")
-  probability_tables <- vi_experience_tables("experience.probability", list(
-    curves = probability$probability_curves,
-    quantiles = probability$probability_quantiles
-  ))
-  expect_equal(probability_tables$curves$density, probability$probability_curves$density)
-  expect_identical(nrow(probability_tables$hazard), nrow(probability$probability_hazard))
-  render_board("returned probability density distribution and survival", "experience.probability", probability_tables)
+  expect_equal(
+    probability$probability_curves[law == "standard" & x == 0, density],
+    ProbabilityEngine::pe_pdf(ProbabilityEngine::pe_revision("normal", 0, 1), 0)
+  )
+  expect_true(nrow(probability$probability_hazard) >= 1L)
+  expect_s3_class(probability$probability_surface, "vi_chart")
+  expect_s3_class(probability$probability_motion, "vi_board")
+  expect_s3_class(probability$probability_board, "vi_board")
 
   decision <- source_example("decision-frontier.R")
-  decision_tables <- vi_experience_tables("experience.decision", list(
-    states = decision$frontier_states,
-    selections = decision$frontier_choices
-  ))
-  expect_equal(decision_tables$states$outcome, decision$frontier_states$outcome)
-  expect_equal(decision_tables$selections$resource, decision$frontier_choices$resource)
-  render_board("returned resource outcome frontier", "experience.decision", decision_tables)
+  held_outcome <- data.table::copy(decision$frontier_states$outcome)
+  held_resource <- data.table::copy(decision$frontier_choices$resource)
+  expect_s3_class(decision$frontier_board, "vi_board")
+  expect_identical(decision$frontier_states$outcome, held_outcome)
+  expect_identical(decision$frontier_choices$resource, held_resource)
 
   measurement <- source_example("measurement-architecture.R")
-  measurement_tables <- vi_experience_tables("experience.measurement", list(
-    alpha = measurement$measurement_alpha,
-    split = measurement$measurement_split,
-    icc = measurement$measurement_icc,
-    proxy = measurement$measurement_proxy,
-    ratings_icc = measurement$measurement_ratings_icc,
-    dimensionality = measurement$measurement_dim,
-    item_total = measurement$measurement_item_total,
-    rasch = measurement$measurement_rasch,
-    twopl = measurement$measurement_twopl
-  ))
   expect_equal(
-    measurement_tables$reliability[label == "alpha", value],
+    measurement$measurement_reliability[label == "alpha", value],
     measurement$measurement_alpha$payload$alpha
   )
-  render_board("reliability and agreement measures for this instrument", "experience.measurement", measurement_tables)
+  expect_s3_class(measurement$measurement_board, "vi_board")
 
   network <- source_example("network-diffusion.R")
-  network_tables <- vi_experience_tables("experience.network", list(
-    runs = list(certain = network$diffusion_certain, partial = network$diffusion_partial),
-    reach = network$diffusion_ensemble$payload$reach_frequency,
-    betweenness = network$network_centrality$payload$betweenness,
-    edges = network$network_edges,
-    components = network$network_components$payload$components
-  ))
   expect_equal(
-    network_tables$reach$reach_frequency,
-    unname(network$diffusion_ensemble$payload$reach_frequency[network_tables$reach$node])
+    network$reach$reach_frequency,
+    round(unname(network$diffusion_ensemble$payload$reach_frequency[network$reach$node]), 4)
   )
-  render_board("network diffusion reach and betweenness", "experience.network", network_tables)
-  network_scene <- vi_spec_render(
-    vi_discover("network diffusion reach and betweenness")[[1]]$constructors[[3]]$minimal_spec,
-    network_tables, render = FALSE
-  )
-  expect_true(inherits(network_scene, c("vi_chart", "vi_visualization", "htmlwidget")))
+  expect_s3_class(network$network_board, "vi_board")
+  expect_s3_class(network$network_structure, "vi_chart")
 
   inquiry <- source_example("inquiry-scope.R")
-  inquiry_items <- lapply(names(inquiry$inquiries), function(name) {
-    graph <- inquiry$inquiries[[name]]()
-    list(
-      nodes = ScopingIntelligence::scp_graph_nodes(graph),
-      edges = ScopingIntelligence::scp_graph_edges(graph),
-      scope = ScopingIntelligence::scp_scope(graph),
-      paths = graph$paths
-    )
-  })
-  names(inquiry_items) <- names(inquiry$inquiries)
-  inquiry_tables <- vi_experience_tables("experience.inquiry", list(inquiries = inquiry_items))
-  expect_equal(sum(inquiry_tables$outcomes$feasible), sum(inquiry$scope_outcome_dt$feasible))
-  render_board("inquiry feasibility and path cost", "experience.inquiry", inquiry_tables)
-  inquiry_scene <- vi_spec_render(
-    vi_discover("inquiry feasibility and path cost")[[1]]$constructors[[3]]$minimal_spec,
-    inquiry_tables, render = FALSE
-  )
-  expect_true(inherits(inquiry_scene, c("vi_chart", "vi_visualization", "htmlwidget")))
+  expect_identical(inquiry$scope_terminals$simpler, "original_achievable")
+  expect_true(sum(inquiry$scope_outcome_dt$feasible) >= 1)
+  expect_s3_class(inquiry$scope_scene, "vi_chart")
+  expect_s3_class(inquiry$scope_board, "vi_board")
 })

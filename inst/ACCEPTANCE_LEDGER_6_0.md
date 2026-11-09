@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Integrated closure ? final candidate
 
 The historical ledger below is preserved verbatim. Its failure counts and unmerged-Dots statements describe its original source, not this integrated candidate.

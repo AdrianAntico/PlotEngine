@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Accelerated product development
 
 Integrated runtime: `0db73dc0382b276550b221a2ca48fddf92e97f1f`. Active development on main; no release promotion or blanket Product-Ready 8+ claim.

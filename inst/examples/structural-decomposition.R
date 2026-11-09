@@ -92,50 +92,32 @@ structural_supplied <- rbindlist(list(
   data.table(index = seq_len(40), series = "mild y1", value = structural_mild_table$y1)
 ))
 
-structural_loading_chart <- vi_bar(
-  structural_loadings, "indicator", "loading", group = "scenario",
-  title = "Returned loadings on two supplied indicator tables",
-  x_label = "Indicator", y_label = "Loading",
-  legend = "bottom",
-  palette = c("#1d4e89", "#0e8f7a"),
-  tooltip_digits = 6L,
-  series_options = structural_bars,
-  native = list(animation = FALSE)
+structural_loading_chart <- Bars(
+  structural_loadings, x = "indicator", y = "loading", group = "scenario",
+  TitleParams = TitleParams(text = "Returned loadings on two supplied indicator tables")
 )
-structural_beta_chart <- vi_bar(
-  structural_beta, "scenario", "beta",
-  title = paste0(
+structural_beta_chart <- Bars(
+  structural_beta, x = "scenario", y = "beta",
+  TitleParams = TitleParams(text = paste0(
     "Returned beta. Weak block: ", structural_weak$code, "."
+  ))
+)
+structural_input_chart <- Lines(
+  structural_supplied, x = "index", y = "value", group = "series",
+  TitleParams = TitleParams(text = "Supplied indicators. Factor scores were not returned.")
+)
+structural_compiled <- Bars(
+  structural_beta, x = "scenario", y = "beta",
+  TitleParams = TitleParams(text = "Returned structural beta")
+)
+structural_board <- Display(
+  list(
+    loadings = structural_loading_chart, beta = structural_beta_chart,
+    supplied = structural_input_chart
   ),
-  x_label = "Supplied table", y_label = "Beta",
-  tooltip_digits = 6L,
-  series_options = structural_bars,
-  native = list(animation = FALSE)
+  columns = 2L
 )
-structural_input_chart <- vi_line(
-  structural_supplied, "index", "value", group = "series",
-  title = "Supplied indicators. Factor scores were not returned.",
-  x_label = "Row", y_label = "Supplied value",
-  legend = "bottom",
-  palette = c("#1d4e89", "#e07a2f", "#0e8f7a"),
-  native = list(animation = FALSE)
-)
-
-structural_spec <- vi_spec(
-  "Bars", "structural_beta",
-  mapping = list(XVar = "scenario", YVar = "beta"),
-  args = list(title = "Returned structural beta", y_label = "Beta")
-)
-structural_compiled <- vi_spec_render(
-  structural_spec, list(structural_beta = structural_beta), render = FALSE
-)
-
-structural_board <- vi_board(list(
-  vi_panel(structural_loading_chart, row = 1L, col = 1L, colspan = 2L, height = "460px"),
-  vi_panel(structural_beta_chart, row = 2L, col = 1L, height = "420px"),
-  vi_panel(structural_input_chart, row = 2L, col = 2L, height = "420px")
-), columns = 2L)
 
 if (sys.nframe() == 0L) {
-  print(vi_board_html(structural_board))
+  print(structural_board)
 }

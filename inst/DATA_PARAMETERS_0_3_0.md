@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Analytical data parameter semantics 0.3.0
 
 The data owner supplies vi_data_settings() and vi_prepare_plot_data(); these do not select the winning public chart API or implement presentation configuration merging. Existing 0.2.0 APIs remain supported. Prepared schema remains 0.1.0.

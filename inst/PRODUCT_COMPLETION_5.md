@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Product Completion 5.0: reliable editing through one lifecycle
 
 Runtime integration: `7ec8c7764e9b912b08044ca2f57716d84c7a0016`.

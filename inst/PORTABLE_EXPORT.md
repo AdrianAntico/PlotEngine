@@ -1,3 +1,5 @@
+> Archived record. Not current instructions. Current calls are `Discover()`, the exported constructors, typed `*Params`, `Update()`, `Display()`, `World()`, `Save()`, `Open()`, and `Export()`.
+
 # Portable displays for application consumers
 
 `vi_export(chart_or_display, path, title=...)` writes a new portable directory containing index.html, local assets, retained notices and manifest.json with SHA-256 file hashes. It accepts an ordinary named-constructor chart, native chart, htmlwidget, board, tabs or sections. The existing widget renderer, callbacks, supplied metadata and frame lifecycle are preserved. No SaaS service, live server, CDN or browser reinitialization mechanism is introduced.

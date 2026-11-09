@@ -103,7 +103,7 @@ def test_aspect_viewport_uses_existing_native_chart_without_axis_edits():
     assert 'aspect-ratio:1' in w.to_html()
     with pytest.raises(_engine_VIError, match='VI_LAYOUT'):
         _engine_Display(main=a, aspects=ComponentsParams(DisplayAspectParams('absent', 1)))
-    with pytest.raises((_engine_VIError, ValueError), match='VI_LAYOUT|ratio'):
+    with pytest.raises(ValueError, match='DisplayAspectParams.ratio must be positive and finite'):
         _engine_Display(main=a, aspects=ComponentsParams(DisplayAspectParams('main', True)))
 
 def test_live_relayout_uses_css_only_and_retains_on_ack(tmp_path):
