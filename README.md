@@ -19,9 +19,21 @@ This comprehensive learning interface restores the original [VisualizationIntell
 
 </details>
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 Regenerate with `python tools/build_readme_m6.py`. [Build and verification instructions](docs/BUILD-VISUAL-ATLAS.md).
+
+## Display showcase
+
+Explore how PlotEngine arranges independently constructed charts. These are actual rendered examples, with complete R and Python programs further below.
+
+| Display type | Preview and example |
+| --- | --- |
+| **Side-by-side charts** | [![Two charts](man/figures/readme-14/display-minimal-python.png)](#example-display-minimal) [R/Python example](#example-display-minimal) |
+| **Configured composition** | [![Configured display](man/figures/readme-14/display-common-python.png)](#example-display-common) [R/Python example](#example-display-common) |
+| **Editable responsive layout** | [![Display relayout](man/figures/readme-14/display-relayout-python.png)](#example-display-relayout) [R/Python example](#example-display-relayout) |
+
+For grid, tab, section and responsive layout controls, see [DisplayParams](docs/DISPLAY-PARAMS.md) and the [full composition examples](#composition). The previews above illustrate installed examples; they do not claim to exhaust every supported layout.
 
 ## Expanded plot types
 
@@ -149,7 +161,7 @@ Themes, parameter discovery, the editable archive, and replacing the table on a 
 
 </details>
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Start here
 
@@ -5842,7 +5854,7 @@ chart <- Gauge(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Statistical and distribution visualizations
 
@@ -7288,7 +7300,7 @@ chart <- Diagnostics(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Multivariate and scientific visualizations
 
@@ -9808,7 +9820,7 @@ chart <- Bar3D(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Relationships and hierarchies
 
@@ -11356,7 +11368,7 @@ chart <- Scene(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Temporal and dynamic visualization
 
@@ -12849,7 +12861,7 @@ chart <- World(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Composition and display
 
@@ -13307,7 +13319,7 @@ chart <- Update(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Customization and advanced APIs
 
@@ -13927,7 +13939,7 @@ option <- DataOnlyOption(
 </details>
 <br clear="all">
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
 
 ## Parameter discovery
 
@@ -19958,4 +19970,4 @@ Expand a related family group; every constructor links to its independent exampl
 - Default single plain 3D titles wrap beside Reset and reserve scene space at narrow widths. Physical camera drag/Reset is verified across Points3D, Path3D and Surface3D. Explicit multi-title, rich and custom layouts remain caller-owned; extremely short or dense scenes are not generally qualified.
 - Documentation execution does not replace independent product qualification. Runtime and scientific contracts are unchanged by this migration. [Current focused closure evidence and bounds](validation/final-closure/README.md).
 
-[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
+[Chart gallery](#chart-gallery) / [Start here](#start-here) / [Three levels](#three-levels) / [Foundational](#foundational) / [Statistical](#statistical) / [Scientific](#scientific) / [Relationships](#relationships) / [Temporal](#temporal) / [Composition](#composition) / [Display showcase](#display-showcase) / [Customization](#advanced) / [Parameters](#parameter-discovery) / [Themes](#themes) / [Lifecycle](#lifecycle) / [Languages](#language-differences) / [API index](#public-api-index) / [Limitations](#limitations)
