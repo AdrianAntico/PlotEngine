@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlotEngine host</title>
+</head>
+<body>
+<p>Host document. The chart is mounted here, not in an iframe.</p>
+<div id="pe-host"></div>
+<!-- Assets(path) writes these scripts. R pages load r-mount.js. Python pages load python-mount.js in that same position. -->
+<script src="assets/vi-layout.js"></script>
+<script src="assets/r-mount.js"></script>
+<script src="assets/echarts.min.js"></script>
+<script src="assets/echarts-gl.min.js"></script>
+<script src="assets/vi-selection.js"></script>
+<script src="assets/vi-live.js"></script>
+<script src="assets/vi-player.js"></script>
+<script src="assets/vi-resize.js"></script>
+<script src="assets/plotengine.js"></script>
+<script src="mount.js"></script>
+</body>
+</html>

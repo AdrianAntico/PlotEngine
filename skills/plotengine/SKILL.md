@@ -26,7 +26,7 @@ Use the installed package. Discover from the exported API, then construct. Do no
 
 - `Update(chart, ...)` changes presentation. It does not replace the supplied values.
 - `Display([...])` composes existing charts. Panel headers are the display titles.
-- `Save` / `Open` round-trip the editable chart. `Export` writes HTML.
+- `Save` / `Open` round-trip the editable chart. `Export` writes HTML. `Assets(path)` copies the runtime scripts. `Mount(chart)` returns the host-page record for `VIR.mount` or `VIPython.mount`.
 - A resize made with the pointer or the arrow keys stays in the browser until Python `chart.capture_size(record)` or R `CaptureSize(chart, record)` stores that box.
 
 ## Recovery
@@ -42,4 +42,5 @@ Use the installed package. Discover from the exported API, then construct. Do no
 
 - Python uses Polars and `None`. R uses data.table and `NULL`.
 - R Shiny uses `Output` and `Render`. Python uses `Live`, `State`, and `Snapshot` for a local session.
+- A host page loads `Assets(path)` and mounts `Mount(chart)` in the host document. R uses `VIR.mount`. Python uses `VIPython.mount`. `Export` remains a standalone page.
 - There is no MCP server. `Discover` plus these calls is the agent interface. The measured comparison is in `docs/AGENT-INTERFACE.md`.

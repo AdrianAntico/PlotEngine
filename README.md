@@ -10,7 +10,7 @@ PlotEngine turns a prepared table into an interactive chart in R and Python. Nam
 - R uses data.table. Python uses Polars.
 - Lines, Bars, Forest, Choropleth, Surface3D, and the other family constructors draw the chart.
 - TitleParams, AxisParams, SeriesParams, LegendParams, TooltipParams, and VisualMapParams customize it. The parameter name is the constructor name. Update edits the chart you hold.
-- Display and DisplayParams place charts and grouped panels. Save and Open keep an editable object. Export writes browser HTML. Nocturne is the default theme.
+- Display and DisplayParams place charts and grouped panels. Save and Open keep an editable object. Export writes a browser page. Assets and Mount place that same chart in a host page. Nocturne is the default theme.
 
 [Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
 
@@ -131,7 +131,7 @@ PlotEngine draws a chart from a table you have already prepared. It is for R and
 
 A forest interval, histogram count, survival curve, and node annotation are supplied columns. PlotEngine does not estimate, bin, smooth analytical data, or roll a hierarchy up. Computing those values stays with you or the analytical package that produced them. Native line smoothing is a drawing choice, not new observations.
 
-The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. Within grouped constructors, use `DisplayParams=DisplayParams(...)`; [typed display settings](docs/DISPLAY-PARAMS.md) expose grids, tabs, sections and responsive layouts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. Nocturne is the first-call default, with 32 installed themes.
+The same idea is available in R with data.table and Python with Polars. Name your table and columns, apply typed native configuration, and edit with `Update`. `Display` composes independently constructed charts. Within grouped constructors, use `DisplayParams=DisplayParams(...)`; [typed display settings](docs/DISPLAY-PARAMS.md) expose grids, tabs, sections and responsive layouts. `World` walks supplied states. `Save` and `Open` preserve an editable object; `Export` creates browser HTML. `Assets(path)` copies the runtime scripts, and `Mount(chart)` returns the record a host page passes to `VIR.mount` in R or `VIPython.mount` in Python. The chart stays in the host document, with its toolbox, zoom, selection, theme, and resize frame. Nocturne is the first-call default, with 32 installed themes.
 
 This comprehensive learning interface restores the original [VisualizationIntelligence README](https://github.com/AdrianAntico/VisualizationIntelligence/blob/bb42b5f25b908d25706591798ade181985b570a1/README.md). Every migrated program constructs and prints its own inputs. Full-size current-package images sit beside the corresponding R/Python code. [Coverage and provenance](inst/examples/plotengine/readme/COVERAGE.json) record every original example, including changed or unsupported interfaces.
 
@@ -19987,6 +19987,8 @@ Expand a related family group; every constructor links to its independent exampl
 | --- | --- |
 | `Update` | Incremental targeted configuration, replacement, data and layout edits |
 | `Save / Open / Export` | Editable archive and browser output |
+| `Assets` | Copy the browser runtime into a host directory |
+| `Mount` | Host-page record for `VIR.mount` / `VIPython.mount` |
 | `PlotOption` | Caller-isolated native option inspection |
 | `Live / State / Snapshot` | Mounted sessions and observed native state |
 | `Play / Pause / Step / Rewind / Seek` | Existing supplied playback controls |
@@ -20015,6 +20017,7 @@ Both hosts provide the 33 family constructors, typed native components, immutabl
 - R and Python use matching Params constructor names. R examples attach `PlotEngine` and `data.table`, then call exported constructors directly. Namespace qualification is reserved for real name collisions.
 - Python uses Polars and `None`; R uses data.table and `NULL`. A reserved Python keyword alone receives an underscore; R/native property spelling is preserved.
 - R `Export(chart, path)` has no `overwrite` argument. Python Export accepts it. `Save` has an explicit overwrite choice in both hosts. For editable R charts, use a `.rds` path; other R suffixes select browser HTML.
+- `Assets(path)` and `Mount(chart)` are the host-page contract in both languages. R calls `VIR.mount(element, chart)` after loading `r-mount.js`. Python calls `VIPython.mount(element, chart)` after loading `python-mount.js`. `Export` remains the standalone page. A host that owns the box with `data-vi-sizing="host"` or `data-vi-resize="off"` fills that box; otherwise the resize frame stays available, including inside a report.
 - Live R rendering belongs to Shiny; Python exposes a local context-managed session. Genuine native completion is required in both.
 - Safe data-only export is distinct from interactive rendering and downstream report import/publication. No arbitrary executable JavaScript is made safe by exporting it.
 - Removed legacy recipe, discovery and column-style roles are recorded per demonstration in the coverage inventory rather than exposed through compatibility aliases.

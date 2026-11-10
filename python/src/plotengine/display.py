@@ -90,13 +90,13 @@ def _css_length(value, fallback: str) -> str:
         return fallback
     return str(value)
 
-def _standalone_shell(chart: Chart, inner: str) -> str:
+def _standalone_shell(chart: Chart, inner: str, resize: str = 'standalone') -> str:
     """Initial presentation box only. The chart element itself stays at 100%."""
     width=_css_length(getattr(chart, 'width', None), '100%')
     height=_css_length(getattr(chart, 'height', None), '460px')
-    return '<div class="vi-resize-host" data-vi-resize="standalone" style="position:relative;box-sizing:border-box;width:'+escape(width,quote=True)+';height:'+escape(height,quote=True)+';min-width:160px;min-height:120px;border:1px solid #2458a659;border-radius:12px">'+inner+'</div>'
+    return '<div class="vi-resize-host" data-vi-resize="'+resize+'" style="position:relative;box-sizing:border-box;width:'+escape(width,quote=True)+';height:'+escape(height,quote=True)+';min-width:160px;min-height:120px;border:1px solid #2458a659;border-radius:12px">'+inner+'</div>'
 
-def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None, host: bool=False) -> tuple[str,list[str]]:
+def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix: str='vi-python-') -> tuple[str,list[dict],list[str]]:
     records=[];count=0;groups=0;layout_css=[]
     def node(c,fill=False):
         nonlocal count,groups
@@ -138,12 +138,24 @@ def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_over
         if leaf_overrides is not None:
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
-        ident='vi-python-'+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
+        ident=id_prefix+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
         return '<div class="plotengine" id="'+ident+'" style="width:100%;height:100%;min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
     body=node(chart)
+    if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
+    return body, records, layout_css
+
+def _fragment_style(layout_css: list[str]) -> str:
+    return ('.vi-partition{display:flex;flex-direction:column}.vi-partition-header{flex:0 0 auto;margin:0;padding:12px 16px;border-bottom:1px solid var(--vi-border,#e5edf5);background:var(--vi-soft,#f3f6fa);color:var(--vi-ink,#18263b);font:650 14px/1.45 var(--vi-font,system-ui,sans-serif);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.vi-partition-body{flex:1 1 auto;min-width:0;position:relative}'
+        + '\n.vi-layout>section,.vi-layout-grid>section{position:relative;min-width:0}.vi-layout-viewport{position:relative;width:100%;min-width:0}.vi-layout-viewport>.plotengine,.vi-layout>section>.plotengine,.vi-layout-cell>.plotengine{position:absolute;inset:0;width:100%!important;height:100%!important}'
+        + '\n.vi-layout>section:has(>.vi-frame-controls),.vi-layout-viewport:has(>.vi-frame-controls){display:flex;flex-direction:column;min-height:0}'
+        + '\n.vi-layout>section:has(>.vi-frame-controls)>.vi-frame-controls,.vi-layout-viewport:has(>.vi-frame-controls)>.vi-frame-controls{position:relative;z-index:2;flex:0 0 auto}'
+        + '\n.vi-layout>section:has(>.vi-frame-controls)>.plotengine,.vi-layout-viewport:has(>.vi-frame-controls)>.plotengine{position:relative!important;inset:auto!important;flex:1 1 auto;min-height:0;width:100%!important;height:auto!important}'
+        + '\n[hidden]{display:none!important}\n'+''.join(layout_css))
+
+def _document(chart: Chart, *, inline: bool=True,live: str | None=None,leaf_overrides: list[Chart] | None=None, host: bool=False) -> tuple[str,list[str]]:
+    body, records, layout_css = _compose(chart, leaf_overrides=leaf_overrides)
     if not host and not isinstance(chart, Composition):
         body=_standalone_shell(chart, body)
-    if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
     scripts=list(_BASE)
     if any(any(str(s.get('type','')).endswith('3D') or s.get('type') in ('surface','flowGL','scatterGL','graphGL','linesGL') for s in r['value']['option'].get('series',[])) for r in records):
         # echarts-gl binds the already-loaded echarts global. The layout adapter stays in front of both.
@@ -180,6 +192,19 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
         behavior='<script>'+_COMPOSITION_BEHAVIOR+'</script>'
     sizing=' data-vi-sizing="host"' if host else ''
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotEngine</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'"'+sizing+'>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
+
+def mount_record(chart: Chart) -> dict:
+    """Host-page record. ``json`` is the text a page passes to ``VIPython.mount``."""
+    body, records, layout_css = _compose(chart, id_prefix='vi-mount-')
+    if not isinstance(chart, Composition):
+        body = _standalone_shell(chart, body, resize='frame')
+    markup = '<style>'+_fragment_style(layout_css)+'</style>'+body
+    scripts = list(_BASE)
+    if any(any(str(s.get('type','')).endswith('3D') or s.get('type') in ('surface','flowGL','scatterGL','graphGL','linesGL') for s in r['value']['option'].get('series',[])) for r in records):
+        scripts.insert(scripts.index('echarts.min.js')+1, 'echarts-gl.min.js')
+    record = dict(contract='plotengine.mount', version='1.0.0', charts=records, markup=markup, scripts=scripts)
+    record['json'] = dumps(dict(contract=record['contract'], version=record['version'], charts=records, markup=markup), host_trust=True)
+    return record
 
 def html_document(chart: Chart, *, inline: bool=True, host: bool=False) -> str:
     if not inline:raise VIError('VI_HTML: use export(directory) to write external offline assets')

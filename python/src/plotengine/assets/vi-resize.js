@@ -11,6 +11,7 @@
   return sizes.map(function(v){return Math.round(v/total*sizes.length*1000)/1000;});
  }
  function disabled(node){return !!(node&&node.closest&&node.closest('[data-vi-resize="off"]'));}
+ function frameRequested(el){return !!(el&&el.closest&&el.closest('[data-vi-resize="frame"]'));}
  function hostOwned(el){
   if(document.documentElement.getAttribute('data-vi-sizing')==='host')return true;
   if(el.closest&&el.closest('[data-vi-sizing="host"]'))return true;
@@ -320,6 +321,9 @@
   var details=el.closest&&el.closest('details');
   if(details)installSection(details);
   if(disabled(el)||displayOwned(el)){if(!disabled(el))fill(el);return;}
+  // An explicit frame stays available inside a host report, including an iframe.
+  // data-vi-sizing="host" and data-vi-resize="off" still fill without handles.
+  if(frameRequested(el)){wrapStandalone(el);return;}
   if(hostOwned(el)){fillSuppliedFrame(el);fill(el);return;}
   wrapStandalone(el);
  }

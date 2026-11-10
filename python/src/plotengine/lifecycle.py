@@ -23,6 +23,47 @@ def Open(path: str | Path):
         return theme(str(path))
     return open_chart(path)
 
+def Assets(path: str | Path, overwrite: bool=False):
+    """Copy the browser runtime a host page loads before ``VIPython.mount``.
+
+    ``path`` is a directory. The returned ``scripts`` list is the load order.
+    ECharts GL is included so a later 3D chart can mount without a second copy.
+    An existing file with different bytes is refused unless ``overwrite`` is true.
+    """
+    from importlib.resources import files
+    from ._data import VIError
+    scripts = ['vi-layout.js', 'python-mount.js', 'echarts.min.js', 'echarts-gl.min.js', 'vi-selection.js', 'vi-live.js', 'vi-player.js', 'vi-resize.js', 'plotengine.js']
+    notices = ['LICENSE', 'LICENSE.echarts', 'NOTICE.echarts', 'LICENSE.echarts-gl']
+    path = Path(path)
+    if path.exists() and not path.is_dir():
+        raise VIError('VI_ASSETS: path is a file; supply a directory')
+    path.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name in scripts + notices:
+        data = files('plotengine').joinpath('assets/' + name).read_bytes()
+        dest = path / name
+        if dest.exists() and dest.read_bytes() != data and not overwrite:
+            raise VIError('VI_ASSETS: existing file differs; choose a new directory or overwrite=True')
+        if not dest.exists() or dest.read_bytes() != data:
+            dest.write_bytes(data)
+        written.append(name)
+    return {'path': str(path.resolve()), 'scripts': scripts, 'files': written}
+
+
+def Mount(chart):
+    """Return the record a host page passes to ``VIPython.mount``.
+
+    Insert ``markup`` into the host document, load :func:`Assets`, then call
+    ``VIPython.install(host)`` and ``VIPython.mount(element, chart)`` for each
+    entry of ``charts``. ``json`` is that record without this ``json`` field,
+    using the same numeric and callback encoding as ``Export``. One leaf keeps
+    a resize frame inside a host page. A display mounts one element per chart.
+    Supplied tables are not copied.
+    """
+    from .display import mount_record
+    return mount_record(chart)
+
+
 def Export(chart, path: str | Path, overwrite: bool=False):
     """Export a retained chart or composition as a self-contained browser folder.
 
