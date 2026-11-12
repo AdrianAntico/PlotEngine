@@ -174,6 +174,8 @@ def test_native_families_and_exact_numbers(tmp_path):
         chart_object = next(item for item in manifest['objects'] if item['kind'] == 'chart')
         assert chart_object['pptx_type'] == pptx_type
         assert chart_object['fallback_reason'] is None
+        assert chart_object['editability_class'] == 'native-chart'
+        assert chart_object['fallback_kind'] is None
         assert chart_object['name'].startswith('PlotEngine:' + name if name != 'lines' else 'PlotEngine:revenue')
         assert (tmp_path / (name + '.slides.json')).is_file()
         _, shape = _chart_shape(path)
@@ -199,9 +201,15 @@ def test_native_families_and_exact_numbers(tmp_path):
                      label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper')
     sankey = pe.Sankey(pl.DataFrame({'source': ['a'], 'target': ['b'], 'value': [1.0]}))
     surface = pe.SurfaceViews(pl.DataFrame({'x': [0.0, 1.0, 0.0, 1.0], 'y': [0.0, 0.0, 1.0, 1.0], 'z': [1.0, 2.0, 3.0, 4.0]}), x='x', y='y', z='z')
+    for name, chart in (('rose', rose), ('boxes', boxes)):
+        manifest = pe.Export(chart, tmp_path / (name + '.pptx'), format='pptx')
+        manifests[name] = manifest
+        assert manifest['editability'] == 'native'
+        assert manifest['objects'][0]['editability_class'] == 'editable-shapes'
+        assert manifest['objects'][0]['kind'] != 'chart'
+        assert all(item['editability_class'] != 'native-chart' for item in manifest['objects'])
+        assert all(item['kind'] != 'chart' for item in manifest['objects'])
     for name, chart, snippet in (
-        ('rose', rose, 'rose pie'),
-        ('boxes', boxes, 'box plots'),
         ('sankey', sankey, 'sankey'),
         ('surface', surface, '3D surface'),
     ):
@@ -212,6 +220,8 @@ def test_native_families_and_exact_numbers(tmp_path):
         assert manifest['editability'] == 'fallback-picture'
         assert snippet in manifest['objects'][0]['fallback_reason']
         assert manifest['objects'][0]['editability'] == 'fallback-picture'
+        assert manifest['objects'][0]['editability_class'] == 'fallback-picture'
+        assert manifest['objects'][0]['editability_class'] not in ('native-chart', 'editable-shapes')
     (tmp_path / 'manifests.json').write_text(json.dumps(manifests, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
 

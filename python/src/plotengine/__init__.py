@@ -21,5 +21,5 @@ __all__ += ["GuideParams"]
 from .discover import Discover
 __all__ += ["Discover"]
 
-from .slides import PptxFrameParams, SlideExportParams, SlideTargetParams, AddToSlide
-__all__ += ["PptxFrameParams", "SlideExportParams", "SlideTargetParams", "AddToSlide"]
+from .slides import PptxFrameParams, SlideExportParams, SlideTargetParams, AddToSlide, SlideCapabilities
+__all__ += ["PptxFrameParams", "SlideExportParams", "SlideTargetParams", "AddToSlide", "SlideCapabilities"]

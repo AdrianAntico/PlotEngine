@@ -23,6 +23,17 @@ from pathlib import Path
 
 import polars as pl
 
+from .slide_capabilities import CapabilityError
+from .slide_capabilities import SlideCapabilities as _query_capabilities
+from .slide_capabilities import (
+    picture_reason,
+    representation_for,
+)
+from .slide_draw import _scale_color
+from .slide_draw import draw as draw_shapes
+from .slide_draw import patch_chart
+from .slide_plans import plan_upgraded
+
 SLIDE_WIDTH = 12192000
 SLIDE_HEIGHT = 6858000
 SLIDE_MARGIN = 457200
@@ -513,35 +524,269 @@ def _not_represented(option, notes):
     return dropped
 
 
+def _resolve_family(chart):
+    """Public family for a chart whose recipe still says native."""
+    family = _family_name(chart)
+    if family != 'native':
+        return family
+    option = getattr(chart, '_option', None) or {}
+    series = _series_list(option)
+    types = {item.get('type') for item in series}
+    coords = {item.get('coordinateSystem') for item in series}
+    if types == {'effectScatter'}:
+        return 'EffectScatter'
+    if 'pictorialBar' in types:
+        return 'PictorialBar'
+    if 'themeRiver' in types:
+        return 'ThemeRiver'
+    if 'sankey' in types:
+        return 'Sankey'
+    if 'graph' in types:
+        return 'Network'
+    if 'treemap' in types:
+        return 'Treemap'
+    if 'sunburst' in types:
+        return 'Sunburst'
+    if 'funnel' in types:
+        return 'Funnel'
+    if 'gauge' in types:
+        return 'Gauge'
+    if 'boxplot' in types:
+        return 'Boxes'
+    if types == {'candlestick'}:
+        return 'Candles'
+    if 'calendar' in option and 'heatmap' in types:
+        return 'Calendar'
+    if 'matrix' in coords:
+        return 'MatrixHeatmap'
+    if 'heatmap' in types:
+        return 'Heatmap'
+    if 'geo' in coords or isinstance(option.get('geo'), (dict, list)):
+        if 'lines' in types:
+            return 'GeoRoutes'
+        if 'map' in types:
+            return 'Choropleth'
+        return 'GeoBubbles'
+    if 'polar' in coords or 'polar' in option or 'angleAxis' in option:
+        if 'bar' in types:
+            return 'PolarBars'
+        if 'scatter' in types:
+            return 'PolarScatter'
+        return 'PolarLines'
+    if 'flowGL' in types:
+        return 'FlowGL'
+    if 'bar3D' in types:
+        return 'Bar3D'
+    if 'scatter3D' in types:
+        return 'Points3D'
+    if 'line3D' in types:
+        return 'Path3D'
+    if 'surface' in types:
+        return 'Surface3D'
+    if any(item.get('id') == 'vi:interval' for item in series):
+        return 'Forest'
+    if any(item.get('id') == 'supplied-compositions' for item in series):
+        return 'Ternary'
+    if any(item.get('id') == 'supplied-vectors' for item in series):
+        return 'Vectors'
+    if 'tree' in types:
+        return 'Tree'
+    if 'parallel' in option:
+        return 'Parallel'
+    if 'chord' in types:
+        return 'Chord'
+    return 'PlotOption'
+
+
+def _mark_status(series):
+    """none, area, point, other, or constant."""
+    if _mark(series, 'markArea'):
+        return 'area', []
+    if _mark(series, 'markPoint'):
+        return 'point', []
+    specs = []
+    found = False
+    for item in series:
+        mark = item.get('markLine')
+        if not mark:
+            continue
+        found = True
+        data = mark.get('data') if isinstance(mark, dict) else None
+        if not isinstance(data, list) or not data:
+            return 'other', []
+        for entry in data:
+            if not isinstance(entry, dict):
+                return 'other', []
+            axes = [key for key in ('xAxis', 'yAxis') if key in entry]
+            if len(axes) != 1 or entry.get('type') not in (None,):
+                return 'other', []
+            value = _number(entry[axes[0]])
+            if value is None:
+                return 'other', []
+            label = entry.get('name')
+            if not isinstance(label, str) or not label:
+                label = 'origin' if axes[0] == 'yAxis' and value == 0 else axes[0]
+            specs.append({'axis': 'y' if axes[0] == 'yAxis' else 'x', 'value': entry[axes[0]] if isinstance(entry[axes[0]], float) else value, 'label': label})
+    if not found:
+        return 'none', []
+    return 'constant', specs
+
+
+def _color_scale(option):
+    maps = option.get('visualMap')
+    if not maps:
+        return None
+    if isinstance(maps, dict):
+        maps = [maps]
+    for item in maps:
+        if not isinstance(item, dict) or item.get('id') in ('vi-theme-value', 'vi-size'):
+            continue
+        inbound = item.get('inRange') or {}
+        if 'color' not in inbound:
+            continue
+        colors = inbound.get('color') or []
+        if isinstance(colors, str):
+            colors = [colors]
+        stops = []
+        for color in colors:
+            rgb = _solid_color(color, [])
+            if rgb:
+                stops.append(rgb)
+        if not stops:
+            continue
+        return {
+            'kind': 'piecewise' if item.get('type') == 'piecewise' else 'continuous',
+            'min': item.get('min'),
+            'max': item.get('max'),
+            'stops': stops,
+            'categories': list(item.get('categories') or []),
+            'dimension': item.get('dimension'),
+        }
+    return None
+
+
+def _attach_references(plan, specs):
+    if plan.get('mode') != 'xy' or not specs:
+        return plan
+    xs = [point[0] for entry in plan['series'] for point in entry['points']]
+    ys = [point[1] for entry in plan['series'] for point in entry['points']]
+    if not xs:
+        return plan
+    xmin, xmax = min(xs), max(xs)
+    ymin, ymax = min(ys), max(ys)
+    if xmin == xmax:
+        xmin -= 1.0
+        xmax += 1.0
+    if ymin == ymax:
+        ymin -= 1.0
+        ymax += 1.0
+    names = []
+    for spec in specs:
+        if spec['axis'] == 'y':
+            points = [(xmin, spec['value']), (xmax, spec['value'])]
+        else:
+            points = [(spec['value'], ymin), (spec['value'], ymax)]
+        name = 'reference:' + spec['label']
+        names.append(name)
+        style = {'color': (100, 116, 139), 'width': 1.25, 'markers': False, 'marker_size': None, 'smooth': False, 'labels': False, 'area': False}
+        plan['series'].append({'name': name, 'points': points, 'style': style})
+        plan.setdefault('cache', [])
+        plan['cache'].extend([points[0][0], points[1][0], points[0][1], points[1][1]])
+        workbook = list(plan.get('workbook') or [])
+        for point in points:
+            workbook.extend(point)
+        plan['workbook'] = workbook
+    plan['references'] = names
+    note = 'constant reference lines are extra series'
+    if note not in plan['not_represented']:
+        plan['not_represented'] = list(plan['not_represented']) + [note]
+    return plan
+
+
+def _step_points(points, mode):
+    if len(points) < 2:
+        return list(points)
+    built = [points[0]]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if mode == 'start':
+            built.append((x0, y1))
+            built.append((x1, y1))
+        elif mode == 'middle':
+            mid = (x0 + x1) / 2.0
+            built.append((mid, y0))
+            built.append((mid, y1))
+        else:
+            built.append((x1, y0))
+            built.append((x1, y1))
+    return built
+
+
+def _apply_step(plan, mode):
+    cache, workbook = [], []
+    for entry in plan['series']:
+        entry['points'] = _step_points(entry['points'], mode)
+        cache.extend(point[0] for point in entry['points'])
+        cache.extend(point[1] for point in entry['points'])
+        for point in entry['points']:
+            workbook.extend(point)
+        entry['style'] = dict(entry['style'], markers=False)
+    plan['cache'] = cache
+    plan['workbook'] = workbook
+    plan['chart'] = 'XY_SCATTER_LINES_NO_MARKERS'
+    if 'derived step vertices' not in plan['not_represented']:
+        plan['not_represented'] = list(plan['not_represented']) + ['derived step vertices']
+    return plan
+
+
+def _plot_of(item):
+    if item.get('type') == 'bar':
+        return 'bar'
+    if item.get('type') == 'line' and item.get('areaStyle'):
+        return 'area'
+    if item.get('type') == 'line':
+        return 'line'
+    return item.get('type') or 'other'
+
+
 def _plan_native(chart):
     """Return ('native', plan) or ('fallback', reason)."""
     option = chart._option
     recipe = chart._recipe or {}
-    family = _family_name(chart)
+    family = _resolve_family(chart)
     args = recipe.get('args') or {}
     mapping = recipe.get('mapping') or {}
     series = _series_list(option)
     notes = []
     if getattr(chart, '_frames', None):
         return 'fallback', 'animated or evolution frames have no native slide chart in v1; only one authored frame could be native'
+    upgraded = plan_upgraded(chart, family)
+    if upgraded is not None:
+        if upgraded[0] == 'native' and upgraded[1].get('editability_class') == 'native-chart':
+            blocked = [path for path in _blocking_formatters(option) if 'tooltip' not in path]
+            if blocked:
+                return 'fallback', 'resolved option uses a JS callback formatter'
+        return upgraded
     if family in _FALLBACK_REASONS:
         return 'fallback', _FALLBACK_REASONS[family]
     if _blocking_formatters(option):
         return 'fallback', 'resolved option uses a JS callback formatter'
     if any('viCalendarDate' in (getattr(node, 'javascript', '') or '') for _, node in _js_nodes(option)):
         notes.append('calendar-day JavaScript axis labels; dates are written as category labels')
-    if _mark(series, 'markLine'):
-        return 'fallback', 'markLine has no native chart equivalent'
-    if _mark(series, 'markArea'):
+    mark_status, mark_specs = _mark_status(series)
+    if mark_status == 'area':
         return 'fallback', 'markArea band has no native chart equivalent'
-    if _mark(series, 'markPoint'):
+    if mark_status == 'point':
         return 'fallback', 'markPoint has no native chart equivalent'
+    if mark_status == 'other':
+        return 'fallback', 'markLine has no native chart equivalent'
     if any(item.get(key) not in (None, 0) for item in series for key in ('yAxisIndex', 'xAxisIndex')):
         return 'fallback', 'secondary y-axis has no verified native mapping in v1'
     if any(item.get('coordinateSystem') not in (None, 'cartesian2d') for item in series):
         return 'fallback', 'non-cartesian coordinates have no native PowerPoint chart equivalent'
-    if any(item.get('step') not in (None, False) for item in series) or args.get('step') not in (None, False):
-        return 'fallback', 'step lines have no native PowerPoint chart equivalent'
+    step_value = args.get('step')
+    for item in series:
+        if item.get('step') not in (None, False):
+            step_value = item.get('step')
     rose = args.get('rose')
     if rose not in (None, False) or any(item.get('roseType') for item in series):
         return 'fallback', 'rose pie has no native PowerPoint chart equivalent'
@@ -563,9 +808,10 @@ def _plan_native(chart):
             kinds.add('custom')
         else:
             kinds.add(item.get('type') or 'other')
-    if 'bar' in kinds and ('line' in kinds or 'area' in kinds):
+    if 'bar' in kinds and 'area' in kinds:
         return 'fallback', 'single-axis line and bar combination has no verified native plot in v1'
-    if _color_visual_map(option):
+    color_scale = _color_scale(option)
+    if color_scale and family != 'Points' and 'scatter' not in kinds:
         return 'fallback', 'visualMap color encoding has no native chart equivalent'
     if 'polar' in option or 'angleAxis' in option:
         return 'fallback', 'polar or rose variant has no native PowerPoint chart equivalent'
@@ -577,8 +823,6 @@ def _plan_native(chart):
         return 'fallback', kind + ' distribution has no native PowerPoint chart equivalent'
     if family == 'Diagnostics' and kind not in ('calibration', 'roc', 'residuals'):
         return 'fallback', 'Diagnostics kind ' + str(kind) + ' is not a plain scatter or line'
-    if family == 'Diagnostics' and kind == 'residuals':
-        return 'fallback', 'residual origin markLine has no native chart equivalent'
     x_axis = _axis(option.get('xAxis'))
     y_axis = _axis(option.get('yAxis'))
     title = option.get('title') if isinstance(option.get('title'), dict) else {}
@@ -607,6 +851,21 @@ def _plan_native(chart):
         'hole': None,
         'histogram_note': None,
     }
+    if color_scale and family == 'Points':
+        color_name = args.get('color_by')
+        if not isinstance(color_name, str):
+            dimension = color_scale.get('dimension')
+            if isinstance(dimension, str):
+                color_name = dimension
+            elif isinstance(dimension, int) and 0 <= dimension < len(frame.columns):
+                color_name = frame.columns[dimension]
+        if not isinstance(color_name, str) or color_name not in frame.columns:
+            return 'fallback', 'visualMap color encoding has no retained colour column'
+        plan['_color_scale'] = color_scale
+        plan['_color_name'] = color_name
+        if 'continuous colour legend' not in notes:
+            notes.append('continuous colour legend')
+            plan['not_represented'] = list(plan['not_represented']) + ['continuous colour legend']
     group = args.get('group') or mapping.get('group')
     if family == 'Histogram':
         built = _histogram_plan(frame, mapping, plan)
@@ -622,7 +881,18 @@ def _plan_native(chart):
         return 'fallback', family + ' has no native PowerPoint chart mapping in v1'
     if built[0] != 'native':
         return built
-    return 'native', built[1]
+    plan = built[1]
+    if mark_specs:
+        if plan.get('mode') == 'xy':
+            plan = _attach_references(plan, mark_specs)
+        else:
+            return 'fallback', 'markLine has no native chart equivalent'
+    if step_value not in (None, False):
+        if plan.get('mode') == 'xy':
+            plan = _apply_step(plan, 'end' if step_value is True else step_value)
+        else:
+            return 'fallback', 'step lines have no native PowerPoint chart equivalent'
+    return 'native', plan
 
 
 def _histogram_plan(frame, mapping, plan):
@@ -789,7 +1059,7 @@ def _cartesian_plan(chart, frame, family, kind, args, series, option, group, pla
         if labels is None:
             return 'fallback', 'grouped categories repeat within a series and do not share one order'
         for item, column in zip(selected, columns):
-            built.append({'name': str(item[0].get('name') or item[3]), 'values': column, 'style': _style(item[0], item[4], option, plan['notes'])})
+            built.append({'name': str(item[0].get('name') or item[3]), 'values': column, 'style': _style(item[0], item[4], option, plan['notes']), 'plot': _plot_of(item[0])})
     else:
         labels = None
         for item, part, cat_name, val_name, index in selected:
@@ -804,7 +1074,7 @@ def _cartesian_plan(chart, frame, family, kind, args, series, option, group, pla
                 labels = cats
             elif cats != labels:
                 return 'fallback', 'category series do not share one category order'
-            built.append({'name': str(item.get('name') or val_name), 'values': vals, 'style': _style(item, index, option, plan['notes'])})
+            built.append({'name': str(item.get('name') or val_name), 'values': vals, 'style': _style(item, index, option, plan['notes']), 'plot': _plot_of(item)})
     stacked = any(item.get('stack') for item in series) or args.get('stack') not in (None, False)
     percent = any(str(item.get('stack')) in ('percent', '100', '100%') for item in series) or args.get('percent') is True
     markers = any(entry['style']['markers'] for entry in built) and family == 'Lines'
@@ -829,6 +1099,11 @@ def _cartesian_plan(chart, frame, family, kind, args, series, option, group, pla
         chart_type = 'COLUMN_CLUSTERED'
         plan['gap_width'] = 0
     plan.update(mode='category', chart=chart_type, categories=labels or [], series=built, missing=missing)
+    plots = [entry.get('plot') for entry in built]
+    if 'bar' in plots and 'line' in plots:
+        plan['combo'] = True
+        plan['series_plots'] = plots
+        plan['pptx_type'] = 'COMBO_BAR_LINE' if chart_type.startswith('BAR_') else 'COMBO_COLUMN_LINE'
     return 'native', plan
 
 
@@ -850,7 +1125,12 @@ def _xy_plan(frame, x_name, y_name, series, option, group, plan, *, markers_defa
         points = []
         xs = []
         ys = []
-        for x_value, y_value in zip(part[sx].to_list(), part[sy].to_list()):
+        fills = []
+        color_name = plan.get('_color_name')
+        color_scale = plan.get('_color_scale')
+        color_values = part[color_name].to_list() if color_name and color_name in part.columns else None
+        rows = list(zip(part[sx].to_list(), part[sy].to_list()))
+        for offset, (x_value, y_value) in enumerate(rows):
             if part[sx].dtype == pl.Datetime or isinstance(x_value, datetime):
                 x_number = _posix(x_value)
             else:
@@ -862,6 +1142,8 @@ def _xy_plan(frame, x_name, y_name, series, option, group, plan, *, markers_defa
             points.append((x_number, y_number))
             xs.append(x_number)
             ys.append(y_number)
+            if color_values is not None:
+                fills.append(_scale_color(color_values[offset], color_scale))
             if _signed(x_number):
                 signed += 1
             if _signed(y_number):
@@ -876,6 +1158,8 @@ def _xy_plan(frame, x_name, y_name, series, option, group, plan, *, markers_defa
         elif markers_default:
             style = dict(style, markers=True)
         built.append({'name': str(item.get('name') or sy), 'points': points, 'style': style})
+        if color_values is not None:
+            plan.setdefault('point_fills', []).append(fills)
     markers = any(entry['style']['markers'] for entry in built)
     chart_type = 'XY_SCATTER' if markers_default and not any(item.get('type') == 'line' for item in series) else ('XY_SCATTER_LINES' if markers else 'XY_SCATTER_LINES_NO_MARKERS')
     if markers_default and all(item.get('type') == 'scatter' for item in series):
@@ -1305,6 +1589,44 @@ def _embed_sidecar(presentation, raw):
     return item_name
 
 
+def SlideCapabilities(family=None, kind=None):
+    """Editability of each family and kind. The planner reads the same table."""
+    try:
+        return _query_capabilities(family=family, kind=kind)
+    except CapabilityError as error:
+        message = str(error)
+        detail = message.split(': ', 1)[1] if ': ' in message else message
+        raise SlidesError(error.code, detail) from error
+
+
+def _object(shape_id, name, kind, pptx_type, editability_class, *, series=None, points=None, reason=None, fallback_kind=None, representation=None):
+    return {
+        'shape_id': shape_id,
+        'name': name,
+        'kind': kind,
+        'pptx_type': pptx_type,
+        'editability': 'fallback-picture' if editability_class == 'fallback-picture' else 'native',
+        'editability_class': editability_class,
+        'representation': representation,
+        'series': series,
+        'points': points,
+        'fallback_reason': reason,
+        'fallback_kind': fallback_kind,
+    }
+
+
+def _fallback_kind_for(chart, reason):
+    if isinstance(reason, str) and reason.startswith('animated or evolution'):
+        return 'unsupported-by-format'
+    family = 'Display' if getattr(chart, 'charts', None) else _resolve_family(chart)
+    known = picture_reason(family)
+    if known:
+        return known[1]
+    if isinstance(reason, str) and ('geographic' in reason or 'map chart' in reason):
+        return 'unsupported-by-format'
+    return 'necessary'
+
+
 def _manifest(chart, plan, objects, editability, frame, slide_index, part, digest):
     import pptx
     from . import __version__
@@ -1320,7 +1642,7 @@ def _manifest(chart, plan, objects, editability, frame, slide_index, part, diges
         'python': platform.python_version(),
         'python_pptx': pptx.__version__,
         'component_id': _component_id(chart),
-        'component_kind': _component_kind(chart),
+        'component_kind': (plan or {}).get('family') or _component_kind(chart),
         'slide_index': slide_index,
         'frame': {'left': frame.left, 'top': frame.top, 'width': frame.width, 'height': frame.height},
         'objects': objects,
@@ -1329,7 +1651,7 @@ def _manifest(chart, plan, objects, editability, frame, slide_index, part, diges
             'exact_values': len(exact),
             'signed_zero': signed,
             'missing': missing,
-            'workbook_exact': editability == 'native',
+            'workbook_exact': any(item.get('editability_class') == 'native-chart' for item in objects),
         },
         'not_represented': [] if not plan else list(plan.get('not_represented') or []),
         'sidecar': {'part': part, 'document_sha256': digest},
@@ -1454,18 +1776,32 @@ def AddToSlide(component, slide, PptxFrameParams=None, SlideExportParams=None):
         name = 'PlotEngine:' + ident + ':picture'
         descr = options.alt_text or _describe(component, None)
         shape_id = _shape_name(shape, name, _xml_text(descr, ident, 'alt_text'))
-        objects = [{
-            'shape_id': shape_id,
-            'name': name,
-            'kind': 'picture',
-            'pptx_type': None,
-            'editability': 'fallback-picture',
-            'series': None,
-            'points': None,
-            'fallback_reason': reason,
-        }]
+        kind_name = _fallback_kind_for(component, reason)
+        objects = [_object(
+            shape_id, name, 'picture', None, 'fallback-picture',
+            reason=reason, fallback_kind=kind_name, representation='picture',
+        )]
         editability = 'fallback-picture'
-        plan = {'mode': None, 'not_represented': list(_INTERACTIVE), 'missing': 0, 'series': []}
+        plan = {'mode': None, 'not_represented': list(_INTERACTIVE), 'missing': 0, 'series': [], 'family': _resolve_family(component) if not getattr(component, 'charts', None) else _component_kind(component)}
+    elif plan.get('mode') == 'shapes':
+        ident = _component_id(component)
+        drawn = draw_shapes(host, plan, frame, ident, values=options.values)
+        if not drawn:
+            raise SlidesError('SLIDES_UNSUPPORTED', ident + ': shape plan produced no objects')
+        descr = options.alt_text or (plan.get('title') if options.title and plan.get('title') else _describe(component, plan))
+        descr = _xml_text(str(descr), ident, 'alt_text')
+        objects = []
+        for shape in drawn:
+            node = shape._element.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr')
+            kind_name = 'table' if node is not None and str(node.get('name', '')).endswith(':table') else 'shape'
+            objects.append(_object(
+                int(node.get('id')), node.get('name'), kind_name, None, 'editable-shapes',
+                representation=plan.get('representation'),
+            ))
+        if len(drawn) > 1:
+            group_id = _group(host, drawn, 'PlotEngine:' + ident + ':component', frame, descr)
+            objects.insert(0, _object(group_id, 'PlotEngine:' + ident + ':component', 'group', None, 'editable-shapes', representation=plan.get('representation')))
+        editability = 'native'
     else:
         ident = _component_id(component)
         chart_frame = frame
@@ -1480,6 +1816,7 @@ def AddToSlide(component, slide, PptxFrameParams=None, SlideExportParams=None):
             raise SlidesError('SLIDES_UNSUPPORTED', ident + ': chart has no finite supplied values')
         plan = dict(plan, title_draw=options.title, values=options.values)
         graphic = _write_chart(host, component, plan, chart_frame)
+        patch_chart(graphic.chart, plan)
         shapes.append(graphic)
         if options.caption and plan.get('caption'):
             box, _ = _add_caption(host, _xml_text(str(plan['caption']), ident, 'caption'), frame, plan.get('font_size'))
@@ -1488,39 +1825,21 @@ def AddToSlide(component, slide, PptxFrameParams=None, SlideExportParams=None):
         descr = _xml_text(str(descr), ident, 'alt_text')
         name = 'PlotEngine:' + ident + ':chart'
         shape_id = _shape_name(graphic, name, descr)
-        objects = [{
-            'shape_id': shape_id,
-            'name': name,
-            'kind': 'chart',
-            'pptx_type': plan['chart'],
-            'editability': 'native',
-            'series': len(plan['series']),
-            'points': _plotted_points(plan),
-            'fallback_reason': None,
-        }]
+        chart_class = plan.get('editability_class') or 'native-chart'
+        objects = [_object(
+            shape_id, name, 'chart', plan.get('pptx_type') or plan['chart'], chart_class,
+            series=len(plan['series']), points=_plotted_points(plan),
+            representation=plan.get('representation') or representation_for(plan.get('family'), plan.get('kind_name')),
+        )]
         if len(shapes) > 1:
             _shape_name(shapes[1], 'PlotEngine:' + ident + ':caption', descr)
-            objects.append({
-                'shape_id': int(shapes[1]._element.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr').get('id')),
-                'name': 'PlotEngine:' + ident + ':caption',
-                'kind': 'text',
-                'pptx_type': None,
-                'editability': 'native',
-                'series': None,
-                'points': None,
-                'fallback_reason': None,
-            })
+            objects.append(_object(
+                int(shapes[1]._element.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr').get('id')),
+                'PlotEngine:' + ident + ':caption', 'text', None, 'editable-shapes',
+                representation='text box',
+            ))
             group_id = _group(host, shapes, 'PlotEngine:' + ident + ':component', frame, descr)
-            objects.insert(0, {
-                'shape_id': group_id,
-                'name': 'PlotEngine:' + ident + ':component',
-                'kind': 'group',
-                'pptx_type': None,
-                'editability': 'native',
-                'series': None,
-                'points': None,
-                'fallback_reason': None,
-            })
+            objects.insert(0, _object(group_id, 'PlotEngine:' + ident + ':component', 'group', None, 'editable-shapes', representation='group'))
         editability = 'native'
     raw, digest = _document(component) if getattr(component, 'to_spec', None) else (b'{}', hashlib.sha256(b'{}').hexdigest())
     part = _embed_sidecar(presentation, raw) if options.sidecar else None
@@ -1684,15 +2003,25 @@ def _parse_options(text):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m plotengine.slides')
-    parser.add_argument('command', choices=('add', 'export'))
-    parser.add_argument('--component', required=True)
-    parser.add_argument('--target', required=True)
+    parser.add_argument('command', choices=('add', 'export', 'capabilities'))
+    parser.add_argument('--component', default=None)
+    parser.add_argument('--target', default=None)
     parser.add_argument('--index', type=int, default=0)
     parser.add_argument('--frame', default=None)
     parser.add_argument('--options', default=None)
+    parser.add_argument('--family', default=None)
+    parser.add_argument('--kind', default=None)
     parser.add_argument('--overwrite', action='store_true')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'capabilities':
+            rows = SlideCapabilities(family=args.family, kind=args.kind)
+            json.dump(rows, sys.stdout, indent=2, sort_keys=True)
+            sys.stdout.write('\n')
+            return 0
+        if not args.component or not args.target:
+            print('SLIDES_TARGET: component and target are required', file=sys.stderr)
+            return 1
         chart = _load_component(Path(args.component))
         frame = _parse_frame(args.frame)
         options = _parse_options(args.options)

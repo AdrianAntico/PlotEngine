@@ -138,6 +138,9 @@ SlideTargetParams <- function(path, index) {
 
 .pe_slides_run <- function(command, component, target, index=NULL, frame=NULL, options=NULL, overwrite=FALSE) {
   python <- .pe_slides_python()
+  old_warnings <- Sys.getenv("PYTHONWARNINGS", unset="")
+  Sys.setenv(PYTHONWARNINGS="ignore")
+  on.exit(Sys.setenv(PYTHONWARNINGS=old_warnings), add=TRUE)
   args <- c("-m", "plotengine.slides", command, "--component", component, "--target", target)
   if(!is.null(index)) args <- c(args, "--index", as.character(index))
   frame_json <- .pe_slides_frame_json(frame)
@@ -157,6 +160,30 @@ SlideTargetParams <- function(path, index) {
   if(status!=0L) {
     message_text <- paste(c(out, readLines(err, warn=FALSE)), collapse="\n")
     if(!nzchar(message_text)) message_text <- "SLIDES_UNAVAILABLE: python -m plotengine.slides failed"
+    stop(message_text, call.=FALSE)
+  }
+  jsonlite::fromJSON(paste(out, collapse="\n"), simplifyVector=FALSE)
+}
+
+SlideCapabilities <- function(family=NULL, kind=NULL) {
+  if(!is.null(family) && (!is.character(family) || length(family)!=1L || is.na(family) || !nzchar(family)))
+    .pe_slides_stop("SLIDES_UNSUPPORTED", "SlideCapabilities family requires a family name")
+  if(!is.null(kind) && (!is.character(kind) || length(kind)!=1L || is.na(kind) || !nzchar(kind)))
+    .pe_slides_stop("SLIDES_UNSUPPORTED", "SlideCapabilities kind requires a kind name")
+  python <- .pe_slides_python()
+  old_warnings <- Sys.getenv("PYTHONWARNINGS", unset="")
+  Sys.setenv(PYTHONWARNINGS="ignore")
+  on.exit(Sys.setenv(PYTHONWARNINGS=old_warnings), add=TRUE)
+  args <- c("-m", "plotengine.slides", "capabilities")
+  if(!is.null(family)) args <- c(args, "--family", family)
+  if(!is.null(kind)) args <- c(args, "--kind", kind)
+  err <- tempfile()
+  out <- suppressWarnings(system2(python, args, stdout=TRUE, stderr=err))
+  status <- attr(out, "status")
+  if(is.null(status)) status <- 0L
+  if(status!=0L) {
+    message_text <- paste(c(out, readLines(err, warn=FALSE)), collapse="\n")
+    if(!nzchar(message_text)) message_text <- "SLIDES_UNAVAILABLE: python -m plotengine.slides capabilities failed"
     stop(message_text, call.=FALSE)
   }
   jsonlite::fromJSON(paste(out, collapse="\n"), simplifyVector=FALSE)
