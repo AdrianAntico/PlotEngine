@@ -741,7 +741,18 @@ Open <- function(path) {
  if(length(header)&&as.integer(header[[1L]])==123L&&grepl('"contract"[[:space:]]*:[[:space:]]*"plotengine.designs"',rawToChar(header)))return(.vi_theme_value(path))
  vi_open(path)
 }
-Export <- function(chart,path)vi_export(chart,path)
+Export <- function(chart, path, overwrite=FALSE, format="html", PptxFrameParams=NULL, SlideExportParams=NULL) {
+ if(is.null(format)) format <- "html"
+ if(!is.character(format) || length(format)!=1L || is.na(format) || !format %in% c("html","pptx"))
+  stop("SLIDES_UNSUPPORTED: Export.format is html or pptx", call.=FALSE)
+ if(identical(format,"html")) {
+  if(!is.null(PptxFrameParams) || !is.null(SlideExportParams))
+   stop("SLIDES_UNSUPPORTED: slide parameters belong to format pptx", call.=FALSE)
+  if(isTRUE(overwrite)) stop("VI_EXPORT: HTML export does not replace an existing directory; choose a new path", call.=FALSE)
+  return(vi_export(chart, path))
+ }
+ .pe_slides_export(chart, path, overwrite=overwrite, PptxFrameParams=PptxFrameParams, SlideExportParams=SlideExportParams)
+}
 PlotOption <- function(chart) {
  if(inherits(chart,"vi_visualization"))return(vi_plot_option(chart))
  if(inherits(chart,'vi_board'))return(lapply(chart$panels,function(p)PlotOption(if(!is.null(p$chart))p$chart else p$widget)))

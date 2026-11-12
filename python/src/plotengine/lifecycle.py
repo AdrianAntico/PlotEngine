@@ -64,15 +64,25 @@ def Mount(chart):
     return mount_record(chart)
 
 
-def Export(chart, path: str | Path, overwrite: bool=False):
-    """Export a retained chart or composition as a self-contained browser folder.
+def Export(chart, path: str | Path, overwrite: bool=False, *, format: str='html', PptxFrameParams=None, SlideExportParams=None):
+    """Export a retained chart as HTML or one editable PowerPoint slide.
 
-    The folder contains index.html and local native assets. Existing destinations
-    refuse unless overwrite=True. Interactive callbacks retain their explicit
-    authorization contract; this is not a data-only or static-image export.
-    Use Save for editable persistence and Open to continue authoring.
+    format='html' (the default) writes the existing self-contained browser
+    folder. The folder contains index.html and local native assets. Existing
+    destinations refuse unless overwrite=True. format='pptx' writes one 16:9
+    slide and a sibling ``<name>.slides.json`` manifest. The frame defaults
+    to the slide minus a half-inch margin. See docs/SLIDES.md.
     """
-    return chart.export(path,overwrite=overwrite)
+    if format == 'html':
+        if PptxFrameParams is not None or SlideExportParams is not None:
+            from .slides import SlidesError
+            raise SlidesError('SLIDES_UNSUPPORTED', 'slide parameters belong to format="pptx"')
+        return chart.export(path, overwrite=overwrite)
+    if format != 'pptx':
+        from .slides import SlidesError
+        raise SlidesError('SLIDES_UNSUPPORTED', 'Export.format is html or pptx')
+    from .slides import export_pptx
+    return export_pptx(chart, path, overwrite=overwrite, frame=PptxFrameParams, options=SlideExportParams)
 
 def PlotOption(chart):
     from .experience import Composition

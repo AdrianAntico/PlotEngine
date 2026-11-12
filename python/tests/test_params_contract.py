@@ -12,7 +12,7 @@ def test_complete_explicit_params_and_callback_signatures():
     interface = SCHEMA['public_api']['interface']
     names = [n for n in pe.__all__ if n.endswith('Params')]
     assert len(interface['constructors']) == 238
-    assert set(names) == {n[0].upper() + n[1:] + 'Params' for n in interface['constructors']} | {'DisplayParams', 'DisplayBreakpointParams', 'DisplayAspectParams', 'ComponentsParams', 'NamedComponentsParams', 'GuideParams'}
+    assert set(names) == {n[0].upper() + n[1:] + 'Params' for n in interface['constructors']} | {'DisplayParams', 'DisplayBreakpointParams', 'DisplayAspectParams', 'ComponentsParams', 'NamedComponentsParams', 'GuideParams', 'PptxFrameParams', 'SlideExportParams', 'SlideTargetParams'}
     assert not any((n in pe.__all__ for n in interface['constructors']))
     for native, fields in interface['constructors'].items():
         name = native[0].upper() + native[1:] + 'Params'

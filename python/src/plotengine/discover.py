@@ -20,7 +20,7 @@ def Discover(name=None):
         set(chart for chart in SCHEMA['public_api']['charts'] if not chart.endswith('Layer'))
         | (set(domains.__all__) - {'MapDefinition'})
     )
-    operations = ['Update', 'Save', 'Open', 'Export', 'Assets', 'Mount', 'Display', 'PlotOption', 'CaptureSize', 'Live', 'State', 'Play', 'Pause', 'Seek', 'Snapshot', 'Theme']
+    operations = ['Update', 'Save', 'Open', 'Export', 'AddToSlide', 'Assets', 'Mount', 'Display', 'PlotOption', 'CaptureSize', 'Live', 'State', 'Play', 'Pause', 'Seek', 'Snapshot', 'Theme']
     if name is None:
         return {
             'families': families,

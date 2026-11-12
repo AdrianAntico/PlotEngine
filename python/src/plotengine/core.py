@@ -838,6 +838,8 @@ class Chart:
         # Storage envelope only: authoritative spec remains the shared 1.0 contract.
         payload={'spec':self.to_spec(),'designs':self._designs.to_dict(),'width':self.width,'height':self.height,
                  'datasets':{k:encode_frame(v) for k,v in self._datasets.items()}}
+        if isinstance(self._metadata, dict) and isinstance(self._metadata.get('id'), str) and self._metadata['id']:
+            payload['component_id']=self._metadata['id']
         view_state=_archive_view_state(self)
         if view_state is not None:payload['view_state']=view_state
         import os,tempfile
@@ -877,4 +879,7 @@ def open_chart(path: str | Path, *, trust_javascript: bool = False) -> Chart:
     except (ValueError,KeyError,OSError,BadZipFile) as e: raise VIError('VI_OPEN: expected an editable VI archive, not an exported HTML snapshot') from e
     chart=from_spec(p['spec'],{k:decode_frame(v) for k,v in p['datasets'].items()},designs=DesignRegistry(p['designs']),trust_javascript=trust_javascript)
     chart.width=p.get('width','100%');chart.height=p.get('height',460)
+    if isinstance(p.get('component_id'), str) and p['component_id']:
+        chart._metadata=dict(chart._metadata or {})
+        chart._metadata['id']=p['component_id']
     return _restore_archive_view_state(chart,p.get('view_state'))

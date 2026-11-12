@@ -9,3 +9,8 @@ inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js.
 That file remains under the Apache License, Version 2.0.
 See inst/htmlwidgets/lib/echarts-6.1.0/LICENSE and NOTICE.
 VisualizationIntelligence is not an Apache Software Foundation project.
+
+PowerPoint slides are an optional extra. python-pptx is MIT licensed.
+Its chart workbook writer, XlsxWriter, is BSD licensed. Neither is
+bundled. Install them with plotengine[slides]. PlotEngine remains
+AGPL-3.0-or-later.

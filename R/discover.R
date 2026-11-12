@@ -10,7 +10,7 @@ Discover <- function(name=NULL) {
  api <- .pe_authority()$public_api
  families <- sort(setdiff(names(api$charts), names(api$charts)[endsWith(names(api$charts),"Layer")]))
  families <- sort(union(families, intersect(c("Choropleth","GeoPoints","GeoRoutes","ThemeRiver","GeoBubbles","FlowGL","MatrixHeatmap","PictorialBar","EffectScatter","PolarLines","PolarBars","PolarScatter"), getNamespaceExports("PlotEngine"))))
- operations <- c("Update","Save","Open","Export","Assets","Mount","Display","PlotOption","CaptureSize","Live","State","Play","Pause","Seek","Snapshot","Theme","Output","Render")
+ operations <- c("Update","Save","Open","Export","AddToSlide","Assets","Mount","Display","PlotOption","CaptureSize","Live","State","Play","Pause","Seek","Snapshot","Theme","Output","Render")
  if(is.null(name)) {
   themes <- sort(names(vi_designs()$entries))
   return(list(families=families, operations=operations, themes=themes, example="Discover('Lines')"))
