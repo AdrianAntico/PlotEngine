@@ -19,8 +19,10 @@ from plotengine.advanced import Pie as PieEngine
 from plotengine.charts import Bars as EngineBars
 from plotengine.charts import Points as EnginePoints
 from plotengine.slides import (
+    ACCEPTED_SLIDE_CONTRACTS,
     AddToSlide,
     PptxFrameParams,
+    SLIDE_CONTRACT,
     SlideExportParams,
     SlideTargetParams,
     SlidesError,
@@ -82,6 +84,84 @@ def _inside(shape, frame):
     assert shape.top == frame.top
     assert shape.width == frame.width
     assert shape.height == frame.height
+
+
+A_NS = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+
+
+def _slide_shapes(path):
+    from lxml import etree
+    root = etree.fromstring(zipfile.ZipFile(path).read('ppt/slides/slide1.xml'))
+    found = {}
+    for node in root.iter(NV):
+        parent = node.getparent().getparent()
+        xfrm = parent.find('.//' + A_NS + 'xfrm')
+        off = xfrm.find(A_NS + 'off') if xfrm is not None else None
+        ext = xfrm.find(A_NS + 'ext') if xfrm is not None else None
+        guides = {}
+        for guide in parent.findall('.//' + A_NS + 'gd'):
+            formula = guide.get('fmla') or ''
+            if formula.startswith('val '):
+                guides[guide.get('name')] = int(formula.split()[1])
+        found[node.get('name')] = {
+            'descr': node.get('descr') or '',
+            'x': int(off.get('x')) if off is not None else None,
+            'y': int(off.get('y')) if off is not None else None,
+            'cx': int(ext.get('cx')) if ext is not None else None,
+            'cy': int(ext.get('cy')) if ext is not None else None,
+            'guides': guides,
+        }
+    return found
+
+
+def _box_y(frame, value, low, high):
+    span = high - low
+    axis_low = low - span * 0.08
+    axis_high = high + span * 0.08
+    top = frame.top + int(frame.height * 0.08)
+    bottom = frame.top + frame.height - int(frame.height * 0.18)
+    height = bottom - top
+    return int(round(bottom - (float(value) - axis_low) / (axis_high - axis_low) * height))
+
+
+def _assert_box_geometry(path, frame, *, lower, q1, median, q3, upper, outlier):
+    shapes = _slide_shapes(path)
+    names = [name for name in shapes if ':box:' in name]
+    for role in ('iqr', 'median', 'whisker-hi', 'whisker-lo', 'cap-hi', 'cap-lo', 'outlier', 'label'):
+        assert any(name.endswith(':' + role) for name in names), role
+    summary = 'lower=%s; q1=%s; median=%s; q3=%s; upper=%s' % (repr(lower), repr(q1), repr(median), repr(q3), repr(upper))
+    iqr = next(item for name, item in shapes.items() if name.endswith(':iqr'))
+    assert summary in iqr['descr']
+    assert 'outlier=%s' % repr(outlier) in next(item['descr'] for name, item in shapes.items() if name.endswith(':outlier'))
+    y_q1, y_q3 = _box_y(frame, q1, lower, outlier), _box_y(frame, q3, lower, outlier)
+    y_med = _box_y(frame, median, lower, outlier)
+    y_lo, y_hi = _box_y(frame, lower, lower, outlier), _box_y(frame, upper, lower, outlier)
+    assert iqr['y'] == min(y_q1, y_q3)
+    assert iqr['cy'] == abs(y_q1 - y_q3)
+    median_shape = next(item for name, item in shapes.items() if name.endswith(':median'))
+    assert median_shape['y'] == y_med
+    hi = next(item for name, item in shapes.items() if name.endswith(':whisker-hi'))
+    lo = next(item for name, item in shapes.items() if name.endswith(':whisker-lo'))
+    assert {hi['y'], hi['y'] + hi['cy']} == {y_hi, y_q3}
+    assert {lo['y'], lo['y'] + lo['cy']} == {y_lo, y_q1}
+    mark = next(item for name, item in shapes.items() if name.endswith(':outlier'))
+    assert mark['y'] + mark['cy'] // 2 == _box_y(frame, outlier, lower, outlier)
+
+
+def _assert_rose_wedges(path, values):
+    shapes = _slide_shapes(path)
+    total = sum(values.values())
+    spans = []
+    for label, value in values.items():
+        wedge = next(item for name, item in shapes.items() if name.endswith(':rose:' + label))
+        assert 'value=%s' % repr(value) in wedge['descr']
+        assert 'label=%s' % label in wedge['descr']
+        start = wedge['guides']['adj1'] / 60000.0
+        end = wedge['guides']['adj2'] / 60000.0
+        span = (end - start) % 360
+        assert abs(span - 360.0 * value / total) < 1e-6
+        spans.append(span)
+    assert abs(sum(spans) - 360.0) < 1e-6
 
 
 def test_frame_and_export_params_refuse_bad_values():
@@ -168,7 +248,9 @@ def test_native_families_and_exact_numbers(tmp_path):
         path = tmp_path / (name + '.pptx')
         manifest = pe.Export(chart, path, format='pptx', PptxFrameParams=frame)
         manifests[name] = manifest
-        assert manifest['contract'] == 'slides/1'
+        assert manifest['contract'] == SLIDE_CONTRACT == 'slides/1.1'
+        assert ACCEPTED_SLIDE_CONTRACTS == ('slides/1', 'slides/1.1')
+        assert manifest['numeric']['workbook_exact'] is True
         assert manifest['executor'] == 'python'
         assert manifest['editability'] == 'native'
         chart_object = next(item for item in manifest['objects'] if item['kind'] == 'chart')
@@ -196,19 +278,27 @@ def test_native_families_and_exact_numbers(tmp_path):
             assert shape.chart._element.find('.//' + CHART + 'holeSize').get('val') == '40'
         ids = [int(node.get('id')) for node in shape._element.getparent().iter() if node.tag == NV]
         assert len(ids) == len(set(ids))
-    rose = PieEngine(data=pl.DataFrame({'lab': ['A', 'B'], 'v': [1.0, 2.0]}), label='lab', value='v', rose='radius')
-    boxes = pe.Boxes(pl.DataFrame({'label': ['A'], 'lower': [1.0], 'q1': [2.0], 'median': [3.0], 'q3': [4.0], 'upper': [5.0]}),
-                     label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper')
+    rose = PieEngine(data=pl.DataFrame({'lab': ['A', 'B'], 'v': [1.0, 4.0]}), label='lab', value='v', rose='radius')
+    boxes = pe.Boxes(
+        pl.DataFrame({'label': ['A'], 'lower': [1.0], 'q1': [2.0], 'median': [3.0], 'q3': [4.0], 'upper': [5.0]}),
+        label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper',
+        outliers=pl.DataFrame({'label': ['A'], 'value': [9.5]}),
+    )
     sankey = pe.Sankey(pl.DataFrame({'source': ['a'], 'target': ['b'], 'value': [1.0]}))
     surface = pe.SurfaceViews(pl.DataFrame({'x': [0.0, 1.0, 0.0, 1.0], 'y': [0.0, 0.0, 1.0, 1.0], 'z': [1.0, 2.0, 3.0, 4.0]}), x='x', y='y', z='z')
+    shape_frame = PptxFrameParams(457200, 457200, 8000000, 4000000)
     for name, chart in (('rose', rose), ('boxes', boxes)):
-        manifest = pe.Export(chart, tmp_path / (name + '.pptx'), format='pptx')
+        manifest = pe.Export(chart, tmp_path / (name + '.pptx'), format='pptx', PptxFrameParams=shape_frame)
         manifests[name] = manifest
+        assert manifest['contract'] == 'slides/1.1'
         assert manifest['editability'] == 'native'
+        assert manifest['numeric']['workbook_exact'] is False
         assert manifest['objects'][0]['editability_class'] == 'editable-shapes'
         assert manifest['objects'][0]['kind'] != 'chart'
-        assert all(item['editability_class'] != 'native-chart' for item in manifest['objects'])
+        assert all(item['editability_class'] == 'editable-shapes' for item in manifest['objects'])
         assert all(item['kind'] != 'chart' for item in manifest['objects'])
+    _assert_box_geometry(tmp_path / 'boxes.pptx', shape_frame, lower=1.0, q1=2.0, median=3.0, q3=4.0, upper=5.0, outlier=9.5)
+    _assert_rose_wedges(tmp_path / 'rose.pptx', {'A': 1.0, 'B': 4.0})
     for name, chart, snippet in (
         ('sankey', sankey, 'sankey'),
         ('surface', surface, '3D surface'),

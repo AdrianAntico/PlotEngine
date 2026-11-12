@@ -1,15 +1,21 @@
 # PowerPoint slides
 
-PlotEngine writes one chart into a PowerPoint file. The contract id stays
-`slides/1`. Engines that know the 1.1 fields also read `editability_class`.
-A chart object is `native-chart`. Autoshapes, connectors, freeforms and tables
-are `editable-shapes`: they are native objects, and they are not charts.
-A picture is `fallback-picture`, with `fallback_kind` `necessary` or
-`unsupported-by-format`. A picture is never described as editable.
+PlotEngine writes one chart into a PowerPoint file. The manifest contract is
+`slides/1.1`. A reader accepts `slides/1` and `slides/1.1`; this writer emits
+`slides/1.1`. The classification table is `SlideCapabilities()`. The exporter
+reads that same table. There is no second table and no configuration object.
 
-`SlideCapabilities()` lists the class for every family and kind. It reads the
-same table as the exporter. `SlideCapabilities(family="Distribution", kind="qq")`
-returns that one record. There is no configuration object.
+`editability_class` is the class of each object:
+
+- `native-chart` is a PowerPoint chart. Its values are in the chart cache and workbook.
+- `editable-shapes` is autoshapes, connectors, freeforms, or a table. Each one can be moved or retyped. It is not a chart, and editing it does not recompute the graphic.
+- `fallback-picture` is a picture. It also has `fallback_kind` `necessary` or `unsupported-by-format`. A picture is never described as editable.
+
+The legacy component field `editability` is derived from those classes. It is not a second classification:
+
+- `native` means every object is a native PowerPoint object, either a chart or an editable shape. It does not mean the object is a chart. Read `editability_class` for that.
+- `fallback-picture` means every object is a picture.
+- `mixed` means the component contains both a picture and a native object.
 
 Install the optional writer with `pip install plotengine[slides]`
 (`python-pptx>=1.0.2,<2`). Importing PlotEngine does not require it. Calling
@@ -119,16 +125,29 @@ zeros. The file we write is exact. LibreOffice 24.2, like 25.2, can round
 values when it saves again. That is a target-application limit. The manifest
 and the chart archive remain the authority.
 
+`numeric.workbook_exact` is true only when the component contains a
+`native-chart` object. For that object the chart workbook was rewritten to
+the supplied values. It is false for `editable-shapes` and for pictures,
+including when `editability` is `native`, because those objects have no chart
+workbook. Their exact values are in the shape text, the alt text, and the
+sidecar.
+
+LibreOffice 25.2.7.2 keeps that shape alt text. LibreOffice 24.2.7.2 drops it
+on an ordinary save. Both versions keep the shape names, and they keep rose
+wedge angles. A box moves by a few hundred EMU, which is smaller than the gap
+between the supplied statistics.
+
 `not_represented` lists tooltip, brush selection, animation, data zoom,
 toolbox, and any other dropped encoding.
 
 ## Manifest
 
-Every call returns a `slides/1` object and, for `Export(format="pptx")`,
-writes it beside the deck. `editability` is `native`, `fallback-picture`, or
-`mixed`. Every object also has `editability_class`: `native-chart`,
-`editable-shapes`, or `fallback-picture`. A picture also has `fallback_kind`.
-`SlideCapabilities()` returns the same classification without writing a file.
+Every call returns a `slides/1.1` object and, for `Export(format="pptx")`,
+writes it beside the deck. Readers accept `slides/1` and `slides/1.1`.
+`editability` is the legacy summary described above. Every object has
+`editability_class`, and a picture also has `fallback_kind`.
+`numeric.workbook_exact` is true only for a native chart, as described under
+Numbers. `SlideCapabilities()` returns the classification without writing a file.
 `sidecar.part` is the custom XML part when `sidecar=True`.
 `sidecar.document_sha256` is always the digest of the native spec and
 datasets.

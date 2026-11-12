@@ -1,4 +1,6 @@
-"""Native editable PowerPoint charts for the slides/1 contract.
+"""Native PowerPoint objects for the slides/1.1 manifest.
+
+Readers accept ``slides/1`` and ``slides/1.1``. This writer emits ``slides/1.1``.
 
 Values are the chart's retained supplied columns. python-pptx writes the
 package. Calling this module's slide functions requires the optional
@@ -37,6 +39,8 @@ from .slide_plans import plan_upgraded
 SLIDE_WIDTH = 12192000
 SLIDE_HEIGHT = 6858000
 SLIDE_MARGIN = 457200
+SLIDE_CONTRACT = 'slides/1.1'
+ACCEPTED_SLIDE_CONTRACTS = ('slides/1', 'slides/1.1')
 CHART_NS = 'http://schemas.openxmlformats.org/drawingml/2006/chart'
 SHEET_NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 CUSTOM_XML_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml'
@@ -1570,7 +1574,7 @@ def _embed_sidecar(presentation, raw):
     escaped = json.dumps(raw.decode('utf-8')).encode('utf-8')
     body = (
         b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        b'<plotengine:document contract="slides/1" xmlns:plotengine="https://github.com/AdrianAntico/PlotEngine/slides/1">'
+        b'<plotengine:document contract="slides/1.1" xmlns:plotengine="https://github.com/AdrianAntico/PlotEngine/slides/1">'
         b'<plotengine:json>' + escaped + b'</plotengine:json></plotengine:document>'
     )
     item = Part(PackURI(item_name), 'application/xml', package, body)
@@ -1634,7 +1638,7 @@ def _manifest(chart, plan, objects, editability, frame, slide_index, part, diges
     signed = sum(1 for value in exact if _signed(value))
     missing = 0 if not plan else int(plan.get('missing') or 0)
     return {
-        'contract': 'slides/1',
+        'contract': SLIDE_CONTRACT,
         'engine': 'PlotEngine',
         'engine_version': __version__,
         'engine_commit': _engine_commit(),
@@ -1862,7 +1866,7 @@ def _atomic_save(presentation, path: Path):
 
 
 def export_pptx(chart, path, *, overwrite=False, frame=None, options=None):
-    """Write a one-slide 16:9 deck and a sibling slides/1 manifest."""
+    """Write a one-slide 16:9 deck and a sibling slides/1.1 manifest."""
     _require_pptx()
     from pptx import Presentation
     path = Path(path)

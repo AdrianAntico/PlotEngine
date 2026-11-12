@@ -1,5 +1,8 @@
 """slides/1.1 fields: explicit editability, and the upgraded families."""
+import json
+import subprocess
 import zipfile
+from pathlib import Path
 
 import polars as pl
 import pytest
@@ -116,19 +119,32 @@ def test_heatmap_table_keeps_exact_text_and_signed_zero(tmp_path):
     assert '-0.0' in text and '0.30000000000000004' in text and 'a:tbl' in text
 
 
-def test_boxes_rose_and_funnel_are_shapes_not_charts(tmp_path):
+def test_boxes_rose_and_funnel_keep_supplied_values(tmp_path):
     boxes = pe.Boxes(pl.DataFrame({
         'label': ['g1'], 'lower': [1.0], 'q1': [2.0], 'median': [3.0], 'q3': [4.0], 'upper': [5.0],
-    }), label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper')
+    }), label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper',
+       outliers=pl.DataFrame({'label': ['g1'], 'value': [6.5]}))
     rose = PieEngine(data=pl.DataFrame({'lab': ['A', 'B'], 'v': [1.0, 4.0]}), label='lab', value='v', rose='radius')
     funnel = pe.Funnel(pl.DataFrame({'lab': ['a', 'b'], 'v': [3.0, 1.0]}), label='lab', value='v')
-    for name, chart, token in (('boxes', boxes, ':box:'), ('rose', rose, ':rose:'), ('funnel', funnel, ':funnel:')):
+    for name, chart in (('boxes', boxes), ('rose', rose), ('funnel', funnel)):
         manifest = _export(chart, tmp_path / (name + '.pptx'))
+        assert manifest['contract'] == 'slides/1.1'
         assert manifest['editability'] == 'native'
+        assert manifest['numeric']['workbook_exact'] is False
         assert manifest['objects'][0]['editability_class'] == 'editable-shapes'
-        text = _slide(tmp_path / (name + '.pptx')).decode()
-        assert token in text
-        assert 'c:chart' not in text
+    from slides_conformance import _assert_box_geometry, _assert_rose_wedges, _slide_shapes
+    from plotengine.slides import PptxFrameParams, SLIDE_HEIGHT, SLIDE_MARGIN, SLIDE_WIDTH
+    default = PptxFrameParams(SLIDE_MARGIN, SLIDE_MARGIN, SLIDE_WIDTH - 2 * SLIDE_MARGIN, SLIDE_HEIGHT - 2 * SLIDE_MARGIN)
+    _assert_box_geometry(tmp_path / 'boxes.pptx', default, lower=1.0, q1=2.0, median=3.0, q3=4.0, upper=5.0, outlier=6.5)
+    _assert_rose_wedges(tmp_path / 'rose.pptx', {'A': 1.0, 'B': 4.0})
+    shapes = _slide_shapes(tmp_path / 'funnel.pptx')
+    named = {name: item for name, item in shapes.items() if ':funnel:' in name}
+    assert any(name.endswith(':a') and 'value=3.0' in item['descr'] for name, item in named.items())
+    assert any(name.endswith(':b') and 'value=1.0' in item['descr'] for name, item in named.items())
+    wide = next(item['cx'] for name, item in named.items() if name.endswith(':a'))
+    narrow = next(item['cx'] for name, item in named.items() if name.endswith(':b'))
+    assert wide > narrow
+    assert abs(wide / narrow - 0.76 / 0.08) / (0.76 / 0.08) < 0.02
 
 
 def test_combo_step_residuals_and_effect_scatter(tmp_path):
@@ -180,20 +196,130 @@ def test_picture_fallbacks_are_never_called_editable(tmp_path):
     assert manifest['objects'][0]['fallback_kind'] == 'necessary'
 
 
+def _span(guides):
+    return (guides['adj2'] - guides['adj1']) / 60000.0 % 360.0
+
+
 def test_calendar_polar_parallel_ternary_vectors_and_gauge(tmp_path):
+    from slides_conformance import _slide_shapes
     calendar = pe.Calendar(pl.DataFrame({'day': ['2024-01-01', '2024-01-03'], 'v': [2.0, None]}), date='day', value='v')
     manifest = _export(calendar, tmp_path / 'calendar.pptx')
     assert manifest['numeric']['missing'] >= 1
+    assert manifest['numeric']['workbook_exact'] is False
     assert any(item['kind'] == 'table' for item in manifest['objects'])
     polar = pe.PolarBars(pl.DataFrame({'a': [0.0, 90.0], 'r': [1.0, 2.0]}), angle='a', radius='r')
     manifest = _export(polar, tmp_path / 'polar.pptx')
-    assert b'blockArc' in _slide(tmp_path / 'polar.pptx')
+    bars = {name: item for name, item in _slide_shapes(tmp_path / 'polar.pptx').items() if ':polar-bar:' in name}
+    assert len(bars) == 2
+    described = ' '.join(item['descr'] for item in bars.values())
+    assert 'angle=0.0' in described and 'radius=1.0' in described
+    assert 'angle=90.0' in described and 'radius=2.0' in described
+    assert all(abs(_span(item['guides']) - 72.0) < 1e-6 for item in bars.values())
+    sizes = sorted(item['cx'] for item in bars.values())
+    assert abs(sizes[1] - 2 * sizes[0]) <= 2
     parallel = pe.Parallel(pl.DataFrame({'u': [1.0, 2.0], 'v': [3.0, 4.0]}), variables=['u', 'v'])
     ternary = pe.Ternary(pl.DataFrame({'a': [0.2], 'b': [0.3], 'c': [0.5]}), a='a', b='b', c='c')
     vectors = pe.Vectors(pl.DataFrame({'x': [0.0], 'y': [0.0], 'xend': [1.0], 'yend': [1.0]}), x='x', y='y', xend='xend', yend='yend')
     gauge = pe.Gauge(pl.DataFrame({'v': [0.4]}), value='v', min=0, max=1)
+    paths = {}
     for chart in (parallel, ternary, vectors, gauge):
-        manifest = _export(chart, tmp_path / (chart._recipe['family'] + '.pptx'))
+        path = tmp_path / (chart._recipe['family'] + '.pptx')
+        manifest = _export(chart, path)
+        paths[chart._recipe['family']] = path
+        assert manifest['contract'] == 'slides/1.1'
         assert manifest['editability'] == 'native'
+        assert manifest['numeric']['workbook_exact'] is False
         assert manifest['objects'][0]['editability_class'] == 'editable-shapes'
         assert manifest['objects'][0]['kind'] != 'chart'
+    rows = [item['descr'] for name, item in _slide_shapes(paths['Parallel']).items() if name.endswith(':parallel-row:0') or ':parallel-row:' in name]
+    assert any('u=1.0' in text and 'v=3.0' in text for text in rows)
+    assert any('u=2.0' in text and 'v=4.0' in text for text in rows)
+    point = next(item for name, item in _slide_shapes(paths['Ternary']).items() if ':ternary-point:' in name)
+    assert 'a=0.2' in point['descr'] and 'b=0.3' in point['descr'] and 'c=0.5' in point['descr']
+    vector = next(item for name, item in _slide_shapes(paths['Vectors']).items() if ':vector:' in name)
+    assert vector['descr'] == 'x=0.0; y=0.0; xend=1.0; yend=1.0'
+    gauges = _slide_shapes(paths['Gauge'])
+    value = next(item for name, item in gauges.items() if name.endswith(':value'))
+    assert 'value=0.4' in value['descr'] and 'min=0' in value['descr'] and 'max=1' in value['descr']
+    assert abs(_span(value['guides']) - 96.0) < 1e-6
+    track = next(item for name, item in gauges.items() if name.endswith(':track'))
+    assert abs(_span(track['guides']) - 240.0) < 1e-6
+    assert '>0.4<' in zipfile.ZipFile(paths['Gauge']).read('ppt/slides/slide1.xml').decode()
+
+
+def test_libreoffice_24_and_25_keep_box_and_rose(tmp_path):
+    binaries = {
+        '24.2.7.2': Path('/opt/libreoffice24.2/program/soffice'),
+        '25.2.7.2': Path('/opt/libreoffice25.2/program/soffice'),
+    }
+    if any(not path.is_file() for path in binaries.values()):
+        pytest.skip('LibreOffice 24.2 and 25.2 are not both installed')
+    from slides_conformance import _assert_box_geometry, _assert_rose_wedges
+    from plotengine.slides import PptxFrameParams
+    frame = PptxFrameParams(400000, 400000, 10000000, 5000000)
+    boxes = pe.Boxes(
+        pl.DataFrame({'label': ['g1'], 'lower': [1.0], 'q1': [2.0], 'median': [3.0], 'q3': [4.0], 'upper': [5.0]}),
+        label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper',
+        outliers=pl.DataFrame({'label': ['g1'], 'value': [6.5]}),
+    )
+    rose = PieEngine(data=pl.DataFrame({'lab': ['A', 'B'], 'v': [1.0, 4.0]}), label='lab', value='v', rose='radius')
+    box_path = tmp_path / 'box.pptx'
+    rose_path = tmp_path / 'rose.pptx'
+    pe.Export(boxes, box_path, format='pptx', PptxFrameParams=frame)
+    pe.Export(rose, rose_path, format='pptx', PptxFrameParams=frame)
+    _assert_box_geometry(box_path, frame, lower=1.0, q1=2.0, median=3.0, q3=4.0, upper=5.0, outlier=6.5)
+    _assert_rose_wedges(rose_path, {'A': 1.0, 'B': 4.0})
+    record = {}
+    for version, binary in binaries.items():
+        record[version] = {}
+        for label, source in (('box', box_path), ('rose', rose_path)):
+            out = tmp_path / version / label
+            out.mkdir(parents=True)
+            profile = out / 'profile'
+            profile.mkdir()
+            completed = subprocess.run([
+                str(binary), '--headless', '--norestore', '--nolockcheck',
+                '-env:UserInstallation=file://' + str(profile),
+                '--convert-to', 'pptx', '--outdir', str(out), str(source),
+            ], check=False, capture_output=True, text=True, timeout=180)
+            assert completed.returncode == 0, completed.stderr
+            saved = out / source.name
+            slide = zipfile.ZipFile(saved).read('ppt/slides/slide1.xml').decode()
+            from slides_conformance import _slide_shapes
+            saved_shapes = _slide_shapes(saved)
+            source_shapes = _slide_shapes(source)
+            record[version][label] = {
+                'names': ':box:' in slide if label == 'box' else ':rose:' in slide,
+                'q1': 'q1=2.0' in slide,
+                'median': 'median=3.0' in slide,
+                'upper': 'upper=5.0' in slide,
+                'outlier': 'outlier=6.5' in slide,
+                'value_1': 'value=1.0' in slide,
+                'value_4': 'value=4.0' in slide,
+                'rose_angle_72': False,
+            }
+            roles = ('iqr', 'median', 'whisker-hi', 'whisker-lo', 'cap-hi', 'cap-lo', 'outlier')
+            for name, item in source_shapes.items():
+                if label == 'box' and any(name.endswith(':' + role) for role in roles):
+                    assert name in saved_shapes
+                    # LibreOffice shifts these marks by a few hundred EMU, below the gap between statistics.
+                    assert abs(saved_shapes[name]['y'] - item['y']) <= 2000
+                    assert abs((saved_shapes[name]['cy'] or 0) - (item['cy'] or 0)) <= 2000
+                if label == 'rose' and name.endswith(':rose:A'):
+                    assert name in saved_shapes
+                    assert saved_shapes[name]['guides'] == item['guides']
+                    span = (item['guides']['adj2'] - item['guides']['adj1']) / 60000.0
+                    record[version][label]['rose_angle_72'] = abs(span - 72.0) < 1e-6
+            if version.startswith('25'):
+                if label == 'box':
+                    assert record[version][label]['q1'] and record[version][label]['median'] and record[version][label]['outlier']
+                else:
+                    assert record[version][label]['value_1'] and record[version][label]['value_4']
+            else:
+                # 24.2.7.2 drops shape alt text on ordinary save. The names, box geometry, and rose angles remain.
+                assert not record[version][label]['q1']
+                assert not record[version][label]['value_1']
+    assert all(item['names'] for version in record.values() for item in version.values())
+    assert all(item['rose_angle_72'] for item in (record['24.2.7.2']['rose'], record['25.2.7.2']['rose']))
+    (tmp_path / 'lo-box-rose.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    Path('/tmp/plotengine-box-rose-lo.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
