@@ -1,5 +1,5 @@
 {
-  "source_sha": "908269ee1c76da9eced5e5d1e87b3cbc1cc2107d",
+  "source_sha": "9bf1136acbf771625891ed2ae1586c8a68656303",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -33,6 +33,12 @@
       "source_sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
       "source_normalization": "none"
     },
+    "vi-resize.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-resize.js",
+      "sha256": "eb39678f4b9f75b1bef05c45082205ad0b71197eae4c79ba4b0b144d6fa3cfce",
+      "source_sha256": "eb39678f4b9f75b1bef05c45082205ad0b71197eae4c79ba4b0b144d6fa3cfce",
+      "source_normalization": "none"
+    },
     "vi-player.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-player.js",
       "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
@@ -59,8 +65,8 @@
     },
     "CONTRACT.md": {
       "source": "CONTRACT.md",
-      "sha256": "2a9f8df201ae2ab97298dbe344e96d2ffd3ab5e675922a670934becfcb6efbb5",
-      "source_sha256": "2a9f8df201ae2ab97298dbe344e96d2ffd3ab5e675922a670934becfcb6efbb5",
+      "sha256": "fe0a90140243fd944bd8c702e38b87e27b916c0295e0744fe7d6281b27e1aeca",
+      "source_sha256": "fe0a90140243fd944bd8c702e38b87e27b916c0295e0744fe7d6281b27e1aeca",
       "source_normalization": "none"
     },
     "LICENSE": {
@@ -86,12 +92,6 @@
       "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
       "source_sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32",
       "source_normalization": "CRLF-to-LF"
-    },
-    "vi-resize.js": {
-      "source": "inst/htmlwidgets/lib/vi-live/vi-resize.js",
-      "sha256": "21a9277b6cca2df44b7d899d5af7f9a4ed8d0ed538f9909c471a3d0b870eceff",
-      "source_sha256": "21a9277b6cca2df44b7d899d5af7f9a4ed8d0ed538f9909c471a3d0b870eceff",
-      "source_normalization": "none"
     }
   }
 }
