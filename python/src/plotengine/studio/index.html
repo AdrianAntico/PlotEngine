@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Plot Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <!-- runtime -->
+  <script type="module" src="/editor.js"></script>
+</head>
+<body class="plot-studio-app" data-plot-studio>
+  <a class="skip" href="#preview">Skip to chart</a>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 22v-6m6 6V9m6 13v-9m6 9V5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <h1>Plot Studio</h1>
+    </div>
+    <nav aria-label="File actions">
+      <button type="button" id="open">Open chart</button>
+      <input id="open-file" type="file" accept=".plotengine,.zip" hidden>
+      <button type="button" id="save" class="primary">Save</button>
+      <button type="button" id="download">Download chart</button>
+    </nav>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Chart settings">
+      <details open>
+        <summary>Data &amp; mapping</summary>
+        <form id="mapping">
+          <label>Chart family<select name="family" id="family"></select></label>
+          <details class="advanced">
+            <summary>Prepared JSON data</summary>
+            <label for="data">JSON columns or records</label>
+            <textarea name="data" id="data" rows="6" spellcheck="false"></textarea>
+            <label for="data-file">Open a prepared JSON file</label><input id="data-file" type="file" accept=".json,application/json">
+          </details>
+          <div id="roles" class="fields"></div>
+          <label>Group (optional)<select name="group" id="group"></select></label>
+          <div id="family-settings"></div>
+          <button class="primary" type="submit">Create chart</button>
+        </form>
+      </details>
+      <details open>
+        <summary>Appearance</summary>
+        <form id="appearance">
+          <label>Theme<select name="theme" id="theme"></select></label>
+          <label>Chart title<input name="TitleParams.text"></label>
+          <label>Subtitle<input name="TitleParams.subtext"></label>
+          <div class="fields">
+            <label>Legend<select name="LegendParams.show"><option value="">Unchanged</option><option value="true">Show</option><option value="false">Hide</option></select></label>
+            <label>Value labels<select name="LabelParams.show"><option value="">Unchanged</option><option value="true">Show</option><option value="false">Hide</option></select></label>
+          </div>
+          <details class="advanced">
+            <summary>Axes, styling &amp; interaction</summary>
+            <div class="fields">
+              <label>X-axis title<input name="XAxisParams.name"></label>
+              <label>Y-axis title<input name="YAxisParams.name"></label>
+              <label>Y minimum<input type="number" step="any" name="YAxisParams.min"></label>
+              <label>Y maximum<input type="number" step="any" name="YAxisParams.max"></label>
+              <label>Font family<input name="TextStyleParams.fontFamily" placeholder="System font"></label>
+              <label>Font size<input type="number" min="6" max="72" name="TextStyleParams.fontSize"></label>
+              <label>Series color<input name="ItemStyleParams.color" placeholder="#38b8b3"></label>
+              <label>Tooltips<select name="TooltipParams.show"><option value="">Unchanged</option><option value="true">Show</option><option value="false">Hide</option></select></label>
+              <label>Chart toolbar<select name="ToolboxParams.show"><option value="">Unchanged</option><option value="true">Show</option><option value="false">Hide</option></select></label>
+              <label>Line width<input type="number" min="0" step="any" name="LineStyleParams.width"></label>
+              <label>Reference Y value<input type="number" step="any" name="Reference.value"></label>
+              <label>Reference label<input name="Reference.name"></label>
+            </div>
+          </details>
+          <button type="submit">Apply appearance</button>
+        </form>
+      </details>
+    </aside>
+    <section class="main" id="preview" tabindex="-1" aria-label="Chart workspace">
+      <header class="workspace-head">
+        <div><p id="family-label" class="eyebrow">Chart preview</p><h2 id="chart-title">New chart</h2></div>
+        <div class="actions">
+          <button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button>
+          <details class="export"><summary>Export</summary><div><button type="button" id="html">Interactive HTML</button><button type="button" id="pptx">Editable PowerPoint</button></div></details>
+        </div>
+      </header>
+      <div class="preview-card">
+        <div id="plot" aria-label="Native PlotEngine chart" data-vi-sizing="host"></div>
+      </div>
+      <div class="inspection">
+        <p id="inspect"></p>
+        <span id="save-state">Unsaved</span>
+      </div>
+      <details class="source">
+        <summary>Python source</summary>
+        <p>Edit the native constructor and typed settings. The browser accepts the displayed literal-table workflow.</p>
+        <label for="source">Python program</label>
+        <textarea id="source" rows="12" spellcheck="false"></textarea>
+        <button type="button" id="build-source">Build from Python</button>
+      </details>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

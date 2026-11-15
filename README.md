@@ -12,7 +12,7 @@ PlotEngine turns a prepared table into an interactive chart in R and Python. Nam
 - TitleParams, AxisParams, SeriesParams, LegendParams, TooltipParams, and VisualMapParams customize it. The parameter name is the constructor name. Update edits the chart you hold.
 - Display and DisplayParams place charts and grouped panels. Save and Open keep an editable object. Export writes a browser page. Assets and Mount place that same chart in a host page. Nocturne is the default theme.
 
-[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations)
+[Visual gallery](#visual-gallery) / [Quick start](#quick-start) / [Core concepts](#core-concepts) / [Chart types](#chart-types) / [Display types](#display-types) / [Customization](#customization) / [Themes](#themes) / [Interaction](#interaction-and-lifecycle) / [Composition](#advanced-composition) / [API reference](#public-api-index) / [Parity](#language-differences) / [Limitations](#limitations) / [Plot Studio](docs/PLOT-STUDIO.md)
 
 Regenerate with `python tools/build_readme_m6.py`. [Build and verification instructions](docs/BUILD-VISUAL-ATLAS.md).
 

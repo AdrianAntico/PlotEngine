@@ -12,6 +12,9 @@ license = {text = "AGPL-3.0-or-later"}
 readme = "README.md"
 authors = [{name = "PlotEngine contributors"}]
 
+[project.scripts]
+plot-studio = "plotengine.studio.__main__:main"
+
 [project.optional-dependencies]
 pandas = ["pandas>=2", "pyarrow>=14"]
 notebook = ["ipython>=8"]
@@ -26,6 +29,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 plotengine = ["py.typed", "assets/*", "basis/**/*"]
+"plotengine.studio" = ["*.html", "*.css", "*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
