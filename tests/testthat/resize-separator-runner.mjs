@@ -8,14 +8,30 @@ const axeSource = readFileSync(process.argv[2], 'utf8');
 const pages = JSON.parse(readFileSync(process.argv[3], 'utf8'));
 const chromeBin = process.argv[4];
 
-function get(url){
+function get(port, path){
   return new Promise((resolve, reject) => {
-    http.get(url, res => {
+    const req = http.get({hostname: '127.0.0.1', port, path, timeout: 2000}, res => {
       let data = '';
       res.on('data', chunk => { data += chunk; });
       res.on('end', () => resolve(data));
-    }).on('error', reject);
+    });
+    req.on('error', reject);
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('devtools port ' + port + ' timed out'));
+    });
   });
+}
+
+function debuggingPort(profile){
+  try {
+    const line = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim();
+    const port = Number(line);
+    if (Number.isInteger(port) && port >= 1024 && port <= 65535) return port;
+  } catch (error) {
+    return null;
+  }
+  return null;
 }
 const probe = `(() => {
   function focusable(handle){
@@ -110,19 +126,19 @@ try {
   const port = await new Promise((resolve, reject) => {
     const started = Date.now();
     const timer = setInterval(() => {
-      try {
-        const value = readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0].trim();
+      const value = debuggingPort(profile);
+      if (value) {
         clearInterval(timer);
         resolve(value);
-      } catch (error) {
-        if (Date.now() - started > 8000) {
-          clearInterval(timer);
-          reject(error);
-        }
+        return;
+      }
+      if (Date.now() - started > 8000) {
+        clearInterval(timer);
+        reject(new Error('Chrome did not write an ephemeral DevTools port'));
       }
     }, 40);
   });
-  const list = JSON.parse(await get(`http://127.0.0.1:${port}/json/list`));
+  const list = JSON.parse(await get(port, '/json/list'));
   const target = list.find(item => item.type === 'page');
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
