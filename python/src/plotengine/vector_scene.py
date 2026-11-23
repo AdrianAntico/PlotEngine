@@ -161,6 +161,11 @@ def vector_scene(chart, width, height, *, title=False):
         office_chart = plan.get('pptx_type') or plan.get('chart')
         representation = plan.get('representation') or office_chart
         _draw_planned(scene, plan, title=title)
+    elif plan and plan.get('mode') == 'chartex':
+        reason = 'vector image of the supplied values for a reader without chartex'
+        representation = 'vector table of the supplied values'
+        _draw_table(scene, chart, frame, reason, title=title)
+        notes = list(notes) + [reason]
     elif plan and plan.get('mode') == 'shapes':
         reason = plan.get('family', family) + ' has no native Office chart equivalent'
         representation = plan.get('representation') or plan.get('shape')
