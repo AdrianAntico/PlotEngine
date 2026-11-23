@@ -101,6 +101,12 @@ SlideTargetParams <- function(path, index) {
     else if(all(types=="scatter")) family <- "Points"
     else if(area) family <- "Areas"
     else if(all(types=="custom")) family <- "Histogram"
+    else if(all(types=="heatmap")) family <- "Heatmap"
+  }
+  if(is.list(spec) && is.character(spec$family) && length(spec$family)==1L && nzchar(spec$family)) {
+    exports <- getNamespaceExports("PlotEngine")
+    hit <- exports[tolower(exports)==tolower(spec$family) & !endsWith(exports, "Params")]
+    if(length(hit)==1L) family <- hit
   }
   roles <- list()
   if(is.list(spec)) {
@@ -108,6 +114,12 @@ SlideTargetParams <- function(path, index) {
     if(!is.null(spec$y)) roles$y <- if(length(spec$y)==1L) spec$y[[1L]] else as.list(spec$y)
     if(is.character(spec$label) && length(spec$label)==1L) roles$label <- spec$label
     if(is.character(spec$value) && length(spec$value)==1L) roles$value <- spec$value
+    if(!length(roles) && is.list(spec$mapping)) {
+      for(name in names(spec$mapping)) {
+        value <- spec$mapping[[name]]
+        if(is.character(value) && length(value)==1L && nzchar(value) && !is.na(value)) roles[[name]] <- value
+      }
+    }
   }
   columns <- list()
   for(name in names(table)) {

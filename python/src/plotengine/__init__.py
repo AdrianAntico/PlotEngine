@@ -23,3 +23,9 @@ __all__ += ["Discover"]
 
 from .slides import PptxFrameParams, SlideExportParams, SlideTargetParams, AddToSlide, SlideCapabilities
 __all__ += ["PptxFrameParams", "SlideExportParams", "SlideTargetParams", "AddToSlide", "SlideCapabilities"]
+
+from .documents import DocumentParams, DocumentExportParams, AddToDocument, DocumentCapabilities
+__all__ += ["DocumentParams", "DocumentExportParams", "AddToDocument", "DocumentCapabilities"]
+
+from .pdfwrite import PDFParams, SavePDF
+__all__ += ["PDFParams", "SavePDF"]

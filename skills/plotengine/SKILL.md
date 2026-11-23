@@ -27,6 +27,7 @@ Use the installed package. Discover from the exported API, then construct. Do no
 - `Update(chart, ...)` changes presentation. It does not replace the supplied values.
 - `Display([...])` composes existing charts. Panel headers are the display titles.
 - `Save` / `Open` round-trip the editable chart. `Export` writes HTML. `Assets(path)` copies the runtime scripts. `Mount(chart)` returns the host-page record for `VIR.mount` or `VIPython.mount`.
+- `AddToDocument(chart, DocumentParams=DocumentParams(path, index, width, height))` places one chart in a .docx file. A native Office chart is a chart part and embedded workbook. Any other chart is a vector image, and the manifest names that fallback. `SavePDF(chart, PDFParams=PDFParams(path, width, height))` writes a vector PDF. `DocumentCapabilities()` lists which families are native charts.
 - A resize made with the pointer or the arrow keys stays in the browser until Python `chart.capture_size(record)` or R `CaptureSize(chart, record)` stores that box.
 
 ## Recovery
