@@ -156,7 +156,9 @@ class SlideExportParams:
 
     fallback is picture or refuse. picture is a PNG from this engine's
     renderer. title and caption draw the component's own title and caption
-    inside the frame. values is display or exact and applies to data labels.
+    inside the frame. values is display or exact. Painted data labels are the
+    supplied value text in both modes, so -0.0 and a binary64 value stay
+    intact. Axis ticks keep their number format.
     sidecar embeds the native chart document when true. The manifest always
     carries the document digest.
     """
@@ -1263,16 +1265,14 @@ def _apply_style(chart, plan):
     plot = chart.plots[0]
     if plan.get('gap_width') is not None and hasattr(plot, 'gap_width'):
         plot.gap_width = int(plan['gap_width'])
-    labels = plan.get('values') == 'exact'
     show = any(entry['style'].get('labels') for entry in plan['series'])
     if show and hasattr(plot, 'has_data_labels'):
         plot.has_data_labels = True
-        plot.data_labels.show_value = not labels
+        # The host formats showVal, and that format paints -0.0 as 0 and
+        # shortens binary64. The literal string is the supplied value.
+        plot.data_labels.show_value = False
         plot.data_labels.show_category_name = False
         plot.data_labels.show_series_name = False
-        if plan.get('number_format') and not labels:
-            plot.data_labels.number_format = plan['number_format']
-            plot.data_labels.number_format_is_linked = False
     for index, entry in enumerate(plan['series']):
         if index >= len(plot.series):
             break
@@ -1323,7 +1323,7 @@ def _apply_style(chart, plan):
         if hole is not None:
             hole.set('val', str(int(plan['hole'])))
     _force_gap(chart)
-    if labels and show:
+    if show:
         _exact_labels(chart, plan)
 
 
@@ -1370,43 +1370,63 @@ def _force_gap(chart):
     node.set('val', 'gap')
 
 
+def _label_columns(plan):
+    if plan.get('mode') == 'category':
+        return [list(entry.get('values') or []) for entry in plan['series']]
+    columns = []
+    for entry in plan['series']:
+        columns.append([point[1] if len(point) > 1 else None for point in entry.get('points') or []])
+    return columns
+
+
 def _exact_labels(chart, plan):
+    """Paint each shown data label as the supplied value's text.
+
+    showVal stays off. A host that formats the number paints -0.0 as 0 and
+    shortens a binary64 value. The literal is Python repr, the same text as
+    the chart cache.
+    """
     from lxml import etree
     from pptx.oxml.ns import qn
-    plot = chart.plots[0]._element
-    labels = plot.find(qn('c:dLbls'))
-    if labels is None:
-        return
-    if plan['mode'] == 'category':
-        columns = [entry['values'] for entry in plan['series']]
-    else:
-        columns = []
-        for entry in plan['series']:
-            if plan['mode'] == 'bubble':
-                columns.append([point[1] for point in entry['points']])
-            else:
-                columns.append([point[1] for point in entry['points']])
-    # Series-level caches already hold the exact values. Literal labels are
-    # added only for the first series' finite points so a reader sees the
-    # round-trip text when values='exact'.
-    if not columns:
-        return
-    ns_c = CHART_NS
-    ns_a = 'http://schemas.openxmlformats.org/drawingml/2006/main'
-    for index, value in enumerate(columns[0]):
-        if value is None:
+    columns = _label_columns(plan)
+    series_nodes = chart._element.findall('.//' + qn('c:ser'))
+    for series_node, column, entry in zip(series_nodes, columns, plan['series']):
+        if not (entry.get('style') or {}).get('labels'):
             continue
-        label = etree.SubElement(labels, '{%s}dLbl' % ns_c)
-        etree.SubElement(label, '{%s}idx' % ns_c).set('val', str(index))
-        tx = etree.SubElement(label, '{%s}tx' % ns_c)
-        rich = etree.SubElement(tx, '{%s}rich' % ns_c)
-        etree.SubElement(rich, '{%s}bodyPr' % ns_a)
-        etree.SubElement(rich, '{%s}lstStyle' % ns_a)
-        paragraph = etree.SubElement(rich, '{%s}p' % ns_a)
-        run = etree.SubElement(paragraph, '{%s}r' % ns_a)
-        etree.SubElement(run, '{%s}t' % ns_a).text = _number_text(value, workbook=False)
-        for flag in ('showLegendKey', 'showVal', 'showCatName', 'showSerName', 'showPercent'):
-            etree.SubElement(label, '{%s}%s' % (ns_c, flag)).set('val', '0')
+        holder = series_node.find(qn('c:dLbls'))
+        if holder is None:
+            holder = etree.Element(qn('c:dLbls'))
+            anchor = series_node.find(qn('c:cat'))
+            if anchor is None:
+                anchor = series_node.find(qn('c:xVal'))
+            if anchor is not None:
+                anchor.addprevious(holder)
+            else:
+                series_node.append(holder)
+        for index, value in enumerate(column):
+            if value is None:
+                continue
+            label = etree.SubElement(holder, qn('c:dLbl'))
+            etree.SubElement(label, qn('c:idx')).set('val', str(index))
+            tx = etree.SubElement(label, qn('c:tx'))
+            rich = etree.SubElement(tx, qn('c:rich'))
+            etree.SubElement(rich, qn('a:bodyPr'))
+            etree.SubElement(rich, qn('a:lstStyle'))
+            paragraph = etree.SubElement(rich, qn('a:p'))
+            run = etree.SubElement(paragraph, qn('a:r'))
+            etree.SubElement(run, qn('a:t')).text = _number_text(value, workbook=False)
+            for flag in ('showLegendKey', 'showVal', 'showCatName', 'showSerName', 'showPercent'):
+                etree.SubElement(label, qn('c:' + flag)).set('val', '0')
+        show = holder.find(qn('c:showVal'))
+        if show is None:
+            show = etree.SubElement(holder, qn('c:showVal'))
+        show.set('val', '0')
+    for node in chart._element.findall('.//' + qn('c:dLbls')):
+        if node.find(qn('c:dLbl')) is not None and any(child.tag == qn('c:dLbl') for child in node):
+            continue
+        show = node.find(qn('c:showVal'))
+        if show is not None:
+            show.set('val', '0')
 
 
 def _plotted_points(plan):

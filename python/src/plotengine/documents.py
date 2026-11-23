@@ -114,8 +114,9 @@ class DocumentExportParams:
 
     ``fallback`` is ``vector`` or ``refuse``. A vector fallback is an SVG
     drawn by PlotEngine. ``title`` and ``caption`` draw the chart's own title
-    and caption. ``values`` is ``display`` or ``exact`` and applies to Office
-    data labels. ``sidecar`` embeds the chart document when true.
+    and caption. ``values`` is ``display`` or ``exact``. Painted data labels
+    are the supplied value text in both modes. ``sidecar`` embeds the chart
+    document when true.
     """
 
     fallback: str = 'vector'

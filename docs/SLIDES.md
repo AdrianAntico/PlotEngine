@@ -35,8 +35,9 @@ Units (914400 per inch). `width` and `height` are positive. `left` and `top`
 are nonnegative. A float, boolean, or `None` is refused.
 
 `SlideExportParams.title` and `caption` default to false so a host can draw
-the report title itself. `values="display"` uses a General or simple number
-format on data labels. `values="exact"` writes the shortest round-trip text.
+the report title itself. Painted data labels are the supplied value text
+(`repr`, so `-0.0` and a binary64 value stay intact) whether `values` is
+`display` or `exact`. Axis ticks keep their number format.
 `picture` is a PNG produced by PlotEngine's own renderer. This package does
 not rasterize a chart in Python.
 

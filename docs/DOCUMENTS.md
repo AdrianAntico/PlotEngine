@@ -42,7 +42,9 @@ R uses the same argument names. R checks them, saves the chart, and runs
 
 - `native-chart` is a DrawingML chart part plus an embedded workbook. The
   supplied numbers are rewritten with the same signed-zero and binary64 text
-  the PowerPoint writer uses. `numeric.workbook_exact` is true.
+  the PowerPoint writer uses. `numeric.workbook_exact` is true. A painted
+  data label is that same text, with `showVal` off, so a host does not format
+  `-0.0` as `0`. Axis ticks keep their number format.
 - `vector-image` is a high-resolution SVG. It is used only when the chart has
   no native Office chart. The manifest `fallback_reason` says which, and why.
   The SVG metadata lists the supplied numbers with Python `repr`, so `-0.0`
@@ -58,8 +60,9 @@ or a mark band. The manifest for that call is the record of which path ran.
 ## PDF
 
 `SavePDF` draws the chart with PDF path and text operators. The page has no
-image XObject. Exact values are stored as text in the document information
-dictionary. A chart with no drawable Office or shape geometry is a vector
+image XObject. A data label is the supplied value text, including `-0.0` and
+a full binary64 value. Exact values are also stored in the document
+information dictionary. A chart with no drawable Office or shape geometry is a vector
 table of the supplied values, and `fallback_reason` says the interactive
 layout was not drawn.
 

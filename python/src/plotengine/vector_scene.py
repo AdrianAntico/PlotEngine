@@ -114,6 +114,23 @@ def _text_of(value):
     return str(value)
 
 
+def _value_text(value):
+    """The supplied number as text. Signed zero and binary64 stay intact."""
+    if isinstance(value, bool) or value is None:
+        return ''
+    if isinstance(value, float):
+        return repr(value)
+    if isinstance(value, int):
+        return str(value)
+    return _text_of(value)
+
+
+def _paint_value(scene, x, y, value, size, anchor='middle'):
+    text = _value_text(value)
+    if text:
+        scene.text(x, y, text, max(8.0, size * 0.72), anchor=anchor)
+
+
 def vector_scene(chart, width, height, *, title=False):
     """Draw ``chart`` into a scene of ``width`` by ``height`` units.
 
@@ -259,11 +276,14 @@ def _category(scene, plan, *, title):
     percent = '100' in chart
     kind = 'area' if chart.startswith('AREA') else 'line' if chart.startswith('LINE') else 'column'
     columns = []
+    labeled = []
     for entry in series:
         values = list(entry.get('values') or [])
         if len(values) < len(cats):
             values.extend([None] * (len(cats) - len(values)))
         columns.append(values[:len(cats)])
+        labeled.append(bool((entry.get('style') or {}).get('labels')))
+    supplied = [list(column) for column in columns]
     if percent:
         scaled = []
         for row in zip(*columns) if columns else []:
@@ -288,15 +308,15 @@ def _category(scene, plan, *, title):
         scene.text(left + width / 2, top + height + size * 2.2, plan['x_title'], size * 0.8, anchor='middle')
     count = max(len(cats), 1)
     if kind == 'column' and not horizontal:
-        _columns(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size)
+        _columns(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size, supplied, labeled)
     elif kind == 'column' and horizontal:
-        _bars(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size)
+        _bars(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size, supplied, labeled)
     else:
-        _lines(scene, columns, cats, colors, series, left, top, width, height, low, high, size, area=kind == 'area', chart_name=chart)
+        _lines(scene, columns, cats, colors, series, left, top, width, height, low, high, size, area=kind == 'area', chart_name=chart, supplied=supplied, labeled=labeled)
     _axis_labels(scene, cats, left, top, width, height, size, horizontal=horizontal)
 
 
-def _columns(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size):
+def _columns(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size, supplied, labeled):
     count = max(len(cats), 1)
     slot = width / count
     groups = max(len(columns), 1)
@@ -314,9 +334,13 @@ def _columns(scene, columns, cats, colors, left, top, width, height, low, high, 
                 y1 = _scale(low, high, top + height, -height, float(value))
                 if float(value) >= 0:
                     scene.rect(x, y1, band, pos - y1, fill=colors[series_index])
+                    if labeled[series_index]:
+                        _paint_value(scene, x + band / 2, y1 - size, _at(supplied, series_index, index, value), size)
                     pos = y1
                 else:
                     scene.rect(x, neg, band, y1 - neg, fill=colors[series_index])
+                    if labeled[series_index]:
+                        _paint_value(scene, x + band / 2, y1, _at(supplied, series_index, index, value), size)
                     neg = y1
         else:
             band = slot * 0.72 / groups
@@ -328,9 +352,12 @@ def _columns(scene, columns, cats, colors, left, top, width, height, low, high, 
                 x = left + index * slot + slot * 0.14 + series_index * band
                 y, h = (y1, baseline - y1) if float(value) >= 0 else (baseline, y1 - baseline)
                 scene.rect(x, y, band * 0.9, h, fill=colors[series_index])
+                if labeled[series_index]:
+                    label_y = y - size if float(value) >= 0 else y + h
+                    _paint_value(scene, x + band * 0.45, label_y, _at(supplied, series_index, index, value), size)
 
 
-def _bars(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size):
+def _bars(scene, columns, cats, colors, left, top, width, height, low, high, stacked, size, supplied, labeled):
     count = max(len(cats), 1)
     slot = height / count
     groups = max(len(columns), 1)
@@ -348,9 +375,13 @@ def _bars(scene, columns, cats, colors, left, top, width, height, low, high, sta
                 x1 = _scale(low, high, left, width, float(value))
                 if float(value) >= 0:
                     scene.rect(pos, y, x1 - pos, band, fill=colors[series_index])
+                    if labeled[series_index]:
+                        _paint_value(scene, x1 + size * 0.2, y, _at(supplied, series_index, index, value), size, anchor='start')
                     pos = x1
                 else:
                     scene.rect(x1, y, neg - x1, band, fill=colors[series_index])
+                    if labeled[series_index]:
+                        _paint_value(scene, x1 - size * 0.2, y, _at(supplied, series_index, index, value), size, anchor='end')
                     neg = x1
         else:
             band = slot * 0.72 / groups
@@ -362,9 +393,12 @@ def _bars(scene, columns, cats, colors, left, top, width, height, low, high, sta
                 y = top + index * slot + slot * 0.14 + series_index * band
                 x, w = (baseline, x1 - baseline) if float(value) >= 0 else (x1, baseline - x1)
                 scene.rect(x, y, w, band * 0.9, fill=colors[series_index])
+                if labeled[series_index]:
+                    end = x + w if float(value) >= 0 else x
+                    _paint_value(scene, end + size * 0.15, y, _at(supplied, series_index, index, value), size, anchor='start')
 
 
-def _lines(scene, columns, cats, colors, series, left, top, width, height, low, high, size, *, area, chart_name):
+def _lines(scene, columns, cats, colors, series, left, top, width, height, low, high, size, *, area, chart_name, supplied, labeled):
     count = max(len(cats), 1)
     slot = width / count
     baseline = _scale(low, high, top + height, -height, 0.0)
@@ -382,6 +416,8 @@ def _lines(scene, columns, cats, colors, series, left, top, width, height, low, 
             y = _scale(low, high, top + height, -height, float(value))
             points.append((x, y))
             markers_at.append((x, y))
+            if labeled[series_index]:
+                _paint_value(scene, x, y - size, _at(supplied, series_index, index, value), size)
         if len(points) >= 2:
             runs.append(points)
         color = colors[series_index]
@@ -407,6 +443,12 @@ def _axis_labels(scene, cats, left, top, width, height, size, *, horizontal):
     slot = width / count
     for index, label in enumerate(cats):
         scene.text(left + (index + 0.5) * slot, top + height + size * 0.35, _clip(label, 16), size * 0.75, anchor='middle')
+
+
+def _at(supplied, series_index, index, fallback):
+    if series_index < len(supplied) and index < len(supplied[series_index]):
+        return supplied[series_index][index]
+    return fallback
 
 
 def _clip(text, limit):
@@ -555,6 +597,13 @@ def _xy(scene, plan, *, title):
                     frac = 0.5 if size_high == size_low else (float(magnitude) - size_low) / (size_high - size_low)
                     radius = size * (0.18 + 0.55 * frac)
                 scene.circle(x, y, radius, fill=color)
+        if (entry.get('style') or {}).get('labels'):
+            for point in entry.get('points') or []:
+                if len(point) < 2 or _finite(point[0]) is None or _finite(point[1]) is None:
+                    continue
+                x = _scale(x0, x1, left, width, float(point[0]))
+                y = _scale(y0, y1, top + height, -height, float(point[1]))
+                _paint_value(scene, x, y - size, point[1], size)
 
 
 def _draw_shapes(scene, plan, *, title):
@@ -668,11 +717,11 @@ def _heat(scene, plan):
         for col_index, cell in enumerate(row.get('cells') or []):
             fill = _rgb(cell.get('fill')) or (238, 238, 238)
             scene.rect(left + col_index * cell_w, top + row_index * cell_h, cell_w - 1, cell_h - 1, fill=fill)
-            if cell.get('value') is not None and cell_w > size * 2:
+            if cell.get('value') is not None:
                 scene.text(
                     left + (col_index + 0.5) * cell_w,
                     top + row_index * cell_h + cell_h * 0.3,
-                    _clip(_text_of(cell.get('value')), 10),
+                    _value_text(cell.get('value')),
                     min(size * 0.65, cell_h * 0.4),
                     anchor='middle',
                 )
@@ -847,10 +896,11 @@ def _draw_table(scene, chart, frame, reason, *, title):
     for row_index in range(rows):
         for col_index, name in enumerate(columns):
             value = frame[name][row_index]
+            shown = _value_text(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else _clip(_text_of(value), 18)
             scene.text(
                 left + col_index * col_w,
                 top + size * 1.2 + row_index * size * 1.1,
-                _clip(_text_of(value), 16),
+                shown,
                 size * 0.7,
                 fill=(30, 41, 59),
             )
