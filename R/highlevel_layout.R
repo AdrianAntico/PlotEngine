@@ -46,6 +46,14 @@ print.vi_chart_layout <- function(x,...) {print(vi_layout_widget(x),...);invisib
 #' @param overwrite Explicitly replace an existing file.
 #' @return file invisibly. Dependencies are saved alongside the HTML; keep them
 #'   together for HTML reopening. RDS retains the editable object for vi_open().
+.vi_pin_widget_id <- function(widget, source) {
+  if (!inherits(widget, "htmlwidget")) return(widget)
+  if (!is.null(widget$elementId) && nzchar(widget$elementId)) return(widget)
+  raw <- serialize(.vi_resolution_strip(source), NULL, version = 3)
+  widget$elementId <- paste0("htmlwidget-", substr(digest::digest(raw, algo = "sha256", serialize = FALSE), 1, 20))
+  widget
+}
+
 vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_chart_try({
   if(inherits(x,"vi_theme_ref")) {
    .vi_hl_text(file,"file",FALSE);.vi_parameter_flag(overwrite,"overwrite")
@@ -67,11 +75,14 @@ vi_save <- function(x,file,format=c("auto","html","rds"),overwrite=FALSE) .vi_ch
    # The derived option is a cache. The saved chart keeps data and the authored
    # specification; reopening resolves from those inputs.
    saveRDS(list(contract="plotengine.saved",version="1.0",visualization=.vi_resolution_strip(x)),file=file,version=3)
-  } else if(inherits(x,"vi_chart_layout"))htmltools::save_html(vi_layout_widget(x),file=file)
-  else if(inherits(x,"vi_board"))htmltools::save_html(vi_board_html(x),file=file)
-  else if(inherits(x,"vi_tabs"))htmltools::save_html(vi_tabs_html(x),file=file)
-  else if(inherits(x,"vi_sections"))htmltools::save_html(vi_sections_html(x),file=file)
-  else htmlwidgets::saveWidget(if(inherits(x,"plotengine"))x else vi_widget(x),file=file,selfcontained=FALSE)
+  } else if(inherits(x,"vi_chart_layout"))htmltools::save_html(.vi_pin_widget_id(vi_layout_widget(x), x),file=file)
+  else if(inherits(x,"vi_board"))htmltools::save_html(.vi_pin_widget_id(vi_board_html(x), x),file=file)
+  else if(inherits(x,"vi_tabs"))htmltools::save_html(.vi_pin_widget_id(vi_tabs_html(x), x),file=file)
+  else if(inherits(x,"vi_sections"))htmltools::save_html(.vi_pin_widget_id(vi_sections_html(x), x),file=file)
+  else {
+   widget<-if(inherits(x,"plotengine"))x else vi_widget(x)
+   htmlwidgets::saveWidget(.vi_pin_widget_id(widget, x),file=file,selfcontained=FALSE)
+  }
   invisible(file)
 })
 #' Reopen a saved editable VI visualization

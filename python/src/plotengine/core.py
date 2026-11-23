@@ -7,11 +7,34 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 from typing import Any
-from zipfile import ZipFile, ZIP_DEFLATED, BadZipFile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, BadZipFile
 import polars as pl
 from ._data import VIError, encode_frame, decode_frame
 from .design import merge, design_option, DesignRegistry, theme_name, designs, palette_series, native_overlay, _theme_design, _option_schema
 from .basis import refuse as _refuse_native
+
+# A Save archive does not follow the clock. Two saves of one chart are the same bytes.
+_ARCHIVE_TIME = (1980, 1, 1, 0, 0, 0)
+
+
+def _write_archive(path, members) -> None:
+    """Write one zip. Time, order, mode, and compression are fixed.
+
+    ``members`` is ``(name, payload)``. Names are stored in sorted order.
+    The entry time is 1980-01-01, the mode is 0644, and compression is
+    deflate at level 6.
+    """
+    with ZipFile(path, "w") as archive:
+        for name, payload in sorted(members, key=lambda item: item[0]):
+            info = ZipInfo(filename=name, date_time=_ARCHIVE_TIME)
+            info.compress_type = ZIP_DEFLATED
+            info._compresslevel = 6
+            info.external_attr = 0o644 << 16
+            info.create_system = 3
+            info.flag_bits = 0
+            info.extra = b""
+            archive.writestr(info, payload)
+
 
 # Session authorization. A copied context or a closed scope keeps its own value.
 _trust: contextvars.ContextVar[bool] = contextvars.ContextVar('plotengine_trust', default=False)
@@ -845,7 +868,7 @@ class Chart:
         import os,tempfile
         fd,tmp=tempfile.mkstemp(dir=path.parent,suffix='.vi.tmp');os.close(fd)
         try:
-            with ZipFile(tmp,'w',ZIP_DEFLATED) as z: z.writestr('visualization.json',dumps(payload))
+            _write_archive(tmp, [('visualization.json', dumps(payload).encode('utf-8'))])
             os.replace(tmp,path)
         finally:
             if Path(tmp).exists(): Path(tmp).unlink()
