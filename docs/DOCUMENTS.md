@@ -50,10 +50,11 @@ R uses the same argument names. R checks them, saves the chart, and runs
   Python `repr`, so `-0.0` stays `-0.0`. This is not a picture.
 - `vector-image` is a high-resolution SVG. It is used when the family has no
   Office chart and is not a box or a heatmap. The manifest `fallback_reason`
-  says which, and why. Sankey, treemap, sunburst, tree, network, chord,
-  theme river, pictorial bar, scene, transitions, surface views, the 3D and
-  GL families, and geographic charts stay pictures in PowerPoint because
-  their layout is computed at render time or the format has no equivalent.
+  says which, and why. Treemap, sunburst, and funnel are chartex charts in
+  PowerPoint. Word keeps the vector image for those families. Sankey, tree,
+  network, chord, theme river, pictorial bar, scene, transitions, surface
+  views, the 3D and GL families, and geographic charts stay pictures because
+  Office has no equivalent chart, not because a layout could not be supplied.
   Distribution ridge and violin stay pictures for the same reason. The SVG
   metadata lists the supplied numbers with Python `repr`, so `-0.0` stays
   `-0.0`.

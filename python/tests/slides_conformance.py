@@ -301,7 +301,7 @@ def test_native_families_and_exact_numbers(tmp_path):
     _assert_rose_wedges(tmp_path / 'rose.pptx', {'A': 1.0, 'B': 4.0})
     for name, chart, snippet in (
         ('sankey', sankey, 'sankey'),
-        ('surface', surface, '3D surface'),
+        ('surface', surface, 'surfaceChart'),
     ):
         with pytest.raises(SlidesError, match='SLIDES_PICTURE_REQUIRED'):
             pe.Export(chart, tmp_path / (name + '-missing.pptx'), format='pptx', SlideExportParams=SlideExportParams(fallback='picture'))

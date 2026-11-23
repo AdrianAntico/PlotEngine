@@ -52,18 +52,18 @@ _FALLBACK_REASONS = {
     'Candles': 'python-pptx has no stock-chart writer',
     'Boxes': 'box plots have no native python-pptx writer',
     'Forest': 'interval bars have no error-bar API in python-pptx',
-    'Sankey': 'sankey flows have no native PowerPoint chart equivalent',
+    'Sankey': 'Office has no sankey chart; ECharts computes the flow layout',
     'Chord': 'chord diagrams have no native PowerPoint chart equivalent',
     'Network': 'network graphs have no native PowerPoint chart equivalent',
     'Tree': 'tree diagrams have no native PowerPoint chart equivalent',
-    'Treemap': 'treemaps have no native PowerPoint chart equivalent',
-    'Sunburst': 'sunburst charts have no native PowerPoint chart equivalent',
+    'Treemap': 'Office chartex treemap',
+    'Sunburst': 'Office chartex sunburst',
     'Parallel': 'parallel coordinates have no native PowerPoint chart equivalent',
-    'Funnel': 'funnel charts have no native PowerPoint chart equivalent',
+    'Funnel': 'Office chartex funnel',
     'Gauge': 'gauge charts have no native PowerPoint chart equivalent',
     'Transitions': 'transition diagrams have no native PowerPoint chart equivalent',
     'Scene': 'process scenes have no native PowerPoint chart equivalent',
-    'SurfaceViews': '3D surface views have no native PowerPoint chart equivalent',
+    'SurfaceViews': 'Office surfaceChart is one numeric grid; SurfaceViews is a composition of views and is not reduced to that grid',
     'Ternary': 'ternary compositions have no native PowerPoint chart equivalent',
     'Vectors': 'vector fields have no native PowerPoint chart equivalent',
     'Surface3D': '3D / ECharts-GL charts have no native PowerPoint chart equivalent',
@@ -1838,7 +1838,23 @@ def AddToSlide(component, slide, PptxFrameParams=None, SlideExportParams=None):
             raise SlidesError('SLIDES_UNSUPPORTED', ident + ': chart has no finite supplied values')
         if plan.get('mode') == 'category' and not any(value is not None for entry in plan['series'] for value in entry['values']):
             raise SlidesError('SLIDES_UNSUPPORTED', ident + ': chart has no finite supplied values')
-        plan = dict(plan, title_draw=options.title, values=options.values)
+        plan = dict(plan, title_draw=options.title, values=options.values, component=ident)
+        if plan.get('mode') == 'chartex':
+            from .slide_chartex import add_chartex
+            shape_id = add_chartex(host, plan, chart_frame)
+            descr = options.alt_text or (plan.get('title') if options.title and plan.get('title') else _describe(component, plan))
+            objects = [_object(
+                shape_id, 'PlotEngine:' + ident + ':chart', 'chart', 'chartEx', 'native-chart',
+                series=1, points=len(plan.get('chartex_values') or []),
+                representation=plan.get('representation'),
+            )]
+            editability = 'native'
+            raw, digest = _document(component) if getattr(component, 'to_spec', None) else (b'{}', hashlib.sha256(b'{}').hexdigest())
+            part = _embed_sidecar(presentation, raw) if options.sidecar else None
+            manifest = _manifest(component, plan, objects, editability, frame, slide_index, part, digest)
+            if owns_file:
+                _atomic_save(presentation, Path(slide.path))
+            return manifest
         graphic = _write_chart(host, component, plan, chart_frame)
         patch_chart(graphic.chart, plan)
         shapes.append(graphic)

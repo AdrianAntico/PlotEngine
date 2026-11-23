@@ -187,7 +187,21 @@ def DocumentCapabilities(family=None, kind=None):
     built = []
     for row in rows:
         native = row['editability_class'] == 'native-chart'
+        chartex = isinstance(row.get('representation'), str) and row['representation'].startswith('Office chartex')
         table = row['family'] in ('Boxes', 'Heatmap') and row['editability_class'] == 'editable-shapes'
+        if chartex:
+            placement = 'vector-image'
+            reason = row['reason'] + ' The PowerPoint part is chartex. Word keeps the vector image.'
+            office = None
+            built.append({
+                'family': row['family'],
+                'kind': row['kind'],
+                'placement': placement,
+                'office_chart': office,
+                'reason': reason,
+                'conditions': list(row['conditions']),
+            })
+            continue
         if native:
             placement = 'native-chart'
             reason = row['reason']

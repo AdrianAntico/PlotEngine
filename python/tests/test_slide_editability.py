@@ -125,8 +125,7 @@ def test_boxes_rose_and_funnel_keep_supplied_values(tmp_path):
     }), label='label', lower='lower', q1='q1', median='median', q3='q3', upper='upper',
        outliers=pl.DataFrame({'label': ['g1'], 'value': [6.5]}))
     rose = PieEngine(data=pl.DataFrame({'lab': ['A', 'B'], 'v': [1.0, 4.0]}), label='lab', value='v', rose='radius')
-    funnel = pe.Funnel(pl.DataFrame({'lab': ['a', 'b'], 'v': [3.0, 1.0]}), label='lab', value='v')
-    for name, chart in (('boxes', boxes), ('rose', rose), ('funnel', funnel)):
+    for name, chart in (('boxes', boxes), ('rose', rose)):
         manifest = _export(chart, tmp_path / (name + '.pptx'))
         assert manifest['contract'] == 'slides/1.1'
         assert manifest['editability'] == 'native'
@@ -137,14 +136,6 @@ def test_boxes_rose_and_funnel_keep_supplied_values(tmp_path):
     default = PptxFrameParams(SLIDE_MARGIN, SLIDE_MARGIN, SLIDE_WIDTH - 2 * SLIDE_MARGIN, SLIDE_HEIGHT - 2 * SLIDE_MARGIN)
     _assert_box_geometry(tmp_path / 'boxes.pptx', default, lower=1.0, q1=2.0, median=3.0, q3=4.0, upper=5.0, outlier=6.5)
     _assert_rose_wedges(tmp_path / 'rose.pptx', {'A': 1.0, 'B': 4.0})
-    shapes = _slide_shapes(tmp_path / 'funnel.pptx')
-    named = {name: item for name, item in shapes.items() if ':funnel:' in name}
-    assert any(name.endswith(':a') and 'value=3.0' in item['descr'] for name, item in named.items())
-    assert any(name.endswith(':b') and 'value=1.0' in item['descr'] for name, item in named.items())
-    wide = next(item['cx'] for name, item in named.items() if name.endswith(':a'))
-    narrow = next(item['cx'] for name, item in named.items() if name.endswith(':b'))
-    assert wide > narrow
-    assert abs(wide / narrow - 0.76 / 0.08) / (0.76 / 0.08) < 0.02
 
 
 def test_combo_step_residuals_and_effect_scatter(tmp_path):
@@ -189,10 +180,10 @@ def test_picture_fallbacks_are_never_called_editable(tmp_path):
     assert picture['fallback_kind'] == 'necessary'
     assert picture['editability_class'] not in ('native-chart', 'editable-shapes')
     assert 'sankey' in picture['fallback_reason']
-    assert 'layout is computed by ECharts at render time' in picture['fallback_reason']
+    assert 'Office has no sankey chart' in picture['fallback_reason']
     surface = pe.SurfaceViews(pl.DataFrame({'x': [0.0, 1.0, 0.0, 1.0], 'y': [0.0, 0.0, 1.0, 1.0], 'z': [1.0, 2.0, 3.0, 4.0]}), x='x', y='y', z='z')
     manifest = pe.Export(surface, tmp_path / 'surface.pptx', format='pptx', SlideExportParams=options)
-    assert '3D surface' in manifest['objects'][0]['fallback_reason']
+    assert 'surfaceChart' in manifest['objects'][0]['fallback_reason']
     assert manifest['objects'][0]['fallback_kind'] == 'necessary'
 
 

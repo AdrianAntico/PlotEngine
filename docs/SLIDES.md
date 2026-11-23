@@ -102,15 +102,31 @@ text, and the sidecar.
 | Forest | estimate marker and a line from the supplied lower to upper. Custom chart error bars did not survive LibreOffice 24.2 or 25.2 |
 | Heatmap, matrix heatmap, calendar | native table; a rectangle grid above 40 on a side or 1,600 cells; a picture above 2,500 cells |
 | Rose pie | one pie wedge per stage, or a block arc when the pie has a hole |
-| Funnel | one trapezoid per stage |
 | Polar bars, lines, and scatter | block arcs, a polyline, or ovals |
 | Parallel, ternary, vectors, gauge | polylines, a triangle and points, arrow connectors, or a gauge arc |
 
-Sankey, treemap, sunburst, tree and network stay pictures. Their layout is
-computed by ECharts at render time, and this package does not invent a second
-layout. Chord, theme river, pictorial bars, scenes, transitions, and 3D or
-GL charts stay pictures because an editable stand-in would be misleading.
-Geographic charts and animation frames are `unsupported-by-format`.
+Treemap, sunburst, and funnel are Office chartex charts (`cx:chart`,
+content type `application/vnd.ms-office.chartex+xml`). Office lays out the
+rectangles, rings, and stages from the category levels and the supplied
+values. The point text uses Python `repr`, so `-0.0` stays `-0.0`. The
+embedded sheet writes signed zero as `-0`. This is not a PowerPoint
+acceptance test. LibreOffice evidence is recorded separately.
+
+Boxes stay editable shapes. Office `boxWhisker` recomputes quartiles from
+raw observations, and Boxes stores a supplied five-number summary. A native
+box would not be those quartiles. PlotEngine has no waterfall or pareto
+family. Histogram stays a column chart of the supplied bins; a chartex
+histogram would recompute the bins.
+
+Sankey, tree, and network stay pictures because Office has no chart of those
+data. Tree is not SmartArt. Chord, theme river, pictorial bars, scenes, and
+transitions stay pictures for the same reason. Surface views and ECharts-GL
+surfaces are not the Office `surfaceChart` grid. 3D scatter, path, vector,
+bar, and flow charts have no Office chart. Geographic charts stay
+`unsupported-by-format`: `regionMap` resolves known region names and does not
+plot these geometries. Radar, bubble, and stock are already native charts.
+A secondary value axis is an Office combo axis, and the planner still refuses
+it because that mapping is not verified.
 
 ## Picture fallback
 

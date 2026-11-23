@@ -167,7 +167,11 @@ def plan_upgraded(chart, family):
     if family == 'Calendar':
         return _calendar(chart)
     if family == 'Funnel' or types == {'funnel'}:
-        return _funnel(chart)
+        return _chartex_categories(chart, 'Funnel', 'funnel')
+    if family == 'Treemap' or types == {'treemap'}:
+        return _chartex_hierarchy(chart, 'Treemap', 'treemap')
+    if family == 'Sunburst' or types == {'sunburst'}:
+        return _chartex_hierarchy(chart, 'Sunburst', 'sunburst')
     if family == 'Pie' and (args.get('rose') not in (None, False) or any(item.get('roseType') for item in series)):
         return _rose(chart)
     if family == 'PolarBars':
@@ -221,7 +225,10 @@ def _boxes(chart, family):
     style = series[0].get('itemStyle') if series and isinstance(series[0].get('itemStyle'), dict) else {}
     fill = _hex(style.get('color')) or _palette(chart._option)[0]
     ink = _hex(style.get('borderColor')) or fill
-    plan = _base(chart, family, ['editing a box shape does not recompute the five-number summary'])
+    plan = _base(chart, family, [
+        'Office boxWhisker recomputes quartiles from raw observations',
+        'the supplied five-number summary stays on the shapes',
+    ])
     plan.update(mode='shapes', shape='boxes', groups=groups, fill=fill, ink=ink, cache=cache, missing=0)
     return 'native', plan
 
@@ -551,7 +558,59 @@ def _rose(chart):
     return 'native', plan
 
 
-def _funnel(chart):
+def _chartex_plan(chart, family, layout, levels, values, notes):
+    cache = []
+    kept_levels = []
+    kept_values = []
+    for path, raw in zip(levels, values):
+        number = _number(raw)
+        if number is None:
+            continue
+        kept_levels.append([_text(part) for part in path])
+        kept_values.append(raw if isinstance(raw, float) else number)
+        cache.append(raw if isinstance(raw, float) else number)
+    if not kept_values:
+        return 'fallback', family.lower() + ' has no finite supplied values'
+    depth = max(len(path) for path in kept_levels)
+    padded = [path + [path[-1]] * (depth - len(path)) for path in kept_levels]
+    plan = _base(chart, family, notes)
+    plan.update(
+        mode='chartex', layout=layout, levels=padded, chartex_values=kept_values, cache=cache, missing=0,
+        series_name=family, series=[{'name': family, 'values': kept_values}],
+        editability_class='native-chart', representation=representation_for(family),
+        pptx_type='chartEx', chart='chartEx',
+    )
+    return 'native', plan
+
+
+def _chartex_hierarchy(chart, family, layout):
+    nodes = []
+    for item in _series(chart._option):
+        data = item.get('data')
+        if isinstance(data, list):
+            nodes.extend(node for node in data if isinstance(node, dict))
+    points = []
+
+    def walk(node, ancestors):
+        name = _text(node.get('name') or node.get('id') or '')
+        path = ancestors + [name or 'node']
+        if _number(node.get('value')) is not None:
+            points.append((path, node.get('value')))
+        for child in node.get('children') or []:
+            if isinstance(child, dict):
+                walk(child, path)
+
+    for node in nodes:
+        walk(node, [])
+    if not points:
+        return 'fallback', family.lower() + ' is missing hierarchy values'
+    return _chartex_plan(
+        chart, family, layout, [path for path, _ in points], [value for _, value in points],
+        ['Office sizes a parent from the points under it; each supplied node value is still a point'],
+    )
+
+
+def _chartex_categories(chart, family, layout):
     recipe = chart._recipe or {}
     mapping = recipe.get('mapping') or {}
     frame = _frame(chart)
@@ -566,36 +625,19 @@ def _funnel(chart):
             if isinstance(item, dict):
                 rows.append((item.get('name'), item.get('value')))
     if not rows:
-        return 'fallback', 'funnel is missing retained stage names or values'
+        return 'fallback', family.lower() + ' is missing retained names or values'
     sort = (recipe.get('args') or {}).get('sort') or (series[0].get('sort') if series else None) or 'none'
     if sort == 'descending':
         rows = sorted(rows, key=lambda item: float(item[1]), reverse=True)
     elif sort == 'ascending':
         rows = sorted(rows, key=lambda item: float(item[1]))
-    numbers = []
-    for _, raw in rows:
-        number = _number(raw)
-        if number is None or number < 0:
-            return 'fallback', 'funnel stages require nonnegative supplied values'
-        numbers.append(number)
-    low, high = min(numbers), max(numbers)
-    def width(number):
-        if high == low:
-            return 0.76
-        return 0.08 + (number - low) / (high - low) * (0.76 - 0.08)
-    widths = [width(number) for number in numbers]
-    bottoms = widths[1:] + [widths[-1]]
-    colors = _palette(chart._option)
-    align = series[0].get('funnelAlign') if series else 'center'
-    if align not in ('center', 'left', 'right'):
-        align = 'center'
-    stages = []
-    for index, ((label, raw), top, bottom) in enumerate(zip(rows, widths, bottoms)):
-        stages.append({'label': _text(label), 'value': raw if isinstance(raw, float) else _number(raw), 'top': top, 'bottom': bottom, 'fill': colors[index % len(colors)]})
-    plan = _base(chart, 'Funnel', ['no conversion rate is computed', 'the last stage has equal top and bottom widths'])
-    plan.update(mode='shapes', shape='funnel', stages=stages, align=align, sort=sort,
-                cache=[stage['value'] for stage in stages], missing=0)
-    return 'native', plan
+    levels, values = [], []
+    for label, raw in rows:
+        if _number(raw) is None or _number(raw) < 0:
+            return 'fallback', family.lower() + ' stages require nonnegative supplied values'
+        levels.append([_text(label)])
+        values.append(raw)
+    return _chartex_plan(chart, family, layout, levels, values, ['no conversion rate is computed'])
 
 
 def _polar_pairs(chart):
