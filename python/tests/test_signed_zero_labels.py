@@ -75,10 +75,12 @@ def test_pdf_and_vector_fallback_paint_the_supplied_text(tmp_path):
     )
     docx = tmp_path / 'heat.docx'
     manifest = AddToDocument(heat, DocumentParams=DocumentParams(str(docx), 0, EMU_W, EMU_H))
-    assert manifest['editability'] == 'vector-image'
-    svg = zipfile.ZipFile(docx).read(next(name for name in zipfile.ZipFile(docx).namelist() if name.endswith('.svg'))).decode('utf-8')
-    assert '-0.0' in svg
-    assert '0.30000000000000004' in svg
+    assert manifest['editability'] == 'native'
+    assert manifest['objects'][0]['editability_class'] == 'native-table'
+    document = zipfile.ZipFile(docx).read('word/document.xml').decode('utf-8')
+    assert '<w:tbl' in document
+    assert '-0.0' in document
+    assert '0.30000000000000004' in document
 
 
 def test_libreoffice_paints_the_signed_zero_label(tmp_path):

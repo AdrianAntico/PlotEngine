@@ -45,10 +45,18 @@ R uses the same argument names. R checks them, saves the chart, and runs
   the PowerPoint writer uses. `numeric.workbook_exact` is true. A painted
   data label is that same text, with `showVal` off, so a host does not format
   `-0.0` as `0`. Axis ticks keep their number format.
-- `vector-image` is a high-resolution SVG. It is used only when the chart has
-  no native Office chart. The manifest `fallback_reason` says which, and why.
-  The SVG metadata lists the supplied numbers with Python `repr`, so `-0.0`
-  stays `-0.0`.
+- `native-table` is a Word table of the supplied values. Boxes and heatmaps
+  use it. Office has no chart type for either family. The cell text is
+  Python `repr`, so `-0.0` stays `-0.0`. This is not a picture.
+- `vector-image` is a high-resolution SVG. It is used when the family has no
+  Office chart and is not a box or a heatmap. The manifest `fallback_reason`
+  says which, and why. Sankey, treemap, sunburst, tree, network, chord,
+  theme river, pictorial bar, scene, transitions, surface views, the 3D and
+  GL families, and geographic charts stay pictures in PowerPoint because
+  their layout is computed at render time or the format has no equivalent.
+  Distribution ridge and violin stay pictures for the same reason. The SVG
+  metadata lists the supplied numbers with Python `repr`, so `-0.0` stays
+  `-0.0`.
 
 `fallback="refuse"` raises `DOCUMENT_UNSUPPORTED` instead of writing the SVG.
 Nothing is left blank and described as a chart.

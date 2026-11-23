@@ -146,7 +146,9 @@ def test_capabilities_name_native_charts_and_vector_fallbacks():
     by = {(row['family'], row['kind']): row['placement'] for row in rows}
     for family in ('Lines', 'Areas', 'Bars', 'Points', 'Pie', 'Radar', 'Histogram', 'Candles'):
         assert by[(family, None)] == 'native-chart'
-    for family in ('Heatmap', 'Boxes', 'Sankey', 'Treemap', 'Choropleth', 'Funnel', 'Gauge'):
+    for family in ('Heatmap', 'Boxes'):
+        assert by[(family, None)] == 'native-table'
+    for family in ('Sankey', 'Treemap', 'Choropleth', 'Funnel', 'Gauge'):
         assert by[(family, None)] == 'vector-image'
     assert by[('Distribution', 'ridge')] == 'vector-image'
     assert by[('Distribution', 'density')] == 'native-chart'
@@ -210,31 +212,28 @@ def test_second_chart_and_vector_fallback_report_the_reason(tmp_path):
     )
     heat._metadata = dict(heat._metadata or {})
     heat._metadata['id'] = 'heat'
+    sankey = pe.Sankey(__import__('polars').DataFrame({'source': ['a'], 'target': ['b'], 'value': [1.0]}))
     with pytest.raises(DocumentError, match='DOCUMENT_UNSUPPORTED'):
         AddToDocument(
-            heat,
+            sankey,
             DocumentParams=DocumentParams(str(path), 1, EMU_W, EMU_H),
             DocumentExportParams=DocumentExportParams(fallback='refuse'),
         )
     manifest = AddToDocument(heat, DocumentParams=DocumentParams(str(path), 1, EMU_W, EMU_H))
-    assert manifest['editability'] == 'vector-image'
-    assert manifest['objects'][0]['kind'] == 'vector-image'
-    assert manifest['objects'][0]['fallback_reason']
-    assert 'Office' in manifest['objects'][0]['fallback_reason']
+    assert manifest['editability'] == 'native'
+    assert manifest['objects'][0]['kind'] == 'native-table'
+    assert manifest['objects'][0]['editability_class'] == 'native-table'
+    assert manifest['objects'][0]['fallback_reason'] is None
     assert manifest['numeric']['workbook_exact'] is False
     assert manifest['numeric']['signed_zero'] >= 1
     archive = _validate_ooxml(path)
     assert 'word/charts/chart1.xml' in archive.namelist()
-    svg_name = next(name for name in archive.namelist() if name.endswith('.svg'))
-    svg = archive.read(svg_name).decode('utf-8')
-    assert svg.startswith('<?xml')
-    assert '<svg' in svg
-    assert '-0.0' in svg
-    assert '0.30000000000000004' in svg
-    assert '<image' not in svg.lower()
-    document = archive.read('word/document.xml')
-    assert document.count(b'</w:drawing>') == 2
-    assert b'chart' in document and b'pic' in document
+    assert not any(name.endswith('.svg') for name in archive.namelist())
+    document = archive.read('word/document.xml').decode('utf-8')
+    assert '<w:tbl' in document
+    assert '-0.0' in document
+    assert '0.30000000000000004' in document
+    assert document.count('</w:drawing>') == 1
 
 
 def test_pdf_is_vector_and_keeps_exact_text(tmp_path):

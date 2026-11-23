@@ -43,19 +43,19 @@ test_that("painted labels keep signed zero in Word, PDF, and LibreOffice", {
   heat <- Heatmap(data.frame(x=c("Mon","Tue"), y=c("A","A"), v=c(-0, 0.30000000000000004)), x="x", y="y", value="v")
   heat_path <- tempfile(fileext=".docx")
   heat_manifest <- AddToDocument(heat, DocumentParams=DocumentParams(heat_path, 0L, 3657600L, 2743200L))
-  expect_identical(heat_manifest$editability, "vector-image")
-  svg_script <- tempfile(fileext=".py")
+  expect_identical(heat_manifest$editability, "native")
+  expect_identical(heat_manifest$objects[[1]]$editability_class, "native-table")
+  doc_script <- tempfile(fileext=".py")
   writeLines(c(
     "import sys, zipfile",
     "archive=zipfile.ZipFile(sys.argv[1])",
-    "blob=archive.read(next(n for n in archive.namelist() if n.endswith('.svg')))",
-    "sys.stdout.buffer.write(blob)"
-  ), svg_script)
-  svg <- system2(python, c(svg_script, heat_path), stdout=TRUE, stderr=TRUE)
-  expect_identical(attr(svg, "status") %||% 0L, 0L)
-  svg_text <- paste(svg, collapse="\n")
-  expect_true(grepl("-0.0", svg_text, fixed=TRUE))
-  expect_true(grepl("0.30000000000000004", svg_text, fixed=TRUE))
+    "sys.stdout.buffer.write(archive.read('word/document.xml'))"
+  ), doc_script)
+  document <- system2(python, c(doc_script, heat_path), stdout=TRUE, stderr=TRUE)
+  expect_identical(attr(document, "status") %||% 0L, 0L)
+  document_text <- paste(document, collapse="\n")
+  expect_true(grepl("-0.0", document_text, fixed=TRUE))
+  expect_true(grepl("0.30000000000000004", document_text, fixed=TRUE))
   skip_if(Sys.which("soffice")=="", "LibreOffice is not available")
   skip_if(Sys.which("pdftotext")=="", "pdftotext is not available")
   out <- tempfile("lo-label-")

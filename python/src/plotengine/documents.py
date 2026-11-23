@@ -2,8 +2,10 @@
 
 A chart with a native Office type is a DrawingML chart part plus the embedded
 workbook produced by the PowerPoint writer (``_write_chart`` and
-``patch_chart``). That is the only chart-XML path. A chart with no native
-Office type is a high-resolution SVG, and the manifest says so.
+``patch_chart``). That is the only chart-XML path. Boxes and heatmaps have no
+Office chart type; Word writes them as a table of the supplied values, the
+same numbers the slide draws as shapes or a table. Every other family without
+a chart type stays a high-resolution SVG, and the manifest says so.
 
 LibreOffice can open these files. This writer does not claim Microsoft Word
 or Windows acceptance.
@@ -26,6 +28,7 @@ from lxml import etree
 from .pdfwrite import PDFError, PDFParams, SavePDF
 from .slide_capabilities import CapabilityError
 from .slide_capabilities import SlideCapabilities as _query_capabilities
+from .slide_draw import cell_text
 from .slides import (
     SlidesError,
     _component_id,
@@ -184,17 +187,24 @@ def DocumentCapabilities(family=None, kind=None):
     built = []
     for row in rows:
         native = row['editability_class'] == 'native-chart'
+        table = row['family'] in ('Boxes', 'Heatmap') and row['editability_class'] == 'editable-shapes'
         if native:
+            placement = 'native-chart'
             reason = row['reason']
-        elif row['editability_class'] == 'fallback-picture':
-            reason = row['reason']
+            office = row['representation']
+        elif table:
+            placement = 'native-table'
+            reason = 'supplied values are a Word table; Office has no chart type for this family'
+            office = None
         else:
-            reason = row['family'] + ' has no native Office chart equivalent'
+            placement = 'vector-image'
+            reason = row['reason'] if row['editability_class'] == 'fallback-picture' else row['family'] + ' has no native Office chart equivalent'
+            office = None
         built.append({
             'family': row['family'],
             'kind': row['kind'],
-            'placement': 'native-chart' if native else 'vector-image',
-            'office_chart': row['representation'] if native else None,
+            'placement': placement,
+            'office_chart': office,
             'reason': reason,
             'conditions': list(row['conditions']),
         })
@@ -220,6 +230,7 @@ def AddToDocument(component, DocumentParams, DocumentExportParams=None):
         raise DocumentError(error.code, detail) from error
     plan = info.get('plan')
     native = info['placement'] == 'native-chart'
+    table = _word_table(plan) if plan and plan.get('family') in ('Boxes', 'Heatmap') and plan.get('mode') == 'shapes' else None
     if native:
         if not _count_numbers(plan):
             raise DocumentError('DOCUMENT_UNSUPPORTED', ident + ': chart has no finite supplied values')
@@ -230,6 +241,9 @@ def AddToDocument(component, DocumentParams, DocumentExportParams=None):
             detail = str(error).split(': ', 1)[1] if ': ' in str(error) else str(error)
             raise DocumentError(error.code, detail) from error
         drawing = ('chart', chart_xml, workbook, data_rid)
+    elif table is not None:
+        drawing = ('table', table, None, None)
+        plan = info.get('plan')
     else:
         if options.fallback == 'refuse':
             raise DocumentError('DOCUMENT_UNSUPPORTED', ident + ': ' + (info.get('reason') or 'no native Office chart'))
@@ -238,7 +252,7 @@ def AddToDocument(component, DocumentParams, DocumentExportParams=None):
         plan = info.get('plan')
     descr = options.alt_text or (plan.get('title') if options.title and plan and plan.get('title') else _describe(component, plan))
     descr = _xml_text(str(descr), ident, 'alt_text')
-    name = 'PlotEngine:' + ident + (':chart' if native else ':vector')
+    name = 'PlotEngine:' + ident + (':chart' if native else ':table' if drawing[0] == 'table' else ':vector')
     caption = None
     if options.caption and plan and plan.get('caption'):
         caption = _xml_text(str(plan['caption']), ident, 'caption')
@@ -277,16 +291,16 @@ def AddToDocument(component, DocumentParams, DocumentExportParams=None):
         'frame': {'width': params.width, 'height': params.height},
         'objects': [{
             'name': name,
-            'kind': 'chart' if native else 'vector-image',
-            'editability_class': 'native-chart' if native else 'vector-image',
+            'kind': 'chart' if native else 'native-table' if drawing[0] == 'table' else 'vector-image',
+            'editability_class': 'native-chart' if native else 'native-table' if drawing[0] == 'table' else 'vector-image',
             'office_chart': info.get('office_chart'),
-            'representation': info.get('representation'),
-            'fallback_reason': None if native else info.get('reason'),
+            'representation': 'Word table of the supplied values' if drawing[0] == 'table' else info.get('representation'),
+            'fallback_reason': None if native or drawing[0] == 'table' else info.get('reason'),
             'part': placed['part'],
             'series': None if not plan else len(plan.get('series') or []),
             'points': None if not plan or plan.get('mode') == 'shapes' else _plotted_points(plan),
         }],
-        'editability': 'native' if native else 'vector-image',
+        'editability': 'native' if native or drawing[0] == 'table' else 'vector-image',
         'numeric': {
             'exact_values': len(exact),
             'signed_zero': sum(1 for value in exact if _signed(value)),
@@ -384,7 +398,11 @@ class _Package:
         rels = etree.fromstring(self.parts['word/_rels/document.xml.rels'])
         rid = _next_rid(rels)
         ident = _next_doc_id(document)
-        if drawing[0] == 'chart':
+        if drawing[0] == 'table':
+            paragraph = drawing[1]
+            part = 'word/document.xml'
+            graphic = None
+        elif drawing[0] == 'chart':
             number = _next_number(self.parts, 'word/charts/chart', '.xml')
             chart_part = 'word/charts/chart%d.xml' % number
             book_part = 'word/embeddings/Microsoft_Excel_Worksheet%d.xlsx' % number
@@ -407,9 +425,10 @@ class _Package:
             _relationship(rels, rid, _IMAGE_REL, 'media/image%d.svg' % number)
             graphic = _svg_drawing(ident, name, descr, width, height, rid)
             part = media
-        paragraph = etree.Element(_q(_W, 'p'))
-        run = etree.SubElement(paragraph, _q(_W, 'r'))
-        run.append(graphic)
+        if graphic is not None:
+            paragraph = etree.Element(_q(_W, 'p'))
+            run = etree.SubElement(paragraph, _q(_W, 'r'))
+            run.append(graphic)
         sect = body.find(_q(_W, 'sectPr'))
         if index == len(paragraphs):
             if sect is not None:
@@ -449,6 +468,72 @@ class _Package:
         finally:
             if Path(tmp).exists():
                 Path(tmp).unlink()
+
+
+def _word_table(plan):
+    """A Word table of the supplied box or heatmap values. Not a chart and not a picture."""
+    if not isinstance(plan, dict) or plan.get('mode') != 'shapes':
+        return None
+    if plan.get('shape') == 'boxes':
+        header = ['label', 'lower', 'q1', 'median', 'q3', 'upper', 'outliers']
+        body = []
+        for group in plan.get('groups') or []:
+            outliers = group.get('outliers') or []
+            body.append([
+                cell_text(group.get('label'), 'exact'),
+                cell_text(group.get('lower'), 'exact'),
+                cell_text(group.get('q1'), 'exact'),
+                cell_text(group.get('median'), 'exact'),
+                cell_text(group.get('q3'), 'exact'),
+                cell_text(group.get('upper'), 'exact'),
+                ', '.join(cell_text(value, 'exact') for value in outliers),
+            ])
+        return _tbl(header, body, None)
+    if plan.get('family') != 'Heatmap':
+        return None
+    columns = list(plan.get('columns') or [])
+    rows = list(plan.get('rows') or [])
+    if not columns or not rows:
+        return None
+    header = [''] + columns
+    body = []
+    fills = []
+    for row in rows:
+        cells = row.get('cells') or []
+        body.append([row.get('header') or ''] + [cell_text(cell.get('value'), 'exact') for cell in cells])
+        fills.append([None] + [cell.get('fill') for cell in cells])
+    return _tbl(header, body, fills)
+
+
+def _tbl(header, body, fills):
+    table = etree.Element(_q(_W, 'tbl'))
+    props = etree.SubElement(table, _q(_W, 'tblPr'))
+    width = etree.SubElement(props, _q(_W, 'tblW'))
+    width.set(_q(_W, 'w'), '5000')
+    width.set(_q(_W, 'type'), 'pct')
+    _tbl_row(table, header, None)
+    for index, row in enumerate(body):
+        shade = None if not fills else fills[index]
+        _tbl_row(table, row, shade)
+    return table
+
+
+def _tbl_row(table, values, fills):
+    row = etree.SubElement(table, _q(_W, 'tr'))
+    for index, value in enumerate(values):
+        cell = etree.SubElement(row, _q(_W, 'tc'))
+        fill = None if not fills or index >= len(fills) else fills[index]
+        if isinstance(fill, tuple) and len(fill) == 3:
+            shade = etree.SubElement(etree.SubElement(cell, _q(_W, 'tcPr')), _q(_W, 'shd'))
+            shade.set(_q(_W, 'val'), 'clear')
+            shade.set(_q(_W, 'color'), 'auto')
+            shade.set(_q(_W, 'fill'), '%02X%02X%02X' % tuple(int(channel) for channel in fill))
+        paragraph = etree.SubElement(cell, _q(_W, 'p'))
+        run = etree.SubElement(paragraph, _q(_W, 'r'))
+        text = etree.SubElement(run, _q(_W, 't'))
+        text.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+        text.text = '' if value is None else str(value)
+    return row
 
 
 def _fit_page(body, width, height):
