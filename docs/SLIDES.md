@@ -118,8 +118,9 @@ the slide drew at `14ccf324`. Treemap and sunburst had no static geometry
 at that commit: a slide without a caller-supplied picture was refused, and
 Word and PDF drew a table of the values. The fallback now draws rectangles
 and rings from the supplied hierarchy. It is not the ECharts layout. This
-is not a PowerPoint acceptance test. LibreOffice evidence for these shapes
-is recorded separately.
+is not a PowerPoint acceptance test. LibreOffice 24.2.7.2 draws those
+shapes. The pages are `docs/evidence/libreoffice-chartex-fallback/`. That
+is LibreOffice evidence.
 
 Boxes stay editable shapes. Office `boxWhisker` recomputes quartiles from
 raw observations, and Boxes stores a supplied five-number summary. A native
