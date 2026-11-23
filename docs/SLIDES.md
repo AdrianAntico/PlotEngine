@@ -114,8 +114,10 @@ embedded sheet writes signed zero as `-0`. The graphic frame is inside
 `cx1` is `http://schemas.microsoft.com/office/drawing/2015/9/8/chartex` and
 is listed in `mc:Ignorable`. `mc:Fallback` is a picture of the vector image
 of the supplied values, the same drawing a reader uses when it has no
-chartex. This is not a PowerPoint acceptance test. LibreOffice evidence for
-that picture is recorded separately.
+chartex. This is not a PowerPoint acceptance test. LibreOffice 24.2.7.2
+does not draw the chartex choice. It draws the fallback picture: the PDF of
+a treemap, a sunburst, and a funnel shows the vector table, including
+`-0.0` and `0.30000000000000004`. This is LibreOffice evidence.
 
 Boxes stay editable shapes. Office `boxWhisker` recomputes quartiles from
 raw observations, and Boxes stores a supplied five-number summary. A native
