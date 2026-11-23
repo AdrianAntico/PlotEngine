@@ -112,12 +112,14 @@ values. The point text uses Python `repr`, so `-0.0` stays `-0.0`. The
 embedded sheet writes signed zero as `-0`. The graphic frame is inside
 `mc:AlternateContent`. `mc:Choice Requires="cx1"` is the chartex frame.
 `cx1` is `http://schemas.microsoft.com/office/drawing/2015/9/8/chartex` and
-is listed in `mc:Ignorable`. `mc:Fallback` is a picture of the vector image
-of the supplied values, the same drawing a reader uses when it has no
-chartex. This is not a PowerPoint acceptance test. LibreOffice 24.2.7.2
-does not draw the chartex choice. It draws the fallback picture: the PDF of
-a treemap, a sunburst, and a funnel shows the vector table, including
-`-0.0` and `0.30000000000000004`. This is LibreOffice evidence.
+is listed in `mc:Ignorable`. `mc:Fallback` is a picture of static chart shapes for a reader that has no
+chartex. Funnel trapezoids follow the supplied stage values, the geometry
+the slide drew at `14ccf324`. Treemap and sunburst had no static geometry
+at that commit: a slide without a caller-supplied picture was refused, and
+Word and PDF drew a table of the values. The fallback now draws rectangles
+and rings from the supplied hierarchy. It is not the ECharts layout. This
+is not a PowerPoint acceptance test. LibreOffice evidence for these shapes
+is recorded separately.
 
 Boxes stay editable shapes. Office `boxWhisker` recomputes quartiles from
 raw observations, and Boxes stores a supplied five-number summary. A native

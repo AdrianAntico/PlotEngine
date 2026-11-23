@@ -162,9 +162,9 @@ def vector_scene(chart, width, height, *, title=False):
         representation = plan.get('representation') or office_chart
         _draw_planned(scene, plan, title=title)
     elif plan and plan.get('mode') == 'chartex':
-        reason = 'vector image of the supplied values for a reader without chartex'
-        representation = 'vector table of the supplied values'
-        _draw_table(scene, chart, frame, reason, title=title)
+        reason = 'static chart shapes of the supplied values for a reader without chartex'
+        representation = plan.get('layout') or 'chartex'
+        _draw_chartex_shapes(scene, chart, plan, title=title)
         notes = list(notes) + [reason]
     elif plan and plan.get('mode') == 'shapes':
         reason = plan.get('family', family) + ' has no native Office chart equivalent'
@@ -730,6 +730,200 @@ def _heat(scene, plan):
                     min(size * 0.65, cell_h * 0.4),
                     anchor='middle',
                 )
+
+
+def _positive(value):
+    number = _finite(value)
+    if number is None or number <= 0:
+        return 0.0
+    return number
+
+
+def _node_label(node):
+    return str(node.get('name') or node.get('id') or '')
+
+
+def _chart_roots(chart):
+    option = getattr(chart, '_option', None) or {}
+    series = option.get('series') or []
+    if isinstance(series, dict):
+        series = [series]
+    roots = []
+    for item in series:
+        if isinstance(item, dict) and isinstance(item.get('data'), list):
+            roots.extend(node for node in item['data'] if isinstance(node, dict))
+    return roots
+
+
+def _draw_chartex_shapes(scene, chart, plan, *, title):
+    """Rectangles, rings, or trapezoids. Not a table of the values."""
+    if title and plan.get('title'):
+        scene.text(16, 12, plan['title'], _font(scene))
+    layout = plan.get('layout')
+    if layout == 'funnel':
+        _draw_supplied_funnel(scene, plan)
+    elif layout == 'sunburst':
+        _draw_supplied_sunburst(scene, _chart_roots(chart))
+    else:
+        _draw_supplied_treemap(scene, _chart_roots(chart))
+
+
+def _draw_supplied_funnel(scene, plan):
+    """Trapezoids from the supplied stage values, the geometry used at 14ccf324."""
+    labels = [path[-1] if path else '' for path in plan.get('levels') or []]
+    values = list(plan.get('chartex_values') or [])
+    if not values:
+        return
+    numbers = [float(value) for value in values]
+    low, high = min(numbers), max(numbers)
+
+    def width(number):
+        if high == low:
+            return 0.76
+        return 0.08 + (number - low) / (high - low) * (0.76 - 0.08)
+
+    widths = [width(number) for number in numbers]
+    bottoms = widths[1:] + [widths[-1]]
+    size = _font(scene)
+    top = size * 1.6
+    height = (scene.height - top - size) / max(len(values), 1)
+    cx = scene.width * 0.58
+    span = scene.width * 0.5
+    for index, (label, raw, top_w, bot_w) in enumerate(zip(labels, values, widths, bottoms)):
+        y = top + index * height
+        top_px = span * top_w
+        bot_px = span * bot_w
+        fill = _PALETTE[index % len(_PALETTE)]
+        scene.polygon([
+            (cx - top_px / 2, y + 2),
+            (cx + top_px / 2, y + 2),
+            (cx + bot_px / 2, y + height - 2),
+            (cx - bot_px / 2, y + height - 2),
+        ], fill=fill, stroke=(255, 255, 255), sw=1)
+        scene.text(size, y + height * 0.28, _clip(label, 16), size * 0.85)
+        scene.text(size, y + height * 0.62, _value_text(raw), size * 0.8)
+
+
+def _draw_supplied_treemap(scene, roots):
+    pad = 16
+    _tile_treemap(scene, roots, pad, pad, scene.width - pad * 2, scene.height - pad * 2, 0)
+
+
+def _tile_treemap(scene, nodes, x, y, w, h, depth):
+    if not nodes or w < 4 or h < 4:
+        return
+    if len(nodes) == 1:
+        _tile_one(scene, nodes[0], x, y, w, h, depth)
+        return
+    weights = [_positive(node.get('value')) or 1.0 for node in nodes]
+    total = sum(weights) or 1.0
+    cursor = 0.0
+    vertical = w >= h
+    span = w if vertical else h
+    for node, weight in zip(nodes, weights):
+        share = span * weight / total
+        if vertical:
+            _tile_one(scene, node, x + cursor, y, share, h, depth)
+        else:
+            _tile_one(scene, node, x, y + cursor, w, share, depth)
+        cursor += share
+
+
+def _tile_one(scene, node, x, y, w, h, depth):
+    if w < 4 or h < 4:
+        return
+    fill = _PALETTE[depth % len(_PALETTE)]
+    scene.rect(x, y, w, h, fill=fill, stroke=(255, 255, 255), sw=2)
+    children = [child for child in (node.get('children') or []) if isinstance(child, dict)]
+    label = _node_label(node)
+    value = _value_text(node.get('value'))
+    scene.text(x + 8, y + 6, _clip(label, 24), 14, fill=(255, 255, 255))
+    scene.text(x + 8, y + 24, value, 13, fill=(255, 255, 255))
+    if not children:
+        return
+    weights = [_positive(child.get('value')) for child in children]
+    own = _positive(node.get('value'))
+    remainder = own - sum(weights) if own > sum(weights) else 0.0
+    header = min(44, h * 0.22)
+    inner_y = y + header
+    inner_h = h - header - 4
+    inner_x = x + 4
+    inner_w = w - 8
+    if inner_w < 8 or inner_h < 8:
+        return
+    segments = []
+    if remainder > 0:
+        segments.append((None, remainder))
+    segments.extend((child, weight) for child, weight in zip(children, weights) if weight > 0)
+    total = sum(weight for _, weight in segments) or 1.0
+    cursor = 0.0
+    vertical = inner_w >= inner_h
+    span = inner_w if vertical else inner_h
+    for child, weight in segments:
+        share = span * weight / total
+        if vertical:
+            box = (inner_x + cursor, inner_y, share, inner_h)
+        else:
+            box = (inner_x, inner_y + cursor, inner_w, share)
+        cursor += share
+        if child is None:
+            scene.rect(*box, fill=_PALETTE[(depth + 1) % len(_PALETTE)], stroke=(255, 255, 255), sw=1)
+        else:
+            _tile_one(scene, child, *box, depth + 1)
+    for child, weight in zip(children, weights):
+        if weight <= 0:
+            scene.text(x + 8, y + h - 18, _clip(_node_label(child), 18) + ' ' + _value_text(child.get('value')), 12, fill=(255, 255, 255))
+
+
+def _draw_supplied_sunburst(scene, roots):
+    if not roots:
+        return
+    cx = scene.width * 0.42
+    cy = scene.height * 0.52
+    radius = min(scene.width, scene.height) * 0.34
+    if len(roots) == 1:
+        _sun_node(scene, roots[0], cx, cy, 0, radius, -90, 270, 0, full=True)
+        return
+    _sun_ring(scene, roots, cx, cy, radius * 0.2, radius, -90, 360, 0)
+
+
+def _sun_node(scene, node, cx, cy, inner, outer, start, end, depth, *, full=False):
+    fill = _PALETTE[depth % len(_PALETTE)]
+    _wedge(scene, cx, cy, outer * 0.45 if full else outer, inner, start, end, fill)
+    scene.text(cx - 40, cy - 16, _clip(_node_label(node), 16), 14, fill=(255, 255, 255), anchor='start')
+    scene.text(cx - 40, cy + 2, _value_text(node.get('value')), 13, fill=(255, 255, 255), anchor='start')
+    children = [child for child in (node.get('children') or []) if isinstance(child, dict)]
+    if not children:
+        return
+    weights = [_positive(child.get('value')) for child in children]
+    own = _positive(node.get('value'))
+    remainder = own - sum(weights) if own > sum(weights) else 0.0
+    ring_inner = outer * 0.5
+    ring_outer = outer
+    _sun_ring(scene, children, cx, cy, ring_inner, ring_outer, -90, 360, depth + 1, remainder=remainder, owner=node)
+
+
+def _sun_ring(scene, nodes, cx, cy, inner, outer, start, span, depth, remainder=0.0, owner=None):
+    weights = [_positive(node.get('value')) for node in nodes]
+    total = sum(weights) + remainder
+    if total <= 0:
+        total = float(len(nodes) or 1)
+        weights = [1.0 for _ in nodes]
+        remainder = 0.0
+    cursor = start
+    if remainder > 0 and owner is not None:
+        sweep = span * remainder / total
+        _wedge(scene, cx, cy, outer, inner, cursor, cursor + sweep, _PALETTE[depth % len(_PALETTE)])
+        cursor += sweep
+    for node, weight in zip(nodes, weights):
+        if weight <= 0:
+            scene.text(scene.width * 0.72, 24 + depth * 18, _clip(_node_label(node), 16) + ' ' + _value_text(node.get('value')), 12)
+            continue
+        sweep = span * weight / total
+        _wedge(scene, cx, cy, outer, inner, cursor, cursor + sweep, _PALETTE[(depth + 1) % len(_PALETTE)])
+        mid = math.radians(cursor + sweep / 2)
+        scene.text(cx + (inner + outer) / 2 * math.cos(mid), cy + (inner + outer) / 2 * math.sin(mid), _clip(_node_label(node), 12), 11, fill=(255, 255, 255), anchor='middle')
+        cursor += sweep
 
 
 def _funnel(scene, plan):

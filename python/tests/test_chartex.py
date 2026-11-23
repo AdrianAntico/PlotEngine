@@ -59,6 +59,8 @@ def _assert_fallback(path):
         image = package.read(media)
     assert image.startswith(b'<?xml') or b'<svg' in image[:200]
     assert b'-0.0' in image
+    assert b'vector table' not in image
+    assert b'<polygon' in image or image.count(b'<rect') > 1
     assert len(image) > 200
 
 
