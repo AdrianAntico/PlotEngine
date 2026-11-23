@@ -1841,7 +1841,7 @@ def AddToSlide(component, slide, PptxFrameParams=None, SlideExportParams=None):
         plan = dict(plan, title_draw=options.title, values=options.values, component=ident)
         if plan.get('mode') == 'chartex':
             from .slide_chartex import add_chartex
-            shape_id = add_chartex(host, plan, chart_frame)
+            shape_id = add_chartex(host, plan, chart_frame, component)
             descr = options.alt_text or (plan.get('title') if options.title and plan.get('title') else _describe(component, plan))
             objects = [_object(
                 shape_id, 'PlotEngine:' + ident + ':chart', 'chart', 'chartEx', 'native-chart',

@@ -109,12 +109,13 @@ Treemap, sunburst, and funnel are Office chartex charts (`cx:chart`,
 content type `application/vnd.ms-office.chartex+xml`). Office lays out the
 rectangles, rings, and stages from the category levels and the supplied
 values. The point text uses Python `repr`, so `-0.0` stays `-0.0`. The
-embedded sheet writes signed zero as `-0`. This is not a PowerPoint
-acceptance test. LibreOffice 24.2.7.2 does not render chartex: the PDF of a
-treemap, sunburst, and funnel was an empty slide, and a resave dropped the
-chartEx part. The same LibreOffice build still draws an ordinary column
-chart. The check that remains is the MS-ODRAWXML layout name plus the
-package structure.
+embedded sheet writes signed zero as `-0`. The graphic frame is inside
+`mc:AlternateContent`. `mc:Choice Requires="cx1"` is the chartex frame.
+`cx1` is `http://schemas.microsoft.com/office/drawing/2015/9/8/chartex` and
+is listed in `mc:Ignorable`. `mc:Fallback` is a picture of the vector image
+of the supplied values, the same drawing a reader uses when it has no
+chartex. This is not a PowerPoint acceptance test. LibreOffice evidence for
+that picture is recorded separately.
 
 Boxes stay editable shapes. Office `boxWhisker` recomputes quartiles from
 raw observations, and Boxes stores a supplied five-number summary. A native

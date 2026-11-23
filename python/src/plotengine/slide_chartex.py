@@ -20,8 +20,12 @@ R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 P = 'http://schemas.openxmlformats.org/presentationml/2006/main'
 CHARTEX_REL = 'http://schemas.microsoft.com/office/2014/relationships/chartEx'
 PACKAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/package'
+IMAGE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image'
 CHARTEX_TYPE = 'application/vnd.ms-office.chartex+xml'
 XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+SVG_TYPE = 'image/svg+xml'
+MC = 'http://schemas.openxmlformats.org/markup-compatibility/2006'
+CX1 = 'http://schemas.microsoft.com/office/drawing/2015/9/8/chartex'
 
 LAYOUTS = ('treemap', 'sunburst', 'funnel', 'boxWhisker', 'waterfall', 'paretoLine')
 
@@ -170,26 +174,59 @@ def _next_id(slide):
     return max(ids or [1]) + 1
 
 
-def add_chartex(slide, plan, frame):
-    """Add one chartex graphic frame and return the cNvPr id."""
+def _fallback_svg(chart, frame):
+    """Vector image of the supplied values. Readers that skip chartex draw this."""
+    from .vector_scene import svg_bytes, vector_scene
+    width_px = max(320, int(frame.width / 9525))
+    height_px = max(180, int(frame.height / 9525))
+    scene, _info = vector_scene(chart, width_px, height_px)
+    return svg_bytes(scene, width_in=frame.width / 914400, height_in=frame.height / 914400)
+
+
+def add_chartex(slide, plan, frame, chart):
+    """Add one chartex frame and a picture fallback. Return the chart cNvPr id.
+
+    ``mc:Choice Requires="cx1"`` holds the chartex graphic frame. ``cx1`` is
+    the Office chartex feature namespace and is ``mc:Ignorable``. ``mc:Fallback``
+    is the vector image of the supplied values, so a reader that does not
+    understand chartex still draws the picture.
+    """
+    from lxml import etree
     package = slide.part.package
     chart_name = package.next_partname('/ppt/charts/chartEx%d.xml')
     book_name = package.next_partname('/ppt/embeddings/plotengine-chartex%d.xlsx')
+    image_name = package.next_partname('/ppt/media/plotengine-chartex%d.svg')
     chart_part = Part(chart_name, CHARTEX_TYPE, package, chart_xml(plan))
     book_part = Part(book_name, XLSX_TYPE, package, workbook_bytes(plan))
+    image_part = Part(image_name, SVG_TYPE, package, _fallback_svg(chart, frame))
     chart_part.relate_to(book_part, PACKAGE_REL)
-    r_id = slide.part.relate_to(chart_part, CHARTEX_REL)
+    chart_rid = slide.part.relate_to(chart_part, CHARTEX_REL)
+    image_rid = slide.part.relate_to(image_part, IMAGE_REL)
     shape_id = _next_id(slide)
+    picture_id = shape_id + 1
     name = 'PlotEngine:' + plan.get('component', 'chart') + ':chart'
-    xml = f'''<p:graphicFrame xmlns:p="{P}" xmlns:a="{A}" xmlns:r="{R}" xmlns:cx="{CX}">
+    left, top, width, height = int(frame.left), int(frame.top), int(frame.width), int(frame.height)
+    frame_elm = etree.fromstring(f'''<p:graphicFrame xmlns:p="{P}" xmlns:a="{A}" xmlns:r="{R}" xmlns:cx="{CX}">
 <p:nvGraphicFramePr><p:cNvPr id="{shape_id}" name="{escape(name)}"/>
 <p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr>
-<p:xfrm><a:off x="{int(frame.left)}" y="{int(frame.top)}"/>
-<a:ext cx="{int(frame.width)}" cy="{int(frame.height)}"/></p:xfrm>
-<a:graphic><a:graphicData uri="{CX}"><cx:chart r:id="{r_id}"/></a:graphicData></a:graphic>
-</p:graphicFrame>'''
-    from lxml import etree
-    frame_elm = etree.fromstring(xml)
+<p:xfrm><a:off x="{left}" y="{top}"/>
+<a:ext cx="{width}" cy="{height}"/></p:xfrm>
+<a:graphic><a:graphicData uri="{CX}"><cx:chart r:id="{chart_rid}"/></a:graphicData></a:graphic>
+</p:graphicFrame>''')
+    picture = etree.fromstring(f'''<p:pic xmlns:p="{P}" xmlns:a="{A}" xmlns:r="{R}">
+<p:nvPicPr><p:cNvPr id="{picture_id}" name="{escape(name + ':fallback')}"/>
+<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr>
+<p:blipFill><a:blip r:embed="{image_rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>
+<p:spPr><a:xfrm><a:off x="{left}" y="{top}"/><a:ext cx="{width}" cy="{height}"/></a:xfrm>
+<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr>
+</p:pic>''')
+    alternate = etree.Element('{%s}AlternateContent' % MC, nsmap={'mc': MC, 'cx1': CX1})
+    alternate.set('{%s}Ignorable' % MC, 'cx1')
+    choice = etree.SubElement(alternate, '{%s}Choice' % MC)
+    choice.set('Requires', 'cx1')
+    choice.append(frame_elm)
+    fallback = etree.SubElement(alternate, '{%s}Fallback' % MC)
+    fallback.append(picture)
     sp_tree = slide._element.find('.//' + '{%s}spTree' % P)
-    sp_tree.append(frame_elm)
+    sp_tree.append(alternate)
     return shape_id

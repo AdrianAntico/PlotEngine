@@ -31,6 +31,37 @@ def _part(path, suffix):
     return name, xml, book, types
 
 
+def _assert_fallback(path):
+    """The slide carries a picture branch that points at a real image part."""
+    mc = '{http://schemas.openxmlformats.org/markup-compatibility/2006}'
+    drawing = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+    embed = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed'
+    with zipfile.ZipFile(path) as package:
+        slide_name = next(item for item in package.namelist() if item.startswith('ppt/slides/slide') and item.endswith('.xml'))
+        raw = package.read(slide_name)
+        rel_name = 'ppt/slides/_rels/' + slide_name.rsplit('/', 1)[1] + '.rels'
+        rels = ElementTree.fromstring(package.read(rel_name))
+    assert b'http://schemas.microsoft.com/office/drawing/2015/9/8/chartex' in raw
+    root = ElementTree.fromstring(raw)
+    alternate = root.find('.//' + mc + 'AlternateContent')
+    assert alternate is not None
+    assert 'cx1' in (alternate.get(mc + 'Ignorable') or '').split()
+    choice = alternate.find(mc + 'Choice')
+    assert choice is not None and choice.get('Requires') == 'cx1'
+    assert choice.find('.//' + CX + 'chart') is not None
+    blip = alternate.find(mc + 'Fallback').find('.//' + drawing + 'blip')
+    image_id = blip.get(embed)
+    target = next(rel.get('Target') for rel in rels if rel.get('Id') == image_id)
+    media = 'ppt/slides/' + target
+    while '/../' in '/' + media:
+        media = media.replace('/slides/../', '/')
+    with zipfile.ZipFile(path) as package:
+        image = package.read(media)
+    assert image.startswith(b'<?xml') or b'<svg' in image[:200]
+    assert b'-0.0' in image
+    assert len(image) > 200
+
+
 def _assert_chartex(path, layout, tokens):
     name, xml, book, types = _part(path, layout)
     root = ElementTree.fromstring(xml)
@@ -48,6 +79,7 @@ def _assert_chartex(path, layout, tokens):
     with zipfile.ZipFile(BytesIO(book)) as sheet:
         cells = sheet.read('xl/worksheets/sheet1.xml')
     assert b'<v>-0</v>' in cells
+    _assert_fallback(path)
 
 
 def test_treemap_and_sunburst_are_chartex_and_keep_signed_zero(tmp_path):
