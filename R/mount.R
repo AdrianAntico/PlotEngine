@@ -213,11 +213,10 @@ Assets <- function(path, overwrite=FALSE) {
   .vi_parameter_flag(overwrite, "overwrite")
   if (file.exists(path) && !dir.exists(path)) stop("VI_ASSETS: path is a file; supply a directory", call.=FALSE)
   if (!dir.exists(path) && !dir.create(path, recursive=TRUE, showWarnings=FALSE)) stop("VI_ASSETS: cannot create directory", call.=FALSE)
-  root <- find.package("PlotEngine")
   mapping <- .pe_asset_map()
   for (name in names(mapping)) {
-    source <- file.path(root, mapping[[name]])
-    if (!file.exists(source)) stop("VI_ASSETS: installed runtime file missing: ", name, call.=FALSE)
+    source <- system.file(mapping[[name]], package="PlotEngine")
+    if (!nzchar(source)) stop("VI_ASSETS: installed runtime file missing: ", name, call.=FALSE)
     dest <- file.path(path, name)
     if (file.exists(dest) && !.pe_same_file(source, dest) && !isTRUE(overwrite)) stop("VI_ASSETS: existing file differs; choose a new directory or overwrite=TRUE", call.=FALSE)
     if (!file.exists(dest) || !.pe_same_file(source, dest)) {
