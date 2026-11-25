@@ -253,6 +253,10 @@ def candle_window(option: dict, native: dict | None, settings: dict | None, sele
 def attach_value_navigator(option: dict, axis: str, native: dict | None) -> dict:
     """Add a value-axis navigator and keep it inside any width query that replaces dataZoom."""
     parts=nav_pair(axis, ident='vi-nav-'+axis, tone=tone_of(option))
+    existing={z.get('id') for z in option.get('dataZoom') or [] if isinstance(z, dict)}
+    parts=[part for part in parts if part.get('id') not in existing]
+    if not parts:
+        return option
     option['dataZoom']=list(option.get('dataZoom') or [])+parts
     other_axis='x' if axis == 'y' else 'y'
     shares=any(isinstance(z, dict) and targets(z, other_axis) for z in option['dataZoom'])

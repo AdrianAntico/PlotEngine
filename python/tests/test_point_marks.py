@@ -128,3 +128,11 @@ def test_bad_channels_refuse_before_rewriting_values():
     assert kept.option['series'][0]['symbol'] == 'diamond'
     assert kept.option['series'][0]['symbolSize'] == 4
     assert kept.data().equals(d)
+
+def test_a_thin_value_band_does_not_repeat_a_zoom_id():
+    d = pl.DataFrame({'x': list(range(24)), 'y': [100 + i * 0.01 for i in range(24)]})
+    option = _engine_Points(d, 'x', 'y').option
+    ids = [item.get('id') for item in option['dataZoom']]
+    assert len(ids) == len(set(ids))
+    assert 'vi-nav-y-inside' in ids
+    assert 'vi-nav-y-slider' in ids
