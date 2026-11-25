@@ -41,4 +41,7 @@ def test_a_compact_matrix_labels_every_cell_on_a_sequential_ramp():
     assert ramp[-1]==option['color'][0]
     assert int(ramp[0][1:3],16)<200
     assert option['xAxis']['axisLabel']['rotate']==40
+    assert option['xAxis']['axisLabel']['hideOverlap'] is True
+    assert option['visualMap']['calculable'] is False
+    assert option['series'][0]['label']['textBorderWidth'] <= 1
     assert option['grid'].get('viCategoryAuto') is False

@@ -439,15 +439,20 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     # A long strip stays unlabeled. A compact matrix, such as seven rows by
     # a day of hours, keeps a reading in every cell.
     readable=len(rows)<=100 or (len(xs)<=31 and len(ys)<=16 and len(rows)<=250)
-    option=dict(xAxis=dict(type='category',data=xs,name=XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False),
-                           axisLabel=dict(rotate=40 if len(xs)>8 else 0,interval=0,hideOverlap=not readable,fontSize=11)),
-                yAxis=dict(type='category',data=ys,name=YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False),
-                           axisLabel=dict(interval=0,hideOverlap=len(ys)>16,fontSize=12,width=88,overflow='truncate')),
-                grid=dict(top=28,bottom=72 if len(xs)>8 else 48,left=12,right=16,containLabel=True),tooltip=dict(trigger='item',confine=True),
-                visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=True,orient='horizontal',left='center',bottom=8,itemWidth=12,itemHeight=120,
+    # Many category labels rotate. Overlap hiding keeps them from painting one dark band,
+    # and the color scale stays a thin bar instead of a slider across those labels.
+    wide_x = len(xs) > 12
+    option=dict(xAxis=dict(type='category',data=xs,name='' if wide_x else XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False),
+                           axisLine=dict(lineStyle=dict(color='#D5DDE3',width=1)),
+                           axisLabel=dict(rotate=40 if len(xs)>8 else 0,interval=0,hideOverlap=True if wide_x else not readable,fontSize=11,color='#5E6A75')),
+                yAxis=dict(type='category',data=ys,name='' if len(ys) >= 5 else YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False),
+                           axisLine=dict(lineStyle=dict(color='#D5DDE3',width=1)),
+                           axisLabel=dict(interval=0,hideOverlap=len(ys)>16,fontSize=12,width=88,overflow='truncate',color='#5E6A75')),
+                grid=dict(top=28,bottom=96 if len(xs)>8 else 48,left=12,right=16,containLabel=True),tooltip=dict(trigger='item',confine=True),
+                visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=False,orient='horizontal',left='center',bottom=4,itemWidth=8,itemHeight=96,
                                inRange=dict(color=['#f7fbff','#6baed6','#2171b5','#08306b'])),
                 series=[dict(type='heatmap',id='vi:heatmap',data=rows,
-                             label=dict(show=readable,formatter='{@[2]}',color='#10233a',fontSize=11,textBorderColor='#ffffff',textBorderWidth=2),
+                             label=dict(show=readable,formatter='{@[2]}',color='#10233a',fontSize=11,textBorderColor='#ffffff',textBorderWidth=1),
                              labelLayout=dict(hideOverlap=not readable),
                              itemStyle=dict(borderWidth=cell_border_width,**(dict(borderColor=cell_border_color)if cell_border_color else {})),
                              emphasis=dict(itemStyle=dict(borderWidth=2,borderColor='#94a3b8'),focus='self'))])
