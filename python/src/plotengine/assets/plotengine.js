@@ -2939,7 +2939,16 @@ function viDesignPatch(option, spec) {
     if (next[name] == null) return;
     var axes = components(next[name]).map(function(axis) {
       var painted = Object.assign({}, axis);
-      painted.axisLabel = Object.assign({}, axis && axis.axisLabel, {color: fg, fontSize: size, fontFamily: font, hideOverlap: true});
+      var prior = axis && axis.axisLabel || {};
+      var count = Array.isArray(axis && axis.data) ? axis.data.length : 0;
+      var rotate = prior.rotate != null ? prior.rotate : (name.indexOf("x") === 0 && count > 10 ? 40 : 0);
+      var hide = prior.hideOverlap != null ? prior.hideOverlap : (count === 0 || count > 18);
+      painted.axisLabel = Object.assign({}, prior, {color: fg, fontSize: size, fontFamily: font, hideOverlap: hide, rotate: rotate});
+      if (count > 0 && count <= 36 && prior.interval == null) painted.axisLabel.interval = 0;
+      if (name.indexOf("y") === 0 && count > 8 && prior.width == null) {
+        painted.axisLabel.width = 72;
+        painted.axisLabel.overflow = "truncate";
+      }
       painted.nameTextStyle = Object.assign({}, axis && axis.nameTextStyle, {color: fg, fontSize: size, fontFamily: font});
       painted.nameGap = name.indexOf("x") === 0 ? 24 : 40;
       painted.axisLine = Object.assign({}, axis && axis.axisLine, {

@@ -436,22 +436,32 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
         return seen
     xs=category_order(d[XVar], s[XVar]);ys=category_order(d[YVar], s[YVar]);xi={v:i for i,v in enumerate(xs)};yi={v:i for i,v in enumerate(ys)}
     rows=[[xi[x],yi[y],v] for x,y,v in zip(s[XVar],s[YVar],s[ZVar])];values=[v for v in s[ZVar] if v is not None]
-    option=dict(xAxis=dict(type='category',data=xs,name=XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False)),yAxis=dict(type='category',data=ys,name=YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False)),
-                grid=dict(top=85,bottom=140,left=70,right=44,containLabel=True),tooltip=dict(trigger='item',confine=True),
-                visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=True,orient='horizontal',left='center',bottom=18,itemWidth=14,itemHeight=150),
-                series=[dict(type='heatmap',id='vi:heatmap',data=rows,label=dict(show=len(rows)<=100,formatter='{@[2]}'),labelLayout=dict(hideOverlap=True),
+    # A long strip stays unlabeled. A compact matrix, such as seven rows by
+    # a day of hours, keeps a reading in every cell.
+    readable=len(rows)<=100 or (len(xs)<=31 and len(ys)<=16 and len(rows)<=250)
+    option=dict(xAxis=dict(type='category',data=xs,name=XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False),
+                           axisLabel=dict(rotate=40 if len(xs)>8 else 0,interval=0,hideOverlap=not readable,fontSize=11)),
+                yAxis=dict(type='category',data=ys,name=YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False),
+                           axisLabel=dict(interval=0,hideOverlap=len(ys)>16,fontSize=12,width=88,overflow='truncate')),
+                grid=dict(top=28,bottom=72 if len(xs)>8 else 48,left=12,right=16,containLabel=True),tooltip=dict(trigger='item',confine=True),
+                visualMap=dict(min=domain[0] if domain is not None else min(values,default=0),max=domain[1] if domain is not None else max(values,default=1),calculable=True,orient='horizontal',left='center',bottom=8,itemWidth=12,itemHeight=120,
+                               inRange=dict(color=['#f7fbff','#6baed6','#2171b5','#08306b'])),
+                series=[dict(type='heatmap',id='vi:heatmap',data=rows,
+                             label=dict(show=readable,formatter='{@[2]}',color='#10233a',fontSize=11,textBorderColor='#ffffff',textBorderWidth=2),
+                             labelLayout=dict(hideOverlap=not readable),
                              itemStyle=dict(borderWidth=cell_border_width,**(dict(borderColor=cell_border_color)if cell_border_color else {})),
                              emphasis=dict(itemStyle=dict(borderWidth=2,borderColor='#94a3b8'),focus='self'))])
-    # Native category windows keep every supplied cell; the shared resize
-    # lifecycle fits visible counts to the actual mark area and themed font.
+    # A readable matrix keeps every category in view. A larger grid still
+    # opens a category window so labels do not collide.
     from .navigation import nav_pair
-    option['grid']['viCategoryAuto']=True
-    option['dataZoom']=nav_pair('x',ident='vi-category-x')+nav_pair('y',ident='vi-category-y')
-    for z in option['dataZoom']:
-        count=len(xs) if 'xAxisIndex' in z else len(ys)
-        z.update(startValue=0,endValue=max(0,min(count,20)-1),rangeMode=['value','value'],disabled=True)
-        z.pop('start',None);z.pop('end',None)
-        if z['type']=='slider':z['show']=False
+    option['grid']['viCategoryAuto']=not readable
+    if not readable:
+        option['dataZoom']=nav_pair('x',ident='vi-category-x')+nav_pair('y',ident='vi-category-y')
+        for z in option['dataZoom']:
+            count=len(xs) if 'xAxisIndex' in z else len(ys)
+            z.update(startValue=0,endValue=max(0,min(count,20)-1),rangeMode=['value','value'],disabled=True)
+            z.pop('start',None);z.pop('end',None)
+            if z['type']=='slider':z['show']=False
     if 'height' not in settings:settings['height']=None
     return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
 
