@@ -670,7 +670,7 @@ def _construct_family(family,values):
     args={k:values[k] for k in roles if values.get(k) is not None}
     if family=='Candles':args={dict(open='Open',close='Close',low='Low',high='High').get(k,k):v for k,v in args.items()}
     if family=='Boxes':args={dict(q1='q1',q3='q3').get(k,k):v for k,v in args.items()}
-    for k in ('group','display','keys','selection_group','theme','width','height'):
+    for k in ('group','display','keys','selection_group','theme','width','height','cell_contrast'):
         if (k in accepted or accepts_settings) and values.get(k) is not None:args[k]=values[k]
     if family in ('Network','Scene','Chord'):args['nodes']=data
     elif family=='Transitions':args['states']=data
@@ -692,12 +692,12 @@ def _construct_family(family,values):
             chart._recipe['args'].pop('partitioned',None)
         if label is not None:chart.label=label
     from .experience import Composition
-    if isinstance(chart,Composition):return _update(chart,dict({k:v for k,v in values.items() if k not in roles and k!='data'},**presentation))
+    if isinstance(chart,Composition):return _update(chart,dict({k:v for k,v in values.items() if k not in roles and k not in ('data','cell_contrast')},**presentation))
     if chart._recipe and chart._recipe.get('design'):
         from .theme_application import apply_theme_appearance
         record=chart._designs.inspect(chart._recipe['design'])
         chart._option=apply_theme_appearance(chart._option,record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
-    config_values={k:v for k,v in values.items() if k not in roles}
+    config_values={k:v for k,v in values.items() if k not in roles and k!='cell_contrast'}
     config_values.update(presentation)
     # Scene placement has already been consumed by its supplied-geometry engine.
     # It is not a native custom-series option.
@@ -710,7 +710,8 @@ def _construct_family(family,values):
 def _theme(values):
     from .design import theme,designs,Theme as ThemeValue
     values=_present(values);name=values.pop('name','nocturne');extends=values.pop('extends',None)
-    if not values:return theme(name,extends=extends)
+    semantic={key:values.pop(key) for key in ('colors','fill','background','foreground','grid_color','grid_type') if key in values}
+    if not values:return theme(name,extends=extends,**semantic)
     components={}
     for rec in SCHEMA['public_api']['charts'].values():components.update(rec['components'])
     kinds=list(SCHEMA['series_types'])
@@ -724,7 +725,7 @@ def _theme(values):
         if protected:raise ValueError('Theme cannot supply scientific roles or observations: '+','.join(sorted(protected)))
         patch[kind]=entry
     parent=extends if extends is not None else name if name in designs().inspect() else 'nocturne'
-    return theme(name,extends=parent,native=patch)
+    return theme(name,extends=parent,native=patch,**semantic)
 
 
 def _native_chart(values):

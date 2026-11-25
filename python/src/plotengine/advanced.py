@@ -409,7 +409,7 @@ def Distribution(dt: Any | None=None, x: str | None=None, y: str | list | None=N
 
 def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=None,x=None,y=None,value=None,
             title=None,domain=None,cell_border_width: float=.5,cell_border_color: str | None=None,
-            group: str | None=None, display: Any=None, **settings) -> Chart:
+            cell_contrast: bool=False, group: str | None=None, display: Any=None, **settings) -> Chart:
     """Supplied matrix cells, native color scale and explicit ordering; no clustering/imputation."""
     from .charts import _mapping_aliases
     dt,XVar,YVar=_mapping_aliases(dt,XVar,YVar,data,x,y)
@@ -419,10 +419,11 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     import math
     if type(cell_border_width) not in (int,float) or not math.isfinite(cell_border_width) or cell_border_width<0:raise VIError('VI_HEATMAP: cell_border_width must be finite and nonnegative')
     if cell_border_color is not None and (not isinstance(cell_border_color,str) or not cell_border_color):raise VIError('VI_HEATMAP: cell_border_color requires a color string')
+    if type(cell_contrast) is not bool:raise VIError('VI_HEATMAP: cell_contrast requires a boolean')
     if domain is not None and (not isinstance(domain,(tuple,list)) or len(domain)!=2 or any(type(v)not in (int,float)or not math.isfinite(v)for v in domain)or domain[0]>=domain[1]):raise VIError('VI_HEATMAP: domain requires two finite increasing numbers')
     from .group_display import compose_groups
     child=dict(settings)
-    child.update(XVar=XVar, YVar=YVar, ZVar=ZVar, title=title, domain=domain, cell_border_width=cell_border_width, cell_border_color=cell_border_color)
+    child.update(XVar=XVar, YVar=YVar, ZVar=ZVar, title=title, domain=domain, cell_border_width=cell_border_width, cell_border_color=cell_border_color, cell_contrast=cell_contrast)
     presented=compose_groups(lambda part, **kw: Heatmap(data=part, **kw), dt, group, display, child, series=False, family='Heatmap')
     if presented is not None:
         return presented
@@ -468,7 +469,7 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
             z.pop('start',None);z.pop('end',None)
             if z['type']=='slider':z['show']=False
     if 'height' not in settings:settings['height']=None
-    return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color),title=title,**settings)
+    return _chart(option,'Heatmap',{'data':d},dict(XVar=XVar,YVar=YVar,ZVar=ZVar),args=dict(domain=domain,cell_border_width=cell_border_width,cell_border_color=cell_border_color,cell_contrast=cell_contrast),title=title,**settings)
 
 
 def _candle_number(value, field: str):

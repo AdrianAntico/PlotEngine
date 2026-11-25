@@ -206,7 +206,12 @@ def apply_theme_appearance(option, theme, choices=None, recipe=None):
                 if kind=='heatmap':
                     # A small opaque plate keeps readings legible at every point
                     # of a continuous color ramp. Native label intent is reapplied.
-                    if 'label' in node:
+                    # cell_contrast puts the ink on the cell instead of the plate.
+                    contrast=(recipe.get('args') or {}).get('cell_contrast') is True
+                    if 'label' in node and contrast:
+                        # Dark ink with a light halo stays readable on both ends of the ramp.
+                        paint.setdefault('label',{}).update(color='#1C2430',backgroundColor='transparent',padding=0,textBorderColor='#F8FBFF',textBorderWidth=2)
+                    elif 'label' in node:
                         paint.setdefault('label',{}).update(color=local_face.get('color',ink),backgroundColor=paper,padding=[1,2],borderRadius=2,textBorderWidth=0)
                     # Only the generated cartesian heatmap reading is replaced.
                     # Authored native formatters are reapplied by the resolver.

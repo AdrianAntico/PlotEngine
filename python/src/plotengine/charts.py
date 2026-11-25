@@ -320,7 +320,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
         option['xAxis']['nameGap']=60
     if kind=='bar' and d[XVar].n_unique()<=8:
         # Short categorical comparisons must name every supplied bar.
-        option['xAxis'].setdefault('axisLabel',{}).setdefault('interval',0)
+        option['xAxis'].setdefault('axisLabel',{}).update(interval=0,hideOverlap=False)
     sources=[];series=[]
     groups=d.partition_by(group,maintain_order=True) if group else [d]
     for gi,sub in enumerate(groups):

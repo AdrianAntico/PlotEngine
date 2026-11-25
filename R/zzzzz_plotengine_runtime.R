@@ -881,7 +881,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  }
  if(family%in%c('Points3D','Path3D','Vectors3D','Chord'))chart<-.vi_public_finish(chart,design=values$theme,width=values$width,height=values$height)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
- remaining<-values[setdiff(names(values),c(roles,'data'))]
+ remaining<-values[setdiff(names(values),c(roles,'data','cell_contrast'))]
  if(length(presentation))remaining[names(presentation)]<-presentation
  # Scene consumes layout as supplied display placement, not a custom-series property.
  if(family=='Scene')remaining$layout<-NULL
@@ -907,7 +907,15 @@ Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,
 .pe_theme <- function(values) {
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
  name<-values$name;extends<-values$extends;values$name<-NULL;values$extends<-NULL
- if(!length(values))return(.vi_theme_value(name,extends=extends))
+ semantic_names<-c("colors","fill","background","foreground","grid_color","grid_type")
+ semantic<-values[intersect(names(values),semantic_names)]
+ values[semantic_names]<-NULL
+ token_names<-intersect(names(semantic),c("background","foreground","grid_color","grid_type"))
+ fill_settings<-if(is.null(semantic$fill))list() else list(fill=semantic$fill)
+ if(!length(values)){
+  tokens<-if(length(token_names)).vi_theme_tokens(semantic[token_names]) else list()
+  return(.vi_theme_value(name,extends=extends,colors=semantic$colors,settings=fill_settings,native=tokens))
+ }
  components<-list();for(rec in .pe_authority()$public_api$charts)components<-modifyList(components,rec$components)
  kinds<-names(.pe_authority()$series_types)
  option<-list(series=lapply(kinds,function(k)list(type=k,id=k,name=k)),xAxis=list(type='value'),yAxis=list(type='value'))
@@ -919,8 +927,9 @@ Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,
   patch[kind]<-list(entry)
  }
  patch$series<-NULL
+ if(length(token_names))patch<-.vi_object_merge(patch,.vi_theme_tokens(semantic[token_names]))
  parent<-if(!is.null(extends))extends else if(name%in%names(vi_designs()$entries))name else 'nocturne'
- .vi_theme_value(name,extends=parent,native=patch)
+ .vi_theme_value(name,extends=parent,colors=semantic$colors,settings=fill_settings,native=patch)
 }
 
 DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=NULL,upper=NULL,x=NULL,y=NULL,reference=NULL,title=NULL)data_only_option(data,kind=kind,label=label,estimate=estimate,lower=lower,upper=upper,x=x,y=y,reference=reference,title=title)

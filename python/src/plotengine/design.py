@@ -262,6 +262,11 @@ def point_palette(colors, paper, kind, explicit: bool=False) -> list:
     return [color]
 
 
+def _paper_luminance(color: str) -> float:
+    rgb=[int(color[i:i+2],16)/255 for i in (1,3,5)]
+    return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),rgb))
+
+
 def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> dict:
     """Style the existing generated sequential scale without touching its domain."""
     if not isinstance(option.get('visualMap'),dict) or not colors:return option
@@ -269,7 +274,10 @@ def _intensity_palette(option: dict, colors: list, *, explicit: bool=False) -> d
     color=colors[0];paper=option.get('backgroundColor','#ffffff')
     patch=dict(textStyle=option.get('textStyle',{}))
     if isinstance(color,str) and isinstance(paper,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',color) and re.fullmatch(r'#[0-9a-fA-F]{6}',paper):
-        low='#'+''.join(f'{round(int(paper[i:i+2],16)*.40+int(color[i:i+2],16)*.60):02x}' for i in (1,3,5))
+        # A light page runs from a pale mix of the paper to the accent.
+        # A dark page keeps the stronger 40/60 mix so the field stays visible.
+        paper_weight=0.78 if _paper_luminance(paper)>=0.6 else 0.40
+        low='#'+''.join(f'{round(int(paper[i:i+2],16)*paper_weight+int(color[i:i+2],16)*(1-paper_weight)):02x}' for i in (1,3,5))
         patch['inRange']=dict(color=[low,color])
     if explicit:patch['inRange']=dict(color=list(colors))
     return merge(option,dict(visualMap=patch))
