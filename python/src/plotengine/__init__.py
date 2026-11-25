@@ -22,7 +22,9 @@ from .discover import Discover
 __all__ += ["Discover"]
 
 from .histogram_bins import histogram_bins
-__all__ += ["histogram_bins"]
+from .linear_fit import linear_fit
+from .density_curves import density_curves
+__all__ += ["histogram_bins", "linear_fit", "density_curves"]
 
 from .slides import PptxFrameParams, SlideExportParams, SlideTargetParams, AddToSlide, SlideCapabilities
 __all__ += ["PptxFrameParams", "SlideExportParams", "SlideTargetParams", "AddToSlide", "SlideCapabilities"]
