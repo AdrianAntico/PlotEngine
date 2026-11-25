@@ -21,6 +21,9 @@ __all__ += ["GuideParams"]
 from .discover import Discover
 __all__ += ["Discover"]
 
+from .histogram_bins import histogram_bins
+__all__ += ["histogram_bins"]
+
 from .slides import PptxFrameParams, SlideExportParams, SlideTargetParams, AddToSlide, SlideCapabilities
 __all__ += ["PptxFrameParams", "SlideExportParams", "SlideTargetParams", "AddToSlide", "SlideCapabilities"]
 
