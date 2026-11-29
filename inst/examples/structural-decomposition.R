@@ -1,8 +1,8 @@
-# Structural path from StructuralIntelligence 0.1.0.
+# Marker-Bartlett score association from StatisticalModelingIntelligence.
 # The indicator tables are supplied. Loadings and beta are the fit.
 # A weak indicator block is refused. Factor scores are not returned.
 library(PlotEngine)
-library(StructuralIntelligence)
+library(StatisticalModelingIntelligence)
 library(data.table)
 
 structural_bars <- list(label = list(fontSize = 11))
@@ -11,7 +11,7 @@ structural_table <- function(kind) {
   i <- seq_len(40)
   base <- (i - 20.5) / 10
   if (identical(kind, "strong")) {
-    return(data.frame(
+    return(data.table(
       x1 = base,
       x2 = base + 0.15 * ((i %% 3) - 1),
       x3 = 0.9 * base - 0.1 * ((i %% 5) - 2),
@@ -21,7 +21,7 @@ structural_table <- function(kind) {
     ))
   }
   if (identical(kind, "mild")) {
-    return(data.frame(
+    return(data.table(
       x1 = base,
       x2 = base + 0.15 * ((i %% 3) - 1),
       x3 = 0.9 * base - 0.1 * ((i %% 5) - 2),
@@ -30,7 +30,7 @@ structural_table <- function(kind) {
       y3 = 0.20 * base + 0.03 * ((i %% 4) - 1.5)
     ))
   }
-  data.frame(
+  data.table(
     x1 = rep(c(-1, 1), 20),
     x2 = rep(c(-1, -1, 1, 1), 10),
     x3 = rep(c(1, -1, -1, 1), 10),
@@ -44,23 +44,23 @@ structural_clock <- system.time({
   structural_strong_table <- structural_table("strong")
   structural_mild_table <- structural_table("mild")
   structural_weak_table <- structural_table("weak")
-  structural_strong <- sti_fit_sem(
+  structural_strong <- smi_structural_score(
     structural_strong_table, c("x1", "x2", "x3"), c("y1", "y2", "y3")
   )
-  structural_mild <- sti_fit_sem(
+  structural_mild <- smi_structural_score(
     structural_mild_table, c("x1", "x2", "x3"), c("y1", "y2", "y3")
   )
-  structural_weak <- sti_fit_sem(
+  structural_weak <- smi_structural_score(
     structural_weak_table, c("x1", "x2", "x3"), c("y1", "y2", "y3")
   )
 })
 structural_elapsed <- unname(structural_clock[["elapsed"]])
 
 if (!isTRUE(structural_strong$ok) || !isTRUE(structural_mild$ok)) {
-  stop("StructuralIntelligence did not return the two path fits.")
+  stop("StatisticalModelingIntelligence did not return the two score slopes.")
 }
-if (!is_sti_failure(structural_weak)) {
-  stop("StructuralIntelligence accepted the weak indicator block.")
+if (!is_smi_failure(structural_weak)) {
+  stop("StatisticalModelingIntelligence accepted the weak indicator block.")
 }
 
 structural_one <- function(name, fit) {
@@ -99,7 +99,7 @@ structural_loading_chart <- Bars(
 structural_beta_chart <- Bars(
   structural_beta, x = "scenario", y = "beta",
   TitleParams = TitleParams(text = paste0(
-    "Returned beta. Weak block: ", structural_weak$code, "."
+    "Returned marker-score slope. Weak block: ", structural_weak$code, "."
   ))
 )
 structural_input_chart <- Lines(
@@ -108,7 +108,7 @@ structural_input_chart <- Lines(
 )
 structural_compiled <- Bars(
   structural_beta, x = "scenario", y = "beta",
-  TitleParams = TitleParams(text = "Returned structural beta")
+  TitleParams = TitleParams(text = "Returned marker-score slope")
 )
 structural_board <- Display(
   list(

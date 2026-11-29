@@ -146,7 +146,7 @@ testthat::test_that("measurement charts use the returned artifacts", {
 })
 
 testthat::test_that("structural loadings are the fit and a weak block is refused", {
-  testthat::skip_if_not(requireNamespace("StructuralIntelligence", quietly = TRUE))
+  testthat::skip_if_not(requireNamespace("StatisticalModelingIntelligence", quietly = TRUE))
   env <- source_example("structural-decomposition.R")
   testthat::expect_true(isTRUE(env$structural_strong$ok))
   testthat::expect_true(isTRUE(env$structural_strong$claimed_signal))
