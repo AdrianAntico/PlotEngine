@@ -197,7 +197,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
  if(!is.null(design$font_family)){axis$axisLabel$fontFamily<-design$font_family;axis$nameTextStyle$fontFamily<-design$font_family}
  for(key in intersect(c("xAxis","yAxis","xAxis3D","yAxis3D","zAxis3D"),names(option))) {
   prior_axis<-option[[key]];single<-!is.null(names(prior_axis))
-  axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(endsWith(key,"3D"))18 else if(startsWith(key,"x"))24 else 40
+  axis$nameGap<-if(identical(key,"yAxis")&&any(vapply(.vi_config_components(option$series),function(s)identical(s$type,"heatmap"),logical(1))))64 else if(endsWith(key,"3D"))18 else if(startsWith(key,"x"))48 else 40
   paint_axis<-function(a) {
    # The full generated unit qualifier stays visible, but a rotated one-line
    # compound name can make native outerBounds collapse the value plot.
@@ -403,7 +403,7 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    paint_candle_value<-function(a).vi_object_merge(a,
     list(nameLocation="middle",nameGap=44,nameTextStyle=list(align="center",verticalAlign="middle")))
    if(is.list(patch$yAxis))patch$yAxis<-if(is.null(names(patch$yAxis)))lapply(patch$yAxis,paint_candle_value) else paint_candle_value(patch$yAxis)
-   # The shared axis patch writes x nameGap 24. Rotated candle dates need the
+   # The shared axis patch sets the ordinary x title gap. Rotated candle dates need the
    # category name below those labels, and the grid has to keep that room.
    xa<-.vi_config_components(option$xAxis)
    rot<-if(length(xa)&&is.list(xa[[1L]]$axisLabel))xa[[1L]]$axisLabel$rotate else NULL

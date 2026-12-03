@@ -122,7 +122,7 @@
     media[[length(media)+1L]]<-list(query=if(active)list(maxWidth=threshold) else list(minWidth=threshold+1),option=p)
    }
    patch$media<-c(option$media,media)
-   # The phone rule writes x nameGap 36. That pulls a rotated candle name
+   # The phone rule supplies its own x nameGap. That pulls a rotated candle name
    # back through the dates. An authored gap is copied instead of raised.
    authored_axis<-native$xAxis
    authored_one<-if(is.list(authored_axis)&&is.null(names(authored_axis)))authored_axis[[1L]] else authored_axis

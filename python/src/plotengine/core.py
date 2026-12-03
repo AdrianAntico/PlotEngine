@@ -326,7 +326,7 @@ class Chart:
                     axis=self._option.get('xAxis') or {}
                     formatter=(axis.get('axisLabel') or {}).get('formatter') if isinstance(axis,dict) else None
                     calendar=isinstance(formatter,JS) and getattr(formatter,'_origin',None)=='library' and '/*viCalendarDate*/' in formatter.javascript
-                    p.update(nameLocation='middle',nameGap=60 if calendar else 32)
+                    p.update(nameLocation='middle',nameGap=60 if calendar else 48)
                 patch=merge(patch,{k:p})
                 if k+'3D' in self._option: patch[k+'3D']=merge(patch.get(k+'3D',{}),p)
         for n,key in [('font_size','fontSize'),('font_family','fontFamily'),('foreground','color')]:

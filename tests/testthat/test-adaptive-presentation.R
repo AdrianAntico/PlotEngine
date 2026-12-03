@@ -192,7 +192,7 @@ test_that("narrow frames keep long names, quiet surfaces, and exact hover readin
   expect_null(tablet$option$xAxis$axisLabel$rotate)
   short <- vi_plot_option(vi_bar(data.frame(a = c("A", "B"), b = c(1, 2)), "a", "b"))
   expect_null(media_at(short, 420)$option$xAxis$axisLabel$rotate)
-  expect_identical(media_at(short, 420)$option$xAxis$nameGap, 36)
+  expect_identical(media_at(short, 420)$option$xAxis$nameGap, 48)
   expect_identical(media_at(short, 420)$option$yAxis$splitNumber, 4)
   expect_identical(media_at(short, 700)$option$yAxis$splitNumber, 5)
   hover <- vi_plot_option(vi_bar(

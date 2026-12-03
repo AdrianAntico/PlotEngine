@@ -306,7 +306,7 @@
     width <- as.integer(max(40L, min(as.integer(slot - 8L), 120L)))
     per <- max(6L, as.integer(floor(width / 6.2)))
     lines <- as.integer(min(4L, max(2L, ceiling(longest / per))))
-    gap <- as.integer(12L + lines * 14L)
+    gap <- as.integer(26L + lines * 14L)
     return(list(
       axis = list(nameGap = gap, axisLabel = list(width = width, overflow = "break", lineHeight = 14, hideOverlap = FALSE, margin = 8)),
       bottom = as.integer(gap + 18L)
@@ -359,7 +359,7 @@
     grid_narrow$top <- caption_top + 18
   }
   x_mid <- NULL
-  x_narrow <- list(nameGap = 36, axisLabel = list(hideOverlap = TRUE, margin = 8))
+  x_narrow <- list(nameGap = 48, axisLabel = list(hideOverlap = TRUE, margin = 8))
   if (is.list(category_layout)) {
     if (is.list(category_layout$mid)) {
       x_mid <- category_layout$mid$axis

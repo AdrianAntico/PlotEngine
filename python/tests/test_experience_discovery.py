@@ -128,7 +128,7 @@ def test_coordinated_display_update_uses_existing_retained_references():
 def test_named_horizontal_axis_label_stays_inside_responsive_panels():
     d=pl.DataFrame({'x':[1.],'y':[2.]})
     c=_engine_Points(d,'x','y',x_label='Resource units')
-    assert c.option['xAxis']['nameLocation']=='middle' and c.option['xAxis']['nameGap']==32
+    assert c.option['xAxis']['nameLocation']=='middle' and c.option['xAxis']['nameGap']==48
     native=_engine_Points(d,'x','y',x_label='Resource',native={'xAxis':{'nameLocation':'start','nameGap':17}})
     assert native.option['xAxis']['nameLocation']=='start' and native.option['xAxis']['nameGap']==17
 
