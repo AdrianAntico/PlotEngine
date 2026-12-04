@@ -1990,14 +1990,16 @@ var viDefinition={
             for (var lineKey in item) {
               if (Object.prototype.hasOwnProperty.call(item, lineKey)) colored[lineKey] = item[lineKey];
             }
-            var nextLine = {};
-            if (lineStyle) {
-              for (var lineName in lineStyle) {
-                if (Object.prototype.hasOwnProperty.call(lineStyle, lineName)) nextLine[lineName] = lineStyle[lineName];
+            if (item.type === "line") {
+              var nextLine = {};
+              if (lineStyle) {
+                for (var lineName in lineStyle) {
+                  if (Object.prototype.hasOwnProperty.call(lineStyle, lineName)) nextLine[lineName] = lineStyle[lineName];
+                }
               }
+              nextLine.color = raw;
+              colored.lineStyle = nextLine;
             }
-            nextLine.color = raw;
-            colored.lineStyle = nextLine;
             var nextItem = {};
             if (style) {
               for (var itemName in style) {
