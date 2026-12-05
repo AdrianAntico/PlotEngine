@@ -523,7 +523,7 @@
 .pe_construction_recall <- function(key,values) {
  if(is.null(key))return(NULL)
  prior<-.vi_design_cache_get(key)
- if(is.null(prior)||!is.null(prior$specification$theme_value))return(NULL)
+ if(is.null(prior))return(NULL)
  before<-.vi_update_presentation_key(prior)
  if(is.null(before))return(NULL)
  candidate<-prior
@@ -534,6 +534,26 @@
  series<-.vi_config_components(option$series)
  if(!is.null(option$dataset)||!length(series)||
     !all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))return(NULL)
+ # An empty line may have been styled without a continuous channel. When its
+ # first finite observation arrives, let the design owner choose the channel.
+ if(is.null(prior$specification$theme_value) && length(series)==1L &&
+    identical(series[[1L]]$type,"line")) {
+  y <- series[[1L]]$encode$y
+  if(is.character(y) && length(y)==1L && is.numeric(prior$prepared$data[[y]]) &&
+     !any(is.finite(prior$prepared$data[[y]]))) return(NULL)
+ }
+ if(!is.null(prior$specification$theme_value)) {
+  # Only the owner's generated continuous channel can be rebound. Authored
+  # maps and their bounds must continue through normal option resolution.
+  if(!is.character(values$theme)||length(values$theme)!=1L||
+     !is.null(values$VisualMapParams)||!is.null(values$visualMap))return(NULL)
+  source<-list(series=option$series)
+  generated<-.vi_theme_value_option(prior,source)$visualMap
+  if(is.null(generated)||!identical(generated,option$visualMap))return(NULL)
+  current<-.vi_theme_value_option(candidate,source)$visualMap
+  if(is.null(current))return(NULL)
+  option$visualMap<-current
+ }
  if(inherits(values$title,"pe_configuration")&&"text"%in%names(values$title)) {
   # The exact cache key admitted every other configuration field already. A
   # literal title cannot change mappings, component identity or geometry.

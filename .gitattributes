@@ -25,3 +25,6 @@ inst/examples/plotengine/readme/*.json text eol=lf
 # Native-domain examples preserve their exact installed execution bytes.
 inst/examples/plotengine/domains/*.py -text
 inst/examples/plotengine/domains/*.R -text
+
+# Keep the runtime option schema checksum identical on Windows and Unix.
+inst/schema/echarts-option-6.1.0.json text eol=lf

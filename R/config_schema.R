@@ -13,7 +13,13 @@
   if (!nzchar(path)) {
     stop("CONFIG_SCHEMA: the ECharts 6.1.0 option schema is not installed.", call. = FALSE)
   }
-  schema <- jsonlite::fromJSON(path, simplifyVector = FALSE, simplifyDataFrame = FALSE)
+  # The installed lazy-data image avoids parsing 14 MB of declarations on the
+  # first chart. A changed authority still works before regenerating the image.
+  schema <- if (identical(unname(tools::md5sum(path)), .pe_compiled_schema_md5)) {
+    .pe_compiled_schema
+  } else {
+    jsonlite::fromJSON(path, simplifyVector = FALSE)
+  }
   if (!identical(schema$echarts, "6.1.0") || !identical(schema$root, "EChartsOption")) {
     stop("CONFIG_SCHEMA: expected the ECharts 6.1.0 option schema.", call. = FALSE)
   }

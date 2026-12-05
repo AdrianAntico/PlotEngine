@@ -25,7 +25,15 @@
 .vi_basis_load <- function() {
   cached <- .vi_cfg_env$basis
   if (is.list(cached) && identical(cached$version, .vi_basis_version)) return(cached)
-  root <- .vi_basis_root()
+  basis <- .pe_compiled_basis
+  if (!identical(basis$version, .vi_basis_version)) {
+    basis <- .vi_basis_build(.vi_basis_root())
+  }
+  .vi_cfg_env$basis <- basis
+  basis
+}
+
+.vi_basis_build <- function(root) {
   files <- sort(list.files(root, pattern = "^parameters\\.csv$", recursive = TRUE, full.names = TRUE))
   if (!length(files)) stop("CONFIG_BASIS: parameter tables are missing.", call. = FALSE)
   parts <- lapply(files, function(file) {
@@ -64,7 +72,6 @@
     flags = flags,
     native = native
   )
-  .vi_cfg_env$basis <- cached
   cached
 }
 
