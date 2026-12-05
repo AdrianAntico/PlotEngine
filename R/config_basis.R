@@ -902,7 +902,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   paste0(if (nzchar(path)) path else "(root)", " differs")
 }
 
-.vi_basis_resolve <- function(user = list(),
+.vi_basis_compute <- function(user = list(),
                               series = NULL,
                               family = NULL,
                               reusable = NULL,
@@ -976,4 +976,81 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     option = option,
     report = report
   ), class = c("vi_resolved_config", "list"))
+}
+
+#' Share repeated native option resolutions during one publication
+#'
+#' @param expr An expression that constructs or inspects PlotEngine charts.
+#' @return The value of expr. The bounded cache is discarded on return or error.
+#' @export
+WithOptionCache <- function(expr) {
+  if (!is.null(.vi_cfg_env$publication_cache)) return(force(expr))
+  cache <- new.env(parent=emptyenv())
+  cache$entries <- new.env(hash=TRUE,parent=emptyenv())
+  cache$bytes <- 0
+  .vi_cfg_env$publication_cache <- cache
+  on.exit(.vi_cfg_env$publication_cache <- NULL)
+  force(expr)
+}
+
+# Only ordinary, value-semantic input can bypass a fresh resolution. A class
+# may supply dynamic accessors or methods even when its serialized bytes match.
+.vi_plain_option <- function(x) {
+  if (is.object(x)) {
+    cls <- class(x)
+    typed_list <- length(cls)==2L && cls[2L]=='list' &&
+      cls[1L] %in% c('vi_config_family','vi_config_reuse','vi_theme_spec','vi_config_theme','vi_series_override','vi_null','vi_clear','vi_replace')
+    if (!typed_list && !(identical(cls,'JS_EVAL') && typeof(x)=='character')) return(FALSE)
+    x <- unclass(x)
+    if (identical(cls,'JS_EVAL')) {
+      for (flag in c('vi_library','vi_columns_safe','vi_authorized')) {
+        if (identical(attr(x,flag,exact=TRUE),TRUE)) attr(x,flag) <- NULL
+      }
+    }
+  }
+  if (any(!names(attributes(x)) %in% 'names')) return(FALSE)
+  if (is.list(x)) return(all(vapply(x, .vi_plain_option, logical(1))))
+  is.null(x) || typeof(x) %in% c('logical','integer','double','character','raw')
+}
+
+.vi_basis_resolve <- function(user=list(), series=NULL, family=NULL, reusable=NULL,
+                              theme=NULL, defaults=NULL, allow_unknown=TRUE, validate=TRUE) {
+  cache <- .vi_cfg_env$publication_cache
+  compute <- function() .vi_basis_compute(user,series,family,reusable,theme,defaults,allow_unknown,validate)
+  if (is.null(cache) || isTRUE(.vi_cfg_env$basis_oracle) || isTRUE(.vi_cfg_env$force_resolve)) return(compute())
+  args <- list(user,series,family,reusable,theme,defaults,allow_unknown,validate)
+  # Scope reuse to small declarative layers. Skip object graphs with reference
+  # semantics; both key and value are snapshots, independent of caller edits.
+  if (as.numeric(utils::object.size(args)) > 1048576) return(compute())
+  has_reference <- FALSE
+  key <- serialize(args,NULL,version=3L,refhook=function(x) {
+    has_reference <<- TRUE
+    "uncached"
+  })
+  if (has_reference) return(compute())
+  id <- digest::digest(key,algo="xxhash64",serialize=FALSE)
+  entry <- cache$entries[[id]]
+  if (!is.null(entry) && identical(key,entry$key)) {
+    if (is.null(entry$plain)) {
+      entry$plain <- .vi_plain_option(args)
+      cache$entries[[id]] <- entry
+    }
+    if (entry$plain) return(unserialize(entry$value))
+    return(compute())
+  }
+  result <- compute()
+  value <- serialize(result,NULL,version=3L,refhook=function(x) {
+    has_reference <<- TRUE
+    "uncached"
+  })
+  bytes <- length(key)+length(value)
+  if (!has_reference && bytes <= 262144) {
+    if (cache$bytes+bytes > 8388608) {
+      cache$entries <- new.env(hash=TRUE,parent=emptyenv())
+      cache$bytes <- 0
+    }
+    cache$entries[[id]] <- list(key=key,value=value)
+    cache$bytes <- cache$bytes+bytes
+  }
+  result
 }
