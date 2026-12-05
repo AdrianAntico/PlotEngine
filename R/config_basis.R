@@ -934,8 +934,10 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (isTRUE(validate) && length(overrides)) {
     for (override in overrides) .vi_basis_refuse(vi_config_diagnose(override$option, allow_unknown = allow_unknown))
   }
-  own <- new.env(parent = emptyenv())
-  option <- .vi_basis_merge(option, user, components, seeds, own, TRUE, FALSE, state, "")
+  # Only later series overrides query ownership of paths in the user layer.
+  track_paths <- length(overrides) > 0L
+  own <- if (track_paths) new.env(parent = emptyenv()) else NULL
+  option <- .vi_basis_merge(option, user, components, seeds, own, track_paths, FALSE, state, "")
   option <- .vi_basis_series(option, overrides, components, seeds, own, state)
   if (!is.null(option[["dataset"]])) option["dataset"] <- list(.vi_cfg_seal_datasets(option[["dataset"]]))
   if (length(state$invalid)) {

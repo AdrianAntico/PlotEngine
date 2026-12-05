@@ -17,7 +17,7 @@
  invisible(TRUE)
 }
 vi_design_registry <- function() list(contract="plotengine.designs",version="1.0",entries=list())
-.vi_registry_check <- function(registry) {
+.vi_validate_registry <- function(registry) {
  .vi_portable(registry)
  if(!identical(registry$contract,"plotengine.designs")||!identical(registry$version,"1.0")||!is.list(registry$entries))stop("Unsupported design registry",call.=FALSE)
  for(n in names(registry$entries)) {
@@ -26,6 +26,18 @@ vi_design_registry <- function() list(contract="plotengine.designs",version="1.0
  }
  invisible(registry)
 }
+# Cache only successful validations, keyed by the complete serialized value.
+.vi_registry_check <- local({
+ validated <- list()
+ function(registry) {
+  key <- serialize(registry, NULL, version=3L)
+  if (!any(vapply(validated, identical, logical(1), key))) {
+   .vi_validate_registry(registry)
+   validated <<- head(c(list(key), validated), 8L)
+  }
+  invisible(registry)
+ }
+})
 vi_design_register <- function(registry,name,settings=list(),native=list(),
  kind=c("preset","theme","style","project","user"),version="1.0",replace=FALSE,extends=NULL) {
  .vi_registry_check(registry);.vi_hl_text(name,"name",FALSE);.vi_hl_text(version,"version",FALSE)
@@ -684,12 +696,19 @@ vi_design_combine <- function(registry,names) {
 }
 
 # Built-in values use the existing portable design contract and native theme registration.
-vi_designs <- function() {
- path<-system.file("designs","curated.json",package="PlotEngine")
- if(!nzchar(path))stop("VI_DESIGN: curated designs are not installed",call.=FALSE)
- vi_design_import(path=path)
-}
-
+vi_designs <- local({
+  previous <- NULL
+  registry <- NULL
+  function() {
+    path <- system.file("designs", "curated.json", package="PlotEngine", mustWork=TRUE)
+    content <- readLines(path, warn=FALSE, encoding="UTF-8")
+    if (!identical(content, previous)) {
+      registry <<- vi_design_import(text=paste(content, collapse="\n"))
+      previous <<- content
+    }
+    registry
+  }
+})
 # Theme family definitions register with ECharts; they are not root option keys.
 .vi_design_theme_options <- function(native) {
  native[setdiff(names(native),c("categoryAxis","valueAxis","timeAxis","logAxis","line","bar","scatter","pie","candlestick","graph","map","gauge","boxplot","radar","funnel","sankey","treemap","sunburst","heatmap","parallel","tree","themeName","dataZoom","visualMap"))]
