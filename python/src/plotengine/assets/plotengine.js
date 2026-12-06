@@ -1274,8 +1274,16 @@ var viDefinition={
       if (typeof style.width!=='number' && (style.overflow==null || style.overflow==='break')) patch.title.textStyle={width:measure,overflow:'break'};
       if (title.subtext && typeof sub.width!=='number' && (sub.overflow==null || sub.overflow==='break')) patch.title.subtextStyle={width:full,overflow:'break'};
       // Measure the native wrapped text, rather than estimating characters/lines.
-      if (Object.keys(patch.title).length) applyHeader(patch);
-      texts=textRects();var bottom=0, gapDelta=0;
+      // A single unwrapped title already fitting the new measure has the
+      // same height. Apply its width with the mandatory Cartesian grid patch.
+      var sharesGridPaint = cartesian && grid.top >= 64 && grid.top <= 200 &&
+        !title.subtext && texts.length === 1 && texts[0].text === title.text &&
+        !/[\r\n]/.test(title.text) && main.width + 1 < measure &&
+        main.height <= Number(style.lineHeight || 0) + 1;
+      if (Object.keys(patch.title).length && !sharesGridPaint) {
+        applyHeader(patch);
+        texts=textRects();
+      }var bottom=0, gapDelta=0;
       if(defaultGap && tool && toolbox.top<=48 && title.subtext && texts[0]) {
         var m=texts[0].rect, gap=Math.max(baseGap,Math.ceil(tool.y+tool.height+8-m.y-m.height));
         gapDelta=gap-baseGap;patch.title.itemGap=gap;
@@ -2355,8 +2363,10 @@ var viDefinition={
       el.__viMotionT = 1;
       var bound = bindHandlers(controls);
       var connected = applyGroup(controls);
-      appliedWidth = 0;
-      appliedHeight = 0;
+      // init has already sized the renderer. Still run the responsive fits,
+      // and resize normally if explicit init dimensions differ from the host.
+      appliedWidth = chart.getWidth();
+      appliedHeight = chart.getHeight();
       if (lastWidth > 0 && lastHeight > 0) {
         resizeTo(lastWidth, lastHeight);
       }
