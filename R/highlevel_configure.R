@@ -594,7 +594,7 @@
 # does not rebuild the one just left. Custom registries do not use it.
 .vi_design_cache_limit <- 8L
 
-.vi_design_cache_get <- function(key) {
+.vi_design_cache_find <- function(key) {
   if (is.null(key) || isTRUE(.vi_cfg_env$force_resolve)) return(NULL)
   slots <- .vi_cfg_env$design_slots
   if (!is.list(slots)) return(NULL)
@@ -602,10 +602,15 @@
     hit <- slots[[i]]
     if (is.list(hit) && identical(hit$key, key) && inherits(hit$chart, c("vi_visualization", "vi_chart"))) {
       if (i != 1L) .vi_cfg_env$design_slots <- c(list(hit), slots[-i])
-      return(.vi_public_chart_copy(hit$chart))
+      return(hit)
     }
   }
   NULL
+}
+
+.vi_design_cache_get <- function(key) {
+  slot <- .vi_design_cache_find(key)
+  if (!is.null(slot)) .vi_public_chart_copy(slot$chart)
 }
 
 .vi_design_cache_put <- function(key, chart) {

@@ -520,17 +520,10 @@
  }
  list(plotengine_construction=family,intent=intent)
 }
-.pe_construction_recall <- function(key,values) {
- if(is.null(key))return(NULL)
- prior<-.vi_design_cache_get(key)
- if(is.null(prior))return(NULL)
- before<-.vi_update_presentation_key(prior)
- if(is.null(before))return(NULL)
- candidate<-prior
- candidate$prepared<-.vi_chart_input(values$data,prior$specification$x,prior$specification$y)
- after<-.vi_update_presentation_key(candidate)
- if(is.null(after)||!identical(before,after))return(NULL)
- option<-vi_plot_option(prior)
+.pe_construction_template <- function(prior, values) {
+ before <- .vi_update_presentation_key(prior)
+ if (is.null(before)) return(NULL)
+ option <- vi_plot_option(prior)
  series<-.vi_config_components(option$series)
  if(!is.null(option$dataset)||!length(series)||
     !all(vapply(series,function(s)is.null(s$data)&&!is.null(s$encode),logical(1))))return(NULL)
@@ -550,9 +543,29 @@
   source<-list(series=option$series)
   generated<-.vi_theme_value_option(prior,source)$visualMap
   if(is.null(generated)||!identical(generated,option$visualMap))return(NULL)
-  current<-.vi_theme_value_option(candidate,source)$visualMap
-  if(is.null(current))return(NULL)
-  option$visualMap<-current
+ }
+ list(presentation = before, option = option)
+}
+.pe_construction_recall <- function(key, values) {
+ slot <- .vi_design_cache_find(key)
+ if (is.null(slot)) return(NULL)
+ if (!"template" %in% names(slot)) {
+  # Derive this only on the first repeat. Keep its lifetime and invalidation
+  # tied to the existing bounded design slot.
+  slot["template"] <- list(.pe_construction_template(slot$chart, values))
+  .vi_cfg_env$design_slots[[1L]] <- slot
+  .vi_cfg_env$design_slot <- slot
+ }
+ template <- slot$template
+ if (is.null(template)) return(NULL)
+ candidate <- slot$chart
+ candidate$prepared <- .vi_chart_input(values$data, candidate$specification$x, candidate$specification$y)
+ if (!identical(template$presentation, .vi_update_presentation_key(candidate))) return(NULL)
+ option <- .vi_resolution_copy(template$option)
+ if (!is.null(candidate$specification$theme_value)) {
+  current <- .vi_theme_value_option(candidate, list(series = option$series))$visualMap
+  if (is.null(current)) return(NULL)
+  option$visualMap <- current
  }
  if(inherits(values$title,"pe_configuration")&&"text"%in%names(values$title)) {
   # The exact cache key admitted every other configuration field already. A

@@ -1,0 +1,389 @@
+{
+  "baseline": "a48892a188f2fe83109341be2b292cdb8d3474d2",
+  "method": "Windows, R 4.5.2. Seven rotated fresh-process trials per implementation using tools/benchmark-styled-publication.R. Seconds. total includes chart construction and widget HTML generation. blank_to_html also includes import and input preparation. Browser launch and paint excluded.",
+  "median_seconds": {
+    "AutoPlots": {
+      "next23": 0.083906,
+      "construct": 0.797168,
+      "total": 1.382846,
+      "blank_to_html": 1.484708
+    },
+    "current": {
+      "next23": 0.10487,
+      "construct": 0.604117,
+      "total": 1.169829,
+      "blank_to_html": 1.414648
+    },
+    "previous": {
+      "next23": 0.120378,
+      "construct": 0.627439,
+      "total": 1.188295,
+      "blank_to_html": 1.446198
+    }
+  },
+  "trials": [
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.230387,
+      "prepare_input": 0.00913,
+      "first": 0.509382,
+      "next23": 0.134386,
+      "construct": 0.643768,
+      "html": 0.53464,
+      "total": 1.178408,
+      "blank_to_html": 1.417925,
+      "variant": "previous",
+      "trial": 1
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.241894,
+      "prepare_input": 0.00964,
+      "first": 0.493994,
+      "next23": 0.095596,
+      "construct": 0.58959,
+      "html": 0.554941,
+      "total": 1.144531,
+      "blank_to_html": 1.396065,
+      "variant": "current",
+      "trial": 1
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.091547,
+      "prepare_input": 0.008759,
+      "first": 0.713262,
+      "next23": 0.083906,
+      "construct": 0.797168,
+      "html": 0.585678,
+      "total": 1.382846,
+      "blank_to_html": 1.483152,
+      "variant": "AutoPlots",
+      "trial": 1
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.247588,
+      "prepare_input": 0.011001,
+      "first": 0.506924,
+      "next23": 0.097193,
+      "construct": 0.604117,
+      "html": 0.56614,
+      "total": 1.170257,
+      "blank_to_html": 1.428846,
+      "variant": "current",
+      "trial": 2
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.09461,
+      "prepare_input": 0.009525,
+      "first": 0.663833,
+      "next23": 0.099949,
+      "construct": 0.763782,
+      "html": 0.609158,
+      "total": 1.37294,
+      "blank_to_html": 1.477075,
+      "variant": "AutoPlots",
+      "trial": 2
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.255992,
+      "prepare_input": 0.011947,
+      "first": 0.504457,
+      "next23": 0.117827,
+      "construct": 0.622284,
+      "html": 0.566011,
+      "total": 1.188295,
+      "blank_to_html": 1.456234,
+      "variant": "previous",
+      "trial": 2
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.098679,
+      "prepare_input": 0.010916,
+      "first": 0.68996,
+      "next23": 0.094755,
+      "construct": 0.784715,
+      "html": 0.590398,
+      "total": 1.375113,
+      "blank_to_html": 1.484708,
+      "variant": "AutoPlots",
+      "trial": 3
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.2438,
+      "prepare_input": 0.010906,
+      "first": 0.507581,
+      "next23": 0.119858,
+      "construct": 0.627439,
+      "html": 0.564053,
+      "total": 1.191492,
+      "blank_to_html": 1.446198,
+      "variant": "previous",
+      "trial": 3
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.227496,
+      "prepare_input": 0.009478,
+      "first": 0.499273,
+      "next23": 0.1086,
+      "construct": 0.607873,
+      "html": 0.549638,
+      "total": 1.157511,
+      "blank_to_html": 1.394485,
+      "variant": "current",
+      "trial": 3
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.248134,
+      "prepare_input": 0.010937,
+      "first": 0.46694,
+      "next23": 0.120378,
+      "construct": 0.587318,
+      "html": 0.547628,
+      "total": 1.134946,
+      "blank_to_html": 1.394017,
+      "variant": "previous",
+      "trial": 4
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.229228,
+      "prepare_input": 0.00898,
+      "first": 0.487801,
+      "next23": 0.10487,
+      "construct": 0.592671,
+      "html": 0.528925,
+      "total": 1.121596,
+      "blank_to_html": 1.359804,
+      "variant": "current",
+      "trial": 4
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.085492,
+      "prepare_input": 0.008587,
+      "first": 0.690573,
+      "next23": 0.067304,
+      "construct": 0.757877,
+      "html": 0.582319,
+      "total": 1.340196,
+      "blank_to_html": 1.434275,
+      "variant": "AutoPlots",
+      "trial": 4
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.235537,
+      "prepare_input": 0.009282,
+      "first": 0.468299,
+      "next23": 0.105926,
+      "construct": 0.574225,
+      "html": 0.595604,
+      "total": 1.169829,
+      "blank_to_html": 1.414648,
+      "variant": "current",
+      "trial": 5
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.090319,
+      "prepare_input": 0.010243,
+      "first": 0.723811,
+      "next23": 0.080485,
+      "construct": 0.804296,
+      "html": 0.600957,
+      "total": 1.405253,
+      "blank_to_html": 1.505815,
+      "variant": "AutoPlots",
+      "trial": 5
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.264259,
+      "prepare_input": 0.009387,
+      "first": 0.504544,
+      "next23": 0.137882,
+      "construct": 0.642426,
+      "html": 0.567656,
+      "total": 1.210082,
+      "blank_to_html": 1.483728,
+      "variant": "previous",
+      "trial": 5
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.094361,
+      "prepare_input": 0.009655,
+      "first": 0.781616,
+      "next23": 0.101447,
+      "construct": 0.883063,
+      "html": 0.619534,
+      "total": 1.502597,
+      "blank_to_html": 1.606613,
+      "variant": "AutoPlots",
+      "trial": 6
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.246711,
+      "prepare_input": 0.009316,
+      "first": 0.493807,
+      "next23": 0.114275,
+      "construct": 0.608082,
+      "html": 0.557824,
+      "total": 1.165906,
+      "blank_to_html": 1.421933,
+      "variant": "previous",
+      "trial": 6
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.253404,
+      "prepare_input": 0.010429,
+      "first": 0.517815,
+      "next23": 0.094791,
+      "construct": 0.612606,
+      "html": 0.579138,
+      "total": 1.191744,
+      "blank_to_html": 1.455577,
+      "variant": "current",
+      "trial": 6
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.255083,
+      "prepare_input": 0.011125,
+      "first": 0.519694,
+      "next23": 0.131001,
+      "construct": 0.650695,
+      "html": 0.563575,
+      "total": 1.21427,
+      "blank_to_html": 1.480478,
+      "variant": "previous",
+      "trial": 7
+    },
+    {
+      "pkg": "PlotEngine",
+      "version": "0.3.0",
+      "import": 0.249774,
+      "prepare_input": 0.010994,
+      "first": 0.537459,
+      "next23": 0.112261,
+      "construct": 0.64972,
+      "html": 0.584001,
+      "total": 1.233721,
+      "blank_to_html": 1.494489,
+      "variant": "current",
+      "trial": 7
+    },
+    {
+      "pkg": "AutoPlots",
+      "version": "1.5.2",
+      "import": 0.099205,
+      "prepare_input": 0.011608,
+      "first": 0.732934,
+      "next23": 0.075067,
+      "construct": 0.808001,
+      "html": 0.612245,
+      "total": 1.420246,
+      "blank_to_html": 1.531059,
+      "variant": "AutoPlots",
+      "trial": 7
+    }
+  ],
+  "after_first_chart_calls": {
+    "presentation_key": {
+      "before": 46,
+      "after": 24
+    },
+    "vi_plot_option": {
+      "before": 23,
+      "after": 1
+    }
+  },
+  "verification": {
+    "matching_widget_payloads": [
+      "53dc1489fa779d9710c16facb5cc14e7f3d6ad54d69565b4a0a071ee171130c1",
+      "b7ed53b282faec117219587f0dcb118a3ea4d7f94097f3e213ddaa7838891d6e",
+      "6fdc321e1de2f52cda8001446f8b96701c1993c7b80c019a8ee014187740d950",
+      "62298887ac5ef6cad3643c29096067406b7234825eeffe5e4ddb150b0da7c804",
+      "f740ab1d0028bfee7511d99e907f1b4b6ffdf86163866ed0e64c8f1b0b7448e8",
+      "92344821374b0bb6c2c860e7480c2c3007f714d5ba91692c63b8b2a555fd457d",
+      "c8880302a2b34caa0cfb07d89bfda57bf1c469baa3b9eacabb2544ae1a847fe1",
+      "89812d8b3cdeb637bfe8a57b7d7abb0617c55b3024478373349f5f071ac72d68",
+      "c05a730c3305e7db429a66e73b3307a212eb116c0bfe7238a4c1e3745a947fe9",
+      "d5a3ef6908b6eb7ce9e30a18ebd83a3e64149097162628d9b4c8d8381bc68e1d",
+      "f76915402056461dcfa0fa94e8460c110669ee81c8829b9a7cc695cc73cee6ed",
+      "4b796952699616056c050a62eb630efeaddfd1a704763c60352697a16e5ace65",
+      "8076affeaa58109af9060c4ea8b6ceb50ce42a1e63ba118bfecc0d8767acc1ee",
+      "86fb6412387d2e93065b80950b0c6bd934ea433e8f5e12fbc6b1c5a0d890fee4",
+      "2305383c553c0b616e7efd4ec6833b5bea9c853a73930395552e921eaee62f35",
+      "bdcd6ba1f3f57962c089abb6d54fdc9f4e2d547dd827bde81bfcf2fb0b9ea205",
+      "f3ca87a96978b6e56b0550dc2f115f4133336105b315997ac4bd1930eabcd086",
+      "5c8c129daeb5d8d3c9b8ce55e897b6584a7fac790788cf51dcf598276e6a9cfd",
+      "25aa26f8230401e43243b06463e31fe61a917244f217e5034de537b603ff6f0a",
+      "430a3e3f5ce148cc2f095aa4577d5feff4f217f3f9bd4703d4747bbf0189f547",
+      "49ed0632a981c1fc1375e6925aa4fc4fa43af768095a0333433f817e0101c996",
+      "536dcf579ba2d8393ae95e3dddb43b94d3fc7285f8918f86398a581cc2dd2536",
+      "279474c81293da5283e70b9ff32a115d8bf0fad8e5f30ecbdd3f256c77bb19a4",
+      "71570ae57219b060078b866f156e5f006f31856df3078696c1702a6186bd46e1",
+      "b3ccd28664016975eba1f344bab2f6dc894901fbfcdad5a04b4511adf147b7ce",
+      "6880d358a001c228683cdeb37273f10bcac1540c5391f5d93f9cd5f8d139d16f",
+      "2924468d966008ef976e7303383c9de28979382c1bdd41423109eb42ffc35921",
+      "3fb5916346690cb54dcd5dd5d0f6f691ab1ee090974e0d361e33324ad6e271b5"
+    ],
+    "affected_R_assertions_passed": 616,
+    "reopened_chart": {
+      "title": "Units by day",
+      "height": 458,
+      "axes": [
+        "day",
+        "units"
+      ],
+      "range": [
+        56,
+        72
+      ],
+      "zoom": [
+        [
+          25,
+          75
+        ],
+        [
+          25,
+          75
+        ]
+      ],
+      "sameInstance": true,
+      "formatter": "function",
+      "rows_checked": 120,
+      "page_errors": []
+    }
+  }
+}

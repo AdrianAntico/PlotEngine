@@ -71,3 +71,25 @@ test_that("constructor reuse is limited to literal title changes", {
  values$title$text<-list("not a title")
  expect_null(key("Bars",values))
 })
+
+test_that("a repeated line retains its template and refreshes the incoming observation set", {
+  cfg <- getFromNamespace(".vi_cfg_env", "PlotEngine")
+  old <- cfg$design_slots
+  old_slot <- cfg$design_slot
+  on.exit({cfg$design_slots <- old; cfg$design_slot <- old_slot})
+  cfg$design_slots <- list()
+  line <- function(y) Lines(data.table::data.table(period = seq_along(y), units = y),
+                            x = "period", y = "units")
+  a <- line(c(11.25, 12.25, 13.25))
+  expect_false("template" %in% names(cfg$design_slots[[1]]))
+  b <- line(c(12.25, 13.25, 14.25))
+  template <- cfg$design_slots[[1]]$template
+  expect_false(is.null(template))
+  c <- line(c(13.25, 14.25, 15.25))
+  expect_identical(cfg$design_slots[[1]]$template, template)
+  expect_equal(PlotOption(c)$visualMap$max, 15.25)
+  expect_equal(PlotOption(a)$visualMap$max, 13.25)
+  expect_equal(PlotOption(b)$visualMap$max, 14.25)
+  c$prepared$data[1L, units := 999]
+  expect_equal(line(c(13.25, 14.25, 15.25))$prepared$data$units[1L], 13.25)
+})
