@@ -1,6 +1,7 @@
 """Native semantic presentation; native ECharts overrides win."""
 from __future__ import annotations
 from copy import deepcopy
+from functools import lru_cache
 import colorsys
 import json
 from pathlib import Path
@@ -172,6 +173,13 @@ class DesignRegistry:
 def designs() -> DesignRegistry:
     """Curated native ECharts themes in the existing portable design registry."""
     return DesignRegistry.open(Path(__file__).parent/'assets'/'curated-designs.json')
+
+
+@lru_cache(maxsize=1)
+def _chart_defaults():
+    # Only charts use this installed catalog. Public designs() and file-backed
+    # registries retain their existing ownership and reload behavior.
+    return designs()
 
 
 def options(**fields: Any) -> dict:
@@ -1295,7 +1303,13 @@ def _theme_design(value, design_value=None, registry=None):
     if value is None:return design_value,registry
     if design_value is not None:raise VIError('VI_THEME: supply theme or design, not both')
     if not isinstance(value,Theme):
-        if isinstance(value,str) and not value.lower().endswith('.json') and registry is not None and value in registry.inspect():return value,registry
+        if isinstance(value, str) and not value.lower().endswith('.json'):
+            if registry is None:
+                curated = _chart_defaults()
+                if value in curated._records:
+                    return value, curated
+            elif value in registry.inspect():
+                return value, registry
         value=theme(value)
     payload=designs().to_dict()
     if registry is not None:payload['entries'].update(registry.to_dict()['entries'])

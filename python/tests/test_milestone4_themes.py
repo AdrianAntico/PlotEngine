@@ -92,3 +92,28 @@ def test_theme_transition_preserves_equal_default_override_and_focus():
     chart=_engine_Lines(data,'x','y',theme='studio',line_width=3,layers=[_engine_layer('z',name='plan',line_width=3)])
     changed=chart._customize(theme='journal')
     assert [s['lineStyle']['width'] for s in changed.option['series']]==[3,3]
+
+def test_named_chart_defaults_are_reused_without_leaking_authored_settings(monkeypatch):
+    import importlib
+    design_module = importlib.import_module("plotengine.design")
+    design_module._chart_defaults.cache_clear()
+    original = design_module.designs
+    calls = []
+
+    def counted():
+        calls.append(True)
+        return original()
+
+    monkeypatch.setattr(design_module, "designs", counted)
+    try:
+        name, registry = design_module._theme_design("nocturne")
+        untouched = registry.get(name)
+        revision = registry.register("custom", extends=name, value={"font_size": 27})
+        registry.inspect(name)["settings"].clear()
+        _, again = design_module._theme_design(name)
+        assert again.get(name) == untouched
+        assert revision.get("custom")["font_size"] == 27
+        assert "custom" not in again.inspect()
+        assert len(calls) == 1
+    finally:
+        design_module._chart_defaults.cache_clear()

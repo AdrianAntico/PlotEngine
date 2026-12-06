@@ -14,15 +14,20 @@
 }
 
 .vi_cfg_is_object <- function(x) {
-  is.list(x) && !is.data.frame(x) &&
-    !inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) &&
-    !is.null(names(x)) && all(nzchar(names(x))) && !anyDuplicated(names(x))
+  if (!is.list(x)) return(FALSE)
+  nm <- names(x)
+  if (is.null(nm)) return(FALSE)
+  if (is.object(x) && inherits(x, c("data.frame", "JS_EVAL", "vi_null", "vi_clear",
+                                     "vi_replace", "Date", "POSIXt", "difftime"))) return(FALSE)
+  all(nzchar(nm)) && !anyDuplicated(nm)
 }
 
 .vi_cfg_is_unnamed_list <- function(x) {
-  is.list(x) && !is.data.frame(x) &&
-    !inherits(x, c("JS_EVAL", "vi_null", "vi_clear", "vi_replace", "Date", "POSIXt", "difftime")) &&
-    (is.null(names(x)) || !any(nzchar(names(x))))
+  if (!is.list(x)) return(FALSE)
+  nm <- names(x)
+  if (!is.null(nm) && any(nzchar(nm))) return(FALSE)
+  !is.object(x) || !inherits(x, c("data.frame", "JS_EVAL", "vi_null", "vi_clear",
+                                  "vi_replace", "Date", "POSIXt", "difftime"))
 }
 
 # Supplied tuple rows, such as OHLC, are data rather than configuration.
@@ -878,11 +883,13 @@
     if (nzchar(path)) acc <- c(acc, path)
     return(acc)
   }
+  if (!is.list(value)) return(acc)
   if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) return(acc)
   if (.vi_cfg_is_object(value)) {
     for (nm in names(value)) {
-      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
       item <- value[[nm]]
+      if (!is.null(item) && !is.list(item)) next
+      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
       if (is.null(item)) acc <- c(acc, child) else acc <- .vi_cfg_scan_null(item, child, acc)
     }
   } else if (.vi_cfg_is_unnamed_list(value)) {
