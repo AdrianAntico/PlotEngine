@@ -161,10 +161,14 @@ class DesignRegistry:
     def inspect(self,name: str | None=None) -> dict:
         if name is None:return deepcopy(self._records)
         self.get(name);return deepcopy(self._records[name])
+    def _serialization_view(self) -> dict:
+        # The JSON writer only reads the records. Public callers receive a copy.
+        return dict(contract='plotengine.designs', version='1.0', entries=self._records)
+
     def to_dict(self) -> dict:
-        return dict(contract='plotengine.designs',version='1.0',entries=deepcopy(self._records))
+        return deepcopy(self._serialization_view())
     def export(self,path: str | Path) -> None:
-        Path(path).write_text(json.dumps(self.to_dict(),indent=2),encoding='utf-8')
+        Path(path).write_text(json.dumps(self._serialization_view(),indent=2),encoding='utf-8')
     @classmethod
     def open(cls,path: str | Path) -> 'DesignRegistry':
         return cls(json.loads(Path(path).read_text(encoding='utf-8')))

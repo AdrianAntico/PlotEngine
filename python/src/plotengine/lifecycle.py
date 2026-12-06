@@ -23,6 +23,15 @@ def Open(path: str | Path):
         return theme(str(path))
     return open_chart(path)
 
+def AssetSources():
+    """Return ordered scripts and installed resource handles for offline embedding."""
+    from importlib.resources import files
+    scripts = ['vi-layout.js', 'python-mount.js', 'echarts.min.js', 'echarts-gl.min.js', 'vi-selection.js', 'vi-live.js', 'vi-player.js', 'vi-resize.js', 'plotengine.js']
+    notices = ['LICENSE', 'LICENSE.echarts', 'NOTICE.echarts', 'LICENSE.echarts-gl']
+    root = files('plotengine').joinpath('assets')
+    return {'scripts': scripts, 'sources': {name: root.joinpath(name) for name in scripts + notices}}
+
+
 def Assets(path: str | Path, overwrite: bool=False):
     """Copy the browser runtime a host page loads before ``VIPython.mount``.
 
@@ -30,17 +39,16 @@ def Assets(path: str | Path, overwrite: bool=False):
     ECharts GL is included so a later 3D chart can mount without a second copy.
     An existing file with different bytes is refused unless ``overwrite`` is true.
     """
-    from importlib.resources import files
     from ._data import VIError
-    scripts = ['vi-layout.js', 'python-mount.js', 'echarts.min.js', 'echarts-gl.min.js', 'vi-selection.js', 'vi-live.js', 'vi-player.js', 'vi-resize.js', 'plotengine.js']
-    notices = ['LICENSE', 'LICENSE.echarts', 'NOTICE.echarts', 'LICENSE.echarts-gl']
+    inventory = AssetSources()
+    scripts = inventory['scripts']
     path = Path(path)
     if path.exists() and not path.is_dir():
         raise VIError('VI_ASSETS: path is a file; supply a directory')
     path.mkdir(parents=True, exist_ok=True)
     written = []
-    for name in scripts + notices:
-        data = files('plotengine').joinpath('assets/' + name).read_bytes()
+    for name, source in inventory['sources'].items():
+        data = source.read_bytes()
         dest = path / name
         if dest.exists() and dest.read_bytes() != data and not overwrite:
             raise VIError('VI_ASSETS: existing file differs; choose a new directory or overwrite=True')

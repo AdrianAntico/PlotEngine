@@ -859,7 +859,7 @@ class Chart:
         if path.exists() and not overwrite: raise FileExistsError(path)
         path.parent.mkdir(parents=True,exist_ok=True)
         # Storage envelope only: authoritative spec remains the shared 1.0 contract.
-        payload={'spec':self.to_spec(),'designs':self._designs.to_dict(),'width':self.width,'height':self.height,
+        payload={'spec':self.to_spec(),'designs':self._designs._serialization_view(),'width':self.width,'height':self.height,
                  'datasets':{k:encode_frame(v) for k,v in self._datasets.items()}}
         if isinstance(self._metadata, dict) and isinstance(self._metadata.get('id'), str) and self._metadata['id']:
             payload['component_id']=self._metadata['id']

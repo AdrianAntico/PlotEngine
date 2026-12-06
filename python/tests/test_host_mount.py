@@ -166,3 +166,13 @@ def test_mount_and_update_cost(tmp_path):
     assert 'Next' in updated['json']
     assert mount_seconds < 30 and update_seconds < 30
     print(f'python_mount_seconds={mount_seconds:.4f} python_update_seconds={update_seconds:.4f} python_copy_seconds={copy_seconds:.4f} rows={n}')
+
+
+def test_installed_asset_sources_match_copied_runtime(tmp_path):
+    import plotengine as pe
+    installed = pe.AssetSources()
+    copied = pe.Assets(tmp_path)
+    assert installed["scripts"] == copied["scripts"]
+    assert list(installed["sources"]) == copied["files"]
+    for name, source in installed["sources"].items():
+        assert source.read_bytes() == (tmp_path / name).read_bytes()
