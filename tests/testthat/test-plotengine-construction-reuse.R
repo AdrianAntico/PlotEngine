@@ -84,8 +84,11 @@ test_that("a repeated line retains its template and refreshes the incoming obser
   expect_false("template" %in% names(cfg$design_slots[[1]]))
   b <- line(c(12.25, 13.25, 14.25))
   template <- cfg$design_slots[[1]]$template
-  expect_false(is.null(template))
+  expect_type(template$bytes, "raw")
+  # Even a by-reference edit to a returned option cannot alter the next chart.
+  data.table::setattr(b$resolution$option$series, "private_marker", TRUE)
   c <- line(c(13.25, 14.25, 15.25))
+  expect_null(attr(c$resolution$option$series, "private_marker"))
   expect_identical(cfg$design_slots[[1]]$template, template)
   expect_equal(PlotOption(c)$visualMap$max, 15.25)
   expect_equal(PlotOption(a)$visualMap$max, 13.25)

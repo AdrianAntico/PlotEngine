@@ -544,7 +544,12 @@
   generated<-.vi_theme_value_option(prior,source)$visualMap
   if(is.null(generated)||!identical(generated,option$visualMap))return(NULL)
  }
- list(presentation = before, option = option)
+ # Freeze the validated option once. Reference objects (including nested
+ # data.table self-references) retain the existing copy semantics.
+ bytes <- tryCatch(serialize(option, NULL, xdr = FALSE, refhook = function(x) {
+  stop('reference in chart option', call. = FALSE)
+ }), error = function(e) NULL)
+ list(presentation = before, bytes = bytes, option = if (is.null(bytes)) option)
 }
 .pe_construction_recall <- function(key, values) {
  slot <- .vi_design_cache_find(key)
@@ -561,7 +566,7 @@
  candidate <- slot$chart
  candidate$prepared <- .vi_chart_input(values$data, candidate$specification$x, candidate$specification$y)
  if (!identical(template$presentation, .vi_update_presentation_key(candidate))) return(NULL)
- option <- .vi_resolution_copy(template$option)
+ option <- if (is.null(template$bytes)) .vi_resolution_copy(template$option) else unserialize(template$bytes)
  if (!is.null(candidate$specification$theme_value)) {
   current <- .vi_theme_value_option(candidate, list(series = option$series))$visualMap
   if (is.null(current)) return(NULL)

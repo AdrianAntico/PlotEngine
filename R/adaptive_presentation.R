@@ -36,11 +36,12 @@
   v <- abs(.vi_reading_finite(values))
   v <- v[v > 0]
   if (!length(v)) return("decimal")
+  outside <- v < 1e-3 | v >= 1e6
+  if (!any(outside)) return("decimal")
   med <- stats::median(v)
   if (!is.finite(med)) return("decimal")
   if (med < 1e-3 || med >= 1e6) return("scientific")
-  if (any(v < 1e-3 | v >= 1e6)) return("mixed")
-  "decimal"
+  "mixed"
 }
 .vi_currency_symbol <- function(unit) {
   key <- tolower(trimws(if (is.character(unit) && length(unit) == 1L && !is.na(unit)) unit else ""))
@@ -169,7 +170,7 @@
   kind <- .vi_reading_kind(unit, finite)
   digits <- .vi_reading_digits(finite)
   notation <- .vi_reading_notation(finite)
-  shown <- .vi_shown_decimals(finite, 6L)
+  if (kind != "number") shown <- .vi_shown_decimals(finite, 6L)
   fraction <- if (identical(kind, "currency")) {
     as.integer(min(6L, max(.vi_reading_currency_fraction(finite), shown, 2L)))
   } else if (identical(kind, "proportion")) {
