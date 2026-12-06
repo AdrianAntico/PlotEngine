@@ -361,8 +361,15 @@
         // Cancel old paint attribution before settling an opt-in visual glide.
         complete=watch(t,s);mutating=true;if(t.widget.finishMotion)t.widget.finishMotion();
         var categoryRanges=x.option&&!Object.prototype.hasOwnProperty.call(x.option,'dataZoom')&&t.widget.getCategoryRanges?t.widget.getCategoryRanges():null;
+        // Media tooltip overrides rely on the post-layout pass; ordinary patches
+        // can apply the owner's tooltip defaults in the same native paint.
+        var media=nativePatch.media || (t.widget.getSuppliedOption && (t.widget.getSuppliedOption() || {}).media);
+        var combinedTip=t.widget.prepareTooltipPatch && !nativePatch.baseOption && !nativePatch.options &&
+          !(media || []).some(function(branch){return branch.option && branch.option.tooltip;}) &&
+          t.widget.prepareTooltipPatch(x.option);
+        if(combinedTip)nativePatch=Object.assign({},nativePatch,{tooltip:combinedTip});
         complete=watch(t,s);t.chart.setOption(nativePatch,x.settings || {});
-        if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);},categoryRanges);
+        if(t.widget.fitHeader)t.widget.fitHeader(x.option,function(){complete=watch(t,s);},categoryRanges,!!combinedTip);
         if(root.PlotEngine.assessPaint && x.option){
           var paint=root.PlotEngine.assessPaint(t.chart,x.option);
           if(!paint.ok || !paint.empty){

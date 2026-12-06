@@ -1459,19 +1459,22 @@ var viDefinition={
 
     }
 
-    function fitHeaderPatch(patch,beforeLayout,categoryRanges) {
+    function tooltipPatch(patch) {
+      if (!sourceOption || !patch || !Object.prototype.hasOwnProperty.call(patch,'tooltip') ||
+          !patch.tooltip || Array.isArray(patch.tooltip) || typeof patch.tooltip !== 'object') return null;
+      var previous=singleComponent(sourceOption.tooltip) || {};
+      return Object.assign({},previous,patch.tooltip);
+    }
+
+    function fitHeaderPatch(patch,beforeLayout,categoryRanges,combinedTooltip) {
       if (!sourceOption || !patch) return;
-      // This existing post-patch presentation hook also keeps tooltip defaults
-      // aligned with retained native intent. Never inherit our generated class
-      // when a later live patch changes confine/className/position semantics.
-      if (Object.prototype.hasOwnProperty.call(patch,"tooltip") && patch.tooltip &&
-          !Array.isArray(patch.tooltip) && typeof patch.tooltip === "object") {
-        var oldTip=singleComponent(sourceOption.tooltip) || {};
-        var authoredTip=Object.assign({},oldTip,patch.tooltip);
+      var authoredTip=tooltipPatch(patch);
+      if (authoredTip) {
         sourceOption=Object.assign({},sourceOption,{tooltip:authoredTip});
-        var presented=boundedTooltips({tooltip:authoredTip}).tooltip;
-        if (beforeLayout) beforeLayout();
-        chart.setOption({tooltip:presented});
+        if (!combinedTooltip) {
+          if (beforeLayout) beforeLayout();
+          chart.setOption(boundedTooltips({tooltip:authoredTip}));
+        }
       }
       var next=Object.assign({},sourceOption), changed=false;
       ['title','grid','grid3D','legend','toolbox','media','viEqualUnit','xAxis','yAxis','dataZoom'].forEach(function(key){
@@ -2703,6 +2706,10 @@ var viDefinition={
       },
       dispose: dispose,
       finishMotion: finishMotion,
+      prepareTooltipPatch: function(patch) {
+        var tip=tooltipPatch(patch);
+        return tip && boundedTooltips({tooltip:tip}).tooltip;
+      },
       fitHeader: fitHeaderPatch,
       getCategoryRanges: readCategoryRanges,
       getSuppliedOption: function(){return sourceOption;},
