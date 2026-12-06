@@ -659,6 +659,42 @@
   components
  }
 })
+.pe_single_layout_theme <- function(chart, values, components) {
+ # For a retained single-axis Cartesian chart the final layout refresh discards
+ # its intermediate theme resolution and reapplies the theme to the edited base.
+ # Compile that final state directly for the fixed scalar geometry case.
+ if (!inherits(chart,"vi_visualization") || !identical(chart$specification$kind,"cartesian") ||
+     is.null(chart$specification$design_recipe) || !is.null(chart$specification$orientation) ||
+     !inherits(values$grid,"pe_configuration") || !isTRUE(values$grid$containLabel) ||
+     !inherits(values$theme,"vi_theme_ref")) return(NULL)
+ supplied <- names(values)[!vapply(values,identical,logical(1),.pe_missing)]
+ if (length(setdiff(supplied,c("chart","theme","view","timeout","session","grid","yAxis")))) return(NULL)
+ if ((!is.null(values$grid$outerBoundsMode) && !identical(values$grid$outerBoundsMode,"same")) ||
+     (!is.null(values$grid$outerBoundsContain) && !identical(values$grid$outerBoundsContain,"all"))) return(NULL)
+ if (!is.null(chart$frames) || !is.null(chart$evolution) || !is.null(values$view) ||
+     length(chart$specification$composition$intervals) ||
+     length(setdiff(names(chart$specification$design_base_native),"series"))) return(NULL)
+ geometry <- c("left","right","top","bottom")
+ if (length(setdiff(names(values$grid),c(geometry,"containLabel","outerBoundsMode","outerBoundsContain"))) ||
+     !all(vapply(values$grid[intersect(geometry,names(values$grid))],function(x)
+       is.numeric(x) && length(x)==1L && is.finite(x) && x>=0, logical(1)))) return(NULL)
+ if ("yAxis" %in% supplied && (!identical(names(values$yAxis),"nameGap") ||
+     !is.numeric(values$yAxis$nameGap) || length(values$yAxis$nameGap)!=1L ||
+     !is.finite(values$yAxis$nameGap) || values$yAxis$nameGap < 0)) return(NULL)
+ option <- PlotOption(chart)
+ if (length(.vi_config_components(option$grid))!=1L ||
+     length(.vi_config_components(option$yAxis))!=1L || length(.vi_config_components(option$series))!=1L) return(NULL)
+ patch <- .pe_patch(option,values,components)
+ patch$grid$viLayoutOwned <- TRUE
+ if (!is.null(patch$yAxis)) patch$yAxis$viLayoutOwned <- TRUE
+ base <- chart$specification$design_base_native
+ if (is.null(base)) base <- chart$specification$configuration$native
+ chart$specification$configuration$native <- .pe_typed_merge(base,patch,intent=TRUE)
+ chart$specification$design_base_native <- NULL
+ chart$specification$design_recipe <- NULL
+ vi_design_apply(chart,values$theme)
+}
+
 .pe_update <- function(chart,values) {
  sizes<-.pe_host_dimensions(values)
  placement<-values[intersect(names(values),c('columns','widths','breakpoints','min_column','row_height','aspects'))]
@@ -769,6 +805,8 @@
  }
  if('theme'%in%names(values)&&!identical(values$theme,.pe_missing)) {
   if(is.null(values$theme))stop('Choose an explicit theme value or built-in name',call.=FALSE)
+  compiled <- .pe_single_layout_theme(chart,values,components)
+  if (!is.null(compiled)) return(compiled)
   chart<-vi_design_apply(chart,values$theme)
  }
  for(k in names(sizes))chart$display[k]<-list(sizes[[k]])
