@@ -75,6 +75,13 @@
   cached
 }
 
+.vi_validation_basis <- function(basis) {
+  columns <- c("property_path", "parameter_id", "family", "accepted_type", "minimum", "maximum", "allowed_rule_id")
+  rules <- basis$flags[basis$native[, ..columns], on = "parameter_id"]
+  data.table::setkey(rules, property_path)
+  list(version = basis$version, rules = rules, allowed = basis$allowed, constraints = basis$constraints)
+}
+
 .vi_basis_family_ids <- function(basis, family) {
   if (is.null(family) || !nzchar(family)) return(basis$parameters$parameter_id)
   requested <- family
@@ -405,7 +412,8 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!.vi_cfg_is_object(option) && !(is.list(option) && !length(option))) {
     stop("CONFIG_BASIS: option must be a named list.", call. = FALSE)
   }
-  basis <- .vi_basis_load()
+  basis <- .pe_validation_basis
+  if (!identical(basis$version, .vi_basis_version)) basis <- .vi_validation_basis(.vi_basis_load())
   rows <- list()
   if (length(option)) {
     for (nm in names(option)) rows <- .vi_basis_flatten(option[[nm]], nm, rows)
@@ -421,8 +429,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!nrow(supplied)) return(empty)
   data.table::set(supplied, j = "property_path", value = gsub("\\[[0-9]+\\]", "", supplied$path, perl = TRUE))
   data.table::set(supplied, j = "index_key", value = sub("\\.[^.]+$", "", supplied$path))
-  known <- basis$native[supplied, on = "property_path", nomatch = NA]
-  flags <- basis$flags[known, on = "parameter_id"]
+  flags <- basis$rules[supplied, on = "property_path", nomatch = NA]
   filled <- function(column) {
     value <- flags[[column]]
     value[is.na(value)] <- FALSE
@@ -923,7 +930,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   defs <- .vi_cfg_normalize_defaults(defaults)
   components <- .vi_cfg_component_keys()
   roles <- .vi_basis_roles(defs, theme)
-  seeds <- list(axis = roles$axis, series = roles$series, axis_keys = .vi_cfg_chr(.vi_cfg_schema()$axis_components))
+  seeds <- list(axis = roles$axis, series = roles$series, axis_keys = .vi_cfg_chr(.vi_cfg_header()$axis_components))
   state <- new.env(parent = emptyenv())
   state$cleared <- character()
   state$displaced <- character()

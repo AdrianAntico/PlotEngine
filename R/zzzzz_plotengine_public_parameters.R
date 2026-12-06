@@ -26,7 +26,7 @@
 }
 .pe_public_values <- function(operation,values) {
  parts<-strsplit(operation,':',fixed=TRUE)[[1L]];kind<-parts[[1L]];name<-parts[[2L]]
- fields<-.pe_authority()$public_api$interface[[if(kind=='config')'constructors' else 'operations']][[name]]
+ fields<-.vi_cfg_record(if(kind=="config") "constructors" else "operations", name)
  out<-list();assigned<-list();presentation<-list();shortcut<-.pe_missing
  for(key in names(values)) {
   value<-values[[key]];if(identical(value,.pe_missing))next
@@ -55,7 +55,7 @@
   if(mode=='params')value<-.pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
   if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode')){
-   ctor<-.pe_authority()$public_api$constructors[[name]]
+   ctor<-.vi_cfg_record("parameters", name)
    props<-if(is.null(ctor))NULL else ctor$properties
    spec<-if(is.null(props))NULL else props[[native]]
    shapes<-if(is.null(spec))NULL else spec$accepted_shapes

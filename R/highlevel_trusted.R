@@ -81,12 +81,47 @@
   } else columns<-names(chart$prepared$data)
   columns
 }
+.vi_payload_plan <- local({
+  last_key <- NULL
+  last_plan <- NULL
+  function(chart, option, transport) {
+    if (!is.null(option$dataset)) return(list(columns = NULL))
+    key <- NULL
+    series <- .vi_config_components(option$series)
+    if (length(series) && all(vapply(series, function(s)
+        is.null(s$data) && is.null(s$nodes) && !is.null(s$encode), logical(1)))) {
+      presentation <- option
+      # Finite scalar bounds cannot reference another column or contain a
+      # callback. Preserve all other visual-map configuration in the key.
+      if (is.list(presentation$visualMap)) for (field in c("min", "max")) {
+        bound <- presentation$visualMap[[field]]
+        if (is.numeric(bound) && length(bound) == 1L && is.null(attributes(bound)) && is.finite(bound)) {
+          presentation$visualMap[[field]] <- 0
+        }
+      }
+      key <- serialize(list(presentation, chart$specification$controls, transport,
+                            names(chart$prepared$data), chart$specification$aesthetics,
+                            chart$specification$configuration$native$visualMap), NULL, version = 2)
+      if (length(key) > 131072L) key <- NULL
+      if (!is.null(key) && identical(key, last_key)) return(last_plan)
+    }
+    callbacks <- .vi_chart_has_callback(option) || .vi_chart_has_callback(chart$specification$controls)
+    rows <- identical(transport, "rows") || (identical(transport, "auto") && callbacks)
+    plan <- list(columns = .vi_chart_payload_columns(chart, option, rows, callbacks), rows = rows)
+    if (!is.null(key)) {
+      last_key <<- key
+      last_plan <<- plan
+    }
+    plan
+  }
+})
+
 .vi_chart_payload <- function(chart,option=NULL,transport=c("auto","columns","rows")) {
   transport<-match.arg(transport)
   .vi_chart_structure(chart$prepared)
-  callbacks<-.vi_chart_has_callback(option)||.vi_chart_has_callback(chart$specification$controls)
-  rows<-identical(transport,"rows")||(identical(transport,"auto")&&callbacks)
-  columns<-.vi_chart_payload_columns(chart,option,rows,callbacks)
+  plan <- .vi_payload_plan(chart, option, transport)
+  rows <- plan$rows
+  columns <- plan$columns
   if(is.null(columns))return(NULL)
   .vi_columns(chart$prepared$data,columns,"encode")
   if(rows) {

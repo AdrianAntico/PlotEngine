@@ -16,3 +16,21 @@ test_that("the installed validation tables reproduce the authoritative CSVs", {
     expect_identical(data.table::key(image[[field]]), data.table::key(rebuilt[[field]]))
   }
 })
+
+test_that("constructor lookup, validation rules and curated designs match their full sources", {
+  schema <- .vi_cfg_schema()
+  groups <- list(nodes = schema$nodes, parameters = schema$public_api$constructors,
+                 operations = schema$public_api$interface$operations,
+                 constructors = schema$public_api$interface$constructors)
+  for (group in names(groups)) {
+    keys <- names(groups[[group]])
+    for (key in unique(keys[c(1L, ceiling(length(keys)/2), length(keys))])) {
+      expect_identical(.vi_cfg_record(group, key), groups[[group]][[key]])
+    }
+    expect_null(.vi_cfg_record(group, "absent-declaration"))
+  }
+  expect_equal(.pe_validation_basis, .vi_validation_basis(.vi_basis_load()))
+  registry <- vi_designs()
+  expect_identical(registry, jsonlite::fromJSON(paste(.pe_curated_content, collapse = "\n"), simplifyVector = FALSE))
+  expect_silent(.vi_validate_registry(registry))
+})

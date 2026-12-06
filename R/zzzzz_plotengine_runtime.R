@@ -12,7 +12,7 @@
  out
 }
 .pe_component_replacement <- function(patch,requested=.pe_missing) {
- schema<-.pe_authority()$nodes$EChartsOption$keys
+ schema<-.vi_cfg_record("nodes", "EChartsOption")$keys
  components<-setdiff(union(names(Filter(function(sp)isTRUE(sp$component_array),schema)),'timeline'),c('media','options'))
  if(identical(requested,.pe_missing)||is.null(requested))requested<-character()
  if(is.list(requested))requested<-unlist(requested,use.names=FALSE)
@@ -52,7 +52,7 @@
  for(k in replace_merge)expanded[k]<-list(vi_replace(expanded[[k]]))
  collections<-intersect(names(patch),c('media','options'))
  for(k in collections)expanded[k]<-list(vi_replace(patch[[k]]))
- schema<-.pe_authority()$nodes$EChartsOption$keys
+ schema<-.vi_cfg_record("nodes", "EChartsOption")$keys
  skip<-c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','options','media')
  for(key in setdiff(intersect(names(patch),names(schema)),c(skip,replace_merge))) {
   if(!isTRUE(schema[[key]]$component_array)||is.null(patch[[key]])||!length(patch[[key]]))next
@@ -239,7 +239,7 @@
  # Multiple native root instances must resolve through the canonical compiler
  # immediately, as they do after archive reopening. Cached generated placement
  # is not a second persistence authority.
- schema<-.pe_authority()$nodes$EChartsOption$keys
+ schema<-.vi_cfg_record("nodes", "EChartsOption")$keys
  roots<-setdiff(names(Filter(function(sp)isTRUE(sp$component_array),schema)),c('series','dataset','xAxis','yAxis','radiusAxis','angleAxis','singleAxis','parallelAxis','xAxis3D','yAxis3D','zAxis3D','media','options'))
  multiple<-any(vapply(roots,function(key)length(.vi_config_components(chart$specification$configuration$native[[key]]))>1L,logical(1)))
  changed_shape<-any(vapply(intersect(names(patch),roots),function(key)length(.vi_config_components(before[[key]]))!=length(.vi_config_components(option[[key]])),logical(1)))
@@ -260,7 +260,7 @@
  if(!is.character(y)||length(y)!=dimensions||anyNA(y)||any(!nzchar(y))||anyDuplicated(y))stop('Layer y requires ',dimensions,' distinct supplied column(s) in native order',call.=FALSE)
  axis<-values$axis;if(is.null(axis))axis<-0L
  if(!is.numeric(axis)||length(axis)!=1L||!is.finite(axis)||axis<0||axis!=as.integer(axis))stop('Layer axis is a native zero-based integer',call.=FALSE)
- rec<-.pe_authority()$public_api$charts[[family]];option<-list()
+ rec<-.vi_cfg_header()$public_api$charts[[family]];option<-list()
  for(k in setdiff(names(values),c('y','axis','id','name'))) {
   key<-rec$components[[k]];if(is.null(key))key<-k
   option[key]<-list(.pe_native(values[[k]]))
@@ -270,7 +270,7 @@
  structure(list(family=family,y=y,axis=as.integer(axis),id=values$id,name=values$name,option=option),class='pe_layer')
 }
 .pe_supports_native_property <- function(type,key,value) {
- spec<-.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys[[key]]
+ spec<-.vi_cfg_record("nodes", .vi_cfg_header()$series_types[[type]])$keys[[key]]
  !is.null(spec)&&(is.null(value)||!length(spec$accepted_shapes)||.pe_shape_matches(value,spec$accepted_shapes,missing=key%in%c('data','coord')))
 }
 .pe_validate_visual_dimensions <- function(option,patch) {
@@ -413,9 +413,9 @@
    items<-if(inherits(v,'pe_configuration'))list(v) else v
    if(!is.list(items)||!all(vapply(items,inherits,logical(1),'pe_configuration')))stop(k,' needs typed configuration objects',call.=FALSE)
    targeted<-c(targeted,items)
-  } else if(k%in%names(.pe_authority()$public_api$root_components)) {
-   native<-.pe_authority()$public_api$root_components[[k]];spec<-.pe_authority()$nodes$EChartsOption$keys[[native]]
-   roots<-.pe_authority()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
+  } else if(k%in%names(.vi_cfg_header()$public_api$root_components)) {
+   native<-.vi_cfg_header()$public_api$root_components[[k]];spec<-.vi_cfg_record("nodes", "EChartsOption")$keys[[native]]
+   roots<-.vi_cfg_header()$public_api$root_components;aliases<-names(roots)[vapply(roots,identical,logical(1),native)]
    if(k=='dataZoom')aliases<-c(aliases,'insideZoom','sliderZoom')
    if(native%in%names(root))stop('Multiple configurations target ',native,'; use one ordered typed component collection',call.=FALSE)
    if(is.null(v))root[native]<-list(NULL) else if(inherits(v,'pe_configuration')) {
@@ -435,7 +435,7 @@
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(k,' requires ',k,'(...)',call.=FALSE)
    common[components[[k]]]<-list(.pe_native(v))
   }
-  else if(k%in%names(.pe_authority()$nodes$EChartsOption$keys)) {
+  else if(k%in%names(.vi_cfg_record("nodes", "EChartsOption")$keys)) {
    validated<-.pe_configuration('option',stats::setNames(list(v),k))
    root[k]<-list(.pe_native(validated[[k]]))
   }
@@ -443,14 +443,14 @@
  }
  applicable<-values$.pe_applicable_types
  if(is.null(applicable))applicable<-vapply(ss,function(s)s$type,character(1))
- allowed_common<-unique(unlist(lapply(applicable,function(type)names(.pe_authority()$nodes[[.pe_authority()$series_types[[type]]]]$keys)),use.names=FALSE))
+ allowed_common<-unique(unlist(lapply(applicable,function(type)names(.vi_cfg_record("nodes", .vi_cfg_header()$series_types[[type]])$keys)),use.names=FALSE))
  bad<-setdiff(names(common),allowed_common)
  if(length(bad))stop('Configuration properties not applicable to existing series: ',paste(bad,collapse=', '),call.=FALSE)
  incompatible<-names(Filter(function(key)!any(vapply(applicable,function(type).pe_supports_native_property(type,key,common[[key]]),logical(1))),setNames(as.list(names(common)),names(common))))
  if(length(incompatible))stop('Nested configuration not applicable to existing series: ',paste(incompatible,collapse=', '),call.=FALSE)
  entries<-lapply(ss,function(s)list(type=s$type));changed<-logical(length(ss))
  for(i in seq_along(ss)) {
-  n<-.pe_authority()$series_types[[ss[[i]]$type]];allowed<-names(.pe_authority()$nodes[[n]]$keys)
+  n<-.vi_cfg_header()$series_types[[ss[[i]]$type]];allowed<-names(.vi_cfg_record("nodes", n)$keys)
   selected<-intersect(names(common),allowed)
   selected<-selected[vapply(selected,function(key).pe_supports_native_property(ss[[i]]$type,key,common[[key]]),logical(1))]
   patch<-common[selected]
@@ -469,7 +469,7 @@
    indices<-c(indices,hits[[1L]])
   }
   for(at in seq_along(indices)) {
-   i<-indices[[at]];patch<-.pe_native(.pe_resolve_target(config,targets,at));n<-.pe_authority()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.pe_authority()$nodes[[n]]$keys))
+   i<-indices[[at]];patch<-.pe_native(.pe_resolve_target(config,targets,at));n<-.vi_cfg_header()$series_types[[ss[[i]]$type]];bad<-setdiff(names(patch),names(.vi_cfg_record("nodes", n)$keys))
    if(length(bad))stop('series properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
    incompatible<-names(patch)[!vapply(names(patch),function(key).pe_supports_native_property(ss[[i]]$type,key,patch[[key]]),logical(1))]
    if(length(incompatible))stop('series nested properties not applicable: ',paste(incompatible,collapse=', '),call.=FALSE)
@@ -558,13 +558,18 @@
   # The exact cache key admitted every other configuration field already. A
   # literal title cannot change mappings, component identity or geometry.
   patch<-list(title=.pe_native(values$title)["text"])
-  option<-.pe_typed_merge(option,patch)
-  candidate$specification$configuration$native<-.pe_typed_merge(candidate$specification$configuration$native,patch,intent=TRUE)
-  candidate$specification$design_base_native<-.pe_typed_merge(candidate$specification$design_base_native,patch,intent=TRUE)
-  option<-.vi_root_header_media(option,candidate$specification$design_base_native)
+  if (!identical(option$title["text"], patch$title) ||
+      !identical(candidate$specification$configuration$native$title["text"], patch$title) ||
+      !identical(candidate$specification$design_base_native$title["text"], patch$title)) {
+   option<-.pe_typed_merge(option,patch)
+   candidate$specification$configuration$native<-.pe_typed_merge(candidate$specification$configuration$native,patch,intent=TRUE)
+   candidate$specification$design_base_native<-.pe_typed_merge(candidate$specification$design_base_native,patch,intent=TRUE)
+   option<-.vi_root_header_media(option,candidate$specification$design_base_native)
+  }
  }
- candidate<-.vi_resolution_store(candidate,option=option)
- .vi_design_cache_put(key,candidate)
+ # The retained template is already isolated. Return the new observation set
+ # directly, without copying it back into the same presentation slot.
+ .vi_resolution_store(candidate,option=option)
 }
 .pe_construct <- function(family,values) {
  values<-values[!vapply(values,identical,logical(1),.pe_missing)]
@@ -617,7 +622,7 @@
  }
  chart<-vi_design_apply(chart,values$theme)
  if(!is.null(values$keys))chart<-vi_selection(chart,keys=values$keys)
- patch<-.pe_patch(PlotOption(chart),values,.pe_authority()$public_api$charts[[family]]$components)
+ patch<-.pe_patch(PlotOption(chart),values,.vi_cfg_header()$public_api$charts[[family]]$components)
  if(length(patch))chart<-.pe_retained_patch(chart,patch,constructing=TRUE)
  chart$display$width<-values$width;chart$display$height<-values$height
  if(!is.null(recall_key))chart<-.vi_design_cache_put(recall_key,chart)
@@ -630,7 +635,7 @@
  function() {
   if(is.null(components)) {
    resolved <- list()
-   for(rec in .pe_authority()$public_api$charts)resolved <- modifyList(resolved,rec$components)
+   for(rec in .vi_cfg_header()$public_api$charts)resolved <- modifyList(resolved,rec$components)
    components <<- resolved
   }
   components
@@ -908,7 +913,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  if(inherits(chart,c('vi_board','vi_tabs','vi_sections'))) {
   return(.pe_update(chart,remaining))
  }
- patch<-.pe_patch(PlotOption(chart),remaining,.pe_authority()$public_api$charts[[family]]$components)
+ patch<-.pe_patch(PlotOption(chart),remaining,.vi_cfg_header()$public_api$charts[[family]]$components)
  if(length(patch))chart<-.pe_retained_patch(chart,patch,constructing=TRUE)
  chart
 }
@@ -936,8 +941,8 @@ Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,
   tokens<-if(length(token_names)).vi_theme_tokens(semantic[token_names]) else list()
   return(.vi_theme_value(name,extends=extends,colors=semantic$colors,settings=fill_settings,native=tokens))
  }
- components<-list();for(rec in .pe_authority()$public_api$charts)components<-modifyList(components,rec$components)
- kinds<-names(.pe_authority()$series_types)
+ components<-list();for(rec in .vi_cfg_header()$public_api$charts)components<-modifyList(components,rec$components)
+ kinds<-names(.vi_cfg_header()$series_types)
  option<-list(series=lapply(kinds,function(k)list(type=k,id=k,name=k)),xAxis=list(type='value'),yAxis=list(type='value'))
  patch<-.pe_patch(option,values,components)
  for(entry in patch$series) {

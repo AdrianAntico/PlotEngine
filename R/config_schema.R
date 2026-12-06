@@ -5,20 +5,50 @@
 
 .vi_cfg_env <- new.env(parent = emptyenv())
 
+.vi_cfg_image_current <- function() {
+  if (is.null(.vi_cfg_env$image_current)) {
+    path <- system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine", mustWork = TRUE)
+    .vi_cfg_env$image_current <- identical(unname(tools::md5sum(path)), .pe_compiled_schema_md5)
+  }
+  .vi_cfg_env$image_current
+}
+
+.vi_cfg_header <- function() {
+  if (.vi_cfg_image_current()) .pe_schema_header else .vi_cfg_schema()
+}
+
+.vi_cfg_record <- function(section, name) {
+  if (is.null(name)) return(NULL)
+  if (!.vi_cfg_image_current()) {
+    schema <- .vi_cfg_schema()
+    table <- switch(section, nodes = schema$nodes, parameters = schema$public_api$constructors,
+                    constructors = schema$public_api$interface$constructors,
+                    operations = schema$public_api$interface$operations)
+    return(table[[name]])
+  }
+  key <- paste(section, name, sep = "/")
+  cached <- .vi_cfg_env[[key]]
+  if (!is.null(cached)) return(cached)
+  bytes <- .pe_schema_records[[section]][[name]]
+  if (is.null(bytes)) return(NULL)
+  value <- unserialize(memDecompress(bytes, "gzip"))
+  .vi_cfg_env[[key]] <- value
+  value
+}
+
 .vi_cfg_schema <- function() {
-  if (!is.null(.vi_cfg_env$schema)) {
-    return(.vi_cfg_env$schema)
-  }
-  path <- system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine")
-  if (!nzchar(path)) {
-    stop("CONFIG_SCHEMA: the ECharts 6.1.0 option schema is not installed.", call. = FALSE)
-  }
-  # The installed lazy-data image avoids parsing 14 MB of declarations on the
-  # first chart. A changed authority still works before regenerating the image.
-  schema <- if (identical(unname(tools::md5sum(path)), .pe_compiled_schema_md5)) {
-    .pe_compiled_schema
+  if (!is.null(.vi_cfg_env$schema)) return(.vi_cfg_env$schema)
+  if (.vi_cfg_image_current()) {
+    unpack <- function(section) lapply(.pe_schema_records[[section]], function(bytes)
+      unserialize(memDecompress(bytes, "gzip")))
+    schema <- .pe_schema_header
+    schema$nodes <- unpack("nodes")
+    schema$public_api$constructors <- unpack("parameters")
+    schema$public_api$interface$constructors <- unpack("constructors")
+    schema$public_api$interface$operations <- unpack("operations")
   } else {
-    jsonlite::fromJSON(path, simplifyVector = FALSE)
+    path <- system.file("schema", "echarts-option-6.1.0.json", package = "PlotEngine", mustWork = TRUE)
+    schema <- jsonlite::fromJSON(path, simplifyVector = FALSE)
   }
   if (!identical(schema$echarts, "6.1.0") || !identical(schema$root, "EChartsOption")) {
     stop("CONFIG_SCHEMA: expected the ECharts 6.1.0 option schema.", call. = FALSE)
@@ -35,8 +65,7 @@
   if (!is.null(.vi_cfg_env$components)) {
     return(.vi_cfg_env$components)
   }
-  schema <- .vi_cfg_schema()
-  keys <- schema$nodes[[schema$root]]$keys
+  keys <- .vi_cfg_record("nodes", .vi_cfg_header()$root)$keys
   keep <- names(keys)[vapply(keys, function(spec) isTRUE(spec$component_array), logical(1))]
   .vi_cfg_env$components <- keep
   keep
@@ -46,12 +75,12 @@
 #'
 #' @return ECharts version, schema source, root keys, and series type names.
 vi_config_schema <- function() {
-  schema <- .vi_cfg_schema()
+  schema <- .vi_cfg_header()
   list(
     echarts = schema$echarts,
     source = schema$source,
     root = schema$root,
-    root_keys = sort(names(schema$nodes[[schema$root]]$keys)),
+    root_keys = sort(names(.vi_cfg_record("nodes", schema$root)$keys)),
     series_types = sort(names(schema$series_types))
   )
 }

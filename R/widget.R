@@ -122,19 +122,19 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
     option <- vi_attach_payload(option, payload)
   }
   controls <- vi_controls_for_widget(spec[["controls"]])
-  vi_reject_nonfinite(option)
-  vi_reject_nonfinite(controls)
-  admitted <- .vi_admit_javascript(list(option = option, controls = controls))
-  callbacks <- .vi_message_callbacks(admitted)
-  data <- .vi_publish_javascript(admitted)
+  wire <- .vi_widget_wire(option, controls)
+  data <- wire$data
+  callbacks <- wire$callbacks
   # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.
   # createPayload(widget) is that object. Do not replace htmlwidgets:::toJSON.
   attr(data, "TOJSON_ARGS") <- vi_json_args()
+
   attr(data, "vi_presentation_native") <- chart$presentation_native
   if(!is.null(chart$display$width))data$size$width<-chart$display$width
   for(key in chart$display$fixed_size)data$size[key]<-list(chart$display[[key]])
   widget <- htmlwidgets::createWidget(
     name = "plotengine",
+    preRenderHook = .vi_widget_pre_render,
     x = data,
     width = width,
     height = height,

@@ -189,12 +189,11 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   option <- .vi_selection_option(option,x)
   payload <- .vi_chart_payload(x,option,transport)
   selection<-attr(option,"vi_selection_keys");attr(option,"vi_selection_keys")<-NULL
-  option<-.vi_compact_coordinate_rows(option)
-  admitted<-vi_chart(option,x$specification$controls)
-  admitted$display<-x$display
-  callbacks<-.vi_message_callbacks(list(option=admitted$option,controls=vi_controls_for_widget(admitted$controls)))
-  widget<-vi_render(admitted, payload,width=width,height=height,elementId=elementId)
-  attr(widget,"vi_message_callbacks")<-callbacks
+  # vi_render owns option validation, coordinate packing, callback admission,
+  # and the published callback inventory for both native and retained charts.
+  native <- list(contract = "plotengine.chart", option = option,
+                 controls = x$specification$controls, display = x$display)
+  widget <- vi_render(native, payload, width = width, height = height, elementId = elementId)
   widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
   widget$x$option<-.vi_aesthetic_dataset(widget$x$option,x)
   attr(widget$x,"vi_presentation_native")<-.vi_chart_presentation_intent(x)

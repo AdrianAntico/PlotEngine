@@ -500,7 +500,7 @@
       next
     }
     if (!replacing && nm %in% components && (.vi_cfg_is_object(item) || .vi_cfg_components_of(item))) {
-      role <- if (nm %in% .vi_cfg_chr(.vi_cfg_schema()$axis_components)) "axis" else if (identical(nm, "series")) "series" else NULL
+      role <- if (nm %in% .vi_cfg_chr(.vi_cfg_header()$axis_components)) "axis" else if (identical(nm, "series")) "series" else NULL
       merged <- .vi_cfg_merge_component(base[[nm]], item, layer, report, child, role, respect_user)
       .vi_cfg_uncleared_exact(report, child)
       base[nm] <- list(merged)

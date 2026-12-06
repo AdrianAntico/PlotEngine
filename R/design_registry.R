@@ -30,6 +30,7 @@ vi_design_registry <- function() list(contract="plotengine.designs",version="1.0
 .vi_registry_check <- local({
  validated <- list()
  function(registry) {
+  if (exists(".pe_curated_registry", inherits=TRUE) && identical(registry, .pe_curated_registry)) return(invisible(registry))
   key <- serialize(registry, NULL, version=3L)
   if (!any(vapply(validated, identical, logical(1), key))) {
    .vi_validate_registry(registry)
@@ -703,7 +704,7 @@ vi_designs <- local({
     path <- system.file("designs", "curated.json", package="PlotEngine", mustWork=TRUE)
     content <- readLines(path, warn=FALSE, encoding="UTF-8")
     if (!identical(content, previous)) {
-      registry <<- vi_design_import(text=paste(content, collapse="\n"))
+      registry <<- if (identical(content, .pe_curated_content)) .pe_curated_registry else vi_design_import(text=paste(content, collapse="\n"))
       previous <<- content
     }
     registry

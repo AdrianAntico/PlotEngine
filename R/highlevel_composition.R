@@ -1,6 +1,6 @@
 .vi_component_base_type <- function(type)if(type=="area")"line" else if(type%in%c("candlestick","boxplot"))"scatter" else type
 # Codex-owned prepared Cartesian composition; transformations/statistics stay with Dots.
-.vi_structural_series_fields <- function() unlist(.vi_cfg_schema()$representation_policy$scientific_series_fields,use.names=FALSE)
+.vi_structural_series_fields <- function() unlist(.vi_cfg_header()$representation_policy$scientific_series_fields,use.names=FALSE)
 .vi_axis_indices <- function(axis,field="axis") {
   if(is.character(axis)) {
     if(!length(axis)||anyNA(axis)||!is.null(names(axis))||!is.null(dim(axis))||!is.null(attr(axis,"class"))||any(!axis%in%c("left","right")))

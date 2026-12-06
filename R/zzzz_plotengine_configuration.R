@@ -85,7 +85,7 @@ perTarget <- function(values) {
  nodes<-.pe_authority()$nodes
  candidates<-Filter(function(n)length(n$keys)>0L,nodes[intersect(refs,names(nodes))])
  if(!length(candidates))return(TRUE) # Native opaque/undeclared unions remain audit items.
- actual<-names(value);rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];actual<-setdiff(actual,unlist(rec$targets));actual<-vapply(actual,function(k){m<-rec$mappings[[k]];if(is.null(m))k else strsplit(m,'.',fixed=TRUE)[[1L]][[1L]]},'')
+ actual<-names(value);rec<-.vi_cfg_record("parameters", attr(value,'pe_constructor'));actual<-setdiff(actual,unlist(rec$targets));actual<-vapply(actual,function(k){m<-rec$mappings[[k]];if(is.null(m))k else strsplit(m,'.',fixed=TRUE)[[1L]][[1L]]},'')
  any(vapply(candidates,function(n)isTRUE(n$open)||!is.null(n$native_index_signature)||all(actual%in%names(n$keys)),logical(1)))
 }
 .pe_portable_native_value <- function(value,depth=0L) {
@@ -154,7 +154,7 @@ perTarget <- function(values) {
    return(TRUE)
   }
   if(!is.null(shape$node)) {
-   node<-.pe_authority()$nodes[[shape$node]];actual<-if(inherits(value,'pe_configuration')).pe_native(value) else value
+   node<-.vi_cfg_record("nodes", shape$node);actual<-if(inherits(value,'pe_configuration')).pe_native(value) else value
    if(!is.list(actual)||is.null(names(actual)))return(FALSE)
    if(!allow_unknown&&!isTRUE(node$open)&&is.null(node$native_index_signature)&&length(setdiff(names(actual),names(node$keys))))return(FALSE)
    for(key in names(actual)) {
@@ -175,7 +175,7 @@ perTarget <- function(values) {
 .pe_axis_role_name <- function(native) paste0(toupper(substring(native,1L,1L)),substring(native,2L),'Params')
 .pe_axis_tokens <- function(value) {
  if(!is.character(value)||!length(value)||anyNA(value))stop('AxisParams.axis requires axis types such as "y" or c("y", "y", "x")',call.=FALSE)
- targets<-.pe_authority()$axis_targets
+ targets<-.vi_cfg_header()$axis_targets
  bad<-value[!value%in%names(targets)]
  if(length(bad)||any(!nzchar(value)))stop('AxisParams.axis type must be one of ',paste(names(targets),collapse=', '),'; received ',deparse(bad[[1L]]),call.=FALSE)
  unname(unlist(targets[value],use.names=FALSE))
@@ -201,7 +201,7 @@ perTarget <- function(values) {
  'ordinary'
 }
 .pe_axis_public_name <- function(native,key,value=NULL,supplied=FALSE) {
- fields<-.pe_authority()$public_api$interface$constructors[[native]];matches<-list()
+ fields<-.vi_cfg_record("constructors", native);matches<-list()
  for(label in names(fields))if(identical(fields[[label]]$native,key))matches[[label]]<-fields[[label]]
  if(!length(matches))return(key)
  want<-if(isTRUE(supplied)).pe_axis_author_kind(value) else 'ordinary'
@@ -286,13 +286,13 @@ perTarget <- function(values) {
  structure(grouped,class=c('pe_configuration','list'),pe_constructor='axis')
 }
 .pe_configuration <- function(name,values) {
- rec <- .pe_authority()$public_api$constructors[[name]];out<-list()
+ rec <- .vi_cfg_record("parameters", name);out<-list()
  if(name=='axis')return(.pe_expand_axis(values))
  if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
   kind<-values$type
-  node<-if(is.character(kind)&&length(kind)==1L).pe_authority()$series_types[[kind]] else NULL
+  node<-if(is.character(kind)&&length(kind)==1L).vi_cfg_header()$series_types[[kind]] else NULL
   if(is.null(node))stop('series type is not an installed native series',call.=FALSE)
-  native<-.pe_authority()$nodes[[node]]$keys
+  native<-.vi_cfg_record("nodes", node)$keys
   provided<-names(values)[!vapply(values,identical,logical(1),.pe_missing)]
   bad<-setdiff(provided,c(names(native),unlist(rec$targets)))
   if(length(bad))stop('series type ',kind,' properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
@@ -312,7 +312,7 @@ perTarget <- function(values) {
    kinds<-unlist(spec$kinds)
    for(shape in .pe_intersection_shapes(spec$accepted_shapes)){if(!is.null(shape$kind)&&shape$kind%in%c('number','string','boolean','function','date'))kinds<-union(kinds,shape$kind);if(identical(shape$kind,'host_object'))kinds<-union(kinds,'function');if(identical(shape$kind,'native_value'))kinds<-union(kinds,c('number','string','boolean','object','array','date','function'));if('literal'%in%names(shape))kinds<-union(kinds,if(is.logical(shape$literal))'boolean' else if(is.character(shape$literal))'string' else 'number');if('array'%in%names(shape)||'tuple'%in%names(shape))kinds<-union(kinds,'array');if('node'%in%names(shape)||'record'%in%names(shape))kinds<-union(kinds,'object')}
    for(ref in unlist(spec$refs)) {
-    n<-.pe_authority()$nodes[[ref]];kinds<-union(kinds,unlist(n$primitives))
+    n<-.vi_cfg_record("nodes", ref);kinds<-union(kinds,unlist(n$primitives))
     if(length(n$keys))kinds<-union(kinds,'object')
     if(isTRUE(n$array)||isTRUE(n$nested))kinds<-union(kinds,'array')
    }
@@ -366,7 +366,7 @@ perTarget <- function(values) {
  if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)
  if(inherits(value,'pe_configuration')&&identical(attr(value,'pe_constructor'),'dataZoom'))return(lapply(value$`__parts`,.pe_native))
  if(inherits(value,'pe_configuration')) {
-  rec<-.pe_authority()$public_api$constructors[[attr(value,'pe_constructor')]];out<-stats::setNames(list(),character())
+  rec<-.vi_cfg_record("parameters", attr(value,'pe_constructor'));out<-stats::setNames(list(),character())
   for(k in names(value)) {
    if(k%in%unlist(rec$targets))next
    path<-rec$mappings[[k]];if(is.null(path))path<-rec$components[[k]];if(is.null(path))path<-k
