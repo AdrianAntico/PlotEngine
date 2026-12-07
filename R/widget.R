@@ -87,6 +87,16 @@ vi_as_chart <- function(chart) {
   stop("`chart` must be a vi_chart() or a native ECharts option list.", call. = FALSE)
 }
 
+.vi_render_wire <- function(chart,payload=NULL) {
+  spec <- vi_as_chart(chart)
+  option <- .vi_compact_coordinate_rows(spec[["option"]])
+  if (!is.null(payload)) {
+    option <- vi_attach_payload(option, payload)
+  }
+  controls <- vi_controls_for_widget(spec[["controls"]])
+  .vi_widget_wire(option, controls)
+}
+
 #' Render a chart specification or a bare ECharts option list.
 #'
 #' A payload dataset is attached only when \code{option$dataset} is \code{NULL}.
@@ -116,13 +126,7 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
     if(!is.null(payload))stop("VI_RENDER: a retained chart already owns its supplied data; omit payload",call.=FALSE)
     return(vi_widget(chart,width=width,height=height,elementId=elementId))
   }
-  spec <- vi_as_chart(chart)
-  option <- .vi_compact_coordinate_rows(spec[["option"]])
-  if (!is.null(payload)) {
-    option <- vi_attach_payload(option, payload)
-  }
-  controls <- vi_controls_for_widget(spec[["controls"]])
-  wire <- .vi_widget_wire(option, controls)
+  wire <- .vi_render_wire(chart,payload)
   data <- wire$data
   callbacks <- wire$callbacks
   # htmlwidgets 1.6.4 reads TOJSON_ARGS only from a child named x.

@@ -284,6 +284,28 @@ perTarget <- function(values) {
  }
  structure(grouped,class=c('pe_configuration','list'),pe_constructor='axis')
 }
+# The allowable native kinds are properties of the installed declaration.
+# Retain the declaration as well as the result because concrete series types
+# can give the same public property different definitions.
+.pe_allowed_kinds <- local({
+ cache <- new.env(hash=TRUE,parent=emptyenv())
+ function(name, k, spec) {
+   key <- paste(name,k,sep="/")
+   previous <- cache[[key]]
+   if (!is.null(previous) && identical(previous$spec,spec)) return(previous$kinds)
+   kinds<-unlist(spec$kinds)
+   for(shape in .pe_intersection_shapes(spec$accepted_shapes)){if(!is.null(shape$kind)&&shape$kind%in%c('number','string','boolean','function','date'))kinds<-union(kinds,shape$kind);if(identical(shape$kind,'host_object'))kinds<-union(kinds,'function');if(identical(shape$kind,'native_value'))kinds<-union(kinds,c('number','string','boolean','object','array','date','function'));if('literal'%in%names(shape))kinds<-union(kinds,if(is.logical(shape$literal))'boolean' else if(is.character(shape$literal))'string' else 'number');if('array'%in%names(shape)||'tuple'%in%names(shape))kinds<-union(kinds,'array');if('node'%in%names(shape)||'record'%in%names(shape))kinds<-union(kinds,'object')}
+   for(ref in unlist(spec$refs)) {
+    n<-.vi_cfg_record("nodes", ref);kinds<-union(kinds,unlist(n$primitives))
+    if(length(n$keys))kinds<-union(kinds,'object')
+    if(isTRUE(n$array)||isTRUE(n$nested))kinds<-union(kinds,'array')
+   }
+   if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
+   if(!is.null(spec$node))kinds<-union(kinds,'object')
+   cache[[key]] <- list(spec=spec,kinds=kinds)
+   kinds
+ }
+})
 .pe_configuration <- function(name,values) {
  rec <- .vi_cfg_record("parameters", name);out<-list()
  if(name=='axis')return(.pe_expand_axis(values))
@@ -308,15 +330,7 @@ perTarget <- function(values) {
    if(!is.null(v)&&(!inherits(v,'pe_configuration')||!identical(attr(v,'pe_constructor'),k)))stop(name,'.',k,' requires a typed ',k,' value',call.=FALSE)
   } else {
    spec<-rec$properties[[k]];if(is.null(spec))stop('Unknown ',name,' property ',k,call.=FALSE)
-   kinds<-unlist(spec$kinds)
-   for(shape in .pe_intersection_shapes(spec$accepted_shapes)){if(!is.null(shape$kind)&&shape$kind%in%c('number','string','boolean','function','date'))kinds<-union(kinds,shape$kind);if(identical(shape$kind,'host_object'))kinds<-union(kinds,'function');if(identical(shape$kind,'native_value'))kinds<-union(kinds,c('number','string','boolean','object','array','date','function'));if('literal'%in%names(shape))kinds<-union(kinds,if(is.logical(shape$literal))'boolean' else if(is.character(shape$literal))'string' else 'number');if('array'%in%names(shape)||'tuple'%in%names(shape))kinds<-union(kinds,'array');if('node'%in%names(shape)||'record'%in%names(shape))kinds<-union(kinds,'object')}
-   for(ref in unlist(spec$refs)) {
-    n<-.vi_cfg_record("nodes", ref);kinds<-union(kinds,unlist(n$primitives))
-    if(length(n$keys))kinds<-union(kinds,'object')
-    if(isTRUE(n$array)||isTRUE(n$nested))kinds<-union(kinds,'array')
-   }
-   if(isTRUE(spec$array)||isTRUE(spec$nested))kinds<-union(kinds,'array')
-   if(!is.null(spec$node))kinds<-union(kinds,'object')
+   kinds <- .pe_allowed_kinds(name,k,spec)
    if(!is.null(v)) {
     assignment<-.pe_target_assignment(v,spec,k)
     if(!is.null(assignment))v<-assignment

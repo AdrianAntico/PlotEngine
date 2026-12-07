@@ -253,6 +253,7 @@ vi_config_inspect <- function(chart, path = NULL) {
 # series.data and dataset.source are scientific values, not parameter cells.
 .vi_basis_data_leaf <- function(path) {
   if (!is.character(path) || length(path) != 1L || !nzchar(path)) return(FALSE)
+  if (!endsWith(path, "data") && !endsWith(path, "source") && !endsWith(path, "]")) return(FALSE)
   property <- gsub("\\[[0-9]+\\]", "", path, perl = TRUE)
   property %in% c("series.data", "dataset.source")
 }
@@ -327,6 +328,17 @@ vi_config_inspect <- function(chart, path = NULL) {
 }
 
 .vi_basis_flatten <- function(value, path, rows) {
+  # Most native style leaves are ordinary scalar properties. Classify those
+  # before testing tuple grids, component arrays or special R object classes.
+  if (is.null(attributes(value)) && length(value)==1L && !.vi_basis_data_leaf(path)) {
+    kind <- switch(typeof(value), character="string", integer="number", double="number", logical="boolean", NULL)
+    if (!is.null(kind)) {
+      numeric <- identical(kind,"number")
+      return(.vi_basis_push(rows,path,kind,kind,1L,as.character(value),
+                            if (numeric) as.numeric(value) else NA_real_,
+                            if (numeric) !is.infinite(value) && !is.nan(value) else NA,""))
+    }
+  }
   if (inherits(value, c("vi_clear", "vi_null")) || is.null(value)) {
     return(.vi_basis_push(rows, path, "sentinel", "", 0L, "", NA_real_, NA, ""))
   }
@@ -423,6 +435,10 @@ vi_config_inspect <- function(chart, path = NULL) {
 #'   path and leave the reason empty. An empty frame means every supplied path
 #'   is a known valid value.
 vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
+  .vi_config_diagnose(option, allow_unknown, invalid_only = FALSE)
+}
+
+.vi_config_diagnose <- function(option, allow_unknown, invalid_only) {
   if (!is.logical(allow_unknown) || length(allow_unknown) != 1L || is.na(allow_unknown)) {
     stop("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.", call. = FALSE)
   }
@@ -545,6 +561,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     if (nrow(bad)) reason[path %in% bad$path & is.na(reason)] <- "is not an allowed value"
   }
   reason <- .vi_basis_apply_constraints(reason, parameter_id, value_number, value_length, index_key, basis)
+  if (invalid_only && all(is.na(reason))) return(empty)
   suggestion <- rep("", length(reason))
   named <- !is.na(reason)
   suggestion[named & reason == "non-finite numbers are refused"] <- "Replace the non-finite number with a finite value."
@@ -686,6 +703,39 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     return(out)
   }
   .vi_basis_copy(x)
+}
+
+.vi_publication_defaults <- function(option, cache) {
+  if (is.null(cache) || !.vi_cfg_is_object(option) || is.object(option))
+    return(.vi_basis_materialize(option))
+  parts <- vector("list",length(option))
+  for (i in seq_along(option)) {
+    # Preserve the containing key: a NULL, clear, or replacement in an object
+    # has different materialization rules to the same value at its root.
+    branch <- option[i]
+    if (utils::object.size(branch) > 65536 || !.vi_plain_option(branch)) {
+      parts[[i]] <- .vi_basis_materialize(branch)
+      next
+    }
+    key <- serialize(branch,NULL,version=3L)
+    id <- digest::digest(key,algo="xxhash64",serialize=FALSE)
+    hit <- cache$defaults[[id]]
+    if (!is.null(hit) && identical(hit$key,key)) {
+      parts[[i]] <- unserialize(hit$value)
+      next
+    }
+    value <- .vi_basis_materialize(branch)
+    parts[[i]] <- value
+    saved <- serialize(value,NULL,version=3L)
+    bytes <- length(key)+length(saved)
+    if (cache$defaults_bytes+bytes <= 2097152) {
+      cache$defaults[[id]] <- list(key=key,value=saved)
+      cache$defaults_bytes <- cache$defaults_bytes+bytes
+    }
+  }
+  if (!length(parts)) return(list())
+  result <- do.call(c,parts)
+  if (is.null(result)) list() else result
 }
 
 .vi_basis_note <- function(own, path, mode) {
@@ -963,18 +1013,18 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   state$cleared <- character()
   state$displaced <- character()
   state$invalid <- list()
-  option <- if (length(defs$option)) .vi_basis_materialize(defs$option) else list()
+  option <- if (length(defs$option)) .vi_publication_defaults(defs$option,.vi_cfg_env$publication_cache) else list()
   option <- .vi_basis_theme_option(option, theme, components, seeds, state)
   fragments <- .vi_cfg_box(reusable, "vi_config_reuse", "reusable")
   for (fragment in fragments) {
     option <- .vi_basis_merge(option, fragment$option, components, seeds, NULL, FALSE, FALSE, state, "")
   }
   option <- .vi_basis_family(option, family, components, seeds, state)
-  user_findings <- if (isTRUE(validate) && length(user)) vi_config_diagnose(user, allow_unknown = allow_unknown) else NULL
+  user_findings <- if (isTRUE(validate) && length(user)) .vi_config_diagnose(user, allow_unknown, invalid_only = option_only) else NULL
   if (!is.null(user_findings)) .vi_basis_refuse(user_findings)
   overrides <- .vi_cfg_box(series, "vi_series_override", "series")
   if (isTRUE(validate) && length(overrides)) {
-    for (override in overrides) .vi_basis_refuse(vi_config_diagnose(override$option, allow_unknown = allow_unknown))
+    for (override in overrides) .vi_basis_refuse(.vi_config_diagnose(override$option, allow_unknown, invalid_only = TRUE))
   }
   # Only later series overrides query ownership of paths in the user layer.
   track_paths <- length(overrides) > 0L
@@ -1032,6 +1082,8 @@ WithOptionCache <- function(expr) {
   cache$entries <- new.env(hash=TRUE,parent=emptyenv())
   cache$bytes <- 0
   cache$fields <- new.env(hash=TRUE,parent=emptyenv())
+  cache$defaults <- new.env(hash=TRUE,parent=emptyenv())
+  cache$defaults_bytes <- 0
   cache$field_bytes <- 0
   .vi_cfg_env$publication_cache <- cache
   on.exit(.vi_cfg_env$publication_cache <- NULL)

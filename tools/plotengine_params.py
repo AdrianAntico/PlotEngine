@@ -141,7 +141,7 @@ def migrate(root, *, constructors=True):
    body=[ast.Expr(ast.Constant(doc)),ast.Assign(targets=[ast.Name(id='__init__',ctx=ast.Store())],value=ast.Name(id=init.name))]
   else:body=[ast.Expr(ast.Constant(doc)),init]
   newclasses.append(ast.ClassDef(name=params_name(name),bases=[ast.Name(id='Configuration')],keywords=[],body=body,decorator_list=[]))
-  r.append(params_name(name)+' <- function('+','.join('`'+k+'`=.pe_missing' for k in fields)+') .pe_configuration('+json.dumps(name)+',.pe_public_values('+json.dumps('config:'+name)+',as.list(environment())))')
+  r.append(params_name(name)+' <- function('+','.join('`'+k+'`=.pe_missing' for k in fields)+') .pe_configuration('+json.dumps(name)+',.pe_public_values('+json.dumps('config:'+name)+',.pe_supplied_values(environment(),match.call())))')
  if constructors:
   imports=[n for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom,ast.Try))]
   imports.append(ast.parse('from ._public_parameters import _public_values').body[0])
@@ -216,6 +216,10 @@ def migrate(root, *, constructors=True):
    default='.pe_missing' if field.get('role_collision') else rdefaults.get(field['native'],'.pe_missing')
    formals.append('`'+key+'`'+('='+default if default is not None else ''))
   body=body.replace('as.list(environment())','.pe_public_values('+json.dumps('operation:'+name)+',as.list(environment()))')
+  if name in ('Theme','Update'):
+   defaults=[key for key,field in rfields.items() if not field.get('role_collision') and rdefaults.get(field['native'],'.pe_missing')!='.pe_missing']
+   supplied='.pe_supplied_values(environment(),match.call(),c('+','.join(map(json.dumps,defaults))+'))'
+   body=body.replace('as.list(environment())',supplied)
   newr.append(name+' <- function('+','.join(formals)+') '+body)
  api.body.insert(0,ast.parse('from ._public_parameters import _public_values').body[0])
  api.body.insert(0,ast.parse('from ._configuration import OrdinaryValue, perTarget').body[0])

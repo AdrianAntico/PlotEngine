@@ -249,6 +249,8 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
 .vi_customize_patch <- function(prior, chart, provided, values) {
   if (isTRUE(.vi_cfg_env$force_resolve) || !is.list(prior) || !is.list(prior$option)) return(NULL)
   fields <- setdiff(provided, c("", "chart"))
+  # Multi-field theme applications always rebuild the option below.
+  if (!length(fields) || !all(fields %in% c("title","tooltip_digits","native","x_min","x_max","y_min","y_max"))) return(NULL)
   opt <- .vi_resolution_copy(prior$option)
   if (identical(fields, "title")) {
     text <- values$title

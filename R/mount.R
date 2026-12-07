@@ -250,6 +250,8 @@ Assets <- function(path=NULL, overwrite=FALSE) {
 Mount <- function(chart, options_only=FALSE) {
   if (!is.logical(options_only) || length(options_only) != 1L || is.na(options_only))
     stop("VI_MOUNT: options_only must be TRUE or FALSE", call.=FALSE)
+  if (options_only && inherits(chart,"vi_visualization") && is.null(chart$frames) && is.null(chart$evolution))
+    return(list(.vi_widget_option(chart,vi_plot_option(chart),option_only=TRUE)))
   if (options_only && inherits(chart, c("vi_visualization", "vi_chart", "plotengine")))
     return(list(.pe_mount_widget(chart)$x$option))
   if (is.null(chart)) stop("VI_MOUNT: requires a retained chart, widget or composition", call.=FALSE)

@@ -83,7 +83,7 @@ def emit_help(root,schema):
    lines.append('\\item{'+escape(key)+'}{'+escape(text)+'}')
   detail='Native fields preserve their ECharts names after normalization. Multiple root components use documented ordered collections. SeriesParams targets exact identities; scalar leaves broadcast, positional assignments require complete coverage, and named assignments select exact targets. perTarget disambiguates native arrays/objects. Update preserves omission versus explicit clearing and the existing replacement contract. TitleParams.subtext prepends local text while retaining required scientific/source context; context visibility cannot be disabled.'
   comments+= ["#' @details "+detail,"#' @return An immutable typed configuration value.","#' @seealso [Update()], [Lines()]", "#' @examples", "#' "+example,"#' @export"]
-  r.extend(comments+[name+' <- function('+','.join('`'+k+'`=.pe_missing' for k in fields)+') .pe_configuration('+json.dumps(native)+',.pe_public_values('+json.dumps('config:'+native)+',as.list(environment())))',''])
+  r.extend(comments+[name+' <- function('+','.join('`'+k+'`=.pe_missing' for k in fields)+') .pe_configuration('+json.dumps(native)+',.pe_public_values('+json.dumps('config:'+native)+',.pe_supplied_values(environment(),match.call())))',''])
   lines+=['}','\\details{'+escape(detail)+'}','\\value{An immutable typed configuration value.}','\\examples{'+example+'}','\\seealso{\\code{Update}, \\code{Lines}}']
   (root/'man'/f'{name}.Rd').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
   old=root/'man'/f'{native}.Rd'

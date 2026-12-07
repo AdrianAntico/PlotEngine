@@ -1,10 +1,18 @@
 # Codex-owned high-level presentation. Native renderer and theme registration stay Grok-owned.
 .vi_object_merge <- function(base, patch) {
   .vi_hl_named(base,"base options"); .vi_hl_named(patch,"option patch")
+  # New members have no lower object to merge. Install plain additions in
+  # one operation when doing so preserves the original field order.
+  if (length(patch) && !any(names(patch) %in% names(base)) && !any(vapply(patch,is.null,logical(1)))) {
+    base[names(patch)] <- patch
+    return(base)
+  }
   for(n in names(patch)) {
     b <- base[[n]]; p <- patch[[n]]
-    objects <- function(z)is.list(z)&&!is.data.frame(z)&&length(z)>0L&&!is.null(names(z))&&all(nzchar(names(z)))
-    base[[n]] <- if(objects(b)&&objects(p)) .vi_object_merge(b,p) else p
+    if (is.list(b) && is.list(p) && !is.data.frame(b) && !is.data.frame(p) &&
+        length(b) && length(p) && !is.null(names(b)) && !is.null(names(p)) &&
+        all(nzchar(names(b))) && all(nzchar(names(p)))) base[[n]] <- .vi_object_merge(b,p)
+    else base[[n]] <- p
   }
   base
 }

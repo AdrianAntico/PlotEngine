@@ -71,3 +71,50 @@ test_that("cached native theme fields retain separate parents and caller edits",
                              build("journal","#654321"),build("journal","#123456"))
   expect_identical(WithOptionCache(resolve()),resolve())
 })
+
+test_that("materialized defaults keep null, deletion and replacement semantics", {
+  ns <- asNamespace("PlotEngine")
+  options <- list(list(title=list(text="Title",subtext=NULL),t=vi_clear()),
+                  list(title=list(text="Title",subtext=NULL),t=vi_replace(list(1L,2L))),
+                  list(a=vi_clear(),b=vi_clear()),list(a=list(vi_null(),3L)),
+                  list(a=1,b=vi_null(),c=vi_replace(NULL)))
+  WithOptionCache({
+    for (option in c(options,rev(options))) {
+      expect_identical(ns$.vi_publication_defaults(option,ns$.vi_cfg_env$publication_cache),
+                       ns$.vi_basis_materialize(option))
+    }
+  })
+})
+
+test_that("sparse typed calls retain argument order, defaults and explicit clears", {
+  ns <- asNamespace("PlotEngine")
+  probe <- function(first=ns$.pe_missing, second=NULL, third=ns$.pe_missing) {
+    original <- as.list(environment())
+    original <- original[!vapply(original,identical,logical(1),ns$.pe_missing)]
+    result <- ns$.pe_supplied_values(environment(),match.call(),"second")
+    expect_identical(result,original)
+    result
+  }
+  expect_setequal(names(probe(third=NULL,first=7)),c("first","second","third"))
+  expect_identical(probe(),list(second=NULL))
+  expect_error(GridParams(containLabel="no"))
+  expect_error(SeriesParams(type="line",barWidth=10))
+})
+
+test_that("leaf-only mounts retain the wire option for both parent themes", {
+  d <- data.table::data.table(x=1:4, y=c(3.5, 1, 9, 2))
+  for (build in list(Lines, Points)) for (parent in c("journal", "nocturne")) {
+    chart <- Update(build(d, x="x", y="y"), theme=Theme(name="publication", extends=parent))
+    expect_identical(Mount(chart, options_only=TRUE)[[1L]], Mount(chart)$charts[[1L]]$value$option)
+  }
+})
+
+test_that("publication validation retains every native refusal", {
+  n <- asNamespace("PlotEngine")
+  for (option in list(list(series=list(type="line",xAxisIndex="bad")),
+                      list(tooltip=list(trigger="other")), list(unregistered=TRUE))) {
+    full <- vi_config_diagnose(option)
+    brief <- n$.vi_config_diagnose(option, TRUE, invalid_only=TRUE)
+    expect_identical(brief[brief$status=="invalid",], full[full$status=="invalid",])
+  }
+})

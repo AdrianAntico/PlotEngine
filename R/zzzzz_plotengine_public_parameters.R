@@ -1,3 +1,10 @@
+.pe_supplied_values <- function(frame, call, defaults=character()) {
+ # Retain the frame order used by as.list(environment()), including explicit
+ # NULLs and real defaults. Unused .pe_missing promises need no evaluation.
+ present <- c(names(call)[-1L], defaults)
+ keys <- ls(frame, sorted=FALSE)
+ mget(keys[keys %in% present], envir=frame, inherits=FALSE)
+}
 # Public authoring names normalize into the existing native/compiler contract.
 .pe_public_contains <- function(value,classes) {
  if(inherits(value,classes))return(TRUE)
