@@ -216,6 +216,25 @@ perTarget <- function(values) {
  child<-tryCatch(do.call(get(.pe_axis_role_name(role),mode='function'),props),error=function(e)e)
  !inherits(child,'error')&&!.pe_has_assignments(child)
 }
+.pe_axis_children <- function(roles,indexes,assigned,check_broadcast=FALSE) {
+ n<-length(roles)
+ grouped<-list()
+ for(i in seq_len(n)) {
+  role<-roles[[i]];props<-assigned[[i]];public<-list(index=indexes[[i]])
+  for(key in names(props)) {
+    field <- .pe_axis_public_name(role,key,props[[key]],TRUE)
+    if (check_broadcast && field %in% names(public)) return(NULL)
+    public[field] <- list(props[[key]])
+  }
+  child<-do.call(get(.pe_axis_role_name(role),mode='function'),public)
+  if (check_broadcast && .pe_has_assignments(child)) return(NULL)
+  slot<-grouped[[role]]
+  if(is.null(slot))grouped[[role]]<-child
+  else if(inherits(slot,'pe_configuration'))grouped[[role]]<-list(slot,child)
+  else grouped[[role]][[length(slot)+1L]]<-child
+ }
+ structure(grouped,class=c('pe_configuration','list'),pe_constructor='axis')
+}
 .pe_expand_axis <- function(values) {
  if(!'axis'%in%names(values))stop('AxisParams.axis requires the axis types to configure, for example axis=c("y", "y", "x")',call.=FALSE)
  roles<-.pe_axis_tokens(values$axis);n<-length(roles)
@@ -237,6 +256,15 @@ perTarget <- function(values) {
   ok<-length(ids)==n&&all(vapply(ids,function(item)is.character(item)&&length(item)==1L&&!is.na(item)&&nzchar(item),logical(1)))
   if(!ok)stop('AxisParams.id requires one nonempty id per axis when any id is supplied',call.=FALSE)
   if(length(unique(unlist(ids)))!=length(ids))stop('AxisParams.id values must be unique',call.=FALSE)
+ }
+ # A scalar or typed child has a single broadcast interpretation. Validate
+ # the complete child once per axis. On refusal use the property diagnostics
+ # below, which also own all positional and native-array ambiguities.
+ simple <- length(supplied) && all(vapply(supplied,function(v)
+   !.pe_axis_vector(v) && !.pe_has_assignments(v) && (is.null(v) || !.pe_axis_missing(v)),logical(1)))
+ if (simple) {
+   children <- tryCatch(.pe_axis_children(roles,indexes,rep(list(supplied),n),check_broadcast=TRUE),error=function(e) NULL)
+   if (!is.null(children)) return(children)
  }
  assigned<-rep(list(setNames(list(),character())),n)
  for(key in names(supplied)) {
@@ -272,17 +300,7 @@ perTarget <- function(values) {
   if(per_axis){elements<-as.list(value);for(i in seq_len(n))assigned[[i]][key]<-list(elements[[i]])}
   else for(i in seq_len(n))assigned[[i]][key]<-list(value)
  }
- grouped<-list()
- for(i in seq_len(n)) {
-  role<-roles[[i]];props<-assigned[[i]];public<-list(index=indexes[[i]])
-  for(key in names(props))public[.pe_axis_public_name(role,key,props[[key]],TRUE)]<-list(props[[key]])
-  child<-do.call(get(.pe_axis_role_name(role),mode='function'),public)
-  slot<-grouped[[role]]
-  if(is.null(slot))grouped[[role]]<-child
-  else if(inherits(slot,'pe_configuration'))grouped[[role]]<-list(slot,child)
-  else grouped[[role]][[length(slot)+1L]]<-child
- }
- structure(grouped,class=c('pe_configuration','list'),pe_constructor='axis')
+ .pe_axis_children(roles,indexes,assigned)
 }
 # The allowable native kinds are properties of the installed declaration.
 # Retain the declaration as well as the result because concrete series types

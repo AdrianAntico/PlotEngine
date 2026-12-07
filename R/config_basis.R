@@ -463,13 +463,23 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   )
   if (!length(rows)) return(empty)
   supplied <- data.table::rbindlist(rows, use.names = TRUE, fill = TRUE)
-  supplied <- supplied[nzchar(path) & value_type != "sentinel"]
+  keep_rows <- nzchar(supplied$path) & supplied$value_type != "sentinel"
+  if (!all(keep_rows)) supplied <- supplied[which(keep_rows)]
   if (!nrow(supplied)) return(empty)
   data.table::set(supplied, j = "property_path", value = gsub("\\[[0-9]+\\]", "", supplied$path, perl = TRUE))
   data.table::set(supplied, j = "index_key", value = sub("\\.[^.]+$", "", supplied$path))
-  flags <- basis$rules[supplied, on = "property_path", nomatch = NA]
+  # Installed rules have one row per native path. Fetch only rule fields;
+  # constructing a second table also copied every supplied observation field.
+  rules <- basis$rules
+  at <- data.table::chmatch(supplied$property_path, rules$property_path)
+  if (anyDuplicated(rules$property_path)) {
+    # Preserve the full ordered join for any alternate, non-unique basis.
+    joined <- rules[supplied, on="property_path", nomatch=NA]
+    rules <- supplied <- joined
+    at <- seq_len(nrow(joined))
+  }
   filled <- function(column) {
-    value <- flags[[column]]
+    value <- rules[[column]][at]
     value[is.na(value)] <- FALSE
     value
   }
@@ -480,23 +490,23 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   accepts_number <- filled("accepts_number")
   accepts_boolean <- filled("accepts_boolean")
   accepts_function <- filled("accepts_function")
-  path <- flags$path
-  value_type <- flags$value_type
-  element_type <- flags$element_type
-  member_kinds <- if ("member_kinds" %in% names(flags)) flags$member_kinds else rep("", nrow(flags))
+  path <- supplied$path
+  value_type <- supplied$value_type
+  element_type <- supplied$element_type
+  member_kinds <- if ("member_kinds" %in% names(supplied)) supplied$member_kinds else rep("", nrow(supplied))
   member_kinds[is.na(member_kinds)] <- ""
-  value_length <- flags$value_length
-  value_text <- flags$value_text
-  value_number <- flags$value_number
-  finite <- flags$finite
-  hostile <- flags$hostile
-  parameter_id <- flags$parameter_id
-  family <- flags$family
-  accepted_type <- flags$accepted_type
-  minimum <- flags$minimum
-  maximum <- flags$maximum
-  allowed_rule_id <- flags$allowed_rule_id
-  index_key <- flags$index_key
+  value_length <- supplied$value_length
+  value_text <- supplied$value_text
+  value_number <- supplied$value_number
+  finite <- supplied$finite
+  hostile <- supplied$hostile
+  parameter_id <- rules$parameter_id[at]
+  family <- rules$family[at]
+  accepted_type <- rules$accepted_type[at]
+  minimum <- rules$minimum[at]
+  maximum <- rules$maximum[at]
+  allowed_rule_id <- rules$allowed_rule_id[at]
+  index_key <- supplied$index_key
   known_id <- !is.na(parameter_id)
   type_match <- accepts_any |
     (value_type == "string" & accepts_string) |
@@ -517,7 +527,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     hit[is.na(hit)] <- FALSE
     hit
   }
-  reason <- rep(NA_character_, nrow(flags))
+  reason <- rep(NA_character_, nrow(supplied))
   hostile_hit <- !is.na(hostile) & nzchar(hostile)
   reason[hostile_hit] <- hostile[hostile_hit]
   open <- is.na(reason)
@@ -604,7 +614,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!nrow(rules) || !length(reason)) return(reason)
   open <- is.na(reason) & !is.na(parameter_id)
   if (!any(open)) return(reason)
-  for (i in seq_len(nrow(rules))) {
+  for (i in which(rules$left_parameter_id %in% parameter_id[open])) {
     left_id <- rules$left_parameter_id[[i]]
     left <- which(open & !is.na(parameter_id) & parameter_id == left_id)
     if (!length(left)) next
@@ -681,7 +691,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
         y[[nm]] <- .vi_basis_materialize(item$value)
         next
       }
-      y[[nm]] <- .vi_basis_materialize(item)
+      y[[nm]] <- if (!is.object(item) && !is.list(item)) item else .vi_basis_materialize(item)
     }
     return(y)
   }
@@ -706,13 +716,20 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
 }
 
 .vi_publication_defaults <- function(option, cache) {
-  if (is.null(cache) || !.vi_cfg_is_object(option) || is.object(option))
+  if (is.null(cache) || !.vi_cfg_is_object(option) || is.object(option) || anyNA(names(option)))
     return(.vi_basis_materialize(option))
   parts <- vector("list",length(option))
   for (i in seq_along(option)) {
     # Preserve the containing key: a NULL, clear, or replacement in an object
     # has different materialization rules to the same value at its root.
     branch <- option[i]
+    name <- names(branch)[[1L]]
+    last <- cache$last_default[[name]]
+    if (!is.null(last) && identical(last$branch, branch, num.eq=FALSE,
+                                    single.NA=FALSE, attrib.as.set=FALSE)) {
+      parts[[i]] <- unserialize(last$value)
+      next
+    }
     if (utils::object.size(branch) > 65536 || !.vi_plain_option(branch)) {
       parts[[i]] <- .vi_basis_materialize(branch)
       next
@@ -728,7 +745,9 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     parts[[i]] <- value
     saved <- serialize(value,NULL,version=3L)
     bytes <- length(key)+length(saved)
+    bytes <- bytes + as.numeric(utils::object.size(branch))
     if (cache$defaults_bytes+bytes <= 2097152) {
+      cache$last_default[[name]] <- list(branch=unserialize(key),value=saved)
       cache$defaults[[id]] <- list(key=key,value=saved)
       cache$defaults_bytes <- cache$defaults_bytes+bytes
     }
@@ -994,6 +1013,22 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   paste0(if (nzchar(path)) path else "(root)", " differs")
 }
 
+# NULL selects PlotEngine's fixed presentation defaults. No caller-owned tree
+# participates in this branch. Keep a private template and return a detached
+# copy so edits by reference cannot affect a later chart.
+.vi_builtin_layers <- local({
+  template <- NULL
+  function() {
+    if (is.null(template)) {
+      defaults <- vi_presentation_defaults()
+      template <<- list(option=.vi_basis_materialize(defaults$option),
+                        axis=.vi_basis_materialize(defaults$axis),
+                        series=.vi_basis_materialize(defaults$series))
+    }
+    data.table::copy(template)
+  }
+})
+
 .vi_basis_compute <- function(user = list(),
                               series = NULL,
                               family = NULL,
@@ -1005,15 +1040,16 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (is.null(user)) user <- list()
   vi_reject_foreign(user)
   .vi_cfg_check_object(user, "user option")
-  defs <- .vi_cfg_normalize_defaults(defaults)
+  builtin <- is.null(defaults)
+  defs <- if (builtin) .vi_builtin_layers() else .vi_cfg_normalize_defaults(defaults)
   components <- .vi_cfg_component_keys()
-  roles <- .vi_basis_roles(defs, theme)
+  roles <- if (builtin && is.null(theme)) defs else .vi_basis_roles(defs, theme)
   seeds <- list(axis = roles$axis, series = roles$series, axis_keys = .vi_cfg_chr(.vi_cfg_header()$axis_components))
   state <- new.env(parent = emptyenv())
   state$cleared <- character()
   state$displaced <- character()
   state$invalid <- list()
-  option <- if (length(defs$option)) .vi_publication_defaults(defs$option,.vi_cfg_env$publication_cache) else list()
+  option <- if (builtin) defs$option else if (length(defs$option)) .vi_publication_defaults(defs$option,.vi_cfg_env$publication_cache) else list()
   option <- .vi_basis_theme_option(option, theme, components, seeds, state)
   fragments <- .vi_cfg_box(reusable, "vi_config_reuse", "reusable")
   for (fragment in fragments) {
@@ -1083,6 +1119,7 @@ WithOptionCache <- function(expr) {
   cache$bytes <- 0
   cache$fields <- new.env(hash=TRUE,parent=emptyenv())
   cache$defaults <- new.env(hash=TRUE,parent=emptyenv())
+  cache$last_default <- new.env(hash=TRUE,parent=emptyenv())
   cache$defaults_bytes <- 0
   cache$field_bytes <- 0
   .vi_cfg_env$publication_cache <- cache

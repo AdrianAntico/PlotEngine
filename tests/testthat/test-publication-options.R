@@ -118,3 +118,44 @@ test_that("publication validation retains every native refusal", {
     expect_identical(brief[brief$status=="invalid",], full[full$status=="invalid",])
   }
 })
+
+test_that("retained mounts and mounted widgets expose identical records", {
+  d <- data.table::data.table(day=1:6,units=c(2,1,3,4,2,7))
+  for (build in list(Lines, Points)) {
+    chart <- build(d,x="day",y="units",TitleParams=TitleParams(text="Full record"))
+    chart$display <- list(width=700L,height=400L,fixed_size=c("width","height"))
+    expect_identical(Mount(chart),Mount(vi_widget(chart)))
+  }
+})
+
+test_that("fixed defaults can be edited by reference without changing later resolves", {
+  n <- asNamespace("PlotEngine")
+  expected <- vi_presentation_defaults()
+  layers <- n$.vi_builtin_layers()
+  data.table::setattr(layers$option$title,"test_attribute",TRUE)
+  fresh <- n$.vi_builtin_layers()
+  expect_identical(fresh$option,n$.vi_basis_materialize(expected$option))
+  expect_identical(fresh$series,n$.vi_basis_materialize(expected$series))
+})
+
+test_that("combined wire traversal retains callback paths and data attributes", {
+  n <- asNamespace("PlotEngine")
+  x <- list(panel=list(list(handler=n$.vi_js("function(){return 1}"),values=as.Date("2025-03-01")),
+                       list(NULL,TRUE)), legend=list(label="record"))
+  admitted <- n$.vi_admit_javascript(x)
+  expected <- list(data=n$.vi_publish_javascript(admitted),callbacks=n$.vi_message_callbacks(admitted))
+  expect_identical(n$.vi_prepare_widget_wire(x),expected)
+})
+
+test_that("last default branch differentiates signed zero and survives returned edits", {
+  n <- asNamespace("PlotEngine")
+  WithOptionCache({
+    compile <- function(value) n$.vi_publication_defaults(list(axis=list(offset=value)),n$.vi_cfg_env$publication_cache)
+    plus <- compile(0)
+    data.table::setattr(plus$axis,"edited",TRUE)
+    negative <- compile(-0.0)
+    expect_identical(1/negative$axis$offset,-Inf)
+    expect_identical(1/compile(0)$axis$offset,Inf)
+    expect_null(attr(compile(0)$axis,"edited"))
+  })
+})

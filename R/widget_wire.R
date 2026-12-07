@@ -1,7 +1,35 @@
 .vi_prepare_widget_wire <- function(value) {
   vi_reject_nonfinite(value)
-  admitted <- .vi_admit_javascript(value)
-  list(data = .vi_publish_javascript(admitted), callbacks = .vi_message_callbacks(admitted))
+  callbacks <- list()
+  publish <- function(x, path) {
+    if (inherits(x, "JS_EVAL")) {
+      admitted <- .vi_authorize_handler(x)
+      if (isTRUE(attr(admitted, "vi_library")) || isTRUE(attr(admitted, "vi_authorized")))
+        callbacks[[length(callbacks)+1L]] <<- list(path=path,handler=admitted)
+      return(.vi_publish_javascript(admitted))
+    }
+    if (!is.list(x) || is.data.frame(x) || inherits(x, "POSIXlt")) return(x)
+    if (is.object(x)) {
+      admitted <- .vi_admit_javascript(x)
+      for (cb in .vi_message_callbacks(admitted)) {
+        cb$path <- c(path,cb$path)
+        callbacks[[length(callbacks)+1L]] <<- cb
+      }
+      return(.vi_publish_javascript(admitted))
+    }
+    fields <- names(x)
+    mapped <- lapply(seq_along(x), function(i) {
+      item <- x[[i]]
+      if (!is.list(item) && !inherits(item, "JS_EVAL")) return(item)
+      key <- if (length(fields) && !is.na(fields[i]) && nzchar(fields[i])) fields[i] else i
+      publish(item,c(path,list(key)))
+    })
+    names(mapped) <- fields
+    mostattributes(mapped) <- attributes(x)
+    mapped
+  }
+  data <- publish(value,list())
+  list(data=data,callbacks=callbacks)
 }
 
 # One bounded presentation entry per R process. Always admit the changing

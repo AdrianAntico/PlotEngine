@@ -19,8 +19,8 @@
   fallback
 }
 
-.pe_mount_label <- function(widget) {
-  text <- tryCatch(widget$x$option$title$text, error=function(e) NULL)
+.pe_mount_label <- function(option) {
+  text <- tryCatch(option$title$text, error=function(e) NULL)
   if (is.character(text) && length(text) == 1L && !is.na(text) && nzchar(text)) return(text)
   "Interactive analytical visualization"
 }
@@ -38,6 +38,10 @@
   value$metadata <- .pe_mount_hook(widget, "function(el,x,data){PlotEngine.attach(el,x.controls,data);}")
   wire <- .pe_mount_hook(widget, "function(el,x,data){PlotEngine.registerFrames(el,data.wire,x);}")
   if (!is.null(wire$wire)) value$frame_wire <- wire$wire
+  .pe_mount_evals(value)
+}
+
+.pe_mount_evals <- function(value) {
   paths <- htmlwidgets::JSEvals(value)
   value$evals <- if (length(paths)) lapply(paths, function(path) strsplit(path, ".", fixed=TRUE)[[1L]]) else list()
   value
@@ -59,19 +63,26 @@
   state
 }
 
-.pe_mount_add <- function(state, widget) {
-  id <- paste0("vi-mount-", length(state$charts))
-  state$charts[[length(state$charts) + 1L]] <- list(id=id, value=.pe_mount_value(widget))
-  id
-}
-
 .pe_mount_leaf <- function(node, state, framed) {
-  widget <- if (inherits(node, "htmlwidget")) .pe_mount_widget(node) else .pe_mount_widget(node)
-  id <- .pe_mount_add(state, widget)
-  div <- paste0('<div class="plotengine" id="', id, '" style="width:100%;height:100%;min-width:0" role="img" aria-label="', .pe_html_escape(.pe_mount_label(widget)), '"></div>')
+  if (inherits(node,"vi_visualization") && !inherits(node,"htmlwidget") &&
+      is.null(node$frames) && is.null(node$evolution)) {
+    # RI consumes the mount record directly. Retained charts have no
+    # caller-supplied widget hooks; their metadata belongs to prepared data.
+    value <- .pe_mount_evals(.vi_widget_option(node,vi_plot_option(node),mount_only=TRUE))
+    width <- node$display$width
+    height <- node$display$height
+  } else {
+    widget <- .pe_mount_widget(node)
+    value <- .pe_mount_value(widget)
+    width <- widget$width
+    height <- widget$height
+  }
+  id <- paste0("vi-mount-", length(state$charts))
+  state$charts[[length(state$charts)+1L]] <- list(id=id,value=value)
+  div <- paste0('<div class="plotengine" id="', id, '" style="width:100%;height:100%;min-width:0" role="img" aria-label="', .pe_html_escape(.pe_mount_label(value$option)), '"></div>')
   if (!framed) return(div)
-  width <- .pe_css_box(widget$width, "100%")
-  height <- .pe_css_box(widget$height, "460px")
+  width <- .pe_css_box(width, "100%")
+  height <- .pe_css_box(height, "460px")
   paste0('<div class="vi-resize-host" data-vi-resize="frame" style="position:relative;box-sizing:border-box;width:', .pe_html_escape(width), ';height:', .pe_html_escape(height), ';min-width:160px;min-height:120px;border:1px solid #2458a659;border-radius:12px">', div, '</div>')
 }
 

@@ -194,6 +194,8 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 }
 
 .vi_cfg_hostile <- function(value) {
+  if (is.null(attributes(value)) && typeof(value) %in% c("double","integer","logical","character"))
+    return(NULL)
   if (is.null(value) || inherits(value, c("JS_EVAL", "vi_null", "vi_clear", "Date", "POSIXt", "difftime"))) {
     return(NULL)
   }

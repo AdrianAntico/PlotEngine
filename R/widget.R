@@ -87,6 +87,12 @@ vi_as_chart <- function(chart) {
   stop("`chart` must be a vi_chart() or a native ECharts option list.", call. = FALSE)
 }
 
+.vi_wire_size <- function(data, display) {
+  if(!is.null(display$width))data$size$width<-display$width
+  for(key in display$fixed_size)data$size[key]<-list(display[[key]])
+  data
+}
+
 .vi_render_wire <- function(chart,payload=NULL) {
   spec <- vi_as_chart(chart)
   option <- .vi_compact_coordinate_rows(spec[["option"]])
@@ -134,8 +140,7 @@ vi_render <- function(chart, payload = NULL, width = NULL, height = NULL, elemen
   attr(data, "TOJSON_ARGS") <- vi_json_args()
 
   attr(data, "vi_presentation_native") <- chart$presentation_native
-  if(!is.null(chart$display$width))data$size$width<-chart$display$width
-  for(key in chart$display$fixed_size)data$size[key]<-list(chart$display[[key]])
+  data <- .vi_wire_size(data, chart$display)
   widget <- htmlwidgets::createWidget(
     name = "plotengine",
     preRenderHook = .vi_widget_pre_render,

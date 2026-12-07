@@ -183,7 +183,7 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   list(option=option,controls=vi_controls_for_widget(x$specification$controls))
 }
 
-.vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL,option_only=FALSE) {
+.vi_widget_option <- function(x,option,width=NULL,height=NULL,transport="auto",elementId=NULL,option_only=FALSE,mount_only=FALSE) {
   if(is.null(width))width<-x$display$width
   if(is.null(height))height<-x$display$height
   option <- .vi_selection_option(option,x)
@@ -193,9 +193,15 @@ vi_widget <- function(x, width = NULL, height = NULL, transport = c("auto","colu
   # and the published callback inventory for both native and retained charts.
   native <- list(contract = "plotengine.chart", option = option,
                  controls = x$specification$controls, display = x$display)
-  if (option_only) {
-    mounted <- .vi_render_wire(native,payload)$data$option
-    return(.vi_aesthetic_dataset(.vi_selection_dataset(mounted,selection),x))
+  if (option_only || mount_only) {
+    data <- .vi_render_wire(native,payload)$data
+    data$option <- .vi_aesthetic_dataset(.vi_selection_dataset(data$option,selection),x)
+    if (option_only) return(data$option)
+    data <- .vi_wire_size(data,x$display)
+    value <- list(option=data$option,controls=data$controls)
+    if (!is.null(data$size)) value$size <- data$size
+    value$metadata <- x$prepared$metadata
+    return(value)
   }
   widget <- vi_render(native, payload, width = width, height = height, elementId = elementId)
   widget$x$option<-.vi_selection_dataset(widget$x$option,selection)
