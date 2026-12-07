@@ -385,6 +385,24 @@ vi_config_inspect <- function(chart, path = NULL) {
   .vi_basis_push(rows, path, kind, kind, length(value), text, number, .vi_basis_finite(value), "")
 }
 
+.vi_publication_field_rows <- function(value, path, cache) {
+  # Retain small value-semantic fields only. Validate the final combination
+  # against the current basis even when a field's classification is reused.
+  if (utils::object.size(value) > 32768 || !.vi_plain_option(value))
+    return(.vi_basis_flatten(value, path, list()))
+  key <- serialize(list(path,value), NULL, version=3L)
+  id <- digest::digest(key,algo="xxhash64",serialize=FALSE)
+  entry <- cache$fields[[id]]
+  if (!is.null(entry) && identical(key,entry$key)) return(entry$rows)
+  rows <- .vi_basis_flatten(value,path,list())
+  size <- length(key) + as.numeric(utils::object.size(rows))
+  if (size <= 262144 && cache$field_bytes + size <= 2097152) {
+    cache$fields[[id]] <- list(key=key,rows=rows)
+    cache$field_bytes <- cache$field_bytes + size
+  }
+  rows
+}
+
 #' Diagnose explicit configuration without building a chart.
 #'
 #' Only the supplied option is checked. The check joins those paths to the
@@ -415,7 +433,11 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   basis <- .pe_validation_basis
   if (!identical(basis$version, .vi_basis_version)) basis <- .vi_validation_basis(.vi_basis_load())
   rows <- list()
-  if (length(option)) {
+  cache <- .vi_cfg_env$publication_cache
+  if (length(option) && !is.null(cache)) {
+    for (nm in names(option))
+      rows <- c(rows,.vi_publication_field_rows(option[[nm]], nm, cache))
+  } else {
     for (nm in names(option)) rows <- .vi_basis_flatten(option[[nm]], nm, rows)
   }
   empty <- data.frame(
@@ -748,8 +770,14 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   if (!.vi_cfg_is_object(base)) base <- list()
   axis_keys <- if (is.null(seeds$axis_keys)) character() else seeds$axis_keys
   for (nm in names(patch)) {
-    child <- if (nzchar(path)) paste0(path, ".", nm) else nm
     item <- patch[[nm]]
+    # A plain atomic property cannot request a component merge, a sentinel
+    # operation or a path receipt. Avoid classifying it as each of those.
+    if (!record && !respect && !is.object(item) && is.atomic(item) && !is.null(item)) {
+      base[nm] <- list(item)
+      next
+    }
+    child <- if (nzchar(path)) paste0(path, ".", nm) else nm
     if (inherits(item, "vi_clear")) {
       if (respect && .vi_basis_blocked(own, child, FALSE)) {
         if (!is.null(state)) state$displaced <- unique(c(state$displaced, child))
@@ -1003,6 +1031,8 @@ WithOptionCache <- function(expr) {
   cache <- new.env(parent=emptyenv())
   cache$entries <- new.env(hash=TRUE,parent=emptyenv())
   cache$bytes <- 0
+  cache$fields <- new.env(hash=TRUE,parent=emptyenv())
+  cache$field_bytes <- 0
   .vi_cfg_env$publication_cache <- cache
   on.exit(.vi_cfg_env$publication_cache <- NULL)
   force(expr)

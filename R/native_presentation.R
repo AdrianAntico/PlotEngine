@@ -31,7 +31,7 @@
   base[key]<-list(resolved);user[[key]]<-NULL
  }
  saved<-list();series<-.vi_config_components(base$series)
- patches<-.vi_config_components(user$series);known<-vi_config_schema()$series_types
+ known<-names(.vi_cfg_header()$series_types)
  patches<-.vi_native_series_align(series,user$series)
 
  for(i in seq_along(series)) {

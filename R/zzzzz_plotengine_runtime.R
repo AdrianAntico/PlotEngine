@@ -985,17 +985,22 @@ Rewind <- function(handle)vi_rewind(handle)
 Seek <- function(handle,frame=NULL,time=NULL,scenario=NULL)vi_seek(handle,index=frame,time=time,scenario=scenario)
 Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,columns=columns,linked_selection=linked_selection)
 
-.pe_theme <- function(values) {
- values<-values[!vapply(values,identical,logical(1),.pe_missing)]
- name<-values$name;extends<-values$extends;values$name<-NULL;values$extends<-NULL
- semantic_names<-c("colors","fill","background","foreground","grid_color","grid_type")
- semantic<-values[intersect(names(values),semantic_names)]
- values[semantic_names]<-NULL
- token_names<-intersect(names(semantic),c("background","foreground","grid_color","grid_type"))
- fill_settings<-if(is.null(semantic$fill))list() else list(fill=semantic$fill)
- if(!length(values)){
-  tokens<-if(length(token_names)).vi_theme_tokens(semantic[token_names]) else list()
-  return(.vi_theme_value(name,extends=extends,colors=semantic$colors,settings=fill_settings,native=tokens))
+.pe_plain_theme_fields <- function(x) {
+ if (identical(class(x),c("pe_configuration","list"))) {
+  if (length(setdiff(names(attributes(x)),c("names","class","pe_constructor")))) return(FALSE)
+  if (!is.character(attr(x,"pe_constructor",exact=TRUE))) return(FALSE)
+ } else if (is.object(x) || length(setdiff(names(attributes(x)),"names"))) return(FALSE)
+ if (is.list(x)) return(all(vapply(x,.pe_plain_theme_fields,logical(1))))
+ is.null(x) || typeof(x) %in% c("logical","integer","double","character")
+}
+
+.pe_theme_patch <- function(values) {
+ cache <- .vi_cfg_env$publication_cache
+ key <- NULL
+ if (!is.null(cache) && utils::object.size(values)<=65536 && .pe_plain_theme_fields(values)) {
+  key <- serialize(values,NULL,version=3L)
+  previous <- cache$theme_patch
+  if (!is.null(previous) && identical(key,previous$key)) return(unserialize(previous$value))
  }
  components <- .pe_update_components()
  kinds<-names(.vi_cfg_header()$series_types)
@@ -1008,6 +1013,23 @@ Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,
   patch[kind]<-list(entry)
  }
  patch$series<-NULL
+ if (!is.null(key)) cache$theme_patch <- list(key=key,value=serialize(patch,NULL,version=3L))
+ patch
+}
+
+.pe_theme <- function(values) {
+ values<-values[!vapply(values,identical,logical(1),.pe_missing)]
+ name<-values$name;extends<-values$extends;values$name<-NULL;values$extends<-NULL
+ semantic_names<-c("colors","fill","background","foreground","grid_color","grid_type")
+ semantic<-values[intersect(names(values),semantic_names)]
+ values[semantic_names]<-NULL
+ token_names<-intersect(names(semantic),c("background","foreground","grid_color","grid_type"))
+ fill_settings<-if(is.null(semantic$fill))list() else list(fill=semantic$fill)
+ if(!length(values)){
+  tokens<-if(length(token_names)).vi_theme_tokens(semantic[token_names]) else list()
+  return(.vi_theme_value(name,extends=extends,colors=semantic$colors,settings=fill_settings,native=tokens))
+ }
+ patch <- .pe_theme_patch(values)
  if(length(token_names))patch<-.vi_object_merge(patch,.vi_theme_tokens(semantic[token_names]))
  parent<-if(!is.null(extends))extends else if(name%in%names(vi_designs()$entries))name else 'nocturne'
  .vi_theme_value(name,extends=parent,colors=semantic$colors,settings=fill_settings,native=patch)

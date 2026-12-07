@@ -53,3 +53,21 @@ test_that("option-only resolution preserves options and leaves diagnostics avail
     }
   })
 })
+
+test_that("cached field classification retains paths, changes and refusals", {
+  valid <- list(xAxis=list(type="category"), legend=list(show=TRUE))
+  invalid <- list(xAxis=list(type="category"), legend=list(show="invalid"))
+  alternate <- list(yAxis=list(type="category"), legend=list(show=TRUE))
+  inputs <- list(valid, invalid, alternate, valid)
+  reference <- lapply(inputs,vi_config_diagnose)
+  expect_identical(WithOptionCache(lapply(inputs,vi_config_diagnose)),reference)
+  expect_true(any(nzchar(reference[[2]]$reason)))
+})
+
+test_that("cached native theme fields retain separate parents and caller edits", {
+  build <- function(parent, color) Theme(name="controlled",extends=parent,
+    AxisParams=AxisParams(axis=c("x","y"),AxisLabelParams=AxisLabelParams(color=color)))
+  resolve <- function() list(build("journal","#123456"),build("nocturne","#123456"),
+                             build("journal","#654321"),build("journal","#123456"))
+  expect_identical(WithOptionCache(resolve()),resolve())
+})
