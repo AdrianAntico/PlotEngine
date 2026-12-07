@@ -34,3 +34,20 @@ test_that("constructor lookup, validation rules and curated designs match their 
   expect_identical(registry, jsonlite::fromJSON(paste(.pe_curated_content, collapse = "\n"), simplifyVector = FALSE))
   expect_silent(.vi_validate_registry(registry))
 })
+
+test_that("the Theme property index preserves every series shape in the native schema", {
+  schema <- .vi_cfg_schema()
+  shapes <- lapply(.pe_series_shapes, function(x) unserialize(memDecompress(x, "gzip")))
+  for (type in names(schema$series_types)) {
+    properties <- schema$nodes[[schema$series_types[[type]]]]$keys
+    indices <- .pe_series_properties[[type]]
+    expect_identical(names(indices), names(properties))
+    matches <- vapply(names(properties), function(key) {
+      expected <- properties[[key]]$accepted_shapes
+      index <- indices[[key]]
+      if (!length(expected)) return(identical(index, 0L))
+      index > 0L && identical(shapes[[index]], expected)
+    }, logical(1))
+    expect_true(all(matches), info=type)
+  }
+})

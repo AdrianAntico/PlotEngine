@@ -118,14 +118,21 @@
   # scratch option is not the chart. The following resolve checks supplied fields.
   # Only these component families feed the preview's typography and color
   # decisions below. Keep the full base for the final validated merge.
-  preview_base <- base[intersect(names(base), c("title","textStyle","backgroundColor","color","visualMap","series"))]
+  series <- .vi_config_components(base$series)
+  # Only these families consult the preview's per-series paint below. Ordinary
+  # Cartesian charts still merge and validate every series in the final option.
+  needs_series_paint <- any(vapply(series, function(item)
+    isTRUE(item$type %in% c("treemap","sunburst","gauge")), logical(1)))
+  preview_keys <- c("title","textStyle","backgroundColor","color","visualMap")
+  if (needs_series_paint) preview_keys <- c(preview_keys, "series")
+  preview_base <- base[intersect(names(base), preview_keys)]
   preview <- .vi_basis_resolve(
     reusable = vi_config_reuse("admitted-preview", preview_base),
     theme = theme,
     allow_unknown = TRUE,
     validate = FALSE, option_only = TRUE
   )$option
-  series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
+  preview_series <- if (needs_series_paint) .vi_config_components(preview$series)
   if(!is.null(config$native$series)&&!inherits(config$native$series,'vi_replace')&&any(vapply(.vi_config_components(config$native$series),function(part)!is.null(part$id)||!is.null(part$name),logical(1))))config$native$series<-.vi_native_series_align(series,config$native$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
   config<-.vi_config_targets(config,unique(targets[nzchar(targets)]),validated=TRUE)
@@ -239,7 +246,7 @@
     }
   }
   for(i in seq_along(series)) {
-    item<-series[[i]];prior<-preview_series[[i]];patch<-list(type=item$type)
+    item<-series[[i]];prior<-if (needs_series_paint) preview_series[[i]];patch<-list(type=item$type)
     if(!is.null(item$name))patch$name<-item$name
     # Explicit palette must reach native line/scatter paint, not just root color.
     # Component and native overrides still resolve above this family patch.

@@ -269,7 +269,25 @@
  if(length(bad))stop(family,' properties not applicable: ',paste(bad,collapse=', '),call.=FALSE)
  structure(list(family=family,y=y,axis=as.integer(axis),id=values$id,name=values$name,option=option),class='pe_layer')
 }
+.pe_series_property_names <- function(type) {
+ if (.vi_cfg_image_current()) return(names(.pe_series_properties[[type]]))
+ names(.vi_cfg_record("nodes", .vi_cfg_header()$series_types[[type]])$keys)
+}
+
 .pe_supports_native_property <- function(type,key,value) {
+ if (.vi_cfg_image_current()) {
+  fields <- .pe_series_properties[[type]]
+  index <- unname(fields[key])
+  if (!length(index) || is.na(index)) return(FALSE)
+  if (is.null(value) || index==0L) return(TRUE)
+  slot <- paste0("series-shape/",index)
+  shape <- .vi_cfg_env[[slot]]
+  if (is.null(shape)) {
+   shape <- unserialize(memDecompress(.pe_series_shapes[[index]],"gzip"))
+   .vi_cfg_env[[slot]] <- shape
+  }
+  return(.pe_shape_matches(value, shape, missing=key %in% c("data","coord")))
+ }
  spec<-.vi_cfg_record("nodes", .vi_cfg_header()$series_types[[type]])$keys[[key]]
  !is.null(spec)&&(is.null(value)||!length(spec$accepted_shapes)||.pe_shape_matches(value,spec$accepted_shapes,missing=key%in%c('data','coord')))
 }
@@ -443,18 +461,23 @@
  }
  applicable<-values$.pe_applicable_types
  if(is.null(applicable))applicable<-vapply(ss,function(s)s$type,character(1))
- allowed_common<-unique(unlist(lapply(applicable,function(type)names(.vi_cfg_record("nodes", .vi_cfg_header()$series_types[[type]])$keys)),use.names=FALSE))
- bad<-setdiff(names(common),allowed_common)
- if(length(bad))stop('Configuration properties not applicable to existing series: ',paste(bad,collapse=', '),call.=FALSE)
- incompatible<-names(Filter(function(key)!any(vapply(applicable,function(type).pe_supports_native_property(type,key,common[[key]]),logical(1))),setNames(as.list(names(common)),names(common))))
- if(length(incompatible))stop('Nested configuration not applicable to existing series: ',paste(incompatible,collapse=', '),call.=FALSE)
  entries<-lapply(ss,function(s)list(type=s$type));changed<-logical(length(ss))
- for(i in seq_along(ss)) {
-  n<-.vi_cfg_header()$series_types[[ss[[i]]$type]];allowed<-names(.vi_cfg_record("nodes", n)$keys)
-  selected<-intersect(names(common),allowed)
-  selected<-selected[vapply(selected,function(key).pe_supports_native_property(ss[[i]]$type,key,common[[key]]),logical(1))]
-  patch<-common[selected]
-  if(length(patch)){entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE}
+ if (length(common)) {
+  types <- unique(c(applicable,vapply(ss,function(s)s$type,character(1))))
+  fields <- setNames(lapply(types,.pe_series_property_names),types)
+  allowed <- unique(unlist(fields[applicable],use.names=FALSE))
+  bad <- setdiff(names(common),allowed)
+  if(length(bad))stop('Configuration properties not applicable to existing series: ',paste(bad,collapse=', '),call.=FALSE)
+  selected <- setNames(lapply(types,function(type) {
+   keys <- intersect(names(common),fields[[type]])
+   keys[vapply(keys,function(key).pe_supports_native_property(type,key,common[[key]]),logical(1))]
+  }),types)
+  incompatible <- setdiff(names(common),unlist(selected[applicable],use.names=FALSE))
+  if(length(incompatible))stop('Nested configuration not applicable to existing series: ',paste(incompatible,collapse=', '),call.=FALSE)
+  for(i in seq_along(ss)) {
+   patch <- common[selected[[ss[[i]]$type]]]
+   if(length(patch)){entries[[i]]<-.vi_object_merge(entries[[i]],patch);changed[[i]]<-TRUE}
+  }
  }
  for(config in targeted) {
   if(!identical(attr(config,'pe_constructor'),'series'))stop('Use SeriesParams(...)',call.=FALSE)
