@@ -139,9 +139,12 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
    if(is.null(authored$font_size))authored$font_size<-entry$native$textStyle$fontSize
   }
   design<-do.call(vi_design,authored)
-  if(entry$kind!="theme")design$native<-.vi_object_merge(entry$native,design$native)
- }
- design<-do.call(vi_design,design);.vi_hl_named(native,"native")
+  if(entry$kind!="theme") {
+   design$native<-.vi_object_merge(entry$native,design$native)
+   .vi_hl_named(design$native,"native")
+  }
+ } else design<-do.call(vi_design,design)
+ .vi_hl_named(native,"native")
  if(inherits(chart,"vi_tabs")) {
   chart$widgets<-lapply(chart$widgets,vi_design_apply,design=reference,registry=registry,native=native);return(chart)
  }

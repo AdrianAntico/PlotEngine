@@ -209,6 +209,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   if (is.list(value)) {
     if (.vi_cfg_is_tuple_grid(value) || .vi_cfg_is_scalar_array(value)) return(NULL)
     for (child in value) {
+      if (is.null(attributes(child)) && typeof(child) %in% c("double","integer","logical","character")) next
       reason <- .vi_cfg_hostile(child)
       if (!is.null(reason)) return(reason)
     }

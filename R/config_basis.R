@@ -868,8 +868,11 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     }
     replacing <- inherits(item, "vi_replace")
     if (replacing) item <- item$value
-    merging_object <- !replacing && .vi_cfg_is_object(item) && (is.null(base[[nm]]) || .vi_cfg_is_object(base[[nm]]))
-    component <- !replacing && nm %in% components && (.vi_cfg_is_object(item) || .vi_cfg_components_of(item))
+    object_item <- !replacing && .vi_cfg_is_object(item)
+    component <- !replacing && nm %in% components && (object_item || .vi_cfg_components_of(item))
+    # Component arrays have their own merge below. Either kind of object has
+    # the same ownership check, so inspect the base only for ordinary objects.
+    merging_object <- !component && object_item && (is.null(base[[nm]]) || .vi_cfg_is_object(base[[nm]]))
     if (respect && .vi_basis_blocked(own, child, merging_object || component)) {
       if (!is.null(state)) state$displaced <- unique(c(state$displaced, child))
       next
