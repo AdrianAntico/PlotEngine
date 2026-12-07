@@ -93,7 +93,7 @@
   if(length(lines))paste(unlist(lines,use.names=FALSE),collapse="\n") else NULL
 }
 
-.vi_config_resolve_chart <- function(chart) {
+.vi_config_resolve_chart <- function(chart, option_only=FALSE) {
   config<-.vi_config_validate(chart$specification$configuration)
   if(!is.null(chart$specification$presentation))
     .vi_parameter_error("presentation","contains two retained presentation systems","Use vi_configure() or vi_style() to replace the profile through its public API")
@@ -116,8 +116,11 @@
   }
   # Theme metrics from the basis merge. Scientific rows stay leaves, and this
   # scratch option is not the chart. The following resolve checks supplied fields.
+  # Only these component families feed the preview's typography and color
+  # decisions below. Keep the full base for the final validated merge.
+  preview_base <- base[intersect(names(base), c("title","textStyle","backgroundColor","color","visualMap","series"))]
   preview <- .vi_basis_resolve(
-    reusable = vi_config_reuse("admitted-preview", base),
+    reusable = vi_config_reuse("admitted-preview", preview_base),
     theme = theme,
     allow_unknown = TRUE,
     validate = FALSE, option_only = TRUE
@@ -125,7 +128,7 @@
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
   if(!is.null(config$native$series)&&!inherits(config$native$series,'vi_replace')&&any(vapply(.vi_config_components(config$native$series),function(part)!is.null(part$id)||!is.null(part$name),logical(1))))config$native$series<-.vi_native_series_align(series,config$native$series)
   targets<-vapply(series,function(s)if(is.null(s$name))"" else s$name,"")
-  config<-.vi_config_targets(config,unique(targets[nzchar(targets)]))
+  config<-.vi_config_targets(config,unique(targets[nzchar(targets)]),validated=TRUE)
   title<-if(isTRUE(config$title)).vi_config_auto_title(core$specification) else if(is.null(config$title)||identical(config$title,FALSE))"" else config$title
   ordinary<-list(title=list(text=title))
   reading<-.vi_chart_reading(core)
@@ -428,7 +431,7 @@
     }
   }
   resolved<-.vi_basis_resolve(user=user_native,family=family,reusable=vi_config_reuse("admitted-chart",base),
-    theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE,validate=TRUE)
+    theme=theme,series=if(length(overrides))overrides else NULL,allow_unknown=TRUE,validate=TRUE,option_only=option_only)
   # Native label layout moves ink only; node values and supplied positions stay
   # byte-for-byte unchanged. Authored label positions/layouts remain authoritative.
   own_series<-.vi_config_components(config$native$series)
@@ -531,7 +534,7 @@
 }
 
 .vi_plot_option_compute <- function(x) {
-  out <- if (is.null(x$specification$configuration)) .vi_plot_option_base(x) else .vi_config_resolve_chart(x)$option
+  out <- if (is.null(x$specification$configuration)) .vi_plot_option_base(x) else .vi_config_resolve_chart(x,option_only=TRUE)$option
   out <- .vi_grouped_layer_overrides(out,x)
   out <- .vi_orient_option(out, x$specification[["orientation"]], if (is.null(x$specification$orientation_native)) list() else x$specification$orientation_native)
   out <- .vi_nav_apply_window(out, x$specification$navigation)

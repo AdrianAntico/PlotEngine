@@ -256,8 +256,8 @@ vi_config_update <- function(config,...) {
 }
 # Match rendered target names before application. Helpers and uncertainty-band
 # support series do not become implicit style targets.
-.vi_config_targets <- function(config,targets) {
-  config<-.vi_config_validate(config)
+.vi_config_targets <- function(config,targets,validated=FALSE) {
+  if (!validated) config<-.vi_config_validate(config)
   unknown<-setdiff(names(config$series),targets)
   if(length(unknown)) .vi_parameter_error("series style",paste("unknown target",paste(unknown,collapse=", ")),
     paste("Available rendered targets:",if(length(targets))paste(targets,collapse=", ") else "none"))

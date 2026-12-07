@@ -119,6 +119,7 @@ vi_customize <- function(chart,title=NULL,theme=NULL,palette=NULL,x_label=NULL,y
     provided<-setdiff(provided,c("series","line_width","line_type","show_symbol","symbol_size"))
   } else if("line_type"%in%provided)stop("VI_SERIES: use series= with line_type",call.=FALSE)
   if("native"%in%provided&&inherits(chart,"vi_visualization")&&is.list(native$series)&&length(native$series)&&
+     !(isTRUE(attr(chart,"vi_design_hold")) && isTRUE(attr(chart,"vi_design_single_series"))) &&
      !inherits(native$series,c("vi_replace","vi_clear","vi_null"))) {
     current<-.vi_config_components(vi_plot_option(chart)$series)
     parts<-.vi_config_components(native$series)

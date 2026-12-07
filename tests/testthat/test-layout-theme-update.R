@@ -8,6 +8,7 @@ test_that("theme and scalar Cartesian layout agree with sequential owner updates
                      YAxisParams=YAxisParams(nameGap=56))
       sequential <- do.call(Update,c(list(chart=Update(original,theme=theme)),layout))
       combined <- do.call(Update,c(list(chart=original,theme=theme),layout))
+      expect_null(attr(combined,"vi_design_single_series",exact=TRUE))
       expect_identical(PlotOption(combined),PlotOption(sequential))
       path <- tempfile(fileext=".rds")
       Save(combined,path)

@@ -624,9 +624,17 @@ vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()
   # from merging that base a second time. The resolved option then matches the
   # chart design_apply returns, instead of an intermediate spec.
   chart$specification$design_base_native<-.vi_object_merge(if(is.null(prior))list() else prior,native)
+  # Customize only needs the current series count to pad a positional patch.
+  # In this synchronous theme edit, controls, geometry and stroke paint cannot
+  # add a series to an ordinary single Cartesian line, scatter or bar.
+  simple <- identical(chart$specification$kind,"cartesian") &&
+    length(option$series)==1L && is.list(option$series[[1L]]) &&
+    length(option$series[[1L]]$type)==1L && option$series[[1L]]$type %in% c("line","scatter","bar")
+  attr(chart,"vi_design_single_series") <- isTRUE(simple)
   attr(chart,"vi_design_hold")<-TRUE
   chart<-vi_customize(chart,theme=vi_config_theme(series=series),native=.vi_presentation_merge(patch,explicit))
   attr(chart,"vi_design_hold")<-NULL
+  attr(chart,"vi_design_single_series")<-NULL
   # Keep the small authored design recipe; changing supplied groups/categories
   # must recompute display patches, never reuse old series names or axis data.
   chart$specification$design_recipe<-list(design=reference,registry=registry)
