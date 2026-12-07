@@ -894,7 +894,7 @@ Panel <- function(chart,row=NULL,col=NULL,rowspan=1L,colspan=1L,height='auto')vi
  if(inherits(data,c('vi_visualization','htmlwidget')))stop('Construct from supplied observations; use Update for retained charts',call.=FALSE)
  engine<-.pe_family_engines[[family]]
  if(is.null(engine))stop('Family migration is not yet implemented: ',family,call.=FALSE)
- roles<-names(.pe_authority()$public_api$family_roles[[family]])
+ roles<-names(.vi_cfg_header()$public_api$family_roles[[family]])
  args<-values[intersect(names(values),roles)]
  args<-Filter(Negate(is.null),args)
  remap<-switch(family,Candles=c(open='Open',close='Close',low='Low',high='High'),Boxes=c(q1='q1',q3='q3'),NULL)
@@ -1068,8 +1068,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
  # Native scientific painters may carry generated ink inside each row. Compare
  # every observation/identity/coordinate after removing only native row styles;
  # keep the ordinary guard unchanged for all other update paths.
- authority<-.pe_authority()$public_api$constructors
- style_keys<-list(itemStyle=names(authority$itemStyle$properties),lineStyle=names(authority$lineStyle$properties))
+ style_keys<-lapply(c(itemStyle="itemStyle",lineStyle="lineStyle"),function(name) names(.vi_cfg_record("parameters",name)$properties))
  scientific_rows<-function(option) {
   ss<-.vi_config_components(option$series)
   for(i in seq_along(ss))if(is.list(ss[[i]]$data)&&!is.data.frame(ss[[i]]$data))
@@ -1096,7 +1095,7 @@ DataOnlyOption <- function(data,kind="interval",label=NULL,estimate=NULL,lower=N
   if(changed_rows)ss[[i]]$data<-rows
  }
  patch$series<-ss
- for(key in .vi_cfg_chr(.pe_authority()$axis_components))if(!is.null(patch[[key]])) {
+ for(key in .vi_cfg_chr(.vi_cfg_header()$axis_components))if(!is.null(patch[[key]])) {
   aa<-.vi_config_components(patch[[key]])
   for(i in seq_along(aa))aa[[i]]$data<-NULL
   patch[[key]]<-aa

@@ -200,7 +200,7 @@
 
 #' Copy the browser runtime a host page loads before VIR.mount
 #'
-#' @param path Directory that receives the scripts. Missing parents are created.
+#' @param path Directory that receives the scripts. Omit to inspect installed source paths without copying files.
 #' @param overwrite Replace an existing file whose bytes differ. Identical files stay.
 #' @return Invisible list with \code{path}, \code{scripts} in load order, and \code{files}.
 #' @details The scripts are the installed PlotEngine runtime, including ECharts GL,
@@ -208,22 +208,26 @@
 #'   order, then call \code{VIR.mount}. This does not write a standalone page;
 #'   \code{Export} remains that document.
 #' @export
-Assets <- function(path, overwrite=FALSE) {
-  .vi_parameter_text(path, "path", FALSE)
+Assets <- function(path=NULL, overwrite=FALSE) {
   .vi_parameter_flag(overwrite, "overwrite")
+  mapping <- .pe_asset_map()
+  sources <- setNames(file.path(system.file(package="PlotEngine", mustWork=TRUE), unname(mapping)), names(mapping))
+  missing <- names(sources)[!file.exists(sources)]
+  if (length(missing)) stop("VI_ASSETS: installed runtime file missing: ", missing[[1L]], call.=FALSE)
+  scripts <- setdiff(names(mapping), c("LICENSE", "LICENSE.echarts", "NOTICE.echarts", "LICENSE.echarts-gl"))
+  if (is.null(path)) return(list(sources=sources, scripts=scripts, files=names(mapping)))
+  .vi_parameter_text(path, "path", FALSE)
   if (file.exists(path) && !dir.exists(path)) stop("VI_ASSETS: path is a file; supply a directory", call.=FALSE)
   if (!dir.exists(path) && !dir.create(path, recursive=TRUE, showWarnings=FALSE)) stop("VI_ASSETS: cannot create directory", call.=FALSE)
-  mapping <- .pe_asset_map()
-  for (name in names(mapping)) {
-    source <- system.file(mapping[[name]], package="PlotEngine")
-    if (!nzchar(source)) stop("VI_ASSETS: installed runtime file missing: ", name, call.=FALSE)
+  for (name in names(sources)) {
+    source <- sources[[name]]
     dest <- file.path(path, name)
-    if (file.exists(dest) && !.pe_same_file(source, dest) && !isTRUE(overwrite)) stop("VI_ASSETS: existing file differs; choose a new directory or overwrite=TRUE", call.=FALSE)
-    if (!file.exists(dest) || !.pe_same_file(source, dest)) {
-      if (!file.copy(source, dest, overwrite=TRUE)) stop("VI_ASSETS: copy failed: ", name, call.=FALSE)
+    if (file.exists(dest)) {
+      if (.pe_same_file(source, dest)) next
+      if (!overwrite) stop("VI_ASSETS: existing file differs; choose a new directory or overwrite=TRUE", call.=FALSE)
     }
+    if (!file.copy(source, dest, overwrite=TRUE)) stop("VI_ASSETS: copy failed: ", name, call.=FALSE)
   }
-  scripts <- setdiff(names(mapping), c("LICENSE", "LICENSE.echarts", "NOTICE.echarts", "LICENSE.echarts-gl"))
   invisible(list(path=normalizePath(path, winslash="/", mustWork=TRUE), scripts=scripts, files=names(mapping)))
 }
 
@@ -241,12 +245,18 @@ Assets <- function(path, overwrite=FALSE) {
 #'   available in the host page unless the host sets \code{data-vi-sizing="host"}
 #'   or \code{data-vi-resize="off"}. Toolbox, zoom, selection, theme, and playback
 #'   stay on the native chart.
+#' @param options_only Return the mounted options in leaf order, including supplied datasets.
 #' @export
-Mount <- function(chart) {
+Mount <- function(chart, options_only=FALSE) {
+  if (!is.logical(options_only) || length(options_only) != 1L || is.na(options_only))
+    stop("VI_MOUNT: options_only must be TRUE or FALSE", call.=FALSE)
+  if (options_only && inherits(chart, c("vi_visualization", "vi_chart", "plotengine")))
+    return(list(.pe_mount_widget(chart)$x$option))
   if (is.null(chart)) stop("VI_MOUNT: requires a retained chart, widget or composition", call.=FALSE)
   state <- .pe_mount_state()
   markup <- .pe_mount_node(chart, state, framed=TRUE)
   if (!length(state$charts)) stop("VI_MOUNT: chart produced no mountable leaf", call.=FALSE)
+  if (options_only) return(lapply(state$charts, function(item) item$value$option))
   if (length(state$css) || inherits(chart, c("vi_board", "vi_tabs", "vi_sections", "vi_chart_layout"))) {
     markup <- paste0("<style>", .pe_mount_style(), paste(state$css, collapse=""), "</style>", markup)
   }

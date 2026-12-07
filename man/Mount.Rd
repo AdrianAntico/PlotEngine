@@ -5,8 +5,9 @@
 Return the record a host page passes to \code{VIR.mount}. The chart is mounted
 in the host document. \code{Export} remains the standalone htmlwidget page.
 }
-\usage{Mount(chart)}
+\usage{Mount(chart, options_only = FALSE)}
 \arguments{
+\item{options_only}{If TRUE, return the list of mounted options in leaf order, including supplied datasets.}
 \item{chart}{A retained chart, PlotEngine widget, board, tabs, sections, or layout.}
 }
 \value{

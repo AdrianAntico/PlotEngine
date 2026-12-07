@@ -11,12 +11,15 @@ test_that("Discover lists the host-page operations", {
   expect_true(all(c("Assets", "Mount") %in% index$operations))
   expect_true(all(c("Assets", "Mount") %in% getNamespaceExports("PlotEngine")))
   expect_identical(names(formals(Assets)), c("path", "overwrite"))
-  expect_identical(names(formals(Mount)), "chart")
+  expect_identical(names(formals(Mount)), c("chart", "options_only"))
 })
 
 test_that("Assets copies the runtime and refuses a different existing file", {
   root <- tempfile("pe-assets-")
   receipt <- Assets(root)
+  sources <- Assets()
+  expect_identical(sources$scripts,receipt$scripts)
+  expect_identical(unname(tools::md5sum(sources$sources)),unname(tools::md5sum(file.path(root,receipt$files))))
   expect_true(all(file.exists(file.path(root, receipt$scripts))))
   expect_true(file.exists(file.path(root, "r-mount.js")))
   expect_true(file.exists(file.path(root, "plotengine.js")))
@@ -45,6 +48,7 @@ test_that("Mount keeps supplied values, tools, and the resize frame without copy
   prepared <- chart$prepared$data
   prepared_addr <- if (data.table::is.data.table(prepared)) data.table::address(prepared) else NA_character_
   record <- Mount(chart)
+  expect_identical(Mount(chart, options_only=TRUE), lapply(record$charts, function(leaf) leaf$value$option))
   expect_s3_class(record, "vi_mount")
   expect_identical(record$contract, "plotengine.mount")
   expect_identical(data.table::address(d), addr)

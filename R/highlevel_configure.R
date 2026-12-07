@@ -683,6 +683,25 @@
   invisible(TRUE)
 }
 
+.vi_publication_option <- function(chart, revision) {
+  cache <- .vi_cfg_env$publication_cache
+  if (is.null(cache) || is.null(revision) || isTRUE(.vi_cfg_env$force_resolve))
+    return(.vi_plot_option_compute(chart))
+  if (is.null(cache$options)) {
+    cache$options <- new.env(hash=TRUE, parent=emptyenv())
+    cache$option_bytes <- 0
+  }
+  saved <- cache$options[[revision]]
+  if (!is.null(saved)) return(.vi_resolution_copy(saved))
+  option <- .vi_plot_option_compute(chart)
+  bytes <- as.numeric(utils::object.size(option))
+  if (cache$option_bytes + bytes <= 2*1024^2) {
+    cache$options[[revision]] <- .vi_resolution_copy(option)
+    cache$option_bytes <- cache$option_bytes + bytes
+  }
+  option
+}
+
 .vi_resolution_store <- function(chart, option = NULL) {
   if (!inherits(chart, "vi_visualization")) return(chart)
   if (isTRUE(.vi_cfg_env$force_resolve)) option <- NULL
@@ -695,7 +714,7 @@
       chart$resolution <- list(revision = revision, option = slot$option)
       return(chart)
     }
-    option <- .vi_plot_option_compute(chart)
+    option <- .vi_publication_option(chart, revision)
   }
   .vi_cfg_env$option_slot <- list(revision = revision, option = option)
   chart$resolution <- list(revision = revision, option = option)
@@ -728,7 +747,7 @@ vi_plot_option <- function(x) .vi_chart_try({
     slot <- .vi_cfg_env$option_slot
     if (is.list(slot) && identical(slot$revision, revision)) return(.vi_resolution_copy(slot$option))
   }
-  out <- .vi_plot_option_compute(x)
+  out <- .vi_publication_option(x, revision)
   if (configured) .vi_cfg_env$option_slot <- list(revision = revision, option = out)
   out
 })

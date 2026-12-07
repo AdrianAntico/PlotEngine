@@ -31,12 +31,26 @@ vi_design_registry <- function() list(contract="plotengine.designs",version="1.0
  validated <- list()
  function(registry) {
   if (exists(".pe_curated_registry", inherits=TRUE) && identical(registry, .pe_curated_registry)) return(invisible(registry))
+  # In a derived theme the bundled entries have already passed this same check.
+  # Preserve the full validation route for unusual containers and duplicate names.
+  original <- registry
+  entries <- if (is.list(registry) && !is.object(registry)) registry$entries
+  if (exists(".pe_curated_registry", inherits=TRUE) && is.list(registry) &&
+      !is.object(registry) && is.list(entries) && !is.object(entries) &&
+      identical(names(attributes(entries)), "names") &&
+      !anyNA(names(entries)) && all(nzchar(names(entries))) && !anyDuplicated(names(entries))) {
+    known <- .pe_curated_registry$entries
+    keep <- !vapply(names(entries), function(name)
+      !is.null(known[[name]]) && identical(entries[[name]], known[[name]],
+        num.eq=FALSE, single.NA=FALSE), logical(1))
+    registry$entries <- entries[keep]
+  }
   key <- serialize(registry, NULL, version=3L)
   if (!any(vapply(validated, identical, logical(1), key))) {
    .vi_validate_registry(registry)
    validated <<- head(c(list(key), validated), 8L)
   }
-  invisible(registry)
+  invisible(original)
  }
 })
 vi_design_register <- function(registry,name,settings=list(),native=list(),

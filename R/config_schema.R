@@ -57,6 +57,25 @@
   schema
 }
 
+.vi_cfg_validation_schema <- function() {
+  if (!.vi_cfg_image_current()) return(.vi_cfg_schema())
+  if (is.null(.vi_cfg_env$validation_schema)) {
+    header <- .vi_cfg_header()
+    header$nodes <- new.env(hash=TRUE,parent=emptyenv())
+    .vi_cfg_env$validation_schema <- header
+  }
+  .vi_cfg_env$validation_schema
+}
+
+.vi_cfg_node <- function(schema, name) {
+  nodes <- schema$nodes
+  node <- nodes[[name]]
+  if (!is.null(node) || !is.environment(nodes)) return(node)
+  node <- .vi_cfg_record("nodes", name)
+  if (!is.null(node)) nodes[[name]] <- node
+  node
+}
+
 .vi_cfg_chr <- function(x) {
   if (is.null(x) || !length(x)) character() else as.character(unlist(x, use.names = FALSE))
 }
@@ -101,7 +120,7 @@ vi_config_schema <- function() {
 #' @return A sorted character vector of schema keys. This is metadata, not an
 #'   argument list.
 vi_config_keys <- function(component = NULL, series_type = NULL) {
-  schema <- .vi_cfg_schema()
+  schema <- .vi_cfg_validation_schema()
   if (!is.null(series_type)) {
     if (!is.character(series_type) || length(series_type) != 1L || is.na(series_type)) {
       stop("CONFIG_SCHEMA: series_type must be one series type name.", call. = FALSE)
@@ -113,27 +132,27 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
       if (is.null(node)) {
         stop("CONFIG_SCHEMA: unknown series type.", call. = FALSE)
       }
-      return(sort(names(schema$nodes[[node]]$keys)))
+      return(sort(names(.vi_cfg_node(schema, node)$keys)))
     }
     if (identical(component, "series")) {
-      return(sort(names(schema$nodes[[schema$series_any]]$keys)))
+      return(sort(names(.vi_cfg_node(schema, schema$series_any)$keys)))
     }
-    return(sort(names(schema$nodes[[schema$root]]$keys)))
+    return(sort(names(.vi_cfg_node(schema, schema$root)$keys)))
   }
   if (!is.character(component) || length(component) != 1L || is.na(component) || !nzchar(component)) {
     stop("CONFIG_SCHEMA: component must be one option name.", call. = FALSE)
   }
-  root_keys <- schema$nodes[[schema$root]]$keys
+  root_keys <- .vi_cfg_node(schema, schema$root)$keys
   spec <- root_keys[[component]]
   if (is.null(spec)) {
-    if (!is.null(schema$nodes[[component]])) {
-      return(sort(names(schema$nodes[[component]]$keys)))
+    if (!is.null(.vi_cfg_node(schema, component))) {
+      return(sort(names(.vi_cfg_node(schema, component)$keys)))
     }
     stop("CONFIG_SCHEMA: unknown component.", call. = FALSE)
   }
   keys <- character()
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node)) keys <- union(keys, names(node$keys))
   }
   sort(keys)
@@ -168,7 +187,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_kinds_of <- function(schema, spec) {
   kinds <- .vi_cfg_chr(spec$kinds)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node$primitives)) kinds <- union(kinds, .vi_cfg_chr(node$primitives))
   }
   kinds
@@ -217,7 +236,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_may_array <- function(schema, spec) {
   if (isTRUE(spec$array)) return(TRUE)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node) && isTRUE(node$array)) return(TRUE)
   }
   FALSE
@@ -230,7 +249,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   kinds <- character()
   found <- FALSE
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (is.null(node) || is.null(node$array_kinds)) next
     found <- TRUE
     kinds <- union(kinds, .vi_cfg_chr(node$array_kinds))
@@ -242,7 +261,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_nested <- function(schema, spec) {
   if (isTRUE(spec$nested)) return(TRUE)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node) && isTRUE(node$nested)) return(TRUE)
   }
   FALSE
@@ -251,7 +270,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_nested_kinds <- function(schema, spec) {
   kinds <- .vi_cfg_chr(spec$nested_kinds)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node$nested_kinds)) kinds <- union(kinds, .vi_cfg_chr(node$nested_kinds))
   }
   kinds
@@ -260,7 +279,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_nested_refs <- function(schema, spec) {
   refs <- .vi_cfg_chr(spec$nested_refs)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (!is.null(node$nested_refs)) refs <- union(refs, .vi_cfg_chr(node$nested_refs))
   }
   refs
@@ -289,7 +308,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 # an open index signature. A primitive alias is not an object alternative.
 .vi_cfg_object_alternative <- function(schema, spec) {
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (is.null(node)) next
     if (isTRUE(node$open) || length(node$keys)) return(TRUE)
   }
@@ -298,7 +317,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 
 .vi_cfg_schema_gap <- function(schema, spec) {
   names <- .node_names_for(schema, spec)
-  length(names) > 0L && any(vapply(names, function(name) is.null(schema$nodes[[name]]), logical(1)))
+  length(names) > 0L && any(vapply(names, function(name) is.null(.vi_cfg_node(schema, name)), logical(1)))
 }
 
 .vi_cfg_validate_object <- function(value, node_names, schema, path, report, allow_unknown) {
@@ -306,7 +325,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
   known <- FALSE
   open <- FALSE
   for (name in node_names) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (is.null(node)) next
     known <- TRUE
     if (isTRUE(node$open)) open <- TRUE
@@ -317,7 +336,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
     child <- if (nzchar(path)) paste0(path, ".", nm) else nm
     spec <- NULL
     for (name in node_names) {
-      node <- schema$nodes[[name]]
+      node <- .vi_cfg_node(schema, name)
       if (!is.null(node$keys[[nm]])) {
         spec <- node$keys[[nm]]
         break
@@ -430,7 +449,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_primitive_object_array <- function(schema, spec) {
   if (.vi_cfg_nested(schema, spec)) return(FALSE)
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (is.null(node)) next
     if (length(.vi_cfg_chr(node$primitives)) && length(node$keys)) return(TRUE)
   }
@@ -472,7 +491,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 .vi_cfg_alternatives <- function(schema, spec) {
   found <- list()
   for (name in .node_names_for(schema, spec)) {
-    node <- schema$nodes[[name]]
+    node <- .vi_cfg_node(schema, name)
     if (is.null(node) || is.null(node$alternatives)) next
     for (alt in node$alternatives) found[[length(found) + 1L]] <- alt
   }
@@ -872,7 +891,7 @@ vi_config_validate <- function(option, allow_unknown = FALSE, on_invalid = c("re
     stop("CONFIG_SCHEMA: allow_unknown must be TRUE or FALSE.", call. = FALSE)
   }
   report <- .vi_cfg_report_new()
-  .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+  .vi_cfg_validate_root(option, .vi_cfg_validation_schema(), report, allow_unknown)
   out <- .vi_cfg_report_list(report)
   if (identical(on_invalid, "refuse") && length(out$invalid)) {
     stop(paste0("CONFIG_INVALID: ", paste(vapply(out$invalid, function(item) {

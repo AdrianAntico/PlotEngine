@@ -82,8 +82,7 @@ perTarget <- function(values) {
 .pe_nested_compatible <- function(value,spec,element=FALSE) {
  if(!inherits(value,'pe_configuration'))return(TRUE)
  refs<-c(if(element)unlist(spec$array_refs) else unlist(spec$refs),spec$node)
- nodes<-.pe_authority()$nodes
- candidates<-Filter(function(n)length(n$keys)>0L,nodes[intersect(refs,names(nodes))])
+ candidates<-Filter(function(n)length(n$keys)>0L,lapply(unique(refs),function(ref) .vi_cfg_record("nodes",ref)))
  if(!length(candidates))return(TRUE) # Native opaque/undeclared unions remain audit items.
  actual<-names(value);rec<-.vi_cfg_record("parameters", attr(value,'pe_constructor'));actual<-setdiff(actual,unlist(rec$targets));actual<-vapply(actual,function(k){m<-rec$mappings[[k]];if(is.null(m))k else strsplit(m,'.',fixed=TRUE)[[1L]][[1L]]},'')
  any(vapply(candidates,function(n)isTRUE(n$open)||!is.null(n$native_index_signature)||all(actual%in%names(n$keys)),logical(1)))

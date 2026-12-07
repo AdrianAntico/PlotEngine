@@ -1035,7 +1035,7 @@ vi_resolve_config <- function(user = list(),
   # option returned to the caller. The following resolve validates that option.
   # Direct vi_resolve_config() calls always validate.
   if (!isTRUE(.vi_cfg_env$preview_merge)) {
-    .vi_cfg_validate_root(option, .vi_cfg_schema(), report, allow_unknown)
+    .vi_cfg_validate_root(option, .vi_cfg_validation_schema(), report, allow_unknown)
   }
   if (!is.null(option[["dataset"]])) {
     option["dataset"] <- list(.vi_cfg_seal_datasets(option[["dataset"]]))
