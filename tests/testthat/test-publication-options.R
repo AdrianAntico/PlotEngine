@@ -39,3 +39,17 @@ test_that("published option reuse isolates edits and ends with the export", {
   })
   expect_null(n$.vi_cfg_env$publication_cache)
 })
+
+test_that("option-only resolution preserves options and leaves diagnostics available", {
+  n <- asNamespace("PlotEngine")
+  WithOptionCache({
+    for (option in list(list(), list(xAxis=list(type="category"), yAxis=list(type="value")),
+                        list(series=list(list(type="line",data=c(2,4,8)))))) {
+      preview <- n$.vi_basis_resolve(user=option, validate=FALSE, option_only=TRUE)
+      inspected <- n$.vi_basis_resolve(user=option, validate=FALSE)
+      expect_identical(names(preview), "option")
+      expect_identical(preview$option, inspected$option)
+      expect_s3_class(inspected$report, "vi_config_report")
+    }
+  })
+})

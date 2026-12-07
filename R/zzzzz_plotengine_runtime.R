@@ -997,7 +997,7 @@ Snapshot <- function(handle,columns=2L,linked_selection=TRUE)vi_snapshot(handle,
   tokens<-if(length(token_names)).vi_theme_tokens(semantic[token_names]) else list()
   return(.vi_theme_value(name,extends=extends,colors=semantic$colors,settings=fill_settings,native=tokens))
  }
- components<-list();for(rec in .vi_cfg_header()$public_api$charts)components<-modifyList(components,rec$components)
+ components <- .pe_update_components()
  kinds<-names(.vi_cfg_header()$series_types)
  option<-list(series=lapply(kinds,function(k)list(type=k,id=k,name=k)),xAxis=list(type='value'),yAxis=list(type='value'))
  patch<-.pe_patch(option,values,components)

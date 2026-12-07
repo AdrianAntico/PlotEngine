@@ -712,10 +712,11 @@ vi_design_combine <- function(registry,names) {
 
 # Built-in values use the existing portable design contract and native theme registration.
 vi_designs <- local({
+  path <- NULL
   previous <- NULL
   registry <- NULL
   function() {
-    path <- system.file("designs", "curated.json", package="PlotEngine", mustWork=TRUE)
+    if (is.null(path)) path <<- system.file("designs", "curated.json", package="PlotEngine", mustWork=TRUE)
     content <- readLines(path, warn=FALSE, encoding="UTF-8")
     if (!identical(content, previous)) {
       registry <<- if (identical(content, .pe_curated_content)) .pe_curated_registry else vi_design_import(text=paste(content, collapse="\n"))

@@ -120,7 +120,7 @@
     reusable = vi_config_reuse("admitted-preview", base),
     theme = theme,
     allow_unknown = TRUE,
-    validate = FALSE
+    validate = FALSE, option_only = TRUE
   )$option
   series<-.vi_config_components(base$series);preview_series<-.vi_config_components(preview$series)
   if(!is.null(config$native$series)&&!inherits(config$native$series,'vi_replace')&&any(vapply(.vi_config_components(config$native$series),function(part)!is.null(part$id)||!is.null(part$name),logical(1))))config$native$series<-.vi_native_series_align(series,config$native$series)

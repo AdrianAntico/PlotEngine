@@ -923,7 +923,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
                               theme = NULL,
                               defaults = NULL,
                               allow_unknown = TRUE,
-                              validate = TRUE) {
+                              validate = TRUE, option_only = FALSE) {
   if (is.null(user)) user <- list()
   vi_reject_foreign(user)
   .vi_cfg_check_object(user, "user option")
@@ -971,6 +971,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
       if (isTRUE(.vi_cfg_env$basis_oracle_stop)) .vi_cfg_stop("BASIS_MISMATCH", .vi_cfg_env$basis_mismatch)
     }
   }
+  if (option_only) return(list(option = option))
   findings <- if (!is.null(user_findings)) user_findings else data.frame(reason = character(), path = character())
   unknown <- if (nrow(findings)) findings$path[!nzchar(findings$reason) & is.na(findings$parameter_id)] else character()
   explicit_null <- .vi_cfg_scan_null(option, "", character())
@@ -1028,11 +1029,11 @@ WithOptionCache <- function(expr) {
 }
 
 .vi_basis_resolve <- function(user=list(), series=NULL, family=NULL, reusable=NULL,
-                              theme=NULL, defaults=NULL, allow_unknown=TRUE, validate=TRUE) {
+                              theme=NULL, defaults=NULL, allow_unknown=TRUE, validate=TRUE, option_only=FALSE) {
   cache <- .vi_cfg_env$publication_cache
-  compute <- function() .vi_basis_compute(user,series,family,reusable,theme,defaults,allow_unknown,validate)
+  compute <- function() .vi_basis_compute(user,series,family,reusable,theme,defaults,allow_unknown,validate,option_only)
   if (is.null(cache) || isTRUE(.vi_cfg_env$basis_oracle) || isTRUE(.vi_cfg_env$force_resolve)) return(compute())
-  args <- list(user,series,family,reusable,theme,defaults,allow_unknown,validate)
+  args <- list(user,series,family,reusable,theme,defaults,allow_unknown,validate,option_only)
   # Scope reuse to small declarative layers. Skip object graphs with reference
   # semantics; both key and value are snapshots, independent of caller edits.
   if (as.numeric(utils::object.size(args)) > 1048576) return(compute())
