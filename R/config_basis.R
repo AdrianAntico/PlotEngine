@@ -415,6 +415,92 @@ vi_config_inspect <- function(chart, path = NULL) {
   rows
 }
 
+.vi_empty_findings <- function() data.frame(
+    path = character(), supplied_type = character(), supplied_value = character(),
+    expected = character(), family = character(), status = character(), reason = character(),
+    suggestion = character(), parameter_id = character(), stringsAsFactors = FALSE
+  )
+
+# An ordinary option object with unchanged keys has the same object rule.
+# Visit its changed children. Unchanged opaque data, array members and native
+# properties keep their original validation path. All other shapes use the
+# canonical classifier, including callback and sentinel handling.
+.vi_changed_field_rows <- function(old, value, path, rows) {
+  if (identical(old,value,num.eq=FALSE,single.NA=FALSE,attrib.as.set=FALSE)) return(rows)
+  if (typeof(old)=="list" && typeof(value)=="list" && !is.object(old) && !is.object(value) &&
+      length(old)==length(value) && identical(attributes(old),attributes(value)) &&
+      all(names(attributes(value)) %in% "names") && !.vi_basis_data_leaf(path)) {
+    keys <- names(value)
+    if (!is.null(keys) && all(nzchar(keys)) && !anyNA(keys) && !anyDuplicated(keys)) {
+      for (key in keys)
+        rows <- .vi_changed_field_rows(old[[key]],value[[key]],paste0(path,".",key),rows)
+      return(rows)
+    }
+    # A list consisting entirely of named objects is a component array on
+    # both sides; its length and its zero-based index paths are unchanged.
+    component <- function(x) typeof(x)=="list" && !is.object(x) && length(x)>0L && .vi_cfg_is_object(x)
+    if (is.null(keys) && length(value) && all(vapply(old,component,logical(1))) &&
+        all(vapply(value,component,logical(1)))) {
+      for (i in seq_along(value))
+        rows <- .vi_changed_field_rows(old[[i]],value[[i]],paste0(path,"[",i-1L,"]"),rows)
+      return(rows)
+    }
+  }
+  .vi_basis_flatten(value,path,rows)
+}
+
+# Only an exact, previously accepted, value-semantic field may skip the
+# diagnostic pass. Keep all fields participating in cross-field rules together.
+.vi_checked_fields <- function(option, basis, cache) {
+  keys <- names(option)
+  if (anyNA(keys) || anyDuplicated(keys) || any(!grepl("^[A-Za-z][A-Za-z0-9_]*$", keys)))
+    return(.vi_diagnose_fields(option, basis, TRUE, cache))
+  if (is.null(cache$accepted)) {
+    cache$accepted <- new.env(hash=TRUE,parent=emptyenv())
+    cache$accepted_bytes <- 0
+    ids <- c(basis$constraints$left_parameter_id, basis$constraints$right_parameter_id)
+    paths <- basis$rules$property_path[basis$rules$parameter_id %in% ids]
+    cache$coupled <- unique(sub("[.].*$", "", paths))
+  }
+  independent <- setdiff(keys,cache$coupled)
+  previous <- function(key) {
+    snapshots <- cache$accepted[[key]]
+    for (value in snapshots)
+      if (identical(value,option[[key]],num.eq=FALSE,single.NA=FALSE,attrib.as.set=FALSE))
+        return(TRUE)
+    FALSE
+  }
+  hits <- independent[vapply(independent,previous,logical(1))]
+  pending <- option[!keys %in% hits]
+  if (!length(pending)) return(.vi_empty_findings())
+  rows <- list()
+  compared <- FALSE
+  for (key in names(pending)) {
+    values <- cache$accepted[[key]]
+    if (length(values)) {
+      compared <- TRUE
+      rows <- .vi_changed_field_rows(values[[length(values)]],pending[[key]],key,rows)
+    } else {
+      rows <- .vi_basis_flatten(pending[[key]],key,rows)
+    }
+  }
+  findings <- .vi_diagnose_rows(rows,basis,TRUE)
+  if (nrow(findings)) {
+    if (length(hits) || compared) return(.vi_diagnose_fields(option,basis,TRUE,cache))
+    return(findings)
+  }
+  for (key in setdiff(independent,hits)) {
+    values <- cache$accepted[[key]]
+    if (length(values)>=4L || cache$accepted_bytes>=2097152) next
+    value <- option[[key]]
+    size <- as.numeric(utils::object.size(value))+128
+    if (size>131072 || cache$accepted_bytes+size>2097152 || !.vi_plain_option(value)) next
+    cache$accepted[[key]] <- c(values,list(data.table::copy(value)))
+    cache$accepted_bytes <- cache$accepted_bytes+size
+  }
+  findings
+}
+
 #' Diagnose explicit configuration without building a chart.
 #'
 #' Only the supplied option is checked. The check joins those paths to the
@@ -448,19 +534,26 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   }
   basis <- .pe_validation_basis
   if (!identical(basis$version, .vi_basis_version)) basis <- .vi_validation_basis(.vi_basis_load())
-  rows <- list()
   cache <- .vi_cfg_env$publication_cache
+  if (invalid_only && length(option) && !is.null(cache) &&
+      identical(basis$version,.vi_basis_version) && !isTRUE(.vi_cfg_env$basis_oracle))
+    return(.vi_checked_fields(option,basis,cache))
+  .vi_diagnose_fields(option,basis,invalid_only,cache)
+}
+
+.vi_diagnose_fields <- function(option,basis,invalid_only,cache) {
+  rows <- list()
   if (length(option) && !is.null(cache)) {
     for (nm in names(option))
       rows <- c(rows,.vi_publication_field_rows(option[[nm]], nm, cache))
   } else {
     for (nm in names(option)) rows <- .vi_basis_flatten(option[[nm]], nm, rows)
   }
-  empty <- data.frame(
-    path = character(), supplied_type = character(), supplied_value = character(),
-    expected = character(), family = character(), status = character(), reason = character(),
-    suggestion = character(), parameter_id = character(), stringsAsFactors = FALSE
-  )
+  .vi_diagnose_rows(rows,basis,invalid_only)
+}
+
+.vi_diagnose_rows <- function(rows,basis,invalid_only) {
+  empty <- .vi_empty_findings()
   if (!length(rows)) return(empty)
   supplied <- data.table::rbindlist(rows, use.names = TRUE, fill = TRUE)
   keep_rows <- nzchar(supplied$path) & supplied$value_type != "sentinel"

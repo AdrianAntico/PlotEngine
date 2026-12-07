@@ -16,3 +16,52 @@ test_that("scoped native resolutions are independent and track the full input", 
   expect_error(WithOptionCache(stop("interrupt export")),"interrupt export")
   expect_null(state$publication_cache)
 })
+
+test_that("accepted style fields preserve native diagnostics after edits and cross-field changes", {
+  diagnose <- function(x) .vi_config_diagnose(x, TRUE, TRUE)
+  option <- list(title=list(text="Original"), xAxis=list(min=1, max=4),
+                 legend=list(show=TRUE), customNative="shared")
+  changed <- option
+  changed$xAxis$max <- 0
+  style <- option
+  style$legend$show <- function() TRUE
+  collision <- option
+  collision[["xAxis.max"]] <- -1
+  series <- list(series=list(list(type="line",data=c(1,2)),list(type="scatter",data=c(3,4))))
+  inputs <- list(option,option,changed,style,collision,series,series,option)
+  expected <- lapply(inputs,diagnose)
+  actual <- WithOptionCache(lapply(inputs,diagnose))
+  expect_identical(actual,expected)
+  expect_true(any(expected[[3]]$status=="invalid"))
+  expect_true(any(expected[[4]]$status=="invalid"))
+  expect_true(any(expected[[4]]$path=="customNative"))
+  WithOptionCache({
+    expect_equal(nrow(diagnose(option)),0L)
+    mutated <- data.table::copy(option)
+    mutated$legend$show <- factor("invalid")
+    expect_true(any(diagnose(mutated)$status=="invalid"))
+    expect_equal(nrow(diagnose(option)),0L)
+  })
+})
+
+test_that("changing a nested parent property checks the exact edited path", {
+  diagnose <- function(option) .vi_config_diagnose(option,allow_unknown=TRUE,invalid_only=TRUE)
+  base <- list(legend=list(show=TRUE,textStyle=list(color="#abcdef",fontSize=15)),
+               series=list(list(type="line",data=list(1,2)),
+                           list(type="scatter",symbolSize=7)),
+               customNative="retained")
+  recolor <- base
+  recolor$legend$textStyle$color <- "#334455"
+  bad_nested <- recolor
+  bad_nested$legend$textStyle$fontSize <- Inf
+  bad_array <- recolor
+  bad_array$series[[2]]$symbolSize <- function() 4
+  resized <- base
+  resized$series <- rev(resized$series)
+  resized$series[[3]] <- list(type="bar", data=list(c(1,2),c(2,3)))
+  inputs <- list(base,recolor,bad_nested,bad_array,resized,base)
+  full <- lapply(inputs,diagnose)
+  expect_identical(WithOptionCache(lapply(inputs,diagnose)),full)
+  expect_true("legend.textStyle.fontSize" %in% full[[3]]$path)
+  expect_true("series[1].symbolSize" %in% full[[4]]$path)
+})
