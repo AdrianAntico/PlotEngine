@@ -94,3 +94,16 @@ test_that("an empty typed theme contributes no role or parent settings", {
     expect_identical(resolve(inherited)$option$backgroundColor,"#123456")
   })
 })
+
+test_that("portable design validation preserves exact nested refusals", {
+  valid <- list(axis=list(show=TRUE, breaks=c(0, 1)), notes=c("a", "b"), unset=NULL)
+  expect_true(.vi_portable(valid))
+  bad <- list(NA_character_, NA, NA_integer_, NaN, Inf, -Inf, matrix(1),
+              structure("callback", class="JS_EVAL"), function() TRUE, new.env(),
+              as.raw(1), quote(x), structure(1, names="x"),
+              structure(list(1, 2), names=c("same", "same")))
+  for (value in bad) {
+    expect_false(.Call(C_pe_portable_design,list(data=value)))
+    expect_error(.vi_portable(list(data=value)), "definition/1")
+  }
+})

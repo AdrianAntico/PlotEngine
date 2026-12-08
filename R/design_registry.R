@@ -5,7 +5,7 @@
 }
 # Explicit immutable values; registries never live in a package/global environment.
 .vi_portable <- function(x,path="definition") {
- if(is.null(x))return(invisible(TRUE))
+ if(is.null(x) || (typeof(x)=="list" && .Call(C_pe_portable_design,x)))return(invisible(TRUE))
  if(is.function(x)||is.environment(x)||inherits(x,c("JS_EVAL","data.frame"))||isS4(x))
   stop(path,": portable definitions contain JSON values, not code or data tables",call.=FALSE)
  if(is.list(x)) {
