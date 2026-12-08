@@ -20,7 +20,12 @@
   if (is.object(x) && inherits(x, c("data.frame", "JS_EVAL", "vi_null", "vi_clear",
                                      "vi_replace", "Date", "POSIXt", "difftime"))) return(FALSE)
   if (length(nm) == 1L) return(nzchar(nm[[1L]]))
-  all(nzchar(nm)) && !anyDuplicated(nm)
+  # Two-property records are common in theme merges. Compare their keys
+  # directly, including missing keys, under the existing nzchar semantics.
+  if (length(nm) == 2L && !is.object(nm))
+    return(nzchar(nm[[1L]]) && nzchar(nm[[2L]]) && !identical(nm[[1L]], nm[[2L]]))
+  if (is.object(nm)) return(all(nzchar(nm)) && !anyDuplicated(nm))
+  all(nzchar(nm)) && !anyDuplicated.default(nm)
 }
 
 .vi_cfg_is_unnamed_list <- function(x) {

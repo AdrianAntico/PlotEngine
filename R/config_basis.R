@@ -378,11 +378,13 @@ vi_config_inspect <- function(chart, path = NULL) {
   }
   if (.vi_cfg_is_object(value)) {
     rows <- .vi_basis_push(rows, path, "object", "", length(value), "object", NA_real_, NA, "")
-    for (nm in names(value)) {
-      child <- if (nzchar(path)) paste0(path, ".", nm) else nm
-      rows <- .vi_basis_flatten(value[[nm]], child, rows)
-    }
-    return(rows)
+    keys <- names(value)
+    paths <- if (nzchar(path)) paste0(path, ".", keys) else keys
+    # Each subtree owns its rows. Passing the accumulated prefix through
+    # every recursive append copies earlier siblings again at each leaf.
+    children <- lapply(seq_along(keys), function(i)
+      .vi_basis_flatten(value[[keys[[i]]]], paths[[i]], list()))
+    return(c(rows, unlist(children, recursive=FALSE, use.names=FALSE)))
   }
   if (is.list(value)) {
     objects <- length(value) && all(vapply(value, function(el) {
@@ -390,8 +392,10 @@ vi_config_inspect <- function(chart, path = NULL) {
     }, logical(1)))
     if (objects) {
       rows <- .vi_basis_push(rows, path, "array", "object", length(value), paste0("array(", length(value), ")"), NA_real_, NA, "")
-      for (i in seq_along(value)) rows <- .vi_basis_flatten(value[[i]], paste0(path, "[", i - 1L, "]"), rows)
-      return(rows)
+      paths <- paste0(path, "[", seq_along(value) - 1L, "]")
+      children <- lapply(seq_along(value), function(i)
+        .vi_basis_flatten(value[[i]], paths[[i]], list()))
+      return(c(rows, unlist(children, recursive=FALSE, use.names=FALSE)))
     }
     kind <- if (length(value)) .vi_basis_kind(value[[1L]]) else ""
     return(.vi_basis_push(rows, path, "array", if (is.na(kind)) "object" else kind, length(value), paste0("array(", length(value), ")"), NA_real_, .vi_basis_finite(value), ""))

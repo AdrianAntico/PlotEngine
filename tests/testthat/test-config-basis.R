@@ -186,3 +186,23 @@ test_that("ordinary charts match the schema resolver and clear a heatmap label s
   expect_equal(option$series[[1L]]$label$backgroundColor,option$backgroundColor)
   expect_false(inherits(option$series[[1L]]$label$color, "vi_null"))
 })
+
+test_that("nested findings keep component positions, explicit nulls and sibling order", {
+  option <- list(list(data=c(NA_real_, Inf), lineStyle=list(width=2)),
+                 list(data=c(3, 4), lineStyle=list(width=vi_null())))
+  prefix <- .vi_basis_flatten(TRUE, "custom", list())
+  rows <- data.table::rbindlist(.vi_basis_flatten(option, "series", prefix))
+  expect_identical(rows$path, c("custom", "series", "series[0]", "series[0].data",
+    "series[0].lineStyle", "series[0].lineStyle.width", "series[1]",
+    "series[1].data", "series[1].lineStyle", "series[1].lineStyle.width"))
+  expect_identical(tail(rows$value_type, 1), "sentinel")
+})
+
+test_that("theme records preserve native unique-name semantics", {
+  for (keys in list(c("offset", "color"), c("color", "color"), c("", "color"),
+                    c(NA_character_, "NA"), c(NA_character_, NA_character_),
+                    c("x", "y", "x"))) {
+    option <- setNames(rep(list(1), length(keys)), keys)
+    expect_identical(.vi_cfg_is_object(option), all(nzchar(keys)) && !anyDuplicated(keys))
+  }
+})
