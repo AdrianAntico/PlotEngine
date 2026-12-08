@@ -194,6 +194,17 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 }
 
 .vi_cfg_hostile <- function(value) {
+  # Named option records cannot be tuple grids. Only their nonprimitive
+  # members need the class, array and reference checks below.
+  if (typeof(value) == "list" && !is.object(value) && is.null(dim(value)) &&
+      length(names(value)) && all(nzchar(names(value)))) {
+    for (child in value) {
+      if (is.null(attributes(child)) && typeof(child) %in% c("double","integer","logical","character")) next
+      reason <- .vi_cfg_hostile(child)
+      if (!is.null(reason)) return(reason)
+    }
+    return(NULL)
+  }
   if (is.null(attributes(value)) && typeof(value) %in% c("double","integer","logical","character"))
     return(NULL)
   if (is.null(value) || inherits(value, c("JS_EVAL", "vi_null", "vi_clear", "Date", "POSIXt", "difftime"))) {

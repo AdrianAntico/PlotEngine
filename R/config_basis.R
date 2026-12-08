@@ -1226,6 +1226,10 @@ WithOptionCache <- function(expr) {
 # Only ordinary, value-semantic input can bypass a fresh resolution. A class
 # may supply dynamic accessors or methods even when its serialized bytes match.
 .vi_plain_option <- function(x) {
+  # The leaves of a resolved style are mostly attribute-free scalar values.
+  # Their storage type settles eligibility without allocating attribute names.
+  if (is.null(attributes(x)) && !is.list(x))
+    return(typeof(x) %in% c("NULL","logical","integer","double","character","raw"))
   if (is.object(x)) {
     cls <- class(x)
     typed_list <- length(cls)==2L && cls[2L]=='list' &&

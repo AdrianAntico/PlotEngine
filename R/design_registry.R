@@ -728,11 +728,16 @@ vi_designs <- local({
   registry <- NULL
   function() {
     if (is.null(path)) path <<- system.file("designs", "curated.json", package="PlotEngine", mustWork=TRUE)
+    # Every parent in one synchronous publication uses the same installed
+    # registry. A new publication still reads the file to pick up replacements.
+    scope <- .vi_cfg_env$publication_cache
+    if (!is.null(scope) && !is.null(scope$curated_designs)) return(scope$curated_designs)
     content <- readLines(path, warn=FALSE, encoding="UTF-8")
     if (!identical(content, previous)) {
       registry <<- if (identical(content, .pe_curated_content)) .pe_curated_registry else vi_design_import(text=paste(content, collapse="\n"))
       previous <<- content
     }
+    if (!is.null(scope)) scope$curated_designs <- registry
     registry
   }
 })

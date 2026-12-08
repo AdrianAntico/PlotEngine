@@ -65,3 +65,22 @@ test_that("changing a nested parent property checks the exact edited path", {
   expect_true("legend.textStyle.fontSize" %in% full[[3]]$path)
   expect_true("series[1].symbolSize" %in% full[[4]]$path)
 })
+
+test_that("a publication reads one curated registry and later exports see replacements", {
+  catalog <- getFromNamespace("vi_designs", "PlotEngine")
+  original <- environment(catalog)
+  isolated <- list2env(as.list(original), parent=parent.env(original))
+  environment(catalog) <- isolated
+  path <- tempfile(fileext=".json")
+  on.exit(unlink(path))
+  isolated$path <- path
+  first <- vi_design_registry()
+  second <- vi_design_register(first, "planner", settings=list(mode="dark"))
+  writeLines(vi_design_export(first), path)
+  WithOptionCache({
+    expect_identical(catalog(), first)
+    writeLines(vi_design_export(second), path)
+    expect_identical(catalog(), first)
+  })
+  expect_identical(WithOptionCache(catalog()), second)
+})
