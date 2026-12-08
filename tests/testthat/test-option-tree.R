@@ -19,3 +19,16 @@ test_that("special or unsupported option leaves retain their own admission rules
   expect_false(.vi_plain_option(list(env=new.env())))
   expect_null(.vi_cfg_hostile(list(labels=c("first", "last"), title=list(show=TRUE))))
 })
+
+test_that("copying a formatter keeps its text and provenance independent", {
+  formatter <- structure("function(x){return x;}", class="JS_EVAL",
+                         vi_library="decimal", vi_columns_safe=TRUE)
+  option <- list(xAxis=list(axisLabel=list(formatter=formatter)))
+  expect_false(.Call(C_pe_plain_option, option))
+  copy <- .Call(C_pe_copy_plain_option, option)
+  expect_identical(copy, data.table::copy(option))
+  data.table::setattr(copy$xAxis$axisLabel$formatter, "vi_library", "changed")
+  expect_identical(attr(option$xAxis$axisLabel$formatter, "vi_library"), "decimal")
+  attr(formatter,"extension") <- new.env()
+  expect_null(.Call(C_pe_copy_plain_option, list(formatter=formatter)))
+})
