@@ -514,9 +514,10 @@
 # Tuple rows are copied one level so a cell replacement cannot poison the cache.
 # Atomic cells stay copy-on-write.
 .vi_resolution_copy <- function(x) {
-  # Native duplicate preserves list/tuple attributes and caller isolation in C,
-  # avoiding repeated R-level scalar/tuple classification of every option leaf.
-  data.table::copy(x)
+  # Ordinary option lists need a deep copy. Only the general path also
+  # repairs nested data.table allocations and class-specific list layouts.
+  plain <- .Call(C_pe_copy_plain_option, x)
+  if (is.null(plain)) data.table::copy(x) else plain
 }
 
 .vi_root_header_media <- function(option,authored) {

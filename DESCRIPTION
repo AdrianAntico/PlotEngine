@@ -28,5 +28,5 @@ Encoding: UTF-8
 Language: en-US
 SystemRequirements: Python (>= 3.10) with plotengine[slides] for PowerPoint slides and native Word charts
 SysDataCompression: gzip
-NeedsCompilation: no
+NeedsCompilation: yes
 RoxygenNote: 7.3.3

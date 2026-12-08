@@ -194,6 +194,7 @@ vi_config_keys <- function(component = NULL, series_type = NULL) {
 }
 
 .vi_cfg_hostile <- function(value) {
+  if (is.list(value) && .Call(C_pe_plain_option, value)) return(NULL)
   # Named option records cannot be tuple grids. Only their nonprimitive
   # members need the class, array and reference checks below.
   if (typeof(value) == "list" && !is.object(value) && is.null(dim(value)) &&
