@@ -1,3 +1,4 @@
+#include <string.h>
 #include <R.h>
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
@@ -95,7 +96,74 @@ static SEXP pe_portable_design(SEXP x) {
     return Rf_ScalarLogical(portable_tree(x, 0));
 }
 
+/* Merge ordinary nested option objects in one traversal. NULL signals that the
+   full resolver owns at least one operation in this subtree. No input is edited. */
+static int key_position(SEXP keys, SEXP key) {
+    for (int i=0; i<LENGTH(keys); ++i)
+        if (STRING_ELT(keys,i)==key || (STRING_ELT(keys,i)!=NA_STRING &&
+            strcmp(CHAR(STRING_ELT(keys,i)),CHAR(key))==0)) return i;
+    return -1;
+}
+
+static int merge_keys(SEXP object) {
+    /* The linear key lookup is for short style records, never scientific arrays. */
+    if (TYPEOF(object)!=VECSXP || OBJECT(object) || IS_S4_OBJECT(object) ||
+        XLENGTH(object)>128 || !ordinary_list_names(object)) return 0;
+    SEXP names=Rf_getAttrib(object,R_NamesSymbol);
+    if (names==R_NilValue) return LENGTH(object)==0;
+    for (int i=0;i<LENGTH(names);++i) {
+        const unsigned char *p=(const unsigned char *) CHAR(STRING_ELT(names,i));
+        for (;*p;++p) if (*p>127) return 0;
+    }
+    return 1;
+}
+
+static SEXP merge_options(SEXP base, SEXP patch, SEXP components, int depth) {
+    if (depth>64 || !merge_keys(base) || !merge_keys(patch)) return R_NilValue;
+    if (!LENGTH(patch)) return base;
+    SEXP bn=Rf_getAttrib(base,R_NamesSymbol), pn=Rf_getAttrib(patch,R_NamesSymbol);
+    int n=LENGTH(base);
+    for (int i=0;i<LENGTH(pn);++i) {
+        SEXP item=VECTOR_ELT(patch,i), key=STRING_ELT(pn,i);
+        if (TYPEOF(item)==VECSXP) {
+            if (!XLENGTH(item) || key_position(components,key)>=0) return R_NilValue;
+        } else if (ATTRIB(item)!=R_NilValue ||
+                   !(TYPEOF(item)==STRSXP || TYPEOF(item)==LGLSXP ||
+                     TYPEOF(item)==REALSXP || TYPEOF(item)==INTSXP)) return R_NilValue;
+        if (key_position(bn,key)<0) ++n;
+    }
+    SEXP out=PROTECT(Rf_allocVector(VECSXP,n)), names=PROTECT(Rf_allocVector(STRSXP,n));
+    for (int i=0;i<LENGTH(base);++i) {
+        SET_STRING_ELT(names,i,STRING_ELT(bn,i));
+        SET_VECTOR_ELT(out,i,Rf_lazy_duplicate(VECTOR_ELT(base,i)));
+    }
+    n=LENGTH(base);
+    for (int i=0;i<LENGTH(patch);++i) {
+        SEXP key=STRING_ELT(pn,i), item=VECTOR_ELT(patch,i);
+        int at=key_position(bn,key);
+        if (TYPEOF(item)==VECSXP) {
+            SEXP lower=at<0?R_NilValue:VECTOR_ELT(base,at);
+            if (lower==R_NilValue) lower=PROTECT(Rf_allocVector(VECSXP,0)); else PROTECT(lower);
+            item=merge_options(lower,item,components,depth+1);
+            UNPROTECT(1);
+            if (item==R_NilValue) {UNPROTECT(2);return R_NilValue;}
+        }
+        PROTECT(item);
+        if (at<0) {at=n++;SET_STRING_ELT(names,at,key);}
+        SET_VECTOR_ELT(out,at,Rf_lazy_duplicate(item));
+        UNPROTECT(1);
+    }
+    Rf_setAttrib(out,R_NamesSymbol,names);
+    UNPROTECT(2);return out;
+}
+
+static SEXP pe_merge_options(SEXP base, SEXP patch, SEXP components) {
+    if (TYPEOF(components)!=STRSXP && components!=R_NilValue) return R_NilValue;
+    return merge_options(base,patch,components,0);
+}
+
 static const R_CallMethodDef methods[] = {
+    {"pe_merge_options", (DL_FUNC) &pe_merge_options, 3},
     {"pe_portable_design", (DL_FUNC) &pe_portable_design, 1},
     {"pe_plain_option", (DL_FUNC) &pe_plain_option, 1},
     {"pe_copy_plain_option", (DL_FUNC) &pe_copy_plain_option, 1},

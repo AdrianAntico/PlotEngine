@@ -946,6 +946,10 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     if (!.vi_cfg_is_object(patch)) .vi_cfg_stop("CONFIG_LAYER", "an option layer must be a named list")
     if (!.vi_cfg_is_object(base)) base <- list()
   }
+  if (!record && !respect && length(patch)) {
+    merged <- .Call(C_pe_merge_options,base,patch,components)
+    if (!is.null(merged)) return(merged)
+  }
   axis_keys <- if (is.null(seeds$axis_keys)) character() else seeds$axis_keys
   for (nm in names(patch)) {
     item <- patch[[nm]]

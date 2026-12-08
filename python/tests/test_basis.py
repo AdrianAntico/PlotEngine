@@ -176,3 +176,19 @@ def test_inspect_summarizes_arrays():
     assert "title" in fields.get_column("path").to_list()
     series = config_inspect(chart, "dataset[0].source.x")
     assert series.get_column("resolved").to_list()[0] == "array(4)"
+
+
+def test_refuse_reports_the_same_ordered_failures_as_diagnose():
+    from plotengine.basis import refuse
+
+    refuse({"extensionField": 7})
+    option = {"textStyle": {"fontSize": float("nan")}, "extensionField": 7,
+              "toolbox": {"feature": {"magicType": {"type": ["line", 1]}}}}
+    findings = config_diagnose(option)
+    invalid = findings.filter(pl.col("reason") != "").to_dicts()
+    assert len(invalid) == 2
+    with pytest.raises(VIError) as error:
+        refuse(option)
+    assert str(error.value) == "CONFIG_INVALID: " + "; ".join(
+        f"{row['path']} {row['reason']}" for row in invalid
+    )

@@ -77,6 +77,7 @@ def _load() -> dict[str, pl.DataFrame]:
         "release": _read(root / "release.csv"),
         "flags": flags,
         "native": native,
+        "native_validation": native.join(flags, on="parameter_id", how="left"),
     }
 
 
@@ -233,6 +234,8 @@ def _flatten(value: Any, path: str, rows: list[dict[str, Any]]) -> None:
 def _row(path, value_type, element_type, value_length, value_text, value_number, finite, hostile, member_kinds=""):
     return {
         "path": path,
+        "property_path": _property(path),
+        "index_key": _index_key(path),
         "value_type": value_type,
         "element_type": element_type,
         "value_length": value_length,
@@ -301,6 +304,51 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
     """
     if not isinstance(allow_unknown, bool):
         raise VIError("CONFIG_BASIS: allow_unknown must be TRUE or FALSE.")
+    flags = _validated_rows(option)
+    if flags is None or (flags["reason"].null_count() == flags.height and flags["parameter_id"].null_count() == 0):
+        return _empty()
+    flags = flags.with_columns(
+        pl.when(pl.col("reason") == "non-finite numbers are refused").then(pl.lit("Replace the non-finite number with a finite value."))
+        .when(pl.col("reason") == "expected a single value").then(pl.lit("Supply one value."))
+        .when(pl.col("reason") == "expected an option object").then(pl.lit("Supply one declared scalar or a named option object."))
+        .when(pl.col("reason") == "value does not match the option schema").then(pl.lit("Supply one of the accepted types for this property."))
+        .when(pl.col("reason") == "is not an allowed value").then(pl.lit("Use one of the listed allowed values."))
+        .when(pl.col("reason").str.starts_with("is below")).then(pl.format("Use a value of at least {}.", pl.col("minimum")))
+        .when(pl.col("reason").str.starts_with("is above")).then(pl.format("Use a value of at most {}.", pl.col("maximum")))
+        .when(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).then(pl.lit(
+            "Unverified native property. It is not in the ECharts 6.1.0 registry and is passed through unchanged."
+        ))
+        .otherwise(pl.lit(""))
+        .alias("suggestion")
+    )
+    unknown = flags.filter(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).select([
+        pl.col("path"),
+        pl.col("value_type").alias("supplied_type"),
+        pl.col("value_text").alias("supplied_value"),
+        pl.lit("").alias("expected"),
+        pl.lit("common").alias("family"),
+        pl.lit("unverified").alias("status"),
+        pl.lit("").alias("reason"),
+        pl.col("suggestion"),
+        pl.lit(None, dtype=pl.Utf8).alias("parameter_id"),
+    ])
+    refused = flags.filter(pl.col("reason").is_not_null()).select([
+        pl.col("path"),
+        pl.col("value_type").alias("supplied_type"),
+        pl.col("value_text").alias("supplied_value"),
+        pl.when(pl.col("accepted_type").fill_null("") != "").then(pl.col("accepted_type")).otherwise(pl.lit("see types")).alias("expected"),
+        pl.col("family").fill_null("common"),
+        pl.lit("invalid").alias("status"),
+        pl.col("reason"),
+        pl.col("suggestion"),
+        pl.col("parameter_id"),
+    ])
+    out = pl.concat([refused, unknown], how="diagonal_relaxed")
+    return out if out.height else _empty()
+
+
+def _validated_rows(option: dict | None) -> pl.DataFrame | None:
+    """Evaluate the shared rules before formatting any public diagnostics."""
     if option is None:
         option = {}
     if not isinstance(option, dict):
@@ -310,7 +358,7 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
     for key, value in option.items():
         _flatten(value, key, rows)
     if not rows:
-        return _empty()
+        return None
     supplied = pl.DataFrame(rows, schema={
         "path": pl.Utf8,
         "value_type": pl.Utf8,
@@ -321,12 +369,10 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
         "finite": pl.Boolean,
         "hostile": pl.Utf8,
         "member_kinds": pl.Utf8,
-    }).with_columns([
-        pl.col("path").map_elements(_property, return_dtype=pl.Utf8).alias("property_path"),
-        pl.col("path").map_elements(_index_key, return_dtype=pl.Utf8).alias("index_key"),
-    ])
-    known = supplied.join(basis["native"], on="property_path", how="left")
-    flags = known.join(basis["flags"], on="parameter_id", how="left")
+        "property_path": pl.Utf8,
+        "index_key": pl.Utf8,
+    })
+    flags = supplied.join(basis["native_validation"], on="property_path", how="left")
     flag_names = [
         "accepts_any", "accepts_object", "accepts_array", "accepts_string",
         "accepts_number", "accepts_boolean", "accepts_function",
@@ -409,51 +455,17 @@ def config_diagnose(option: dict | None = None, *, allow_unknown: bool = True) -
                 .alias("reason")
             )
     flags = _constraints(flags, basis["constraints"])
-    flags = flags.with_columns(
-        pl.when(pl.col("reason") == "non-finite numbers are refused").then(pl.lit("Replace the non-finite number with a finite value."))
-        .when(pl.col("reason") == "expected a single value").then(pl.lit("Supply one value."))
-        .when(pl.col("reason") == "expected an option object").then(pl.lit("Supply one declared scalar or a named option object."))
-        .when(pl.col("reason") == "value does not match the option schema").then(pl.lit("Supply one of the accepted types for this property."))
-        .when(pl.col("reason") == "is not an allowed value").then(pl.lit("Use one of the listed allowed values."))
-        .when(pl.col("reason").str.starts_with("is below")).then(pl.format("Use a value of at least {}.", pl.col("minimum")))
-        .when(pl.col("reason").str.starts_with("is above")).then(pl.format("Use a value of at most {}.", pl.col("maximum")))
-        .when(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).then(pl.lit(
-            "Unverified native property. It is not in the ECharts 6.1.0 registry and is passed through unchanged."
-        ))
-        .otherwise(pl.lit(""))
-        .alias("suggestion")
-    )
-    unknown = flags.filter(pl.col("parameter_id").is_null() & pl.col("reason").is_null()).select([
-        pl.col("path"),
-        pl.col("value_type").alias("supplied_type"),
-        pl.col("value_text").alias("supplied_value"),
-        pl.lit("").alias("expected"),
-        pl.lit("common").alias("family"),
-        pl.lit("unverified").alias("status"),
-        pl.lit("").alias("reason"),
-        pl.col("suggestion"),
-        pl.lit(None, dtype=pl.Utf8).alias("parameter_id"),
-    ])
-    refused = flags.filter(pl.col("reason").is_not_null()).select([
-        pl.col("path"),
-        pl.col("value_type").alias("supplied_type"),
-        pl.col("value_text").alias("supplied_value"),
-        pl.when(pl.col("accepted_type").fill_null("") != "").then(pl.col("accepted_type")).otherwise(pl.lit("see types")).alias("expected"),
-        pl.col("family").fill_null("common"),
-        pl.lit("invalid").alias("status"),
-        pl.col("reason"),
-        pl.col("suggestion"),
-        pl.col("parameter_id"),
-    ])
-    out = pl.concat([refused, unknown], how="diagonal_relaxed")
-    return out if out.height else _empty()
+    return flags
 
 
 def _constraints(flags: pl.DataFrame, rules: pl.DataFrame) -> pl.DataFrame:
     if rules.height == 0 or flags.height == 0:
         return flags
     present = flags.filter(pl.col("parameter_id").is_not_null() & pl.col("reason").is_null())
+    parameter_ids = set(present["parameter_id"])
     for rule in rules.iter_rows(named=True):
+        if rule["left_parameter_id"] not in parameter_ids:
+            continue
         left = present.filter(pl.col("parameter_id") == rule["left_parameter_id"])
         if left.height == 0:
             continue
@@ -491,8 +503,10 @@ def refuse(option: dict | None) -> None:
     """Refuse a supplied native option. Empty input is valid."""
     if not option:
         return
-    findings = config_diagnose(option, allow_unknown=True)
-    bad = findings.filter(pl.col("reason") != "")
+    flags = _validated_rows(option)
+    if flags is None or flags["reason"].null_count() == flags.height:
+        return
+    bad = flags.filter(pl.col("reason") != "")
     if bad.height:
         detail = "; ".join(f"{row['path']} {row['reason']}" for row in bad.iter_rows(named=True))
         raise VIError(f"CONFIG_INVALID: {detail}")
