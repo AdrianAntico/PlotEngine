@@ -84,3 +84,13 @@ test_that("a publication reads one curated registry and later exports see replac
   })
   expect_identical(WithOptionCache(catalog()), second)
 })
+
+test_that("an empty typed theme contributes no role or parent settings", {
+  option <- list(series=list(list(type="line")), xAxis=list(type="category"))
+  resolve <- function(theme) .vi_basis_resolve(user=option, theme=theme)
+  WithOptionCache({
+    expect_identical(resolve(vi_config_theme()), resolve(NULL))
+    inherited <- vi_config_theme(extends=vi_config_theme(option=list(backgroundColor="#123456")))
+    expect_identical(resolve(inherited)$option$backgroundColor,"#123456")
+  })
+})

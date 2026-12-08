@@ -79,7 +79,15 @@
   columns <- c("property_path", "parameter_id", "family", "accepted_type", "minimum", "maximum", "allowed_rule_id")
   rules <- basis$flags[basis$native[, ..columns], on = "parameter_id"]
   data.table::setkey(rules, property_path)
-  list(version = basis$version, rules = rules, allowed = basis$allowed, constraints = basis$constraints)
+  paths <- rules$property_path
+  duplicate_paths <- anyDuplicated(paths) > 0L
+  # Keys and constraints belong to the installed registry. Index them once
+  # while building the validation basis, before a chart supplies any options.
+  ids <- c(basis$constraints$left_parameter_id, basis$constraints$right_parameter_id)
+  coupled <- unique(sub("[.].*$", "", paths[rules$parameter_id %in% ids]))
+  list(version = basis$version, rules = rules, allowed = basis$allowed,
+       constraints = basis$constraints, duplicate_paths = duplicate_paths,
+       coupled = coupled)
 }
 
 .vi_basis_family_ids <- function(basis, family) {
@@ -458,9 +466,7 @@ vi_config_inspect <- function(chart, path = NULL) {
   if (is.null(cache$accepted)) {
     cache$accepted <- new.env(hash=TRUE,parent=emptyenv())
     cache$accepted_bytes <- 0
-    ids <- c(basis$constraints$left_parameter_id, basis$constraints$right_parameter_id)
-    paths <- basis$rules$property_path[basis$rules$parameter_id %in% ids]
-    cache$coupled <- unique(sub("[.].*$", "", paths))
+    cache$coupled <- basis$coupled
   }
   independent <- setdiff(keys,cache$coupled)
   previous <- function(key) {
@@ -565,7 +571,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
   # constructing a second table also copied every supplied observation field.
   rules <- basis$rules
   at <- data.table::chmatch(supplied$property_path, rules$property_path)
-  if (anyDuplicated(rules$property_path)) {
+  if (basis$duplicate_paths) {
     # Preserve the full ordered join for any alternate, non-unique basis.
     joined <- rules[supplied, on="property_path", nomatch=NA]
     rules <- supplied <- joined
@@ -902,13 +908,15 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     replacing <- inherits(el, "vi_replace")
     if (replacing) el <- el$value
     lower <- if (i <= length(base_elems)) base_elems[[i]] else NULL
-    if (replacing || is.null(lower) || !.vi_cfg_is_object(lower) || !.vi_cfg_is_object(el)) {
+    lower_object <- !replacing && !is.null(lower) && .vi_cfg_is_object(lower)
+    element_object <- !replacing && (patch_object || .vi_cfg_is_object(el))
+    if (!lower_object || !element_object) {
       if (respect && .vi_basis_blocked(own, el_path, FALSE)) {
         if (i <= length(base_elems)) out[[i]] <- base_elems[[i]]
         if (!is.null(state)) state$displaced <- unique(c(state$displaced, el_path))
         next
       }
-      if (!replacing && (is.null(lower) || !.vi_cfg_is_object(lower)) && .vi_cfg_is_object(el)) {
+      if (!lower_object && element_object) {
         lower <- if (is.null(seed) || !length(seed)) list() else .vi_basis_copy(seed)
         out[[i]] <- .vi_basis_merge(lower, el, components, seeds, own, record, respect, state, el_path)
       } else {
@@ -917,19 +925,23 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
       }
       next
     }
-    out[[i]] <- .vi_basis_merge(lower, el, components, seeds, own, record, respect, state, el_path)
+    out[[i]] <- .vi_basis_merge(lower, el, components, seeds, own, record, respect, state, el_path, objects_checked = TRUE)
   }
   if (patch_object && length(out) == 1L) out[[1L]] else out
 }
 
-.vi_basis_merge <- function(base, patch, components, seeds, own, record, respect, state, path = "") {
+.vi_basis_merge <- function(base, patch, components, seeds, own, record, respect, state, path = "", objects_checked = FALSE) {
   if (inherits(patch, "vi_replace")) patch <- patch$value
   if (is.null(patch) && !nzchar(path)) return(base)
   if (is.list(patch) && !is.data.frame(patch) && !length(patch) && !inherits(patch, c("vi_clear", "vi_null", "vi_replace"))) {
     return(base)
   }
-  if (!.vi_cfg_is_object(patch)) .vi_cfg_stop("CONFIG_LAYER", "an option layer must be a named list")
-  if (!.vi_cfg_is_object(base)) base <- list()
+  # Recursive callers have already classified these exact option records.
+  # Keep the public/root admission and the special component seed path intact.
+  if (!objects_checked) {
+    if (!.vi_cfg_is_object(patch)) .vi_cfg_stop("CONFIG_LAYER", "an option layer must be a named list")
+    if (!.vi_cfg_is_object(base)) base <- list()
+  }
   axis_keys <- if (is.null(seeds$axis_keys)) character() else seeds$axis_keys
   for (nm in names(patch)) {
     item <- patch[[nm]]
@@ -994,7 +1006,7 @@ vi_config_diagnose <- function(option = list(), allow_unknown = TRUE) {
     }
     if (merging_object) {
       if (is.null(base[[nm]])) base[[nm]] <- list()
-      base[[nm]] <- .vi_basis_merge(base[[nm]], item, components, seeds, own, record, respect, state, child)
+      base[[nm]] <- .vi_basis_merge(base[[nm]], item, components, seeds, own, record, respect, state, child, objects_checked = TRUE)
       next
     }
     base[nm] <- list(.vi_basis_copy(item))
@@ -1247,9 +1259,16 @@ WithOptionCache <- function(expr) {
   is.null(x) || typeof(x) %in% c('logical','integer','double','character','raw')
 }
 
+# An empty typed theme is commonly emitted for an ordinary Cartesian design.
+# It contributes neither parent layers nor role defaults.
+.vi_empty_theme <- structure(list(name=NULL, option=list(), axis=list(),
+                                  series=list(), extends=NULL),
+                             class=c("vi_config_theme","list"))
+
 .vi_basis_resolve <- function(user=list(), series=NULL, family=NULL, reusable=NULL,
                               theme=NULL, defaults=NULL, allow_unknown=TRUE, validate=TRUE, option_only=FALSE) {
   cache <- .vi_cfg_env$publication_cache
+  if (identical(theme, .vi_empty_theme)) theme <- NULL
   compute <- function() .vi_basis_compute(user,series,family,reusable,theme,defaults,allow_unknown,validate,option_only)
   if (is.null(cache) || isTRUE(.vi_cfg_env$basis_oracle) || isTRUE(.vi_cfg_env$force_resolve)) return(compute())
   args <- list(user,series,family,reusable,theme,defaults,allow_unknown,validate,option_only)

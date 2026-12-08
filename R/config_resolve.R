@@ -19,6 +19,7 @@
   if (is.null(nm)) return(FALSE)
   if (is.object(x) && inherits(x, c("data.frame", "JS_EVAL", "vi_null", "vi_clear",
                                      "vi_replace", "Date", "POSIXt", "difftime"))) return(FALSE)
+  if (length(nm) == 1L) return(nzchar(nm[[1L]]))
   all(nzchar(nm)) && !anyDuplicated(nm)
 }
 

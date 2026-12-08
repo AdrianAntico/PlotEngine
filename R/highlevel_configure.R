@@ -408,12 +408,19 @@
   # Media entries are independent query rules, not positional components.
   # Merge presentation normally, then append navigation rules after responsive
   # layout rules so their explicit active/inactive choices remain reversible.
-  media<-c(ordinary$media,quick$media)
+  has_quick_media <- length(quick$media) > 0L
+  if (has_quick_media) {
+    media <- c(ordinary$media,quick$media)
+    # These generated rules are concatenated below. Preserve the position
+    # of each media key without merging query trees that would be discarded.
+    quick$media <- list()
+    if (!is.null(ordinary$media)) ordinary$media <- list()
+  }
   ordinary<-.vi_presentation_merge(quick,ordinary)
   # A named bottom legend still shares space with automatic native navigation.
   # Explicit native placement resolves above this generated reservation.
   if(position=="bottom"&&!is.null(quick$legend))ordinary$legend<-.vi_presentation_merge(ordinary$legend,quick$legend)
-  if(length(quick$media))ordinary$media<-media
+  if(has_quick_media)ordinary$media<-media
   # Presentation merge consumes vi_clear() by deleting the key. The admitted
   # chart is underneath this family, so a zoom refusal has to stay a clear here
   # or the previous navigator is inherited. Explicit native dataZoom still wins.
@@ -460,7 +467,7 @@
   # query onto an unrelated responsive rule during component resolution.
   authored_media<-config$native$media
   if(is.list(authored_media)&&!inherits(authored_media,c("vi_clear","vi_replace","vi_null")))resolved$option$media<-authored_media
-  else if(is.null(authored_media)&&length(quick$media))resolved$option$media<-ordinary$media
+  else if(is.null(authored_media)&&has_quick_media)resolved$option$media<-ordinary$media
   resolved$option<-.vi_nav_paint_option(resolved$option,.vi_nav_tone(resolved$option))
   resolved$option<-.vi_nav_overlay_zoom(resolved$option,config$native)
   # Plain Cartesian headers are measured by the shared native lifecycle at
