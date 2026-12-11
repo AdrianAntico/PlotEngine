@@ -271,6 +271,9 @@ def test_native_families_and_exact_numbers(tmp_path):
             sheet = zipfile.ZipFile(BytesIO(shape.chart.part.chart_workbook.xlsx_part.blob)).read('xl/worksheets/sheet1.xml').decode()
             assert '<v>-0</v>' in sheet
             assert '-0.0' in _cache_texts(shape)
+        if name == 'points':
+            assert str(shape.chart.chart_type) == 'XY_SCATTER (-4169)'
+            assert shape.chart._element.find('.//' + CHART + 'ser/' + CHART + 'spPr/{http://schemas.openxmlformats.org/drawingml/2006/main}ln/{http://schemas.openxmlformats.org/drawingml/2006/main}solidFill') is None
         if name == 'histogram':
             assert any('bins are categories' in note for note in manifest['not_represented'])
             assert shape.chart.plots[0].gap_width == 0

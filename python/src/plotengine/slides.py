@@ -1279,7 +1279,10 @@ def _apply_style(chart, plan):
         target = plot.series[index]
         style = entry['style']
         color = style.get('color')
-        if color is not None:
+        # python-pptx rewrites XY_SCATTER as XY_SCATTER_LINES when the series
+        # line is given a color. A marker scatter is colored on the marker.
+        marker_scatter = plan['chart'] == 'XY_SCATTER'
+        if color is not None and not marker_scatter:
             rgb = RGBColor(*color)
             try:
                 target.format.line.color.rgb = rgb
@@ -1290,7 +1293,13 @@ def _apply_style(chart, plan):
                 target.format.fill.fore_color.rgb = rgb
             except (AttributeError, ValueError):
                 pass
-        if style.get('width') is not None:
+        elif color is not None:
+            try:
+                target.format.fill.solid()
+                target.format.fill.fore_color.rgb = RGBColor(*color)
+            except (AttributeError, ValueError):
+                pass
+        if style.get('width') is not None and not marker_scatter:
             try:
                 target.format.line.width = Emu(int(round(style['width'] * 9525)))
             except (AttributeError, ValueError):
@@ -1302,6 +1311,12 @@ def _apply_style(chart, plan):
                 target.marker.style = XL_MARKER_STYLE.CIRCLE
                 if style.get('marker_size'):
                     target.marker.size = style['marker_size']
+                if marker_scatter and color is not None:
+                    try:
+                        target.marker.format.fill.solid()
+                        target.marker.format.fill.fore_color.rgb = RGBColor(*color)
+                    except (AttributeError, ValueError):
+                        pass
             elif hasattr(XL_MARKER_STYLE, 'NONE') and plan['chart'] in ('LINE', 'LINE_STACKED', 'LINE_STACKED_100', 'XY_SCATTER_LINES_NO_MARKERS'):
                 pass
     if plan.get('point_colors'):

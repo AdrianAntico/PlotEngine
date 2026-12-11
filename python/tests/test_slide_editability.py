@@ -156,8 +156,34 @@ def test_combo_step_residuals_and_effect_scatter(tmp_path):
     effect = pe.EffectScatter(pl.DataFrame({'x': [1.0, -0.0], 'y': [2.0, 3.0]}), x='x', y='y')
     manifest = _export(effect, tmp_path / 'effect.pptx')
     assert manifest['objects'][0]['editability_class'] == 'native-chart'
+    assert manifest['objects'][0]['pptx_type'] == 'XY_SCATTER'
     assert 'ripple animation' in manifest['not_represented']
     assert manifest['numeric']['signed_zero'] == 1
+    _assert_marker_scatter(tmp_path / 'effect.pptx')
+
+
+def _assert_marker_scatter(path):
+    """The placed chart is XY_SCATTER, not a name that only starts with it.
+
+    Setting the series line color rewrites the chart to XY_SCATTER_LINES (74).
+    The marker fill does not. This assertion fails on that line-color path.
+    """
+    presentation = Presentation(str(path))
+    shape = next(item for item in presentation.slides[0].shapes if getattr(item, 'has_chart', False))
+    assert str(shape.chart.chart_type) == 'XY_SCATTER (-4169)'
+    root = shape.chart._element
+    assert root.find('.//' + CHART + 'ser/' + CHART + 'spPr/' + DRAW + 'ln/' + DRAW + 'solidFill') is None
+    assert root.find('.//' + CHART + 'marker/' + CHART + 'spPr/' + DRAW + 'solidFill') is not None
+
+
+DRAW = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+
+
+def test_marker_scatter_keeps_the_admitted_chart_type(tmp_path):
+    points = pe.Points(pl.DataFrame({'x': [1.0, 2.0], 'y': [4.0, 6.0]}), x='x', y='y')
+    manifest = _export(points, tmp_path / 'points.pptx')
+    assert manifest['objects'][0]['pptx_type'] == 'XY_SCATTER'
+    _assert_marker_scatter(tmp_path / 'points.pptx')
 
 
 def test_colour_scale_scatter_keeps_values_and_drops_the_legend(tmp_path):
