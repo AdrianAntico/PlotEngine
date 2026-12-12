@@ -68,7 +68,7 @@ They set presentation only. `pie` clears a cartesian grid inherited from default
 ## Validation
 
 `inst/schema/echarts-option-6.1.0.json` is generated from the ECharts 6.1.0
-TypeScript option declarations by `tools/extract_echarts_option_schema.py`.
+TypeScript option declarations by `dev/tools/extract_echarts_option_schema.py`.
 `vi_config_keys()` lists known keys. Unknown root and component keys are invalid
 unless `allow_unknown = TRUE`, which reports them and keeps them. A known
 numeric or other primitive field still rejects an object under either policy.

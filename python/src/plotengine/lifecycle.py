@@ -79,7 +79,7 @@ def Export(chart, path: str | Path, overwrite: bool=False, *, format: str='html'
     folder. The folder contains index.html and local native assets. Existing
     destinations refuse unless overwrite=True. format='pptx' writes one 16:9
     slide and a sibling ``<name>.slides.json`` manifest. The frame defaults
-    to the slide minus a half-inch margin. See docs/SLIDES.md.
+    to the slide minus a half-inch margin. See docs-site/source/docs/SLIDES.md.
     """
     if format == 'html':
         if PptxFrameParams is not None or SlideExportParams is not None:

@@ -64,10 +64,10 @@
       "source_normalization": "none"
     },
     "CONTRACT.md": {
-      "source": "CONTRACT.md",
-      "sha256": "79cccfcbdebb193a098ab02b8ed79f913b245257bf229c411a1ec2236a7d0ffd",
-      "source_sha256": "79cccfcbdebb193a098ab02b8ed79f913b245257bf229c411a1ec2236a7d0ffd",
-      "source_normalization": "CRLF-to-LF"
+      "source": "inst/CONTRACT.md",
+      "sha256": "a7883a77429dae2bf52fa0d307a7ddf7b0f39929eaab4c4cd04d5693e5cca1e9",
+      "source_sha256": "a7883a77429dae2bf52fa0d307a7ddf7b0f39929eaab4c4cd04d5693e5cca1e9",
+      "source_normalization": "none"
     },
     "LICENSE": {
       "source": "LICENSE",

@@ -34,4 +34,4 @@ inst/htmlwidgets/plotengine.js text eol=lf
 python/src/plotengine/assets/plotengine.js text eol=lf
 
 inst/htmlwidgets/lib/vi-live/vi-resize.js text eol=lf
-real-world-gallery/r-html/** -text
+docs-site/real-world-gallery/r-html/** -text

@@ -35,9 +35,9 @@ Open `counter-report/index.html` and hover over July to read the peak of 74. Sha
 
 A heatmap lets you compare Treasury yields across maturities and dates. A map lets you see where deep earthquakes cluster, with circle size representing magnitude.
 
-![US Treasury yields by month and maturity](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/real-world-gallery/screenshots/yields.png)
+![US Treasury yields by month and maturity](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/real-world-gallery/screenshots/yields.png)
 
-![Earthquakes by location, depth and magnitude](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/real-world-gallery/screenshots/earthquakes.png)
+![Earthquakes by location, depth and magnitude](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/real-world-gallery/screenshots/earthquakes.png)
 
 Use `pe.Discover()` to browse chart families and themes, or `pe.Discover("Lines")` to inspect the settings for a line chart. Use `pe.Save` and `pe.Open` to keep an editable copy.
 

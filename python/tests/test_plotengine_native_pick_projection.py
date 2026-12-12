@@ -2,7 +2,7 @@ from pathlib import Path
 import importlib
 
 def test_finite_native_class_pick_recovers_selected_properties_only(monkeypatch):
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / 'tools'))
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / 'dev/tools'))
     module = importlib.import_module('plotengine_native_generics')
     declarations = {'Keys': {'rhs': '(typeof COORDINATES)[number]'}, 'Option': {'keys': {}, 'extends_expressions': ["Partial<Pick<Element, Keys | 'ignore' | 'silent'>>"]}}
     reader = module.NativeGenerics(declarations)

@@ -11,7 +11,7 @@ import polars as pl
 
 
 def test_source_contract_and_y_value_channel(tmp_path):
-    contract=json.loads((Path(__file__).parents[2]/'tools/visual_quality/autoplots-contract.json').read_text())
+    contract=json.loads((Path(__file__).parents[2]/'dev/tools/visual_quality/autoplots-contract.json').read_text())
     assert contract['cascade'][-1]=='explicit-caller'
     data=pl.DataFrame({'x':[1,2,3,4],'y':[2.,9.,2.,None]})
     chart=_engine_Lines(data,'x','y')

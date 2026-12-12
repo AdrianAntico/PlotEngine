@@ -45,10 +45,10 @@ jobs:
           wheel=$(ls dist/*.whl)
           python -m venv wheel-env
           wheel-env/bin/python -m pip install "$wheel"
-          wheel-env/bin/python "$GITHUB_WORKSPACE/tools/smoke_wheel.py"
+          wheel-env/bin/python "$GITHUB_WORKSPACE/dev/tools/smoke_wheel.py"
           if [ "${{ matrix.python }}" = "3.12" ]; then
             python -m pip install "readme-renderer[md]==44.0" "$wheel"
-            python "$GITHUB_WORKSPACE/tools/check_pypi_page.py"
+            python "$GITHUB_WORKSPACE/dev/tools/check_pypi_page.py"
           fi
           source wheel-env/bin/activate
           wheel-env/bin/python -m pip install "$wheel[test,slides,notebook]"

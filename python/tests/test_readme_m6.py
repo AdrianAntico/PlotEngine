@@ -40,7 +40,7 @@ def test_readme_examples_run_and_match_the_page(tmp_path,monkeypatch):
     import ast
     manifest=json.loads((ROOT/'inst/examples/plotengine/MANIFEST.json').read_text(encoding='utf-8'))
     readme=(ROOT/'docs-site/docs/handbook.md').read_text(encoding='utf-8')
-    workflows=(ROOT/'docs/PUBLIC-API-WORKFLOWS.md').read_text(encoding='utf-8')
+    workflows=(ROOT/'docs-site/source/docs/PUBLIC-API-WORKFLOWS.md').read_text(encoding='utf-8')
     rows=[r for r in manifest if r['language']=='python']
     assert {r['workflow'] for r in rows if 'workflow' in r}==set(range(1,11))
     assert {r['gallery'] for r in rows if 'gallery' in r}=={'areas','bars','heatmap','forest','ternary','surface3d','composition'}

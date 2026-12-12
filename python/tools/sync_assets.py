@@ -13,7 +13,7 @@ files={
  'plotengine.js':'inst/htmlwidgets/plotengine.js',
  'capabilities.json':'inst/catalog/visualization-capabilities-0.3.0.json',
  'spec.schema.json':'inst/schema/visualization-spec-1.0.json',
- 'CONTRACT.md':'CONTRACT.md','LICENSE':'LICENSE',
+ 'CONTRACT.md':'inst/CONTRACT.md','LICENSE':'LICENSE',
  'LICENSE.echarts':'inst/htmlwidgets/lib/echarts-6.1.0/LICENSE',
  'NOTICE.echarts':'inst/htmlwidgets/lib/echarts-6.1.0/NOTICE',
  'LICENSE.echarts-gl':'inst/htmlwidgets/lib/echarts-gl-2.1.0/LICENSE'}

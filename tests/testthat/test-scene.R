@@ -197,9 +197,9 @@ test_that("scene input refuses broken geometry and the contract names the scene"
   # R CMD check runs installed tests without the repository-root files.
   # Always inspect the installed contract below; compare source copies when
   # executing in a source checkout, without weakening installed assertions.
-  if (file.exists(file.path(root, "CONTRACT.md")) &&
+  if (file.exists(file.path(root, "python", "src", "plotengine", "assets", "CONTRACT.md")) &&
       file.exists(file.path(root, "inst", "CONTRACT.md"))) {
-    source_copy <- readLines(file.path(root, "CONTRACT.md"), warn = FALSE)
+    source_copy <- readLines(file.path(root, "python", "src", "plotengine", "assets", "CONTRACT.md"), warn = FALSE)
     installed_source <- readLines(file.path(root, "inst", "CONTRACT.md"), warn = FALSE)
     expect_identical(source_copy, installed_source)
   }

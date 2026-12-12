@@ -12,7 +12,7 @@ pe_guidance_collect <- function(root, source) {
   pattern <- "\\.(md|R|r|py)$"
   if (source) {
     files <- list.files(root, pattern = "\\.md$", full.names = TRUE, ignore.case = TRUE)
-    for (dir in c("docs", "skills", "inst", file.path("python", "examples"))) {
+    for (dir in c("docs-site/source", "dev/fixtures/guidance", "inst", file.path("python", "examples"))) {
       base <- file.path(root, dir)
       if (dir.exists(base)) {
         files <- c(files, list.files(base, pattern = pattern, full.names = TRUE, recursive = TRUE, ignore.case = TRUE))
@@ -87,8 +87,8 @@ test_that("guidance discovery separates active instructions from historical reco
   }
   active_rels <- vapply(records, `[[`, "", "rel")
   expect_true("README.md" %in% active_rels[vapply(records, `[[`, "", "class") == "active"])
-  expect_true("AGENTS.md" %in% active_rels[vapply(records, `[[`, "", "class") == "active"])
-  expect_true(any(grepl("^skills/plotengine/SKILL.md$", active_rels[vapply(records, `[[`, "", "class") == "active"])))
+  expect_true("dev/fixtures/guidance/authoring.md" %in% active_rels[vapply(records, `[[`, "", "class") == "active"])
+  expect_true(any(grepl("^dev/fixtures/guidance/tasks.md$", active_rels[vapply(records, `[[`, "", "class") == "active"])))
   expect_true("Lines" %in% Discover()$families)
   expect_true(all(c("Live", "State", "Play", "Pause", "Seek") %in% Discover()$operations))
   active_examples <- Filter(function(rec) {

@@ -1,5 +1,5 @@
 # Schema metadata is generated from the pinned ECharts 6.1.0 declarations.
-# tools/extract_echarts_option_schema.py is the generator. The installed JSON
+# dev/tools/extract_echarts_option_schema.py is the generator. The installed JSON
 # is the runtime authority. Missing declaration nodes stay unchecked so a
 # schema gap does not reject a real ECharts value.
 

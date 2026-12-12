@@ -171,7 +171,7 @@ ECharts GL, BMap/map assets, live action/linked lifecycle and additional accessi
 
 ## Maintenance
 
-Edit the versioned JSON, run `python tools/codex-refresh-catalog.py`, then `Rscript tools/codex-cache-catalog.R`. Run package tests. The installed reader verifies the JSON/cache checksum. Source snapshots and crosswalks preserve historical evidence; qualified subset evidence does not qualify the entire gallery. No Workstation integration is included.
+Edit the versioned JSON, run `python dev/tools/codex-refresh-catalog.py`, then `Rscript dev/tools/codex-cache-catalog.R`. Run package tests. The installed reader verifies the JSON/cache checksum. Source snapshots and crosswalks preserve historical evidence; qualified subset evidence does not qualify the entire gallery. No Workstation integration is included.
 
 
 Current discovery is `Discover()` in R and Python. It lists exported families,

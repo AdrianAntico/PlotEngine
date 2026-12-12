@@ -192,7 +192,7 @@ def test_group_headers_do_not_rewrite_authored_titles():
 
 
 def test_public_surface_rejects_obsolete_configuration_spellings():
-    roots = [ROOT / 'README.md', ROOT / 'inst' / 'examples', ROOT / 'man', ROOT / 'docs', ROOT / 'python' / 'src', ROOT / 'R']
+    roots = [ROOT / 'README.md', ROOT / 'inst' / 'examples', ROOT / 'man', ROOT / 'docs-site/source/docs', ROOT / 'python' / 'src', ROOT / 'R']
     hits = []
     for base in roots:
         files = [base] if base.is_file() else base.rglob('*')
@@ -208,7 +208,7 @@ def test_public_surface_rejects_obsolete_configuration_spellings():
     assert hits == []
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     assert '\ufffd' not in readme and ' ? ' not in readme
-    spec = importlib.util.spec_from_file_location('audit_params_surface', ROOT / 'tools' / 'audit_params_surface.py')
+    spec = importlib.util.spec_from_file_location('audit_params_surface', ROOT / 'dev/tools' / 'audit_params_surface.py')
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
     record = audit.check(ROOT, write=False)

@@ -1,14 +1,14 @@
 # Real-world gallery
 
-Ten interactive charts use published measurements. [Data sources and display choices](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/SOURCES.md).
+Ten interactive charts use published measurements. [Data sources and display choices](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/SOURCES.md).
 
 ## Earthquake magnitude and depth
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/earthquakes/index.html" title="Earthquake magnitude and depth in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/earthquakes/index.html" title="Earthquake magnitude and depth in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/earthquakes/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/earthquakes/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     earthquakes <- function(atlas) {
@@ -34,9 +34,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/earthquakes/index.html" title="Earthquake magnitude and depth in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/earthquakes/index.html" title="Earthquake magnitude and depth in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/earthquakes/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/earthquakes/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def earthquakes(atlas):
@@ -74,9 +74,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/storms/index.html" title="North Atlantic storm tracks in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/storms/index.html" title="North Atlantic storm tracks in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/storms/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/storms/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     storms <- function(atlas) {
@@ -99,9 +99,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/storms/index.html" title="North Atlantic storm tracks in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/storms/index.html" title="North Atlantic storm tracks in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/storms/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/storms/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def storms(atlas):
@@ -135,9 +135,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/yields/index.html" title="Treasury yields by maturity in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/yields/index.html" title="Treasury yields by maturity in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/yields/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/yields/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     yields <- function() {
@@ -171,9 +171,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/yields/index.html" title="Treasury yields by maturity in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/yields/index.html" title="Treasury yields by maturity in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/yields/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/yields/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def yields():
@@ -229,9 +229,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/temperature/index.html" title="Monthly temperature anomalies in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/temperature/index.html" title="Monthly temperature anomalies in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/temperature/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/temperature/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     temperature <- function() {
@@ -264,9 +264,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/temperature/index.html" title="Monthly temperature anomalies in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/temperature/index.html" title="Monthly temperature anomalies in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/temperature/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/temperature/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def temperature():
@@ -316,9 +316,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/carbon/index.html" title="Atmospheric carbon dioxide in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/carbon/index.html" title="Atmospheric carbon dioxide in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/carbon/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/carbon/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     carbon <- function() {
@@ -357,9 +357,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/carbon/index.html" title="Atmospheric carbon dioxide in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/carbon/index.html" title="Atmospheric carbon dioxide in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/carbon/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/carbon/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def carbon():
@@ -406,9 +406,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/electricity/index.html" title="Electricity generation by source in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/electricity/index.html" title="Electricity generation by source in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/electricity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/electricity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     electricity <- function() {
@@ -435,9 +435,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/electricity/index.html" title="Electricity generation by source in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/electricity/index.html" title="Electricity generation by source in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/electricity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/electricity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def electricity():
@@ -473,9 +473,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/planets/index.html" title="Exoplanet periods in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/planets/index.html" title="Exoplanet periods in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/planets/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/planets/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     planets <- function() {
@@ -504,9 +504,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/planets/index.html" title="Exoplanet periods in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/planets/index.html" title="Exoplanet periods in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/planets/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/planets/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def planets():
@@ -551,9 +551,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/wellbeing/index.html" title="Income and well-being in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/wellbeing/index.html" title="Income and well-being in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/wellbeing/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/wellbeing/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     wellbeing <- function() {
@@ -589,9 +589,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/wellbeing/index.html" title="Income and well-being in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/wellbeing/index.html" title="Income and well-being in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/wellbeing/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/wellbeing/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def wellbeing():
@@ -643,9 +643,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/longevity/index.html" title="Life expectancy by country in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/longevity/index.html" title="Life expectancy by country in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/longevity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/longevity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     longevity <- function(atlas) {
@@ -671,9 +671,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/longevity/index.html" title="Life expectancy by country in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/longevity/index.html" title="Life expectancy by country in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/longevity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/longevity/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def longevity(atlas):
@@ -708,9 +708,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "R"
 
-    <iframe src="../real-world-gallery/r-html/population/index.html" title="World population by region in R" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/r-html/population/index.html" title="World population by region in R" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/r-html/population/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.R)
+    [Open full size](../docs-site/real-world-gallery/r-html/population/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.R)
 
     ```r
     population <- function() {
@@ -734,9 +734,9 @@ Ten interactive charts use published measurements. [Data sources and display cho
 
 === "Python"
 
-    <iframe src="../real-world-gallery/html/population/index.html" title="World population by region in Python" loading="lazy" width="100%" height="490"></iframe>
+    <iframe src="../docs-site/real-world-gallery/html/population/index.html" title="World population by region in Python" loading="lazy" width="100%" height="490"></iframe>
 
-    [Open full size](../real-world-gallery/html/population/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/real-world-gallery/gallery.py)
+    [Open full size](../docs-site/real-world-gallery/html/population/index.html) · [Gallery program](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/real-world-gallery/gallery.py)
 
     ```python
     def population():

@@ -2,8 +2,8 @@
 
 # PlotEngine public contracts and source-specific engine history
 
-The current R/Python authoring contract is the [README](README.md),
-[API reference](API.md) and [Params vocabulary](docs/PARAMS-REFERENCE.md).
+The current R/Python authoring contract is the [README](https://github.com/AdrianAntico/PlotEngine/blob/main/README.md),
+[API reference](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/source/API.md) and [Params vocabulary](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/source/docs/PARAMS-REFERENCE.md).
 Typed arguments use their matching Params constructors; JavaScript arguments
 use explicit JS suffixes and retain Trust authorization. Obsolete `vi_*`
 spellings in the historical engine notes below identify their original source

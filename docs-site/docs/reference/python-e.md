@@ -588,7 +588,7 @@ format=&#x27;html&#x27; (the default) writes the existing self-contained browser
 folder. The folder contains index.html and local native assets. Existing
 destinations refuse unless overwrite=True. format=&#x27;pptx&#x27; writes one 16:9
 slide and a sibling ``&lt;name&gt;.slides.json`` manifest. The frame defaults
-to the slide minus a half-inch margin. See docs/SLIDES.md.</div>
+to the slide minus a half-inch margin. See docs-site/source/docs/SLIDES.md.</div>
 
 ```python
 Export(chart, path: str | pathlib.Path, overwrite: bool = False, *, format: str = 'html', PptxFrameParams=None, SlideExportParams=None)

@@ -15,7 +15,7 @@ SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 REPO = "https://github.com/AdrianAntico/PlotEngine/blob/main/"
 RAW = "https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/"
-MANUALS = {"gallery":"GALLERY.md","themes":"THEMES.md","api":"API.md","params":"docs/PARAMS-REFERENCE.md","domains":"docs/NATIVE-DOMAINS.md","display":"docs/DISPLAY-PARAMS.md","slides":"docs/SLIDES.md","documents":"docs/DOCUMENTS.md","studio":"docs/PLOT-STUDIO.md","workflows":"docs/PUBLIC-API-WORKFLOWS.md","contract":"CONTRACT.md"}
+MANUALS = {"gallery":"docs-site/source/GALLERY.md","themes":"docs-site/source/THEMES.md","api":"docs-site/source/API.md","params":"docs-site/source/docs/PARAMS-REFERENCE.md","domains":"docs-site/source/docs/NATIVE-DOMAINS.md","display":"docs-site/source/docs/DISPLAY-PARAMS.md","slides":"docs-site/source/docs/SLIDES.md","documents":"docs-site/source/docs/DOCUMENTS.md","studio":"docs-site/source/docs/PLOT-STUDIO.md","workflows":"docs-site/source/docs/PUBLIC-API-WORKFLOWS.md","contract":"inst/CONTRACT.md"}
 REVERSE = {v:"manual/"+k+".md" for k,v in MANUALS.items()}
 REVERSE["README.md"]="handbook.md"
 
@@ -37,9 +37,9 @@ def on_files(files, config):
     for path in sorted(output.rglob("*")):
         if path.is_file(): files.append(File(path.relative_to(output).as_posix(),str(output),config.site_dir,False))
     # Exports keep their relative JS, geo resources and notices, including nested files.
-    for folder in ["man/figures","real-world-gallery/screenshots","real-world-gallery/html","real-world-gallery/r-html","inst/examples/plotengine/readme","inst/examples/plotengine/atlas","inst/examples/plotengine/domains","docs/architecture"]:
+    for folder in ["man/figures","docs-site/real-world-gallery/screenshots","docs-site/real-world-gallery/html","docs-site/real-world-gallery/r-html","inst/examples/plotengine/readme","inst/examples/plotengine/atlas","inst/examples/plotengine/domains","docs-site/source/docs/architecture"]:
         for path in sorted((ROOT/folder).rglob("*")):
-            if path.is_file() and path.suffix.lower() not in (".md",".json",".csv",".txt") or (path.is_file() and (folder.startswith("real-world-gallery/") or folder.endswith("/domains")) and path.suffix!=".md"):
+            if path.is_file() and path.suffix.lower() not in (".md",".json",".csv",".txt") or (path.is_file() and (folder.startswith("docs-site/real-world-gallery/") or folder.endswith("/domains")) and path.suffix!=".md"):
                 files.append(File(path.relative_to(ROOT).as_posix(),str(ROOT),config.site_dir,False))
     for slug,source in MANUALS.items():
         files.append(File.generated(config,"manual/"+slug+".md",content=(ROOT/source).read_text(encoding="utf8")))

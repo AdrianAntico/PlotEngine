@@ -117,9 +117,9 @@ def main():
     for k,label in labels.items():
         parts=[]
         for host,directory,ext in [("R","r-html","R"),("Python","html","py")]:
-            chart=f"../real-world-gallery/{directory}/{k}/index.html"
-            body=embed(chart,label+" in "+host)+f"\n\n[Open full size]({chart}) · [Gallery program]({REPO}real-world-gallery/gallery.{ext})"
-            source = read(ROOT/f"real-world-gallery/gallery.{ext}")
+            chart=f"../docs-site/real-world-gallery/{directory}/{k}/index.html"
+            body=embed(chart,label+" in "+host)+f"\n\n[Open full size]({chart}) · [Gallery program]({REPO}docs-site/real-world-gallery/gallery.{ext})"
+            source = read(ROOT/f"docs-site/real-world-gallery/gallery.{ext}")
             if ext=="R":
                 code=re.search(rf"^{k} <- function.*?^}}",source,re.M|re.S)[0]
             else:
@@ -128,7 +128,7 @@ def main():
             body += "\n\n```"+("r" if ext=="R" else "python")+"\n"+code+"\n```"
             parts.append(f'=== "{host}"\n\n'+textwrap.indent(body,"    "))
         real.extend(["## "+label,*parts])
-    world=page("gallery/real-world","Real-world gallery","Ten interactive charts use published measurements. [Data sources and display choices]("+REPO+"real-world-gallery/SOURCES.md).\n\n"+"\n\n".join(real))
+    world=page("gallery/real-world","Real-world gallery","Ten interactive charts use published measurements. [Data sources and display choices]("+REPO+"docs-site/real-world-gallery/SOURCES.md).\n\n"+"\n\n".join(real))
     guides=[]
     for slug,title,description,source in GUIDES:
         guides.append({title:page("guides/"+slug,title,description+"\n\n"+f"[Detailed guide]({REPO}{source})")})
@@ -162,16 +162,16 @@ def index_cards(cards):
     return "\n\n".join("- "+card for card in cards)
 
 GUIDES=[
-("data","Supplied data","Put one observation on each row. Map the existing columns to chart roles. For a density, supply its x coordinates and ordinates. For an interval, supply its endpoints. Dates on a time axis retain their elapsed spacing.","GALLERY.md"),
-("groups","Grouping and display","Use a group column to distinguish series. Use `DisplayParams(type=\"grid\")` to place groups in separate panels. Set common axis bounds when comparing magnitudes across panels.","docs/DISPLAY-PARAMS.md"),
-("params","Typed customization","Discover a constructor’s arguments, then change a single component with its matching Params constructor. Omission inherits existing settings. Use the parameter reference for accepted nested types.","docs/PARAMS-REFERENCE.md"),
-("themes","Choosing a theme","Open the [theme gallery](../gallery/themes.md) to compare light and dark treatments of the same data. Select a theme by its installed name.","THEMES.md"),
-("lifecycle","Save, open, export and mount","Save the editable chart to continue working. Export an HTML publication for a reader. To embed a chart in a host application, use Assets and Mount. [Executable lifecycle examples](recipes.md).","docs/PUBLIC-API-WORKFLOWS.md"),
-("live","Live updates and Shiny","In a Shiny application, create the output with Output and Render. Use Live and Update inside a reactive observer to change the mounted chart. [Worked examples](../handbook.md#interaction-and-lifecycle).","docs/PUBLIC-API-WORKFLOWS.md"),
-("spatial","3D and maps","Use a [surface](../charts/surface3d.md) for a supplied grid, or [geographic routes](../native/georoutes.md) for paired coordinates. Geographic maps accept local GeoJSON.","docs/NATIVE-DOMAINS.md"),
-("studio","Plot Studio","With the Python package installed, run `python -m plotengine.studio` to open the editor in your browser. Load your table in **Data & mapping**, choose a chart, then use **Download chart** to keep an editable copy.","docs/PLOT-STUDIO.md"),
-("office","Slides and documents","Use [slide capabilities]("+REPO+"docs/SLIDES.md) to inspect which charts become editable Office objects. The document guide describes native Word charts, supplied-value tables, and image fallbacks.","docs/DOCUMENTS.md"),
-("hosts","R and Python differences","Choose the host native to your table. Dates, group encoding, portable export and live updates have host-specific behavior. Read the [language comparison](../handbook.md#language-differences) before exchanging artifacts.","API.md"),
-("limits","Limitations","PlotEngine draws supplied quantities. Statistical fitting, interval estimation and geographic aggregation belong upstream. Save/Open retains authored settings; transient camera or pointer state has separate limits. [Full limitations](../handbook.md#limitations).","CONTRACT.md")]
+("data","Supplied data","Put one observation on each row. Map the existing columns to chart roles. For a density, supply its x coordinates and ordinates. For an interval, supply its endpoints. Dates on a time axis retain their elapsed spacing.","docs-site/source/GALLERY.md"),
+("groups","Grouping and display","Use a group column to distinguish series. Use `DisplayParams(type=\"grid\")` to place groups in separate panels. Set common axis bounds when comparing magnitudes across panels.","docs-site/source/docs/DISPLAY-PARAMS.md"),
+("params","Typed customization","Discover a constructor’s arguments, then change a single component with its matching Params constructor. Omission inherits existing settings. Use the parameter reference for accepted nested types.","docs-site/source/docs/PARAMS-REFERENCE.md"),
+("themes","Choosing a theme","Open the [theme gallery](../gallery/themes.md) to compare light and dark treatments of the same data. Select a theme by its installed name.","docs-site/source/THEMES.md"),
+("lifecycle","Save, open, export and mount","Save the editable chart to continue working. Export an HTML publication for a reader. To embed a chart in a host application, use Assets and Mount. [Executable lifecycle examples](recipes.md).","docs-site/source/docs/PUBLIC-API-WORKFLOWS.md"),
+("live","Live updates and Shiny","In a Shiny application, create the output with Output and Render. Use Live and Update inside a reactive observer to change the mounted chart. [Worked examples](../handbook.md#interaction-and-lifecycle).","docs-site/source/docs/PUBLIC-API-WORKFLOWS.md"),
+("spatial","3D and maps","Use a [surface](../charts/surface3d.md) for a supplied grid, or [geographic routes](../native/georoutes.md) for paired coordinates. Geographic maps accept local GeoJSON.","docs-site/source/docs/NATIVE-DOMAINS.md"),
+("studio","Plot Studio","With the Python package installed, run `python -m plotengine.studio` to open the editor in your browser. Load your table in **Data & mapping**, choose a chart, then use **Download chart** to keep an editable copy.","docs-site/source/docs/PLOT-STUDIO.md"),
+("office","Slides and documents","Use [slide capabilities]("+REPO+"docs-site/source/docs/SLIDES.md) to inspect which charts become editable Office objects. The document guide describes native Word charts, supplied-value tables, and image fallbacks.","docs-site/source/docs/DOCUMENTS.md"),
+("hosts","R and Python differences","Choose the host native to your table. Dates, group encoding, portable export and live updates have host-specific behavior. Read the [language comparison](../handbook.md#language-differences) before exchanging artifacts.","docs-site/source/API.md"),
+("limits","Limitations","PlotEngine draws supplied quantities. Statistical fitting, interval estimation and geographic aggregation belong upstream. Save/Open retains authored settings; transient camera or pointer state has separate limits. [Full limitations](../handbook.md#limitations).","inst/CONTRACT.md")]
 if __name__=="__main__":
     main()

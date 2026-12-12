@@ -1,7 +1,7 @@
 # Contributing
 
 Use the current [README](README.md) for the public API and executable examples,
-[GALLERY](GALLERY.md) for chart presentation, and [CONTRACT](CONTRACT.md) for
+[GALLERY](docs-site/source/GALLERY.md) for chart presentation, and [CONTRACT](inst/CONTRACT.md) for
 representation and rendering contracts. The current acceptance register is
 [inst/ACCEPTANCE_LEDGER_6_0.md](inst/ACCEPTANCE_LEDGER_6_0.md). Ledgers 4.0 and 3.0
 keep their own witnesses. Historical qualification records identify their own
@@ -19,9 +19,9 @@ notes under `inst/` are historical records.
 | `inst/config/`, `inst/schema/`, `inst/catalog/` | Configuration resources, schema and versioned capability catalog |
 | `inst/designs/` | Theme/design resources |
 | [Executable examples](inst/examples/plotengine/), [Python examples](python/examples/) | Current supplied-data demonstrations. README examples have an execution [manifest](inst/examples/plotengine/readme/MANIFEST.json). A script whose opening lines say "Not current" is a historical record, not an active example. |
-| [Layout guide](docs/MILESTONE-3-LAYOUTS.md), [live layout guide](docs/MILESTONE-3-LIVE-LAYOUTS.md) | Source-specific layout references and reproducible examples; current README takes precedence |
+| [Layout guide](docs-site/source/docs/MILESTONE-3-LAYOUTS.md), [live layout guide](docs-site/source/docs/MILESTONE-3-LIVE-LAYOUTS.md) | Source-specific layout references and reproducible examples; current README takes precedence |
 | `man/figures/` | Referenced gallery and documentation images |
-| `tools/`, `python/tools/` | Development, resource-generation and qualification tools |
+| `dev/tools/`, `python/tools/` | Development, resource-generation and qualification tools |
 
 Keep package-critical paths stable. Python's existing build copies the shared
 basis tables from `inst/config/basis/1.0.0`; do not remove apparently duplicated

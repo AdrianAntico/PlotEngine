@@ -3,7 +3,7 @@ test_that("current README R programs are independent and match the generated pag
  if(!file.exists(file.path(root,"README.md")))skip("Source-tree documentation gate; run maintained generator checks on the source checkout")
  manifest<-jsonlite::read_json(file.path(root,"inst/examples/plotengine/MANIFEST.json"),simplifyVector=FALSE)
  readme<-paste(readLines(file.path(root,"docs-site/docs/handbook.md"),warn=FALSE,encoding="UTF-8"),collapse="\n")
- workflows<-paste(readLines(file.path(root,"docs/PUBLIC-API-WORKFLOWS.md"),warn=FALSE,encoding="UTF-8"),collapse="\n")
+ workflows<-paste(readLines(file.path(root,"docs-site/source/docs/PUBLIC-API-WORKFLOWS.md"),warn=FALSE,encoding="UTF-8"),collapse="\n")
  rows<-Filter(function(r)r$language=="r",manifest)
  expect_setequal(vapply(Filter(function(r)!is.null(r$workflow),rows),function(r)as.integer(r$workflow),0L),1:10)
  expect_setequal(vapply(Filter(function(r)!is.null(r$gallery),rows),`[[`,"","gallery"),c("areas","bars","heatmap","forest","ternary","surface3d","composition"))

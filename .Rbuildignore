@@ -1,8 +1,7 @@
 ^man/figures(/|$)
 ^README\.md$
-^CONTRACT\.md$
 ^qualification
-^tools
+^dev$
 ^\.git$
 ^\.gitignore$
 ^.*\.Rproj$
@@ -11,8 +10,6 @@
 ^CONTRIBUTING\.md$
 
 # Repository acceptance galleries are not R runtime/package inputs.
-^validation$
-^real-world-gallery$
 
 ^evidence($|[-/])
 ^\.github$
