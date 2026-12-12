@@ -3,8 +3,8 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE="docs-site/docs/"
-THUMBS="man/figures/plotengine-atlas/thumbs/"
-INTRO="""# PlotEngine
+THUMBS=SITE+"images/showcase/"
+INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Installed package tests](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml)
@@ -12,9 +12,26 @@ INTRO="""# PlotEngine
 
 Turn a data.table or Polars frame into an interactive chart you can edit, reopen and share as HTML.
 
-| Earthquake depth | Treasury yields | Atmospheric CO₂ |
-|:---:|:---:|:---:|
-| [![Earthquake map](docs-site/real-world-gallery/screenshots/earthquakes.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth) | [![Yield curves](docs-site/real-world-gallery/screenshots/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Carbon dioxide series](docs-site/real-world-gallery/screenshots/carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide) |
+[Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
+
+## Choose a chart
+
+Select a chart to see the input columns, R and Python examples, and customization options.
+[Recreate these illustrations with synthetic data](docs-site/showcase.py).
+
+<table>
+"""
+GRID = [
+    [("Lines", "Six overlapping signals"), ("Bars", "Three stacked contributions"),
+     ("Points", "Three spiral clusters")],
+    [("Heatmap", "A grid of peaks and troughs"), ("Pie", "A radial rose with varying sector radii"),
+     ("Sankey", "Flow between three stages")],
+    [("Network", "Four connected communities"), ("Candles", "Rising and falling trading ranges"),
+     ("Surface3D", "A rippling three-dimensional surface")],
+]
+END="""</table>
+
+[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse all chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
@@ -106,16 +123,11 @@ Share the directory with its assets when someone else needs to open the exported
 
 [![Counter takings from January through December](man/figures/readme-14/lines-single-minimal-python.png)](docs-site/docs/charts/lines.md)
 
-## Choose a chart
+## Real-world examples
 
-Follow a thumbnail for its input columns, complete R and Python programs, and examples of changes you can make.
-
-<table>
-"""
-GRID=[["Lines","Bars","Distribution"],["Forest","Heatmap","Calendar"],["Treemap","Sankey","Surface3D"]]
-END="""</table>
-
-[Browse all chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+| Earthquake depth | Treasury yields | Atmospheric CO₂ |
+|:---:|:---:|:---:|
+| [![Earthquake map](docs-site/real-world-gallery/screenshots/earthquakes.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth) | [![Yield curves](docs-site/real-world-gallery/screenshots/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Carbon dioxide series](docs-site/real-world-gallery/screenshots/carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide) |
 
 ## Choose a theme
 
@@ -157,9 +169,11 @@ def render():
     rows=[]
     for group in GRID:
         rows.append("<tr>")
-        for name in group:
+        for name, description in group:
             slug=name.lower()
-            rows.extend(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}{slug}-minimal-python.png" width="240" alt="{name} chart">',f'<br><strong>{name}</strong></a>',"</td>"])
+            if not (ROOT / THUMBS / f"{slug}.png").is_file():
+                raise FileNotFoundError(f"Run docs-site/showcase.py to generate {slug}.png")
+            rows.extend(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"])
         rows.append("</tr>")
     return INTRO+"\n".join(rows)+"\n"+END
 

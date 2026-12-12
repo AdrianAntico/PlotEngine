@@ -1,4 +1,4 @@
-# PlotEngine
+# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Installed package tests](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml)
@@ -6,9 +6,68 @@
 
 Turn a data.table or Polars frame into an interactive chart you can edit, reopen and share as HTML.
 
-| Earthquake depth | Treasury yields | Atmospheric CO₂ |
-|:---:|:---:|:---:|
-| [![Earthquake map](docs-site/real-world-gallery/screenshots/earthquakes.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth) | [![Yield curves](docs-site/real-world-gallery/screenshots/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Carbon dioxide series](docs-site/real-world-gallery/screenshots/carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide) |
+[Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
+
+## Choose a chart
+
+Select a chart to see the input columns, R and Python examples, and customization options.
+[Recreate these illustrations with synthetic data](docs-site/showcase.py).
+
+<table>
+<tr>
+<td align="center">
+<a href="docs-site/docs/charts/lines.md">
+<img src="docs-site/docs/images/showcase/lines.png" width="300" alt="Six overlapping signals">
+<br><strong>Lines</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/bars.md">
+<img src="docs-site/docs/images/showcase/bars.png" width="300" alt="Three stacked contributions">
+<br><strong>Bars</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/points.md">
+<img src="docs-site/docs/images/showcase/points.png" width="300" alt="Three spiral clusters">
+<br><strong>Points</strong></a>
+</td>
+</tr>
+<tr>
+<td align="center">
+<a href="docs-site/docs/charts/heatmap.md">
+<img src="docs-site/docs/images/showcase/heatmap.png" width="300" alt="A grid of peaks and troughs">
+<br><strong>Heatmap</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/pie.md">
+<img src="docs-site/docs/images/showcase/pie.png" width="300" alt="A radial rose with varying sector radii">
+<br><strong>Pie</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/sankey.md">
+<img src="docs-site/docs/images/showcase/sankey.png" width="300" alt="Flow between three stages">
+<br><strong>Sankey</strong></a>
+</td>
+</tr>
+<tr>
+<td align="center">
+<a href="docs-site/docs/charts/network.md">
+<img src="docs-site/docs/images/showcase/network.png" width="300" alt="Four connected communities">
+<br><strong>Network</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/candles.md">
+<img src="docs-site/docs/images/showcase/candles.png" width="300" alt="Rising and falling trading ranges">
+<br><strong>Candles</strong></a>
+</td>
+<td align="center">
+<a href="docs-site/docs/charts/surface3d.md">
+<img src="docs-site/docs/images/showcase/surface3d.png" width="300" alt="A rippling three-dimensional surface">
+<br><strong>Surface3D</strong></a>
+</td>
+</tr>
+</table>
+
+[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse all chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
@@ -100,65 +159,11 @@ Share the directory with its assets when someone else needs to open the exported
 
 [![Counter takings from January through December](man/figures/readme-14/lines-single-minimal-python.png)](docs-site/docs/charts/lines.md)
 
-## Choose a chart
+## Real-world examples
 
-Follow a thumbnail for its input columns, complete R and Python programs, and examples of changes you can make.
-
-<table>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/lines.md">
-<img src="man/figures/plotengine-atlas/thumbs/lines-minimal-python.png" width="240" alt="Lines chart">
-<br><strong>Lines</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/bars.md">
-<img src="man/figures/plotengine-atlas/thumbs/bars-minimal-python.png" width="240" alt="Bars chart">
-<br><strong>Bars</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/distribution.md">
-<img src="man/figures/plotengine-atlas/thumbs/distribution-minimal-python.png" width="240" alt="Distribution chart">
-<br><strong>Distribution</strong></a>
-</td>
-</tr>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/forest.md">
-<img src="man/figures/plotengine-atlas/thumbs/forest-minimal-python.png" width="240" alt="Forest chart">
-<br><strong>Forest</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/heatmap.md">
-<img src="man/figures/plotengine-atlas/thumbs/heatmap-minimal-python.png" width="240" alt="Heatmap chart">
-<br><strong>Heatmap</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/calendar.md">
-<img src="man/figures/plotengine-atlas/thumbs/calendar-minimal-python.png" width="240" alt="Calendar chart">
-<br><strong>Calendar</strong></a>
-</td>
-</tr>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/treemap.md">
-<img src="man/figures/plotengine-atlas/thumbs/treemap-minimal-python.png" width="240" alt="Treemap chart">
-<br><strong>Treemap</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/sankey.md">
-<img src="man/figures/plotengine-atlas/thumbs/sankey-minimal-python.png" width="240" alt="Sankey chart">
-<br><strong>Sankey</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/surface3d.md">
-<img src="man/figures/plotengine-atlas/thumbs/surface3d-minimal-python.png" width="240" alt="Surface3D chart">
-<br><strong>Surface3D</strong></a>
-</td>
-</tr>
-</table>
-
-[Browse all chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+| Earthquake depth | Treasury yields | Atmospheric CO₂ |
+|:---:|:---:|:---:|
+| [![Earthquake map](docs-site/real-world-gallery/screenshots/earthquakes.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth) | [![Yield curves](docs-site/real-world-gallery/screenshots/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Carbon dioxide series](docs-site/real-world-gallery/screenshots/carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide) |
 
 ## Choose a theme
 
