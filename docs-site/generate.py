@@ -134,7 +134,7 @@ def main():
         guides.append({title:page("guides/"+slug,title,description+"\n\n"+f"[Detailed guide]({REPO}{source})")})
     guides.append({"More recipes":recipes})
     rr=[]
-    for p in sorted((ROOT/"man").glob("*.Rd")):
+    for p in sorted((ROOT/"man").glob("*.Rd"), key=lambda path: path.name.casefold()):
         title=re.search(r"\\title\{(.*?)\}",read(p),re.S)
         rr.append(f"- [{p.stem}](../rd/{p.stem}.html) — {' '.join(title[1].split()) if title else p.stem}")
     rref=page("reference/r","R function reference","Help topics from the package manual. Each topic includes its usage and arguments.\n\n"+"\n".join(rr))
