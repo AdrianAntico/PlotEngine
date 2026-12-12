@@ -3,7 +3,17 @@ Type: Package
 Title: Native ECharts Visualization and Capability Discovery
 Version: 0.3.0
 Date: 2026-10-23
-Authors@R: person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph"))
+Authors@R: c(
+    person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph")),
+    person("The Apache Software Foundation", role = c("ctb", "cph"), comment = "Apache ECharts"),
+    person("Baidu Inc.", role = c("ctb", "cph"), comment = "ECharts-GL and zrender"),
+    person("Microsoft Corporation", role = c("ctb", "cph"), comment = "TypeScript runtime"),
+    person("Yi", "Shen", role = c("ctb", "cph"), comment = "claygl"),
+    person("Mapbox", role = c("ctb", "cph"), comment = "earcut triangulation"),
+    person("Mike", "Bostock", role = c("ctb", "cph"), comment = "d3 code"),
+    person("Brandon", "Jones", role = c("ctb", "cph"), comment = "glMatrix"),
+    person("Colin", "MacKenzie IV", role = c("ctb", "cph"), comment = "glMatrix"))
+Copyright: See the installed COPYRIGHTS file for additional component attributions.
 Description: Authors native Apache ECharts options, composes prepared analytical
     data into charts, and provides a versioned visualization capability catalog.
     A locally pinned ECharts 6.1.0 htmlwidget owns rendering. Native data.table
@@ -14,7 +24,7 @@ Description: Authors native Apache ECharts options, composes prepared analytical
     Configuration 0.3.0 resolves native ECharts options from defaults, themes,
     reusable fragments, chart-family settings, series overrides, and explicit
     user values, and checks them against the pinned ECharts 6.1.0 option schema.
-License: AGPL (>= 3) + file LICENSE
+License: Apache License (== 2.0)
 URL: https://github.com/AdrianAntico/PlotEngine
 BugReports: https://github.com/AdrianAntico/PlotEngine/issues
 Depends: R (>= 4.1.0)

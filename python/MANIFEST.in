@@ -1,0 +1,4 @@
+prune tests
+prune validation
+prune evidence
+global-exclude *.py[cod]

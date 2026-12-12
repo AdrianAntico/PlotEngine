@@ -1,5 +1,7 @@
 # PlotEngine
 
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
 [![PlotEngine architecture: prepared values to living visualizations](man/figures/plotengine-architecture.png)](docs/architecture/plotengine.svg)
 
 **Prepared values. Intelligent presentation. Native ECharts power.**
@@ -37,7 +39,14 @@ Ten interactive charts drawn from public measurements retrieved 8 November 2026.
 
 <a id="start-here"></a>
 
-From this repository, install Python with `python -m pip install ./python` and R with `R CMD INSTALL .`. The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.
+Install R from GitHub with `remotes::install_github("AdrianAntico/PlotEngine")` or `pak::pak("AdrianAntico/PlotEngine")`. Private-repository access is required while the repository is private.
+For Python, run `python -m pip install ./python` from a checkout. After the first authorized PyPI release, install with `pip install plotengine`.
+
+### License
+
+PlotEngine is distributed under the [Apache License 2.0](LICENSE). Earlier revisions retain their respective licenses. See [third-party notices](THIRD_PARTY_NOTICES) for bundled software.
+
+ The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.
 
 A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings.
 

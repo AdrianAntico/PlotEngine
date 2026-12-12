@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,9 +8,15 @@ version = "0.1.0"
 description = "Native Polars analytical visualization using the shared PlotEngine ECharts renderer"
 requires-python = ">=3.10"
 dependencies = ["polars>=1.35,<2"]
-license = {text = "AGPL-3.0-or-later"}
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Intended Audience :: Science/Research",
+]
 readme = "README.md"
-authors = [{name = "PlotEngine contributors"}]
+authors = [{name = "Adrian Antico"}]
 
 [project.scripts]
 plot-studio = "plotengine.studio.__main__:main"
@@ -22,6 +28,8 @@ slides = ["python-pptx>=1.0.2,<2"]
 test = ["pytest>=8", "pandas>=2", "pyarrow>=14"]
 
 [project.urls]
+Documentation = "https://github.com/AdrianAntico/PlotEngine#readme"
+Issues = "https://github.com/AdrianAntico/PlotEngine/issues"
 Repository = "https://github.com/AdrianAntico/PlotEngine"
 
 [tool.setuptools.packages.find]

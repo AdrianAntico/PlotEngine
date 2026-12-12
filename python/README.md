@@ -2,7 +2,7 @@
 
 PlotEngine compiles supplied Polars data into interactive ECharts and ECharts-GL visualizations. No R service, Shiny session or R package is required by the Python runtime.
 
-This is the replacement public API. Use the [main README](../README.md) for installed visual examples and the [API reference](../API.md) for explicit configuration signatures and language differences. Historical API names are not part of the replacement public surface.
+This is the replacement public API. Use the [main README](https://github.com/AdrianAntico/PlotEngine#readme) for installed visual examples and the [API reference](https://github.com/AdrianAntico/PlotEngine/blob/main/API.md) for explicit configuration signatures and language differences. Historical API names are not part of the replacement public surface.
 
 ## Install and create
 
