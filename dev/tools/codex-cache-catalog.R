@@ -1,7 +1,7 @@
 # Build-time helper; jsonlite is not a new package runtime dependency.
 args <- commandArgs(FALSE)
 file <- sub("^--file=", "", args[grepl("^--file=", args)])
-root <- normalizePath(file.path(dirname(file), ".."), mustWork = TRUE)
+root <- normalizePath(file.path(dirname(file), "..", ".."), mustWork = TRUE)
 version <- commandArgs(TRUE)
 if (!length(version)) version <- "0.3.0"
 if (length(version)!=1L || !version%in%c("0.1.0","0.1.1","0.2.0","0.3.0")) stop("Choose one maintained catalog version.")

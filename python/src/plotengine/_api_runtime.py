@@ -492,6 +492,21 @@ def _construct(family,values):
     if not all(isinstance(x,_Layer) for x in layers):raise TypeError('layers requires typed LineLayer/BarLayer/AreaLayer/ScatterLayer values')
     ids=[l.id for l in layers if l.id is not None]
     if len(ids)!=len(set(ids)):raise ValueError('Layer ids must be unique')
+    # Validate public charts without blocking empty internal widget templates.
+    from ._data import frame, columns, VIError
+    table = frame(data)
+    value_names = list(dict.fromkeys([*ys, *(name for layer in layers for name in
+                         (layer.y if isinstance(layer.y, tuple) else (layer.y,)))]))
+    columns(table, [x, *value_names])
+    if not table.height:
+        raise VIError("VI_MAPPING: no rows to plot. Check the data filter.")
+    for name in value_names:
+        column = table[name]
+        if column.null_count() == table.height:
+            raise VIError(f"VI_MAPPING: y column {name!r} has no observed values. Supply numeric observations.")
+        if not column.dtype.is_numeric():
+            raise VIError(f"VI_MAPPING: y column {name!r} must be numeric, got {column.dtype}.")
+    data = table
     from .group_display import compose_groups
     def build_group(subset,**settings):
         child=dict(values,data=subset,group=None,display=None)

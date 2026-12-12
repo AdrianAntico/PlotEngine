@@ -625,6 +625,19 @@
  data<-values$data;x<-values$x;y<-values$y
  if(inherits(data,c('vi_chart','vi_visualization','htmlwidget')))stop(family,' creates a new chart; use Update for existing charts',call.=FALSE)
  if(!is.character(x)||length(x)!=1L||!is.character(y)||!length(y)||anyDuplicated(y))stop('x/y require distinct supplied column names',call.=FALSE)
+ # Only diagnose first-call tables here. Internal widget templates can be empty.
+ if (is.data.frame(data)) {
+  missing_names <- setdiff(c(x, y, values$group), names(data))
+  if (length(missing_names))
+   stop("mapping: ", paste(missing_names, collapse = ", "), " missing from the supplied table. Available columns: ",
+        paste(utils::head(names(data), 12L), collapse = ", "), call. = FALSE)
+  if (!nrow(data)) stop("No rows to plot. Check the data filter.", call. = FALSE)
+  for (name in y) {
+   v <- data[[name]]
+   if (is.atomic(v) && is.null(dim(v)) && is.na(v[1L]) && all(is.na(v)))
+    stop("Mapped y column '", name, "' has no observed values. Supply numeric observations.", call. = FALSE)
+  }
+ }
  axes<-values$y_axis;if(length(axes)==1L)axes<-rep(axes,length(y))
  if(length(axes)!=length(y)||anyNA(axes)||any(axes<0)||any(axes!=as.integer(axes)))stop('y_axis needs native zero-based integer indexes',call.=FALSE)
  layers<-values$layers;if(is.null(layers))layers<-list()

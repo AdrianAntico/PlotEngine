@@ -285,15 +285,6 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     if numeric_visual_dimension(native) or label_positions:cols=list(d.columns)
     key_cols=[keys] if isinstance(keys,str) else list(keys or [])
     columns(d,cols+key_cols)
-    # A value axis cannot display text. Keep null gaps in observed series.
-    for name in dict.fromkeys(item['y'] for item in ls):
-        column = d[name]
-        if not len(column):
-            raise VIError("VI_MAPPING: no rows to plot. Check the data filter.")
-        if column.null_count() == len(column):
-            raise VIError(f"VI_MAPPING: y column {name!r} has no observed values. Supply numeric observations.")
-        if not column.dtype.is_numeric():
-            raise VIError(f"VI_MAPPING: y column {name!r} must be numeric, got {column.dtype}.")
     original=d;key_dimension='.vi_selection_key'
     if selection not in ('multiple','single','none') or selection_scope not in ('row','entity'):raise VIError('VI_SELECTION: unsupported mode/scope')
     if key_cols:

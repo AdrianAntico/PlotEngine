@@ -117,6 +117,9 @@ def main():
         for label, language in [(host, lang), ("R", "r") if lang == "python" else ("Python", "python")]:
             row = pairs["lines-single-minimal"][language]
             code = read(ROOT / row["source"]).strip()
+            # The Polars preview uses Unicode box drawing, which can fail on
+            # Windows when stdout is redirected through a legacy code page.
+            code = code.replace("print(sales)\n\n", "")
             if language == "r":
                 code = code.replace("chart <- Lines(", 'chart <- Lines(\n  theme = Theme("arctic"),')
                 code += '\n\nExport(chart, "counter-report")'
@@ -129,7 +132,7 @@ def main():
                  "Change it to `nocturne` for a dark chart or [browse all themes](../gallery/themes.md).\n\n"
                  + "\n\n".join(examples) + "\n\n## Check the result\n\n"
                  "Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. "
-                 "Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")
+                 "For another export, choose a new folder name. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")
         start.append({host: page("start/"+lang, "Getting started in "+host, guide)})
     type_index=page("gallery/types","Chart types","Hover the example, then choose a family by its data shape.\n\n"+embed("../live/density/index.html","Grouped supplied densities")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards(cards)+"\n\n</div>\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
     theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{n}**](../themes/{n}.md)" for n in themes])+"\n\n</div>")

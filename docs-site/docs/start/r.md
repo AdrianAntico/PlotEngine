@@ -27,8 +27,6 @@ Choose the tab for your installation. This example uses the light `arctic` theme
       plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
     )
 
-    print(sales)
-
     chart <- Lines(
       theme = Theme("arctic"),
       data = sales,
@@ -64,8 +62,6 @@ Choose the tab for your installation. This example uses the light `arctic` theme
         },
     )
 
-    print(sales)
-
     chart = pe.Lines(
         theme=pe.Theme("arctic"),
         data=sales,
@@ -79,4 +75,4 @@ Choose the tab for your installation. This example uses the light `arctic` theme
 
 ## Check the result
 
-Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).
+Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. For another export, choose a new folder name. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).
