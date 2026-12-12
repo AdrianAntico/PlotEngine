@@ -36,7 +36,7 @@ test_that("the shared renderer mounts without requiring htmlwidgets", {
 })
 
 test_that("the python gallery page is generated from Polars and Pandas", {
-  python <- Sys.which("python")
+  python <- Sys.getenv("PLOTENGINE_PYTHON", unset = Sys.which("python"))
   skip_if(python == "", "python not on PATH")
   modules<-system2(python,c("-c",shQuote("import polars,pandas")),stdout=FALSE,stderr=FALSE)
   skip_if(modules!=0L,"optional Python gallery dependencies polars/pandas are not installed")
@@ -67,7 +67,7 @@ test_that("the python gallery page is generated from Polars and Pandas", {
 })
 
 test_that("current Python gallery programs execute through the installed public package", {
- python<-Sys.getenv("PLOTENGINE_TEST_PYTHON",unset=Sys.which("python"))
+ python<-Sys.getenv("PLOTENGINE_TEST_PYTHON",unset=Sys.getenv("PLOTENGINE_PYTHON", unset = Sys.which("python")))
  skip_if(!nzchar(python),"Python interpreter unavailable")
  root<-normalizePath(testthat::test_path("../.."),winslash="/",mustWork=TRUE)
  program<-file.path(root,"inst/examples/plotengine/gallery/composition.py")
@@ -75,11 +75,7 @@ test_that("current Python gallery programs execute through the installed public 
  expect_true(nzchar(program)&&file.exists(program))
  driver<-tempfile(fileext=".py");out<-tempfile(fileext=".html");log<-tempfile()
  writeLines(c("import runpy,sys,plotengine as pe", "ns=runpy.run_path(sys.argv[1])", "pe.Export(ns['chart'],sys.argv[2])"),driver,useBytes=TRUE)
- src<-normalizePath(file.path(root,"python/src"),winslash="/",mustWork=FALSE)
- old_python<-Sys.getenv("PYTHONPATH")
- if(dir.exists(src))Sys.setenv(PYTHONPATH=paste(c(src,old_python),collapse=.Platform$path.sep))
  status<-system2(python,c("-X","utf8",shQuote(driver),shQuote(program),shQuote(out)),stdout=log,stderr=log)
- if(nzchar(old_python))Sys.setenv(PYTHONPATH=old_python) else Sys.unsetenv("PYTHONPATH")
  expect_identical(status,0L,info=paste(readLines(log,warn=FALSE),collapse="\n"))
  if(!file.exists(out))return(invisible(NULL))
  html<-paste(readLines(out,warn=FALSE,encoding="UTF-8"),collapse="\n")

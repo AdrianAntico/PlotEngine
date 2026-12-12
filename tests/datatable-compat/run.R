@@ -121,7 +121,7 @@ local({
     dir.create(lib, recursive = TRUE, showWarnings = FALSE)
     log <- file.path(root, paste0("plotengine-", label, ".log"))
     status <- with_rtools(rtools_home(label), {
-      system2(file.path(dirname(rscript), if (.Platform$OS.type == "windows") "R.exe" else "R"), c("CMD", "INSTALL", "-l", lib, repo), stdout = log, stderr = log)
+      system2(file.path(dirname(rscript), if (.Platform$OS.type == "windows") "R.exe" else "R"), c("CMD", "INSTALL", "--preclean", "--clean", "-l", lib, repo), stdout = log, stderr = log)
     })
     if (!identical(as.integer(status), 0L) || !dir.exists(file.path(lib, "PlotEngine"))) {
       cat("PE_BUILD_FAILED R", label, "\n")

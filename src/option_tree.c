@@ -27,7 +27,7 @@ static R_xlen_t attribute_count(SEXP x) {
     if (!ANY_ATTRIB(x)) return 0;
 #endif
     SEXP attrs = PROTECT(option_attributes(x));
-    R_xlen_t n = XLENGTH(attrs);
+    R_xlen_t n = attrs == R_NilValue ? 0 : XLENGTH(attrs);
     UNPROTECT(1);
     return n;
 #endif

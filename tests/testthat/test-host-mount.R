@@ -112,6 +112,7 @@ test_that("a display mounts each leaf in the host markup", {
 test_that("a host page mounts the chart, keeps the resize frame, and applies an update", {
   chrome <- "/usr/bin/google-chrome-stable"
   if (!file.exists(chrome)) chrome <- Sys.which("google-chrome")
+  if (!nzchar(chrome) && .Platform$OS.type == "windows") chrome <- file.path(Sys.getenv("ProgramFiles"), "Google/Chrome/Application/chrome.exe")
   skip_if(!nzchar(chrome) || !file.exists(chrome), "chrome is not installed")
   d <- data.table::data.table(month = c("Jan", "Feb"), amount = c(1 + 2^-52, -0))
   chart <- Lines(d, x = "month", y = "amount", TitleParams = TitleParams(text = "Hosted"))
@@ -152,11 +153,11 @@ test_that("a host page mounts the chart, keeps the resize frame, and applies an 
   log <- tempfile("pe-chrome-")
   profile <- tempfile("pe-chrome-profile-")
   dir.create(profile)
-  target <- paste0("file://", normalizePath(file.path(host, "index.html"), winslash = "/"))
-  chrome_status <- system2("timeout", c(
-    "20", chrome, "--headless=new", "--disable-gpu", "--no-sandbox",
+  target <- pe_test_file_uri(file.path(host, "index.html"))
+  chrome_status <- system2(chrome, c(
+    "--headless=new", "--disable-gpu", "--no-sandbox",
     paste0("--user-data-dir=", profile), "--virtual-time-budget=4000", "--dump-dom", target
-  ), stdout = page, stderr = log)
+  ), stdout = page, stderr = log, timeout = 20)
   expect_identical(chrome_status, 0L, info = paste(readLines(log, warn = FALSE), collapse = "\n"))
   html <- paste(readLines(page, warn = FALSE), collapse = "\n")
   expect_match(html, 'data-pe-mounted="1"', fixed = TRUE)
