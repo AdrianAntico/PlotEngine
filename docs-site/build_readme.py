@@ -14,6 +14,10 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
+<a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
+
+[Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
+
 ## Choose a chart
 
 Select a chart to see the input columns, R and Python examples, and customization options.
@@ -105,7 +109,6 @@ The chart below comes from the Python example. Both examples use the same illust
 ```r
 library(PlotEngine)
 library(data.table)
-
 sales <- data.table(
   month = month.abb,
   prior = c(36, 48, 54, 63, 59, 52,
@@ -115,16 +118,12 @@ sales <- data.table(
 )
 
 chart <- Lines(
-  sales, x = "month",
-  y = c("current", "prior"),
-  theme = "nocturne", height = 350,
-  smooth = TRUE,
+  sales, x = "month", y = c("current", "prior"),
+  theme = "nocturne", smooth = TRUE,
+  height = 350,
   ToolboxParams = ToolboxParams(show = FALSE),
-  TitleParams = TitleParams(
-    text = "Counter takings"
-  )
+  TitleParams = TitleParams(text = "Counter takings")
 )
-
 Export(chart, "counter-report")
 ```
 
@@ -178,12 +177,18 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 
 [Explore all ten datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
 
+**Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
+
+[![World generation by source, 57.4% fossil fuels, 33.8% renewables and 8.8% nuclear](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
+
+[Our World in Data and Ember](docs-site/real-world-gallery/SOURCES.md#electricity) · [Explore the historical series](docs-site/docs/gallery/real-world.md#electricity-generation-by-source)
+
 ## Choose a theme
 
 Change `theme` in the example from `"nocturne"` to `"porcelain"` for light paper or `"blueprint"` for deep blue.
 These six previews use identical data. [Browse all 32 themes](docs-site/docs/gallery/themes.md).
 
-[![Four curves in aurora, porcelain, velvet, blueprint, ember and nocturne](docs-site/docs/images/showcase/themes.png)](docs-site/docs/gallery/themes.md)
+[![The same rose chart in aurora, porcelain, velvet, blueprint, ember and nocturne](docs-site/docs/images/showcase/themes.png)](docs-site/docs/gallery/themes.md)
 
 ## Continue with your chart
 

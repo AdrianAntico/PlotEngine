@@ -7,7 +7,6 @@ import math
 from pathlib import Path
 import tempfile
 
-import polars as pl
 import os
 import runpy
 from showcase import OUT, ICE, BLUE, MINT, PURPLE, CORAL, GOLD, S, chart, curve, pe, sync_playwright
@@ -88,18 +87,13 @@ def epicenters():
 
 
 def sample(theme):
-    data = {"x": list(range(161))}
-    for j in range(4):
-        data[str(j)] = [(1 + math.sin(i*.046+j*.78)) * (.68+.32*math.cos(i*.13-j)) + .14*j
-                        for i in data["x"]]
-    return pe.Lines(pl.DataFrame(data), x="x", y=list(data)[1:], height=238, theme=theme,
-        TitleParams=pe.TitleParams(text=theme, left=15, top=10, TextStyleParams=pe.TextStyleParams(fontSize=26)),
+    radii = [10 + 5*math.sin(i*math.pi/4) + 3*math.cos(i*math.pi/3) for i in range(24)]
+    return pe.NativeChart(theme=theme, height=258, animation=False,
+        TitleParams=pe.TitleParams(text=theme, left=12, top=12, TextStyleParams=pe.TextStyleParams(fontSize=24)),
         ToolboxParams=pe.ToolboxParams(show=False), LegendParams=pe.LegendParams(show=False),
-        LabelParams=pe.LabelParams(show=False), EndLabelParams=pe.EndLabelParams(show=False),
-        GridParams=pe.GridParams(left=0, right=0, top=65, bottom=0),
-        XAxisParams=pe.XAxisParams(show=False), YAxisParams=pe.YAxisParams(show=False),
-        DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(show=False)),
-        LineStyleParams=pe.LineStyleParams(width=3))
+        SeriesParams=pe.SeriesParams(type="pie", data=radii, roseType="area", center=["61%", "50%"],
+                                     radius=["19%", "92%"], padAngle=2,
+                                     LabelParams=pe.LabelParams(show=False)))
 
 
 def render():
