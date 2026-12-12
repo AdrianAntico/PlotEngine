@@ -114,3 +114,18 @@ test_that("saving a histogram reopens the same supplied bins", {
   expect_identical(edited$option$series[[1]]$data, chart$option$series[[1]]$data)
   expect_identical(chart$option$series[[1]]$itemStyle$borderColor, chart$option$backgroundColor)
 })
+
+test_that("density grids materialize the same filled curves as separate charts", {
+  d <- data.table::data.table(x = rep(1:3, 2), y = c(.1, .5, .2, .2, .6, .1),
+                              cohort = rep(c("Morning", "Evening"), each = 3))
+  grid <- Distribution(d, x = "x", y = "y", group = "cohort",
+                       DisplayParams = DisplayParams(type = "grid"))
+  for (i in seq_along(grid$panels)) {
+    separate <- Distribution(d[cohort == grid$partition_labels[i]], x = "x", y = "y")
+    expected <- PlotOption(separate)$series[[1]]
+    rendered <- PlotOption(grid$panels[[i]]$widget)$series[[1]]
+    expect_equal(rendered$areaStyle, expected$areaStyle)
+    expect_equal(rendered$areaStyle$opacity, .30)
+    expect_identical(rendered$data, expected$data)
+  }
+})

@@ -6,6 +6,11 @@ Distribution <- function(dt=NULL,x=NULL,y=NULL,kind=c("density","histogram","qq"
   if(is.null(y))y<-if(kind=="qq")"observed" else "y"
  }
  x<-.vi_role(x,NULL,"x");y<-.vi_role(y,NULL,"y")
+ # Finish each density before the display materializes its child widgets.
+ if(kind=="density") {
+  presented <- .vi_present_groups(roles=c("x","y"))
+  if(!is.null(presented)) return(presented)
+ }
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
  settings<-Filter(Negate(is.null),mget(.vi_public_settings,envir=environment(),inherits=FALSE))
  args<-c(list(dt=dt,XVar=x,YVar=y,title=title,group=group,display=display),settings)
