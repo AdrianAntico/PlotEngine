@@ -82,6 +82,16 @@ def on_page_markdown(markdown,page,config,files):
         markdown=re.sub(paired, lambda m:'=== "R"\n\n'+textwrap.indent(m[2],"    ")+'\n\n=== "Python"\n\n'+textwrap.indent(m[1],"    ")+'\n',markdown,flags=re.S)
     return markdown
 
+def on_page_content(html, page, config, files):
+    if page.file.src_uri == "gallery/types.md":
+        return (SITE/"gallery.html").read_text(encoding="utf8") + html
+    if page.file.src_uri == "index.md":
+        return (SITE/"welcome.html").read_text(encoding="utf8") + html
+    return html
+
+
 def on_post_build(config):
+    compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
+    compile_site(Path(config.site_dir))
     temp.cleanup()
 

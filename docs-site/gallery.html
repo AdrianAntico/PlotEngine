@@ -1,0 +1,37 @@
+<div id="explorer">
+  <header class="mast">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><path fill="#70e8ff" d="M2 22 11 4h7L9 22z"/><path fill="#4984ff" d="M9 28 21 4h8L17 28z"/><path fill="#aa8cff" d="M21 28l6-12 5 12z"/></svg>PlotEngine</a>
+    <nav><a href="../index.html">Home</a> <b>Gallery</b> <a href="#bars">Playground</a> <a href="../start/r.html">R</a> <a href="../start/python.html">Python</a> <a href="../reference/python.html">API</a></nav>
+    <button id="appearance" aria-label="Switch light and dark appearance">☼ Light</button>
+  </header>
+  <div class="desk">
+    <aside><p class="eyebrow">Browse by task</p><div id="groups"></div>
+    <p class="eyebrow">Resources</p><a href="themes.html">32 chart themes ↗</a><a href="../guides/refresh.html">Refresh a saved chart ↗</a><a href="../guides/lifecycle.html">Export &amp; embed ↗</a></aside>
+    <section class="shelf">
+      <div class="headline"><div><h1>Chart gallery</h1><p>Pick a chart. Change its theme. Take the R or Python code.</p></div>
+      <label class="query"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search charts, columns, topics" aria-label="Find examples"><kbd>/</kbd></label></div>
+      <div class="bar"><strong id="result" aria-live="polite"></strong>
+      <div class="switch"><button id="art" aria-pressed="true">Illustrations</button><button id="actual" aria-pressed="false">Example plots</button></div></div>
+      <div id="cards"></div>
+    </section>
+  </div>
+  <dialog id="bars" aria-labelledby="heading">
+    <div class="head"><h2 id="heading"></h2><a id="guide">Full example ↗</a><button id="close" aria-label="Close preview">✕</button></div>
+    <div class="split">
+      <div class="stage">
+        <div class="actions"><label id="picker">Theme <select aria-label="Chart theme"></select></label>
+        <a id="full" target="_blank" rel="noopener">Full screen ↗</a><button id="pair" aria-pressed="false">Compare</button><button id="share">Copy link</button></div>
+        <div id="edits" hidden><label>Monthly amounts <input aria-label="Monthly amounts" autocomplete="off"></label><button id="apply">Apply</button><button id="reset">Reset</button></div>
+        <div id="plots"><div id="mount"></div><div id="other" hidden><div class="actions"><label>Compare with <select aria-label="Second theme" id="second"></select></label><a target="_blank" rel="noopener" id="otherfull">Full screen ↗</a></div><div id="secondmount"></div></div></div>
+        <div id="files"></div><div id="family"></div>
+      </div>
+      <div class="source">
+        <div class="actions"><div class="switch"><button id="python">Python</button><button id="r">R</button></div><button id="copy">Copy code</button><a id="save" download>Save</a></div>
+        <pre class="no-copy" tabindex="0"><code></code></pre><p id="note"></p>
+      </div>
+    </div>
+    <div id="message" role="status"></div>
+  </dialog>
+</div>
+<script src="../play/catalog.js"></script>
+<script src="../explorer/gallery.js" defer></script>

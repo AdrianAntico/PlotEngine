@@ -1,0 +1,235 @@
+(() => {
+  const {cards, groups, themes} = window.example;
+  const el = id => document.getElementById(id);
+  const root = el("explorer");
+  const select = root.querySelector("select");
+  const modal = root.querySelector("dialog");
+  const search = root.querySelector(".query input");
+  const art = new Set("lines points heatmap bars network pie sankey candles surface3d planets yields".split(" "));
+  const priority = "sankey points surface3d heatmap network bars pie candles lines planets yields earthquakes".split(" ");
+  const rank = id => priority.includes(id) ? priority.indexOf(id) : 99;
+  cards.sort((a,b) => rank(a.id)-rank(b.id));
+  const glyphs = [
+    "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    "M2 18l6-8 5 4 8-10M15 4h6v6", "M4 20v-7h3v7zm7 0V4h3v16zm7 0V8h3v12z",
+    "M2 20C12 20 6 4 12 4S14 20 22 20", "M3 18L21 6M5 8h1m6 10h1m5-6h1",
+    "M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8",
+    "M5 5l14 7-14 7zM2 3h4v4H2zm15 7h4v4h-4zM2 17h4v4H2z",
+    "M3 12h18M12 3a9 9 0 1 0 .01 0M12 3q-8 9 0 18 8-9 0-18",
+    "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10",
+    "M4 6q8-7 16 0v12q-8 7-16 0zM4 6q8 7 16 0M4 12q8 7 16 0"
+  ];
+  let edited, paired=false;
+  const second=el("second");
+  const pairQuery=()=>paired?"&second="+second.value:"";
+  const amounts = el("edits").querySelector("input");
+  const serial = () => edited ? "&values="+edited.join(",") : "";
+  function parse(raw) {
+    const parts=raw.split(",");
+    if (parts.length===12 && parts.every(x=>/^\d{1,8}(\.\d{1,6})?$/.test(x.trim()))) return parts.map(Number);
+  }
+  el("apply").onclick=()=>{
+    const v=parse(amounts.value);
+    if (!v) return message("Enter twelve nonnegative numbers separated by commas (up to 8 digits and 6 decimal places).");
+    edited=v;
+    update(language);
+  };
+  el("reset").onclick=()=>{edited=null; update(language);};
+  amounts.onkeydown=e=>{if(e.key==="Enter") el("apply").click();};
+  let group = "All examples", current, language = "Python", illustrated = true, download, timer;
+  const all = [group,...groups];
+  function node(tag, text, parent) {
+    const n = document.createElement(tag);
+    n.textContent = text;
+    parent.append(n);
+    return n;
+  }
+  function pressed(button, state) { button.setAttribute("aria-pressed", String(state)); }
+  all.forEach((name,i) => {
+    const b = node("button","",el("groups"));
+    b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[i]}"/></svg>`;
+    node("span",name,b);
+    node("small",String(i ? cards.filter(c=>c.group===name).length : cards.length),b);
+    b.onclick = () => { group=name; search.value=""; draw(); };
+  });
+  function draw() {
+    [...el("groups").children].forEach((b,i)=>pressed(b,all[i]===group));
+    const words=search.value.trim().toLowerCase().split(/\s+/);
+    const matches=cards.filter(c => (group===all[0] || c.group===group) &&
+      words.every(w => [c.id,c.name,c.group,...c.columns].join(" ").toLowerCase().includes(w)));
+    el("result").textContent=group+" · "+matches.length;
+    const grid=el("cards");
+    grid.replaceChildren();
+    for (const c of matches) {
+      const a=node("a","",grid);
+      a.href="#"+c.id+"?theme="+select.value+"&lang="+language;
+      a.setAttribute("aria-label","Open "+c.name);
+      const image=node("img","",a);
+      image.alt="";
+      image.loading="lazy";
+      image.src=illustrated && art.has(c.id) ? "../images/showcase/"+c.id+".png" : c.image;
+      const footer=node("div","",a);
+      node("small",c.group,footer);
+      node("strong",c.name,footer);
+      node("span","↗",footer);
+    }
+    if (!matches.length) {
+      const clear=node("button","No matches. Show all examples",grid);
+      clear.onclick=()=>el("groups").firstChild.click();
+    }
+    pressed(el("art"),illustrated);
+    pressed(el("actual"),!illustrated);
+  }
+  function message(text) {
+    el("message").textContent=text;
+    clearTimeout(timer);
+    timer=setTimeout(()=>el("message").textContent="",3000);
+  }
+  async function copy(value) {
+    try { await navigator.clipboard.writeText(value); message("Copied"); }
+    catch { window.prompt("Copy this text",value); }
+  }
+  window.addEventListener("message",event=>{
+    const frame=[...el("plots").querySelectorAll("iframe")].find(f=>f.contentWindow===event.source);
+    if(frame && event.source===frame.contentWindow && event.data?.kind==="pe-height" &&
+       Number.isFinite(event.data.height)) frame.style.height=Math.min(740,Math.max(150,event.data.height))+"px";
+  });
+  function openChart() {
+    const [id,query]=location.hash.slice(1).split("?");
+    const c=cards.find(x=>x.id===id);
+    if (!c) {modal.close();return;}
+    current=c;
+    const state=new URLSearchParams(query);
+    const theme=themes.includes(state.get("theme")) ? state.get("theme") : (id==="bars"?"aurora":"nocturne");
+    paired=!!c.code && themes.includes(state.get("second"));
+    second.value=paired ? state.get("second") : (theme==="porcelain"?"nocturne":"porcelain");
+    el("pair").hidden=!c.code;
+    pressed(el("pair"),paired);
+    modal.classList.toggle("paired",paired);
+    el("other").hidden=!paired;
+    language=state.get("lang")==="R" ? "R" : "Python";
+    const python=language==="Python";
+    edited = c.values && parse(state.get("values") || "");
+    el("edits").hidden=!c.values;
+    if (c.values) amounts.value=(edited || c.values).join(", ");
+    select.value=theme;
+    el("heading").textContent=c.name;
+    el("guide").href=c.guide;
+    pressed(el("python"),python);
+    pressed(el("r"),!python);
+    el("picker").hidden=!c.code;
+    const url=c.code ? "../play/preview.html?chart="+id+"&theme="+theme+serial() :
+      "../docs-site/real-world-gallery/"+(python?"html":"r-html")+"/"+id+"/index.html";
+    el("full").href=url;
+
+    function show(target, url) {
+      if (el(target).firstChild?.getAttribute("src")===url) return;
+      const frame=document.createElement("iframe");
+      frame.title=c.name+" preview";
+      frame.src=url;
+      const pending=document.createElement("span");
+      pending.textContent="Loading "+c.name+"…";
+      frame.onload=()=>pending.remove();
+      el(target).replaceChildren(frame,pending);
+    }
+    show("mount",url);
+    if (paired) {
+      const other=url.replace("theme="+theme,"theme="+second.value);
+      el("otherfull").href=other;
+      show("secondmount",other);
+    } else el("secondmount").replaceChildren();
+    el("files").replaceChildren();
+    for (const file of c.samples) {
+      const a=node("a","↓ "+file,el("files"));
+      a.href="../play/"+file; a.download=file;
+      if (edited) {
+        const data="month,amount,plan\n"+"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").map((m,i)=>
+          [m,edited[i],[44,44,50,54,60,66,70,70,64,58,54,66][i]].join(",")).join("\n");
+        a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(data);
+      }
+    }
+    let code="";
+    if (c.code) {
+      code=c.code[language]+"\n\n"+(python ?
+        `chart = pe.Update(chart, theme="${theme}")\npe.Export(chart, "${id}-report")` :
+        `chart <- Update(chart, theme = "${theme}")\nExport(chart, "${id}-report")`);
+    }
+    if (edited) {
+      code=code.replace(python ? /("amount"\s*:\s*\[)[^\]]+/ : /(amount\s*=\s*c\()[^)]+/, (_, prefix)=>prefix+edited.join(", "));
+    }
+    if (paired) {
+      code+=python ?
+        `\n\nalternative = pe.Update(chart, theme="${second.value}")\npe.Export(alternative, "${id}-alternative")` :
+        `\n\nalternative <- Update(chart, theme = "${second.value}")\nExport(alternative, "${id}-alternative")`;
+    }
+    const src=modal.querySelector("code");
+    src.replaceChildren();
+    for (const part of code.split(/("[^\"\n]*"|'[^'\n]*'|\b\d+(?:\.\d+)?\b|\b\w+(?=\())/g)) {
+      const token=node("span",part,src);
+      if (/^["']/.test(part)) token.className="literal";
+      else if (/^\d/.test(part)) token.className="number";
+      else if (/^\w+$/.test(part)) token.className="operation";
+    }
+    src.parentElement.hidden=!c.code;
+    el("copy").hidden=!c.code;
+    el("copy").onclick=()=>copy(code);
+    if (download) URL.revokeObjectURL(download);
+    const ext=python?"py":"R";
+    if(c.code) {
+      download=URL.createObjectURL(new Blob([code+"\n"],{type:"text/plain"}));
+      el("save").href=download;
+      el("save").download=id+"."+ext;
+      el("save").textContent="Save ."+ext;
+    } else {
+      el("save").href=c.guide;
+      el("save").removeAttribute("download");
+      el("save").textContent="View recipe ↗";
+    }
+    el("note").textContent=c.code ?
+      "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
+      "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";
+    el("family").replaceChildren();
+    node("strong",c.values?"Same data":"Related",el("family"));
+    cards.filter(x=>x!==c && (c.values ? x.values : x.group===c.group)).sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4).forEach(x=>{
+      node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(x.values?serial():"")+pairQuery();
+    });
+    if(!modal.open) modal.showModal();
+  }
+  function update(lang) {
+    history.replaceState(null,"","#"+current.id+"?theme="+select.value+"&lang="+lang+serial()+pairQuery());
+    openChart();
+    draw();
+  }
+  for(const t of themes) select.add(new Option(t,t));
+  select.value="nocturne";
+  for(const t of themes) second.add(new Option(t,t));
+  el("pair").onclick=()=>{paired=!paired; update(language);};
+  second.onchange=()=>update(language);
+  select.onchange=()=>update(language);
+  el("python").onclick=()=>update("Python");
+  el("r").onclick=()=>update("R");
+  el("share").onclick=()=>copy(location.href);
+  el("close").onclick=()=>modal.close();
+  modal.onclose=()=>{
+    if (modal.open) return;
+    el("mount").replaceChildren();
+    el("secondmount").replaceChildren();
+    if (current && location.hash.startsWith("#"+current.id))
+      history.replaceState(null,"",location.pathname+location.search);
+    draw();
+  };
+  el("appearance").onclick=()=>{
+    const light=root.classList.toggle("light");
+    el("appearance").textContent=light?"◐ Dark":"☼ Light";
+  };
+  el("art").onclick=()=>{illustrated=true;draw();};
+  el("actual").onclick=()=>{illustrated=false;draw();};
+  search.oninput=draw;
+  window.addEventListener("keydown",e=>{
+    if(e.key==="/" && !modal.open && e.target!==search){e.preventDefault();search.focus();}
+  });
+  window.addEventListener("hashchange",openChart);
+  draw();
+  openChart();
+  root.classList.add("ready");
+})();

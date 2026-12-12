@@ -29,4 +29,4 @@ plugins:
   - search
 extra_css:
   - styles.css
-
+  - explorer/explorer.css
