@@ -17,8 +17,8 @@ ui<-fluidPage(h2("Explore supplied analytical lineage"),
 server<-function(input,output,session){
  proxies<-list(process=vi_proxy("process",session,chart=f$scene,frames=f$process))
  for(n in names(f$builders))proxies[[n]]<-vi_proxy(n,session,chart=f$builders[[n]],frames=f$frames)
- output$process<-renderVisualizationintelligence(vi_evolution(f$scene,f$process,index=initial,playback_group="live-lineage"))
- for(n in names(f$builders))local({name<-n;builder<-f$builders[[n]];output[[name]]<-renderVisualizationintelligence(vi_evolution(builder,f$frames,index=initial,playback_group="live-lineage",show_controls=FALSE))})
+ output$process<-renderPlotEngine(vi_evolution(f$scene,f$process,index=initial,playback_group="live-lineage"))
+ for(n in names(f$builders))local({name<-n;builder<-f$builders[[n]];output[[name]]<-renderPlotEngine(vi_evolution(builder,f$frames,index=initial,playback_group="live-lineage",show_controls=FALSE))})
  observeEvent(input$observed,vi_seek(proxies$process,time=8,scenario="observed"))
  observeEvent(input$candidate,vi_seek(proxies$process,time=8,scenario="candidate"))
  observeEvent(input$empty,vi_seek(proxies$process,time=12))

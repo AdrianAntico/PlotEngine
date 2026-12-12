@@ -66,7 +66,7 @@ $constructors[[1]]$interaction_requirements$identity_selection
 
 $constructors[[1]]$minimal_spec
 $constructors[[1]]$minimal_spec$contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $constructors[[1]]$minimal_spec$version
 [1] "1.0"

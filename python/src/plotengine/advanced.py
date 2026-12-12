@@ -460,8 +460,10 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     # A readable matrix keeps every category in view. A larger grid still
     # opens a category window so labels do not collide.
     from .navigation import nav_pair
-    option['grid']['viCategoryAuto']=not readable
-    if not readable:
+    # Long category labels need a window even when the matrix has few rows.
+    windowed = not readable or (len(xs) > 20 and max(len(str(x)) for x in xs) > 4)
+    option['grid']['viCategoryAuto']=windowed
+    if windowed:
         option['dataZoom']=nav_pair('x',ident='vi-category-x')+nav_pair('y',ident='vi-category-y')
         for z in option['dataZoom']:
             count=len(xs) if 'xAxisIndex' in z else len(ys)

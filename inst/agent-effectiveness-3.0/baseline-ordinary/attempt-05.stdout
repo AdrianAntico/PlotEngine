@@ -3,7 +3,7 @@
 Discover from declared intent, supplied roles and representation, then use the existing shared specification. No column-name inference, scientific estimation, second registry or compiler is involved.
 
 ```r
-library(VisualizationIntelligence)
+library(PlotEngine)
 d <- data.table::data.table(term=c("A","B"), effect=c(.8,1.3), lower=c(.6,1.1), upper=c(1,1.6))
 card <- vi_discover("compare supplied effect intervals", limit=1,
   roles=c("label","estimate","lower","upper"), input_kind="table",
@@ -23,7 +23,7 @@ vi_spec_render(changed, data=list(effects=d))
 Run `Rscript` on the installed `examples/agent-usability.R` with a new output directory, using the library containing this package. Locate it with:
 
 ```r
-system.file("examples", "agent-usability.R", package="VisualizationIntelligence", mustWork=TRUE)
+system.file("examples", "agent-usability.R", package="PlotEngine", mustWork=TRUE)
 ```
 
 The script writes four portable exports, specifications, inspection results, byte measurements and an RDS readback fixture:
@@ -67,7 +67,7 @@ List of 5
   .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
   .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. ..$ data    : chr "supplied"
@@ -122,7 +122,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "board"
   .. .. .. ..$ mapping : Named list()
@@ -130,7 +130,7 @@ List of 5
   .. .. .. .. ..$ columns: int 2
   .. .. .. ..$ children:List of 5
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -152,7 +152,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "comparison"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -167,7 +167,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "comparison"
   .. .. .. .. ..$ :List of 6
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_heatmap"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -182,7 +182,7 @@ List of 5
   .. .. .. .. .. .. .. ..$ : chr "#1d4e89"
   .. .. .. .. .. ..$ data    : chr "pairs"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -202,7 +202,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "settings"
   .. .. .. .. ..$ :List of 6
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_forest"
   .. .. .. .. .. ..$ mapping :List of 4
@@ -232,7 +232,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. ..$ mapping :List of 2
@@ -271,7 +271,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_heatmap"
   .. .. .. ..$ mapping :List of 3
@@ -304,7 +304,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_forest"
   .. .. .. ..$ mapping :List of 4
@@ -359,7 +359,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "board"
   .. .. .. ..$ mapping : Named list()
@@ -367,7 +367,7 @@ List of 5
   .. .. .. .. ..$ columns: int 2
   .. .. .. ..$ children:List of 4
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -382,7 +382,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "reliability"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -397,7 +397,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "shares"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -412,7 +412,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "items"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_scatter"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -445,7 +445,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. ..$ mapping :List of 2
@@ -477,7 +477,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_scatter"
   .. .. .. ..$ mapping :List of 3
@@ -528,7 +528,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "board"
   .. .. .. ..$ mapping : Named list()
@@ -536,7 +536,7 @@ List of 5
   .. .. .. .. ..$ columns: int 2
   .. .. .. ..$ children:List of 2
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -556,7 +556,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "loadings"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 2
@@ -587,7 +587,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. ..$ mapping :List of 2
@@ -619,7 +619,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_line"
   .. .. .. ..$ mapping :List of 3
@@ -664,7 +664,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "board"
   .. .. .. ..$ mapping : Named list()
@@ -672,7 +672,7 @@ List of 5
   .. .. .. .. ..$ columns: int 2
   .. .. .. ..$ children:List of 2
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -691,7 +691,7 @@ List of 5
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "estimates"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -728,7 +728,7 @@ List of 5
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_bar"
   .. .. .. ..$ mapping :List of 3
@@ -785,7 +785,7 @@ List of 4
   .. .. .. ..$ supplied_frames   : chr "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames an"| __truncated__
   .. .. .. ..$ identity_selection: chr "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_line"
   .. .. .. ..$ data    : chr "supplied"
@@ -822,7 +822,7 @@ List of 4
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_interval_fan"
   .. .. .. ..$ data    : chr "supplied"
@@ -891,7 +891,7 @@ List of 4
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 6
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "board"
   .. .. .. ..$ mapping : Named list()
@@ -899,7 +899,7 @@ List of 4
   .. .. .. .. ..$ columns: int 2
   .. .. .. ..$ children:List of 2
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_line"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -915,7 +915,7 @@ List of 4
   .. .. .. .. .. .. ..$ animation: logi FALSE
   .. .. .. .. .. ..$ data    : chr "series"
   .. .. .. .. ..$ :List of 7
-  .. .. .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. .. .. ..$ version : chr "1.0"
   .. .. .. .. .. ..$ family  : chr "vi_line"
   .. .. .. .. .. ..$ mapping :List of 3
@@ -949,7 +949,7 @@ List of 4
   .. .. .. ..$ : chr "multi_view"
   .. .. ..$ interaction_requirements: Named list()
   .. .. ..$ minimal_spec            :List of 7
-  .. .. .. ..$ contract: chr "visualizationintelligence.spec"
+  .. .. .. ..$ contract: chr "PlotEngine.spec"
   .. .. .. ..$ version : chr "1.0"
   .. .. .. ..$ family  : chr "vi_line"
   .. .. .. ..$ mapping :List of 3

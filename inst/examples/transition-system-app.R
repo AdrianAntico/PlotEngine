@@ -29,7 +29,7 @@ server<-function(input,output,session) {
  initial<-make_views(states$id[1],"baseline")
  proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
  for(n in names(initial))local({name<-n;chart<-initial[[name]]
-   output[[name]]<-renderVisualizationintelligence(vi_render(chart))})
+   output[[name]]<-renderPlotEngine(vi_render(chart))})
  observeEvent(input$apply,{
    views<-make_views(states$id[as.integer(input$state)],input$scenario)
    vi_update_many(proxies,charts=views)

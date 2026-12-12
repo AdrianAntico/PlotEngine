@@ -19,7 +19,7 @@ server<-function(input,output,session){
  s<-Scene(process,TitleParams=TitleParams(text="Supplied process"))
  f<-Forest(forest_data,"label","estimate","lower","upper")
  g<-Surface3D(field,"x","y","value")
- output$bars<-renderVisualizationintelligence(vi_render(b));output$scene<-renderVisualizationintelligence(vi_render(s));output$forest<-renderVisualizationintelligence(vi_render(f));output$surface<-renderVisualizationintelligence(vi_render(g))
+ output$bars<-renderPlotEngine(vi_render(b));output$scene<-renderPlotEngine(vi_render(s));output$forest<-renderPlotEngine(vi_render(f));output$surface<-renderPlotEngine(vi_render(g))
  pb<-vi_proxy("bars",session,b);ps<-vi_proxy("scene",session,s);pf<-vi_proxy("forest",session,f);pg<-vi_proxy("surface",session,g)
  result<-reactiveVal("Ready")
  observeEvent(input$update,{

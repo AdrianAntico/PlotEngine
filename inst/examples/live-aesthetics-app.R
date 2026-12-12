@@ -12,7 +12,7 @@ ui<-fluidPage(titlePanel("Customize the live chart through named arguments"),
  actionButton("describe","Use an authored accessible description"),actionButton("auto_description","Restore native description"),
  plotengineOutput("plot",height="500px"),textOutput("error"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
- output$plot<-renderVisualizationintelligence(vi_widget(chart))
+ output$plot<-renderPlotEngine(vi_widget(chart))
  p<-vi_proxy("plot",session,chart);error<-reactiveVal("")
  output$error<-renderText(error());output$receipt<-renderText(jsonlite::toJSON(vi_state(p),auto_unbox=TRUE,null="null",digits=17))
  observeEvent(input$map,{

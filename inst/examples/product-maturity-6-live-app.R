@@ -9,7 +9,7 @@ mk<-function(n)Bars(data.frame(x=1:3,y=n+0:2),"x","y",TitleParams=TitleParams(te
 ui<-fluidPage(h2("Live lifecycle stress"),tags$script(HTML("window.viReceipts=[];$(document).on('shiny:inputchanged',function(e){if(/_vi_state$/.test(e.name)){try{var r=typeof e.value==='string'?JSON.parse(e.value):e.value;window.viReceipts.push({id:e.name,receipt:r});if(window.viReceipts.length>2000)window.viReceipts.shift();}catch(ignore){}}});")),actionButton("batch","Queue overlapping batch"),actionButton("anchor_edit","Update shared chart"),actionButton("independent","Update independent chart"),actionButton("late_edit","Update delayed chart"),actionButton("stress","Rapid successive updates"),verbatimTextOutput("readiness"),actionButton("mount","Mount delayed chart"),actionButton("remove","Remove delayed chart"),tags$div(id="late-slot"),verbatimTextOutput("action"),plotengineOutput("anchor",height="330px"),plotengineOutput("other",height="330px"))
 server<-function(input,output,session){
  vi_config(trust = TRUE)
- mounted<-FALSE;c<-mk(1);output$late<-renderVisualizationintelligence(vi_render(c));output$anchor<-renderVisualizationintelligence(vi_render(c));output$other<-renderVisualizationintelligence(vi_render(c))
+ mounted<-FALSE;c<-mk(1);output$late<-renderPlotEngine(vi_render(c));output$anchor<-renderPlotEngine(vi_render(c));output$other<-renderPlotEngine(vi_render(c))
  pa<-vi_proxy("anchor",session,c);po<-vi_proxy("other",session,c);pl<-vi_proxy("late",session,c);action<-reactiveVal("Ready")
  observeEvent(input$batch,{vi_update_many(list(pl,pa),charts=list(mk(10),mk(20)));action("Batch sent")})
  observeEvent(input$anchor_edit,{vi_update(pa,chart=mk(30));action("Shared edit sent")})

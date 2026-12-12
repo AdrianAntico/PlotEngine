@@ -1,6 +1,6 @@
 # Comprehensive README restoration
 
-This migration uses VisualizationIntelligence **bb42b5f25b908d25706591798ade181985b570a1**, tree **9f3104915b8c694e974057b9239e3b8601f7739c**, as its structural and editorial reference. The exact original README, generator, examples and image directory were retrieved from that source. PlotEngine's runtime/API/theme source remains identical to the qualified **fba51406ca0672306bbe002522ea014b487ab6ff** baseline.
+This migration uses PlotEngine **bb42b5f25b908d25706591798ade181985b570a1**, tree **9f3104915b8c694e974057b9239e3b8601f7739c**, as its structural and editorial reference. The exact original README, generator, examples and image directory were retrieved from that source. PlotEngine's runtime/API/theme source remains identical to the qualified **fba51406ca0672306bbe002522ea014b487ab6ff** baseline.
 
 | Coverage | Original VI | Restored PlotEngine |
 | --- | ---: | ---: |

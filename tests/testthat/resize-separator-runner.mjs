@@ -196,8 +196,12 @@ try {
   process.stdout.write(JSON.stringify(out));
 } catch (error) {
   process.stderr.write(String(error && error.stack || error) + '\n' + stderr);
-  process.exit(1);
+  process.exitCode = 1;
 } finally {
-  chrome.kill('SIGKILL');
-  rmSync(profile, {recursive: true, force: true});
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const closed = new Promise(resolve => chrome.once('close', resolve));
+    chrome.kill('SIGKILL');
+    await closed;
+  }
+  rmSync(profile, {recursive: true, force: true, maxRetries: 10, retryDelay: 100});
 }

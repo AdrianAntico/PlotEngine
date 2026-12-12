@@ -10,7 +10,7 @@ ui<-fluidPage(h2("Explore supplied three-component compositions"),p("Fractional 
  selectInput("identity","Supplied identity",c(11,12,13,21,22,23,24),selected=21,selectize=FALSE),
  actionButton("apply","Show supplied composition"),fluidRow(column(8,plotengineOutput("ternary",height="560px")),column(4,plotengineOutput("components",height="560px"))))
 server<-function(input,output,session){a<-composition_chart();b<-composition_values()
- output$ternary<-renderVisualizationintelligence(vi_render(a));output$components<-renderVisualizationintelligence(vi_widget(b))
+ output$ternary<-renderPlotEngine(vi_render(a));output$components<-renderPlotEngine(vi_widget(b))
  proxies<-list(vi_proxy("ternary",session,a),vi_proxy("components",session,b))
  observeEvent(input$apply,vi_update_many(proxies,charts=list(composition_chart(input$scenario),composition_values(input$scenario,as.integer(input$identity)))))
 }

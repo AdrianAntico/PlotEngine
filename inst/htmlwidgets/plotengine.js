@@ -2267,6 +2267,70 @@ var viDefinition={
       echarts.registerTheme("vi-dark", viTheme(true));
     }
 
+    function chartKeySpec(option) {
+      var series = (option && option.series) || [];
+      var map = null;
+      var histogram = null;
+      for (var i = 0; i < series.length; i++) {
+        var item = series[i];
+        if (!item) continue;
+        if (item.id === "regions" && item.data) map = item;
+        if (item.id === "vi:histogram" && item.data) histogram = item;
+      }
+      if (map) return { kind: "category", names: map.data.map(function(row) { return row && row.name; }) };
+      if (histogram && histogram.data.length) return { kind: "bin", rows: histogram.data };
+      var source = option && option.dataset && option.dataset[0] && option.dataset[0].source;
+      if (source && !Array.isArray(source)) {
+        var fields = Object.keys(source).filter(function(key) { return key !== "value" && Array.isArray(source[key]); });
+        if (fields.length) return { kind: "category", names: source[fields[0]].slice() };
+      }
+      return null;
+    }
+
+    function bindChartKeys() {
+      if (!el || el.__peKeys) return;
+      el.__peKeys = true;
+      if (el.tabIndex < 0) el.tabIndex = 0;
+      var index = -1;
+      el.addEventListener("keydown", function(event) {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "Enter") return;
+        var option;
+        try { option = chart.getOption(); } catch (error) { return; }
+        var spec = chartKeySpec(option);
+        if (!spec) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (spec.kind === "bin") {
+          if (!spec.rows.length || event.key === "Enter") return;
+          index = event.key === "ArrowRight" ? (index + 1) % spec.rows.length : (index - 1 + spec.rows.length) % spec.rows.length;
+          try {
+            chart.dispatchAction({ type: "downplay", seriesId: "vi:histogram" });
+            chart.dispatchAction({ type: "highlight", seriesId: "vi:histogram", dataIndex: index });
+          } catch (error) {}
+          var row = spec.rows[index];
+          el.dataset.peKeyName = String(row[0]) + "-" + String(row[1]);
+          el.dispatchEvent(new CustomEvent("pe-chart-key", { bubbles: true, detail: { kind: "bin", index: index, low: Number(row[0]), high: Number(row[1]) } }));
+          return;
+        }
+        var names = (spec.names || []).filter(function(name) { return name != null; });
+        if (!names.length) return;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          index = event.key === "ArrowRight" ? (index + 1) % names.length : (index - 1 + names.length) % names.length;
+          try {
+            chart.dispatchAction({ type: "downplay" });
+            chart.dispatchAction({ type: "highlight", seriesIndex: 0, dataIndex: index });
+            chart.dispatchAction({ type: "showTip", seriesIndex: 0, dataIndex: index });
+          } catch (error) {}
+          el.dataset.peKeyName = String(names[index]);
+          return;
+        }
+        if (index < 0) index = 0;
+        el.dataset.peKeyName = String(names[index]);
+        el.dispatchEvent(new CustomEvent("pe-chart-key", { bubbles: true, detail: { kind: "category", index: index, name: String(names[index]) } }));
+      });
+    }
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -2312,6 +2376,7 @@ var viDefinition={
       mark(controls, bound, connected);
       observe();
       trackWidget(el,dispose);
+      bindChartKeys();
     }
 
     function finite3(value) {

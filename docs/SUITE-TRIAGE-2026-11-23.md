@@ -20,7 +20,7 @@ The start suite was 2 failed, 0 warnings, 16 skipped, 21747 passed. Both failure
 
 `Assets` joins `find.package("PlotEngine")` to `htmlwidgets/lib/vi-live/vi-layout.js`. `testthat::test_local` loads the source tree, and `find.package` then returns the repository root. The file is at `inst/htmlwidgets/lib/vi-live/vi-layout.js`. `system.file` finds it. The joined path does not. `vi-layout.js` is the first name in the map, so the error names it. The same lookup misses the later runtime files for the same reason.
 
-`vi-layout.js` is PlotEngine's layout host adapter. The same file is in `python/src/plotengine/assets/vi-layout.js`, and the installed library copy also has it. It is not an absent AutoPlots or VisualizationIntelligence file. The fix is to resolve each asset with `system.file`, which answers both an installed package and this source tree. The script stays. A second copy is not added.
+`vi-layout.js` is PlotEngine's layout host adapter. The same file is in `python/src/plotengine/assets/vi-layout.js`, and the installed library copy also has it. It is not an absent AutoPlots or PlotEngine file. The fix is to resolve each asset with `system.file`, which answers both an installed package and this source tree. The script stays. A second copy is not added.
 
 ## Not in this triage
 

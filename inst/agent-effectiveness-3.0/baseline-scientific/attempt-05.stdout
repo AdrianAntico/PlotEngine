@@ -1,6 +1,6 @@
 # Installed example: Rscript phase-explorer.R [NEW_EXPORT_DIRECTORY]
-library(VisualizationIntelligence)
-source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","phase-explorer","workflow.R",package="PlotEngine"))
 fixture <- phase_fixture()
 widgets <- lapply(names(fixture$builders),function(name) vi_panel(
  vi_evolution(fixture$builders[[name]],fixture$frames,playback_group="supplied-phase",
@@ -11,8 +11,8 @@ args<-commandArgs(trailingOnly=TRUE)
 if(length(args))vi_export(board,args[[1]],title="Supplied phase-space states") else vi_board_html(board)
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://visualizationintelligence.org/schema/spec-1.0",
-  "title": "VisualizationIntelligence specification 1.0",
+  "$id": "https://PlotEngine.org/schema/spec-1.0",
+  "title": "PlotEngine specification 1.0",
   "type": "object",
   "required": [
     "contract",
@@ -22,7 +22,7 @@ if(length(args))vi_export(board,args[[1]],title="Supplied phase-space states") e
   "additionalProperties": false,
   "properties": {
     "contract": {
-      "const": "visualizationintelligence.spec"
+      "const": "PlotEngine.spec"
     },
     "version": {
       "const": "1.0"

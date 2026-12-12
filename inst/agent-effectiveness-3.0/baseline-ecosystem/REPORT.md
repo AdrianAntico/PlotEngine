@@ -1,6 +1,6 @@
 # Baseline ecosystem agent task
 
-Completed through the frozen installed VisualizationIntelligence package, supplied bootstrap, public discovery/projection/specification APIs, and public help/examples. No estimator was run and no input was reconstructed.
+Completed through the frozen installed PlotEngine package, supplied bootstrap, public discovery/projection/specification APIs, and public help/examples. No estimator was run and no input was reconstructed.
 
 ## Attempts and documentation
 

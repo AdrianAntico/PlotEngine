@@ -133,7 +133,7 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
   expect_no_match(suggests, "dplyr|tibble|echarts4r|echarty|crosstalk|countrycode|data\\.tree")
   expect_match(suggests, "\\bshiny\\b")
   expect_identical(description[["Version"]], "0.3.0")
-  expect_identical(description[["License"]], "AGPL (>= 3) + file LICENSE")
+  expect_identical(description[["License"]], "Apache License (== 2.0)")
 })
 
 test_that("the installed contract and the pinned ECharts build are present", {
@@ -278,5 +278,5 @@ test_that("an empty event query is stored as NULL", {
 test_that("Shiny output helpers exist without importing shiny", {
   output <- plotengineOutput("plot")
   expect_s3_class(output, "shiny.tag.list")
-  expect_true(is.function(renderVisualizationintelligence))
+  expect_true(is.function(renderPlotEngine))
 })

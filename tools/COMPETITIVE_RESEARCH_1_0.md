@@ -13,7 +13,7 @@ The comparison uses installed packages and the official ECharts 6.1.0 release, r
 | Package | Identity | Runtime |
 | --- | --- | --- |
 | PlotEngine | 0.3.0 candidate, repair library `C:\Users\Bizon\AppData\Local\Temp\vi-config-repair-lib` | Vendored `inst/htmlwidgets/lib/echarts-6.1.0/echarts.min.js`, 1,121,928 bytes, SHA-256 `126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57`. The file contains the version string `6.1.0`. Widget default renderer is `canvas` (`inst/htmlwidgets/plotengine.js`). |
-| AutoPlots | 1.5.2, dated 2026-10-18, user library `C:\Users\Bizon\AppData\Local\R\win-library\4.5`. License AGPL (>= 3). Imports echarts4r. | Same runtime as the installed echarts4r. |
+| AutoPlots | 1.5.2, dated 2026-10-18, user library `C:\Users\Bizon\AppData\Local\R\win-library\4.5`. See the upstream AutoPlots license. Imports echarts4r. | Same runtime as the installed echarts4r. |
 | echarts4r | 0.5.0, same user library. License Apache (>= 2.0). | `htmlwidgets/lib/echarts-6.0.0/echarts.min.js`, 1,117,984 bytes, SHA-256 `5b05a8b44559f756b2c40f1ef3d67095562d28cb4f5d24891b3a919cc65109da`. Version string `6.0.0`. |
 | echarty | 1.7.3, dated 2026-08-10, installed for this campaign at `C:\Users\Bizon\AppData\Local\Temp\echarty-lib` with data.tree 1.2.0. License Apache (>= 2.0). | `js/echarts.min.js`, same size and SHA-256 as echarts4r's 6.0.0 file. |
 | pyecharts | 2.0.4, `C:\Users\Bizon\AppData\Roaming\Python\Python312\site-packages\pyecharts`. License MIT. | No vendored ECharts build. `CurrentConfig.ONLINE_HOST` is `https://assets.pyecharts.org/assets/v5/`. |
@@ -298,7 +298,7 @@ Classes: (1) native ECharts option, (2) custom series or registered transform, (
 
 | Priority | Opportunity | Class | Cost and burden | Performance | License | Scientific meaning | Why it is here |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | First-chart function with AutoPlots-like names, still refusing silent aggregation | 1, plus an R constructor Codex owns | Small. Argument order and a frame adapter. No new JS | Same as a bar series | Already AGPL package code | The chart displays supplied columns. Aggregation stays an explicit data-owner step | Largest usability gap in the executed probes |
+| 1 | First-chart function with AutoPlots-like names, still refusing silent aggregation | 1, plus an R constructor Codex owns | Small. Argument order and a frame adapter. No new JS | Same as a bar series | Already PlotEngine package code | The chart displays supplied columns. Aggregation stays an explicit data-owner step | Largest usability gap in the executed probes |
 | 2 | Name the missing column and reject a positional series title | 1 | Small. Message text and formal order | None | Package code | A wrong column is an identity error, and the message should carry the name | Executed `missing` and `"Amount"` failures |
 | 3 | Supplied five-number boxplot as series type `boxplot` | 1 | Small constructor over a native series | Native boxplot is cheaper than a custom painter | Core Apache-2.0 | Display owner-supplied hinges. Do not compute them in the chart | `vi_uncertainty` already draws whiskers with a custom `renderItem`. Native boxplot keeps tooltip, brush, and dataZoom |
 | 4 | Keep owner-supplied histogram bins | 2, already implemented | Maintenance is the render function and its tests | Custom series is appropriate for analytical bin counts | Package JS strings | Bin edges and counts arrive from the data owner. The chart must not re-bin | `vi_distribution(kind="histogram")` |

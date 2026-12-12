@@ -13,7 +13,7 @@ ui<-fluidPage(h2("Explore supplied 3D transport snapshots"),p("Vectors are suppl
 server<-function(input,output,session){
  proxies<-lapply(names(f$builders),function(n)vi_proxy(n,session,chart=f$builders[[n]],frames=f$frames[[n]]));names(proxies)<-names(f$builders)
  for(n in names(f$builders))local({name<-n;
- output[[name]]<-renderVisualizationintelligence(vi_evolution(f$builders[[name]],f$frames[[name]],index=i,show_controls=name=="vectors",playback_group="live-transport"))})
+ output[[name]]<-renderPlotEngine(vi_evolution(f$builders[[name]],f$frames[[name]],index=i,show_controls=name=="vectors",playback_group="live-transport"))})
  observeEvent(input$observed,vi_seek(proxies$vectors,time=4,scenario="Observed"))
  observeEvent(input$intervention,vi_seek(proxies$vectors,time=4,scenario="Intervention"))
  observeEvent(input$empty,vi_seek(proxies$vectors,time=7))

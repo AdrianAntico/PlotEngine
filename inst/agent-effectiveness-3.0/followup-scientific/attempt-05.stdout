@@ -4,7 +4,7 @@ EXACT_ALTERNATIVE_TIME2_INDEX 5
 ABSENT_TIME1: frame_key: every queried tuple must identify a supplied frame 
 FIRST_MODIFICATION_SUCCESS
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"

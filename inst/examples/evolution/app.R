@@ -9,7 +9,7 @@ f<-vi_prepare_frames(d,"time","id",frame_registry=data.frame(time=1:3))
 chart<-vi_selection(vi_bar(vi_frame_data(f,1),"id","value"),"id")
 ui<-fluidPage(titlePanel("Supplied-state review"),actionButton("empty","Show supplied empty state"),actionButton("start","Play"),actionButton("stop","Pause"),plotengineOutput("plot",height="440px"),textOutput("current"))
 server<-function(input,output,session){
- output$plot<-renderVisualizationintelligence(vi_evolution(chart,f,labels=c("Initial","Empty supplied state","Recovery")))
+ output$plot<-renderPlotEngine(vi_evolution(chart,f,labels=c("Initial","Empty supplied state","Recovery")))
  p<-vi_proxy("plot",session,chart,frames=f)
  observeEvent(input$empty,vi_seek(p,frame_key=data.frame(time=2L)))
  observeEvent(input$start,vi_play(p,interval=800))

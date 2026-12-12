@@ -15,7 +15,7 @@
     "Plot Studio": "UI, application state and orchestration; no compensation for missing VI rendering features"
   },
   "current_api": {
-    "implemented": "vi_controls(update=\"merge\"), vi_controls(update=\"replace\"), renderVisualizationintelligence; vi_config_update/vi_configure modify retained R specifications",
+    "implemented": "vi_controls(update=\"merge\"), vi_controls(update=\"replace\"), renderPlotEngine; vi_config_update/vi_configure modify retained R specifications",
     "missing_or_unqualified": "No exported dedicated live update/append/removal/action proxy identified on inspected candidate; high-level scientific metadata atomicity, complete callbacks and performance not qualified",
     "proposed_names": [
       "Update",

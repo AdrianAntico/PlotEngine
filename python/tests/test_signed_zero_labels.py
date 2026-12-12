@@ -23,6 +23,12 @@ EMU_W = 5486400
 EMU_H = 3200400
 
 
+def office_binary():
+    import os
+    import shutil
+    return shutil.which('soffice.com' if os.name == 'nt' else 'soffice') or 'soffice'
+
+
 def _bars():
     chart = pe.Bars(
         pl.DataFrame({'q': ['Q1', 'Q4', 'Q2'], 'tonnes': [12.5, -0.0, 0.30000000000000004]}),
@@ -93,8 +99,8 @@ def test_libreoffice_paints_the_signed_zero_label(tmp_path):
     profile = Path(tempfile.mkdtemp(prefix='lo-profile-'))
     completed = subprocess.run(
         [
-            'soffice', '--headless', '--norestore', '--nolockcheck',
-            '-env:UserInstallation=file://' + str(profile),
+            office_binary(), '--headless', '--norestore', '--nolockcheck',
+            '-env:UserInstallation=' + profile.resolve().as_uri(),
             '--convert-to', 'pdf', '--outdir', str(out), str(docx),
         ],
         check=False, capture_output=True, text=True, timeout=180,
@@ -106,7 +112,7 @@ def test_libreoffice_paints_the_signed_zero_label(tmp_path):
     assert '-0.0' in text
     # pdftotext wraps the long binary64 label onto several lines.
     assert '0.300000' in text and '00000000' in text and '004' in text
-    version = subprocess.run(['soffice', '--version'], check=True, capture_output=True, text=True).stdout.strip()
+    version = subprocess.run([office_binary(), '--version'], check=True, capture_output=True, text=True).stdout.strip()
     Path('/tmp/plotengine-signed-zero-label.txt').write_text(
         version + '\n' + text + '\nLibreOffice evidence only. Not Microsoft Office or Windows acceptance.\n',
         encoding='utf-8',

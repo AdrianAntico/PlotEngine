@@ -6,7 +6,7 @@ structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space
             structure = "supplied table")), interactions = list(
             "tooltip", "multi_view", "supplied_frames"), interaction_requirements = list(
             supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."), 
-        minimal_spec = list(contract = "visualizationintelligence.spec", 
+        minimal_spec = list(contract = "PlotEngine.spec", 
             version = "1.0", family = "vi_vector_field", data = "supplied", 
             mapping = list(x = "x", y = "y", xend = "xend", yend = "yend"), 
             args = structure(list(), names = character(0))), 
@@ -35,7 +35,7 @@ structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space
                 "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
                 interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
                   identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
-                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                minimal_spec = list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "vi_bar", data = "supplied", 
                   mapping = list(x = "category", y = "value"), 
                   args = structure(list(), names = character(0))), 
@@ -69,7 +69,7 @@ structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space
                 structure = "supplied table")), interactions = list(
                 "tooltip", "multi_view", "supplied_frames"), 
             interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."), 
-            minimal_spec = list(contract = "visualizationintelligence.spec", 
+            minimal_spec = list(contract = "PlotEngine.spec", 
                 version = "1.0", family = "vi_ternary", data = "supplied", 
                 mapping = list(a = "a", b = "b", c = "c"), args = structure(list(), names = character(0))), 
             argument_names = list("a", "b", "c", "id", "labels", 
@@ -94,7 +94,7 @@ structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space
                 "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
                 interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
                   identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
-                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                minimal_spec = list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "vi_line", data = "supplied", 
                   mapping = list(x = "time", y = "value"), args = structure(list(), names = character(0))), 
                 argument_names = list("x", "y", "smooth", "show_symbol", 
@@ -125,7 +125,7 @@ structure(list(list(id = "analytical.phase_space", label = "Supplied phase-space
                   structure = "Supplied x/y cells and values; no grid estimation or aggregation.")), 
                 interactions = list("tooltip", "multi_view"), 
                 interaction_requirements = structure(list(), names = character(0)), 
-                minimal_spec = list(contract = "visualizationintelligence.spec", 
+                minimal_spec = list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "Heatmap", data = "supplied", 
                   mapping = list(XVar = "x", YVar = "y", ZVar = "value"), 
                   args = structure(list(), names = character(0))), 
@@ -168,7 +168,7 @@ function (chart, frames, index = 1L, labels = NULL, interval = 1000,
     scenario = NULL, frame_registry = NULL, metadata = list()) 
 NULL
 vi_export 
-function (x, path, title = "VisualizationIntelligence display") 
+function (x, path, title = "PlotEngine display") 
 NULL
 [Human Experience 2.0](HUMAN_EXPERIENCE_2.md) extends these interfaces with direct families, consistent native customization, profile modification and one-call evolution.
 
@@ -206,7 +206,7 @@ s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
 vi_spec_render(s,data=list(quarters=quarters))
 ```
 
-Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+Contract `PlotEngine.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
 
 `children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
 
@@ -228,7 +228,7 @@ Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helper
 
 [Capability Intelligence](CAPABILITY_INTELLIGENCE.md) documents Dots' declared-intent discovery against the same authoritative catalog. `vi_discover("compare supplied effect intervals")` returns required roles, executable shared-spec templates and actual workflows; it does not infer scientific meaning from columns. There are executable templates and curated intent families, including supplied scientific structures and all 16 scientific sprint workflows. Eleven ecosystem experiences are `COMPOSED_SPEC` boards over copied Intelligence returns. [Installed intent demonstration](examples/intent-discovery.R), [upstream output demonstration](examples/ecosystem-discovery.R), and [ecosystem agent demonstration](examples/ecosystem-agent.R) compile through this same specification API. Historical owner source identities and browser receipts remain distinct from later integration sources.
 # Run against the installed package. Optional argument: NEW output root.
-library(VisualizationIntelligence)
+library(PlotEngine)
 quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
 bars<-Bars(quarters,"quarter",c("actual","planned"),title="Actual and planned",y_label="Orders",legend="bottom",padding=48)
 lines<-Lines(quarters,"quarter",c("actual","planned"),title="Quarterly trend",smooth=FALSE)

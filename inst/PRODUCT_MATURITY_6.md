@@ -105,7 +105,7 @@ additional OS/runtime combinations, and independent production acceptance remain
 unqualified. Mount timeout bounds waiting, not synchronous JavaScript execution;
 multi-output application is ordered but cannot promise transactional engine rollback.
 
-AGPL terms and LICENSE bytes are unchanged; DESCRIPTION now references that file.
+Apache-2.0 terms and LICENSE bytes are unchanged; DESCRIPTION now references that file.
 Historical evidence and its source identities are preserved. Payload 0.1.1,
 update 1.0.0, configuration 0.3.0, ECharts 6.1.0 and ECharts-GL 2.1.0 stay pinned.
 AnalyticsWorkstation, AutoPlots, other Intelligence packages and commercial code

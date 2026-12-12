@@ -15,7 +15,7 @@ ui<-fluidPage(h2("Explore supplied response surfaces"),
  fluidRow(column(6,plotengineOutput("x_section",height="320px")),column(6,plotengineOutput("y_section",height="320px"))))
 server<-function(input,output,session){
  initial<-response_views();proxies<-lapply(names(initial),function(id)vi_proxy(id,session,initial[[id]]));names(proxies)<-names(initial)
- for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderVisualizationintelligence(vi_render(chart))})
+ for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderPlotEngine(vi_render(chart))})
  observeEvent(input$apply,vi_update_many(proxies,charts=response_views(input$scenario,as.numeric(input$exposure),as.numeric(input$duration))))
 }
 a<-commandArgs(trailingOnly=TRUE);port<-if(length(a))as.integer(a[1])else 29115L

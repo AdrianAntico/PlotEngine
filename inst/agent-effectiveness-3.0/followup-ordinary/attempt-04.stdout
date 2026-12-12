@@ -80,7 +80,7 @@ Semantic mode, palettes, flat/gradient marks, typography, spacing, contrast, lab
 
 ## Runnable results
 
-Run `Rscript <installed-package>/examples/human-experience-2.R NEW_OUTPUT_DIRECTORY` for ten offline exports, versioned profiles, a shared spec and RDS readback. Run `shiny::runApp(system.file("examples","human-experience-2-live-app.R",package="VisualizationIntelligence"))` for ordinary, scene, forest and 3D updates through the public bridge.
+Run `Rscript <installed-package>/examples/human-experience-2.R NEW_OUTPUT_DIRECTORY` for ten offline exports, versioned profiles, a shared spec and RDS readback. Run `shiny::runApp(system.file("examples","human-experience-2-live-app.R",package="PlotEngine"))` for ordinary, scene, forest and 3D updates through the public bridge.
 
 ## Limits
 

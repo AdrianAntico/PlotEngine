@@ -19,7 +19,7 @@ server<-function(input,output,session){
  proxies<-lapply(names(fixture$builders),function(name)vi_proxy(name,session,chart=fixture$builders[[name]],frames=fixture$frames))
  names(proxies)<-names(fixture$builders)
  for(name in names(fixture$builders))local({n<-name;b<-fixture$builders[[n]]
-  output[[n]]<-renderVisualizationintelligence(vi_evolution(b,fixture$frames,playback_group="live-phase",interval=900))
+  output[[n]]<-renderPlotEngine(vi_evolution(b,fixture$frames,playback_group="live-phase",interval=900))
  })
  observeEvent(input$observed,vi_seek(proxies$phase,time=.5))
  observeEvent(input$simulated,vi_seek(proxies$phase,time=1.8))

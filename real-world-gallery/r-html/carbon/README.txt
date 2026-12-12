@@ -1,4 +1,4 @@
-PlotEngine package license: AGPL (>= 3).
+PlotEngine package license: Apache-2.0.
 Bundled Apache ECharts LICENSE and NOTICE remain with local assets.
 Other local dependencies retain their own notices in assets. This export grants no additional rights.
 Supplied data and JavaScript callbacks are embedded. Host access controls belong to the consumer.

@@ -36,7 +36,7 @@ echarts.surface | SHARED_SPEC | 3D Surface
           "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
         },
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_vector_field",
           "data": "supplied",
@@ -93,7 +93,7 @@ echarts.surface | SHARED_SPEC | 3D Surface
         ],
         "interaction_requirements": {},
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_surface_3d",
           "data": "supplied",
@@ -143,7 +143,7 @@ analytical.ternary | SHARED_SPEC | Supplied ternary compositions
         ],
         "interaction_requirements": {},
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_sankey",
           "data": "supplied",
@@ -189,7 +189,7 @@ analytical.ternary | SHARED_SPEC | Supplied ternary compositions
           "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
         },
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_ternary",
           "data": "supplied",
@@ -247,7 +247,7 @@ compose.interval_band | SHARED_SPEC | Supplied uncertainty band
           "supplied_frames": "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group."
         },
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_vector_field",
           "data": "supplied",
@@ -306,7 +306,7 @@ compose.interval_band | SHARED_SPEC | Supplied uncertainty band
         ],
         "interaction_requirements": {},
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_interval_fan",
           "data": "supplied",
@@ -389,7 +389,7 @@ echarts.scatter3D | CATALOG_ONLY | 3D Scatter
           "identity_selection": "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."
         },
         "minimal_spec": {
-          "contract": "visualizationintelligence.spec",
+          "contract": "PlotEngine.spec",
           "version": "1.0",
           "family": "vi_scatter",
           "data": "supplied",

@@ -33,7 +33,7 @@ ui<-fluidPage(h2("Explore supplied parameter ensembles"),
  plotengineOutput("ensemble",height="390px"),plotengineOutput("pair",height="400px"))
 server<-function(input,output,session) {
  initial<-make_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
- for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(if(inherits(chart,"vi_visualization"))vi_widget(chart) else vi_render(chart))})
+ for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderPlotEngine(if(inherits(chart,"vi_visualization"))vi_widget(chart) else vi_render(chart))})
  observeEvent(input$apply,{
   if(input$x==input$y){showNotification("Choose two different parameters.",type="message");return()}
   vi_update_many(proxies,charts=make_views(input$cohort,input$x,input$y))

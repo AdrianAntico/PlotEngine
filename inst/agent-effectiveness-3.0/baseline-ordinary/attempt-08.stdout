@@ -66,7 +66,7 @@ $constructors[[1]]$interaction_requirements$identity_selection
 
 $constructors[[1]]$minimal_spec
 $constructors[[1]]$minimal_spec$contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $constructors[[1]]$minimal_spec$version
 [1] "1.0"
@@ -118,7 +118,7 @@ $manifest
 
 $receipt
 $receipt$contract
-[1] "visualizationintelligence.export"
+[1] "PlotEngine.export"
 
 $receipt$version
 [1] "1.0.0"
@@ -251,7 +251,7 @@ $receipt$files[[10]]$bytes
 
 $receipt$files[[11]]
 $receipt$files[[11]]$path
-[1] "assets/visualizationintelligence-binding-0.3.0/visualizationintelligence.js"
+[1] "assets/PlotEngine-binding-0.3.0/PlotEngine.js"
 
 $receipt$files[[11]]$sha256
 [1] "0c0510ac19e38c2318ca9e29fbf5a789650fe7f1d609835b80bc74fbc23c99f3"
@@ -295,7 +295,7 @@ $receipt$files[[14]]$bytes
 
 $receipt$files[[15]]
 $receipt$files[[15]]$path
-[1] "notices/VisualizationIntelligence-LICENSE"
+[1] "notices/PlotEngine-LICENSE"
 
 $receipt$files[[15]]$sha256
 [1] "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
@@ -326,7 +326,7 @@ $manifest
 
 $receipt
 $receipt$contract
-[1] "visualizationintelligence.export"
+[1] "PlotEngine.export"
 
 $receipt$version
 [1] "1.0.0"
@@ -470,7 +470,7 @@ $receipt$files[[11]]$bytes
 
 $receipt$files[[12]]
 $receipt$files[[12]]$path
-[1] "assets/visualizationintelligence-binding-0.3.0/visualizationintelligence.js"
+[1] "assets/PlotEngine-binding-0.3.0/PlotEngine.js"
 
 $receipt$files[[12]]$sha256
 [1] "0c0510ac19e38c2318ca9e29fbf5a789650fe7f1d609835b80bc74fbc23c99f3"
@@ -514,7 +514,7 @@ $receipt$files[[15]]$bytes
 
 $receipt$files[[16]]
 $receipt$files[[16]]$path
-[1] "notices/VisualizationIntelligence-LICENSE"
+[1] "notices/PlotEngine-LICENSE"
 
 $receipt$files[[16]]$sha256
 [1] "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"
@@ -545,7 +545,7 @@ $manifest
 
 $receipt
 $receipt$contract
-[1] "visualizationintelligence.export"
+[1] "PlotEngine.export"
 
 $receipt$version
 [1] "1.0.0"
@@ -678,7 +678,7 @@ $receipt$files[[10]]$bytes
 
 $receipt$files[[11]]
 $receipt$files[[11]]$path
-[1] "assets/visualizationintelligence-binding-0.3.0/visualizationintelligence.js"
+[1] "assets/PlotEngine-binding-0.3.0/PlotEngine.js"
 
 $receipt$files[[11]]$sha256
 [1] "0c0510ac19e38c2318ca9e29fbf5a789650fe7f1d609835b80bc74fbc23c99f3"
@@ -722,7 +722,7 @@ $receipt$files[[14]]$bytes
 
 $receipt$files[[15]]
 $receipt$files[[15]]$path
-[1] "notices/VisualizationIntelligence-LICENSE"
+[1] "notices/PlotEngine-LICENSE"
 
 $receipt$files[[15]]$sha256
 [1] "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e"

@@ -32,6 +32,12 @@ EMU_W = 5486400
 EMU_H = 3657600
 
 
+def office_binary():
+    import os
+    import shutil
+    return shutil.which('soffice.com' if os.name == 'nt' else 'soffice') or 'soffice'
+
+
 def _bars():
     chart = pe.Bars(
         __import__('polars').DataFrame({'month': ['Jan', 'Feb', 'Mar'], 'a': [1.0, 0.30000000000000004, -0.0]}),
@@ -277,8 +283,8 @@ def test_pdf_is_vector_and_keeps_exact_text(tmp_path):
 def _soffice(src, outdir, fmt):
     profile = Path(tempfile.mkdtemp(prefix='lo-profile-'))
     command = [
-        'soffice', '--headless', '--norestore', '--nolockcheck',
-        '-env:UserInstallation=file://' + str(profile),
+        office_binary(), '--headless', '--norestore', '--nolockcheck',
+        '-env:UserInstallation=' + profile.resolve().as_uri(),
         '--convert-to', fmt, '--outdir', str(outdir), str(src),
     ]
     completed = subprocess.run(command, check=False, capture_output=True, text=True, timeout=180)
@@ -288,7 +294,7 @@ def _soffice(src, outdir, fmt):
 
 def test_libreoffice_opens_docx_and_pdf(tmp_path):
     """LibreOffice evidence only. This does not accept the file in Microsoft Office."""
-    version = subprocess.run(['soffice', '--version'], check=True, capture_output=True, text=True).stdout.strip()
+    version = subprocess.run([office_binary(), '--version'], check=True, capture_output=True, text=True).stdout.strip()
     assert version.startswith('LibreOffice')
     docx = tmp_path / 'bars.docx'
     AddToDocument(_bars(), DocumentParams=DocumentParams(str(docx), 0, EMU_W, EMU_H))

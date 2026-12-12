@@ -36,7 +36,7 @@ s <- vi_spec("Bars",data="quarters",mapping=list(XVar="quarter",YVar="actual"),
 vi_spec_render(s,data=list(quarters=quarters))
 ```
 
-Contract `visualizationintelligence.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
+Contract `PlotEngine.spec`, version `1.0`; structural schema: `schema/visualization-spec-1.0.json`. A spec contains no table. Constructor names are an explicit allowlist; stable catalog IDs resolve only when discovery metadata declares one unambiguous executable route. Validation inspects structure, supported arguments, required roles and column existence. It does not scan observations, estimate quantities or certify analytical validity.
 
 `children` holds nested specs for family `board`, `tabs` or `sections`; their `args` are existing composition parameters. `layers` contains existing `vi_layer` argument objects. `frames=list(data_ref="states",time="time",keys="id",scenario="scenario")` delegates supplied evolution. Exact singleton `{data_ref: "name"}` argument objects reference additional external supplied structures. Named scientific chart lists use `vi_board`. `design="team"` resolves against the explicitly passed designs registry. Child style overrides parent style. Native options stay unrestricted, including custom series and extension settings; installed extension availability is unchanged.
 
@@ -58,7 +58,7 @@ Maintained AutoPlots benchmark is `R/PlotFunctions_NEW.R` plus maintained helper
 
 [Capability Intelligence](CAPABILITY_INTELLIGENCE.md) documents Dots' declared-intent discovery against the same authoritative catalog. `vi_discover("compare supplied effect intervals")` returns required roles, executable shared-spec templates and actual workflows; it does not infer scientific meaning from columns. There are executable templates and curated intent families, including supplied scientific structures and all 16 scientific sprint workflows. Eleven ecosystem experiences are `COMPOSED_SPEC` boards over copied Intelligence returns. [Installed intent demonstration](examples/intent-discovery.R), [upstream output demonstration](examples/ecosystem-discovery.R), and [ecosystem agent demonstration](examples/ecosystem-agent.R) compile through this same specification API. Historical owner source identities and browser receipts remain distinct from later integration sources.
 # Run against the installed package. Optional argument: NEW output root.
-library(VisualizationIntelligence)
+library(PlotEngine)
 quarters<-data.table::data.table(quarter=c("Q1","Q2","Q3","Q4"),actual=c(42,53,48,68),planned=c(45,50,55,65),rate=c(.12,.17,.15,.23))
 bars<-Bars(quarters,"quarter",c("actual","planned"),title="Actual and planned",y_label="Orders",legend="bottom",padding=48)
 lines<-Lines(quarters,"quarter",c("actual","planned"),title="Quarterly trend",smooth=FALSE)

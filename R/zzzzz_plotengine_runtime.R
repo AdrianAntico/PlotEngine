@@ -875,7 +875,7 @@ Output <- function(id,width='100%',height='400px')plotengineOutput(id,width=widt
 Render <- function(expr,env=parent.frame(),quoted=FALSE) {
  if(!quoted)expr<-substitute(expr)
  expr<-substitute(PlotEngine:::.pe_render_widget(value),list(value=expr))
- renderVisualizationintelligence(expr,env=env,quoted=TRUE)
+ renderPlotEngine(expr,env=env,quoted=TRUE)
 }
 .pe_render_widget <- function(chart)if(inherits(chart,'htmlwidget'))chart else vi_render(chart)
 JS <- function(code)vi_as_handler(htmlwidgets::JS(code))

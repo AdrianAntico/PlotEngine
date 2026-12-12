@@ -13,7 +13,7 @@ ui<-fluidPage(titlePanel("Supply a table and its roles directly"),actionButton("
  actionButton("title","Customize the current live frame"),actionButton("rebind","Rebind the raw supplied table"),
  plotengineOutput("plot",height="500px"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
- output$plot<-renderVisualizationintelligence(vi_evolution(build,d,time="t",keys="id",scenario="model",frame_registry=registry,metadata=list(source=list(id="direct-table"))))
+ output$plot<-renderPlotEngine(vi_evolution(build,d,time="t",keys="id",scenario="model",frame_registry=registry,metadata=list(source=list(id="direct-table"))))
  p<-vi_proxy("plot",session,build,frames=d,time="t",keys="id",scenario="model",frame_registry=registry,metadata=list(source=list(id="direct-table")))
  output$receipt<-renderText(jsonlite::toJSON(vi_state(p),auto_unbox=TRUE,null="null",digits=17))
  observeEvent(input$candidate,vi_seek(p,time=as.Date("2026-01-05"),scenario="Candidate"))

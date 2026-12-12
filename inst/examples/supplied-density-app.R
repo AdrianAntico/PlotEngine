@@ -19,7 +19,7 @@ server<-function(input,output,session){
   stats::setNames(unname(b$facets$charts[at]),outputs)
  }
  initial<-align_panels(board);proxies<-lapply(names(initial),function(id)vi_proxy(id,session,initial[[id]]));names(proxies)<-names(initial)
- for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderVisualizationintelligence(vi_render(chart))})
+ for(id in names(initial))local({name<-id;chart<-initial[[id]];output[[name]]<-renderPlotEngine(vi_render(chart))})
  observeEvent(input$apply,vi_update_many(proxies,charts=align_panels(density_board(input$scenario))))
 }
 a<-commandArgs(trailingOnly=TRUE);port<-if(length(a))as.integer(a[1]) else 29109L

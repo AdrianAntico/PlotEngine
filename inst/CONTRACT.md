@@ -134,7 +134,7 @@ vi_scene(
   transition = TRUE
 )
 plotengineOutput(outputId, width = "100%", height = "400px")
-renderVisualizationintelligence(expr, env = parent.frame(), quoted = FALSE)
+renderPlotEngine(expr, env = parent.frame(), quoted = FALSE)
 ```
 
 `vi_render()` accepts a `vi_chart()` or a bare named ECharts option list.
@@ -455,7 +455,7 @@ the grid. A bare board list is not spliced into the page.
 
 ## Shiny
 
-`plotengineOutput()` and `renderVisualizationintelligence()`
+`plotengineOutput()` and `renderPlotEngine()`
 are the output names. They use htmlwidgets' Shiny helpers. This package
 does not import shiny. A Shiny application that already has shiny can host
 the widget.

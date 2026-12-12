@@ -216,7 +216,29 @@ def export(chart: Chart,path: str | Path,*,overwrite: bool=False) -> Path:
     if index.exists() and not overwrite:raise FileExistsError(index)
     index.parent.mkdir(parents=True,exist_ok=True)
     html,scripts=_document(chart,inline=inline)
-    if not inline:
+    from importlib.metadata import distribution
+    from importlib.metadata import PackageNotFoundError
+    try:
+        dist = distribution('plotengine')
+    except PackageNotFoundError:
+        dist = None
+    notice_files = {p.name: dist.locate_file(p) for p in (dist.files or () if dist else ())
+                    if '.dist-info/licenses/' in str(p).replace(chr(92), '/')}
+    # Editable installs expose source metadata instead of wheel license paths.
+    if not notice_files:
+        source_root = Path(__file__).resolve().parents[2]
+        notice_files = {name: source_root / name for name in ('LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES')}
+    notice = 'PlotEngine package license: Apache-2.0.'
+    if inline:
+        from html import escape
+        attribution = '\n'.join(notice_files[k].read_text(encoding='utf8') for k in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES'))
+        html = html.replace('</body>', '<template id="plotengine-notices">'+escape(notice+'\n'+attribution)+'</template></body>')
+    else:
+        notices = index.parent/'notices'
+        notices.mkdir(exist_ok=True)
+        for name in ('LICENSE','NOTICE','THIRD_PARTY_NOTICES'):
+            (notices/name).write_bytes(notice_files[name].read_bytes())
+        (index.parent/'README.txt').write_text(notice+'\nSee notices/ for licenses and attribution.\n', encoding='utf8')
         assetdir=index.parent/'assets';assetdir.mkdir(exist_ok=True)
         for name in scripts:
             data=files(__package__).joinpath('assets/'+name).read_bytes();dest=assetdir/name

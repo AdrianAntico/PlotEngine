@@ -14,8 +14,8 @@ ui<-fluidPage(titlePanel("Navigate supplied scenarios"),
           column(6,plotengineOutput("values",height="500px"))),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
- output$process<-renderVisualizationintelligence(vi_evolution(scene,process,playback_group="live-scenarios"))
- output$values<-renderVisualizationintelligence(vi_evolution(points,f,playback_group="live-scenarios"))
+ output$process<-renderPlotEngine(vi_evolution(scene,process,playback_group="live-scenarios"))
+ output$values<-renderPlotEngine(vi_evolution(points,f,playback_group="live-scenarios"))
  p<-vi_proxy("process",session,scene,frames=process);q<-vi_proxy("values",session,points,frames=f)
  notice<-reactiveVal("");output$notice<-renderText(notice())
  output$receipt<-renderText(jsonlite::toJSON(vi_state(p),auto_unbox=TRUE,null="null",digits=17))

@@ -1,8 +1,37 @@
 #include <string.h>
 #include <R.h>
+#include <Rversion.h>
 #include <Rinternals.h>
 #include <R_ext/Rdynload.h>
 #include <R_ext/Visibility.h>
+
+/* R 4.6 exposes an attribute-count API. On earlier releases use base
+   attributes() only for attributed objects, preserving extension attributes. */
+static SEXP option_attributes(SEXP x) {
+#if R_VERSION >= R_Version(4, 6, 0)
+    return R_getAttributes(x);
+#else
+    SEXP value = PROTECT(Rf_lang2(Rf_install("quote"), x));
+    SEXP call = PROTECT(Rf_lang2(Rf_install("attributes"), value));
+    SEXP out = Rf_eval(call, R_BaseEnv);
+    UNPROTECT(2);
+    return out;
+#endif
+}
+
+static R_xlen_t attribute_count(SEXP x) {
+#if R_VERSION >= R_Version(4, 6, 0)
+    return R_getAttribCount(x);
+#else
+#if R_VERSION >= R_Version(4, 5, 0)
+    if (!ANY_ATTRIB(x)) return 0;
+#endif
+    SEXP attrs = PROTECT(option_attributes(x));
+    R_xlen_t n = XLENGTH(attrs);
+    UNPROTECT(1);
+    return n;
+#endif
+}
 
 /* Ordinary ECharts options contain only vectors and lists with optional names.
    Stop on the first extension, class, reference or unusual attribute so the R
@@ -13,17 +42,18 @@ static int plain_tree(SEXP x, int depth, int copying) {
        attributes. Duplicating them needs no data.table allocation repair.
        Keep cache admission independent of this copy-only permission. */
     if (copying && TYPEOF(x) == STRSXP && Rf_inherits(x, "JS_EVAL")) {
-        for (SEXP a = ATTRIB(x); a != R_NilValue; a = CDR(a)) {
-            SEXP v = CAR(a);
-            if (ATTRIB(v) != R_NilValue ||
-                (TYPEOF(v) != STRSXP && TYPEOF(v) != LGLSXP)) return 0;
+        SEXP attrs = PROTECT(option_attributes(x));
+        for (R_xlen_t i = 0; i < XLENGTH(attrs); ++i) {
+            SEXP v = VECTOR_ELT(attrs, i);
+            if (attribute_count(v) ||
+                (TYPEOF(v) != STRSXP && TYPEOF(v) != LGLSXP)) { UNPROTECT(1); return 0; }
         }
+        UNPROTECT(1);
         return 1;
     }
-    if (OBJECT(x)) return 0;
-    SEXP attrs = ATTRIB(x);
-    if (attrs != R_NilValue &&
-        (TAG(attrs) != R_NamesSymbol || CDR(attrs) != R_NilValue)) return 0;
+    if (Rf_isObject(x)) return 0;
+    R_xlen_t nattrs = attribute_count(x);
+    if (nattrs && (nattrs != 1 || Rf_getAttrib(x, R_NamesSymbol) == R_NilValue)) return 0;
     switch (TYPEOF(x)) {
     case NILSXP: case STRSXP: case REALSXP: case INTSXP: case LGLSXP:
         return 1;
@@ -45,11 +75,11 @@ static SEXP pe_copy_plain_option(SEXP x) {
 }
 
 static int ordinary_list_names(SEXP x) {
-    SEXP attrs = ATTRIB(x);
-    if (attrs != R_NilValue) {
-        if (TAG(attrs) != R_NamesSymbol || CDR(attrs) != R_NilValue) return 0;
-        SEXP names = CAR(attrs);
-        if (TYPEOF(names) != STRSXP || ATTRIB(names) != R_NilValue ||
+    R_xlen_t nattrs = attribute_count(x);
+    if (nattrs) {
+        if (nattrs != 1) return 0;
+        SEXP names = Rf_getAttrib(x, R_NamesSymbol);
+        if (TYPEOF(names) != STRSXP || attribute_count(names) ||
             Rf_any_duplicated(names, FALSE)) return 0;
         for (R_xlen_t i = 0; i < XLENGTH(names); ++i)
             if (STRING_ELT(names, i) == NA_STRING || !LENGTH(STRING_ELT(names, i))) return 0;
@@ -60,7 +90,7 @@ static int ordinary_list_names(SEXP x) {
 /* Fast affirmative check of the portable design contract. The R owner
    diagnoses every other shape with its original path and error message. */
 static int portable_tree(SEXP x, int depth) {
-    if (depth > 96 || OBJECT(x) || IS_S4_OBJECT(x)) return 0;
+    if (depth > 96 || Rf_isObject(x) || Rf_isS4(x)) return 0;
     if (x == R_NilValue) return 1;
     switch (TYPEOF(x)) {
     case VECSXP: case INTSXP: case LGLSXP: case REALSXP: case STRSXP: break;
@@ -73,7 +103,7 @@ static int portable_tree(SEXP x, int depth) {
             if (!portable_tree(VECTOR_ELT(x, i), depth + 1)) return 0;
         return 1;
     }
-    if (ATTRIB(x) != R_NilValue) return 0;
+    if (attribute_count(x)) return 0;
     switch (TYPEOF(x)) {
     case INTSXP:
         for (R_xlen_t i = 0; i < n; ++i) if (INTEGER_ELT(x, i) == NA_INTEGER) return 0;
@@ -107,7 +137,7 @@ static int key_position(SEXP keys, SEXP key) {
 
 static int merge_keys(SEXP object) {
     /* The linear key lookup is for short style records, never scientific arrays. */
-    if (TYPEOF(object)!=VECSXP || OBJECT(object) || IS_S4_OBJECT(object) ||
+    if (TYPEOF(object)!=VECSXP || Rf_isObject(object) || Rf_isS4(object) ||
         XLENGTH(object)>128 || !ordinary_list_names(object)) return 0;
     SEXP names=Rf_getAttrib(object,R_NamesSymbol);
     if (names==R_NilValue) return LENGTH(object)==0;
@@ -127,7 +157,7 @@ static SEXP merge_options(SEXP base, SEXP patch, SEXP components, int depth) {
         SEXP item=VECTOR_ELT(patch,i), key=STRING_ELT(pn,i);
         if (TYPEOF(item)==VECSXP) {
             if (!XLENGTH(item) || key_position(components,key)>=0) return R_NilValue;
-        } else if (ATTRIB(item)!=R_NilValue ||
+        } else if (attribute_count(item) ||
                    !(TYPEOF(item)==STRSXP || TYPEOF(item)==LGLSXP ||
                      TYPEOF(item)==REALSXP || TYPEOF(item)==INTSXP)) return R_NilValue;
         if (key_position(bn,key)<0) ++n;
@@ -135,7 +165,9 @@ static SEXP merge_options(SEXP base, SEXP patch, SEXP components, int depth) {
     SEXP out=PROTECT(Rf_allocVector(VECSXP,n)), names=PROTECT(Rf_allocVector(STRSXP,n));
     for (int i=0;i<LENGTH(base);++i) {
         SET_STRING_ELT(names,i,STRING_ELT(bn,i));
-        SET_VECTOR_ELT(out,i,Rf_lazy_duplicate(VECTOR_ELT(base,i)));
+        SEXP value = VECTOR_ELT(base,i);
+        MARK_NOT_MUTABLE(value);
+        SET_VECTOR_ELT(out,i,value);
     }
     n=LENGTH(base);
     for (int i=0;i<LENGTH(patch);++i) {
@@ -150,7 +182,8 @@ static SEXP merge_options(SEXP base, SEXP patch, SEXP components, int depth) {
         }
         PROTECT(item);
         if (at<0) {at=n++;SET_STRING_ELT(names,at,key);}
-        SET_VECTOR_ELT(out,at,Rf_lazy_duplicate(item));
+        MARK_NOT_MUTABLE(item);
+        SET_VECTOR_ELT(out,at,item);
         UNPROTECT(1);
     }
     Rf_setAttrib(out,R_NamesSymbol,names);

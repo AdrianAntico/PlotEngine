@@ -17,7 +17,7 @@ server<-function(input,output,session) {
  vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",TitleParams=TitleParams(text="Supplied scenarios")),"id")
  s<-Scene(process,TitleParams=TitleParams(text="Supplied process"),node_width=55,node_height=10)
- output$bars<-renderVisualizationintelligence(vi_render(b));output$scene<-renderVisualizationintelligence(vi_render(s))
+ output$bars<-renderPlotEngine(vi_render(b));output$scene<-renderPlotEngine(vi_render(s))
  pb<-vi_proxy("bars",session,b);ps<-vi_proxy("scene",session,s)
  session$onFlushed(function(){vi_bind_frames(pb,f,interval=300,playback_group="product3");vi_bind_frames(ps,process,interval=300,playback_group="product3")},once=TRUE)
  status<-reactiveVal("Ready")

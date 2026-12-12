@@ -7,7 +7,7 @@ structure(list(list(id = "echarts.scatter", label = "Scatter",
             "tooltip", "multi_view", "supplied_frames", "identity_selection"), 
         interaction_requirements = list(supplied_frames = "Explicit external state table, time/key roles and exact scenario keys where supplied; use shared spec frames and playback_group.", 
             identity_selection = "Explicit supplied identity columns via interactions.selection; use composition link_mode=selection for identity-only links."), 
-        minimal_spec = list(contract = "visualizationintelligence.spec", 
+        minimal_spec = list(contract = "PlotEngine.spec", 
             version = "1.0", family = "vi_scatter", data = "supplied", 
             mapping = list(x = "resource", y = "outcome"), args = structure(list(), names = character(0))), 
         argument_names = list("x", "y", "symbol_size", "symbol", 
@@ -51,8 +51,8 @@ function (data, x, y, symbol_size = 8, symbol = "circle", group = NULL,
     size_range = c(6, 24), color_scale = NULL) 
 NULL
 # Installed example: Rscript phase-explorer.R [NEW_EXPORT_DIRECTORY]
-library(VisualizationIntelligence)
-source(system.file("examples","phase-explorer","workflow.R",package="VisualizationIntelligence"))
+library(PlotEngine)
+source(system.file("examples","phase-explorer","workflow.R",package="PlotEngine"))
 fixture <- phase_fixture()
 widgets <- lapply(names(fixture$builders),function(name) vi_panel(
  vi_evolution(fixture$builders[[name]],fixture$frames,playback_group="supplied-phase",

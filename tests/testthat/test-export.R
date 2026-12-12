@@ -4,6 +4,8 @@ test_that("portable export preserves the authored widget and integrity inventory
  c<-vi_scatter(data.frame(x=1:2,y=c(1+2^-52,-0)),"x","y")
  before<-serialize(c,NULL);r<-vi_export(c,path,title="Buyer display")
  expect_true(file.exists(r$index));expect_identical(serialize(c,NULL),before)
+ expect_identical(readLines(file.path(path,"README.txt"),n=1L), "PlotEngine package license: Apache-2.0.")
+ expect_identical(readLines(file.path(path,"notices","THIRD_PARTY_NOTICES")),readLines(system.file("COPYRIGHTS",package="PlotEngine")))
  m<-jsonlite::fromJSON(r$manifest,simplifyVector=FALSE)
  expect_identical(m$contract,"plotengine.export")
  for(f in m$files)expect_identical(digest::digest(file=file.path(path,f$path),algo="sha256",serialize=FALSE),f$sha256)

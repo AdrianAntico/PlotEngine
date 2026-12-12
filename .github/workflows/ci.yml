@@ -1,0 +1,71 @@
+name: Installed package tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install document and browser test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer libreoffice-impress poppler-utils
+          google-chrome --version
+          for v in 24.2.7.2 25.2.7.2; do
+            archive="LibreOffice_${v}_Linux_x86-64_deb.tar.gz"
+            url="https://downloadarchive.documentfoundation.org/libreoffice/old/$v/deb/x86_64/$archive"
+            curl --fail --location --retry 3 "$url" -o "$RUNNER_TEMP/$archive"
+            tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+            for deb in "$RUNNER_TEMP"/LibreOffice_"$v"_Linux_x86-64_deb/DEBS/*.deb; do sudo dpkg-deb -x "$deb" /; done
+          done
+      - name: Build, install and test the wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip install build twine
+          python -m build --outdir dist "$GITHUB_WORKSPACE/python"
+          python -m twine check --strict dist/*
+          wheel=$(ls dist/*.whl)
+          python -m pip install "$wheel[test,slides,notebook]"
+          python -m pytest "$GITHUB_WORKSPACE/python/tests" -ra
+
+  r:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        r-version: ['4.5', '4.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.r-version }}
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::bit64
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install companion and document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer libreoffice-impress poppler-utils
+          python -m pip install './python[test,slides]'
+          echo "PLOTENGINE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+      - name: Build and exercise the installed package
+        working-directory: ${{ runner.temp }}
+        run: |
+          R CMD build "$GITHUB_WORKSPACE"
+          R CMD INSTALL PlotEngine_*.tar.gz
+          Rscript -e 'library(PlotEngine); testthat::test_dir(file.path(Sys.getenv("GITHUB_WORKSPACE"),"tests","testthat"),package="PlotEngine",load_package="installed",reporter="summary",stop_on_failure=TRUE)'

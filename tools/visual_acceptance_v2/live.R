@@ -4,7 +4,7 @@ d<-data.table(x=1:12,temperature=c(12,14,16,13,15,18,17,20,18,16,15,19),volume=c
 base<-Lines(d,'x','temperature',layers=list(vi_layer('volume','bar',axis='right',name='Volume')),secondary_label='Volume (L)',height=600)
 ui<-fluidPage(actionButton('theme','Journal theme'),actionButton('stroke','Custom stroke'),actionButton('reopen','Save and reopen'),plotengineOutput('plot',height='600px'))
 server<-function(input,output,session){
- output$plot<-renderVisualizationintelligence(vi_render(base));p<-vi_proxy('plot',session,base)
+ output$plot<-renderPlotEngine(vi_render(base));p<-vi_proxy('plot',session,base)
  observeEvent(input$theme,{vi_update(p,chart=vi_customize(p$chart,theme='journal'))})
  observeEvent(input$stroke,{vi_update(p,chart=vi_customize(p$chart,line_width=4))})
  observeEvent(input$reopen,{f<-tempfile(fileext='.rds');vi_save(p$chart,f);vi_update(p,chart=vi_open(f));unlink(f)})

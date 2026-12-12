@@ -15,11 +15,11 @@ ui<-fluidPage(titlePanel("Updates across dynamically mounted outputs"),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  show_late<-reactiveVal(FALSE);show_recover<-reactiveVal(FALSE)
- output$ready_plot<-renderVisualizationintelligence(vi_widget(base))
+ output$ready_plot<-renderPlotEngine(vi_widget(base))
  output$late_ui<-renderUI(if(show_late())plotengineOutput("late_plot",height="300px"))
  output$recover_ui<-renderUI(if(show_recover())plotengineOutput("recover_plot",height="300px"))
- output$late_plot<-renderVisualizationintelligence(vi_widget(base))
- output$recover_plot<-renderVisualizationintelligence(vi_widget(base))
+ output$late_plot<-renderPlotEngine(vi_widget(base))
+ output$recover_plot<-renderPlotEngine(vi_widget(base))
  p<-vi_proxy("ready_plot",session,base);q<-vi_proxy("late_plot",session,base);r<-vi_proxy("recover_plot",session,base)
  output$receipt<-renderText(jsonlite::toJSON(list(ready=vi_state(p),late=vi_state(q),recover=vi_state(r)),auto_unbox=TRUE,null="null",digits=17))
  observeEvent(input$batch,{

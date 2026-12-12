@@ -32,3 +32,5 @@ inst/schema/echarts-option-6.1.0.json text eol=lf
 # Both hosts embed the exact runtime asset bytes in offline publications.
 inst/htmlwidgets/plotengine.js text eol=lf
 python/src/plotengine/assets/plotengine.js text eol=lf
+
+inst/htmlwidgets/lib/vi-live/vi-resize.js text eol=lf

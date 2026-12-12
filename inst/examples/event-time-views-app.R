@@ -13,7 +13,7 @@ ui<-fluidPage(h2("Inspect supplied competing-event results"),
  plotengineOutput("curve",height="430px"),plotengineOutput("risk",height="330px"))
 server<-function(input,output,session){
  initial<-make_event_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
- for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(vi_widget(chart))})
+ for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderPlotEngine(vi_widget(chart))})
  observeEvent(input$apply,{vi_update_many(proxies,charts=make_event_views(input$cohort,input$function_name))})
 }
 a<-commandArgs(trailingOnly=TRUE);port<-if(length(a))as.integer(a[1]) else 29063L

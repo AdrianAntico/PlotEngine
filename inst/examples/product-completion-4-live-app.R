@@ -14,7 +14,7 @@ server<-function(input,output,session){
  vi_config(trust = TRUE)
  b<-vi_selection(Bars(vi_frame_data(f,1),"id","value",description="Supplied regional values",controls=vi_controls(group="completion4-linked"),on_click=htmlwidgets::JS("function(p){window.viCompletionClicks=(window.viCompletionClicks||0)+1;}")),"id",scope="entity")
  l<-vi_selection(Lines(vi_frame_data(f,1),"id","value",controls=vi_controls(group="completion4-linked")),"id",scope="entity")
- output$bars<-renderVisualizationintelligence(vi_render(b));output$lines<-renderVisualizationintelligence(vi_render(l))
+ output$bars<-renderPlotEngine(vi_render(b));output$lines<-renderPlotEngine(vi_render(l))
  pb<-vi_proxy("bars",session,b);pl<-vi_proxy("lines",session,l)
  session$onFlushed(function(){vi_bind_frames(pb,f,interval=800,playback_group="completion4");vi_bind_frames(pl,f,interval=800,playback_group="completion4")},once=TRUE)
  edits<-0L;status<-reactiveVal("Ready")

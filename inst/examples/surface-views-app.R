@@ -28,7 +28,7 @@ ui<-fluidPage(h2("Inspect supplied analytical fields"),
  fluidRow(column(6,plotengineOutput("x_section",height="330px")),column(6,plotengineOutput("y_section",height="330px"))))
 server<-function(input,output,session) {
  initial<-make_views();proxies<-lapply(names(initial),function(n)vi_proxy(n,session,initial[[n]]));names(proxies)<-names(initial)
- for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderVisualizationintelligence(vi_render(chart))})
+ for(n in names(initial))local({name<-n;chart<-initial[[n]];output[[name]]<-renderPlotEngine(vi_render(chart))})
  observeEvent(input$apply,{vi_update_many(proxies,charts=make_views(input$result,as.numeric(input$x),as.numeric(input$y)))})
 }
 a<-commandArgs(trailingOnly=TRUE);port<-if(length(a))as.integer(a[1]) else 28881L

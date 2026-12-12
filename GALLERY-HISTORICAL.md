@@ -2867,7 +2867,7 @@ The package does not import shiny. The host application supplies it. These two c
 
 ```r
 output_binding <- PlotEngine::plotengineOutput("orders", height = "420px")
-renderer <- PlotEngine::renderVisualizationintelligence({
+renderer <- PlotEngine::renderPlotEngine({
   PlotEngine::vi_render(list(
     xAxis = list(type = "category", data = list("Jan", "Feb")),
     yAxis = list(type = "value"),
@@ -2908,5 +2908,5 @@ the pinned ECharts 6.1.0 schema, not from one R argument per property.
 
 ## License
 
-PlotEngine is AGPL-3.0-or-later. The bundled ECharts 6.1.0 file is Apache-2.0. Its license ships at `inst/htmlwidgets/lib/echarts-6.1.0/LICENSE`.
+PlotEngine is Apache-2.0. The bundled ECharts 6.1.0 file is Apache-2.0. Its license ships at `inst/htmlwidgets/lib/echarts-6.1.0/LICENSE`.
 

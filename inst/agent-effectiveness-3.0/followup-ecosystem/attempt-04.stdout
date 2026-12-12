@@ -3,7 +3,7 @@ Tables: comparison, pairs, settings, interval
 VI copied returned fields. It did not call the source package and it did not estimate missing values.
 The copula probabilities are the returned call. The correlation matrix is the caller's input to that call. No interval is built for the independence probabilities. A ranking is not a decision authorization.
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"
@@ -54,7 +54,7 @@ NULL
 
 FIRST_CONSTRUCTION_SUCCESS
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"

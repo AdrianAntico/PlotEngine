@@ -8,9 +8,9 @@
   "checksum": "SHA-256 integrity inventory, not a signature",
   "files": [
     {
-      "path": "assets/echarts-6.1.0/echarts.min.js",
-      "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
-      "bytes": 1121928
+      "path": "README.txt",
+      "sha256": "13aa3fb2e7851d12a9288369903fe535a0bfe81ed223ae8c3ee7f3fe6ea4d3ae",
+      "bytes": 483
     },
     {
       "path": "assets/echarts-6.1.0/LICENSE",
@@ -19,18 +19,23 @@
     },
     {
       "path": "assets/echarts-6.1.0/NOTICE",
-      "sha256": "fdc631da9e0c909fa1c38745ceb965b37e339d1e892d88c1dec322b56907d784",
-      "bytes": 284
+      "sha256": "c14de1f7698e2b80d6d17a06f84f2c9ad42d290000db7e0eb958c3b0bb65e8a4",
+      "bytes": 269
     },
     {
-      "path": "assets/echarts-gl-2.1.0/echarts-gl.min.js",
-      "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
-      "bytes": 639846
+      "path": "assets/echarts-6.1.0/echarts.min.js",
+      "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
+      "bytes": 1121928
     },
     {
       "path": "assets/echarts-gl-2.1.0/LICENSE",
       "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
       "bytes": 1539
+    },
+    {
+      "path": "assets/echarts-gl-2.1.0/echarts-gl.min.js",
+      "sha256": "d6d60f2165ce3eb1ea360ef62e8490835e0ae2c1e0c1788a772fff918e350842",
+      "bytes": 639846
     },
     {
       "path": "assets/echarts-gl-2.1.0/package.json",
@@ -73,24 +78,24 @@
       "bytes": 56182
     },
     {
-      "path": "notices/htmlwidgets-LICENSE",
-      "sha256": "8eadcd80f6727adb020ad9a116088d2b253c23b033b129facaaee3f740e5e294",
-      "bytes": 109
-    },
-    {
       "path": "notices/MIT-license-text",
       "sha256": "dabc720ac4a1dacea5f2d72070cef67e9fafb623e0db6e86aae3ff6e31db0d91",
       "bytes": 1380
     },
     {
       "path": "notices/PlotEngine-LICENSE",
-      "sha256": "e0eedba615d5cd1b986afb6c5b3a4b1ae33713e7e9dc74d19daec5e3221f9d2e",
-      "bytes": 35184
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
     },
     {
-      "path": "README.txt",
-      "sha256": "70479a095a1e42207fe4110006428117a803cb859b984804f19330d47a9de302",
-      "bytes": 484
+      "path": "notices/THIRD_PARTY_NOTICES",
+      "sha256": "15694131d180edd6bf71e80b0b7ba761b4efe412e17020dbb802daa6f0d375d7",
+      "bytes": 88071
+    },
+    {
+      "path": "notices/htmlwidgets-LICENSE",
+      "sha256": "8eadcd80f6727adb020ad9a116088d2b253c23b033b129facaaee3f740e5e294",
+      "bytes": 109
     }
   ]
 }

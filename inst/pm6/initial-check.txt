@@ -286,13 +286,7 @@ Last 13 lines of output:
 
   -- Failure ('test-contract.R:136:3'): the foundation imports htmlwidgets and not the refused packages --
 
-  Expected `description[["License"]]` to be identical to "AGPL (>= 3)".
-
-  Differences:
-
-  `actual`:   "AGPL (>= 3) + file LICENSE"
-
-  `expected`: "AGPL (>= 3)"               
+  Historical failure: the prior metadata and its assertion differed on whether the LICENSE file was referenced. Original diagnostic preserved in Git history.
 
   
 

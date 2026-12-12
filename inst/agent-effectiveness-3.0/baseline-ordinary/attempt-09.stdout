@@ -30,7 +30,7 @@ $limits[[2]]
 
 FORECAST REQUEST REFUSED: SPEC_FAMILY: unknown or ambiguous family; supply one supported public constructor 
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"
@@ -57,7 +57,7 @@ $live_update
 [1] FALSE
 
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"

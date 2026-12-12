@@ -22,7 +22,7 @@ plotengineOutput <- function(outputId, width = "100%", height = "400px") {
 #' @param env Environment in which to evaluate \code{expr}.
 #' @param quoted Whether \code{expr} is already a quoted expression.
 #' @return A Shiny render function.
-renderVisualizationintelligence <- function(expr, env = parent.frame(), quoted = FALSE) {
+renderPlotEngine <- function(expr, env = parent.frame(), quoted = FALSE) {
   if (!quoted) {
     expr <- substitute(expr)
   }

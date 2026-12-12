@@ -19,7 +19,7 @@ Ordinary settings have real R formals for autocomplete. `tooltip_formatter` acce
 plotengineOutput("plot")
 # In server(input, output, session):
 p <- vi_proxy("plot", session, chart=chart)
-output$plot <- renderVisualizationintelligence(vi_widget(chart))
+output$plot <- renderPlotEngine(vi_widget(chart))
 # Inside the consumer's existing reactive handlers:
 vi_update(p, data=new_data, metadata=list(source=list(id="upstream-v2")),
           title="Updated results", theme="midnight", legend="bottom")

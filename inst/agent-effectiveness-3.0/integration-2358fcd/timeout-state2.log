@@ -2,5 +2,5 @@
 {"status":"Exact supplied Stress at 9 requested","states":{"bars":{"stage":"model_applied","request":{"token":"bars-vi-proxy-440244f972fdb","sequence":5},"frame":"scenario=Stress, time=9"},"scene":{"stage":"render_finished","request":{"token":null,"sequence":null},"frame":"scenario=Stress, time=9"}}}
 ### Ran Playwright code
 ```js
-await (async(page)=>({status:await page.locator('#status').innerText(),states:await page.evaluate(()=>Object.fromEntries(['bars','scene'].map(id=>{const s=VisualizationIntelligence.state(id);return[id,{stage:s.stage,request:s.request,frame:s.playback?.label}]})))}))(page);
+await (async(page)=>({status:await page.locator('#status').innerText(),states:await page.evaluate(()=>Object.fromEntries(['bars','scene'].map(id=>{const s=PlotEngine.state(id);return[id,{stage:s.stage,request:s.request,frame:s.playback?.label}]})))}))(page);
 ```

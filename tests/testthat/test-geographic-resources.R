@@ -19,7 +19,7 @@ test_that("bundled Natural Earth geography keeps supplied coordinates", {
   expect_equal(chart$option$geo$top, 75)
   expect_true(isTRUE(chart$option$geo$roam))
   expect_identical(chart$option$geo$map, resource$id)
-  index <- data.table::fread(file.path(dirname(path), "country-display-index.csv"))
+  index <- data.table::fread(file.path(dirname(path), "country-display-index.csv"), encoding = "UTF-8")
   regions <- Choropleth(index, "region", "value", map = resource)
   fiji <- Filter(function(item) identical(item$name, "Fiji"), regions$option$series[[1]]$data)[[1]]
   expect_equal(fiji$value, index[region == "Fiji", value])

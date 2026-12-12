@@ -10,6 +10,9 @@ focusable <- function(handles) {
 test_that("focusable resize separators expose values and clear aria-required-attr", {
   chrome <- "/usr/bin/google-chrome-stable"
   if (!file.exists(chrome)) chrome <- Sys.which("google-chrome")
+  if (!nzchar(chrome) && .Platform$OS.type == "windows") {
+    chrome <- file.path(Sys.getenv("ProgramFiles"), "Google/Chrome/Application/chrome.exe")
+  }
   node <- Sys.which("node")
   npm <- Sys.which("npm")
   skip_if(!nzchar(chrome) || !file.exists(chrome) || !nzchar(node) || !nzchar(npm), "chrome and node are required")
@@ -49,11 +52,11 @@ test_that("focusable resize separators expose values and clear aria-required-att
   npm_status <- system2(npm, c("install", "--silent", "--prefix", axe, "axe-core@4.10.3"))
   expect_identical(npm_status, 0L)
   pages <- list(
-    list(name = "standalone", url = paste0("file://", normalizePath(chart_index, winslash = "/"))),
-    list(name = "grid", url = paste0("file://", normalizePath(file.path(grid, "grid.html"), winslash = "/"))),
-    list(name = "board", url = paste0("file://", normalizePath(board_index, winslash = "/"))),
-    list(name = "sections", url = paste0("file://", normalizePath(sections_index, winslash = "/"))),
-    list(name = "tabs", url = paste0("file://", normalizePath(tabs_index, winslash = "/")))
+    list(name = "standalone", url = pe_test_file_uri(chart_index)),
+    list(name = "grid", url = pe_test_file_uri(file.path(grid, "grid.html"))),
+    list(name = "board", url = pe_test_file_uri(board_index)),
+    list(name = "sections", url = pe_test_file_uri(sections_index)),
+    list(name = "tabs", url = pe_test_file_uri(tabs_index))
   )
   spec <- tempfile(fileext = ".json")
   jsonlite::write_json(pages, spec, auto_unbox = TRUE)
@@ -63,7 +66,7 @@ test_that("focusable resize separators expose values and clear aria-required-att
     testthat::test_path("resize-separator-runner.mjs"),
     file.path(axe, "node_modules", "axe-core", "axe.js"),
     spec,
-    chrome
+    shQuote(chrome)
   ), stdout = out, stderr = err)
   expect_identical(status, 0L, info = paste(readLines(err, warn = FALSE), collapse = "\n"))
   report <- jsonlite::read_json(out, simplifyVector = FALSE)

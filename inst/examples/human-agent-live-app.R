@@ -9,7 +9,7 @@ s<-vi_spec("Bars","d",list(XVar="x",YVar="y"),args=list(title="Live specificatio
 ui<-fluidPage(actionButton("update","Apply spec"),plotengineOutput("plot"),verbatimTextOutput("receipt"))
 server<-function(input,output,session){
  chart<-vi_spec_render(s,list(d=d),render=FALSE)
- output$plot<-renderVisualizationintelligence(vi_render(chart))
+ output$plot<-renderPlotEngine(vi_render(chart))
  proxy<-vi_proxy("plot",session=session,chart=chart)
  observeEvent(input$update,{
   next_spec<-vi_spec_modify(s,args=list(title="Applied specification"),style=list(mode="dark"))

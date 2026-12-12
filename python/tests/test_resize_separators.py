@@ -19,7 +19,9 @@ def _chrome():
     path = '/usr/bin/google-chrome-stable'
     if Path(path).exists():
         return path
-    return shutil.which('google-chrome') or ''
+    import os
+    windows = Path(os.environ.get('ProgramFiles', '')) / 'Google/Chrome/Application/chrome.exe'
+    return shutil.which('google-chrome') or (str(windows) if windows.is_file() else '')
 
 
 def _frame():
@@ -81,7 +83,7 @@ def test_focusable_separators_have_values_keyboard_and_no_required_attr(tmp_path
     ], kind='tabs', titles=['One', 'Two'], height=400).to_html(), encoding='utf-8')
     grid = _grid_page(tmp_path / 'grid')
     axe_dir = tmp_path / 'axe'
-    subprocess.run(['npm', 'install', '--silent', '--prefix', str(axe_dir), 'axe-core@4.10.3'], check=True, capture_output=True, text=True)
+    subprocess.run([shutil.which('npm.cmd') or 'npm', 'install', '--silent', '--prefix', str(axe_dir), 'axe-core@4.10.3'], check=True, capture_output=True, text=True)
     axe_js = axe_dir / 'node_modules/axe-core/axe.js'
     pages = [
         {'name': 'standalone', 'url': chart.as_uri()},

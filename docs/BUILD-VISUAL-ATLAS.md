@@ -1,6 +1,6 @@
 # Reproduce the comprehensive README
 
-The maintained generator is `tools/build_readme_m6.py`. It restores the structure and teaching progression of VisualizationIntelligence `bb42b5f25b908d25706591798ade181985b570a1`. The previous compact thumbnail README is retired. `tools/assemble_plotengine_readme.py` redirects to this generator and cannot rebuild the discarded design.
+The maintained generator is `tools/build_readme_m6.py`. It restores the structure and teaching progression of PlotEngine `bb42b5f25b908d25706591798ade181985b570a1`. The previous compact thumbnail README is retired. `tools/assemble_plotengine_readme.py` redirects to this generator and cannot rebuild the discarded design.
 
 ## Authoring and correspondence
 

@@ -12,9 +12,9 @@ ui<-fluidPage(titlePanel("Follow supplied entities"),actionButton("empty","Empty
  fluidRow(column(6,plotengineOutput("grouped",height="400px")),column(6,plotengineOutput("points",height="400px"))),
  verbatimTextOutput("receipt"))
 server<-function(input,output,session){
- output$process<-renderVisualizationintelligence(vi_evolution(scene,pf,playback_group="observed-live"))
- output$grouped<-renderVisualizationintelligence(vi_evolution(bars,f,playback_group="observed-live",show_controls=FALSE))
- output$points<-renderVisualizationintelligence(vi_evolution(points,f,playback_group="observed-live",show_controls=FALSE))
+ output$process<-renderPlotEngine(vi_evolution(scene,pf,playback_group="observed-live"))
+ output$grouped<-renderPlotEngine(vi_evolution(bars,f,playback_group="observed-live",show_controls=FALSE))
+ output$points<-renderPlotEngine(vi_evolution(points,f,playback_group="observed-live",show_controls=FALSE))
  p<-vi_proxy("process",session,scene,frames=pf);q<-vi_proxy("points",session,points,frames=f)
  output$receipt<-renderText(jsonlite::toJSON(vi_state(q),auto_unbox=TRUE,null="null",digits=17))
  observeEvent(input$empty,vi_seek(p,time=6))

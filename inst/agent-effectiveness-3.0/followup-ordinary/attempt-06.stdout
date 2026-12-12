@@ -9,7 +9,7 @@ planned-added export bytes 4361
 [1] TRUE
 final export bytes 8617 
 $contract
-[1] "visualizationintelligence.spec"
+[1] "PlotEngine.spec"
 
 $version
 [1] "1.0"

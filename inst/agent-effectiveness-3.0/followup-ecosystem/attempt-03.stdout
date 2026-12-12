@@ -9,34 +9,34 @@ structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and 
             list(reference = "settings", kind = "table", structure = "projected experience table"), 
             list(reference = "interval", kind = "table", structure = "projected experience table")), 
         interactions = list("tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
-        minimal_spec = list(contract = "visualizationintelligence.spec", 
+        minimal_spec = list(contract = "PlotEngine.spec", 
             version = "1.0", family = "board", mapping = structure(list(), names = character(0)), 
-            args = list(columns = 2L), children = list(list(contract = "visualizationintelligence.spec", 
+            args = list(columns = 2L), children = list(list(contract = "PlotEngine.spec", 
                 version = "1.0", family = "vi_bar", mapping = list(
                   x = "item", y = list("point", "p_best")), args = list(
                   y_axis = list(0L, 1L), secondary_label = "P(best)", 
                   title = "Returned point scores and P(best)", 
                   x_label = "Item", y_label = "Point", legend = "bottom", 
                   tooltip_digits = 6L), native = list(animation = FALSE), 
-                data = "comparison"), list(contract = "visualizationintelligence.spec", 
+                data = "comparison"), list(contract = "PlotEngine.spec", 
                 version = "1.0", family = "vi_bar", mapping = list(
                   x = "item", y = "expected_rank"), args = list(
                   title = "Returned expected rank", x_label = "Item", 
                   y_label = "Expected rank", tooltip_digits = 6L), 
                 native = list(animation = FALSE), data = "comparison"), 
-                list(contract = "visualizationintelligence.spec", 
+                list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "vi_heatmap", mapping = list(
                     x = "other", y = "item", value = "probability"), 
                   args = list(labels = FALSE, title = "Returned P(item > other). Hover reads the returned probability.", 
                     colors = list("#e7eef8", "#1d4e89")), data = "pairs"), 
-                list(contract = "visualizationintelligence.spec", 
+                list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "vi_bar", mapping = list(
                     x = "item", y = "probability", group = "setting"), 
                   args = list(title = "Independence and the supplied copula", 
                     x_label = "Item", y_label = "P(best)", legend = "bottom", 
                     palette = list("#1d4e89", "#e07a2f"), tooltip_digits = 6L), 
                   native = list(animation = FALSE), data = "settings"), 
-                list(contract = "visualizationintelligence.spec", 
+                list(contract = "PlotEngine.spec", 
                   version = "1.0", family = "vi_forest", mapping = list(
                     label = "item", estimate = "probability", 
                     lower = "lower", upper = "upper"), args = list(
@@ -48,7 +48,7 @@ structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and 
         inputs = list(list(reference = "comparison", kind = "table", 
             structure = "point and P(best)")), interactions = list(
             "tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
-        minimal_spec = list(contract = "visualizationintelligence.spec", 
+        minimal_spec = list(contract = "PlotEngine.spec", 
             version = "1.0", family = "vi_bar", mapping = list(
                 x = "item", y = list("point", "p_best")), args = list(
                 y_axis = list(0L, 1L), secondary_label = "P(best)", 
@@ -67,7 +67,7 @@ structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and 
             "x", "y", "value"), required_args = list(), inputs = list(
             list(reference = "pairs", kind = "table", structure = "pairwise probabilities")), 
             interactions = list("tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
-            minimal_spec = list(contract = "visualizationintelligence.spec", 
+            minimal_spec = list(contract = "PlotEngine.spec", 
                 version = "1.0", family = "vi_heatmap", mapping = list(
                   x = "other", y = "item", value = "probability"), 
                 args = list(labels = FALSE, title = "Returned P(item > other). Hover reads the returned probability.", 
@@ -80,7 +80,7 @@ structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and 
             inputs = list(list(reference = "interval", kind = "table", 
                 structure = "returned copula interval")), interactions = list(
                 "tooltip", "multi_view"), interaction_requirements = structure(list(), names = character(0)), 
-            minimal_spec = list(contract = "visualizationintelligence.spec", 
+            minimal_spec = list(contract = "PlotEngine.spec", 
                 version = "1.0", family = "vi_forest", mapping = list(
                   label = "item", estimate = "probability", lower = "lower", 
                   upper = "upper"), args = list(kind = "returned copula interval", 
@@ -108,12 +108,12 @@ structure(list(list(id = "experience.ranking", label = "Ranking uncertainty and 
 "list"), catalog_version = "0.3.0", discovery_version = "1.0.0", intent = "ranking package returns")
 # Intent, discovery, supplied package returns, a rendered board, then a presentation change.
 # The Intelligence calls live in the package examples. This script does not recompute them.
-library(VisualizationIntelligence)
+library(PlotEngine)
 library(data.table)
 
 agent_example_env <- function(file) {
-  path <- system.file("examples", file, package = "VisualizationIntelligence")
-  if (!nzchar(path)) stop("Install VisualizationIntelligence before running this example.", call. = FALSE)
+  path <- system.file("examples", file, package = "PlotEngine")
+  if (!nzchar(path)) stop("Install PlotEngine before running this example.", call. = FALSE)
   env <- new.env(parent = globalenv())
   sys.source(path, env)
   env
