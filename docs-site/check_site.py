@@ -5,6 +5,7 @@ from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import json
 import posixpath
 
@@ -52,10 +53,21 @@ def main():
     for path in BUILD.rglob("*.html"):
         page = path.relative_to(BUILD).as_posix()
         parsed = Links()
-        parsed.feed(path.read_bytes().decode("utf8"))
+        html = path.read_bytes().decode("utf8")
+        if page in {"guides/studio.html", "manual/studio.html"}:
+            # The editor ships in the wheel. Its user guide must stand on its own.
+            for match in re.finditer(r"Reviewed private main snapshots|ShinyCapabilitiesPrivate|shinycapabilities|AnalyticsWorkstation|DiagramEngine|ReportIntelligence", html, re.I):
+                errors.append(f"{page}: internal project reference {match[0]}")
+        parsed.feed(html)
         pages[page] = parsed
     for page, parsed in pages.items():
         for url in parsed.urls:
+            remote = urlsplit(url)
+            components = remote.path.strip("/").lower().split("/")
+            if (remote.hostname in {"github.com", "raw.githubusercontent.com"}
+                    and len(components) >= 2 and components[0] == "adrianantico"
+                    and components[1] in {"analyticsworkstation", "diagramengine", "reportintelligence", "shinycapabilities", "shinycapabilitiesprivate"}):
+                errors.append(f"{page}: private repository link {url}")
             ref = resolve(page, url)
             if not ref:
                 continue

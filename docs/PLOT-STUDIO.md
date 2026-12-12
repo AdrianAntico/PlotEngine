@@ -6,12 +6,13 @@ Plot Studio is a local visual chart editor powered by the installed Python PlotE
 
 ## Launch on Windows and other Python hosts
 
-Install PlotEngine from this repository or its wheel into your Python environment. The optional slides dependency enables editable PowerPoint for supported charts.
+Plot Studio is included in the Python package. From an environment with PlotEngine installed, launch the editor with:
 
 ```sh
-python -m pip install "./python[slides]"
 python -m plotengine.studio
 ```
+
+For a source install, run `python -m pip install ./python` from the PlotEngine checkout. Use `python -m pip install "./python[slides]"` if you need PowerPoint export.
 
 The launcher opens one browser page and serves it on loopback. For a terminal or a container, run `python -m plotengine.studio --no-browser` and open the printed URL. R and Shiny are optional for other PlotEngine workflows. Studio itself needs Python, Polars, and a current browser. Running with the same local port and browser profile makes **Save** available across launches. **Download chart** produces an ordinary native archive you can take to another machine, and **Open chart** reopens it.
 
@@ -81,24 +82,3 @@ Use a direct Polars resolver or raw `dataText` when preserving values that canno
 - Visual edits remount the chart preview. Undo/redo is bounded to the last 12 edits and belongs to the current session. Native archives keep chart state and data. Studio-generated source is available for supported literal-table sessions and can be copied before closing. An opened archive does not acquire fabricated Python source.
 - Native HTML and editable PowerPoint support depend on PlotEngine's existing export limits. PowerPoint requires the slides extra.
 - The standalone HTTP service binds to loopback and uses an unguessable capability URL. Keep that URL in the local browser. Embedded deployments supply their own authenticated access and permission policy.
-
-## Reproduce verification
-
-Run `python -m pytest -q python/tests/test_studio.py` against the installed package. The opt-in browser driver is `node python/tools/check_plot_studio.cjs /path/to/evidence`. It needs Playwright available to Node or a path supplied as `PLOT_STUDIO_PLAYWRIGHT`. Set `PLOT_STUDIO_PYTHON` to the intended interpreter and optionally set `PLOT_STUDIO_CHROME=chrome`. The driver uses a headless browser and stops its owned loopback server.
-
-The architecture review verified the current Diagram Studio host lifecycle, the native PlotEngine mounting used by ReportIntelligence, the R/Shiny-specific capabilities in shinycapabilities, the preview/apply separation in ShinyCapabilitiesPrivate, and AnalyticsWorkstation's AutoPlots-owned mappings. Plot Studio reuses the native PlotEngine interfaces from those findings and operates independently of the other packages.
-
-Reviewed private main snapshots:
-
-| Repository | Commit | Relevant boundary |
-| --- | --- | --- |
-| PlotEngine | `b1e7cba968f0acc8bbbef78d67f3b24e016ec32f` | Native chart operations, rendering, settings and archival storage |
-| DiagramEngine | `3d0adcdf02298085a85806ec6b4d8393821e6b9d` | Structured commands, host revisions and explicit save requests |
-| AnalyticsWorkstation | `594781da7f1eaf628c219eda424f65d1f002040d` | AutoPlots-owned plotting behind application mappings |
-| ReportIntelligence | `4932533d149343a4446d53b0e9ee4d7bcb706a78` | Owner-supplied `VIPython.mount` within a host |
-| shinycapabilities | `965cd5e40625b16ffe60acd16de906f5ca8ea892` | Domain-independent host widgets and Shiny transport |
-| ShinyCapabilitiesPrivate | `b10030ab103921af28be2d522feb389bf3117ff9` | Preview/apply, targeted configuration and native results |
-
-The focused installed qualification used a local wheel and Chrome in headless mode. It covered all seven family constructors through native Python and exercised Lines and Forest through the visual controls. The host harness mounted Heatmap, saved and reopened its native archive, and refused a stale editor revision. The browser hovered a supplied Lines point, changed its theme and title, rebuilt edited Python, stepped through undo and redo, reopened a download, and exported HTML. The 390 CSS-pixel view had no page-level horizontal overflow. Native Python verified binary64 bits, a retained reference line, an editable PowerPoint chart, and a structured refusal for a reference line with no native PowerPoint equivalent.
-
-The screenshots show actual headless Chrome output. Manual screen-reader, Office desktop, and clean-machine acceptance were outside this focused run.

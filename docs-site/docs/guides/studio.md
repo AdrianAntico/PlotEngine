@@ -1,5 +1,5 @@
 # Plot Studio
 
-Use Plot Studio to explore a table and edit chart settings interactively. The guide covers starting the local application and retaining an editable chart.
+With the Python package installed, run `python -m plotengine.studio` to open the editor in your browser. Load your table in **Data & mapping**, choose a chart, then use **Download chart** to keep an editable copy.
 
 [Detailed guide](https://github.com/AdrianAntico/PlotEngine/blob/main/docs/PLOT-STUDIO.md)
