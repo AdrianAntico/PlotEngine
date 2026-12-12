@@ -1,5 +1,5 @@
 {
-  "source_sha": "538cabd1fea0a6286069142c74865866de417764",
+  "source_sha": "25f804ef7f1d7edd1b9c4c30d6a08379cddfff00",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -25,7 +25,7 @@
       "source": "inst/htmlwidgets/lib/vi-live/vi-live.js",
       "sha256": "0f5e5162327af2adc8c526ba968ae917009395d1fe1e264a59591543edb7a94d",
       "source_sha256": "0f5e5162327af2adc8c526ba968ae917009395d1fe1e264a59591543edb7a94d",
-      "source_normalization": "CRLF-to-LF"
+      "source_normalization": "none"
     },
     "vi-layout.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-layout.js",
@@ -49,12 +49,12 @@
       "source": "inst/htmlwidgets/plotengine.js",
       "sha256": "26f90ae8074f423510662eada6e654fa14d495f3c6db8615196fe617978fd938",
       "source_sha256": "26f90ae8074f423510662eada6e654fa14d495f3c6db8615196fe617978fd938",
-      "source_normalization": "CRLF-to-LF"
+      "source_normalization": "none"
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
-      "source_sha256": "a8a62d8665201877f418fde4e6fe5d7c31c013484127a85c682fac30c7bf09b5",
+      "sha256": "7132b06dbde777777b096ed6b9ae832e259e84b822e32bacba0fb4944f08e0ec",
+      "source_sha256": "7132b06dbde777777b096ed6b9ae832e259e84b822e32bacba0fb4944f08e0ec",
       "source_normalization": "none"
     },
     "spec.schema.json": {
@@ -65,15 +65,15 @@
     },
     "CONTRACT.md": {
       "source": "inst/CONTRACT.md",
-      "sha256": "a7883a77429dae2bf52fa0d307a7ddf7b0f39929eaab4c4cd04d5693e5cca1e9",
-      "source_sha256": "a7883a77429dae2bf52fa0d307a7ddf7b0f39929eaab4c4cd04d5693e5cca1e9",
+      "sha256": "78b2e67f3f8394179c4fa154102f3ec8bbd99f1a2616b1586f20169298a662dc",
+      "source_sha256": "78b2e67f3f8394179c4fa154102f3ec8bbd99f1a2616b1586f20169298a662dc",
       "source_normalization": "none"
     },
     "LICENSE": {
       "source": "LICENSE",
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "source_normalization": "CRLF-to-LF"
+      "source_normalization": "none"
     },
     "LICENSE.echarts": {
       "source": "inst/htmlwidgets/lib/echarts-6.1.0/LICENSE",

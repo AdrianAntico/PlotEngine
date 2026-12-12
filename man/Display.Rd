@@ -22,7 +22,7 @@
 \item{titles}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
 }
 \value{An existing retained representation, file receipt or host-specific live result. Only actual native rendering establishes browser completion.}
-\details{PlotEngine preserves supplied scientific values, identities, explicit native intent and callback admission. R live operations are asynchronous. Save/reopen does not grant execution permission.}
-\seealso{\code{Lines}, \code{Update}, \code{TitleStyle}}
+\details{PlotEngine preserves supplied scientific values, identities, explicit native intent and callback admission. R live operations are asynchronous. Save/reopen does not grant execution permission.
 
-\details{Responsive breakpoint/aspect configuration uses matching DisplayBreakpointParams / DisplayAspectParams values or ComponentsParams. World supplied-column guides use GuideParams. Anonymous configuration lists refuse.}
+Responsive breakpoint/aspect configuration uses matching DisplayBreakpointParams / DisplayAspectParams values or ComponentsParams. World supplied-column guides use GuideParams. Anonymous configuration lists refuse.}
+\seealso{\code{Lines}, \code{Update}, \code{TitleStyle}}

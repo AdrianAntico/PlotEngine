@@ -1,42 +1,14 @@
 # Getting started in Python
 
+Use Python 3.10 or newer. From a source checkout run `python -m pip install ./python`. For the published package use
+
 ```sh
 python -m pip install plotengine
 ```
 
-Until the first PyPI release, install from a checkout with `python -m pip install ./python`.
-
 ## Plot twelve months of counter takings
 
-=== "R"
-
-    ```r
-    library(PlotEngine)
-
-    library(data.table)
-
-    sales <- data.table(
-      month = c(
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
-        "Nov", "Dec"
-      ),
-      amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
-      plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
-    )
-
-    print(sales)
-
-    chart <- Lines(
-      data = sales,
-      x = "month",
-      y = "amount",
-      TitleParams = TitleParams(text = "Counter takings")
-    )
-    ```
-
-    [Download the R program](https://github.com/AdrianAntico/PlotEngine/blob/main/inst/examples/plotengine/readme/lines-single-minimal.R)
-
-    ![Single series, minimal](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/man/figures/readme-14/lines-single-minimal-r.png)
+Choose the tab for your installation. This example uses the light `arctic` theme. Change it to `nocturne` for a dark chart or [browse all themes](../gallery/themes.md).
 
 === "Python"
 
@@ -65,21 +37,45 @@ Until the first PyPI release, install from a checkout with `python -m pip instal
     print(sales)
 
     chart = pe.Lines(
+        theme=pe.Theme("arctic"),
         data=sales,
         x='month',
         y='amount',
         TitleParams=pe.TitleParams(text='Counter takings'),
     )
+
+    pe.Export(chart, "counter-report")
     ```
 
-    [Download the Python program](https://github.com/AdrianAntico/PlotEngine/blob/main/inst/examples/plotengine/readme/lines-single-minimal.py)
+=== "R"
 
-    ![Single series, minimal](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/man/figures/readme-14/lines-single-minimal-python.png)
+    ```r
+    library(PlotEngine)
 
-## Share the chart
+    library(data.table)
 
-```python
-pe.Export(chart, "counter-report")
-```
+    sales <- data.table(
+      month = c(
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+        "Nov", "Dec"
+      ),
+      amount = c(42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70),
+      plan = c(44, 44, 50, 54, 60, 66, 70, 70, 64, 58, 54, 66)
+    )
 
-Open `counter-report/index.html` in a browser. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).
+    print(sales)
+
+    chart <- Lines(
+      theme = Theme("arctic"),
+      data = sales,
+      x = "month",
+      y = "amount",
+      TitleParams = TitleParams(text = "Counter takings")
+    )
+
+    Export(chart, "counter-report")
+    ```
+
+## Check the result
+
+Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).

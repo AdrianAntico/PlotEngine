@@ -107,9 +107,30 @@ def main():
     intro=page("index","PlotEngine","Explore a supplied table in R or Python. Hover the curve to read a month’s takings, or drag the navigator to inspect a shorter period.\n\n"+embed("live/counter/index.html","Monthly counter takings")+"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · [Choose a chart](gallery/types.md)")
     start=[]
     for host,lang in [("R","r"),("Python","python")]:
-        install='remotes::install_github("AdrianAntico/PlotEngine")' if lang=='r' else 'python -m pip install plotengine'
-        export='Export(chart, "counter-report")' if lang=='r' else 'pe.Export(chart, "counter-report")'
-        start.append({host:page("start/"+lang,"Getting started in "+host,f"```{lang if lang=='r' else 'sh'}\n{install}\n```\n\n"+("Until the first PyPI release, install from a checkout with `python -m pip install ./python`.\n\n" if lang=='python' else "")+"## Plot twelve months of counter takings\n\n"+example("lines-single-minimal")+f"\n\n## Share the chart\n\n```{lang}\n{export}\n```\n\nOpen `counter-report/index.html` in a browser. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")})
+        install = ('```r\ninstall.packages("remotes")\nremotes::install_github("AdrianAntico/PlotEngine")\n```\n\n'
+                   'This package compiles C code. On Windows install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your version of R first.'
+                   if lang == "r" else
+                   'Use Python 3.10 or newer. From a source checkout run `python -m pip install ./python`. '
+                   'For the published package use\n\n```sh\npython -m pip install plotengine\n```')
+        # Keep construction and export together, even with a saved language preference.
+        examples = []
+        for label, language in [(host, lang), ("R", "r") if lang == "python" else ("Python", "python")]:
+            row = pairs["lines-single-minimal"][language]
+            code = read(ROOT / row["source"]).strip()
+            if language == "r":
+                code = code.replace("chart <- Lines(", 'chart <- Lines(\n  theme = Theme("arctic"),')
+                code += '\n\nExport(chart, "counter-report")'
+            else:
+                code = code.replace("chart = pe.Lines(", 'chart = pe.Lines(\n    theme=pe.Theme("arctic"),')
+                code += '\n\npe.Export(chart, "counter-report")'
+            examples.append(f'=== "{label}"\n\n' + textwrap.indent(f'```{language}\n{code}\n```', "    "))
+        guide = (install + "\n\n## Plot twelve months of counter takings\n\n"
+                 "Choose the tab for your installation. This example uses the light `arctic` theme. "
+                 "Change it to `nocturne` for a dark chart or [browse all themes](../gallery/themes.md).\n\n"
+                 + "\n\n".join(examples) + "\n\n## Check the result\n\n"
+                 "Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. "
+                 "Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")
+        start.append({host: page("start/"+lang, "Getting started in "+host, guide)})
     type_index=page("gallery/types","Chart types","Hover the example, then choose a family by its data shape.\n\n"+embed("../live/density/index.html","Grouped supplied densities")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards(cards)+"\n\n</div>\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
     theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{n}**](../themes/{n}.md)" for n in themes])+"\n\n</div>")
     real=[]

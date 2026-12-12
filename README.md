@@ -21,7 +21,7 @@ Turn a data.table or Polars frame into an interactive chart you can edit, reopen
 
 ## Install
 
-**R** · Install the GitHub package and attach PlotEngine and data.table.
+**R** · Install the GitHub package. On Windows, install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version first.
 
 ```r
 install.packages("remotes")

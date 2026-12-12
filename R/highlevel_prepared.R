@@ -108,6 +108,9 @@ vi_plot <- function(data, x, y, type = "line", y_axis = NULL,
   if(!is.null(s$required_shape)) .vi_known_shape(d,s$required_shape)
   for (y in s$y) {
     v <- d$data[[y]]
+    if (!length(v)) stop("No rows to plot. Check the data filter.", call. = FALSE)
+    if (all(is.na(v)))
+      stop("Mapped y column '", y, "' has no observed values. Supply numeric observations.", call. = FALSE)
     if (!is.numeric(v) || !is.null(attr(v, "class")) || !is.null(dim(v)))
       stop("Mapped y columns must be plain numeric supplied values.", call. = FALSE)
   }
