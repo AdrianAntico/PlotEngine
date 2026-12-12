@@ -23,8 +23,14 @@ jobs:
             archive="LibreOffice_${v}_Linux_x86-64_deb.tar.gz"
             url="https://downloadarchive.documentfoundation.org/libreoffice/old/$v/deb/x86_64/$archive"
             curl --fail --location --retry 3 "$url" -o "$RUNNER_TEMP/$archive"
+            case "$v" in
+              24.2.7.2) digest=be967ebc63cb15b831b4e8176492e83eb625dc00852eb96eda2b299b6e74bb74 ;;
+              25.2.7.2) digest=3f6a85c57d2d16a222b219b5eb42aacda82fa8ce9590c90e2f9b649c6e3d1581 ;;
+            esac
+            echo "$digest  $RUNNER_TEMP/$archive" | sha256sum --check
             tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
-            for deb in "$RUNNER_TEMP"/LibreOffice_"$v"_Linux_x86-64_deb/DEBS/*.deb; do sudo dpkg-deb -x "$deb" /; done
+            for deb in "$RUNNER_TEMP"/LibreOffice_"$v"_Linux_x86-64_deb/DEBS/*.deb; do dpkg-deb -x "$deb" "$RUNNER_TEMP/office-$v"; done
+            sudo cp -a "$RUNNER_TEMP/office-$v/opt/." /opt/
           done
       - name: Build, install and test the wheel
         working-directory: ${{ runner.temp }}
