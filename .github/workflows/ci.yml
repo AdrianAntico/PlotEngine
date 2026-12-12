@@ -57,17 +57,18 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::bit64
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install companion and document tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y libreoffice-writer libreoffice-impress poppler-utils
+          sudo apt-get install -y libreoffice-writer libreoffice-impress poppler-utils python3-venv
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/companion"
+          export PATH="$RUNNER_TEMP/companion/bin:$PATH"
+          echo "$RUNNER_TEMP/companion/bin" >> "$GITHUB_PATH"
           python -m pip install './python[test,slides]'
+          Rscript -e 'stopifnot(system2(Sys.which("python"), c("-c", shQuote("import plotengine, polars, pptx"))) == 0L)'
           echo "PLOTENGINE_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
       - name: Build and exercise the installed package
         working-directory: ${{ runner.temp }}
