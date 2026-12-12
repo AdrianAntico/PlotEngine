@@ -75,7 +75,19 @@ def compile_one(dest, name, source, image, native):
                 guide=f"../{folder}/{key}.html", samples=samples, code=snippets), env["chart"]
 
 
+def embed_exports(output):
+    """Size the actual R and Python exports to their frames without a nested scrollbar."""
+    style = ('<style>body{margin:0!important;padding:0!important}'
+             '.plotengine{height:100vh!important}</style>')
+    for key, *_ in WORLD:
+        for host in ("html", "r-html"):
+            folder = output / "docs-site" / "real-world-gallery" / host / key
+            html = read(folder/"index.html")
+            (folder/"embed.html").write_text(html.replace("</head>", style+"</head>", 1), encoding="utf8")
+
+
 def compile_site(output):
+    embed_exports(output)
     dest = output / "play"
     dest.mkdir(exist_ok=True)
     themes = list(json.loads(read(ROOT / "inst/designs/theme-catalog.json")))

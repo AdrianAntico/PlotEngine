@@ -43,6 +43,12 @@ def run(browser):
                 assert theme in page.locator("#explorer code").inner_text()
                 page.locator("#r").click()
                 assert "Update(chart" in page.locator("#explorer code").inner_text()
+            else:
+                for lang in ["python", "r"]:
+                    page.locator("#"+lang).click()
+                    frame = page.locator("#mount iframe").element_handle().content_frame()
+                    frame.locator("canvas,svg").first.wait_for()
+                    assert frame.evaluate("document.documentElement.scrollHeight <= innerHeight+1"), lang
             assert not plot.locator("[data-vi-error]").count()
             assert not errors, errors
         except Exception as e:

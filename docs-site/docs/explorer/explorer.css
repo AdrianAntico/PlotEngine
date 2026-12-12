@@ -97,13 +97,14 @@ html:has(#explorer dialog[open]) {overflow:hidden}
 #explorer .head h2{overflow-wrap:anywhere}
 #explorer #cards a img {height:auto}
 #explorer .source pre{margin:0}
+#explorer .source pre[hidden]{display:none!important}
 #explorer .source pre code{padding-right:12px}
 #explorer .source .actions {margin-top:0}
 #explorer .source:has(pre[hidden]) {align-self:start}
 #explorer dialog:has(pre[hidden]) .split {grid-template-columns:1fr}
 #explorer dialog:has(pre[hidden]) .source {padding:8px 18px}
 #explorer dialog:has(pre[hidden]) #note {margin:0}
-#explorer dialog:has(pre[hidden]) iframe{height:58vh}
+#explorer dialog:has(pre[hidden]) iframe{height:clamp(460px,60vh,800px)}
 #explorer .head a{white-space:nowrap}
 #explorer select{max-width:165px}
 #explorer #cards{grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr))}

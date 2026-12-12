@@ -132,7 +132,7 @@
       frame.onload=()=>pending.remove();
       el(target).replaceChildren(frame,pending);
     }
-    show("mount",url);
+    show("mount",c.code ? url : url.replace("/index.html","/embed.html"));
     if (paired) {
       const other=url.replace("theme="+theme,"theme="+second.value);
       el("otherfull").href=other;
