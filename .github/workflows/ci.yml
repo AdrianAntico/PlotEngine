@@ -5,12 +5,16 @@ permissions:
 
 jobs:
   python:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,8 +43,16 @@ jobs:
           python -m build --outdir dist "$GITHUB_WORKSPACE/python"
           python -m twine check --strict dist/*
           wheel=$(ls dist/*.whl)
-          python -m pip install "$wheel[test,slides,notebook]"
-          python -m pytest "$GITHUB_WORKSPACE/python/tests" -ra
+          python -m venv wheel-env
+          wheel-env/bin/python -m pip install "$wheel"
+          wheel-env/bin/python "$GITHUB_WORKSPACE/tools/smoke_wheel.py"
+          if [ "${{ matrix.python }}" = "3.12" ]; then
+            python -m pip install "readme-renderer[md]==44.0" "$wheel"
+            python "$GITHUB_WORKSPACE/tools/check_pypi_page.py"
+          fi
+          source wheel-env/bin/activate
+          wheel-env/bin/python -m pip install "$wheel[test,slides,notebook]"
+          wheel-env/bin/python -m pytest "$GITHUB_WORKSPACE/python/tests" -ra
 
   r:
     runs-on: ubuntu-24.04

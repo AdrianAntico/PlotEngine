@@ -5,12 +5,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plotengine"
 version = "0.1.0"
-description = "Native Polars analytical visualization using the shared PlotEngine ECharts renderer"
+description = "Interactive charts and offline HTML reports from Polars tables using Apache ECharts"
 requires-python = ">=3.10"
 dependencies = ["polars>=1.35,<2", "lxml>=4.9"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES"]
+keywords = ["polars", "echarts", "visualization", "interactive charts", "offline"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Visualization",
     "Intended Audience :: Science/Research",
@@ -28,9 +37,9 @@ slides = ["python-pptx>=1.0.2,<2"]
 test = ["pytest>=8", "pandas>=2", "pyarrow>=14"]
 
 [project.urls]
-Documentation = "https://github.com/AdrianAntico/PlotEngine#readme"
+Homepage = "https://github.com/AdrianAntico/PlotEngine"
 Issues = "https://github.com/AdrianAntico/PlotEngine/issues"
-Repository = "https://github.com/AdrianAntico/PlotEngine"
+Source = "https://github.com/AdrianAntico/PlotEngine"
 
 [tool.setuptools.packages.find]
 where = ["src"]

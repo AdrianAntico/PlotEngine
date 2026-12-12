@@ -1,6 +1,5 @@
-"""Write the GitHub and package-index introductions with host-appropriate links."""
+"""Generate the bilingual GitHub README. The PyPI quickstart is maintained separately."""
 from pathlib import Path
-import re
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE="docs-site/docs/"
@@ -167,10 +166,3 @@ def render():
 if __name__=="__main__":
     readme=render()
     (ROOT/"README.md").write_text(readme,encoding="utf8",newline="\n")
-    def absolute(m):
-        start,path=m.groups()
-        if path.startswith("https:"):return m[0]
-        base="https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/" if path.endswith(".png") else "https://github.com/AdrianAntico/PlotEngine/blob/main/"
-        return start+base+path
-    (ROOT/"python/README.md").write_text(re.sub(r'(\]\(|(?:href|src)=")([^)\s"]+)',absolute,readme),encoding="utf8",newline="\n")
-
