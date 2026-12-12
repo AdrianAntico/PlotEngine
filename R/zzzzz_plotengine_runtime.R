@@ -634,8 +634,12 @@
   if (!nrow(data)) stop("No rows to plot. Check the data filter.", call. = FALSE)
   for (name in y) {
    v <- data[[name]]
-   if (is.atomic(v) && is.null(dim(v)) && is.na(v[1L]) && all(is.na(v)))
-    stop("Mapped y column '", name, "' has no observed values. Supply numeric observations.", call. = FALSE)
+   if (is.atomic(v) && is.null(dim(v)) && is.na(v[1L]) && all(is.na(v))) {
+    msg <- paste0("Mapped y column '", name, "' has no observed values. Supply numeric observations.")
+    if (!is.numeric(v)) stop(msg, call. = FALSE)
+    # Numeric placeholders retain their schema for subsequent data updates.
+    warning(msg, call. = FALSE)
+   }
   }
  }
  axes<-values$y_axis;if(length(axes)==1L)axes<-rep(axes,length(y))

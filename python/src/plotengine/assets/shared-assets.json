@@ -1,5 +1,5 @@
 {
-  "source_sha": "25f804ef7f1d7edd1b9c4c30d6a08379cddfff00",
+  "source_sha": "2e32ab0466190513d758f14b197633449a8e8262",
   "echarts": "6.1.0",
   "echarts_gl": "2.1.0",
   "files": {
@@ -53,8 +53,8 @@
     },
     "capabilities.json": {
       "source": "inst/catalog/visualization-capabilities-0.3.0.json",
-      "sha256": "7132b06dbde777777b096ed6b9ae832e259e84b822e32bacba0fb4944f08e0ec",
-      "source_sha256": "7132b06dbde777777b096ed6b9ae832e259e84b822e32bacba0fb4944f08e0ec",
+      "sha256": "891a39598d36e2aa0c47d2ec846811c4f2d3faa86761f4386c25d90740649ab5",
+      "source_sha256": "891a39598d36e2aa0c47d2ec846811c4f2d3faa86761f4386c25d90740649ab5",
       "source_normalization": "none"
     },
     "spec.schema.json": {

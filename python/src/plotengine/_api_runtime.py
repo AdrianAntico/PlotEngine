@@ -503,7 +503,11 @@ def _construct(family,values):
     for name in value_names:
         column = table[name]
         if column.null_count() == table.height:
-            raise VIError(f"VI_MAPPING: y column {name!r} has no observed values. Supply numeric observations.")
+            import warnings
+            message = f"VI_MAPPING: y column {name!r} has no observed values. Supply numeric observations."
+            if not column.dtype.is_numeric():
+                raise VIError(message)
+            warnings.warn(message, UserWarning, stacklevel=3)
         if not column.dtype.is_numeric():
             raise VIError(f"VI_MAPPING: y column {name!r} must be numeric, got {column.dtype}.")
     data = table
