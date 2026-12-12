@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from build_readme import positioning
+
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 DOCS = SITE / "docs"
@@ -104,7 +106,14 @@ def main():
         represented.add(k)
     remaining=sorted(pairs.keys()-represented)
     recipes=page("guides/recipes","Composition and editing recipes","\n\n".join("## "+metadata.get(k,{}).get("title",k.replace("-"," ").capitalize())+"\n\n"+example(k) for k in remaining))
-    intro=page("index","PlotEngine","Explore a supplied table in R or Python. Hover the curve to read a month’s takings, or drag the navigator to inspect a shorter period.\n\n"+embed("live/counter/index.html","Monthly counter takings")+"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · [Choose a chart](gallery/types.md)")
+    benefits, comparison = positioning()
+    intro=page("index","PlotEngine",
+               "Build the same interactive chart in R and Python, refresh it with new data and share it offline."
+               "\n\n## Why PlotEngine?\n\n"+benefits+"\n\n## Try the chart\n\n"
+               "Hover over a month or drag the navigator to inspect a shorter period.\n\n"
+               +embed("live/counter/index.html","Monthly counter takings")
+               +"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · "
+               "[Choose a chart](gallery/types.md)\n\n## How it compares"+comparison)
     start=[]
     for host,lang in [("R","r"),("Python","python")]:
         install = ('```r\ninstall.packages("remotes")\nremotes::install_github("AdrianAntico/PlotEngine")\n```\n\n'
@@ -156,6 +165,7 @@ def main():
     guides=[]
     for slug,title,description,source in GUIDES:
         guides.append({title:page("guides/"+slug,title,description+"\n\n"+f"[Detailed guide]({REPO}{source})")})
+    guides.append({"Refresh a saved chart":"guides/refresh.md"})
     guides.append({"More recipes":recipes})
     rr=[]
     for p in sorted((ROOT/"man").glob("*.Rd"), key=lambda path: path.name.casefold()):

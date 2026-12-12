@@ -1,44 +1,61 @@
 # PlotEngine
 
-Turn a Polars table into an interactive chart, explore individual observations in your browser and share the result as offline HTML.
+Build an interactive chart from a Polars frame, refresh it with new data and share it offline.
+
+![PlotEngine for R and Python](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/hero.png)
 
 ```sh
 pip install plotengine
 ```
 
-## Plot twelve months of sales in 30 seconds
+## Why PlotEngine?
 
-A shop wants to see when sales peaked. Supply the month names in calendar order and map the two columns to the axes.
+- **Learn one API for two languages.** [R](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/r.md) and [Python](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/python.md) share 250 named `*Params` constructors.
+- **Reuse last month’s design.** [Reopen a line chart and replace its rows](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/refresh.md) to reproduce a fresh chart’s series.
+- **Keep your table wide.** [Compare two years](https://github.com/AdrianAntico/PlotEngine/tree/main#a-line-chart-in-30-seconds) by naming both columns in a data.table or Polars frame.
+- **Find settings as you work.** [`Discover("Lines")`](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/params.md) lists typed controls for axes, titles and tooltips.
+- **Share interactivity offline.** [`Export`](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/lifecycle.md) bundles the chart and browser assets in a folder your reader can open locally.
+
+[Compare PlotEngine with echarts4r, Plotly and pyecharts](https://github.com/AdrianAntico/PlotEngine#how-it-compares)
+
+## Plot two years of sales in 30 seconds
 
 ```python
+import calendar
 import polars as pl
 import plotengine as pe
 
 sales = pl.DataFrame({
-    "month": ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-              "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    "amount": [42, 39, 48, 55, 61, 68, 74, 71, 63, 58, 52, 70],
+    "month": list(calendar.month_abbr)[1:],
+    "prior": [36, 48, 54, 63, 59, 52,
+              46, 43, 47, 62, 68, 58],
+    "current": [42, 39, 48, 55, 61, 68,
+               74, 71, 63, 58, 52, 70],
 })
 
 chart = pe.Lines(
-    sales, x="month", y="amount",
-    TitleParams=pe.TitleParams(text="Counter takings"),
+    sales, x="month",
+    y=["current", "prior"],
+    theme="nocturne", height=350,
+    smooth=True,
+    ToolboxParams=pe.ToolboxParams(show=False),
+    TitleParams=pe.TitleParams(
+        text="Counter takings"
+    ),
 )
+
 pe.Export(chart, "counter-report")
 ```
 
-Open `counter-report/index.html` and hover over July to read the peak of 74. Share the whole `counter-report` folder so the chart can load its local assets.
+Open `counter-report/index.html` and hover over July to compare 74 this year against 46 last year.
+Share the whole folder so the chart can load its local assets.
 
-![Monthly counter takings peak in July](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/man/figures/readme-14/lines-single-minimal-python.png)
+![Monthly counter takings for two years](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/counter.png)
 
-## Explore a different question
+## Explore real data
 
-A heatmap lets you compare Treasury yields across maturities and dates. A map lets you see where deep earthquakes cluster, with circle size representing magnitude.
+See how 2,031 earthquakes trace the edges of tectonic plates. Dot size encodes magnitude and color encodes depth.
 
-![US Treasury yields by month and maturity](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/real-world-gallery/screenshots/yields.png)
+![Earthquakes by location, depth and magnitude](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/epicenters.png)
 
-![Earthquakes by location, depth and magnitude](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/real-world-gallery/screenshots/earthquakes.png)
-
-Use `pe.Discover()` to browse chart families and themes, or `pe.Discover("Lines")` to inspect the settings for a line chart. Use `pe.Save` and `pe.Open` to keep an editable copy.
-
-[PlotEngine on GitHub](https://github.com/AdrianAntico/PlotEngine) · [Apache License 2.0](https://github.com/AdrianAntico/PlotEngine/blob/main/LICENSE)
+[Explore the gallery](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/real-world.md) · [PlotEngine on GitHub](https://github.com/AdrianAntico/PlotEngine) · [Apache License 2.0](https://github.com/AdrianAntico/PlotEngine/blob/main/LICENSE)

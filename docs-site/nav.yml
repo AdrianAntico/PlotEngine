@@ -70,6 +70,7 @@
   - Slides and documents: guides/office.md
   - R and Python differences: guides/hosts.md
   - Limitations: guides/limits.md
+  - Refresh a saved chart: guides/refresh.md
   - More recipes: guides/recipes.md
 - Themes:
   - studio: themes/studio.md

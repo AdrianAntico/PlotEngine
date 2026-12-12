@@ -1,4 +1,4 @@
-"""Generate the bilingual GitHub README. The PyPI quickstart is maintained separately."""
+"""Generate the GitHub and PyPI pages with one shared quickstart."""
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,7 +10,7 @@ INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs
 [![Installed package tests](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](docs-site/docs/index.md)
 
-Turn a data.table or Polars frame into an interactive chart you can edit, reopen and share as HTML.
+Build the same interactive chart in R and Python, refresh it with new data and share it offline.
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
@@ -29,18 +29,49 @@ GRID = [
     [("Network", "Four connected communities"), ("Candles", "Rising and falling trading ranges"),
      ("Surface3D", "A rippling three-dimensional surface")],
 ]
+def positioning(base=""):
+    copy = (ROOT / "docs-site/why.md").read_text(encoding="utf8")
+    for folder in ("guides/", "reference/"):
+        copy = copy.replace("](" + folder, "](" + base + folder)
+    return copy.strip().split("\n\n## How it compares")
+
+
+WHY, TABLE = positioning(SITE)
 END="""</table>
 
-[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse all chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
-- Start with a table and column names. A line uses the values you supply; a forest plot uses your estimates and interval endpoints.
-- Choose among 33 chart families, with additional native ECharts types for maps, polar coordinates and flows.
-- Split groups into panels, tabs or sections, or overlay them as separate series.
-- Change the title, axes, tooltip or another component through a matching typed `*Params` constructor.
-- Choose from 32 installed themes and see each one applied to the same example.
-- Keep an editable chart with `Save` and `Open`. Give readers a browser version with `Export`.
+""" + WHY + """
+
+<table>
+<tr><th>R</th><th>Python</th></tr>
+<tr>
+<td valign="top">
+
+```r
+library(PlotEngine)
+d <- data.table::data.table(
+  day = 1:3, sales = c(8, 13, 11))
+chart <- Lines(d, x="day", y="sales")
+```
+
+</td>
+<td valign="top">
+
+```python
+import plotengine as pe
+import polars as pl
+d = pl.DataFrame(dict(day=[1,2,3], sales=[8,13,11]))
+chart = pe.Lines(d, x="day", y="sales")
+```
+
+</td>
+</tr>
+</table>
+
+## How it compares""" + TABLE + """
 
 ## Install
 
@@ -61,9 +92,10 @@ To install the current source, run `python -m pip install ./python` from the rep
 
 ## A line chart in 30 seconds
 
-A shop records its monthly counter takings. Map the month to the horizontal axis
-and the amount to the vertical axis. Each example starts with the twelve observations
-and writes an interactive page you can open in your browser.
+When did this shop pull ahead of last year? Plot two years of monthly takings on the same axis.
+The chart below comes from the Python example. Both examples use the same illustrative figures.
+
+[![Monthly counter takings for two years, with the widest lead in July](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
 
 <table>
 <tr><th>R · data.table</th><th>Python · Polars</th></tr>
@@ -76,12 +108,18 @@ library(data.table)
 
 sales <- data.table(
   month = month.abb,
-  amount = c(42, 39, 48, 55, 61, 68,
+  prior = c(36, 48, 54, 63, 59, 52,
+            46, 43, 47, 62, 68, 58),
+  current = c(42, 39, 48, 55, 61, 68,
              74, 71, 63, 58, 52, 70)
 )
 
 chart <- Lines(
-  sales, x = "month", y = "amount",
+  sales, x = "month",
+  y = c("current", "prior"),
+  theme = "nocturne", height = 350,
+  smooth = TRUE,
+  ToolboxParams = ToolboxParams(show = FALSE),
   TitleParams = TitleParams(
     text = "Counter takings"
   )
@@ -100,12 +138,18 @@ import plotengine as pe
 
 sales = pl.DataFrame({
     "month": list(calendar.month_abbr)[1:],
-    "amount": [42, 39, 48, 55, 61, 68,
+    "prior": [36, 48, 54, 63, 59, 52,
+              46, 43, 47, 62, 68, 58],
+    "current": [42, 39, 48, 55, 61, 68,
                74, 71, 63, 58, 52, 70],
 })
 
 chart = pe.Lines(
-    sales, x="month", y="amount",
+    sales, x="month",
+    y=["current", "prior"],
+    theme="nocturne", height=350,
+    smooth=True,
+    ToolboxParams=pe.ToolboxParams(show=False),
     TitleParams=pe.TitleParams(
         text="Counter takings"
     ),
@@ -118,47 +162,40 @@ pe.Export(chart, "counter-report")
 </tr>
 </table>
 
-Open `counter-report/index.html`. Hover over July to read its value, **74**.
-Share the directory with its assets when someone else needs to open the exported page.
-
-[![Counter takings from January through December](man/figures/readme-14/lines-single-minimal-python.png)](docs-site/docs/charts/lines.md)
+Open `counter-report/index.html`. Hover over July to compare **74 this year against 46 last year**.
+Drag the slider to isolate the autumn reversal. Share the whole export folder so the chart works offline.
 
 ## Real-world examples
 
-| Earthquake depth | Treasury yields | Atmospheric CO₂ |
+**Can you spot the edges of tectonic plates without a basemap?** Each dot marks a USGS earthquake.
+Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to under 300 km, and pink 300 km or deeper.
+
+[![Earthquakes trace a horseshoe around the Pacific and a ridge through the Atlantic](docs-site/docs/images/showcase/epicenters.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth)
+
+| [![Planet radius versus orbital period on log scales](docs-site/docs/images/showcase/planets.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![US Treasury yields across eleven maturities](docs-site/docs/images/showcase/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Monthly global temperature anomalies, cool blue to warm pink](docs-site/docs/images/showcase/climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies) |
 |:---:|:---:|:---:|
-| [![Earthquake map](docs-site/real-world-gallery/screenshots/earthquakes.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth) | [![Yield curves](docs-site/real-world-gallery/screenshots/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Carbon dioxide series](docs-site/real-world-gallery/screenshots/carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide) |
+| Compare discovery methods on two log scales. | Look for the years when long and short rates diverged. | Each column is a year, January at the top. |
+
+[Explore all ten datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
 
 ## Choose a theme
 
-Compare six themes on the same chart composition. Open the gallery for the full set and the code behind each appearance.
+Change `theme` in the example from `"nocturne"` to `"porcelain"` for light paper or `"blueprint"` for deep blue.
+These six previews use identical data. [Browse all 32 themes](docs-site/docs/gallery/themes.md).
 
-[![Six PlotEngine themes on the same supplied data](docs-site/docs/images/theme-sheet.png)](docs-site/docs/gallery/themes.md)
+[![Four curves in aurora, porcelain, velvet, blueprint, ember and nocturne](docs-site/docs/images/showcase/themes.png)](docs-site/docs/gallery/themes.md)
 
 ## Continue with your chart
 
-| If you want to… | Open |
-|---|---|
-| Start with your own columns | [Getting started in R](docs-site/docs/start/r.md) or [Python](docs-site/docs/start/python.md) |
-| Keep groups on separate panels | [Grouping and display](docs-site/docs/guides/groups.md) |
-| Find a setting or change an existing chart | [Typed customization](docs-site/docs/guides/params.md) |
-| Store an editable chart or embed one in an application | [Chart lifecycle](docs-site/docs/guides/lifecycle.md) |
-| Update a mounted chart in Shiny | [Live updates](docs-site/docs/guides/live.md) |
-| Display geographic regions, routes or a 3D scene | [3D and maps](docs-site/docs/guides/spatial.md) |
-| Explore a table interactively | [Plot Studio](docs-site/docs/guides/studio.md) |
-| Place the chart in an Office file | [Slides and documents](docs-site/docs/guides/office.md) |
+**Build** · [Supply your own data](docs-site/docs/guides/data.md) · [Split into panels](docs-site/docs/guides/groups.md) · [Customize with Params](docs-site/docs/guides/params.md)
 
-### Find a public call
+**Explore** · [Plot Studio](docs-site/docs/guides/studio.md) · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)
 
-Use `Discover("Lines")` in R or `pe.Discover("Lines")` in Python to inspect the accepted arguments for a line chart.
-The [R function reference](docs-site/docs/reference/r.md) and [Python API reference](docs-site/docs/reference/python.md)
-cover the other constructors and operations.
+**Share** · [Save, reopen and embed](docs-site/docs/guides/lifecycle.md) · [Slides and documents](docs-site/docs/guides/office.md)
 
-### Know what the chart represents
+**Reference** · [R](docs-site/docs/reference/r.md) · [Python](docs-site/docs/reference/python.md) · [Host differences](docs-site/docs/guides/hosts.md) · [Limitations](docs-site/docs/guides/limits.md)
 
-Supply the observations, estimates and intervals you intend to show. For example, a density chart takes the coordinates of an existing density estimate.
-A smoother changes the drawn curve between those coordinates.
-[Supplied data](docs-site/docs/guides/data.md) · [Host differences](docs-site/docs/guides/hosts.md) · [Limitations](docs-site/docs/guides/limits.md)
+Try `Discover("Lines")` in R or `pe.Discover("Lines")` in Python to see the available settings.
 
 ## License
 
@@ -180,3 +217,42 @@ def render():
 if __name__=="__main__":
     readme=render()
     (ROOT/"README.md").write_text(readme,encoding="utf8",newline="\n")
+    base = "https://github.com/AdrianAntico/PlotEngine"
+    images = "https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/" + THUMBS
+    pitch, _ = positioning(base + "/blob/main/" + SITE)
+    code = readme.rsplit("```python\n", 1)[1].split("```")[0]
+    package = f"""# PlotEngine
+
+Build an interactive chart from a Polars frame, refresh it with new data and share it offline.
+
+![PlotEngine for R and Python]({images}hero.png)
+
+```sh
+pip install plotengine
+```
+
+## Why PlotEngine?
+
+{pitch}
+
+[Compare PlotEngine with echarts4r, Plotly and pyecharts]({base}#how-it-compares)
+
+## Plot two years of sales in 30 seconds
+
+```python
+{code}```
+
+Open `counter-report/index.html` and hover over July to compare 74 this year against 46 last year.
+Share the whole folder so the chart can load its local assets.
+
+![Monthly counter takings for two years]({images}counter.png)
+
+## Explore real data
+
+See how 2,031 earthquakes trace the edges of tectonic plates. Dot size encodes magnitude and color encodes depth.
+
+![Earthquakes by location, depth and magnitude]({images}epicenters.png)
+
+[Explore the gallery]({base}/blob/main/docs-site/docs/gallery/real-world.md) · [PlotEngine on GitHub]({base}) · [Apache License 2.0]({base}/blob/main/LICENSE)
+"""
+    (ROOT/"python/README.md").write_text(package, encoding="utf8", newline="\n")
