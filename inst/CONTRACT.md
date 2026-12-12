@@ -91,7 +91,7 @@ Rendering owns:
 The renderer accepts a `data.table` because it is a data frame and uses base
 R to read it. Rendering code does not import `data.table`.
 
-Chart constructors, themes-as-palettes, layouts, and AnalyticsWorkstation
+Chart constructors, themes-as-palettes, layouts, and host application
 integration are outside this contract. Analytical role names are outside this
 contract. `roles` on a payload is an opaque list the renderer stores and does
 not read.

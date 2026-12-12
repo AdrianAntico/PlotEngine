@@ -33524,12 +33524,10 @@
     "All named themes are available",
     "Scientific mathematics qualification",
     "Independent Product acceptance",
-    "AnalyticsWorkstation migration",
     "Automatic data faceting from independent chart layout",
     "Maintained AutoPlots benchmark excludes legacy R/PlotFunctions.R entirely.",
     "No superiority claim based on export counts or gallery example counts.",
     "ECharts millisecond time-axis precision is distinct from preserved six-digit timestamp wire text.",
-    "AnalyticsWorkstation migration and AutoPlots runtime replacement are not authorized.",
     "Catalog statuses describe observed implementation subsets. Canonical release completion is determined by the separate exact-source Guide release receipt, not this artifact.",
     "Three working design trials and installed typed settings do not establish a completed 0.3 release or human usability superiority."
   ],
@@ -33815,11 +33813,6 @@
       "Existing evidence keeps its original tested source; discovery metadata is not new scientific qualification.",
       "COMPOSED_SPEC is a board of existing constructors over copied package returns. Render the returned specification. The experience id is ambiguous and is not a new chart type."
     ],
-    "ownership_source": {
-      "repository": "AdrianAntico/AnalyticsEcosystemGuide",
-      "source_sha": "b9c23aa35102c4570a462c0ff6d57a1219f67c5f",
-      "path": "ECOSYSTEM_ARCHITECTURE.md"
-    },
     "compatibility": {
       "version": "1.1.0",
       "roles": "Caller-declared available constructor mapping-role names, never inferred column meanings; all required primary roles must be available.",
