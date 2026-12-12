@@ -9,28 +9,28 @@
   "files": [
     {
       "path": "README.txt",
-      "sha256": "13aa3fb2e7851d12a9288369903fe535a0bfe81ed223ae8c3ee7f3fe6ea4d3ae",
-      "bytes": 483
+      "sha256": "3e746f732b32eb073d9a95dd2dd7d0c21b03ba0fe3d42ccd5ba3528105b00f19",
+      "bytes": 477
     },
     {
       "path": "assets/echarts-6.1.0/LICENSE",
-      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
-      "bytes": 11560
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
     },
     {
       "path": "assets/echarts-6.1.0/NOTICE",
-      "sha256": "c14de1f7698e2b80d6d17a06f84f2c9ad42d290000db7e0eb958c3b0bb65e8a4",
-      "bytes": 269
+      "sha256": "31dcb6ee8168360f604427f91e2c545c1467e8ad33028fd548c6cbfc3f3b13d8",
+      "bytes": 261
     },
     {
       "path": "assets/echarts-6.1.0/echarts.min.js",
-      "sha256": "126ba5a6cf814a91bb1c93274ef7aeef4a0889f74d4bf423feb6204ec2efbd57",
-      "bytes": 1121928
+      "sha256": "b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0",
+      "bytes": 1121883
     },
     {
       "path": "assets/echarts-gl-2.1.0/LICENSE",
-      "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
-      "bytes": 1539
+      "sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32",
+      "bytes": 1510
     },
     {
       "path": "assets/echarts-gl-2.1.0/echarts-gl.min.js",
@@ -39,8 +39,8 @@
     },
     {
       "path": "assets/echarts-gl-2.1.0/package.json",
-      "sha256": "85fc4a1d7951545cd75dfd8ddb3542594b3e087975ae87606448f1bf290a6529",
-      "bytes": 1687
+      "sha256": "930800d3bf398e1d114d50a5db6a9b656b632a3020233f2dd0ccd545331824f8",
+      "bytes": 1634
     },
     {
       "path": "assets/htmlwidgets-1.6.4/htmlwidgets.js",
@@ -49,13 +49,13 @@
     },
     {
       "path": "assets/plotengine-binding-0.3.0/plotengine.js",
-      "sha256": "21c5a36e777df15ae8d1541e2362b12ed4d84056aa2c1fbc8119f8ae8f44f1de",
-      "bytes": 148637
+      "sha256": "418316a592ed05e83b1e0a672674212b05e50c6484ddb05ef6f5370f69461f27",
+      "bytes": 145679
     },
     {
       "path": "assets/vi-live-1.0.0/vi-layout.js",
-      "sha256": "c485dfc4051e2f45b7a06f89e7f03171e8eb3c3fa300153bc6219af5bf516aa3",
-      "bytes": 4453
+      "sha256": "4df1549cf2c16754b39ecb37336b6109a0138192182b0abcf62f7e55e796c7f7",
+      "bytes": 4391
     },
     {
       "path": "assets/vi-live-1.0.0/vi-live.js",
@@ -64,13 +64,13 @@
     },
     {
       "path": "assets/vi-live-1.0.0/vi-player.js",
-      "sha256": "022b45e02121b683b780c3436d936567889fc290501bd8989f7dff7a542e6081",
-      "bytes": 22405
+      "sha256": "69d567088ef1389183f0488672a01147794fbc28fa297858c143732ce3e38cf7",
+      "bytes": 22299
     },
     {
       "path": "assets/vi-live-1.0.0/vi-selection.js",
-      "sha256": "a6db67445722849ded7d669a40a03fb3d3e46811df83dc00df4bf2fb578adf71",
-      "bytes": 10113
+      "sha256": "e6a9ff5fab21ef4e01b1d2396750693c7ad948e8c649d96254d27e4746a4538e",
+      "bytes": 10014
     },
     {
       "path": "index.html",
