@@ -4,7 +4,7 @@ import argparse,html,json,re,unicodedata
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
 ROOT=Path(__file__).resolve().parents[1]
-CURRENT=['README.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md','docs/NATIVE-DOMAINS.md','docs/DISPLAY-PARAMS.md']
+CURRENT=['README.md','docs-site/docs/handbook.md','GALLERY.md','THEMES.md','API.md','docs/PUBLIC-API-WORKFLOWS.md','docs/NATIVE-NAME-CONFIGURATION.md','docs/NATIVE-DOMAINS.md','docs/DISPLAY-PARAMS.md']
 BAD=['\u00c3\u0192','\u00c3\u201a','\u00c2\u00b7','\u00e2\u20ac','\ufffd']
 def text_integrity(text):
     found=[p for p in BAD if p in text]
@@ -93,7 +93,7 @@ def check_documents(root=ROOT,files=CURRENT):
         path=root/relative
         try:
             text=path.read_text(encoding='utf-8');text_integrity(text);body=prose(text)
-            if relative=='README.md':
+            if relative=='docs-site/docs/handbook.md':
                 current_readme_api(text);check_readme_disclosures(text)
             parser=Elements();parser.feed(body)
             if parser.stack:raise ValueError('Unclosed disclosure tags')
@@ -101,7 +101,7 @@ def check_documents(root=ROOT,files=CURRENT):
             for link in links:
                 link=html.unescape(link.strip().strip('<>'));parts=urlsplit(link)
                 if parts.scheme or parts.netloc:continue
-                target=(path.parent/unquote(parts.path)).resolve() if parts.path else path
+                target=((root if relative=="docs-site/docs/handbook.md" else path.parent)/unquote(parts.path)).resolve() if parts.path else path
                 if not target.exists():errors.append(relative+': missing '+link);continue
                 count+=1
                 if parts.fragment and target.suffix=='.md' and unquote(parts.fragment) not in anchors(target.read_text(encoding='utf-8')):

@@ -179,7 +179,7 @@ def render():
   front.append('| '+linked_shot('real-world-gallery/screenshots/'+slug+'.png',title,href,520)+' | **['+title+']('+href+')**<br>'+sentence+'<br>'+source+' |')
  front+=['',
   '## Quick start','','<a id="start-here"></a>','',
-  'From this repository, install Python with `python -m pip install ./python` and R with `R CMD INSTALL .`. The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.','',
+  'Install R with `remotes::install_github("AdrianAntico/PlotEngine")`. Build Python with `python -m pip install ./python` from a checkout or use `pip install plotengine` after registry publication. [Apache License 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES). The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.','',
   'A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings.','',
   '![Start here - Python]('+image(start['id'],'python')+')','']
  front+=host_example(start['python'],'python','Start here - Python / Polars')
@@ -309,7 +309,7 @@ def main():
   if r.get('artifact')and sha(ROOT/r['artifact'])!=r['artifact_sha256']:raise ValueError('Image changed: '+r['artifact'])
  text=render();from check_plotengine_docs import text_integrity;text_integrity(text)
  if args.check:
-  if (ROOT/'README.md').read_text(encoding='utf-8')!=text:raise ValueError('README/generator drift')
- else:(ROOT/'README.md').write_text(text,encoding='utf-8',newline='\n')
+  if (ROOT/'docs-site/docs/handbook.md').read_text(encoding='utf-8')!=text:raise ValueError('README/generator drift')
+ else:(ROOT/'docs-site/docs/handbook.md').write_text(text,encoding='utf-8',newline='\n')
  print(json.dumps({'lines':len(text.splitlines()),'bytes':len(text.encode()),'images':len(re.findall(r'!\[',text)),'programs':len(manifest['examples']),'reference':REFERENCE}))
 if __name__=='__main__':main()

@@ -1,0 +1,177 @@
+"""Generate the browsable example pages from the shipped programs and their manifests."""
+from __future__ import annotations
+
+import ast
+import html
+import inspect
+import json
+import os
+import re
+import sys
+import textwrap
+from pathlib import Path
+
+import yaml
+
+SITE = Path(__file__).resolve().parent
+ROOT = SITE.parent
+DOCS = SITE / "docs"
+EX = ROOT / "inst/examples/plotengine"
+REPO = "https://github.com/AdrianAntico/PlotEngine/blob/main/"
+RAW = "https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/"
+nav = []
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+def load(path):
+    return json.loads(read(path))
+
+def page(path, title, body):
+    path = DOCS / (path + ".md")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# " + title + "\n\n" + body.strip() + "\n", encoding="utf-8", newline="\n")
+    return path.relative_to(DOCS).as_posix()
+
+def tabs(entries):
+    blocks = []
+    for host, source, caption, image in entries:
+        path = ROOT / source
+        language = "r" if host == "R" else "python"
+        code = read(path).strip()
+        picture = f"\n\n![{caption}]({RAW}{image})" if image else ""
+        body = f"```{language}\n{code}\n```\n\n[Download the {host} program]({REPO}{source}){picture}"
+        blocks.append(f'=== "{host}"\n\n' + textwrap.indent(body, "    "))
+    return "\n\n".join(blocks)
+
+def embed(url, title):
+    return f'<iframe src="{url}" title="{title}" loading="lazy" width="100%" height="490"></iframe>'
+
+def index(links):
+    return "\n".join(f"- [{label}]({target})" for label,target in links)
+
+def main():
+    import plotengine as pe
+    rows = load(EX/"readme/MANIFEST.json")["examples"]
+    content = load(EX/"readme/CONTENT.json")
+    metadata = {e["id"]: e for f in content["families"] for e in f["examples"]}
+    pairs = {}
+    for r in rows:
+        pairs.setdefault(r["id"],{})[r["language"]]=r
+    def example(key):
+        title = metadata.get(key,{}).get("title",key.replace("-"," ").capitalize())
+        return tabs([(host, pairs[key][lang]["source"],title, pairs[key][lang].get("artifact")) for host,lang in [("R","r"),("Python","python")]])
+    charts = sorted(n for n in load(ROOT/"inst/schema/echarts-option-6.1.0.json")["public_api"]["charts"] if not n.endswith("Layer"))
+    atlas = load(EX/"atlas/BUILD-MANIFEST.json")["images"]
+    represented = set()
+    family_nav = []
+    cards = []
+    for name in charts:
+        slug = name.lower()
+        images = [x for x in atlas if x.get("family")==slug]
+        minimal = next(x for x in images if x["language"]=="python" and x["stage"]=="minimal")
+        cards.append(f'[![{name}]({RAW}{minimal["image"]}) **{name}**](../charts/{slug}.md)')
+        entries = []
+        for host,lang in [("R","r"),("Python","python")]:
+            row = next(x for x in images if x["language"].lower()==lang and x["stage"]=="customized")
+            entries.append((host,row["source"],name,row["image"]))
+        sections=[]
+        for key,pair in pairs.items():
+            if key.startswith("theme-"):continue
+            tree=ast.parse(read(ROOT/pair["python"]["source"]))
+            if any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr==name for n in ast.walk(tree)):
+                sections.append(key)
+        order={"minimal":0,"common":1,"advanced":2}
+        sections.sort(key=lambda k:order.get(metadata.get(k,{}).get("level"),1))
+        intro = next((f["blurb"] for f in content["families"] if f["family"]==slug), f"Draw supplied observations with `{name}`. The examples show the required columns and how to customize the chart.")
+        parts=[intro]
+        for k in sections:
+            entry=metadata.get(k,{})
+            parts.extend(["## "+entry.get("title",k.replace("-"," ").capitalize()),entry.get("note",""),example(k)])
+        parts.extend(["## From the first chart to a customized view",tabs(entries)])
+        represented.update(sections)
+        family_nav.append({name:page("charts/"+slug,name,"\n\n".join(parts))})
+    native_nav=[]
+    for row in load(EX/"domains/CAPABILITIES.json")["types"]:
+        title=row["name"]; slug=Path(row["python"]).stem.lower()
+        body=row["purpose"]+"\n\n"+tabs([(h,row[l],title,row["images"][l]) for h,l in [("R","r"),("Python","python")]])
+        native_nav.append({title:page("native/"+slug,title,body)})
+    themes=load(ROOT/"inst/designs/theme-catalog.json")
+    theme_nav=[]
+    for name in themes:
+        k="theme-"+name
+        theme_nav.append({name:page("themes/"+name,name,example(k))})
+        represented.add(k)
+    remaining=sorted(pairs.keys()-represented)
+    recipes=page("guides/recipes","Composition and editing recipes","\n\n".join("## "+metadata.get(k,{}).get("title",k.replace("-"," ").capitalize())+"\n\n"+example(k) for k in remaining))
+    intro=page("index","PlotEngine","Explore a supplied table in R or Python. Hover the curve to read a month’s takings, or drag the navigator to inspect a shorter period.\n\n"+embed("live/counter/index.html","Monthly counter takings")+"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · [Choose a chart](gallery/types.md)")
+    start=[]
+    for host,lang in [("R","r"),("Python","python")]:
+        install='remotes::install_github("AdrianAntico/PlotEngine")' if lang=='r' else 'python -m pip install plotengine'
+        export='Export(chart, "counter-report")' if lang=='r' else 'pe.Export(chart, "counter-report")'
+        start.append({host:page("start/"+lang,"Getting started in "+host,f"```{lang if lang=='r' else 'sh'}\n{install}\n```\n\n"+("Until the first PyPI release, install from a checkout with `python -m pip install ./python`.\n\n" if lang=='python' else "")+"## Plot twelve months of counter takings\n\n"+example("lines-single-minimal")+f"\n\n## Share the chart\n\n```{lang}\n{export}\n```\n\nOpen `counter-report/index.html` in a browser. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")})
+    type_index=page("gallery/types","Chart types","Hover the example, then choose a family by its data shape.\n\n"+embed("../live/density/index.html","Grouped supplied densities")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards(cards)+"\n\n</div>\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
+    theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{n}**](../themes/{n}.md)" for n in themes])+"\n\n</div>")
+    real=[]
+    labels={"earthquakes":"Earthquake magnitude and depth","storms":"North Atlantic storm tracks","yields":"Treasury yields by maturity","temperature":"Monthly temperature anomalies","carbon":"Atmospheric carbon dioxide","electricity":"Electricity generation by source","planets":"Exoplanet periods","wellbeing":"Income and well-being","longevity":"Life expectancy by country","population":"World population by region"}
+    for k,label in labels.items():
+        parts=[]
+        for host,directory,ext in [("R","r-html","R"),("Python","html","py")]:
+            chart=f"../real-world-gallery/{directory}/{k}/index.html"
+            body=embed(chart,label+" in "+host)+f"\n\n[Open full size]({chart}) · [Gallery program]({REPO}real-world-gallery/gallery.{ext})"
+            source = read(ROOT/f"real-world-gallery/gallery.{ext}")
+            if ext=="R":
+                code=re.search(rf"^{k} <- function.*?^}}",source,re.M|re.S)[0]
+            else:
+                fn=next(n for n in ast.parse(source).body if getattr(n,"name",None)==k)
+                code=ast.get_source_segment(source,fn)
+            body += "\n\n```"+("r" if ext=="R" else "python")+"\n"+code+"\n```"
+            parts.append(f'=== "{host}"\n\n'+textwrap.indent(body,"    "))
+        real.extend(["## "+label,*parts])
+    world=page("gallery/real-world","Real-world gallery","Ten interactive charts use published measurements. [Data sources and display choices]("+REPO+"real-world-gallery/SOURCES.md).\n\n"+"\n\n".join(real))
+    guides=[]
+    for slug,title,description,source in GUIDES:
+        guides.append({title:page("guides/"+slug,title,description+"\n\n"+f"[Detailed guide]({REPO}{source})")})
+    guides.append({"More recipes":recipes})
+    rr=[]
+    for p in sorted((ROOT/"man").glob("*.Rd")):
+        title=re.search(r"\\title\{(.*?)\}",read(p),re.S)
+        rr.append(f"- [{p.stem}](../rd/{p.stem}.html) — {' '.join(title[1].split()) if title else p.stem}")
+    rref=page("reference/r","R function reference","Help topics from the package manual. Each topic includes its usage and arguments.\n\n"+"\n".join(rr))
+    pyref={}
+    for name in sorted(n for n in dir(pe) if not n.startswith("_")):
+        obj=getattr(pe,name)
+        if not callable(obj) or not getattr(obj,"__module__","").startswith("plotengine"):continue
+        try: sig=str(inspect.signature(obj))
+        except (TypeError,ValueError):continue
+        doc=inspect.getdoc(obj) or "See the signature and parameter defaults below."
+        # Avoid transient memory addresses in signature representations.
+        sig=re.sub(r"<object object at 0x[0-9A-Fa-f]+>","UNSET",sig)
+        pyref.setdefault(name[0].upper(), []).append("## "+name+"\n\n"+ "<div class=\"api-doc\">"+html.escape(doc)+"</div>" +"\n\n```python\n"+name+sig+"\n```")
+    python_letters=[]
+    for initial, sections in sorted(pyref.items()):
+        slug="python-"+initial.lower()
+        page("reference/"+slug,"Python API · "+initial,"\n\n".join(sections))
+        python_letters.append((initial,slug+".md"))
+    pref=page("reference/python","Python API reference","Find a public operation or typed parameter by its first letter. Entries use the installed package’s docstrings and signatures.\n\n"+index(python_letters))
+    license_page=page("license","License","PlotEngine is distributed under the Apache License, Version 2.0. [Third-party notices]("+REPO+"THIRD_PARTY_NOTICES).\n\n```text\n"+read(ROOT/"LICENSE").strip()+"\n```")
+    nav=[{"Home":intro},{"Getting started":start},{"Gallery":[{"Chart types":type_index},{"Real-world data":world},{"Themes":theme_index}]},{"Chart families":family_nav},{"Native types and variants":native_nav},{"Guides":guides},{"Themes":theme_nav},{"Reference":[{"R":rref},{"Python":pref},{"Complete example handbook":"handbook.md"}]},{"License":license_page}]
+    (SITE/"nav.yml").write_text(yaml.safe_dump(nav,sort_keys=False,allow_unicode=True),encoding="utf8",newline="\n")
+
+def index_cards(cards):
+    return "\n\n".join("- "+card for card in cards)
+
+GUIDES=[
+("data","Supplied data","Put one observation on each row. Map the existing columns to chart roles. For a density, supply its x coordinates and ordinates. For an interval, supply its endpoints. Dates on a time axis retain their elapsed spacing.","GALLERY.md"),
+("groups","Grouping and display","Use a group column to distinguish series. Use `DisplayParams(type=\"grid\")` to place groups in separate panels. Set common axis bounds when comparing magnitudes across panels.","docs/DISPLAY-PARAMS.md"),
+("params","Typed customization","Discover a constructor’s arguments, then change a single component with its matching Params constructor. Omission inherits existing settings. Use the parameter reference for accepted nested types.","docs/PARAMS-REFERENCE.md"),
+("themes","Choosing a theme","Open the [theme gallery](../gallery/themes.md) to compare light and dark treatments of the same data. Select a theme by its installed name.","THEMES.md"),
+("lifecycle","Save, open, export and mount","Save the editable chart to continue working. Export an HTML publication for a reader. To embed a chart in a host application, use Assets and Mount. [Executable lifecycle examples](recipes.md).","docs/PUBLIC-API-WORKFLOWS.md"),
+("live","Live updates and Shiny","In a Shiny application, create the output with Output and Render. Use Live and Update inside a reactive observer to change the mounted chart. [Worked examples](../handbook.md#interaction-and-lifecycle).","docs/PUBLIC-API-WORKFLOWS.md"),
+("spatial","3D and maps","Use a [surface](../charts/surface3d.md) for a supplied grid, or [geographic routes](../native/georoutes.md) for paired coordinates. Geographic maps accept local GeoJSON.","docs/NATIVE-DOMAINS.md"),
+("studio","Plot Studio","Use Plot Studio to explore a table and edit chart settings interactively. The guide covers starting the local application and retaining an editable chart.","docs/PLOT-STUDIO.md"),
+("office","Slides and documents","Use [slide capabilities]("+REPO+"docs/SLIDES.md) to inspect which charts become editable Office objects. The document guide describes native Word charts, supplied-value tables, and image fallbacks.","docs/DOCUMENTS.md"),
+("hosts","R and Python differences","Choose the host native to your table. Dates, group encoding, portable export and live updates have host-specific behavior. Read the [language comparison](../handbook.md#language-differences) before exchanging artifacts.","API.md"),
+("limits","Limitations","PlotEngine draws supplied quantities. Statistical fitting, interval estimation and geographic aggregation belong upstream. Save/Open retains authored settings; transient camera or pointer state has separate limits. [Full limitations](../handbook.md#limitations).","CONTRACT.md")]
+if __name__=="__main__":
+    main()

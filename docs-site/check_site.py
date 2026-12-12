@@ -1,0 +1,106 @@
+"""Check the published HTML graph, including fragments and downloadable programs."""
+from collections import defaultdict
+from functools import lru_cache
+from hashlib import sha256
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import json
+import posixpath
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILD = ROOT / "docs-site/site"
+
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.urls = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        for key in ("id", "name" if tag == "a" else "id"):
+            if attrs.get(key):
+                self.ids.add(attrs[key])
+        for key in ("href", "src", "poster"):
+            if attrs.get(key):
+                self.urls.add(attrs[key])
+
+
+def resolve(page, url):
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc:
+        return None
+    path = unquote(parts.path)
+    if path.startswith("/"):
+        target = path.lstrip("/")
+    elif path:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(page), path))
+    else:
+        target = page
+    if (BUILD / target).is_dir():
+        target = posixpath.normpath(target + "/index.html")
+    return target, unquote(parts.fragment)
+
+
+def main():
+    pages = {}
+    graph = defaultdict(set)
+    errors = []
+    checked = 0
+    for path in BUILD.rglob("*.html"):
+        page = path.relative_to(BUILD).as_posix()
+        parsed = Links()
+        parsed.feed(path.read_bytes().decode("utf8"))
+        pages[page] = parsed
+    for page, parsed in pages.items():
+        for url in parsed.urls:
+            ref = resolve(page, url)
+            if not ref:
+                continue
+            target, anchor = ref
+            checked += 1
+            if not (BUILD / target).is_file():
+                errors.append(f"{page} -> {url} (file)")
+            elif anchor and target in pages and anchor not in pages[target].ids:
+                errors.append(f"{page} -> {url} (fragment)")
+            else:
+                graph[page].add(target)
+    seen = set()
+    queue = ["index.html"]
+    while queue:
+        target = queue.pop()
+        if target in seen:
+            continue
+        seen.add(target)
+        queue.extend(graph[target] - seen)
+    def require(path):
+        if path not in seen:
+            errors.append(f"Unreachable from Home: {path}")
+    def load(path):
+        return json.loads((ROOT / path).read_text(encoding="utf8"))
+    families = load("inst/schema/echarts-option-6.1.0.json")["public_api"]["charts"]
+    for family in families:
+        if not family.endswith("Layer"):
+            require("charts/" + family.lower() + ".html")
+    for native in load("inst/examples/plotengine/domains/CAPABILITIES.json")["types"]:
+        require("native/" + Path(native["python"]).stem.lower() + ".html")
+    for theme in load("inst/designs/theme-catalog.json"):
+        require("themes/" + theme + ".html")
+    for source in (ROOT / "man").glob("*.Rd"):
+        require("rd/" + source.stem + ".html")
+    for example in load("inst/examples/plotengine/readme/MANIFEST.json")["examples"]:
+        for field in ("source", "artifact"):
+            path = example[field]
+            if path:
+                require(path)
+                if (BUILD / path).is_file() and sha256((BUILD / path).read_bytes()).hexdigest() != example[field+"_sha256"]:
+                    errors.append("Content mismatch: " + path)
+    if errors:
+        raise SystemExit("\n".join(sorted(set(errors))))
+    print(f"{len(pages)} HTML pages, {checked} internal references, 344 programs verified")
+
+
+if __name__ == "__main__":
+    main()

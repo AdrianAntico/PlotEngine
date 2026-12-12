@@ -35,3 +35,5 @@ Thumbs.db
 /src/*.o
 /src/*.dll
 /src/*.so
+
+/docs-site/site/

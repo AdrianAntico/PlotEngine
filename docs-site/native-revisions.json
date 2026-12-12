@@ -1,0 +1,132 @@
+{
+  "inst/examples/plotengine/domains/Choropleth.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "1b2073dd178dbe1bf57f81698b6692fa9b616f5dd2f18258118dbea6bcd6336b"
+  },
+  "man/figures/domains/Choropleth-python.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "7fb4f4014cc6daaf8acad5d823f61e9af5706d003f2c348d8a1e22945f25c091"
+  },
+  "inst/examples/plotengine/domains/Choropleth.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "6c06a2546fe37cf2f94de022c0e35d54ecefdf443211a7f464f43e28b0d8e51e"
+  },
+  "man/figures/domains/Choropleth-r.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "238e7164a07eafbe016acf97afa7e14c9cce7287289993cde30b63510bb1046b"
+  },
+  "inst/examples/plotengine/domains/GeoPoints.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "c551a426814ac924259232f6166d009aa0547465151694d5480d21d240c0d65b"
+  },
+  "man/figures/domains/GeoPoints-python.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "5264acea398b82eb0d2e33a67506401f9031467222ab7fac39ce0092eb912113"
+  },
+  "inst/examples/plotengine/domains/GeoPoints.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "404054ad6a1131132b9216732c57a131dd07b25b4ee9b4347d0a8aa40aa97351"
+  },
+  "man/figures/domains/GeoPoints-r.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "d4c42ff4adb73fc8c3d33e15cb12102863bf893e32fdac709c1911e319a262da"
+  },
+  "inst/examples/plotengine/domains/GeoRoutes.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "853666b1ecc2b16755d6bff714ec0d5c6a091e4383d5d310b3f90f994068a63f"
+  },
+  "man/figures/domains/GeoRoutes-python.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "f5adaa0229f69ad0ab5dcd64785419b5e49b15c46802a54b8fe120aec6032d3a"
+  },
+  "inst/examples/plotengine/domains/GeoRoutes.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "2db0483b4c2dd3d22b735a302d927eccb8dd83131bcc99d4b195bc93343c787f"
+  },
+  "man/figures/domains/GeoRoutes-r.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "4115e45c8ccaf7443a43ad232b371bce75fd7c67cb4b1f1a18395352bf1b824e"
+  },
+  "inst/examples/plotengine/domains/GroupedBars.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "ca42408007df85f88cf7219db4c5bbdf86178cd389e71f615c2452e414a4c1b8"
+  },
+  "inst/examples/plotengine/domains/GroupedBars.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "34d2f14f145fb1b0216b355ff97cc686c0686c4b9a433715a835f50905132ac1"
+  },
+  "inst/examples/plotengine/domains/StackedBars.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "df26171304c6383b669e44873624c0e6ed27fa98d40428056e49e2a9dffdcadc"
+  },
+  "inst/examples/plotengine/domains/StackedBars.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "aeda1d7f50f4903557f1573a4d97012c1f5990e4060dd1728693c6b56b8224d6"
+  },
+  "inst/examples/plotengine/domains/StackedAreas.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "13feecb18e9147ecb8158b892d112b423f74bf516ee5bc1355cfbbe50646ba8e"
+  },
+  "inst/examples/plotengine/domains/StackedAreas.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "5509e3dfb72e00c6c449451a153e377f8f6bf032cc10079bfd60ca190cefda9b"
+  },
+  "inst/examples/plotengine/domains/StepLines.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "1a0c0af687b98f683ce20a19a8e3ce705558030b593d825d74ca36b3ea21fa4b"
+  },
+  "inst/examples/plotengine/domains/StepLines.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "f307b3e6b82ec587b6423d8a70edbf27940be010e70348db26c61304374321aa"
+  },
+  "inst/examples/plotengine/domains/SmoothLines.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "2930b0a92c287e60ddd8fbe867ca2219fc95373ef8a702e01571ec96295d74d3"
+  },
+  "inst/examples/plotengine/domains/SmoothLines.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "3260bf7fa6e36ff055b68d4f47957df7216fe0a4",
+    "sha256": "5851a85ee8a36f2eb89c219115189f0dc0c51f3464f550c3e883e9f284c74878"
+  },
+  "inst/examples/plotengine/domains/GeoBubbles.py": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "e393b94626bc28f5545c689c464794a0d5c44c218b039a1f402c31b558764a78"
+  },
+  "man/figures/domains/GeoBubbles-python.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "4eb1c662fc55b26c16990ca44a5e6c837aa486b7dab14812f0df53afbfd952ca"
+  },
+  "inst/examples/plotengine/domains/GeoBubbles.R": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "1a92879b2ad4819c05472ccce52383c0f73f0910edaa24d65cd1bb4559c6b840"
+  },
+  "man/figures/domains/GeoBubbles-r.png": {
+    "original": "98ab332a7c6caeff05cb1b0db39e24a853894682",
+    "revision": "2cbe0c55d70f154d7f71d7efd0e01ffbf38d2e01",
+    "sha256": "1cd03ce63c8efb1f1261e0ac79e0c3205a162cb237d7cc3dda79dc5a5024b907"
+  }
+}

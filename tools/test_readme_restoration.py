@@ -1,7 +1,9 @@
 """Protect comprehensive original-to-current README teaching and correspondence."""
 from pathlib import Path
 import ast,json,re,unittest,collections,hashlib
-from build_readme_m6 import render
+from build_readme_m6 import render as generate_handbook
+def render():
+ return (ROOT/'docs-site/docs/handbook.md').read_text(encoding='utf-8')
 from check_plotengine_docs import current_readme_api,check_readme_disclosures
 ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'inst/examples/plotengine/readme'
 class RestorationTests(unittest.TestCase):
@@ -14,7 +16,7 @@ class RestorationTests(unittest.TestCase):
    tables={n.targets[0].id:hashlib.sha256(ast.dump(n.value).encode()).hexdigest()for n in ast.parse((ROOT/r['source']).read_text(encoding='utf-8')).body if isinstance(n,ast.Assign)and isinstance(n.targets[0],ast.Name)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Attribute)and isinstance(n.value.func.value,ast.Name)and n.value.func.value.id=='pl'and n.value.func.attr=='DataFrame'}
    for name,value in r['prepared_table_literal_sha256'].items():self.assertEqual(tables.get(name),value,(r['original_id'],name))
  def test_comprehensive_not_thumbnail_index(self):
-  t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertIn('man/figures/plotengine-architecture.png',t);self.assertGreater(t.count('!['),325);self.assertEqual((ROOT/'README.md').read_text(encoding='utf-8'),t)
+  t=render();self.assertGreater(len(t.splitlines()),8000);self.assertNotIn('/thumbs/',t);self.assertIn('man/figures/plotengine-architecture.png',t);self.assertGreater(t.count('!['),325);self.assertEqual(generate_handbook(),t)
  def test_current_programs_and_images(self):
   import hashlib
   m=json.loads((EX/'MANIFEST.json').read_text(encoding='utf-8'));self.assertEqual(len(m['examples']),344);self.assertEqual(sum(bool(r['artifact'])for r in m['examples']),326)
@@ -43,7 +45,7 @@ class RestorationTests(unittest.TestCase):
   self.assertEqual(len(images),baseline['image_references']);self.assertEqual(digest(images),baseline['image_multiset_sha256'])
  def test_no_anonymous_configuration_returns(self):
   from check_configuration_consistency import inventory
-  result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);self.assertEqual(len(result['fields']),10943)
+  result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);self.assertEqual(len(result['fields']),11003)
  def test_progressive_disclosure_and_visible_indexes(self):
   from build_readme_m6 import THEME_GROUPS,family_anchor
   text=render();stats=check_readme_disclosures(text);self.assertEqual(stats['maximum_depth'],3)

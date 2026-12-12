@@ -39,7 +39,7 @@ def test_selection_keys_belong_to_the_chart_that_owns_the_rows():
 def test_readme_examples_run_and_match_the_page(tmp_path,monkeypatch):
     import ast
     manifest=json.loads((ROOT/'inst/examples/plotengine/MANIFEST.json').read_text(encoding='utf-8'))
-    readme=(ROOT/'README.md').read_text(encoding='utf-8')
+    readme=(ROOT/'docs-site/docs/handbook.md').read_text(encoding='utf-8')
     workflows=(ROOT/'docs/PUBLIC-API-WORKFLOWS.md').read_text(encoding='utf-8')
     rows=[r for r in manifest if r['language']=='python']
     assert {r['workflow'] for r in rows if 'workflow' in r}==set(range(1,11))

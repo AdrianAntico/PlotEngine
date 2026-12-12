@@ -18,3 +18,5 @@
 ^\.github$
 ^\.git(attributes|modules)$
 ^inst/(agent-effectiveness-3\.0|api-design-0\.3\.0|ar4|benchmarks|competitive-1\.0|pc5|pm6)(/|$)
+
+^docs-site$

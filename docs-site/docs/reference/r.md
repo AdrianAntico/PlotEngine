@@ -1,0 +1,327 @@
+# R function reference
+
+Help topics from the package manual. Each topic includes its usage and arguments.
+
+- [AddToDocument](../rd/AddToDocument.html) — Add one chart to a Word document
+- [AddToSlide](../rd/AddToSlide.html) — Add one chart to an existing PowerPoint slide
+- [AmbientCubemapParams](../rd/AmbientCubemapParams.html) — AmbientCubemapParams typed configuration
+- [AmbientParams](../rd/AmbientParams.html) — AmbientParams typed configuration
+- [AnchorParams](../rd/AnchorParams.html) — AnchorParams typed configuration
+- [AngleAxisParams](../rd/AngleAxisParams.html) — AngleAxisParams typed configuration
+- [AreaColorParams](../rd/AreaColorParams.html) — AreaColorParams typed configuration
+- [AreaLayer](../rd/AreaLayer.html) — AreaLayer supplied-data operation
+- [Areas](../rd/Areas.html) — Areas supplied-data operation
+- [AreaSelectStyleParams](../rd/AreaSelectStyleParams.html) — AreaSelectStyleParams typed configuration
+- [AreaStyleParams](../rd/AreaStyleParams.html) — AreaStyleParams typed configuration
+- [AriaParams](../rd/AriaParams.html) — AriaParams typed configuration
+- [Assets](../rd/Assets.html) — Copy the browser runtime for a host page
+- [AtmosphereParams](../rd/AtmosphereParams.html) — AtmosphereParams typed configuration
+- [AxisLabelParams](../rd/AxisLabelParams.html) — AxisLabelParams typed configuration
+- [AxisLineParams](../rd/AxisLineParams.html) — AxisLineParams typed configuration
+- [AxisNameParams](../rd/AxisNameParams.html) — AxisNameParams typed configuration
+- [AxisParams](../rd/AxisParams.html) — Vectorized axis configuration
+- [AxisPointerParams](../rd/AxisPointerParams.html) — AxisPointerParams typed configuration
+- [AxisTickParams](../rd/AxisTickParams.html) — AxisTickParams typed configuration
+- [BackgroundColorParams](../rd/BackgroundColorParams.html) — BackgroundColorParams typed configuration
+- [BackgroundStyleParams](../rd/BackgroundStyleParams.html) — BackgroundStyleParams typed configuration
+- [Bar3D](../rd/Bar3D.html) — Bar3D supplied-data operation
+- [BarLayer](../rd/BarLayer.html) — BarLayer supplied-data operation
+- [BarParams](../rd/BarParams.html) — BarParams typed configuration
+- [Bars](../rd/Bars.html) — Bars supplied-data operation
+- [BaseOptionParams](../rd/BaseOptionParams.html) — BaseOptionParams typed configuration
+- [BloomParams](../rd/BloomParams.html) — BloomParams typed configuration
+- [BlurParams](../rd/BlurParams.html) — BlurParams typed configuration
+- [BodyParams](../rd/BodyParams.html) — BodyParams typed configuration
+- [BorderColorDojiParams](../rd/BorderColorDojiParams.html) — BorderColorDojiParams typed configuration
+- [BorderColorParams](../rd/BorderColorParams.html) — BorderColorParams typed configuration
+- [Boxes](../rd/Boxes.html) — Boxes supplied-data operation
+- [BoxplotLayer](../rd/BoxplotLayer.html) — BoxplotLayer supplied-data operation
+- [BreadcrumbParams](../rd/BreadcrumbParams.html) — BreadcrumbParams typed configuration
+- [BreakAreaParams](../rd/BreakAreaParams.html) — BreakAreaParams typed configuration
+- [BreakLabelLayoutParams](../rd/BreakLabelLayoutParams.html) — BreakLabelLayoutParams typed configuration
+- [BreaksParams](../rd/BreaksParams.html) — BreaksParams typed configuration
+- [BrushParams](../rd/BrushParams.html) — BrushParams typed configuration
+- [BrushStyleParams](../rd/BrushStyleParams.html) — BrushStyleParams typed configuration
+- [Calendar](../rd/Calendar.html) — Calendar supplied-data operation
+- [CalendarParams](../rd/CalendarParams.html) — CalendarParams typed configuration
+- [Candles](../rd/Candles.html) — Candles supplied-data operation
+- [CandlestickLayer](../rd/CandlestickLayer.html) — CandlestickLayer supplied-data operation
+- [CaptureSize](../rd/CaptureSize.html) — Store an explicit browser size capture on a chart or display
+- [CategoriesParams](../rd/CategoriesParams.html) — CategoriesParams typed configuration
+- [CategorySortInfoParams](../rd/CategorySortInfoParams.html) — CategorySortInfoParams typed configuration
+- [CheckpointStyleParams](../rd/CheckpointStyleParams.html) — CheckpointStyleParams typed configuration
+- [ChildrenParams](../rd/ChildrenParams.html) — ChildrenParams typed configuration
+- [Chord](../rd/Chord.html) — Chord supplied-data operation
+- [CircularParams](../rd/CircularParams.html) — CircularParams typed configuration
+- [ClipPathParams](../rd/ClipPathParams.html) — ClipPathParams typed configuration
+- [Color0Params](../rd/Color0Params.html) — Color0Params typed configuration
+- [ColorCorrectionParams](../rd/ColorCorrectionParams.html) — ColorCorrectionParams typed configuration
+- [ColorLayerParams](../rd/ColorLayerParams.html) — ColorLayerParams typed configuration
+- [ColorMaterialParams](../rd/ColorMaterialParams.html) — ColorMaterialParams typed configuration
+- [ColorParams](../rd/ColorParams.html) — ColorParams typed configuration
+- [ColorStopsParams](../rd/ColorStopsParams.html) — ColorStopsParams typed configuration
+- [ComponentsParams](../rd/ComponentsParams.html) — ComponentsParams typed configuration
+- [ConnectedBackgroundColorParams](../rd/ConnectedBackgroundColorParams.html) — ConnectedBackgroundColorParams typed configuration
+- [ContentColorParams](../rd/ContentColorParams.html) — ContentColorParams typed configuration
+- [ControllerParams](../rd/ControllerParams.html) — ControllerParams typed configuration
+- [ControlStyleParams](../rd/ControlStyleParams.html) — ControlStyleParams typed configuration
+- [CornerParams](../rd/CornerParams.html) — CornerParams typed configuration
+- [CrossStyleParams](../rd/CrossStyleParams.html) — CrossStyleParams typed configuration
+- [DataBackgroundParams](../rd/DataBackgroundParams.html) — DataBackgroundParams typed configuration
+- [DataOnlyOption](../rd/DataOnlyOption.html) — Create the existing callback-free native representation of supplied intervals or diagnostics.
+- [DataParams](../rd/DataParams.html) — DataParams typed configuration
+- [DatasetParams](../rd/DatasetParams.html) — DatasetParams typed configuration
+- [DataViewParams](../rd/DataViewParams.html) — DataViewParams typed configuration
+- [DataZoomParams](../rd/DataZoomParams.html) — DataZoomParams typed configuration
+- [DayLabelParams](../rd/DayLabelParams.html) — DayLabelParams typed configuration
+- [DayParams](../rd/DayParams.html) — DayParams typed configuration
+- [DecalParams](../rd/DecalParams.html) — DecalParams typed configuration
+- [DecalsParams](../rd/DecalsParams.html) — DecalsParams typed configuration
+- [DefaultItemStyleColorParams](../rd/DefaultItemStyleColorParams.html) — DefaultItemStyleColorParams typed configuration
+- [DepthOfFieldParams](../rd/DepthOfFieldParams.html) — DepthOfFieldParams typed configuration
+- [DetailParams](../rd/DetailParams.html) — DetailParams typed configuration
+- [Diagnostics](../rd/Diagnostics.html) — Diagnostics supplied-data operation
+- [DimensionsParams](../rd/DimensionsParams.html) — DimensionsParams typed configuration
+- [Discover](../rd/Discover.html) — Discover exported families or one constructor
+- [Display](../rd/Display.html) — Compose independent retained charts with stable identities, responsive placement and nesting.
+- [DisplayParams](../rd/DisplayParams.html) — Typed grouped-chart display configuration
+- [Distribution](../rd/Distribution.html) — Distribution supplied-data operation
+- [DividerLineStyleParams](../rd/DividerLineStyleParams.html) — DividerLineStyleParams typed configuration
+- [DocumentCapabilities](../rd/DocumentCapabilities.html) — Which charts are native Word charts
+- [DocumentExportParams](../rd/DocumentExportParams.html) — DocumentExportParams Word options
+- [DocumentParams](../rd/DocumentParams.html) — DocumentParams Word placement
+- [EdgeLabelParams](../rd/EdgeLabelParams.html) — EdgeLabelParams typed configuration
+- [EdgeParams](../rd/EdgeParams.html) — EdgeParams typed configuration
+- [EdgesParams](../rd/EdgesParams.html) — EdgesParams typed configuration
+- [EffectParams](../rd/EffectParams.html) — EffectParams typed configuration
+- [EffectScatterLayer](../rd/EffectScatterLayer.html) — EffectScatterLayer supplied-data operation
+- [ElementsParams](../rd/ElementsParams.html) — ElementsParams typed configuration
+- [EmphasisParams](../rd/EmphasisParams.html) — EmphasisParams typed configuration
+- [EmptyCircleStyleParams](../rd/EmptyCircleStyleParams.html) — EmptyCircleStyleParams typed configuration
+- [EncodeParams](../rd/EncodeParams.html) — EncodeParams typed configuration
+- [EndLabelParams](../rd/EndLabelParams.html) — EndLabelParams typed configuration
+- [EnterAnimationParams](../rd/EnterAnimationParams.html) — EnterAnimationParams typed configuration
+- [EnterFromParams](../rd/EnterFromParams.html) — EnterFromParams typed configuration
+- [EquationParams](../rd/EquationParams.html) — EquationParams typed configuration
+- [Export](../rd/Export.html) — Export interactive HTML using the existing local renderer assets.
+- [FeatureParams](../rd/FeatureParams.html) — FeatureParams typed configuration
+- [FillerColorParams](../rd/FillerColorParams.html) — FillerColorParams typed configuration
+- [FillParams](../rd/FillParams.html) — FillParams typed configuration
+- [FocusParams](../rd/FocusParams.html) — FocusParams typed configuration
+- [ForceAtlas2Params](../rd/ForceAtlas2Params.html) — ForceAtlas2Params typed configuration
+- [ForceParams](../rd/ForceParams.html) — ForceParams typed configuration
+- [Forest](../rd/Forest.html) — Forest supplied-data operation
+- [FormatterParams](../rd/FormatterParams.html) — FormatterParams typed configuration
+- [Funnel](../rd/Funnel.html) — Funnel supplied-data operation
+- [FXAAParams](../rd/FXAAParams.html) — FXAAParams typed configuration
+- [Gauge](../rd/Gauge.html) — Gauge supplied-data operation
+- [GeneralParams](../rd/GeneralParams.html) — GeneralParams typed configuration
+- [Geo3DParams](../rd/Geo3DParams.html) — Geo3DParams typed configuration
+- [GeoParams](../rd/GeoParams.html) — GeoParams typed configuration
+- [GlobeParams](../rd/GlobeParams.html) — GlobeParams typed configuration
+- [GraphicParams](../rd/GraphicParams.html) — GraphicParams typed configuration
+- [Grid3DParams](../rd/Grid3DParams.html) — Grid3DParams typed configuration
+- [GridParams](../rd/GridParams.html) — GridParams typed configuration
+- [GroundPlaneParams](../rd/GroundPlaneParams.html) — GroundPlaneParams typed configuration
+- [GuideParams](../rd/GuideParams.html) — GuideParams typed configuration
+- [HandleLabelParams](../rd/HandleLabelParams.html) — HandleLabelParams typed configuration
+- [HandleParams](../rd/HandleParams.html) — HandleParams typed configuration
+- [HandleStyleParams](../rd/HandleStyleParams.html) — HandleStyleParams typed configuration
+- [HatchingMaterialParams](../rd/HatchingMaterialParams.html) — HatchingMaterialParams typed configuration
+- [Heatmap](../rd/Heatmap.html) — Heatmap supplied-data operation
+- [HighlightParams](../rd/HighlightParams.html) — HighlightParams typed configuration
+- [Histogram](../rd/Histogram.html) — Histogram supplied-data operation
+- [HourParams](../rd/HourParams.html) — HourParams typed configuration
+- [IconParams](../rd/IconParams.html) — IconParams typed configuration
+- [IconStyleParams](../rd/IconStyleParams.html) — IconStyleParams typed configuration
+- [InactiveColorParams](../rd/InactiveColorParams.html) — InactiveColorParams typed configuration
+- [InBrushParams](../rd/InBrushParams.html) — InBrushParams typed configuration
+- [IndicatorParams](../rd/IndicatorParams.html) — IndicatorParams typed configuration
+- [IndicatorStyleParams](../rd/IndicatorStyleParams.html) — IndicatorStyleParams typed configuration
+- [InRangeParams](../rd/InRangeParams.html) — InRangeParams typed configuration
+- [InsideZoomParams](../rd/InsideZoomParams.html) — InsideZoomParams typed configuration
+- [ItemStyleParams](../rd/ItemStyleParams.html) — ItemStyleParams typed configuration
+- [JS](../rd/JS.html) — Construct explicitly authorized native JavaScript; ordinary strings are never executed.
+- [KeyframeAnimationParams](../rd/KeyframeAnimationParams.html) — KeyframeAnimationParams typed configuration
+- [KeyframesParams](../rd/KeyframesParams.html) — KeyframesParams typed configuration
+- [LabelLayoutParams](../rd/LabelLayoutParams.html) — LabelLayoutParams typed configuration
+- [LabelLineParams](../rd/LabelLineParams.html) — LabelLineParams typed configuration
+- [LabelParams](../rd/LabelParams.html) — LabelParams typed configuration
+- [LambertMaterialParams](../rd/LambertMaterialParams.html) — LambertMaterialParams typed configuration
+- [LayersParams](../rd/LayersParams.html) — LayersParams typed configuration
+- [LayoutRectParams](../rd/LayoutRectParams.html) — LayoutRectParams typed configuration
+- [LeaveAnimationParams](../rd/LeaveAnimationParams.html) — LeaveAnimationParams typed configuration
+- [LeavesParams](../rd/LeavesParams.html) — LeavesParams typed configuration
+- [LeaveToParams](../rd/LeaveToParams.html) — LeaveToParams typed configuration
+- [LegendParams](../rd/LegendParams.html) — LegendParams typed configuration
+- [LevelsParams](../rd/LevelsParams.html) — LevelsParams typed configuration
+- [LightParams](../rd/LightParams.html) — LightParams typed configuration
+- [LineLayer](../rd/LineLayer.html) — LineLayer supplied-data operation
+- [LineParams](../rd/LineParams.html) — LineParams typed configuration
+- [Lines](../rd/Lines.html) — Lines supplied-data operation
+- [LineStyleParams](../rd/LineStyleParams.html) — LineStyleParams typed configuration
+- [LinkParams](../rd/LinkParams.html) — LinkParams typed configuration
+- [LinksParams](../rd/LinksParams.html) — LinksParams typed configuration
+- [Live](../rd/Live.html) — Bind an existing R Shiny output and retained chart to the asynchronous update lifecycle.
+- [MagicTypeParams](../rd/MagicTypeParams.html) — MagicTypeParams typed configuration
+- [MainParams](../rd/MainParams.html) — MainParams typed configuration
+- [Mapbox3DParams](../rd/Mapbox3DParams.html) — Mapbox3DParams typed configuration
+- [Maptalks3DParams](../rd/Maptalks3DParams.html) — Maptalks3DParams typed configuration
+- [MarkAreaParams](../rd/MarkAreaParams.html) — MarkAreaParams typed configuration
+- [MarkerParams](../rd/MarkerParams.html) — MarkerParams typed configuration
+- [MarkLineParams](../rd/MarkLineParams.html) — MarkLineParams typed configuration
+- [MarkPointParams](../rd/MarkPointParams.html) — MarkPointParams typed configuration
+- [MatrixParams](../rd/MatrixParams.html) — MatrixParams typed configuration
+- [MediaParams](../rd/MediaParams.html) — MediaParams typed configuration
+- [MillisecondParams](../rd/MillisecondParams.html) — MillisecondParams typed configuration
+- [MinorSplitLineParams](../rd/MinorSplitLineParams.html) — MinorSplitLineParams typed configuration
+- [MinorTickParams](../rd/MinorTickParams.html) — MinorTickParams typed configuration
+- [MinuteParams](../rd/MinuteParams.html) — MinuteParams typed configuration
+- [MonthLabelParams](../rd/MonthLabelParams.html) — MonthLabelParams typed configuration
+- [MonthParams](../rd/MonthParams.html) — MonthParams typed configuration
+- [Mount](../rd/Mount.html) — Build a host-page mount record
+- [MoveHandleStyleParams](../rd/MoveHandleStyleParams.html) — MoveHandleStyleParams typed configuration
+- [MultipleParams](../rd/MultipleParams.html) — MultipleParams typed configuration
+- [NamedComponentsParams](../rd/NamedComponentsParams.html) — NamedComponentsParams typed configuration
+- [NameTextStyleParams](../rd/NameTextStyleParams.html) — NameTextStyleParams typed configuration
+- [NameTruncateParams](../rd/NameTruncateParams.html) — NameTruncateParams typed configuration
+- [NativeChart](../rd/NativeChart.html) — NativeChart supplied-data operation
+- [NativeDomains](../rd/NativeDomains.html) — Discoverable supplied-data native visualization domains
+- [Network](../rd/Network.html) — Network supplied-data operation
+- [NodesParams](../rd/NodesParams.html) — NodesParams typed configuration
+- [Open](../rd/Open.html) — Reopen an existing editable archive or portable theme through its validated contract.
+- [OptionParams](../rd/OptionParams.html) — OptionParams typed configuration
+- [OptionsParams](../rd/OptionsParams.html) — OptionsParams typed configuration
+- [OuterBoundsParams](../rd/OuterBoundsParams.html) — OuterBoundsParams typed configuration
+- [OutOfBrushParams](../rd/OutOfBrushParams.html) — OutOfBrushParams typed configuration
+- [OutOfRangeParams](../rd/OutOfRangeParams.html) — OutOfRangeParams typed configuration
+- [Output](../rd/Output.html) — Create an R Shiny output container.
+- [PageIconColorParams](../rd/PageIconColorParams.html) — PageIconColorParams typed configuration
+- [PageIconInactiveColorParams](../rd/PageIconInactiveColorParams.html) — PageIconInactiveColorParams typed configuration
+- [PageIconsParams](../rd/PageIconsParams.html) — PageIconsParams typed configuration
+- [PageTextStyleParams](../rd/PageTextStyleParams.html) — PageTextStyleParams typed configuration
+- [Panel](../rd/Panel.html) — Specify one child panel and its existing placement constraints.
+- [Parallel](../rd/Parallel.html) — Parallel supplied-data operation
+- [ParallelAxisDefaultParams](../rd/ParallelAxisDefaultParams.html) — ParallelAxisDefaultParams typed configuration
+- [ParallelAxisParams](../rd/ParallelAxisParams.html) — ParallelAxisParams typed configuration
+- [ParallelParams](../rd/ParallelParams.html) — ParallelParams typed configuration
+- [ParametricEquationParams](../rd/ParametricEquationParams.html) — ParametricEquationParams typed configuration
+- [ParentOptionParams](../rd/ParentOptionParams.html) — ParentOptionParams typed configuration
+- [Path3D](../rd/Path3D.html) — Path3D supplied-data operation
+- [Pause](../rd/Pause.html) — Existing supplied-frame pause operation. No analytical estimates are made.
+- [PDFParams](../rd/PDFParams.html) — PDFParams vector page
+- [perTarget](../rd/perTarget.html) — Explicit target assignments for native array or object values
+- [Pie](../rd/Pie.html) — Pie supplied-data operation
+- [PiecesParams](../rd/PiecesParams.html) — PiecesParams typed configuration
+- [Play](../rd/Play.html) — Existing supplied-frame play operation. No analytical estimates are made.
+- [PlotOption](../rd/PlotOption.html) — Inspect a detached native option representation.
+- [PointerParams](../rd/PointerParams.html) — PointerParams typed configuration
+- [Points](../rd/Points.html) — Points supplied-data operation
+- [Points3D](../rd/Points3D.html) — Points3D supplied-data operation
+- [PolarParams](../rd/PolarParams.html) — PolarParams typed configuration
+- [PositionParams](../rd/PositionParams.html) — PositionParams typed configuration
+- [PostEffectParams](../rd/PostEffectParams.html) — PostEffectParams typed configuration
+- [PptxFrameParams](../rd/PptxFrameParams.html) — PptxFrameParams slide box
+- [ProgressParams](../rd/ProgressParams.html) — ProgressParams typed configuration
+- [ProjectionParams](../rd/ProjectionParams.html) — ProjectionParams typed configuration
+- [QueryParams](../rd/QueryParams.html) — QueryParams typed configuration
+- [Radar](../rd/Radar.html) — Radar supplied-data operation
+- [RadarParams](../rd/RadarParams.html) — RadarParams typed configuration
+- [RadiusAxisParams](../rd/RadiusAxisParams.html) — RadiusAxisParams typed configuration
+- [RealisticMaterialParams](../rd/RealisticMaterialParams.html) — RealisticMaterialParams typed configuration
+- [RectParams](../rd/RectParams.html) — RectParams typed configuration
+- [RegionsParams](../rd/RegionsParams.html) — RegionsParams typed configuration
+- [Render](../rd/Render.html) — Render a retained chart through the existing R Shiny widget binding.
+- [RestoreParams](../rd/RestoreParams.html) — RestoreParams typed configuration
+- [Rewind](../rd/Rewind.html) — Existing supplied-frame rewind operation. No analytical estimates are made.
+- [RichParams](../rd/RichParams.html) — RichParams typed configuration
+- [RippleEffectParams](../rd/RippleEffectParams.html) — RippleEffectParams typed configuration
+- [Sankey](../rd/Sankey.html) — Sankey supplied-data operation
+- [Save](../rd/Save.html) — Save an editable chart/composition archive or a portable immutable theme.
+- [SaveAsImageParams](../rd/SaveAsImageParams.html) — SaveAsImageParams typed configuration
+- [SavePDF](../rd/SavePDF.html) — Write one chart as a vector PDF
+- [ScaleLimitParams](../rd/ScaleLimitParams.html) — ScaleLimitParams typed configuration
+- [ScatterLayer](../rd/ScatterLayer.html) — ScatterLayer supplied-data operation
+- [Scene](../rd/Scene.html) — Scene supplied-data operation
+- [ScreenSpaceAmbientOcclusionParams](../rd/ScreenSpaceAmbientOcclusionParams.html) — ScreenSpaceAmbientOcclusionParams typed configuration
+- [ScreenSpaceReflectionParams](../rd/ScreenSpaceReflectionParams.html) — ScreenSpaceReflectionParams typed configuration
+- [SecondParams](../rd/SecondParams.html) — SecondParams typed configuration
+- [Seek](../rd/Seek.html) — Existing supplied-frame seek operation. No analytical estimates are made.
+- [SelectedDataBackgroundParams](../rd/SelectedDataBackgroundParams.html) — SelectedDataBackgroundParams typed configuration
+- [SelectorLabelParams](../rd/SelectorLabelParams.html) — SelectorLabelParams typed configuration
+- [SelectorParams](../rd/SelectorParams.html) — SelectorParams typed configuration
+- [SelectParams](../rd/SelectParams.html) — SelectParams typed configuration
+- [SeparatorParams](../rd/SeparatorParams.html) — SeparatorParams typed configuration
+- [SeriesDataIndicesParams](../rd/SeriesDataIndicesParams.html) — SeriesDataIndicesParams typed configuration
+- [SeriesIndexParams](../rd/SeriesIndexParams.html) — SeriesIndexParams typed configuration
+- [SeriesParams](../rd/SeriesParams.html) — SeriesParams typed configuration
+- [SeriesTargetsParams](../rd/SeriesTargetsParams.html) — SeriesTargetsParams typed configuration
+- [ShadowStyleParams](../rd/ShadowStyleParams.html) — ShadowStyleParams typed configuration
+- [ShapeParams](../rd/ShapeParams.html) — ShapeParams typed configuration
+- [SingleAxisParams](../rd/SingleAxisParams.html) — SingleAxisParams typed configuration
+- [SingleParams](../rd/SingleParams.html) — SingleParams typed configuration
+- [SizeParams](../rd/SizeParams.html) — SizeParams typed configuration
+- [SlideCapabilities](../rd/SlideCapabilities.html) — Editability of each PlotEngine chart on a slide
+- [SlideExportParams](../rd/SlideExportParams.html) — SlideExportParams slide options
+- [SliderZoomParams](../rd/SliderZoomParams.html) — SliderZoomParams typed configuration
+- [SlideTargetParams](../rd/SlideTargetParams.html) — SlideTargetParams existing presentation
+- [Snapshot](../rd/Snapshot.html) — Capture the existing last-observed acknowledged paused scientific position; not atomic camera/zoom state.
+- [SourceParams](../rd/SourceParams.html) — SourceParams typed configuration
+- [SplitAreaParams](../rd/SplitAreaParams.html) — SplitAreaParams typed configuration
+- [SplitLineParams](../rd/SplitLineParams.html) — SplitLineParams typed configuration
+- [SSAOParams](../rd/SSAOParams.html) — SSAOParams typed configuration
+- [StackParams](../rd/StackParams.html) — StackParams typed configuration
+- [State](../rd/State.html) — Read actual browser acknowledgement; an R send does not prove native paint.
+- [StateAnimationParams](../rd/StateAnimationParams.html) — StateAnimationParams typed configuration
+- [StatesParams](../rd/StatesParams.html) — StatesParams typed configuration
+- [Step](../rd/Step.html) — Existing supplied-frame step operation. No analytical estimates are made.
+- [StrokeParams](../rd/StrokeParams.html) — StrokeParams typed configuration
+- [StyleParams](../rd/StyleParams.html) — StyleParams typed configuration
+- [SubtextStyleParams](../rd/SubtextStyleParams.html) — SubtextStyleParams typed configuration
+- [Sunburst](../rd/Sunburst.html) — Sunburst supplied-data operation
+- [Surface3D](../rd/Surface3D.html) — Surface3D supplied-data operation
+- [SurfaceViews](../rd/SurfaceViews.html) — SurfaceViews supplied-data operation
+- [SvgElementParams](../rd/SvgElementParams.html) — SvgElementParams typed configuration
+- [TargetParams](../rd/TargetParams.html) — TargetParams typed configuration
+- [TemporalSuperSamplingParams](../rd/TemporalSuperSamplingParams.html) — TemporalSuperSamplingParams typed configuration
+- [Ternary](../rd/Ternary.html) — Ternary supplied-data operation
+- [TextBackgroundColorParams](../rd/TextBackgroundColorParams.html) — TextBackgroundColorParams typed configuration
+- [TextConfigParams](../rd/TextConfigParams.html) — TextConfigParams typed configuration
+- [TextContentParams](../rd/TextContentParams.html) — TextContentParams typed configuration
+- [TextStyleParams](../rd/TextStyleParams.html) — TextStyleParams typed configuration
+- [Theme](../rd/Theme.html) — Theme supplied-data operation
+- [ThumbnailParams](../rd/ThumbnailParams.html) — ThumbnailParams typed configuration
+- [TimelineParams](../rd/TimelineParams.html) — TimelineParams typed configuration
+- [TitleParams](../rd/TitleParams.html) — TitleParams typed configuration
+- [ToolboxParams](../rd/ToolboxParams.html) — ToolboxParams typed configuration
+- [ToolboxZoomParams](../rd/ToolboxZoomParams.html) — ToolboxZoomParams typed configuration
+- [TooltipParams](../rd/TooltipParams.html) — TooltipParams typed configuration
+- [TransformParams](../rd/TransformParams.html) — TransformParams typed configuration
+- [Transitions](../rd/Transitions.html) — Transitions supplied-data operation
+- [Tree](../rd/Tree.html) — Tree supplied-data operation
+- [Treemap](../rd/Treemap.html) — Treemap supplied-data operation
+- [Trust](../rd/Trust.html) — Explicit session/script callback permission; never archived or granted by imported data.
+- [UniversalTransitionParams](../rd/UniversalTransitionParams.html) — UniversalTransitionParams typed configuration
+- [UParams](../rd/UParams.html) — UParams typed configuration
+- [Update](../rd/Update.html) — Update supplied-data operation
+- [UpdateAnimationParams](../rd/UpdateAnimationParams.html) — UpdateAnimationParams typed configuration
+- [UpperLabelParams](../rd/UpperLabelParams.html) — UpperLabelParams typed configuration
+- [ValueParams](../rd/ValueParams.html) — ValueParams typed configuration
+- [Vectors](../rd/Vectors.html) — Vectors supplied-data operation
+- [Vectors3D](../rd/Vectors3D.html) — Vectors3D supplied-data operation
+- [ViewControlParams](../rd/ViewControlParams.html) — ViewControlParams typed configuration
+- [VisualMapParams](../rd/VisualMapParams.html) — VisualMapParams typed configuration
+- [VParams](../rd/VParams.html) — VParams typed configuration
+- [WindowStyleParams](../rd/WindowStyleParams.html) — WindowStyleParams typed configuration
+- [WireframeParams](../rd/WireframeParams.html) — WireframeParams typed configuration
+- [WithOptionCache](../rd/WithOptionCache.html) — Reuse identical native option resolutions during a publication
+- [World](../rd/World.html) — Bind supplied scientific states and identities to retained chart views.
+- [XAxis3DParams](../rd/XAxis3DParams.html) — XAxis3DParams typed configuration
+- [XAxisParams](../rd/XAxisParams.html) — XAxisParams typed configuration
+- [XParams](../rd/XParams.html) — XParams typed configuration
+- [YAxis3DParams](../rd/YAxis3DParams.html) — YAxis3DParams typed configuration
+- [YAxisParams](../rd/YAxisParams.html) — YAxisParams typed configuration
+- [YearLabelParams](../rd/YearLabelParams.html) — YearLabelParams typed configuration
+- [YearParams](../rd/YearParams.html) — YearParams typed configuration
+- [YParams](../rd/YParams.html) — YParams typed configuration
+- [ZAxis3DParams](../rd/ZAxis3DParams.html) — ZAxis3DParams typed configuration
