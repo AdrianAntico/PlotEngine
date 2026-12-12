@@ -7,7 +7,11 @@ name = "plotengine"
 version = "0.1.0"
 description = "Interactive charts and offline HTML reports from Polars tables using Apache ECharts"
 requires-python = ">=3.10"
-dependencies = ["polars>=1.35,<2", "lxml>=4.9"]
+dependencies = [
+    "polars>=1.35,<2; python_version < '3.15'",
+    "polars>=2.2,<3; python_version >= '3.15'",
+    "lxml>=4.9",
+]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES"]
 keywords = ["polars", "echarts", "visualization", "interactive charts", "offline"]
