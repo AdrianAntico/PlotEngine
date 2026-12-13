@@ -294,6 +294,14 @@ def overflow(browser):
             path,
         )
     open_view(page, path)
+    count = page.locator(".pe-data-count")
+    assert count.inner_text().endswith("2 rows")
+    assert count.evaluate("""e=>{
+        const box=e.getBoundingClientRect(), title=e.parentElement;
+        return title.scrollWidth <= title.clientWidth && box.right <= title.getBoundingClientRect().right
+            && e.previousElementSibling.scrollWidth > e.previousElementSibling.clientWidth
+    }""")
+    page.screenshot(path=root / "after-overflow-nocturne.png")
     track = page.locator(".pe-data-view .ag-body-horizontal-scroll-viewport")
     assert track.count() == 1 and page.locator(".pe-data-view .te-hscroll").count() == 0
     assert track.evaluate(

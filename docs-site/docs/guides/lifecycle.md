@@ -14,6 +14,10 @@ The default `wide` layout places series side by side. A heatmap uses the vertica
 
 ![Two stores on each date](../images/data-view/after-date-porcelain.png)
 
+When the columns exceed the available width, scroll along the bottom to see the remaining series. The row count stays visible beside long titles. Hover over a shortened title to read it in full.
+
+![Ten branches across two days with a single horizontal scrollbar below the table](../images/data-view/after-overflow-nocturne.png)
+
 Use `layout="long"` for one row per series observation. The following examples use the same three months and two measures.
 
 === "R"

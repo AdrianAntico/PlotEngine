@@ -216,8 +216,14 @@
         if(title) {
           title.style.cssText+=";font:650 17px/1.5 var(--pe-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
           title.style.setProperty("--pe-font",tokens.font);
-          title.textContent=(heading||"Chart data")+"   ·   "+payload.count.toLocaleString("en-US")+
-            (payload.count===1?" row":" rows");
+          title.style.display="flex";
+          const caption=document.createElement("span"), total=document.createElement("span");
+          caption.style.cssText="min-width:0;overflow:hidden;text-overflow:ellipsis";
+          caption.textContent=heading||"Chart data";
+          total.className="pe-data-count";
+          total.style.cssText="flex:none;white-space:pre";
+          total.textContent=" · "+payload.count.toLocaleString("en-US")+(payload.count===1?" row":" rows");
+          title.replaceChildren(caption,total);
           title.title=title.textContent;
         }
         const styles=document.createElement("style");
