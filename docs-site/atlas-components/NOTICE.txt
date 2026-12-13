@@ -1,0 +1,13 @@
+PlotEngine atlas | Offline component outputs
+TableEngine, Copyright 2026 Adrian Antico
+TextEngine, Copyright 2026 Adrian Antico
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.
+
+TableEngine 2.0.0 (7262de4912affe7e50a0166c6a66c4991217f33b)
+The exported grids share two external scripts instead of individual embedded
+copies. AG Grid Community 36.3.0, Copyright 2015-2026 AG GRID LTD,
+is distributed under the MIT license in AG-GRID-LICENSE.txt.
+
+TextEngine 2.2.0 (41be77e4e99640674ba552358df8c354687cde02)
+The code fragments are static highlighted output. No editor, fonts or
+TextEngine runtime are embedded in this atlas.

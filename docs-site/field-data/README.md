@@ -1,6 +1,8 @@
 # Field notes
 
-Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Open the printed file offline. Choose a chart, then filter its records. Click an annotated image for full resolution or choose one of the twelve live chart recipes. Drag the delay surface to look along the months. Search filters the records beneath the figure and leaves the chart unchanged.
+Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Open the printed file offline. Choose a chart, then filter its records. Click an annotated image for full resolution or choose one of the twelve live chart recipes. Drag the delay surface to look along the months. The **Data** tab uses TableEngine. Sort columns, filter the source records and export CSV without changing the chart. The **R** and **Python** tabs show the matching PlotEngine calls highlighted by TextEngine. Download the script and its JSON file together. Run the script in their directory with PlotEngine installed and a new output directory name. The JSON holds prepared marks and annotations, so you can reproduce the chart without a data download or either presentation engine. The original transformations are in [fieldnotes.py](../fieldnotes.py), [cards.py](../cards.py), [power.py](../power.py) and [showcase_data.py](../showcase_data.py).
+
+For maintainers, the site copies frozen outputs from TableEngine 2.0.0 and TextEngine 2.2.0. After a data or chart edit, run `python docs-site/atlas_components.py` with those packages, Polars and Playwright Chromium installed. Run `python docs-site/check_atlas_programs.py` with both PlotEngine installations and Rscript on PATH. This executes both downloads for each plot, including all 16 route settings, and checks the supplied series and annotations.
 
 ## Recreate a thumbnail
 

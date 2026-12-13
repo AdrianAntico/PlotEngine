@@ -123,7 +123,8 @@ def check_views(page, site):
     page.set_viewport_size({"width":1120,"height":940})
     page.goto((site/"live/atlas.html").as_uri())
     assert "37 of 37" in page.locator("#result").inner_text()
-    assert page.locator("tbody tr").first.inner_text().split() == ["MDW","122","1298","9.40","541","1114","48.56","39.16"]
+    grid=page.frame_locator("#grid")
+    assert grid.locator(".ag-row").first.inner_text().split() == ["MDW","122","1298","9.40","541","1114","48.56","39.16"]
     page.select_option("#origin","JFK")
     assert "JFK" in page.locator("#result").inner_text()
     assert page.evaluate("plot.getOption().series.length") > 36
@@ -136,19 +137,49 @@ def check_views(page, site):
         button.click()
         page.wait_for_function("document.querySelector('nav [aria-current=true]').id===location.hash.slice(1)")
         page.wait_for_function("document.querySelector('img').naturalWidth>0")
-        assert page.locator("tbody tr").count()>0
+        page.locator("#grid").element_handle().content_frame().wait_for_url("**/recipes/"+page.evaluate("recipe")+".html")
+        grid.locator('.ag-row').first.wait_for()
+        count=int(grid.locator('#te-grid-host').get_attribute('data-full-count'))
+        assert count>0
+        for lang in ['R','py']:
+            page.locator('#'+lang).click()
+            name=page.evaluate('recipe')+'.'+lang
+            assert page.locator("pre code").text_content()==(site/"live/recipes"/name).read_text("utf8")
+            assert page.locator("pre code span").count()>0
+            assert page.locator("#script").get_attribute("download")==name
+            if name.startswith("card-bars."):
+                for control in ("script","inputs"):
+                    with page.expect_download() as transfer:
+                        page.click("#"+control)
+                    item=transfer.value
+                    assert item.path().read_text("utf8")==(site/"live/recipes"/item.suggested_filename).read_text("utf8")
+        page.click('#records')
         if button.get_attribute("id").startswith("card-"):
             family = button.get_attribute("id")[5:]
-            assert page.locator("tbody tr").count()==counts[family]
+            assert count==counts[family]
             assert page.locator("#detail canvas").first.is_visible()
             if family=="bars":
+                grid.get_by_text("delayed",exact=True).first.click()
+                grid.locator('.ag-row[row-index="0"]').filter(has_text="350").wait_for()
+                grid.locator(".te-search").fill("907")
+                grid.get_by_text("Export CSV",exact=True).click()
+                with page.expect_download() as transfer:
+                    grid.locator(".te-export-filtered").click()
+                with transfer.value.path().open(encoding="utf-8-sig",newline="") as data:
+                    assert list(csv.reader(data))[1:]==[["NYC","7","19","1732","907"]]
+                page.locator("#detail").scroll_into_view_if_needed()
                 box=page.locator("#detail").bounding_box()
                 page.mouse.move(box["x"]+box["width"]*258/480,box["y"]+box["height"]*160/330)
                 page.wait_for_function("document.querySelector('#detail').innerText.includes('Jul') && document.querySelector('#detail').innerText.includes('52')")
             assert page.evaluate("cardChart.getOption().series.length>0")
     page.click("#ocean")
-    page.fill("#search","melissa")
-    page.wait_for_function("document.querySelector('tbody').innerText.includes('165')")
+    page.locator("#grid").element_handle().content_frame().wait_for_url("**/recipes/ocean.html")
+    grid.locator(".te-search").fill("melissa")
+    grid.locator(".te-visible-rows").select_option("100")
+    page.click("#R")
+    page.click("#records")
+    assert grid.locator(".te-search").input_value()=="melissa"
+    grid.locator(".ag-row").filter(has_text="165").first.wait_for()
     page.goto((site/"live/treasury/index.html").as_uri())
     page.wait_for_selector("#terms div")
     for button, text, index in zip(page.locator("#curve button").all(), ["Ten years yielded 44","Two years yielded 106","Ten years yielded 71"],[18,53,83]):

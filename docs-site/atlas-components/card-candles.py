@@ -1,0 +1,39 @@
+import json
+import plotengine as pe
+
+with open("card-candles.json", encoding="utf-8") as f:
+    marks = json.load(f)
+
+def layers(make, rows):
+    def build(**x):
+        if "style" in x:
+            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
+        return make(**x)
+    return pe.ComponentsParams(*(build(**row) for row in rows))
+
+chart = pe.NativeChart(
+    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+        data=marks["series1"],
+        ItemStyleParams=pe.ItemStyleParams(borderColor='#54f4cf', borderColor0='#ff5374', color='#54f4cf', color0='#ff5374'),
+        type='candlestick')),
+    width=480,
+    height=330,
+    theme='nocturne',
+    animation=False,
+    backgroundColor='#071127',
+    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
+    LegendParams=pe.LegendParams(show=False),
+    TitleParams=pe.TitleParams(
+        itemGap=8,
+        left=17,
+        subtext='FRED   /   Jan to Dec and month-end range',
+        SubtextStyleParams=pe.SubtextStyleParams(color='#b5cbe8', fontSize=16, fontWeight='bold'),
+        text='10-year yields jumped in 2022',
+        TextStyleParams=pe.TextStyleParams(color='#f2f8ff', fontSize=24, fontWeight='bold', textShadowBlur=0),
+        top=11),
+    ToolboxParams=pe.ToolboxParams(show=False),
+    TooltipParams=pe.TooltipParams(confine=True, trigger='axis'),
+    XAxisParams=pe.XAxisParams(data=marks["xAxis1"], max=None, min=None, show=False, type='category'),
+    YAxisParams=pe.YAxisParams(max=5, min=0, show=False, type='value'))
+pe.Export(chart, "card-candles-python")

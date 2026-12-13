@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table</title>
+<style>
+:root {
+  --te-background: #0a1830;
+  --te-foreground: #f5f8ff;
+  --te-muted: #9BAAC2;
+  --te-label: #ABD5FF;
+  --te-title: #DEEAFC;
+  --te-title-size: 28px;
+  --te-title-weight: 700;
+  --te-font: Segoe UI, system-ui, sans-serif;
+  --te-font-size: 14px;
+  --te-grid: #363448;
+  --te-surface: #0d1d39;
+  --te-border: #284468;
+  --te-emphasis: #4992FF;
+  --te-focus: #91C1FF;
+  --te-pad-x: 15px;
+  --te-pad-y: 6px;
+  --te-radius: 10px;
+}
+body { margin: 0; background: var(--te-background); color: var(--te-foreground); font-family: var(--te-font); font-size: var(--te-font-size); }
+.te-wrap { padding: var(--te-pad-y) var(--te-pad-x) calc(var(--te-pad-y) * 1.4); }
+.te-title { margin: 0; color: var(--te-title); font-size: var(--te-title-size); font-weight: var(--te-title-weight); line-height: 1.15; letter-spacing: -0.015em; }
+.te-subtitle, .te-annotation { color: var(--te-muted); margin: 6px 0 0; max-width: 70ch; }
+.te-scroll { overflow-x: auto; margin-top: 14px; border: 1px solid var(--te-border); border-top: 3px solid var(--te-emphasis); border-radius: var(--te-radius); background: var(--te-surface); scroll-behavior: smooth; }
+table.te-table { border-collapse: collapse; width: max-content; min-width: 100%; }
+.te-table caption { text-align: left; caption-side: bottom; padding: 8px var(--te-pad-x); color: var(--te-muted); font-size: 0.88em; border-top: 1px solid var(--te-border); }
+.te-table th, .te-table td { border-bottom: 1px solid var(--te-grid); padding: var(--te-pad-y) 12px; vertical-align: baseline; }
+.te-table th { color: var(--te-label); font-weight: 600; text-align: left; position: sticky; top: 0; background: var(--te-surface); z-index: 2; overflow-wrap: anywhere; }
+.te-table thead th { font-size: 0.92em; letter-spacing: 0.01em; vertical-align: bottom; }
+.te-table thead tr:last-child th { border-bottom: 2px solid var(--te-foreground); }
+.te-table th.te-numeric, .te-table td.te-number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.te-table th.te-group { text-align: center; font-size: 0.78em; letter-spacing: 0.06em; color: var(--te-muted); font-weight: 600; padding-top: calc(var(--te-pad-y) * 0.7); padding-bottom: calc(var(--te-pad-y) * 0.35); border-bottom: 1px solid var(--te-emphasis); }
+.te-table td.te-missing, .te-table td.te-suppressed { color: var(--te-muted); }
+.te-table td.te-missing::after { content: ""; display: inline-block; width: 1em; border-bottom: 1px solid var(--te-muted); vertical-align: baseline; }
+.te-table td.te-suppressed { font-style: italic; }
+.te-mark { display: inline-block; max-width: 100%; padding: 0 0.45em; border-radius: 0.35em; line-height: 1.45; }
+.te-note { display: block; color: var(--te-muted); font-size: 0.85em; }
+.te-table tr:focus-visible, .te-table td:focus-visible, .te-table th:focus-visible { outline: 2px solid var(--te-focus); outline-offset: -2px; }
+.te-footnotes { list-style: none; margin: 8px 0 0; color: var(--te-muted); font-size: 0.88em; padding: 0 var(--te-pad-x) 8px; }
+.te-footnotes sup { color: var(--te-emphasis); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .te-scroll { scroll-behavior: auto; }
+}
+@media (max-width: 640px) {
+  .te-wrap { padding: 12px; }
+  .te-title { font-size: max(20px, calc(var(--te-title-size) * 0.72)); }
+  .te-table th:first-child, .te-table td:first-child { position: sticky; left: 0; background: var(--te-surface); }
+  .te-table th:first-child { z-index: 3; }
+  .te-table td:first-child { z-index: 1; }
+}
+.te-grid-host  { width: 100%; margin-top: 14px; border: 1px solid var(--te-border); border-top: 3px solid var(--te-emphasis); border-radius: var(--te-radius); background: var(--te-surface); overflow: hidden; }
+.te-grid-host:has(.te-columns-pop:not([hidden])),  .te-grid-host:has(.te-export-pop:not([hidden]))  { overflow: visible; }
+.te-grid-host[data-layout="normal"] .te-grid { height: min(70vh, 720px); width: 100%; }
+.te-grid-host[data-layout="autoHeight"] .te-grid { width: 100%; }
+.te-grid-host[data-layout="autoHeight"] .ag-grid-scrolling-rows  { min-height: 0 !important; }
+:where(.te-grid-host) .ag-body-horizontal-scroll { height: 14px; min-height: 14px; }
+:where(.te-grid-host) .ag-body-horizontal-scroll.ag-invisible, :where(.te-grid-host) .ag-body-horizontal-scroll.ag-scrollbar-invisible { height: 0; min-height: 0; }
+:where(.te-grid-host) .te-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--te-border); background: var(--te-surface); }
+:where(.te-grid-host) .te-search, :where(.te-grid-host) .te-jump, :where(.te-grid-host) .te-column-search { border: 1px solid var(--te-border); background: var(--te-background); color: var(--te-foreground); border-radius: 999px; padding: 7px 12px; font: inherit; }
+:where(.te-grid-host) .te-search { flex: 1 1 12rem; min-width: 8rem; }
+:where(.te-grid-host) .te-jump { min-width: 9rem; max-width: 16rem; }
+:where(.te-grid-host) .te-visible, :where(.te-grid-host) .te-page, :where(.te-grid-host) .te-jump-label { display: inline-flex; align-items: center; gap: 6px; color: var(--te-label); font-size: 0.92em; white-space: nowrap; }
+:where(.te-grid-host) .te-toolbar select, :where(.te-grid-host) .te-pin-select { font: inherit; color: var(--te-foreground); background: var(--te-background); border: 1px solid var(--te-border); border-radius: 999px; padding: 6px 10px; }
+:where(.te-grid-host) .te-page-status, :where(.te-grid-host) .te-window-status, :where(.te-grid-host) .te-column-note { color: var(--te-muted); font-size: 0.85em; }
+:where(.te-grid-host) .te-search:focus-visible, :where(.te-grid-host) .te-jump:focus-visible, :where(.te-grid-host) .te-column-search:focus-visible, :where(.te-grid-host) .te-toolbar button:focus-visible, :where(.te-grid-host) .te-toolbar select:focus-visible, :where(.te-grid-host) .te-expand:focus-visible, :where(.te-grid-host) .te-export-pop button:focus-visible, :where(.te-grid-host) .te-columns-pop button:focus-visible { outline: 2px solid var(--te-focus); outline-offset: 2px; }
+:where(.te-grid-host) .te-toolbar button, :where(.te-grid-host) .te-columns-actions button, :where(.te-grid-host) .te-export-pop button { font: inherit; color: var(--te-foreground); background: transparent; border: 1px solid var(--te-border); border-radius: 999px; padding: 6px 12px; }
+:where(.te-grid-host) .te-columns-menu, :where(.te-grid-host) .te-export-menu { position: relative; z-index: 5; }
+:where(.te-grid-host) .te-columns-pop, :where(.te-grid-host) .te-export-pop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 280px; max-width: min(440px, calc(100vw - 24px)); max-height: min(440px, 70vh); overflow: auto; padding: 8px; background: var(--te-surface); color: var(--te-foreground); border: 1px solid var(--te-border); border-radius: 12px; box-shadow: 0 12px 32px color-mix(in srgb, var(--te-foreground) 16%, transparent); }
+:where(.te-grid-host) .te-columns-actions, :where(.te-grid-host) .te-export-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+:where(.te-grid-host) .te-columns-line { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; }
+:where(.te-grid-host) .te-columns-line label { display: flex; flex: 1 1 auto; gap: 8px; align-items: center; min-width: 0; padding: 4px 2px; }
+:where(.te-grid-host) .te-columns-group { margin-top: 8px; color: var(--te-label); font-size: 0.78em; letter-spacing: 0.04em; text-transform: uppercase; }
+:where(.te-grid-host) .te-column-search { width: 100%; box-sizing: border-box; }
+:where(.te-grid-host) .te-pin-select { max-width: 7.5rem; }
+:where(.te-grid-host) .te-columns { position: relative; }
+:where(.te-grid-host) .te-hscroll { overflow-x: auto; overflow-y: hidden; height: 14px; border-bottom: 1px solid var(--te-border); }
+:where(.te-grid-host) .te-hscroll[hidden] { display: none !important; }
+:where(.te-grid-host) .te-hscroll-inner { height: 1px; }
+:where(.te-grid-host) .te-live, :where(.te-grid-host) .te-export-count { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+:where(.te-grid-host) .te-export-pop p { margin: 0 0 8px; color: var(--te-muted); font-size: 0.85em; }
+:where(.te-grid-host) .ag-root-wrapper { border: 0; border-radius: 0; }
+:where(.te-grid-host) .ag-header { border-bottom: 2px solid var(--te-foreground); background: var(--te-surface); }
+:where(.te-grid-host) .ag-header-cell, :where(.te-grid-host) .ag-header-group-cell { color: var(--te-label); }
+:where(.te-grid-host) .ag-header-group-cell { border-bottom: 1px solid var(--te-emphasis); }
+:where(.te-grid-host) .ag-header-cell-text, :where(.te-grid-host) .te-header-label { overflow-wrap: break-word; }
+:where(.te-grid-host) .ag-header-cell-sortable { cursor: pointer; }
+:where(.te-grid-host) .te-header { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; width: 100%; min-width: 0; height: 100%; }
+:where(.te-grid-host) .te-header-label { min-width: 0; white-space: normal; word-break: normal; overflow-wrap: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
+:where(.te-grid-host) .te-header-mark { margin-left: 0.15em; }
+:where(.te-grid-host) .te-sort { flex: 0 0 auto; width: 0.85em; text-align: center; color: var(--te-emphasis); font-size: 0.85em; line-height: 1; }
+:where(.te-grid-host) .te-header[data-sort="none"] .te-sort { visibility: hidden; }
+.te-grid-host[data-header-case="uppercase"] .ag-header-cell-text,  .te-grid-host[data-header-case="uppercase"] .te-header-label  { text-transform: uppercase; letter-spacing: var(--te-track, 0.06em); }
+:where(.te-grid-host) .te-numeric, :where(.te-grid-host) .te-number { font-variant-numeric: tabular-nums; }
+:where(.te-grid-host) .ag-cell.te-number { justify-content: flex-end; }
+:where(.te-grid-host) .ag-cell.te-align-left { justify-content: flex-start; }
+:where(.te-grid-host) .ag-cell.te-align-center { justify-content: center; }
+:where(.te-grid-host) .ag-cell.te-align-right { justify-content: flex-end; }
+:where(.te-grid-host) .ag-cell { overflow-wrap: break-word; word-break: normal; }
+:where(.te-grid-host) .ag-row { border-bottom-color: var(--te-grid); }
+:where(.te-grid-host) .ag-row-hover { background-color: color-mix(in srgb, var(--te-foreground) 6%, var(--te-surface)); }
+:where(.te-grid-host) .ag-row-selected::before { background-color: color-mix(in srgb, var(--te-emphasis) 18%, var(--te-surface)); }
+:where(.te-grid-host) .ag-cell-focus, :where(.te-grid-host) .ag-header-cell:focus, :where(.te-grid-host) .ag-header-cell:focus-visible { outline: 2px solid var(--te-focus); outline-offset: -2px; }
+:where(.te-grid-host) .ag-pinned-left-header, :where(.te-grid-host) .ag-cell.ag-cell-last-left-pinned { border-right: 2px solid var(--te-emphasis) !important; }
+:where(.te-grid-host) .ag-header-cell-resize::after { background: var(--te-emphasis); }
+:where(.te-grid-host) .te-missing { color: var(--te-muted); }
+:where(.te-grid-host) .te-missing::after { content: ""; display: inline-block; width: 1em; border-bottom: 1px solid var(--te-muted); vertical-align: baseline; }
+:where(.te-grid-host) .te-suppressed { color: var(--te-muted); font-style: italic; }
+:where(.te-grid-host) .te-mark { display: inline-block; max-width: 100%; padding: 0 0.45em; border-radius: 0.35em; line-height: 1.45; }
+:where(.te-grid-host) .te-note { display: block; color: var(--te-muted); font-size: 0.85em; }
+:where(.te-grid-host) .te-expand, :where(.te-grid-host) .te-expand-spacer { flex: 0 0 1.7em; width: 1.7em; height: 1.7em; margin: 0; }
+:where(.te-grid-host) .te-expand { padding: 0; line-height: 1; border: 1px solid var(--te-border); border-radius: 4px; background: var(--te-surface); color: var(--te-foreground); font-weight: 600; }
+:where(.te-grid-host) .te-tree { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; }
+:where(.te-grid-host) .te-cell-text { min-width: 0; }
+:where(.te-grid-host) .te-grid .ag-row.te-parent .ag-cell { font-weight: 600; background: color-mix(in srgb, var(--te-emphasis) 12%, var(--te-surface)); }
+:where(.te-grid-host) .te-grid .ag-row.te-parent.ag-row-hover .ag-cell { background: color-mix(in srgb, var(--te-emphasis) 18%, var(--te-surface)); }
+:where(.te-grid-host) .te-grid .ag-row.te-parent.ag-row-selected .ag-cell { background: color-mix(in srgb, var(--te-emphasis) 26%, var(--te-surface)); }
+:where(.te-grid-host) .te-grid .ag-floating-filter { display: flex; align-items: center; padding: 0 6px; }
+:where(.te-grid-host) .te-grid .ag-floating-filter-full-body, :where(.te-grid-host) .te-grid .ag-floating-filter-body { width: 100%; min-width: 0; }
+:where(.te-grid-host) .te-grid .ag-floating-filter input { height: 32px !important; max-width: 100%; box-sizing: border-box; padding: 4px 28px 4px 10px !important; }
+:where(.te-grid-host) .te-grid .ag-header-group-cell-label { display: inline-flex; align-items: center; gap: 8px; }
+:where(.te-grid-host) .te-grid .ag-header-group-cell .ag-header-expand-icon { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; margin: 0; order: -1; cursor: pointer; }
+:where(.te-grid-host) .te-grid .ag-header-group-cell .ag-header-expand-icon.ag-hidden { display: none !important; }
+:where(.te-grid-host) .te-empty, :where(.te-grid-host) .ag-overlay-no-rows-wrapper { color: var(--te-muted); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.te-grid-host) .ag-row, :where(.te-grid-host) .ag-body-viewport { scroll-behavior: auto; } }
+@media (max-width: 640px) {
+  :where(.te-grid-host) .te-toolbar { padding: 8px; }
+:where(.te-grid-host) .te-search, :where(.te-grid-host) .te-jump, :where(.te-grid-host) .te-jump-label, :where(.te-grid-host) .te-visible, :where(.te-grid-host) .te-page { flex-basis: 100%; }
+:where(.te-grid-host) .te-jump { max-width: none; }
+:where(.te-grid-host) .te-columns-pop, :where(.te-grid-host) .te-export-pop { max-width: calc(100vw - 24px); }
+}
+@media print {
+  :where(.te-grid-host) .te-toolbar, :where(.te-grid-host) .te-columns-pop, :where(.te-grid-host) .te-export-pop, :where(.te-grid-host) .te-hscroll { display: none !important; }
+  .te-grid-host[data-print="fit"] .te-grid { height: auto !important; }
+}
+</style>
+</head>
+<body>
+<main class="te-wrap" data-theme="nocturne" data-design-commit="a44d2988333ed5a86762453b75086a9eb6221be2" data-renderer="ag-grid-community" data-ag-grid="36.3.0">
+
+<div class="te-grid-host" id="te-grid-host" data-layout="normal" data-renderer="ag-grid-community" data-ag-grid="36.3.0" data-dark="true" data-density="compact" data-print="bounded" data-rows="225" data-full-count="225" data-materialization="full" data-cols="4" data-theme="nocturne"><div class="te-toolbar"><input class="te-search" type="search" aria-label="Search" placeholder="Search"><label class="te-visible">Visible rows <select class="te-visible-rows" aria-label="Visible rows"><option value="auto">Auto</option><option value="10" selected>10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label><button type="button" class="te-columns" aria-expanded="false" aria-haspopup="menu">Columns</button><button type="button" class="te-copy">Copy</button><button type="button" class="te-export" aria-expanded="false" aria-haspopup="menu">Export CSV</button><button type="button" class="te-reset">Reset view</button></div><div class="te-hscroll" hidden><div class="te-hscroll-inner"></div></div><div id="te-grid" class="te-grid" role="region" aria-label="Table"></div></div>
+
+</main>
+<!-- AG Grid Community 36.3.0, MIT, Copyright 2015-2026 AG GRID LTD. TableEngine does not import Enterprise. -->
+<script src="ag-grid-community.min.js"></script>
+<script src="tableengine.js"></script>
+<script type="application/json" id="te-grid-payload">{"ag":"36.3.0","aggregation":false,"bands":[],"cells":[],"columns":[{"align":null,"field":"c0","header":"id","headerAlign":null,"headerColor":null,"headerFill":null,"headerSize":null,"headerWeight":null,"id":"id","marks":[],"max":1000,"min":235,"mode":"text","numeric":false,"path":[],"pin":null,"width":null},{"align":null,"field":"c1","header":"parent","headerAlign":null,"headerColor":null,"headerFill":null,"headerSize":null,"headerWeight":null,"id":"parent","marks":[],"max":1000,"min":235,"mode":"text","numeric":false,"path":[],"pin":null,"width":null},{"align":null,"field":"c2","header":"value","headerAlign":null,"headerColor":null,"headerFill":null,"headerSize":null,"headerWeight":null,"id":"value","marks":[],"max":1000,"min":235,"mode":"number","numeric":true,"path":[],"pin":null,"width":null},{"align":null,"field":"c3","header":"label","headerAlign":null,"headerColor":null,"headerFill":null,"headerSize":null,"headerWeight":null,"id":"label","marks":[],"max":1000,"min":235,"mode":"text","numeric":false,"path":[],"pin":null,"width":null}],"contract":"tableengine.grid","count":225,"dark":true,"density":"compact","fullCount":225,"ids":["r1","r2","r3","r4","r5","r6","r7","r8","r9","r10","r11","r12","r13","r14","r15","r16","r17","r18","r19","r20","r21","r22","r23","r24","r25","r26","r27","r28","r29","r30","r31","r32","r33","r34","r35","r36","r37","r38","r39","r40","r41","r42","r43","r44","r45","r46","r47","r48","r49","r50","r51","r52","r53","r54","r55","r56","r57","r58","r59","r60","r61","r62","r63","r64","r65","r66","r67","r68","r69","r70","r71","r72","r73","r74","r75","r76","r77","r78","r79","r80","r81","r82","r83","r84","r85","r86","r87","r88","r89","r90","r91","r92","r93","r94","r95","r96","r97","r98","r99","r100","r101","r102","r103","r104","r105","r106","r107","r108","r109","r110","r111","r112","r113","r114","r115","r116","r117","r118","r119","r120","r121","r122","r123","r124","r125","r126","r127","r128","r129","r130","r131","r132","r133","r134","r135","r136","r137","r138","r139","r140","r141","r142","r143","r144","r145","r146","r147","r148","r149","r150","r151","r152","r153","r154","r155","r156","r157","r158","r159","r160","r161","r162","r163","r164","r165","r166","r167","r168","r169","r170","r171","r172","r173","r174","r175","r176","r177","r178","r179","r180","r181","r182","r183","r184","r185","r186","r187","r188","r189","r190","r191","r192","r193","r194","r195","r196","r197","r198","r199","r200","r201","r202","r203","r204","r205","r206","r207","r208","r209","r210","r211","r212","r213","r214","r215","r216","r217","r218","r219","r220","r221","r222","r223","r224","r225"],"interaction":{"columnVisibility":true,"copy":true,"editable":false,"export":true,"filtering":true,"keyboard":true,"pageSize":50,"pagination":false,"pinning":true,"reordering":true,"resizing":true,"search":true,"selection":"single","sorting":true,"visibleRows":10,"wrapping":true},"layout":"normal","marks":[],"print":"bounded","renderer":"ag-grid-community","sort":{"value":["8039550134","797801454","924805070","2361068202","1258809472","657616519","1662580579","376868838","41454761","46164219","1577059","1152944","114535772","90608707","45074049","9849000","11439213","4853420","5773493","7305659","552747","37712505","5049269","247504495","2656032","33702731","23594623","12200431","10483751","5165775","39390799","2411658","80856","2964300","9131761","10153958","9178298","11779946","3185073","6446596","167691","3859686","1344976","10864042","5946952","1370286","54398","5583911","68372286","3715483","83287273","38471","10407351","56865","9592186","385663","5311538","84165","58984216","20330104","1682668","7099750","1883710","39846","2871585","666430","2457783","38956","623529","17877117","1827816","5519601","36687353","10578174","19061062","143826130","33860","6623183","5426740","2120461","48352528","10536632","8888822","10389799","85325965","7364438","37732836","68526000","35652307","47521","26659922","458949","17423880","1410710000","924145","281118","166506","7536100","281190067","124516650","132530","26418204","51712619","7664993","678800","35126298","38827","112630","3481145","54133798","11875","289870","5200000","45143","17727","10389635","114891199","216663","5917648","800005","71702435","1384286","104597","9816","320409","100352192","36749906","14111034","2480244","23025776","13689450","522331","28372687","5152421","19319064","850387","105789731","6182885","31165654","1847549","3470390","1230506","128691692","2484789","2697845","33787914","14405468","2153339","55339003","2311472","5493031","31195932","21104482","23769127","5022441","1248647","33635160","2963095","26159867","227882945","13954471","230871","18077573","119773","8460512","18358615","63212384","11483374","50042791","66617606","8223850","48656601","20723965","16340822","93316","45538401","107359","399440","282336","411106","12244159","211140729","38985","73038","19658835","52321152","5105525","11019931","154654","66510","11331265","17980083","6309624","117081","18124838","826353","11637398","10644851","2839786","129739759","6823613","4458759","6844146","33845617","3203794","42749","46758","179285","27515","101323","628886","1367510","46198","3388081","28300854","104917","171466990","786385","1438069596","525994","29694614","22037000","64698","40049088","336755052"]},"suppressed":{},"text":{"id":["WLD","MEA","ECS","EAS","SSF","LCN","SAS","NAC","AFG","DZA","BHR","DJI","EGY","IRN","IRQ","ISR","JOR","KWT","LBN","LBY","MLT","MAR","OMN","PAK","QAT","SAU","SYR","TUN","ARE","PSE","YEM","ALB","AND","ARM","AUT","AZE","BLR","BEL","BIH","BGR","CHI","HRV","CYP","CZE","DNK","EST","FRO","FIN","FRA","GEO","DEU","GIB","GRC","GRL","HUN","ISL","IRL","IMN","ITA","KAZ","XKX","KGZ","LVA","LIE","LTU","LUX","MDA","MCO","MNE","NLD","MKD","NOR","POL","PRT","ROU","RUS","SMR","SRB","SVK","SVN","ESP","SWE","CHE","TJK","TUR","TKM","UKR","GBR","UZB","ASM","AUS","BRN","KHM","CHN","FJI","PYF","GUM","HKG","IDN","JPN","KIR","PRK","KOR","LAO","MAC","MYS","MHL","FSM","MNG","MMR","NRU","NCL","NZL","MNP","PLW","PNG","PHL","WSM","SGP","SLB","THA","TLS","TON","TUV","VUT","VNM","AGO","BEN","BWA","BFA","BDI","CPV","CMR","CAF","TCD","COM","COD","COG","CIV","GNQ","ERI","SWZ","ETH","GAB","GMB","GHA","GIN","GNB","KEN","LSO","LBR","MDG","MWI","MLI","MRT","MUS","MOZ","NAM","NER","NGA","RWA","STP","SEN","SYC","SLE","SOM","ZAF","SSD","SDN","TZA","TGO","UGA","ZMB","ZWE","ATG","ARG","ABW","BHS","BRB","BLZ","BOL","BRA","VGB","CYM","CHL","COL","CRI","CUB","CUW","DMA","DOM","ECU","SLV","GRD","GTM","GUY","HTI","HND","JAM","MEX","NIC","PAN","PRY","PER","PRI","SXM","KNA","LCA","MAF","VCT","SUR","TTO","TCA","URY","VEN","VIR","BGD","BTN","IND","MDV","NPL","LKA","BMU","CAN","USA"],"label":["World","Middle East, North Africa, Afghanistan & Pakistan","Europe & Central Asia","East Asia & Pacific","Sub-Saharan Africa","Latin America & Caribbean","South Asia","North America","Afghanistan","Algeria","Bahrain","Djibouti","Egypt, Arab Rep.","Iran, Islamic Rep.","Iraq","Israel","Jordan","Kuwait","Lebanon","Libya","Malta","Morocco","Oman","Pakistan","Qatar","Saudi Arabia","Syrian Arab Republic","Tunisia","United Arab Emirates","West Bank and Gaza","Yemen, Rep.","Albania","Andorra","Armenia","Austria","Azerbaijan","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Channel Islands","Croatia","Cyprus","Czechia","Denmark","Estonia","Faroe Islands","Finland","France","Georgia","Germany","Gibraltar","Greece","Greenland","Hungary","Iceland","Ireland","Isle of Man","Italy","Kazakhstan","Kosovo","Kyrgyz Republic","Latvia","Liechtenstein","Lithuania","Luxembourg","Moldova","Monaco","Montenegro","Netherlands","North Macedonia","Norway","Poland","Portugal","Romania","Russian Federation","San Marino","Serbia","Slovak Republic","Slovenia","Spain","Sweden","Switzerland","Tajikistan","Turkiye","Turkmenistan","Ukraine","United Kingdom","Uzbekistan","American Samoa","Australia","Brunei Darussalam","Cambodia","China","Fiji","French Polynesia","Guam","Hong Kong SAR, China","Indonesia","Japan","Kiribati","Korea, Dem. People's Rep.","Korea, Rep.","Lao PDR","Macao SAR, China","Malaysia","Marshall Islands","Micronesia, Fed. Sts.","Mongolia","Myanmar","Naoero","New Caledonia","New Zealand","Northern Mariana Islands","Palau","Papua New Guinea","Philippines","Samoa","Singapore","Solomon Islands","Thailand","Timor-Leste","Tonga","Tuvalu","Vanuatu","Viet Nam","Angola","Benin","Botswana","Burkina Faso","Burundi","Cabo Verde","Cameroon","Central African Republic","Chad","Comoros","Congo, Dem. Rep.","Congo, Rep.","Cote d'Ivoire","Equatorial Guinea","Eritrea","Eswatini","Ethiopia","Gabon","Gambia, The","Ghana","Guinea","Guinea-Bissau","Kenya","Lesotho","Liberia","Madagascar","Malawi","Mali","Mauritania","Mauritius","Mozambique","Namibia","Niger","Nigeria","Rwanda","Sao Tome and Principe","Senegal","Seychelles","Sierra Leone","Somalia, Fed. Rep.","South Africa","South Sudan","Sudan","Tanzania","Togo","Uganda","Zambia","Zimbabwe","Antigua and Barbuda","Argentina","Aruba","Bahamas, The","Barbados","Belize","Bolivia","Brazil","British Virgin Islands","Cayman Islands","Chile","Colombia","Costa Rica","Cuba","Curacao","Dominica","Dominican Republic","Ecuador","El Salvador","Grenada","Guatemala","Guyana","Haiti","Honduras","Jamaica","Mexico","Nicaragua","Panama","Paraguay","Peru","Puerto Rico (US)","Sint Maarten (Dutch part)","St. Kitts and Nevis","St. Lucia","St. Martin (French part)","St. Vincent and the Grenadines","Suriname","Trinidad and Tobago","Turks and Caicos Islands","Uruguay","Venezuela, RB","Virgin Islands (U.S.)","Bangladesh","Bhutan","India","Maldives","Nepal","Sri Lanka","Bermuda","Canada","United States"],"parent":["","WLD","WLD","WLD","WLD","WLD","WLD","WLD","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","MEA","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","ECS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","EAS","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","SSF","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","LCN","SAS","SAS","SAS","SAS","SAS","SAS","NAC","NAC","NAC"],"value":["8039550134.0000","797801454.0000","924805070.0000","2361068202.0000","1258809472.0000","657616519.0000","1662580579.0000","376868838.0000","41454761.0000","46164219.0000","1577059.0000","1152944.0000","114535772.0000","90608707.0000","45074049.0000","9849000.0000","11439213.0000","4853420.0000","5773493.0000","7305659.0000","552747.0000","37712505.0000","5049269.0000","247504495.0000","2656032.0000","33702731.0000","23594623.0000","12200431.0000","10483751.0000","5165775.0000","39390799.0000","2411658.0000","80856.0000","2964300.0000","9131761.0000","10153958.0000","9178298.0000","11779946.0000","3185073.0000","6446596.0000","167691.0000","3859686.0000","1344976.0000","10864042.0000","5946952.0000","1370286.0000","54398.0000","5583911.0000","68372286.0000","3715483.0000","83287273.0000","38471.0000","10407351.0000","56865.0000","9592186.0000","385663.0000","5311538.0000","84165.0000","58984216.0000","20330104.0000","1682668.0000","7099750.0000","1883710.0000","39846.0000","2871585.0000","666430.0000","2457783.0000","38956.0000","623529.0000","17877117.0000","1827816.0000","5519601.0000","36687353.0000","10578174.0000","19061062.0000","143826130.0000","33860.0000","6623183.0000","5426740.0000","2120461.0000","48352528.0000","10536632.0000","8888822.0000","10389799.0000","85325965.0000","7364438.0000","37732836.0000","68526000.0000","35652307.0000","47521.0000","26659922.0000","458949.0000","17423880.0000","1410710000.0000","924145.0000","281118.0000","166506.0000","7536100.0000","281190067.0000","124516650.0000","132530.0000","26418204.0000","51712619.0000","7664993.0000","678800.0000","35126298.0000","38827.0000","112630.0000","3481145.0000","54133798.0000","11875.0000","289870.0000","5200000.0000","45143.0000","17727.0000","10389635.0000","114891199.0000","216663.0000","5917648.0000","800005.0000","71702435.0000","1384286.0000","104597.0000","9816.0000","320409.0000","100352192.0000","36749906.0000","14111034.0000","2480244.0000","23025776.0000","13689450.0000","522331.0000","28372687.0000","5152421.0000","19319064.0000","850387.0000","105789731.0000","6182885.0000","31165654.0000","1847549.0000","3470390.0000","1230506.0000","128691692.0000","2484789.0000","2697845.0000","33787914.0000","14405468.0000","2153339.0000","55339003.0000","2311472.0000","5493031.0000","31195932.0000","21104482.0000","23769127.0000","5022441.0000","1248647.0000","33635160.0000","2963095.0000","26159867.0000","227882945.0000","13954471.0000","230871.0000","18077573.0000","119773.0000","8460512.0000","18358615.0000","63212384.0000","11483374.0000","50042791.0000","66617606.0000","8223850.0000","48656601.0000","20723965.0000","16340822.0000","93316.0000","45538401.0000","107359.0000","399440.0000","282336.0000","411106.0000","12244159.0000","211140729.0000","38985.0000","73038.0000","19658835.0000","52321152.0000","5105525.0000","11019931.0000","154654.0000","66510.0000","11331265.0000","17980083.0000","6309624.0000","117081.0000","18124838.0000","826353.0000","11637398.0000","10644851.0000","2839786.0000","129739759.0000","6823613.0000","4458759.0000","6844146.0000","33845617.0000","3203794.0000","42749.0000","46758.0000","179285.0000","27515.0000","101323.0000","628886.0000","1367510.0000","46198.0000","3388081.0000","28300854.0000","104917.0000","171466990.0000","786385.0000","1438069596.0000","525994.0000","29694614.0000","22037000.0000","64698.0000","40049088.0000","336755052.0000"]},"theme":"nocturne","tree":null,"version":1,"virtualization":{"materialization":"full","paint":"virtual"},"window":{"export":"admitted","filter":"client","fullCount":225,"limit":225,"materialization":"full","offset":0,"paint":"virtual","sort":"client"}}</script>
+<script>TableEngineGrid.mount("te-grid");</script>
+</body>
+</html>

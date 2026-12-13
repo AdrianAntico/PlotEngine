@@ -2,7 +2,16 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PlotEngine · Field notes</title>
 <style>
-*{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}input{max-width:100%;cursor:text}section{margin-bottom:12px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}th{text-align:left;color:#7ae5ff;position:sticky;top:0;background:#102449}td,th{padding:8px;border-bottom:1px solid #183459;white-space:nowrap}tr:hover{background:#16355a}#rows{max-height:320px;overflow:auto}#jump{margin-left:auto}strong{color:#fff}#source{display:block;margin:14px 0}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
+*{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}section{margin-bottom:12px}#jump{margin-left:auto}strong{color:#fff}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
+#tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-bottom:1px solid #284468;padding-bottom:10px}
+[role=tablist]{display:flex;gap:6px} [role=tab]{font-weight:650;padding:8px 18px}
+[aria-selected=true]{color:#071127;background:#5bf1ce}
+iframe{border:0;width:100%;height:570px;display:block;color-scheme:dark}
+pre{background:#050c1c;border:1px solid #294563;border-radius:8px;overflow:auto;max-height:580px;padding:16px;margin:0;font:15px/1.55 Consolas,monospace;tab-size:4}
+code{font:inherit;color:#dfedff}.hljs-keyword,.hljs-literal,.hljs-built_in{color:#d4acff}.hljs-string{color:#74ecc8}.hljs-number{color:#ffca69}.hljs-comment{color:#9aafcd}.hljs-title,.hljs-attr,.hljs-params{color:#62cbff}
+#actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:14px 0}
+#actions a, #actions button{font-size:15px} #actions button{margin-left:auto}
+@media(max-width:560px){body{padding:10px}article{padding:10px}#jump{margin:0}iframe{height:700px}}
 nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
 </style>
 <header id="top">PlotEngine &nbsp; / &nbsp; Field notes <a href="treasury/index.html">Rotate the yield surface ↗</a></header>
@@ -15,9 +24,23 @@ nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
 <section id="air"><label>Origin <select id="origin"><option value="NYC">All NYC</option><option>EWR</option><option>JFK</option><option>LGA</option></select></label>
 <label>Departures per window ≥ <select id="limit"><option>100</option><option>250</option><option selected>500</option><option>1000</option></select></label></section>
 <p id="result"></p>
-<section><input type="search" id="search" placeholder="Find a record" aria-label="Filter records"><output id="count"></output><a id="jump" href="#top" onclick="window.scrollTo(0,0);return false">Back to charts ↑</a></section>
-<div id="rows"><table><thead></thead><tbody></tbody></table></div>
+<div id="tools">
+<div role="tablist" aria-label="Explore this chart">
+<button role="tab" id="records" aria-controls="tablePanel">Data</button>
+<button role="tab" id="R" aria-controls="sourcePanel">R</button>
+<button role="tab" id="py" aria-controls="sourcePanel">Python</button>
+</div>
+<output id="count"></output>
+<a id="jump" href="#top" onclick="window.scrollTo(0,0);return false">Back to charts ↑</a>
+</div>
+<div role="tabpanel" id="tablePanel" aria-labelledby="records"><iframe title="Source records" id="grid"></iframe></div>
+<div role="tabpanel" id="sourcePanel" hidden>
+<div id="actions"><a id="script" download>Download script</a><a id="inputs" download>Download chart data</a><button id="copy">Copy code</button></div>
+<p>Save both files together. Run the script in that folder with PlotEngine installed. The JSON contains the prepared series and annotations. Data shows the source records.</p>
+<pre tabindex="0"></pre>
+</div>
 </article>
+<!-- CHART_INPUTS -->
 <script src="treasury/assets/echarts.min.js"></script>
 <script src="treasury/assets/echarts-gl.min.js"></script>
 <script>
@@ -31,17 +54,50 @@ function fitMap(){
 window.addEventListener("resize",fitMap);
 const data=ATLAS_PAYLOAD;
 const $=id=>document.getElementById(id);
-let key, rows, header;
+const programs=ATLAS_CODE;
+let key,recipe,active="records";
 function cell(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
-function render(){
- const term=$("search").value.trim().toLowerCase();
- const matched=rows.filter(r=>r.join(" ").toLowerCase().includes(term));
- $("count").textContent=matched.length+" of "+rows.length+" rows";
- const tr=document.createElement("tr");header.forEach(h=>tr.append(cell("th",h.replaceAll("_"," "))));
- document.querySelector("thead").replaceChildren(tr);
- document.querySelector("tbody").replaceChildren(...matched.map(r=>{
- const tr=document.createElement("tr");r.forEach(v=>tr.append(cell("td",v)));return tr}));
- $("rows").scrollTo(0,0)
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function select(tab){
+ active=tab;
+ for(const b of tabs){b.setAttribute('aria-selected',String(b.id===tab));b.tabIndex=b.id===tab?0:-1}
+ $("tablePanel").hidden=tab!=="records";
+ $("sourcePanel").hidden=tab==="records";
+ if(tab==="records")return;
+ $("sourcePanel").setAttribute("aria-labelledby",tab);
+ const name=recipe+"."+tab;
+ document.querySelector("pre").innerHTML=programs[name];
+ document.querySelector("pre").scrollTo(0,0);
+ for(const [link,filename,value] of [
+   [$("script"),name,document.querySelector("pre code").textContent],
+   [$("inputs"),recipe+".json",JSON.parse($("marks-"+recipe).textContent)]
+ ]){
+   if(link.href)URL.revokeObjectURL(link.href);
+   link.download=filename;
+   link.href=URL.createObjectURL(new Blob([value],{type:"application/octet-stream"}))
+ }
+ $("script").textContent="Download "+name;$("copy").textContent="Copy code";
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>select(b.id);
+ b.onkeydown=e=>{
+   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+   e.preventDefault();
+   const next=tabs[e.key==="Home"?0:e.key==="End"?2:(i+(e.key==="ArrowLeft"?2:1))%3];
+   next.focus();select(next.id)
+ }
+});
+$("copy").onclick=async()=>{
+ const code=document.querySelector("pre code");
+ try {await navigator.clipboard.writeText(code.textContent);$("copy").textContent="Copied"}
+ catch {window.getSelection().selectAllChildren(code);$("copy").textContent="Selected · Ctrl/Cmd+C"}
+};
+function show(name,count){
+ recipe=name;
+ $("count").textContent=count.toLocaleString("en-US")+" records";
+ $("grid").title=data[key].title+" · "+count+" records";
+ $("grid").src="recipes/"+name+".html";
+ select(active)
 }
 function compare(){
  fitMap();
@@ -51,8 +107,7 @@ function compare(){
  .map(([o,d,x,y,n,a,m,b])=>[d,+a,+n,100*a/n,+b,+m,100*b/m,100*(b/m-a/n)]).sort((a,b)=>b[7]-a[7]);
  const first=eligible[0];
  $("result").textContent=first?$("origin").value+" · Evening rates were higher for "+eligible.filter(r=>r[7]>0).length+" of "+eligible.length+" destinations. Largest difference at "+first[0]+" ("+first[3].toFixed(1)+"% → "+first[6].toFixed(1)+"%).":"No routes meet this minimum.";
- rows=eligible.map(r=>r.map((v,i)=>[3,6,7].includes(i)?v.toFixed(2):v));
- header=["To","Late AM","AM total","AM %","Late PM","PM total","PM %","Gap (pp)"];render();
+ show("corridors-"+$("origin").value+"-"+$("limit").value,eligible.length)
 }
 let cardChart;
 function fitCard(){
@@ -74,10 +129,9 @@ function openView(){
  const d=data[key];$("chart").src=$("full").href="images/"+d.image+".png";$("chart").alt=d.guide;
  $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.id===key)));
- $("search").value="";rows=d.rows;header=d.header;
- if(key==="corridors")compare();else render();
+ if(key==="corridors")compare();else show(key,d.count);
 }
 Object.entries(data).forEach(([k,d])=>{if(k==="card-lines")document.querySelector("nav").append(cell("strong","Chart recipes"));let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
-$("origin").onchange=$("limit").onchange=compare;$("search").oninput=render;
+$("origin").onchange=$("limit").onchange=compare;
 window.onhashchange=openView;openView();
 </script></html>

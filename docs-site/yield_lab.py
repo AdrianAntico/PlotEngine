@@ -22,6 +22,11 @@ def build(folder, standalone=False):
         encoding="utf8",
     )
 
+    payload = datasets(standalone, dest)
+    assemble(dest, standalone, payload)
+
+
+def datasets(standalone=False, dest=None):
     views = [
         (
             "corridors",
@@ -162,7 +167,28 @@ def build(folder, standalone=False):
         )
         if k in recipes:
             payload[k]["option"] = recipes[k]().option
+    return payload
+
+
+def assemble(dest, standalone, payload):
+    from atlas_components import install
+
+    programs = install(dest.parent, payload)
     template = Path(__file__).with_name("atlas.html").read_text("utf8")
+    template = template.replace(
+        "ATLAS_CODE", json.dumps(programs).replace("<", r"\u003c")
+    )
+    # file:// cannot fetch adjacent JSON using XMLHttpRequest. Keep inert text
+    # blocks so a download needs neither a network nor an eagerly parsed tree.
+    marks = []
+    for f in sorted((dest.parent / "recipes").glob("*.json")):
+        value = json.dumps(f.read_text("utf8"), ensure_ascii=False).replace(
+            "<", r"\u003c"
+        )
+        marks.append(
+            f'<script id="marks-{f.stem}" type="application/json">{value}</script>'
+        )
+    template = template.replace("<!-- CHART_INPUTS -->", "\n".join(marks))
     if not standalone:
         template = template.replace('"images/"', '"../images/showcase/"')
     maps = {
