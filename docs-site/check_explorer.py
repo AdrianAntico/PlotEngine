@@ -46,6 +46,13 @@ def run(browser):
     page.locator("input[type=search]").fill("monthly temperature")
     assert page.locator("#cards a").count() == 1
     page.locator("#groups button").first.click()
+    # The queued close for Tree must not consume a new Treemap deep link.
+    page.evaluate("location.hash='tree'")
+    page.wait_for_selector("dialog[open]")
+    page.evaluate("""()=>{const modal=document.querySelector("dialog");
+        modal.close(); location.hash="treemap?theme=studio";modal.onclose();}""")
+    page.wait_for_function("document.querySelector('dialog[open] h2')?.textContent==='Treemap'")
+    page.keyboard.press("Escape")
     failed = []
     for index, card in enumerate(catalog["cards"]):
         try:

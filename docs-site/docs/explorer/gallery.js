@@ -19,7 +19,7 @@
     "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10",
     "M4 6q8-7 16 0v12q-8 7-16 0zM4 6q8 7 16 0M4 12q8 7 16 0"
   ];
-  let edited, paired=false;
+  let edited, activeHash, paired=false;
   const second=el("second");
   const pairQuery=()=>paired?"&second="+second.value:"";
   const amounts = el("edits").querySelector("input");
@@ -99,6 +99,7 @@
     const c=cards.find(x=>x.id===id);
     if (!c) {modal.close();return;}
     current=c;
+    activeHash=location.hash;
     const state=new URLSearchParams(query);
     const theme=themes.includes(state.get("theme")) ? state.get("theme") : (id==="bars"?"aurora":"nocturne");
     paired=!!c.code && themes.includes(state.get("second"));
@@ -222,7 +223,7 @@
     if (modal.open) return;
     el("mount").replaceChildren();
     el("secondmount").replaceChildren();
-    if (current && location.hash.startsWith("#"+current.id))
+    if (current && location.hash===activeHash)
       history.replaceState(null,"",location.pathname+location.search);
     draw();
   };
