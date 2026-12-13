@@ -6,19 +6,14 @@
 [![Installed package tests](https://img.shields.io/badge/tests-6%20Python%20%2B%202%20R-087a68)](.github/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](docs-site/docs/index.md)
 
-Build the same interactive chart in R and Python, refresh it with new data and share it offline.
+PlotEngine is a charting library for R and Python. Build interactive charts from your tables, refresh them with new data and share them offline.
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
-
-<a href="docs-site/docs/guides/studio.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/tour.png"><img src="docs-site/docs/images/showcase/tour.webp" alt="In Plot Studio, inspect July sales, drag the time slider to zoom and switch from Nocturne to Porcelain."></picture></a>
-
-[Plot Studio guide](docs-site/docs/guides/studio.md) · `python -m plotengine.studio` · [Recreate this tour](docs-site/tour.py) · [Still image](docs-site/docs/images/showcase/tour.png)
 
 ## Why PlotEngine?
 
 - **Move between R and Python without relearning the chart.** The [R](docs-site/docs/reference/r.md) and [Python](docs-site/docs/reference/python.md) APIs share chart names and 250 named `*Params` constructors.
 - **Choose the view that fits the question.** Explore [33 chart families](docs-site/docs/gallery/types.md), [32 themes](docs-site/docs/gallery/themes.md) and [WebGL surfaces and 3D points](docs-site/docs/guides/spatial.md) with runnable examples.
-- **Fine-tune a chart without another coding cycle.** [Plot Studio](docs-site/docs/guides/studio.md) opens saved Python charts locally so you can edit mappings and styling against a live preview.
 - **Refresh a recurring report without rebuilding it.** [Save, reopen and update](docs-site/docs/guides/refresh.md) the chart with new rows, then check the result against a fresh build.
 - **Keep a Shiny chart live.** [Send updates from a reactive observer](docs-site/docs/guides/live.md) to the chart already mounted in the app.
 - **Deliver the format your audience needs.** [Offline HTML](docs-site/docs/guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](docs-site/docs/guides/office.md) support editable charts or image fallbacks by chart type.
@@ -140,8 +135,16 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
-**Explore all 27 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+**[Explore the 27-view atlas offline](docs-site/field-data/README.md).** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
 Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields. Each view has a searchable data table and downloadable R and Python scripts.
+
+<details><summary>Preview the atlas · Data, R and Python</summary>
+
+[![July departures in the interactive data grid below the flight delay chart](docs-site/docs/images/showcase/atlas-data.png)](docs-site/field-data/README.md)
+
+[View R code](docs-site/docs/images/showcase/atlas-r.png) · [View Python code](docs-site/docs/images/showcase/atlas-python.png) · [Chart data](docs-site/atlas-components/card-bars.json)
+
+</details>
 
 **Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
 
@@ -219,10 +222,18 @@ These six previews use identical data. [Browse all 32 themes](docs-site/docs/gal
 
 [![The same rose chart in aurora, porcelain, velvet, blueprint, ember and nocturne](docs-site/docs/images/showcase/themes.png)](docs-site/docs/gallery/themes.md)
 
+## Optional Python editor
+
+Plot Studio edits one chart at a time in a local browser. Build Lines, Areas, Bars, Points, Heatmap, Candles or Forest charts visually, or open a saved Python chart. Use the R or Python API for multi-panel layouts and the full set of chart families.
+
+<a href="docs-site/docs/guides/studio.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/tour.png"><img src="docs-site/docs/images/showcase/tour.webp" alt="In Plot Studio, inspect July sales, drag the time slider to zoom and switch from Nocturne to Porcelain."></picture></a>
+
+[Plot Studio guide](docs-site/docs/guides/studio.md) · `python -m plotengine.studio` · [Recreate this tour](docs-site/tour.py) · [Still image](docs-site/docs/images/showcase/tour.png)
+
 ## Continue with your chart
 
 **Build** · [Supply your own data](docs-site/docs/guides/data.md) · [Split into panels](docs-site/docs/guides/groups.md) · [Customize with Params](docs-site/docs/guides/params.md)<br>
-**Explore** · [Plot Studio](docs-site/docs/guides/studio.md) · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)<br>
+**Explore** · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)<br>
 **Share** · [Save, reopen and embed](docs-site/docs/guides/lifecycle.md) · [Slides and documents](docs-site/docs/guides/office.md)<br>
 **Reference** · [R](docs-site/docs/reference/r.md) · [Python](docs-site/docs/reference/python.md) · [Host differences](docs-site/docs/guides/hosts.md) · [Limitations](docs-site/docs/guides/limits.md)
 

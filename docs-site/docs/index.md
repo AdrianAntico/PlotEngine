@@ -6,7 +6,6 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 
 - **Move between R and Python without relearning the chart.** The [R](reference/r.md) and [Python](reference/python.md) APIs share chart names and 250 named `*Params` constructors.
 - **Choose the view that fits the question.** Explore [33 chart families](gallery/types.md), [32 themes](gallery/themes.md) and [WebGL surfaces and 3D points](guides/spatial.md) with runnable examples.
-- **Fine-tune a chart without another coding cycle.** [Plot Studio](guides/studio.md) opens saved Python charts locally so you can edit mappings and styling against a live preview.
 - **Refresh a recurring report without rebuilding it.** [Save, reopen and update](guides/refresh.md) the chart with new rows, then check the result against a fresh build.
 - **Keep a Shiny chart live.** [Send updates from a reactive observer](guides/live.md) to the chart already mounted in the app.
 - **Deliver the format your audience needs.** [Offline HTML](guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](guides/office.md) support editable charts or image fallbacks by chart type.
