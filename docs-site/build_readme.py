@@ -35,16 +35,28 @@ GRID = [
     [("Lines","Solar nearly catches nuclear power in 2025"),("Sankey","Fossil fuels still supply 57.4% of global electricity"),("Candles","10-year Treasury yields jumped in 2022")],
     [("Bars","52% of July departures at 7 pm were delayed"),("Network","New York departures to six destinations"),("Surface3D","New York delays by hour and month")],
     [("Calendar","Central Park daily highs in 2025"),("Distribution","Winter and summer temperatures in Central Park"),("Heatmap","NASA monthly temperature anomalies from 2000 through 2025")],
-    [("Points","Earthquake magnitude versus depth"),("Pie","How astronomers found 6,063 planets"),("Treemap","Population across World Bank regions")],
+    [("Points","Earthquake magnitude and depth"),("Pie","How astronomers found 6,063 planets"),("Treemap","Population across World Bank regions")],
 ]
 def positioning(base=""):
     copy = (ROOT / "docs-site/why.md").read_text(encoding="utf8")
     for folder in ("guides/", "reference/", "gallery/"):
         copy = copy.replace("](" + folder, "](" + base + folder)
-    return copy.strip().split("\n\n## How it compares")
+    return copy.strip()
 
 
-WHY, TABLE = positioning(SITE)
+def showcase(images, scripts):
+    pictures = [
+        ("story-terrain", "The yield curve turned upside down", "In June 2023, two-year Treasuries yielded 1.06 percentage points more than ten-year Treasuries.", "fieldnotes.py", "WebGL surface of 84 monthly yield curves across 11 maturities"),
+        ("story-ocean", "Across the Atlantic", "Follow the 2025 storm tracks to see where Melissa reached 165 knots.", "fieldnotes.py", "Atlantic hurricane tracks with peak winds marked for Melissa, Erin and Humberto"),
+        ("power", "Where the world’s electricity came from", "In 2025, solar generation came within 33 TWh of nuclear power, while fossil fuels still supplied 57.4% of the total.", "power.py", "Electricity flows from nine sources into three groups"),
+        ("story-climate", "A century of warming, month by month", "Read 1,752 monthly temperature anomalies alongside the annual record to see how 2024 reached 1.28 °C above the 1951–1980 average.", "fieldnotes.py", "Annual global temperatures and a heatmap of monthly anomalies from 1880 through 2025"),
+    ]
+    return "## Chart showcase\n\n" + "\n\n".join(
+        f"### {heading}\n\n[![{alt}]({images}{slug}.png)]({scripts}{script})\n\n{caption} [Build this chart]({scripts}{script})"
+        for slug, heading, caption, script, alt in pictures
+    ) + "\n\n"
+
+WHY = positioning(SITE)
 END="""</table>
 
 [Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
@@ -80,8 +92,6 @@ chart.show()
 </td>
 </tr>
 </table>
-
-## How it compares""" + TABLE + """
 
 ## Install
 
@@ -187,7 +197,7 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 ## Real-world examples
 
 **Explore all 27 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
-Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields.
+Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields. Each view has a searchable data table and downloadable R and Python scripts.
 
 **Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
 
@@ -201,15 +211,9 @@ Change airports, follow a storm, find a planet or rotate the surface and slide t
 
 [![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/fieldnotes.py)
 
-[![Annual temperatures and 1,752 monthly anomalies show the 2024 peak of +1.28°C](docs-site/docs/images/showcase/story-climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies)
-
-[![North Atlantic hurricane tracks with the peak winds of Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/docs/gallery/real-world.md#north-atlantic-storm-tracks)
-
 | [![Which exoplanets have years shorter than ten days?](docs-site/docs/images/showcase/story-worlds.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![Two-year Treasuries yielded 106 basis points more than ten-year Treasuries in June 2023](docs-site/docs/images/showcase/story-spread.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) |
 |:---:|:---:|
 | The white line marks a ten-day orbit. Discovery methods favor different parts of this sample. | Each red bar marks a month when the shorter Treasury paid a higher yield. |
-
-[![84 monthly yield curves across 11 maturities, rendered as a WebGL surface](docs-site/docs/images/showcase/story-terrain.png)](docs-site/yield_lab.py)
 
 [Recreate the annotated charts](docs-site/fieldnotes.py) · [Inspect the sources](docs-site/real-world-gallery/SOURCES.md)
 
@@ -231,12 +235,6 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 [![Earthquakes trace a horseshoe around the Pacific and a ridge through the Atlantic](docs-site/docs/images/showcase/epicenters.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth)
 
 [Explore the ten original datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
-
-**Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
-
-[![World generation by source, 57.4% fossil fuels, 33.8% renewables and 8.8% nuclear](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
-
-[Our World in Data and Ember](docs-site/real-world-gallery/SOURCES.md#electricity) · [Explore the historical series](docs-site/docs/gallery/real-world.md#electricity-generation-by-source)
 
 ## Choose a theme
 
@@ -276,8 +274,7 @@ def render():
     # Surface the value and working commands before the gallery.
     intro, rest=page.split('## Choose a chart',1)
     grid, rest=rest.split('## Why PlotEngine?',1)
-    why, rest=rest.split('## How it compares',1)
-    comparison, rest=rest.split('## Install',1)
+    why, rest=rest.split('## Install',1)
     start, tail=rest.split('## Real-world examples',1)
     before, sculptures=intro.split('<a href="docs-site/sculptures.py">')
     benefits, preview=why.split("<table>",1)
@@ -287,7 +284,7 @@ def render():
             '## A line chart in 30 seconds'+example+
             '## Real-world examples'+tail.split('## Choose a theme')[0]+
             '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+
-            '## How it compares'+comparison+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
+            showcase(THUMBS,'docs-site/')+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":
     readme=render()
@@ -300,7 +297,7 @@ if __name__=="__main__":
     (ROOT/"README.md").write_text(readme,encoding="utf8",newline="\n")
     base = "https://github.com/AdrianAntico/PlotEngine"
     images = "https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/" + THUMBS
-    pitch, _ = positioning(base + "/blob/main/" + SITE)
+    pitch = positioning(base + "/blob/main/" + SITE)
     code = readme.rsplit("```python\n", 1)[1].split("```")[0]
     package = f"""# PlotEngine
 
@@ -316,7 +313,7 @@ pip install plotengine
 
 {pitch}
 
-[Compare PlotEngine with echarts4r, Plotly and pyecharts]({base}#how-it-compares)
+[Explore the chart showcase]({base}#chart-showcase)
 
 ## Plot two years of sales in 30 seconds
 

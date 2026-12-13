@@ -196,7 +196,7 @@ def heatmap():
         "Warmer months stand out",
         "NASA   /   Jan–Dec down each column",
         end("2000", "2025")
-        + label(240, 292, "0°C → +1.5°C vs 1951–80", SUN, 16, "center"),
+        + label(240, 292, "0 to +1.5°C · 1951–80 base", SUN, 16, "center"),
     )
 
 

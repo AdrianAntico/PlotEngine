@@ -75,14 +75,14 @@ def audit(extracted,reference):
  commit=subprocess.check_output(['git','-C',str(reference),'rev-parse','HEAD'],text=True).strip()
  sources=[{'path':f,'sha256':hashlib.sha256((reference/f).read_bytes()).hexdigest()} for f in ['R/PlotFunctions_NEW.R','R/revised_echarts4r_functions.R']]
  output={'reference_repository':'AdrianAntico/AutoPlots','reference_commit':commit,'sources':sources,'functions_parsed':len(records),'distinct_formals':len(rows),'scope':'All formals in both requested files, including helper/domain arguments; runtime evidence must be attached separately.','classifications':{str(k):sum(r['classification']==k for r in rows) for k in range(1,7)},'rows':rows}
- (ROOT/'docs-site/source/docs/AUTOPLOTS-CAPABILITY-COVERAGE.json').write_text(json.dumps(output,indent=2)+'\n',encoding='utf-8',newline='\n')
+ (ROOT/'dev/tools/AUTOPLOTS-CAPABILITY-COVERAGE.json').write_text(json.dumps(output,indent=2)+'\n',encoding='utf-8',newline='\n')
  lines=['# AutoPlots to PlotEngine capability coverage','','Reference: `'+commit+'`. Both requested R files were parsed without executing their analytical code. This matrix covers **'+str(len(rows))+' distinct formals** across **'+str(len(records))+' functions**. Helper and analytical inputs are explicitly distinguished from presentation capabilities.','','This is a route/disposition audit, **not exhaustive runtime qualification**. Missing rows remain visible. Category 2 requires an ordinary-constructor Params route; expert-only reachability is not counted as equivalent routine usability.','','| Class | Meaning | Rows |','| --- | --- | --- |']
  labels={1:'Ordinary constructor/model parameter',2:'Ordinary constructor nested Params',3:'Update-only',4:'Justified expert native boundary',5:'Upstream or reference-helper responsibility',6:'Missing or not yet resolved'}
  for k,label in labels.items():lines.append('| '+str(k)+' | '+label+' | '+str(output['classifications'][str(k)])+' |')
  lines+=['','Full source/function locations and verification tiers are in the [machine-readable matrix](AUTOPLOTS-CAPABILITY-COVERAGE.json).','','<details>','<summary>All configuration and helper dispositions</summary>','','| Reference formal | Class | PlotEngine route / disposition |','| --- | --- | --- |']
  for r in rows:lines.append('| `'+r['reference_formal']+'` | '+str(r['classification'])+' | '+str(r['route'] or r['reason']).replace('|',' / ')+' |')
  lines+=['','</details>','']
- (ROOT/'docs-site/source/docs/AUTOPLOTS-CAPABILITY-COVERAGE.md').write_text('\n'.join(lines),encoding='utf-8',newline='\n')
+ (ROOT/'dev/tools/AUTOPLOTS-CAPABILITY-COVERAGE.md').write_text('\n'.join(lines),encoding='utf-8',newline='\n')
  print(json.dumps({k:v for k,v in output.items() if k not in ('rows','sources')}))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--extracted',type=Path,required=True);p.add_argument('--reference',type=Path,required=True);a=p.parse_args();audit(a.extracted,a.reference)

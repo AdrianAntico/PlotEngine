@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from build_readme import positioning
+from build_readme import positioning, showcase
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -108,7 +108,7 @@ def main():
         represented.add(k)
     remaining=sorted(pairs.keys()-represented)
     recipes=page("guides/recipes","Composition and editing recipes","\n\n".join("## "+metadata.get(k,{}).get("title",k.replace("-"," ").capitalize())+"\n\n"+example(k) for k in remaining))
-    benefits, comparison = positioning()
+    benefits = positioning()
     intro=page("index","PlotEngine",
                "Build the same interactive chart in R and Python, refresh it with new data and share it offline."
                "\n\n## Why PlotEngine?\n\n"+benefits+"\n\n## Try the chart\n\n"
@@ -119,7 +119,7 @@ def main():
                "### Start with a single line\n\nHover over a month or drag the navigator to inspect a shorter period.\n\n"
                +embed("live/counter/index.html","Monthly counter takings")
                +"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · "
-               "[Choose a chart](gallery/types.md)\n\n## How it compares"+comparison)
+               "[Choose a chart](gallery/types.md)\n\n"+showcase("images/showcase/",REPO+"docs-site/"))
     start=[]
     for host,lang in [("R","r"),("Python","python")]:
         install = ('```r\ninstall.packages("remotes")\nremotes::install_github("AdrianAntico/PlotEngine")\n```\n\n'

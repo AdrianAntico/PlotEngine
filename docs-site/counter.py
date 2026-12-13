@@ -93,7 +93,7 @@ def comparison(frame):
                 12,
             ),
             heading(
-                f"{total:,} vs {prior:,}",
+                f"{prior:,} → {total:,}",
                 f"{lead:+d} for the year   /   {lead / prior:+.1%}",
                 12,
                 "64%",

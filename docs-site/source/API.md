@@ -40,7 +40,7 @@ Callback arguments use a `JS` suffix, such as `TooltipParams(formatterJS=JS(code
 
 [The single native authority](../../inst/schema/echarts-option-6.1.0.json), [coverage inventory](../../inst/config/plotengine-coverage-1.0.0.json), generated code and installed signatures are independently inspectable. Coverage and qualification remain explicitly incomplete where the native source/path, semantic documentation or runtime test is pending. Generated signatures alone are not product acceptance. See [migration status](MIGRATION.md).
 
-[Full typed vocabulary and installed help](docs/PARAMS-REFERENCE.md) / [Native applicability](docs/NATIVE-NAME-CONFIGURATION.md) / [AutoPlots source capability dispositions](docs/AUTOPLOTS-CAPABILITY-COVERAGE.md).
+[Full typed vocabulary and installed help](docs/PARAMS-REFERENCE.md) / [Native applicability](docs/NATIVE-NAME-CONFIGURATION.md).
 
 
 <!-- native-domain-api -->

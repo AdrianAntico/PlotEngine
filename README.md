@@ -141,7 +141,7 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 ## Real-world examples
 
 **Explore all 27 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
-Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields.
+Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields. Each view has a searchable data table and downloadable R and Python scripts.
 
 **Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
 
@@ -151,14 +151,10 @@ Change airports, follow a storm, find a planet or rotate the surface and slide t
 [Export your own map](docs-site/field-data/README.md) · [Route counts](docs-site/field-data/routes.csv) · [Hourly departures](docs-site/field-data/flights.csv) · [Explorer source](docs-site/yield_lab.py)
 [![The largest fireball in the 1990–2025 sample released nine times the energy of the next largest](docs-site/docs/images/showcase/story-entry.png)](docs-site/fieldnotes.py)
 [![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/fieldnotes.py)
-[![Annual temperatures and 1,752 monthly anomalies show the 2024 peak of +1.28°C](docs-site/docs/images/showcase/story-climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies)
-[![North Atlantic hurricane tracks with the peak winds of Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/docs/gallery/real-world.md#north-atlantic-storm-tracks)
 
 | [![Which exoplanets have years shorter than ten days?](docs-site/docs/images/showcase/story-worlds.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![Two-year Treasuries yielded 106 basis points more than ten-year Treasuries in June 2023](docs-site/docs/images/showcase/story-spread.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) |
 |:---:|:---:|
 | The white line marks a ten-day orbit. Discovery methods favor different parts of this sample. | Each red bar marks a month when the shorter Treasury paid a higher yield. |
-
-[![84 monthly yield curves across 11 maturities, rendered as a WebGL surface](docs-site/docs/images/showcase/story-terrain.png)](docs-site/yield_lab.py)
 
 [Recreate the annotated charts](docs-site/fieldnotes.py) · [Inspect the sources](docs-site/real-world-gallery/SOURCES.md)
 
@@ -178,12 +174,6 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 
 [Explore the ten original datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
 
-**Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
-
-[![World generation by source, 57.4% fossil fuels, 33.8% renewables and 8.8% nuclear](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
-
-[Our World in Data and Ember](docs-site/real-world-gallery/SOURCES.md#electricity) · [Explore the historical series](docs-site/docs/gallery/real-world.md#electricity-generation-by-source)
-
 <a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
 
 [Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
@@ -192,40 +182,35 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 
 Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 
-<table><tr><td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/card-lines.png" width="300" alt="Solar nearly catches nuclear power in 2025"><br><strong>Lines</strong></a></td><td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/card-sankey.png" width="300" alt="Fossil fuels still supply 57.4% of global electricity"><br><strong>Sankey</strong></a></td><td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/card-candles.png" width="300" alt="10-year Treasury yields jumped in 2022"><br><strong>Candles</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/card-bars.png" width="300" alt="52% of July departures at 7 pm were delayed"><br><strong>Bars</strong></a></td><td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/card-network.png" width="300" alt="New York departures to six destinations"><br><strong>Network</strong></a></td><td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/card-surface3d.png" width="300" alt="New York delays by hour and month"><br><strong>Surface3D</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/calendar.md"><img src="docs-site/docs/images/showcase/card-calendar.png" width="300" alt="Central Park daily highs in 2025"><br><strong>Calendar</strong></a></td><td align="center"><a href="docs-site/docs/charts/distribution.md"><img src="docs-site/docs/images/showcase/card-distribution.png" width="300" alt="Winter and summer temperatures in Central Park"><br><strong>Distribution</strong></a></td><td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/card-heatmap.png" width="300" alt="NASA monthly temperature anomalies from 2000 through 2025"><br><strong>Heatmap</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/card-points.png" width="300" alt="Earthquake magnitude versus depth"><br><strong>Points</strong></a></td><td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/card-pie.png" width="300" alt="How astronomers found 6,063 planets"><br><strong>Pie</strong></a></td><td align="center"><a href="docs-site/docs/charts/treemap.md"><img src="docs-site/docs/images/showcase/card-treemap.png" width="300" alt="Population across World Bank regions"><br><strong>Treemap</strong></a></td></tr></table>
+<table><tr><td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/card-lines.png" width="300" alt="Solar nearly catches nuclear power in 2025"><br><strong>Lines</strong></a></td><td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/card-sankey.png" width="300" alt="Fossil fuels still supply 57.4% of global electricity"><br><strong>Sankey</strong></a></td><td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/card-candles.png" width="300" alt="10-year Treasury yields jumped in 2022"><br><strong>Candles</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/card-bars.png" width="300" alt="52% of July departures at 7 pm were delayed"><br><strong>Bars</strong></a></td><td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/card-network.png" width="300" alt="New York departures to six destinations"><br><strong>Network</strong></a></td><td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/card-surface3d.png" width="300" alt="New York delays by hour and month"><br><strong>Surface3D</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/calendar.md"><img src="docs-site/docs/images/showcase/card-calendar.png" width="300" alt="Central Park daily highs in 2025"><br><strong>Calendar</strong></a></td><td align="center"><a href="docs-site/docs/charts/distribution.md"><img src="docs-site/docs/images/showcase/card-distribution.png" width="300" alt="Winter and summer temperatures in Central Park"><br><strong>Distribution</strong></a></td><td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/card-heatmap.png" width="300" alt="NASA monthly temperature anomalies from 2000 through 2025"><br><strong>Heatmap</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/card-points.png" width="300" alt="Earthquake magnitude and depth"><br><strong>Points</strong></a></td><td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/card-pie.png" width="300" alt="How astronomers found 6,063 planets"><br><strong>Pie</strong></a></td><td align="center"><a href="docs-site/docs/charts/treemap.md"><img src="docs-site/docs/images/showcase/card-treemap.png" width="300" alt="Population across World Bank regions"><br><strong>Treemap</strong></a></td></tr></table>
 
 [Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
-## How it compares
+## Chart showcase
 
-**Choose PlotEngine for recurring reports, especially when your team works in both R and Python.** Use the same chart and settings names in either language. When next month’s numbers arrive, [reopen the chart and refresh its data](docs-site/docs/guides/refresh.md), then share an [interactive offline copy](docs-site/docs/guides/lifecycle.md) or put it in [PowerPoint or Word](docs-site/docs/guides/office.md).
+### The yield curve turned upside down
 
-| Library | Language and settings | Chart range and 3D | Themes | Sharing and editing |
-|---|---|---|---|---|
-| **PlotEngine** | R data.table and Python Polars, matching `*Params` | 33 families plus native variants, WebGL | 32 named designs | Editable [archives](docs-site/docs/guides/refresh.md), offline folder, slides and documents |
-| [echarts4r](https://echarts4r.john-coene.com/reference/) | R data frames and pipes | ECharts, maps and GL series | Built-ins and custom themes | RDS, [HTML widgets](https://rdrr.io/cran/htmlwidgets/man/saveWidget.html), Shiny |
-| [Plotly](https://plotly.com/python/) | R lists and Python graph objects, different APIs | Statistical, scientific and [3D](https://plotly.com/python/3d-charts/) | Templates | Figure JSON, [single HTML file](https://plotly.com/python/interactive-html-export/), static images |
-| [pyecharts](https://github.com/pyecharts/pyecharts) | Python series and typed `opts` | ECharts and 3D chart classes | Named and custom themes | HTML templates and option JSON, local assets for offline use |
+[![WebGL surface of 84 monthly yield curves across 11 maturities](docs-site/docs/images/showcase/story-terrain.png)](docs-site/fieldnotes.py)
 
-**When does another library fit better?** For a pipe-first R workflow, echarts4r fits naturally. Plotly is a good fit for [Dash](https://dash.plotly.com/) or delivery as a single HTML file. For direct control of ECharts options and HTML templates in Python, consider pyecharts.
+In June 2023, two-year Treasuries yielded 1.06 percentage points more than ten-year Treasuries. [Build this chart](docs-site/fieldnotes.py)
 
-### Opening a large line chart
+### Across the Atlantic
 
-At one million points, **PlotEngine Python produced the smallest folder** and **pyecharts opened first**. If opening time matters most, check the size you actually use.
+[![Atlantic hurricane tracks with peak winds marked for Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/fieldnotes.py)
 
-Median offline render time in seconds / complete export in decimal MB.
+Follow the 2025 storm tracks to see where Melissa reached 165 knots. [Build this chart](docs-site/fieldnotes.py)
 
-| Export | 10,000 | 100,000 | 1,000,000 |
-|---|---:|---:|---:|
-| PlotEngine Python | 0.385 / 1.58 | 0.817 / 2.45 | 8.816 / 12.05 |
-| PlotEngine R | 0.405 / 2.28 | 0.803 / 3.15 | 9.165 / 12.75 |
-| echarts4r | 0.250 / 3.82 | 0.487 / 5.77 | 3.186 / 26.17 |
-| pyecharts | 0.201 / 2.26 | 0.452 / 12.67 | 2.866 / 118.57 |
-| Plotly Python (Scattergl) | 1.338 / 4.91 | 2.937 / 5.78 | 19.353 / 15.38 |
+### Where the world’s electricity came from
 
-Three new pages per size in one running headless Chromium on Windows. The clock runs from local navigation through the supplied point count, chart axes and two animation frames. It excludes construction, export and browser launch. The same signal uses each library’s own styling and controls. PlotEngine includes a zoom slider. Pyecharts uses a local ECharts script. WebGL performance depends on the machine.
+[![Electricity flows from nine sources into three groups](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
 
-[Python harness](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.py) · [R exports](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.R) · [Versions, bytes and all runs](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line-results.json)
+In 2025, solar generation came within 33 TWh of nuclear power, while fossil fuels still supplied 57.4% of the total. [Build this chart](docs-site/power.py)
+
+### A century of warming, month by month
+
+[![Annual global temperatures and a heatmap of monthly anomalies from 1880 through 2025](docs-site/docs/images/showcase/story-climate.png)](docs-site/fieldnotes.py)
+
+Read 1,752 monthly temperature anomalies alongside the annual record to see how 2024 reached 1.28 °C above the 1951–1980 average. [Build this chart](docs-site/fieldnotes.py)
 
 ## Choose a theme
 

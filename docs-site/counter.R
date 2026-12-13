@@ -39,7 +39,7 @@ chart <- NativeChart(
   TitleParams = ComponentsParams(
     heading("Counter takings", sprintf("%s added %d of the %d extra units",
       paste(best$month, collapse = " and "), sum(best$change), gain), 12),
-    heading(sprintf("%d vs %d", sum(sales$current), sum(sales$prior)),
+    heading(sprintf("%d → %d", sum(sales$prior), sum(sales$current)),
       sprintf("%+d for the year   /   %+.1f%%", gain, 100*gain/sum(sales$prior)), 12, "64%", 27, mint),
     heading("Monthly change  /  units above or below last year", "", 544, size = 16, color = "#b7cde8")),
   LegendParams = LegendParams(top = 90, left = "5%", data = c("This year", "Last year"),

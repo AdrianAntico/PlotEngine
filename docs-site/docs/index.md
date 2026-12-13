@@ -27,33 +27,28 @@ Hover over a month or drag the navigator to inspect a shorter period.
 
 [Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · [Choose a chart](gallery/types.md)
 
-## How it compares
+## Chart showcase
 
-**Choose PlotEngine for recurring reports, especially when your team works in both R and Python.** Use the same chart and settings names in either language. When next month’s numbers arrive, [reopen the chart and refresh its data](guides/refresh.md), then share an [interactive offline copy](guides/lifecycle.md) or put it in [PowerPoint or Word](guides/office.md).
+### The yield curve turned upside down
 
-| Library | Language and settings | Chart range and 3D | Themes | Sharing and editing |
-|---|---|---|---|---|
-| **PlotEngine** | R data.table and Python Polars, matching `*Params` | 33 families plus native variants, WebGL | 32 named designs | Editable [archives](guides/refresh.md), offline folder, slides and documents |
-| [echarts4r](https://echarts4r.john-coene.com/reference/) | R data frames and pipes | ECharts, maps and GL series | Built-ins and custom themes | RDS, [HTML widgets](https://rdrr.io/cran/htmlwidgets/man/saveWidget.html), Shiny |
-| [Plotly](https://plotly.com/python/) | R lists and Python graph objects, different APIs | Statistical, scientific and [3D](https://plotly.com/python/3d-charts/) | Templates | Figure JSON, [single HTML file](https://plotly.com/python/interactive-html-export/), static images |
-| [pyecharts](https://github.com/pyecharts/pyecharts) | Python series and typed `opts` | ECharts and 3D chart classes | Named and custom themes | HTML templates and option JSON, local assets for offline use |
+[![WebGL surface of 84 monthly yield curves across 11 maturities](images/showcase/story-terrain.png)](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)
 
-**When does another library fit better?** For a pipe-first R workflow, echarts4r fits naturally. Plotly is a good fit for [Dash](https://dash.plotly.com/) or delivery as a single HTML file. For direct control of ECharts options and HTML templates in Python, consider pyecharts.
+In June 2023, two-year Treasuries yielded 1.06 percentage points more than ten-year Treasuries. [Build this chart](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)
 
-### Opening a large line chart
+### Across the Atlantic
 
-At one million points, **PlotEngine Python produced the smallest folder** and **pyecharts opened first**. If opening time matters most, check the size you actually use.
+[![Atlantic hurricane tracks with peak winds marked for Melissa, Erin and Humberto](images/showcase/story-ocean.png)](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)
 
-Median offline render time in seconds / complete export in decimal MB.
+Follow the 2025 storm tracks to see where Melissa reached 165 knots. [Build this chart](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)
 
-| Export | 10,000 | 100,000 | 1,000,000 |
-|---|---:|---:|---:|
-| PlotEngine Python | 0.385 / 1.58 | 0.817 / 2.45 | 8.816 / 12.05 |
-| PlotEngine R | 0.405 / 2.28 | 0.803 / 3.15 | 9.165 / 12.75 |
-| echarts4r | 0.250 / 3.82 | 0.487 / 5.77 | 3.186 / 26.17 |
-| pyecharts | 0.201 / 2.26 | 0.452 / 12.67 | 2.866 / 118.57 |
-| Plotly Python (Scattergl) | 1.338 / 4.91 | 2.937 / 5.78 | 19.353 / 15.38 |
+### Where the world’s electricity came from
 
-Three new pages per size in one running headless Chromium on Windows. The clock runs from local navigation through the supplied point count, chart axes and two animation frames. It excludes construction, export and browser launch. The same signal uses each library’s own styling and controls. PlotEngine includes a zoom slider. Pyecharts uses a local ECharts script. WebGL performance depends on the machine.
+[![Electricity flows from nine sources into three groups](images/showcase/power.png)](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/power.py)
 
-[Python harness](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.py) · [R exports](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.R) · [Versions, bytes and all runs](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line-results.json)
+In 2025, solar generation came within 33 TWh of nuclear power, while fossil fuels still supplied 57.4% of the total. [Build this chart](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/power.py)
+
+### A century of warming, month by month
+
+[![Annual global temperatures and a heatmap of monthly anomalies from 1880 through 2025](images/showcase/story-climate.png)](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)
+
+Read 1,752 monthly temperature anomalies alongside the annual record to see how 2024 reached 1.28 °C above the 1951–1980 average. [Build this chart](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/fieldnotes.py)

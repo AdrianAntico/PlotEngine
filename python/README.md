@@ -17,7 +17,7 @@ pip install plotengine
 - **Keep a Shiny chart live.** [Send updates from a reactive observer](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/live.md) to the chart already mounted in the app.
 - **Deliver the format your audience needs.** [Offline HTML](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/office.md) support editable charts or image fallbacks by chart type.
 
-[Compare PlotEngine with echarts4r, Plotly and pyecharts](https://github.com/AdrianAntico/PlotEngine#how-it-compares)
+[Explore the chart showcase](https://github.com/AdrianAntico/PlotEngine#chart-showcase)
 
 ## Plot two years of sales in 30 seconds
 

@@ -244,7 +244,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
         theme = "nocturne", height = 860,
         TitleParams = heading(
           "Global temperature anomaly, month by month",
-          "NASA GISTEMP, land-ocean, degrees Celsius versus 1951-1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 C."
+          "NASA GISTEMP, land-ocean, degrees Celsius relative to 1951-1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 C."
         ),
         XAxisParams = XAxisParams(name = "Month", AxisLabelParams = AxisLabelParams(interval = 0)),
         YAxisParams = YAxisParams(name = "Year", AxisLabelParams = AxisLabelParams(hideOverlap = TRUE)),
@@ -288,7 +288,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
             height=860,
             TitleParams=heading(
                 "Global temperature anomaly, month by month",
-                "NASA GISTEMP, land-ocean, degrees Celsius versus 1951–1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 °C.",
+                "NASA GISTEMP, land-ocean, degrees Celsius relative to 1951–1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 °C.",
             ),
             XAxisParams=pe.XAxisParams(name="Month", AxisLabelParams=pe.AxisLabelParams(interval=0)),
             YAxisParams=pe.YAxisParams(name="Year", AxisLabelParams=pe.AxisLabelParams(hideOverlap=True)),

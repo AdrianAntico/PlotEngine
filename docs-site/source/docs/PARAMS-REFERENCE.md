@@ -268,7 +268,7 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 
 `LabelParams(formatter="{@caption}", show=True)` (Python) or `LabelParams(formatter="{@caption}", show=TRUE)` (R) uses an existing supplied caption column at construction. Named references transport that column without estimating values; positional references retain the supplied column order. A sparse Update may reference only already transported dimensions. Use an explicit replacement chart to introduce another dimension. Native mark annotations keep their own supplied data contract.
 
-## Ordinary versus typed versus JavaScript
+## Ordinary arguments, typed settings and JavaScript
 
 `Lines(data=DT, x="Month", y="Revenue", TitleParams=TitleParams(text="Revenue", subtext="Monthly", TextStyleParams=TextStyleParams(fontSize=24)))` keeps the chart construction at the top level and the heading in `TitleParams`. Visibility and text come first inside that helper.
 
@@ -278,4 +278,4 @@ See [DisplayParams and its two typed nested records](DISPLAY-PARAMS.md) for the 
 
 Native construction uses `NativeChart(SeriesParams=SeriesParams(...), AxisParams=...)`. Domain models such as data, themes, layers and Display layouts are not mechanically renamed.
 
-[AutoPlots coverage and unresolved routes](AUTOPLOTS-CAPABILITY-COVERAGE.md) distinguish signature/schema reachability from actual runtime verification.
+The capability checks distinguish signature/schema reachability from actual runtime verification.
