@@ -311,6 +311,10 @@ export function mountPlotStudio(root, options = {}) {
     catalog = await command({type: "catalog"});
     setOptions($("family"), Object.keys(catalog.families));
     setOptions($("theme"), catalog.themes, "Keep current theme");
+    for (const item of $("theme").options) {
+      const mode = catalog.modes?.[item.value];
+      if (mode) item.text = mode + "-" + item.value.replace(/-(light|dark)$/, "");
+    }
     $("data").value = JSON.stringify(sample, null, 2);
     roleControls();
     $("family").value = "Lines";

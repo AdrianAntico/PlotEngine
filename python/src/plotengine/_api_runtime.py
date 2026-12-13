@@ -509,7 +509,7 @@ def _construct(family,values):
                 raise VIError(message)
             warnings.warn(message, UserWarning, stacklevel=3)
         if not column.dtype.is_numeric():
-            raise VIError(f"VI_MAPPING: y column {name!r} must be numeric, got {column.dtype}.")
+            raise VIError(f"VI_MAPPING: y column {name!r} must be numeric, got {column.dtype}. Select a numeric column or cast it with pl.col({name!r}).cast(pl.Float64).")
     data = table
     from .group_display import compose_groups
     def build_group(subset,**settings):

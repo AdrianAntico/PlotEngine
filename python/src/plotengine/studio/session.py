@@ -161,7 +161,9 @@ class StudioSession:
         if self._allow is not None and not self._allow(kind, self._artifact, command):
             raise StudioError("The host refused this operation.", "forbidden")
         if kind == "catalog":
-            return {"families": ROLES, "themes": pe.Discover()["themes"]}
+            themes = pe.Discover()["themes"]
+            return {"families": ROLES, "themes": themes,
+                    "modes": {k: pe.Theme(k).inspect()["settings"]["mode"] for k in themes}}
         if kind == "validate":
             entry = Entry(open_archive(command["archive"])) if "archive" in command else self._build(command)
             return {"family": entry.chart.inspect()["family"]}

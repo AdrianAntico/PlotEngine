@@ -19,20 +19,22 @@ def materialize(data: pl.LazyFrame) -> pl.DataFrame:
 
 def frame(data: Any) -> pl.DataFrame:
     if isinstance(data, pl.LazyFrame):
-        raise VIError("VI_LAZY: call vi.materialize(lazy_frame) explicitly")
+        raise VIError("VI_LAZY: A lazy query has no rows yet. Pass lazy_frame.collect() to the chart.")
     if isinstance(data, pl.DataFrame):
         return data.clone()  # Shared immutable buffers; caller owns its frame.
     if type(data).__module__.split('.')[0] == 'pandas':
         try:
             return pl.from_pandas(data, include_index=False, nan_to_null=False)
         except Exception as e:
-            raise VIError("VI_PANDAS: lossless boundary conversion failed; install the pandas extra") from e
+            raise VIError("VI_PANDAS: lossless boundary conversion failed; convert to a Polars DataFrame with pl.from_pandas(data) and install pyarrow if needed") from e
     raise TypeError("VI_DATA: supply a Polars DataFrame or optional Pandas DataFrame")
 
 def columns(data: pl.DataFrame, names: list[str]) -> None:
     missing = set(names) - set(data.columns)
     if missing:
-        raise VIError(f"VI_MAPPING: missing columns {sorted(missing)}")
+        available = ", ".join(data.columns[:12]) or "(none)"
+        raise VIError(f"VI_MAPPING: missing columns {sorted(missing)}. "
+                      f"Check spelling and case against data.columns. Available columns: {available}")
 
 def scalar(value: Any, *, text: bool = False) -> Any:
     if value is None or isinstance(value, (str, bool)):

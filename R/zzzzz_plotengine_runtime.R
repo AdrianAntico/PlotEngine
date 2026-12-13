@@ -629,7 +629,7 @@
  if (is.data.frame(data)) {
   missing_names <- setdiff(c(x, y, values$group), names(data))
   if (length(missing_names))
-   stop("mapping: ", paste(missing_names, collapse = ", "), " missing from the supplied table. Available columns: ",
+   stop("mapping: ", paste(missing_names, collapse = ", "), " missing from the supplied table. Check spelling and case against names(data). Available columns: ",
         paste(utils::head(names(data), 12L), collapse = ", "), call. = FALSE)
   if (!nrow(data)) stop("No rows to plot. Check the data filter.", call. = FALSE)
   for (name in y) {

@@ -10,11 +10,12 @@ pip install plotengine
 
 ## Why PlotEngine?
 
-- **Learn one API for two languages.** [R](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/r.md) and [Python](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/python.md) share 250 named `*Params` constructors.
-- **Reuse last month’s design.** [Reopen a line chart and replace its rows](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/refresh.md) to reproduce a fresh chart’s series.
-- **Keep your table wide.** [Compare two years](https://github.com/AdrianAntico/PlotEngine/tree/main#a-line-chart-in-30-seconds) by naming both columns in a data.table or Polars frame.
-- **Find settings as you work.** [`Discover("Lines")`](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/params.md) lists typed controls for axes, titles and tooltips.
-- **Share interactivity offline.** [`Export`](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/lifecycle.md) bundles the chart and browser assets in a folder your reader can open locally.
+- **Move between R and Python without relearning the chart.** The [R](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/r.md) and [Python](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/python.md) APIs share chart names and 250 named `*Params` constructors.
+- **Choose the view that fits the question.** Explore [33 chart families](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/types.md), [32 themes](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/themes.md) and [WebGL surfaces and 3D points](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/spatial.md) with runnable examples.
+- **Fine-tune a chart without another coding cycle.** [Plot Studio](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/studio.md) opens saved Python charts locally so you can edit mappings and styling against a live preview.
+- **Refresh a recurring report without rebuilding it.** [Save, reopen and update](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/refresh.md) the chart with new rows, then check the result against a fresh build.
+- **Keep a Shiny chart live.** [Send updates from a reactive observer](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/live.md) to the chart already mounted in the app.
+- **Deliver the format your audience needs.** [Offline HTML](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/office.md) support editable charts or image fallbacks by chart type.
 
 [Compare PlotEngine with echarts4r, Plotly and pyecharts](https://github.com/AdrianAntico/PlotEngine#how-it-compares)
 
@@ -44,10 +45,16 @@ chart = pe.Lines(
     ),
 )
 
-pe.Export(chart, "counter-report")
+from pathlib import Path
+from uuid import uuid4
+out = Path("counter-report")
+if out.exists():
+    out = Path(f"counter-{uuid4().hex[:8]}")
+pe.Export(chart, out)
+print(out / "index.html")
 ```
 
-Open `counter-report/index.html` and hover over July to compare 74 this year against 46 last year.
+Open the printed `index.html` path and hover over July to compare 74 this year against 46 last year.
 Share the whole folder so the chart can load its local assets.
 
 ![Monthly counter takings for two years](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/counter.png)

@@ -1,123 +1,28 @@
 # [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
+[![PyPI target 0.1.0](https://img.shields.io/badge/PyPI%20target-0.1.0-3776ab)](python/pyproject.toml)
+[![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
+[![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![Installed package tests](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml)
+[![Installed package tests](https://img.shields.io/badge/tests-6%20Python%20%2B%202%20R-087a68)](.github/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](docs-site/docs/index.md)
 
 Build the same interactive chart in R and Python, refresh it with new data and share it offline.
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
-<a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
+<a href="docs-site/docs/guides/studio.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/tour.png"><img src="docs-site/docs/images/showcase/tour.webp" alt="In Plot Studio, inspect July sales, drag the time slider to zoom and switch from Nocturne to Porcelain."></picture></a>
 
-[Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
-
-## Choose a chart
-
-Select a chart to see the input columns, R and Python examples, and customization options.
-[Recreate these illustrations with synthetic data](docs-site/showcase.py).
-
-<table>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/lines.md">
-<img src="docs-site/docs/images/showcase/lines.png" width="300" alt="Six overlapping signals">
-<br><strong>Lines</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/bars.md">
-<img src="docs-site/docs/images/showcase/bars.png" width="300" alt="Three stacked contributions">
-<br><strong>Bars</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/points.md">
-<img src="docs-site/docs/images/showcase/points.png" width="300" alt="Three spiral clusters">
-<br><strong>Points</strong></a>
-</td>
-</tr>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/heatmap.md">
-<img src="docs-site/docs/images/showcase/heatmap.png" width="300" alt="A grid of peaks and troughs">
-<br><strong>Heatmap</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/pie.md">
-<img src="docs-site/docs/images/showcase/pie.png" width="300" alt="A radial rose with varying sector radii">
-<br><strong>Pie</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/sankey.md">
-<img src="docs-site/docs/images/showcase/sankey.png" width="300" alt="Flow between three stages">
-<br><strong>Sankey</strong></a>
-</td>
-</tr>
-<tr>
-<td align="center">
-<a href="docs-site/docs/charts/network.md">
-<img src="docs-site/docs/images/showcase/network.png" width="300" alt="Four connected communities">
-<br><strong>Network</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/candles.md">
-<img src="docs-site/docs/images/showcase/candles.png" width="300" alt="Rising and falling trading ranges">
-<br><strong>Candles</strong></a>
-</td>
-<td align="center">
-<a href="docs-site/docs/charts/surface3d.md">
-<img src="docs-site/docs/images/showcase/surface3d.png" width="300" alt="A rippling three-dimensional surface">
-<br><strong>Surface3D</strong></a>
-</td>
-</tr>
-</table>
-
-[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+[Plot Studio guide](docs-site/docs/guides/studio.md) · `python -m plotengine.studio` · [Recreate this tour](docs-site/tour.py) · [Still image](docs-site/docs/images/showcase/tour.png)
 
 ## Why PlotEngine?
 
-- **Learn one API for two languages.** [R](docs-site/docs/reference/r.md) and [Python](docs-site/docs/reference/python.md) share 250 named `*Params` constructors.
-- **Reuse last month’s design.** [Reopen a line chart and replace its rows](docs-site/docs/guides/refresh.md) to reproduce a fresh chart’s series.
-- **Keep your table wide.** [Compare two years](https://github.com/AdrianAntico/PlotEngine/tree/main#a-line-chart-in-30-seconds) by naming both columns in a data.table or Polars frame.
-- **Find settings as you work.** [`Discover("Lines")`](docs-site/docs/guides/params.md) lists typed controls for axes, titles and tooltips.
-- **Share interactivity offline.** [`Export`](docs-site/docs/guides/lifecycle.md) bundles the chart and browser assets in a folder your reader can open locally.
-
-<table>
-<tr><th>R</th><th>Python</th></tr>
-<tr>
-<td valign="top">
-
-```r
-library(PlotEngine)
-d <- data.table::data.table(
-  day = 1:3, sales = c(8, 13, 11))
-chart <- Lines(d, x="day", y="sales")
-```
-
-</td>
-<td valign="top">
-
-```python
-import plotengine as pe
-import polars as pl
-d = pl.DataFrame(dict(day=[1,2,3], sales=[8,13,11]))
-chart = pe.Lines(d, x="day", y="sales")
-```
-
-</td>
-</tr>
-</table>
-
-## How it compares
-
-| Library | Languages and frame input | Settings | Save, reopen and edit | Offline HTML |
-|---|---|---|---|---|
-| **PlotEngine** | R data.table · Python Polars | Named `*Params` | [`Save` → `Open` → `Update(data=…)`](docs-site/docs/guides/refresh.md) | Folder with local assets |
-| [echarts4r](https://echarts4r.john-coene.com/) | R data frames | Pipeable helpers and lists | RDS round trip and widget helpers | [`saveWidget`](https://rdrr.io/cran/htmlwidgets/man/saveWidget.html) |
-| [Plotly](https://plotly.com/python/px-arguments/) | [R](https://plotly.com/r/) data frames · Python includes Polars | R lists · Python graph objects | RDS in R · [figure JSON and updates](https://plotly.com/python/creating-and-updating-figures/) in Python | [Self-contained HTML](https://plotly.com/python/interactive-html-export/) |
-| [pyecharts](https://github.com/pyecharts/pyecharts) | Python · [supply series](https://github.com/pyecharts/pyecharts/blob/master/pyecharts/charts/basic_charts/line.py) | Typed `opts` classes | [Dump options](https://github.com/pyecharts/pyecharts/blob/master/pyecharts/charts/base.py) and rebuild the chart | Embed JS or supply local assets |
-
-Choose **echarts4r** for an R pipeline, **Plotly** for the [Dash ecosystem](https://dash.plotly.com/), or **pyecharts** for Python-first ECharts configuration.
-PlotEngine fits a team maintaining the same recurring chart in both languages.
+- **Move between R and Python without relearning the chart.** The [R](docs-site/docs/reference/r.md) and [Python](docs-site/docs/reference/python.md) APIs share chart names and 250 named `*Params` constructors.
+- **Choose the view that fits the question.** Explore [33 chart families](docs-site/docs/gallery/types.md), [32 themes](docs-site/docs/gallery/themes.md) and [WebGL surfaces and 3D points](docs-site/docs/guides/spatial.md) with runnable examples.
+- **Fine-tune a chart without another coding cycle.** [Plot Studio](docs-site/docs/guides/studio.md) opens saved Python charts locally so you can edit mappings and styling against a live preview.
+- **Refresh a recurring report without rebuilding it.** [Save, reopen and update](docs-site/docs/guides/refresh.md) the chart with new rows, then check the result against a fresh build.
+- **Keep a Shiny chart live.** [Send updates from a reactive observer](docs-site/docs/guides/live.md) to the chart already mounted in the app.
+- **Deliver the format your audience needs.** [Offline HTML](docs-site/docs/guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](docs-site/docs/guides/office.md) support editable charts or image fallbacks by chart type.
 
 ## Install
 
@@ -128,24 +33,53 @@ install.packages("remotes")
 remotes::install_github("AdrianAntico/PlotEngine")
 ```
 
-**Python** · The package name is `plotengine`. After the first PyPI release, install with:
+**Python 3.10+** · Install the current GitHub version with Git and access to this repository.
 
 ```sh
-pip install plotengine
+python -m pip install "git+https://github.com/AdrianAntico/PlotEngine.git#subdirectory=python"
 ```
 
-To install the current source, run `python -m pip install ./python` from the repository checkout.
+From a checkout, use `python -m pip install ./python`.
+
+<details><summary>PyPI installation after the first release</summary>
+
+`pip install plotengine`
+
+</details>
+
+Preview a chart in your interactive session.
+
+<table><tr><th>R</th><th>Python</th></tr><tr>
+<td valign="top">
+
+```r
+library(PlotEngine)
+d <- data.table::data.table(
+  day = 1:3, sales = c(8, 13, 11))
+chart <- Lines(d, x="day", y="sales")
+if (interactive()) print(chart)
+```
+
+</td><td valign="top">
+
+```python
+import plotengine as pe
+import polars as pl
+d = pl.DataFrame(dict(day=[1,2,3], sales=[8,13,11]))
+chart = pe.Lines(d, x="day", y="sales")
+chart.show()
+```
+
+</td></tr></table>
 
 ## A line chart in 30 seconds
 
 When did this shop pull ahead of last year? Plot two years of monthly takings on the same axis.
 The chart below comes from the Python example. Both examples use the same illustrative figures.
 
-[![Monthly counter takings for two years, with the widest lead in July](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
+[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
 
-<table>
-<tr><th>R · data.table</th><th>Python · Polars</th></tr>
-<tr>
+<table><tr><th>R · data.table</th><th>Python · Polars</th></tr><tr>
 <td valign="top">
 
 ```r
@@ -166,11 +100,13 @@ chart <- Lines(
   ToolboxParams = ToolboxParams(show = FALSE),
   TitleParams = TitleParams(text = "Counter takings")
 )
-Export(chart, "counter-report")
+out <- "counter-r"
+if (file.exists(out)) out <- tempfile("counter-r-", tmpdir = ".")
+Export(chart, out)
+print(file.path(out, "index.html"))
 ```
 
-</td>
-<td valign="top">
+</td><td valign="top">
 
 ```python
 import calendar
@@ -196,15 +132,75 @@ chart = pe.Lines(
     ),
 )
 
-pe.Export(chart, "counter-report")
+from pathlib import Path
+from uuid import uuid4
+out = Path("counter-report")
+if out.exists():
+    out = Path(f"counter-{uuid4().hex[:8]}")
+pe.Export(chart, out)
+print(out / "index.html")
 ```
 
-</td>
-</tr>
-</table>
+</td></tr></table>
 
-Open `counter-report/index.html`. Hover over July to compare **74 this year against 46 last year**.
+Open the printed `index.html` path. R and Python use separate folders and each rerun preserves earlier charts. Hover over July to compare **74 this year against 46 last year**. August ties July’s 28-unit lead.
 Drag the slider to isolate the autumn reversal. Share the whole export folder so the chart works offline.
+
+<a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
+
+[Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
+
+## Choose a chart
+
+Select a chart to see the input columns, R and Python examples, and customization options.
+[Recreate these illustrations with synthetic data](docs-site/showcase.py).
+
+<table>
+<tr>
+<td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/lines.png" width="300" alt="Six overlapping signals"><br><strong>Lines</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/bars.png" width="300" alt="Three stacked contributions"><br><strong>Bars</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/points.png" width="300" alt="Three spiral clusters"><br><strong>Points</strong></a></td>
+</tr>
+<tr>
+<td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/heatmap.png" width="300" alt="A grid of peaks and troughs"><br><strong>Heatmap</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/pie.png" width="300" alt="A radial rose with varying sector radii"><br><strong>Pie</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/sankey.png" width="300" alt="Flow between three stages"><br><strong>Sankey</strong></a></td>
+</tr>
+<tr>
+<td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/network.png" width="300" alt="Four connected communities"><br><strong>Network</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/candles.png" width="300" alt="Rising and falling trading ranges"><br><strong>Candles</strong></a></td>
+<td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/surface3d.png" width="300" alt="A rippling three-dimensional surface"><br><strong>Surface3D</strong></a></td></tr></table>
+
+[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+
+## How it compares
+
+| Library | Language and settings | Chart range and 3D | Themes | Sharing and editing |
+|---|---|---|---|---|
+| **PlotEngine** | R data.table and Python Polars, matching `*Params` | 33 families plus native variants, WebGL | 32 named designs | Editable [archives](docs-site/docs/guides/refresh.md), offline folder, slides and documents |
+| [echarts4r](https://echarts4r.john-coene.com/reference/) | R data frames and pipes | ECharts, maps and GL series | Built-ins and custom themes | RDS, [HTML widgets](https://rdrr.io/cran/htmlwidgets/man/saveWidget.html), Shiny |
+| [Plotly](https://plotly.com/python/) | R lists and Python graph objects, different APIs | Statistical, scientific and [3D](https://plotly.com/python/3d-charts/) | Templates | Figure JSON, [single HTML file](https://plotly.com/python/interactive-html-export/), static images |
+| [pyecharts](https://github.com/pyecharts/pyecharts) | Python series and typed `opts` | ECharts and 3D chart classes | Named and custom themes | HTML templates and option JSON, local assets for offline use |
+
+**Prefer echarts4r** for an R pipeline built around pipes. **Prefer Plotly** for [Dash](https://dash.plotly.com/) or one-file delivery. **Prefer pyecharts** for direct Python control of ECharts options and templates.
+
+### Opening a large line chart
+
+At one million points, **PlotEngine Python produced the smallest folder** and **pyecharts opened first**. If opening time matters most, check the size you actually use.
+
+Median offline render time in seconds / complete export in decimal MB.
+
+| Export | 10,000 | 100,000 | 1,000,000 |
+|---|---:|---:|---:|
+| PlotEngine Python | 0.385 / 1.58 | 0.817 / 2.45 | 8.816 / 12.05 |
+| PlotEngine R | 0.405 / 2.28 | 0.803 / 3.15 | 9.165 / 12.75 |
+| echarts4r | 0.250 / 3.82 | 0.487 / 5.77 | 3.186 / 26.17 |
+| pyecharts | 0.201 / 2.26 | 0.452 / 12.67 | 2.866 / 118.57 |
+| Plotly Python (Scattergl) | 1.338 / 4.91 | 2.937 / 5.78 | 19.353 / 15.38 |
+
+Three new pages per size in one running headless Chromium on Windows. The clock runs from local navigation through the supplied point count, chart axes and two animation frames. It excludes construction, export and browser launch. The same signal uses each library’s own styling and controls. PlotEngine includes a zoom slider. Pyecharts uses a local ECharts script. WebGL performance depends on the machine.
+
+[Python harness](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.py) · [R exports](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.R) · [Versions, bytes and all runs](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line-results.json)
 
 ## Real-world examples
 

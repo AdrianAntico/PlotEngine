@@ -6,13 +6,20 @@ SITE="docs-site/docs/"
 THUMBS=SITE+"images/showcase/"
 INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
+[![PyPI target 0.1.0](https://img.shields.io/badge/PyPI%20target-0.1.0-3776ab)](python/pyproject.toml)
+[![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
+[![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![Installed package tests](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml/badge.svg)](https://github.com/AdrianAntico/PlotEngine/actions/workflows/ci.yml)
+[![Installed package tests](https://img.shields.io/badge/tests-6%20Python%20%2B%202%20R-087a68)](.github/workflows/ci.yml)
 [![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](docs-site/docs/index.md)
 
 Build the same interactive chart in R and Python, refresh it with new data and share it offline.
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
+
+<a href="docs-site/docs/guides/studio.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/tour.png"><img src="docs-site/docs/images/showcase/tour.webp" alt="In Plot Studio, inspect July sales, drag the time slider to zoom and switch from Nocturne to Porcelain."></picture></a>
+
+[Plot Studio guide](docs-site/docs/guides/studio.md) · `python -m plotengine.studio` · [Recreate this tour](docs-site/tour.py) · [Still image](docs-site/docs/images/showcase/tour.png)
 
 <a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
 
@@ -35,7 +42,7 @@ GRID = [
 ]
 def positioning(base=""):
     copy = (ROOT / "docs-site/why.md").read_text(encoding="utf8")
-    for folder in ("guides/", "reference/"):
+    for folder in ("guides/", "reference/", "gallery/"):
         copy = copy.replace("](" + folder, "](" + base + folder)
     return copy.strip().split("\n\n## How it compares")
 
@@ -59,6 +66,7 @@ library(PlotEngine)
 d <- data.table::data.table(
   day = 1:3, sales = c(8, 13, 11))
 chart <- Lines(d, x="day", y="sales")
+if (interactive()) print(chart)
 ```
 
 </td>
@@ -69,6 +77,7 @@ import plotengine as pe
 import polars as pl
 d = pl.DataFrame(dict(day=[1,2,3], sales=[8,13,11]))
 chart = pe.Lines(d, x="day", y="sales")
+chart.show()
 ```
 
 </td>
@@ -86,20 +95,26 @@ install.packages("remotes")
 remotes::install_github("AdrianAntico/PlotEngine")
 ```
 
-**Python** · The package name is `plotengine`. After the first PyPI release, install with:
+**Python 3.10+** · Install the current GitHub version with Git and access to this repository.
 
 ```sh
-pip install plotengine
+python -m pip install "git+https://github.com/AdrianAntico/PlotEngine.git#subdirectory=python"
 ```
 
-To install the current source, run `python -m pip install ./python` from the repository checkout.
+From a checkout, use `python -m pip install ./python`.
+
+<details><summary>PyPI installation after the first release</summary>
+
+`pip install plotengine`
+
+</details>
 
 ## A line chart in 30 seconds
 
 When did this shop pull ahead of last year? Plot two years of monthly takings on the same axis.
 The chart below comes from the Python example. Both examples use the same illustrative figures.
 
-[![Monthly counter takings for two years, with the widest lead in July](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
+[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
 
 <table>
 <tr><th>R · data.table</th><th>Python · Polars</th></tr>
@@ -124,7 +139,10 @@ chart <- Lines(
   ToolboxParams = ToolboxParams(show = FALSE),
   TitleParams = TitleParams(text = "Counter takings")
 )
-Export(chart, "counter-report")
+out <- "counter-r"
+if (file.exists(out)) out <- tempfile("counter-r-", tmpdir = ".")
+Export(chart, out)
+print(file.path(out, "index.html"))
 ```
 
 </td>
@@ -154,14 +172,20 @@ chart = pe.Lines(
     ),
 )
 
-pe.Export(chart, "counter-report")
+from pathlib import Path
+from uuid import uuid4
+out = Path("counter-report")
+if out.exists():
+    out = Path(f"counter-{uuid4().hex[:8]}")
+pe.Export(chart, out)
+print(out / "index.html")
 ```
 
 </td>
 </tr>
 </table>
 
-Open `counter-report/index.html`. Hover over July to compare **74 this year against 46 last year**.
+Open the printed `index.html` path. R and Python use separate folders and each rerun preserves earlier charts. Hover over July to compare **74 this year against 46 last year**. August ties July’s 28-unit lead.
 Drag the slider to isolate the autumn reversal. Share the whole export folder so the chart works offline.
 
 ## Real-world examples
@@ -215,9 +239,23 @@ def render():
             slug=name.lower()
             if not (ROOT / THUMBS / f"{slug}.png").is_file():
                 raise FileNotFoundError(f"Run docs-site/showcase.py to generate {slug}.png")
-            rows.extend(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"])
+            rows.append("".join(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
         rows.append("</tr>")
-    return INTRO+"\n".join(rows)+"\n"+END
+    page=INTRO+"\n".join(rows)+"\n"+END
+    # Surface the value and working commands before the gallery.
+    intro, rest=page.split('## Choose a chart',1)
+    grid, rest=rest.split('## Why PlotEngine?',1)
+    why, rest=rest.split('## How it compares',1)
+    comparison, rest=rest.split('## Install',1)
+    start, tail=rest.split('## Real-world examples',1)
+    before, sculptures=intro.split('<a href="docs-site/sculptures.py">')
+    benefits, preview=why.split("<table>",1)
+    commands, example=start.split("## A line chart in 30 seconds",1)
+    return (before+'## Why PlotEngine?'+benefits+'## Install'+commands+
+            'Preview a chart in your interactive session.\n\n<table>'+preview+
+            '## A line chart in 30 seconds'+example+
+            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+
+            '## How it compares'+comparison+'## Real-world examples'+tail).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":
     readme=render()
@@ -247,7 +285,7 @@ pip install plotengine
 ```python
 {code}```
 
-Open `counter-report/index.html` and hover over July to compare 74 this year against 46 last year.
+Open the printed `index.html` path and hover over July to compare 74 this year against 46 last year.
 Share the whole folder so the chart can load its local assets.
 
 ![Monthly counter takings for two years]({images}counter.png)

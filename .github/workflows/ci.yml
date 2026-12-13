@@ -46,6 +46,7 @@ jobs:
           python -m venv wheel-env
           wheel-env/bin/python -m pip install "$wheel"
           wheel-env/bin/python "$GITHUB_WORKSPACE/dev/tools/smoke_wheel.py"
+          wheel-env/bin/python "$GITHUB_WORKSPACE/dev/tools/first_chart.py" python
           if [ "${{ matrix.python }}" = "3.12" ]; then
             python -m pip install "readme-renderer[md]==44.0" "$wheel"
             python "$GITHUB_WORKSPACE/dev/tools/check_pypi_page.py"
@@ -87,4 +88,5 @@ jobs:
         run: |
           R CMD build "$GITHUB_WORKSPACE"
           R CMD INSTALL PlotEngine_*.tar.gz
+          python "$GITHUB_WORKSPACE/dev/tools/first_chart.py" r
           Rscript -e 'library(PlotEngine); testthat::test_dir(file.path(Sys.getenv("GITHUB_WORKSPACE"),"tests","testthat"),package="PlotEngine",load_package="installed",reporter="summary",stop_on_failure=TRUE)'
