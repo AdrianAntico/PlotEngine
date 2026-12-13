@@ -19,12 +19,12 @@ FRAME_NOTE = ('PlotEngine accepts both **pandas and Polars DataFrames**. '
 
 INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
-[![Python package 0.3.0](https://img.shields.io/badge/plotengine-0.3.0-3776ab)](python/pyproject.toml)
+[![PyPI version](https://img.shields.io/pypi/v/plotengine)](https://pypi.org/project/plotengine/)
 [![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
 [![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Installed package tests](https://img.shields.io/badge/tests-6%20Python%20%2B%202%20R-087a68)](.github/workflows/ci.yml)
-[![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](docs-site/docs/index.md)
+[![Documentation](https://img.shields.io/badge/docs-R%20%7C%20Python-indigo)](https://adrianantico.github.io/PlotEngine/)
 
 PlotEngine is a charting library for R and Python. Build interactive charts from your tables, refresh them with new data and share them offline.
 
