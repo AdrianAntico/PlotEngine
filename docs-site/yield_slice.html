@@ -1,0 +1,52 @@
+<style>
+body{background:#071127!important;color:#ecf6ff!important;padding:0 22px!important;font:15px system-ui!important}
+#yield-title {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px}
+#yield-title strong{font-size:21px}#yield-title span{color:#bacee7}
+.vi-resize-handle{display:none!important}
+#curve{margin:auto;padding:10px 0 16px;border-top:1px solid #274264}
+#curve button{border:1px solid #45608a;background:#102547;color:white;font:inherit;cursor:pointer;padding:6px 12px;border-radius:6px}
+#curve button:hover,#curve button[aria-pressed=true]{background:#75dcff;color:#041431}
+#curve input{width:100%;accent-color:#56efcf;margin:14px 0}
+#curve header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#curve output{font-weight:700;font-variant-numeric:tabular-nums;margin-right:auto}
+#curve #terms{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+#terms div{color:#071127;padding:6px 2px;border-radius:5px;text-align:center;font-weight:700}
+#terms small{display:block;font-size:12px}
+@media(max-width:880px){#curve #terms{grid-template-columns:repeat(4,1fr)}}
+</style>
+<section id="yield-title"><strong>When did two years yield more than ten?</strong><span>FRED  /  2019–25  ·  Drag to rotate</span></section>
+<section id="curve">
+<div style="color:#b9cfea;margin-bottom:8px">Left to right · Jan 2019 – Dec 2025 &nbsp; / &nbsp; Front to back · 1 month – 30 years &nbsp; / &nbsp; Higher and warmer · higher yield</div>
+<header><output id="answer" for="period" aria-live="polite"></output>
+<button data-month="2020-07">Jul 2020</button><button data-month="2023-06">Jun 2023</button><button data-month="2025-12">Dec 2025</button></header>
+<input type="range" id="period" aria-label="Month" value="53" min="0" max="83">
+<div id="terms"></div>
+</section>
+<script>
+(()=>{
+const records=MONTHLY_RECORDS, get=id=>document.getElementById(id);
+document.body.prepend(get("yield-title"));
+const slider=get("period"), buttons=document.querySelectorAll("#curve button");
+function update(){
+ const [month,...rates]=records[Number(slider.value)];
+ const bp=Math.round(100*(rates[4]-rates[8]));
+ get("answer").textContent=month+"   ·   "+(bp===0?"Two and ten years tied":(bp>0?"Two":"Ten")+" years yielded "+Math.abs(bp)+" bp more");
+ slider.setAttribute("aria-valuetext",month);
+ buttons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.month===month));
+ get("terms").replaceChildren(...rates.map((v,i)=>{
+  const cell=document.createElement("div"), term=document.createElement("small");
+  term.textContent=["1 mo","3 mo","6 mo","1 yr","2 yr","3 yr","5 yr","7 yr","10 yr","20 yr","30 yr"][i];
+  cell.append(term,v.toFixed(2)+"%");
+  cell.style.background="hsl("+(205-31*v)+" 86% 72%)";
+  if(i===4||i===8)cell.style.outline="2px solid #fff";
+  return cell;
+ }));
+ const instance=echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));
+ if(instance)instance.setOption({series:[{type:"surface"},{id:"slice",type:"line3D",silent:true,
+  data:rates.map((v,i)=>[Number(slider.value),i,v]),lineStyle:{color:"#fff",width:6}}]});
+}
+slider.oninput=update;
+buttons.forEach(b=>b.onclick=()=>{slider.value=records.findIndex(r=>r[0]===b.dataset.month);update()});
+window.addEventListener("load",()=>setTimeout(update,300));
+})();
+</script>

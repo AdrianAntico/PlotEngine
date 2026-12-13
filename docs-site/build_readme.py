@@ -27,7 +27,7 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 
 ## Choose a chart
 
-Select a chart to see the input columns, R and Python examples, and customization options.
+<details><summary>Browse nine chart types with complete R and Python examples</summary>\n
 [Recreate these illustrations with synthetic data](docs-site/showcase.py).
 
 <table>
@@ -91,7 +91,7 @@ chart.show()
 **R** · Install the GitHub package. On Windows, install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version first.
 
 ```r
-install.packages("remotes")
+install.packages("remotes", repos="https://cloud.r-project.org")
 remotes::install_github("AdrianAntico/PlotEngine")
 ```
 
@@ -167,9 +167,7 @@ chart = pe.Lines(
     theme="nocturne", height=350,
     smooth=True,
     ToolboxParams=pe.ToolboxParams(show=False),
-    TitleParams=pe.TitleParams(
-        text="Counter takings"
-    ),
+    TitleParams=pe.TitleParams(text="Counter takings"),
 )
 
 from pathlib import Path
@@ -190,16 +188,51 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
+**Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
+
+[![New York departure delay differences for 37 destinations with at least 500 departures per window](docs-site/docs/images/showcase/story-corridors.png)](docs-site/field-data/routes.csv)
+
+[![Compare departure delays by local hour and month across Newark, JFK and LaGuardia](docs-site/docs/images/showcase/story-flight.png)](docs-site/field-data/flights.csv)
+
+[Change the airport and sample minimum offline](docs-site/yield_lab.py) · [See the data and definitions](docs-site/field-data/README.md)
+
+[![The largest fireball in the 1990–2025 sample released nine times the energy of the next largest](docs-site/docs/images/showcase/story-entry.png)](docs-site/field-data/fire.csv)
+
+[![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/field-data/sun.csv)
+
+[![Annual temperatures and 1,752 monthly anomalies show the 2024 peak of +1.28°C](docs-site/docs/images/showcase/story-climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies)
+
+[![North Atlantic hurricane tracks with the peak winds of Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/docs/gallery/real-world.md#north-atlantic-storm-tracks)
+
+| [![Which exoplanets have years shorter than ten days?](docs-site/docs/images/showcase/story-worlds.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![Two-year Treasuries yielded 106 basis points more than ten-year Treasuries in June 2023](docs-site/docs/images/showcase/story-spread.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) |
+|:---:|:---:|
+| The white line marks a ten-day orbit. Discovery methods favor different parts of this sample. | Each red bar marks a month when the shorter Treasury paid a higher yield. |
+
+[![84 monthly yield curves across 11 maturities, rendered as a WebGL surface](docs-site/docs/images/showcase/story-terrain.png)](docs-site/yield_lab.py)
+
+**Explore all 15 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+Follow a storm, inspect a month, find a planet or rotate the surface and slide through seven years of yields.
+
+[Recreate the annotated charts](docs-site/fieldnotes.py) · [Inspect the sources](docs-site/real-world-gallery/SOURCES.md)
+
+<details><summary>Four more investigations · seasonal CO₂, population, income and longevity</summary>
+
+[![Comparing the same months across decades reveals the annual carbon cycle](docs-site/docs/images/showcase/story-carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide)
+
+[![East Asia and Pacific plus South Asia account for half the population in the sample](docs-site/docs/images/showcase/story-people.png)](docs-site/docs/gallery/real-world.md#world-population-by-region)
+
+[![Life expectancy against GDP per capita for 197 economies](docs-site/docs/images/showcase/story-income.png)](docs-site/docs/gallery/real-world.md#income-and-well-being)
+
+[![Country life expectancy ranges within each region](docs-site/docs/images/showcase/story-longevity.png)](docs-site/docs/gallery/real-world.md#life-expectancy-by-country)
+
+</details>
+
 **Can you spot the edges of tectonic plates without a basemap?** Each dot marks a USGS earthquake.
 Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to under 300 km, and pink 300 km or deeper.
 
 [![Earthquakes trace a horseshoe around the Pacific and a ridge through the Atlantic](docs-site/docs/images/showcase/epicenters.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth)
 
-| [![Planet radius versus orbital period on log scales](docs-site/docs/images/showcase/planets.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![US Treasury yields across eleven maturities](docs-site/docs/images/showcase/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Monthly global temperature anomalies, cool blue to warm pink](docs-site/docs/images/showcase/climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies) |
-|:---:|:---:|:---:|
-| Compare discovery methods on two log scales. | Look for the years when long and short rates diverged. | Each column is a year, January at the top. |
-
-[Explore all ten datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
+[Explore the ten original datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
 
 **Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
 
@@ -254,11 +287,18 @@ def render():
     return (before+'## Why PlotEngine?'+benefits+'## Install'+commands+
             'Preview a chart in your interactive session.\n\n<table>'+preview+
             '## A line chart in 30 seconds'+example+
-            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+
-            '## How it compares'+comparison+'## Real-world examples'+tail).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
+            '## Real-world examples'+tail.split('## Choose a theme')[0]+
+            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+'</details>\n\n'+
+            '## How it compares'+comparison+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":
     readme=render()
+    for token in ("<td","<tr>","</tr>","</table>"):
+        readme=readme.replace(">\n"+token,">"+token)
+    readme=readme.replace(")\n\n[![",")\n[![").replace("```\n\n</td>","```\n</td>")
+    for section in ("Explore","Share"):
+        readme=readme.replace("\n\n**"+section+"**","<br>\n**"+section+"**")
+    readme=readme.replace("\n\n[Recreate these illustrations", "\n[Recreate these illustrations")
     (ROOT/"README.md").write_text(readme,encoding="utf8",newline="\n")
     base = "https://github.com/AdrianAntico/PlotEngine"
     images = "https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/" + THUMBS
@@ -292,9 +332,9 @@ Share the whole folder so the chart can load its local assets.
 
 ## Explore real data
 
-See how 2,031 earthquakes trace the edges of tectonic plates. Dot size encodes magnitude and color encodes depth.
+Follow 13 storms across the North Atlantic. The brightest pink segments mark winds of at least 137 knots.
 
-![Earthquakes by location, depth and magnitude]({images}epicenters.png)
+![Atlantic storms in 2025 with peak winds annotated]({images}story-ocean.png)
 
 [Explore the gallery]({base}/blob/main/docs-site/docs/gallery/real-world.md) · [PlotEngine on GitHub]({base}) · [Apache License 2.0]({base}/blob/main/LICENSE)
 """

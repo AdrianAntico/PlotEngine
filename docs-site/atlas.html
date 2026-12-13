@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlotEngine · Field notes</title>
+<style>
+*{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}input{max-width:100%;cursor:text}section{margin-bottom:12px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}th{text-align:left;color:#7ae5ff;position:sticky;top:0;background:#102449}td,th{padding:8px;border-bottom:1px solid #183459;white-space:nowrap}tr:hover{background:#16355a}#rows{max-height:320px;overflow:auto}#jump{margin-left:auto}strong{color:#fff}#source{display:block;margin:14px 0}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
+</style>
+<header id="top">PlotEngine &nbsp; / &nbsp; Field notes <a href="treasury/index.html">Rotate the yield surface ↗</a></header>
+<nav aria-label="Find a chart"></nav>
+<div id="frame" style="overflow:hidden"><div id="map" style="width:1040px;height:608px;transform-origin:top left"></div></div>
+<a id="full" title="View at full size"><img id="chart" alt=""></a>
+<article>
+<p id="guide"></p>
+<section id="air"><label>Origin <select id="origin"><option value="NYC">All NYC</option><option>EWR</option><option>JFK</option><option>LGA</option></select></label>
+<label>Departures per window ≥ <select id="limit"><option>100</option><option>250</option><option selected>500</option><option>1000</option></select></label></section>
+<p id="result"></p>
+<section><input type="search" id="search" placeholder="Find a record" aria-label="Filter records"><output id="count"></output><a id="jump" href="#top" onclick="window.scrollTo(0,0);return false">Back to charts ↑</a></section>
+<div id="rows"><table><thead></thead><tbody></tbody></table></div>
+</article>
+<script src="treasury/assets/echarts.min.js"></script>
+<script>
+const maps=ROUTE_OPTIONS;
+let plot;
+function fitMap(){
+ const k=document.getElementById("frame").clientWidth/1040;
+ document.getElementById("map").style.transform="scale("+k+")";
+ document.getElementById("frame").style.height=(608*k)+"px";
+}
+window.addEventListener("resize",fitMap);
+const data=ATLAS_PAYLOAD;
+const $=id=>document.getElementById(id);
+let key, rows, header;
+function cell(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function render(){
+ const term=$("search").value.trim().toLowerCase();
+ const matched=rows.filter(r=>r.join(" ").toLowerCase().includes(term));
+ $("count").textContent=matched.length+" of "+rows.length+" rows";
+ const tr=document.createElement("tr");header.forEach(h=>tr.append(cell("th",h.replaceAll("_"," "))));
+ document.querySelector("thead").replaceChildren(tr);
+ document.querySelector("tbody").replaceChildren(...matched.map(r=>{
+ const tr=document.createElement("tr");r.forEach(v=>tr.append(cell("td",v)));return tr}));
+ $("rows").scrollTo(0,0)
+}
+function compare(){
+ fitMap();
+ plot??=echarts.init($("map"));
+ plot.setOption(maps[$("origin").value+"-"+$("limit").value],{notMerge:true});
+ const eligible=data.corridors.rows.filter(([o,d,x,y,n,a,m,b])=>o===$("origin").value&&Math.min(n,m)>=+$("limit").value)
+ .map(([o,d,x,y,n,a,m,b])=>[d,+a,+n,100*a/n,+b,+m,100*b/m,100*(b/m-a/n)]).sort((a,b)=>b[7]-a[7]);
+ const first=eligible[0];
+ $("result").textContent=first?$("origin").value+" · Evening rates were higher for "+eligible.filter(r=>r[7]>0).length+" of "+eligible.length+" destinations. Largest difference at "+first[0]+" ("+first[3].toFixed(1)+"% → "+first[6].toFixed(1)+"%).":"No routes meet this minimum.";
+ rows=eligible.map(r=>r.map((v,i)=>[3,6,7].includes(i)?v.toFixed(2):v));
+ header=["To","Late AM","AM total","AM %","Late PM","PM total","PM %","Gap (pp)"];render();
+}
+function openView(){
+ key=Object.hasOwn(data,location.hash.slice(1))?location.hash.slice(1):"corridors";
+ $("frame").hidden=key!=="corridors";$("full").hidden=key==="corridors";
+ const d=data[key];$("chart").src=$("full").href="images/"+d.image+".png";$("chart").alt=d.guide;
+ $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.id===key)));
+ $("search").value="";rows=d.rows;header=d.header;
+ if(key==="corridors")compare();else render();
+}
+Object.entries(data).forEach(([k,d])=>{let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
+$("origin").onchange=$("limit").onchange=compare;$("search").oninput=render;
+window.onhashchange=openView;openView();
+</script></html>

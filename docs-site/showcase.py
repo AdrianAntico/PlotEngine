@@ -10,7 +10,13 @@ import random
 import tempfile
 
 import plotengine as pe
-from playwright.sync_api import sync_playwright
+
+
+def sync_playwright():
+    # Chart authorship and documentation builds need no browser.
+    from playwright.sync_api import sync_playwright as launch
+    return launch()
+
 
 OUT = Path(__file__).resolve().parent / "docs/images/showcase"
 BG = "#071127"

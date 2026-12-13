@@ -114,7 +114,36 @@ def run(browser):
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not failed and not errors, (failed,errors)
+    check_views(page, SITE)
+    assert not errors, errors
     print("Verified 60 previews, 32 theme choices, language switching, numeric edits, URL replay and CSV.")
+
+
+def check_views(page, site):
+    page.set_viewport_size({"width":1120,"height":940})
+    page.goto((site/"live/atlas.html").as_uri())
+    assert "37 of 37" in page.locator("#result").inner_text()
+    assert page.locator("tbody tr").first.inner_text().split() == ["MDW","122","1298","9.40","541","1114","48.56","39.16"]
+    page.select_option("#origin","JFK")
+    assert "JFK" in page.locator("#result").inner_text()
+    assert page.evaluate("plot.getOption().series.length") > 36
+    assert "of 18 destinations" in page.locator("#result").inner_text()
+    assert page.locator("nav button").count()==15
+    for button in page.locator("nav button").all():
+        button.click()
+        page.wait_for_function("document.querySelector('nav [aria-current=true]').id===location.hash.slice(1)")
+        page.wait_for_function("document.querySelector('img').naturalWidth>0")
+        assert page.locator("tbody tr").count()>0
+    page.click("#ocean")
+    page.fill("#search","melissa")
+    page.wait_for_function("document.querySelector('tbody').innerText.includes('165')")
+    page.goto((site/"live/treasury/index.html").as_uri())
+    page.wait_for_selector("#terms div")
+    for button, text, index in zip(page.locator("#curve button").all(), ["Ten years yielded 44","Two years yielded 106","Ten years yielded 71"],[18,53,83]):
+        button.click()
+        assert text in page.locator("#answer").inner_text()
+        assert page.evaluate("""echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'))
+            .getOption().series[1].data[0][0]""")==index
 
 
 if __name__ == "__main__":

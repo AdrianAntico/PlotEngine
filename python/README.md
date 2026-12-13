@@ -40,9 +40,7 @@ chart = pe.Lines(
     theme="nocturne", height=350,
     smooth=True,
     ToolboxParams=pe.ToolboxParams(show=False),
-    TitleParams=pe.TitleParams(
-        text="Counter takings"
-    ),
+    TitleParams=pe.TitleParams(text="Counter takings"),
 )
 
 from pathlib import Path
@@ -61,8 +59,8 @@ Share the whole folder so the chart can load its local assets.
 
 ## Explore real data
 
-See how 2,031 earthquakes trace the edges of tectonic plates. Dot size encodes magnitude and color encodes depth.
+Follow 13 storms across the North Atlantic. The brightest pink segments mark winds of at least 137 knots.
 
-![Earthquakes by location, depth and magnitude](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/epicenters.png)
+![Atlantic storms in 2025 with peak winds annotated](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/story-ocean.png)
 
 [Explore the gallery](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/real-world.md) · [PlotEngine on GitHub](https://github.com/AdrianAntico/PlotEngine) · [Apache License 2.0](https://github.com/AdrianAntico/PlotEngine/blob/main/LICENSE)

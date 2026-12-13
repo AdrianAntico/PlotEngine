@@ -17,7 +17,9 @@ assert len(programs) == (3 if language == "r" else 2)
 with tempfile.TemporaryDirectory() as folder:
     script = Path(folder)/("readme."+language)
     # The package has already been installed into this job's clean test environment.
-    script.write_text("\n".join([programs[0],programs[-1],programs[-1]]),encoding="utf8")
+    preview, export = [code for code in programs if "Lines(" in code]
+    assert "Export(" in export and "Export(" not in preview
+    script.write_text("\n".join([preview, export, export]),encoding="utf8")
     runner = ["Rscript"] if language == "r" else [sys.executable, "-I"]
     subprocess.run([*runner,script],cwd=folder,check=True)
     exports = list(Path(folder).glob("counter*/index.html"))

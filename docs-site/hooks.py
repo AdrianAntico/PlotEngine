@@ -28,6 +28,13 @@ def on_files(files, config):
     global temp
     temp=tempfile.TemporaryDirectory()
     output=Path(temp.name)
+    import sys
+    sys.path.insert(0, str(SITE))
+    try:
+        from yield_lab import build
+        build(output)
+    finally:
+        sys.path.pop(0)
     for slug,key in [("counter","lines-single-minimal"),("density","distribution-facet"),("theme","theme-aurora")]:
         script=ROOT/"inst/examples/plotengine/readme"/(key+".py")
         chart=runpy.run_path(str(script))["chart"]

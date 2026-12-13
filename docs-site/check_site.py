@@ -90,6 +90,8 @@ def main():
     def require(path):
         if path not in seen:
             errors.append(f"Unreachable from Home: {path}")
+    require("live/atlas.html")
+    require("live/treasury/index.html")
     def load(path):
         return json.loads((ROOT / path).read_text(encoding="utf8"))
     families = load("inst/schema/echarts-option-6.1.0.json")["public_api"]["charts"]

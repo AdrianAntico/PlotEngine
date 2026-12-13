@@ -1,5 +1,4 @@
 # [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
-
 [![PyPI target 0.1.0](https://img.shields.io/badge/PyPI%20target-0.1.0-3776ab)](python/pyproject.toml)
 [![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
 [![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
@@ -29,7 +28,7 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 **R** · Install the GitHub package. On Windows, install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your R version first.
 
 ```r
-install.packages("remotes")
+install.packages("remotes", repos="https://cloud.r-project.org")
 remotes::install_github("AdrianAntico/PlotEngine")
 ```
 
@@ -49,8 +48,7 @@ From a checkout, use `python -m pip install ./python`.
 
 Preview a chart in your interactive session.
 
-<table><tr><th>R</th><th>Python</th></tr><tr>
-<td valign="top">
+<table><tr><th>R</th><th>Python</th></tr><tr><td valign="top">
 
 ```r
 library(PlotEngine)
@@ -59,7 +57,6 @@ d <- data.table::data.table(
 chart <- Lines(d, x="day", y="sales")
 if (interactive()) print(chart)
 ```
-
 </td><td valign="top">
 
 ```python
@@ -69,7 +66,6 @@ d = pl.DataFrame(dict(day=[1,2,3], sales=[8,13,11]))
 chart = pe.Lines(d, x="day", y="sales")
 chart.show()
 ```
-
 </td></tr></table>
 
 ## A line chart in 30 seconds
@@ -79,8 +75,7 @@ The chart below comes from the Python example. Both examples use the same illust
 
 [![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
 
-<table><tr><th>R · data.table</th><th>Python · Polars</th></tr><tr>
-<td valign="top">
+<table><tr><th>R · data.table</th><th>Python · Polars</th></tr><tr><td valign="top">
 
 ```r
 library(PlotEngine)
@@ -105,7 +100,6 @@ if (file.exists(out)) out <- tempfile("counter-r-", tmpdir = ".")
 Export(chart, out)
 print(file.path(out, "index.html"))
 ```
-
 </td><td valign="top">
 
 ```python
@@ -127,9 +121,7 @@ chart = pe.Lines(
     theme="nocturne", height=350,
     smooth=True,
     ToolboxParams=pe.ToolboxParams(show=False),
-    TitleParams=pe.TitleParams(
-        text="Counter takings"
-    ),
+    TitleParams=pe.TitleParams(text="Counter takings"),
 )
 
 from pathlib import Path
@@ -140,11 +132,56 @@ if out.exists():
 pe.Export(chart, out)
 print(out / "index.html")
 ```
-
 </td></tr></table>
 
 Open the printed `index.html` path. R and Python use separate folders and each rerun preserves earlier charts. Hover over July to compare **74 this year against 46 last year**. August ties July’s 28-unit lead.
 Drag the slider to isolate the autumn reversal. Share the whole export folder so the chart works offline.
+
+## Real-world examples
+
+**Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
+
+[![New York departure delay differences for 37 destinations with at least 500 departures per window](docs-site/docs/images/showcase/story-corridors.png)](docs-site/field-data/routes.csv)
+[![Compare departure delays by local hour and month across Newark, JFK and LaGuardia](docs-site/docs/images/showcase/story-flight.png)](docs-site/field-data/flights.csv)
+
+[Change the airport and sample minimum offline](docs-site/yield_lab.py) · [See the data and definitions](docs-site/field-data/README.md)
+[![The largest fireball in the 1990–2025 sample released nine times the energy of the next largest](docs-site/docs/images/showcase/story-entry.png)](docs-site/field-data/fire.csv)
+[![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/field-data/sun.csv)
+[![Annual temperatures and 1,752 monthly anomalies show the 2024 peak of +1.28°C](docs-site/docs/images/showcase/story-climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies)
+[![North Atlantic hurricane tracks with the peak winds of Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/docs/gallery/real-world.md#north-atlantic-storm-tracks)
+
+| [![Which exoplanets have years shorter than ten days?](docs-site/docs/images/showcase/story-worlds.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![Two-year Treasuries yielded 106 basis points more than ten-year Treasuries in June 2023](docs-site/docs/images/showcase/story-spread.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) |
+|:---:|:---:|
+| The white line marks a ten-day orbit. Discovery methods favor different parts of this sample. | Each red bar marks a month when the shorter Treasury paid a higher yield. |
+
+[![84 monthly yield curves across 11 maturities, rendered as a WebGL surface](docs-site/docs/images/showcase/story-terrain.png)](docs-site/yield_lab.py)
+
+**Explore all 15 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+Follow a storm, inspect a month, find a planet or rotate the surface and slide through seven years of yields.
+
+[Recreate the annotated charts](docs-site/fieldnotes.py) · [Inspect the sources](docs-site/real-world-gallery/SOURCES.md)
+
+<details><summary>Four more investigations · seasonal CO₂, population, income and longevity</summary>
+
+[![Comparing the same months across decades reveals the annual carbon cycle](docs-site/docs/images/showcase/story-carbon.png)](docs-site/docs/gallery/real-world.md#atmospheric-carbon-dioxide)
+[![East Asia and Pacific plus South Asia account for half the population in the sample](docs-site/docs/images/showcase/story-people.png)](docs-site/docs/gallery/real-world.md#world-population-by-region)
+[![Life expectancy against GDP per capita for 197 economies](docs-site/docs/images/showcase/story-income.png)](docs-site/docs/gallery/real-world.md#income-and-well-being)
+[![Country life expectancy ranges within each region](docs-site/docs/images/showcase/story-longevity.png)](docs-site/docs/gallery/real-world.md#life-expectancy-by-country)
+
+</details>
+
+**Can you spot the edges of tectonic plates without a basemap?** Each dot marks a USGS earthquake.
+Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to under 300 km, and pink 300 km or deeper.
+
+[![Earthquakes trace a horseshoe around the Pacific and a ridge through the Atlantic](docs-site/docs/images/showcase/epicenters.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth)
+
+[Explore the ten original datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
+
+**Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
+
+[![World generation by source, 57.4% fossil fuels, 33.8% renewables and 8.8% nuclear](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
+
+[Our World in Data and Ember](docs-site/real-world-gallery/SOURCES.md#electricity) · [Explore the historical series](docs-site/docs/gallery/real-world.md#electricity-generation-by-source)
 
 <a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
 
@@ -152,26 +189,14 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Choose a chart
 
-Select a chart to see the input columns, R and Python examples, and customization options.
+<details><summary>Browse nine chart types with complete R and Python examples</summary>
 [Recreate these illustrations with synthetic data](docs-site/showcase.py).
 
-<table>
-<tr>
-<td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/lines.png" width="300" alt="Six overlapping signals"><br><strong>Lines</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/bars.png" width="300" alt="Three stacked contributions"><br><strong>Bars</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/points.png" width="300" alt="Three spiral clusters"><br><strong>Points</strong></a></td>
-</tr>
-<tr>
-<td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/heatmap.png" width="300" alt="A grid of peaks and troughs"><br><strong>Heatmap</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/pie.png" width="300" alt="A radial rose with varying sector radii"><br><strong>Pie</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/sankey.png" width="300" alt="Flow between three stages"><br><strong>Sankey</strong></a></td>
-</tr>
-<tr>
-<td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/network.png" width="300" alt="Four connected communities"><br><strong>Network</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/candles.png" width="300" alt="Rising and falling trading ranges"><br><strong>Candles</strong></a></td>
-<td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/surface3d.png" width="300" alt="A rippling three-dimensional surface"><br><strong>Surface3D</strong></a></td></tr></table>
+<table><tr><td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/lines.png" width="300" alt="Six overlapping signals"><br><strong>Lines</strong></a></td><td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/bars.png" width="300" alt="Three stacked contributions"><br><strong>Bars</strong></a></td><td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/points.png" width="300" alt="Three spiral clusters"><br><strong>Points</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/heatmap.png" width="300" alt="A grid of peaks and troughs"><br><strong>Heatmap</strong></a></td><td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/pie.png" width="300" alt="A radial rose with varying sector radii"><br><strong>Pie</strong></a></td><td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/sankey.png" width="300" alt="Flow between three stages"><br><strong>Sankey</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/network.png" width="300" alt="Four connected communities"><br><strong>Network</strong></a></td><td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/candles.png" width="300" alt="Rising and falling trading ranges"><br><strong>Candles</strong></a></td><td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/surface3d.png" width="300" alt="A rippling three-dimensional surface"><br><strong>Surface3D</strong></a></td></tr></table>
 
 [Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+
+</details>
 
 ## How it compares
 
@@ -202,25 +227,6 @@ Three new pages per size in one running headless Chromium on Windows. The clock 
 
 [Python harness](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.py) · [R exports](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line_benchmark.R) · [Versions, bytes and all runs](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/line-results.json)
 
-## Real-world examples
-
-**Can you spot the edges of tectonic plates without a basemap?** Each dot marks a USGS earthquake.
-Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to under 300 km, and pink 300 km or deeper.
-
-[![Earthquakes trace a horseshoe around the Pacific and a ridge through the Atlantic](docs-site/docs/images/showcase/epicenters.png)](docs-site/docs/gallery/real-world.md#earthquake-magnitude-and-depth)
-
-| [![Planet radius versus orbital period on log scales](docs-site/docs/images/showcase/planets.png)](docs-site/docs/gallery/real-world.md#exoplanet-periods) | [![US Treasury yields across eleven maturities](docs-site/docs/images/showcase/yields.png)](docs-site/docs/gallery/real-world.md#treasury-yields-by-maturity) | [![Monthly global temperature anomalies, cool blue to warm pink](docs-site/docs/images/showcase/climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies) |
-|:---:|:---:|:---:|
-| Compare discovery methods on two log scales. | Look for the years when long and short rates diverged. | Each column is a year, January at the top. |
-
-[Explore all ten datasets](docs-site/docs/gallery/real-world.md) · [Data sources](docs-site/real-world-gallery/SOURCES.md) · [Recreate the previews](docs-site/showcase_data.py)
-
-**Solar nearly caught nuclear in 2025.** Worldwide, solar generated 2,779 TWh and nuclear generated 2,812 TWh. Follow the bands to compare both with coal.
-
-[![World generation by source, 57.4% fossil fuels, 33.8% renewables and 8.8% nuclear](docs-site/docs/images/showcase/power.png)](docs-site/power.py)
-
-[Our World in Data and Ember](docs-site/real-world-gallery/SOURCES.md#electricity) · [Explore the historical series](docs-site/docs/gallery/real-world.md#electricity-generation-by-source)
-
 ## Choose a theme
 
 Change `theme` in the example from `"nocturne"` to `"porcelain"` for light paper or `"blueprint"` for deep blue.
@@ -230,10 +236,8 @@ These six previews use identical data. [Browse all 32 themes](docs-site/docs/gal
 
 ## Continue with your chart
 
-**Build** · [Supply your own data](docs-site/docs/guides/data.md) · [Split into panels](docs-site/docs/guides/groups.md) · [Customize with Params](docs-site/docs/guides/params.md)
-
-**Explore** · [Plot Studio](docs-site/docs/guides/studio.md) · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)
-
+**Build** · [Supply your own data](docs-site/docs/guides/data.md) · [Split into panels](docs-site/docs/guides/groups.md) · [Customize with Params](docs-site/docs/guides/params.md)<br>
+**Explore** · [Plot Studio](docs-site/docs/guides/studio.md) · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)<br>
 **Share** · [Save, reopen and embed](docs-site/docs/guides/lifecycle.md) · [Slides and documents](docs-site/docs/guides/office.md)
 
 **Reference** · [R](docs-site/docs/reference/r.md) · [Python](docs-site/docs/reference/python.md) · [Host differences](docs-site/docs/guides/hosts.md) · [Limitations](docs-site/docs/guides/limits.md)

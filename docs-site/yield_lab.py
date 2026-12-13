@@ -1,0 +1,158 @@
+"""Publish the live yield surface from the same observations as the README plate."""
+
+from pathlib import Path
+import json
+import plotengine as pe
+from fieldnotes import history, terrain, sample, observations, OUT, annotated, corridors
+import shutil
+
+
+def build(folder, standalone=False):
+    months, keys, values = history()
+    records = [[m[:7], *[values[m, k] for k in keys]] for m in months]
+    dest = folder / "live" / "treasury"
+    pe.Export(terrain()[6], dest)
+    f = dest / "index.html"
+    fragment = Path(__file__).with_name("yield_slice.html").read_text(encoding="utf8")
+    f.write_text(
+        f.read_text(encoding="utf8").replace(
+            "</body>",
+            fragment.replace("MONTHLY_RECORDS", json.dumps(records)) + "</body>",
+        ),
+        encoding="utf8",
+    )
+
+    views = [
+        (
+            "corridors",
+            "Routes",
+            "routes",
+            "Routes are grouped by destination. Change the minimum or airport below to recalculate the ranking. The comparison is descriptive. Schedules, carriers and weather differ.",
+        ),
+        (
+            "flight",
+            "Hours",
+            "flights",
+            "Filter by airport to inspect scheduled local hours. Late means departing at least 15 minutes behind schedule. NYC is a subtotal. Source: Bureau of Transportation Statistics via nycflights13.",
+        ),
+        (
+            "entry",
+            "Fireballs",
+            "fire",
+            "Search 2013-02-15 for the largest estimate. Coordinates describe detected events. This NASA CNEOS catalog is incomplete.",
+        ),
+        (
+            "solar",
+            "Sunspots",
+            "sun",
+            "Search a year to see the monthly NOAA SWPC sunspot numbers. Each ring spans ten years except the last, which stops in December 2025.",
+        ),
+        (
+            "ocean",
+            "Hurricanes",
+            "storms",
+            "Search Melissa to follow the track by time, location and wind speed in knots. Times are UTC.",
+        ),
+        (
+            "climate",
+            "Temperature",
+            "gistemp",
+            "Search 2024 to inspect the twelve monthly departures from the 1951–80 mean in °C. The chart ends in 2025.",
+        ),
+        (
+            "carbon",
+            "CO₂",
+            "co2",
+            "Search an individual year. The plot subtracts the mean of the twelve monthly readings for each complete year from 1959 through 2025.",
+        ),
+        (
+            "worlds",
+            "Exoplanets",
+            "exoplanets",
+            "Search for a planet or discovery method. Orbital period and radius use log scales. Detection methods influence which planets are found.",
+        ),
+        (
+            "spread",
+            "Rate spread",
+            "yields",
+            "Search 2023-06 to compare the last available yields across maturities. One basis point is 0.01 percentage point.",
+        ),
+        (
+            "terrain",
+            "Surface",
+            "yields",
+            "Use Rotate the yield surface above to select any of 84 months and read all eleven yields.",
+        ),
+        (
+            "people",
+            "Population",
+            "population",
+            "Search a region code to inspect its members. The world and region nodes are subtotals. The smallest widths can fall below one pixel.",
+        ),
+        (
+            "income",
+            "Income",
+            "wellbeing",
+            "Search Japan or USA to compare 2023 life expectancy in years and GDP per person at purchasing power parity. Source: World Bank, CC BY 4.0.",
+        ),
+        (
+            "longevity",
+            "Longevity",
+            "life_expectancy",
+            "Only 169 countries matched the map data. Search a region to inspect its range. Source: World Bank, CC BY 4.0.",
+        ),
+        (
+            "power",
+            "Power",
+            "electricity",
+            "Search 2025 to compare generation in TWh from nine sources. Source: Our World in Data and Ember, CC BY.",
+        ),
+        (
+            "epicenters",
+            "Earthquakes",
+            "earthquakes",
+            "Search a location. Circle size represents magnitude, color represents depth in km. Source: USGS.",
+        ),
+    ]
+    payload = {}
+    for k, title, name, guide in views:
+        rows = (
+            sample(name)
+            if name in {"routes", "flights", "fire", "sun"}
+            else observations(name)
+        )
+        image = k if k in ("power", "epicenters") else "story-" + k
+        if standalone:
+            images = dest.parent / "images"
+            images.mkdir(exist_ok=True)
+            shutil.copyfile(OUT / (image + ".png"), images / (image + ".png"))
+        payload[k] = dict(
+            title=title,
+            guide=guide,
+            image=image,
+            header=list(rows[0]),
+            rows=[list(r.values()) for r in rows],
+        )
+    template = Path(__file__).with_name("atlas.html").read_text("utf8")
+    if not standalone:
+        template = template.replace('"images/"', '"../images/showcase/"')
+    maps = {
+        f"{airport}-{limit}": annotated(corridors, airport, limit).option
+        for airport in ["NYC", "JFK", "LGA", "EWR"]
+        for limit in [100, 250, 500, 1000]
+    }
+    template = template.replace(
+        "ROUTE_OPTIONS", json.dumps(maps, separators=(",", ":"))
+    )
+    content = template.replace(
+        "ATLAS_PAYLOAD", json.dumps(payload).replace("<", r"\u003c")
+    )
+    (dest.parent / "atlas.html").write_text(content, "utf8")
+
+
+if __name__ == "__main__":
+    import tempfile
+
+    directory = Path(tempfile.mkdtemp(prefix="plotengine-"))
+    build(directory, True)
+    print(directory / "live" / "atlas.html")
