@@ -114,19 +114,27 @@ html:has(#explorer dialog[open]) {overflow:hidden}
 .md-typeset .pe-welcome h2 {font-weight:720;letter-spacing:-1.4px;margin:6px 0;font-size:clamp(28px,3vw,42px)}
 .md-typeset .pe-welcome p {color:#c0cee6;font-size:16px;margin:8px 0 14px}
 .md-typeset .pe-welcome a {color:#72dcff;font-weight:650;font-size:14px;display:inline-block;padding:8px 12px}
-.md-typeset .pe-welcome a:first-of-type{background:#72dcff;color:#071127;border-radius:8px}
-.md-typeset .pe-welcome+h1{display:none}
-.md-typeset .pe-welcome+h1+p{display:none}
+.pe-actions{display:flex;flex-wrap:wrap;gap:8px}
+.md-typeset .pe-welcome .pe-actions a:hover{background:white}
+.pe-atlas{display:grid;grid-template-columns: minmax(240px, 28%) 1fr;gap:1.2rem;align-items:center;margin:1rem 0;border:1px solid var(--md-default-fg-color--lightest);border-radius:14px;overflow:hidden}
+.pe-atlas img{display:block;width:100%}
+.pe-atlas div{padding:.8rem .9rem .8rem 0}
+.md-typeset .pe-atlas p{margin:.4em 0}
+.pe-atlas strong{font-size:1.2em}
+@media(max-width:680px){.pe-atlas{display:block}.pe-atlas div{padding:.8rem}}
+.md-typeset .pe-welcome .pe-actions a{background:#72dcff;color:#071127;border-radius:8px}
+.md-typeset .pe-atlas+h1{display:none}
+.md-typeset .pe-atlas+h1+p{display:none}
 .md-typeset .pe-welcome~h2{margin-top:20px}
 @media(max-width:760px){.pe-welcome{display:block;padding:18px}}
 
 /* Give the figure the space used by an otherwise nearly empty contents rail. */
 @media(min-width:1220px){
  .md-main__inner:not(:has(#explorer)){margin-top:18px;max-width:1580px}
- body:has(.pe-welcome) .md-sidebar--secondary{display:none}
+ body:has(.pe-welcome) .md-sidebar{display:none}
  .md-container:not(:has(#explorer)) .md-content{min-width:0}
  .md-container:not(:has(#explorer)) .md-typeset .grid.cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
- .md-typeset .pe-welcome{grid-template-columns:minmax(330px,2fr) 3fr}
+ .md-typeset .pe-welcome{grid-template-columns:minmax(360px,2fr) 3fr}
 }
 .md-header,.md-tabs {background:#0b162d}
 .md-content__inner>.pe-welcome~h2{font-weight:680;letter-spacing:-.5px}

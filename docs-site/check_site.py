@@ -70,6 +70,32 @@ def main():
             for match in re.finditer(r"Reviewed private main snapshots|ShinyCapabilitiesPrivate|shinycapabilities|AnalyticsWorkstation|DiagramEngine|ReportIntelligence", html, re.I):
                 errors.append(f"{page}: internal project reference {match[0]}")
         check_copy(page, html)
+        if page == "index.html":
+            from bs4 import BeautifulSoup
+            home = BeautifulSoup(html, "html.parser")
+            tabs = home.select(".md-tabs a")
+            labels = [a.get_text(strip=True) for a in tabs]
+            if "Gallery" not in labels or "Atlas" not in labels or labels.index("Atlas") != labels.index("Gallery") + 1:
+                errors.append("Atlas must follow Gallery in the top menu")
+            elif tabs[labels.index("Atlas")].get("href") != "live/atlas.html":
+                errors.append("Incorrect Atlas tab destination")
+            if not home.select_one('.pe-actions a[href="live/atlas.html"]') or not home.select_one('.pe-atlas a[href="live/atlas.html"] img'):
+                errors.append("Missing Atlas button or linked preview")
+        if page == "live/atlas.html":
+            if ('<title>PlotEngine · Atlas</title>' not in html or '<h1' not in html
+                    or 'class="md-tabs' not in html or 'id="atlas-app"' not in html):
+                errors.append("Atlas title or heading missing")
+            # Include the targets activated by a view change, even when hidden on load.
+            def atlas_records(name):
+                return json.JSONDecoder().raw_decode(html.split(f"const {name}=", 1)[1])[0]
+            grids = atlas_records("grids")
+            views = atlas_records("data")
+            parsed.urls.update(grids.values())
+            parsed.urls.update(view["image"] for view in views.values() if "image" in view)
+            expected = set(views) - {"corridors"}
+            expected.update("corridors-" + route for route in atlas_records("maps"))
+            for key in sorted(expected - grids.keys()):
+                errors.append("Missing Atlas table for " + key)
         parsed.feed(html)
         pages[page] = parsed
     for page, parsed in pages.items():

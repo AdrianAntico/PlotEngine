@@ -21,6 +21,9 @@ REVERSE["README.md"]="handbook.md"
 
 def on_config(config):
     config.nav=yaml.safe_load((SITE/"nav.yml").read_text(encoding="utf8"))
+    # Merge additional destinations into the generated Markdown navigation.
+    gallery = next(i for i, item in enumerate(config.nav) if "Gallery" in item)
+    config.nav[gallery + 1:gallery + 1] = config.extra["after_gallery"]
     return config
 
 def on_files(files, config):
@@ -33,6 +36,12 @@ def on_files(files, config):
     try:
         from yield_lab import build
         build(output)
+        # Material supplies the same navigation, search and footer as every guide.
+        # Keep the standalone document out of the published file set.
+        files.append(File.generated(config, "live/atlas.md", content=(
+            "---\ntitle: Atlas\ntemplate: atlas-page.html\nhide: [navigation, toc]\n---\n"
+            "Explore the Atlas with interactive charts, data tables and R and Python code."
+        )))
         shop = runpy.run_path(str(SITE / "counter.py"))
         pe.Export(shop["comparison"](shop["sales"]), output/"live"/"comparison")
     finally:
@@ -44,6 +53,8 @@ def on_files(files, config):
     (output/"rd").mkdir()
     subprocess.run(["Rscript",str(SITE/"reference.R"),str(ROOT/"man"),str(output/"rd")],check=True)
     for path in sorted(output.rglob("*")):
+        if path == output / "live/atlas.html":
+            continue
         if path.is_file(): files.append(File(path.relative_to(output).as_posix(),str(output),config.site_dir,False))
     # Exports keep their relative JS, geo resources and notices, including nested files.
     for folder in ["man/figures","docs-site/real-world-gallery/screenshots","docs-site/real-world-gallery/html","docs-site/real-world-gallery/r-html","inst/examples/plotengine/readme","inst/examples/plotengine/atlas","inst/examples/plotengine/domains","docs-site/source/docs/architecture"]:
@@ -97,6 +108,13 @@ def on_page_content(html, page, config, files):
     if page.file.src_uri == "index.md":
         return (SITE/"welcome.html").read_text(encoding="utf8") + html
     return html
+
+
+def on_page_context(context, page, config, nav):
+    if page.file.src_uri == "live/atlas.md":
+        document = (Path(temp.name) / "live/atlas.html").read_text("utf8")
+        context["atlas"] = document[document.index("<style>"):document.rindex("</html>")]
+    return context
 
 
 def on_post_build(config):

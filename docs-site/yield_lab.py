@@ -201,8 +201,12 @@ def assemble(dest, standalone, payload):
             f'<script id="marks-{f.stem}" type="application/json">{value}</script>'
         )
     template = template.replace("<!-- CHART_INPUTS -->", "\n".join(marks))
-    if not standalone:
-        template = template.replace('"images/"', '"../images/showcase/"')
+    images = "images" if standalone else "../images/showcase"
+    for view in payload.values():
+        if "image" in view:
+            view["image"] = f"{images}/{view['image']}.png"
+    grids = {f.stem: f"recipes/{f.name}" for f in sorted((dest.parent / "recipes").glob("*.html"))}
+    template = template.replace("ATLAS_GRIDS", json.dumps(grids))
     maps = {
         f"{airport}-{limit}": annotated(corridors, airport, limit).option
         for airport in ["NYC", "JFK", "LGA", "EWR"]

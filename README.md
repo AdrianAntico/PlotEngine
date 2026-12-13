@@ -137,12 +137,13 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
-**[Explore the 31-view atlas offline](docs-site/field-data/README.md).** Try sales, bills, support tickets and wait times with either the high-level API or `NativeChart`. From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
-Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields. Each view has a searchable data table and downloadable R and Python scripts.
+**[Explore the Atlas →](https://adrianantico.github.io/PlotEngine/live/atlas.html)** Compare flight delays, inspect the underlying data and download the R or Python program for each view.
 
-<details><summary>Preview the atlas · Data, R and Python</summary>
+[![July departures in the interactive data grid below the flight delay chart](docs-site/docs/images/showcase/atlas-data.png)](https://adrianantico.github.io/PlotEngine/live/atlas.html)
 
-[![July departures in the interactive data grid below the flight delay chart](docs-site/docs/images/showcase/atlas-data.png)](docs-site/field-data/README.md)
+<details><summary>Run the Atlas offline</summary>
+
+[Get the data](docs-site/field-data/README.md). From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
 
 [View R code](docs-site/docs/images/showcase/atlas-r.png) · [View Python code](docs-site/docs/images/showcase/atlas-python.png) · [Chart data](docs-site/atlas-components/card-bars.json)
 

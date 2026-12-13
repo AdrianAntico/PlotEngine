@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block htmltitle %}<title>PlotEngine · Atlas</title>{% endblock %}
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    {{ atlas | safe }}
+  </div>
+{% endblock %}

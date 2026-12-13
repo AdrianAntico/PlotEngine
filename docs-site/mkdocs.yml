@@ -4,12 +4,14 @@ repo_url: https://github.com/AdrianAntico/PlotEngine
 use_directory_urls: false
 theme:
   name: material
+  custom_dir: overrides
   font: false
   palette:
     scheme: default
     primary: indigo
     accent: blue
   features:
+    - navigation.tabs
     - navigation.top
     - navigation.indexes
     - content.tabs.link
@@ -23,6 +25,9 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
+extra:
+  after_gallery:
+    - Atlas: live/atlas.md  # builds to live/atlas.html
 hooks:
   - hooks.py
 plugins:
