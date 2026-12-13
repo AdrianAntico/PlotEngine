@@ -443,7 +443,8 @@ def Heatmap(dt: Any=None,XVar: str=None,YVar: str=None,ZVar: str=None,*,data=Non
     # Many category labels rotate. Overlap hiding keeps them from painting one dark band,
     # and the color scale stays a thin bar instead of a slider across those labels.
     wide_x = len(xs) > 12
-    option=dict(xAxis=dict(type='category',data=xs,name='' if wide_x else XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False),
+    option=dict(toolbox=dict(feature=dict(dataView=dict(show=True,readOnly=True,title='Data',lang=['Data','Close','Refresh']))),
+                xAxis=dict(type='category',data=xs,name='' if wide_x else XVar,nameLocation='middle',nameGap=34,splitArea=dict(show=False),
                            axisLine=dict(lineStyle=dict(color='#D5DDE3',width=1)),
                            axisLabel=dict(rotate=40 if len(xs)>8 else 0,interval=0,hideOverlap=True if wide_x else not readable,fontSize=11,color='#5E6A75')),
                 yAxis=dict(type='category',data=ys,name='' if len(ys) >= 5 else YVar,nameLocation='middle',nameRotate=90,nameGap=56,splitArea=dict(show=False),

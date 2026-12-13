@@ -17,3 +17,4 @@ dependencies:
      - vi-live.js
      - vi-player.js
      - vi-resize.js
+     - vi-table.js

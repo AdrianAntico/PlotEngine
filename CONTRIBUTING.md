@@ -47,7 +47,7 @@ from the repository root, with the existing dependencies available:
 R CMD build .
 R CMD INSTALL --library=/absolute/path/to/test-library PlotEngine_0.3.0.tar.gz
 python -m pip wheel --no-deps --no-build-isolation ./python --wheel-dir /absolute/path/to/wheels
-python -m pip install --no-deps --target /absolute/path/to/test-site /absolute/path/to/wheels/plotengine-0.1.0-py3-none-any.whl
+python -m pip install --no-deps --target /absolute/path/to/test-site /absolute/path/to/wheels/plotengine-0.3.0-py3-none-any.whl
 ```
 
 Read package versions from `DESCRIPTION` and `python/pyproject.toml` when naming

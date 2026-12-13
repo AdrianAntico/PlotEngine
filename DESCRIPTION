@@ -2,7 +2,7 @@ Package: PlotEngine
 Type: Package
 Title: Native ECharts Visualization and Capability Discovery
 Version: 0.3.0
-Date: 2026-10-23
+Date: 2026-12-13
 Authors@R: c(
     person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph")),
     person("The Apache Software Foundation", role = c("ctb", "cph"), comment = "Apache ECharts"),
@@ -12,6 +12,7 @@ Authors@R: c(
     person("Mapbox", role = c("ctb", "cph"), comment = "earcut triangulation"),
     person("Mike", "Bostock", role = c("ctb", "cph"), comment = "d3 code"),
     person("Brandon", "Jones", role = c("ctb", "cph"), comment = "glMatrix"),
+    person("AG GRID LTD", role = c("ctb", "cph"), comment = "AG Grid Community"),
     person("Colin", "MacKenzie IV", role = c("ctb", "cph"), comment = "glMatrix"))
 Copyright: See the installed COPYRIGHTS file for additional component attributions.
 Description: Authors native Apache ECharts options, composes prepared analytical

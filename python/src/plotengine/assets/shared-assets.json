@@ -47,8 +47,8 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "143be266b12923b3d846cfb0a095850f62fb43a66b7bf7b587a472a8539b4613",
-      "source_sha256": "143be266b12923b3d846cfb0a095850f62fb43a66b7bf7b587a472a8539b4613",
+      "sha256": "da5f517933c46c4ae53a8af5a4eb08e7fde21ab4104825e52a1573fce975bec1",
+      "source_sha256": "da5f517933c46c4ae53a8af5a4eb08e7fde21ab4104825e52a1573fce975bec1",
       "source_normalization": "none"
     },
     "capabilities.json": {
@@ -92,6 +92,12 @@
       "sha256": "5153d43d3927c8f7976dcaf01cfb3683335b79cd6726d3a463cfae316c59b7e4",
       "source_sha256": "55ea01207028f76d844678511f29fc800f8a1e67a8a0fe80470128677847ad32",
       "source_normalization": "CRLF-to-LF"
+    },
+    "vi-table.js": {
+      "source": "inst/htmlwidgets/lib/vi-live/vi-table.js",
+      "sha256": "f4fbae0091c8e5d3078db7b7c182e258fc26fb58e5c37edc2062c9f61be63755",
+      "source_sha256": "f4fbae0091c8e5d3078db7b7c182e258fc26fb58e5c37edc2062c9f61be63755",
+      "source_normalization": "none"
     }
   }
 }

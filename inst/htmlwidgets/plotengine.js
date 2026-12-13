@@ -1,4 +1,176 @@
 (function(){
+  // Resolve rows at click time. No table or duplicate records in the saved chart.
+  let viewNumber = 0;
+  function viewPayload(chart, theme) {
+    const headings = [], vectors = [], identifiers = [], seen = new Set();
+    let count = 0;
+    function append(names, n, row) {
+      const used = new Set();
+      const columns = names.map((name, i) => {
+        const label = String(name || "Column " + (i+1));
+        let id = label, suffix = 2;
+        while (used.has(id)) id = label + " (" + suffix++ + ")";
+        used.add(id);
+        let at = identifiers.indexOf(id);
+        if (at < 0) {
+          at = identifiers.push(id)-1;
+          headings.push(id.replace(/_/g, " "));
+          vectors.push([]);
+        }
+        return vectors[at];
+      });
+      for (let i=0; i<n; i++, count++) {
+        const values = row(i);
+        columns.forEach((col,j) => { col[count] = values[j]; });
+      }
+    }
+    const models = chart.getModel().getSeries();
+    for (const model of models) {
+      const s = model.option, data = model.getRawData(), source = data.getStore().getSource();
+      const n = data.count();
+      if (s.data == null && source) {
+        // Multiple measures often share a dataset. Keep all original columns once.
+        if (seen.has(source.data)) continue;
+        seen.add(source.data);
+        const names = data.dimensions;
+        append(names, n, i => {
+          const item = data.getRawDataItem(i);
+          return Array.isArray(item) || ArrayBuffer.isView(item) ? item : names.map(k => item[k]);
+        });
+        continue;
+      }
+      const coord = model.coordinateSystem;
+      const axes = ["x","y"].map(k => coord?.type === "cartesian2d" ? coord.getAxis(k) : null);
+      const labels = [axes[0]?.model.get("name") || "X", axes[1]?.model.get("name") || "Y"];
+      const named = models.length > 1;
+      const name = s.name || "Series " + (model.seriesIndex+1);
+      const raw = i => data.getRawDataItem(i);
+      const value = item => item && item.value !== undefined ? item.value : item;
+      const first = value(raw(0));
+      const scalar = !(Array.isArray(first) || ArrayBuffer.isView(first));
+      const cat = axes[1]?.type === "category" ? 1 : 0;
+      const fields = scalar ? [axes[cat]?.model.get("name") || "Category", axes[1-cat]?.model.get("name") || s.name || "Value"] :
+        Array.from(first, (_, j) => s.dimensions?.[j]?.name || s.dimensions?.[j] ||
+          (s.type === "candlestick" ? ["Open","Close","Low","High"][j] : labels[j]) ||
+          (j === 2 ? "Value" : "Value " + (j+1)));
+      append(named ? ["Series", ...fields] : fields, n, i => {
+        const item = raw(i), v = value(item);
+        const cells = scalar ? [item?.name ?? axes[cat]?.model.getCategories?.()?.[i] ?? i+1, v] :
+          Array.from(v || [], (x,j) => {
+            const axis = axes[j];
+            if (axis?.type === "category" && Number.isInteger(x)) return axis.model.getCategories()[x] ?? x;
+            if (axis?.type === "time" && typeof x === "number" && Number.isFinite(x))
+              return new Date(x).toISOString().replace(/T00:00:00\.000Z$/, "");
+            return x;
+          });
+        return named ? [name, ...cells] : cells;
+      });
+    }
+    const text = {}, sort = {};
+    const format = new Intl.NumberFormat("en-US",{maximumFractionDigits:4});
+    const columns = vectors.map((values,i) => {
+      const id = "field"+i;
+      const numeric = values.every(v => v == null || typeof v === "number");
+      const dates = !numeric && values.every(v => v == null || /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/.test(v));
+      sort[id] = Array.from({length:count},(_,j) => {
+        const v = values[j];
+        if (v == null || (typeof v === "number" && !Number.isFinite(v))) return null;
+        return dates && Number.isFinite(Date.parse(v)) ? String(Date.parse(v)) : String(v);
+      });
+      text[id] = sort[id].map((token,j) => {
+        if (token == null) return null;
+        const x = values[j];
+        if (!numeric) return String(x);
+        return x && (Math.abs(x)<0.0001 || Math.abs(x)>=1e15) ? String(x) : format.format(x);
+      });
+      return {id, field:"c"+i, header:headings[i], min:Math.max(112,Math.min(270, headings[i].length*9+56)),
+              mode:numeric || dates ? "number" : "text", numeric};
+    });
+    return {contract:"tableengine.grid",version:1,theme,density:"normal",layout:"normal",
+      count,fullCount:count,columns,ids:Array.from({length:count},(_,i)=>"r"+i),text,sort,
+      interaction:{sorting:true,resizing:true,keyboard:true}};
+  }
+
+  function tableView(chart, theme, look) {
+    const host = document.createElement("div"), grid = document.createElement("div");
+    const slot = document.createElement("script"), id = "pe-table-"+(++viewNumber);
+    host.id = id+"-host";
+    host.className = "pe-data-view";
+    host.dataset.dark = String(look.dark);
+    host.style.cssText = "height:100%;width:100%;overflow:hidden;box-sizing:border-box";
+    host.style.colorScheme = look.dark ? "dark" : "light";
+    for (const [key, val] of Object.entries(look.tokens)) host.style.setProperty("--te-"+key, val);
+    grid.id = id;
+    grid.className = "te-grid";
+    grid.style.cssText = "width:100%;height:100%";
+    slot.id = id+"-payload";
+    slot.type = "application/json";
+    host.append(grid,slot);
+    requestAnimationFrame(() => {
+      if (!host.isConnected || chart.isDisposed()) return;
+      const panel = host.parentElement;
+      panel.style.overflow = "hidden";
+      try {
+        if (!window.PlotEngineTable) throw Error("Include vi-table.js from PlotEngine Assets or re-export the chart.");
+        const payload = viewPayload(chart,theme);
+        if (!payload.count) { host.textContent="No chart observations to display."; return; }
+        const title = panel.previousElementSibling;
+        if (title) {
+          title.style.fontFamily = look.tokens.font;
+          title.style.fontSize = "16px";
+          title.style.fontWeight = "600";
+          title.textContent += "   ·   " + payload.count.toLocaleString("en-US") +
+            (payload.count === 1 ? " row" : " rows");
+        }
+        slot.textContent = JSON.stringify(payload);
+        const renderer = window.PlotEngineTable();
+        const cleanup = new MutationObserver(() => {
+          if (!host.isConnected) { cleanup.disconnect(); renderer.destroy(id); }
+        });
+        cleanup.observe(document.documentElement,{childList:true,subtree:true});
+        const api = renderer.mount(id);
+        slot.remove();
+        api.setGridOption("domLayout","normal");
+        grid.style.height = "100%";
+        api.sizeColumnsToFit();
+        const resize = new ResizeObserver(() => {
+          if (!grid.isConnected || api.isDestroyed()) { resize.disconnect(); return; }
+          if (grid.clientWidth) api.sizeColumnsToFit();
+        });
+        resize.observe(grid);
+        grid.setAttribute("aria-label","Chart data");
+      } catch (error) {
+        host.textContent = "Data View could not display this chart. " + error.message;
+        console.error(error);
+      }
+    });
+    return host;
+  }
+
+  function installDataView(option, chart, theme) {
+    const boxes = Array.isArray(option.toolbox) ? option.toolbox : [option.toolbox];
+    let changed = false;
+    const updated = boxes.map(box => {
+      const view = box?.feature?.dataView;
+      if (!view || view.show === false || view.optionToContent || view.onclick) return box;
+      const dark = option.darkMode === true || theme === "vi-dark";
+      const fg = option.textStyle?.color || (dark ? "#edf4ff" : "#142337");
+      const bg = typeof option.backgroundColor === "string" && option.backgroundColor !== "transparent" ? option.backgroundColor : (dark ? "#101829" : "#ffffff");
+      const accent = option.color?.find(c=>typeof c==="string") || "#387ad6";
+      const tokens = {surface:bg,foreground:fg,label:fg,emphasis:accent,
+        border:dark?"#46546b":"#c1ccda",font:option.textStyle?.fontFamily || "system-ui",
+        "font-size":Math.max(14,Number(option.textStyle?.fontSize)||14)+"px"};
+      const dataView = Object.assign({backgroundColor:bg,textColor:fg,buttonColor:fg,buttonTextColor:bg,
+        title:"Data",lang:["Chart data","Close","Refresh"]},view,{
+          readOnly:true,optionToContent:()=>tableView(chart,theme,{tokens,dark})
+        });
+      changed = true;
+      return {...box,feature:{...box.feature,dataView}};
+    });
+    return changed ? {...option,toolbox:Array.isArray(option.toolbox)?updated:updated[0]} : option;
+  }
+
+
   // One document observer releases the existing renderer when a mounted widget leaves.
   // Hiding a tab or synchronously moving a node keeps its instance intact.
   var mountedWidgets=new Map(),mountObserver=null;
@@ -2273,7 +2445,7 @@ var viDefinition={
         }
         shown = quiet;
       }
-      lastShown = detachVisualMap(accessibleOption(quietMotion(shown)));
+      lastShown = installDataView(detachVisualMap(accessibleOption(quietMotion(shown))),chart,controls && controls.theme);
       return lastShown;
     }
 

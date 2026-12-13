@@ -638,6 +638,7 @@ vi_heatmap <- function(data,x,y,value,domain=NULL,colors=c("#e7eef8","#1d4e89"),
    if(identical(z$type,"slider"))z$show<-FALSE
    z
   })
+  extra$toolbox<-list(feature=list(dataView=list(show=TRUE,readOnly=TRUE,title="Data",lang=list("Data","Close","Refresh"))))
   option<-.vi_family_root(d,s,list(q),extra,"Supplied categorical cells; absent/missing cells remain gaps; the renderer adds no aggregation, binning or zero fill")
   if(is.null(s$options$tooltip$confine))option$tooltip$confine<-TRUE
   # The color bar is a short strip under the category name. An explicit grid keeps its bottom.

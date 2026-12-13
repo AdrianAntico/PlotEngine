@@ -87,6 +87,8 @@ def embed_exports(output):
             # original standalone publication and its assets unmodified.
             html = re.sub(r'src="assets/(?:plotengine-binding-[^/"]+/)?plotengine\.js"',
                           'src="../../../../play/assets/plotengine.js"', html)
+            if 'vi-table.js' not in html:
+                html = html.replace('</head>', '<script src="../../../../play/assets/vi-table.js"></script></head>', 1)
             (folder/"embed.html").write_text(html.replace("</head>", style+"</head>", 1), encoding="utf8")
 
 

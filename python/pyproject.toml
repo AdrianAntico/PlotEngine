@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plotengine"
-version = "0.1.0"
-description = "Interactive charts and offline HTML reports from Polars tables using Apache ECharts"
+version = "0.3.0"
+description = "Interactive charts and offline HTML reports from Polars and pandas DataFrames using Apache ECharts"
 requires-python = ">=3.10"
 dependencies = [
     "polars>=1.35,<2; python_version < '3.15'",

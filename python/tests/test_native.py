@@ -233,7 +233,7 @@ def test_asset_provenance_and_discovery():
     m=_engine_shared_assets()
     import re
     assert re.fullmatch('[0-9a-f]{40}',m['source_sha'])
-    assert 'vi-layout.js' in m['files'] and 'vi-resize.js' in m['files'] and len(m['files'])==15
+    assert 'vi-layout.js' in m['files'] and 'vi-resize.js' in m['files'] and 'vi-table.js' in m['files'] and len(m['files'])==16
     for n,v in m['files'].items():assert hashlib.sha256(files('plotengine').joinpath('assets/'+n).read_bytes()).hexdigest()==v['sha256']
     rows=_engine_capabilities('bar');assert rows;assert any(r['python_available'] for r in rows)
 

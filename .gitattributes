@@ -39,3 +39,7 @@ docs-site/real-world-gallery/r-html/** -text
 # Preserve the shared runtime from TableEngine exports byte for byte.
 docs-site/atlas-components/*.js binary
 docs-site/atlas-components/*.fragment text eol=lf
+
+inst/htmlwidgets/lib/vi-live/vi-table.js -text -diff
+python/src/plotengine/assets/vi-table.js -text -diff
+inst/htmlwidgets/plotengine.yaml text eol=lf

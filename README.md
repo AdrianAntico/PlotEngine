@@ -1,5 +1,5 @@
 # [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
-[![Python package 0.1.0](https://img.shields.io/badge/plotengine-0.1.0-3776ab)](python/pyproject.toml)
+[![Python package 0.3.0](https://img.shields.io/badge/plotengine-0.3.0-3776ab)](python/pyproject.toml)
 [![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
 [![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)

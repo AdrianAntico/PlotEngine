@@ -111,7 +111,12 @@ def grid(key, fields, rows, runtimes):
             border="#284468",
         ),
     )
-    html = te.Render(chart)
+    # The Atlas has a dark canvas even when the browser defaults to light.
+    html = te.Render(chart).replace(
+        "</head>",
+        "<style>html{color-scheme:dark}.te-grid-host .te-hscroll{"
+        "scrollbar-color:#718fb5 #0d1d39}</style></head>", 1
+    )
     # Share the two unmodified runtime scripts across every exported grid.
     for i, script in enumerate(re.findall(r"<script>(.*?)</script>", html, re.S)[:2]):
         filename = ("ag-grid-community.min.js", "tableengine.js")[i]

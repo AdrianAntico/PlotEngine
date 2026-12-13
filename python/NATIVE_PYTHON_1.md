@@ -12,7 +12,7 @@ python -m plotengine.examples.complete_workflow my-analysis
 python -m plotengine.examples.gallery gallery
 ```
 
-Distribution `plotengine` 0.1.0; import `plotengine`. Only Polars is required. Pandas/Arrow and notebook dependencies are optional. No PyPI publication is claimed.
+Distribution `plotengine` 0.3.0; import `plotengine`. Polars and lxml are required. Pandas/Arrow and notebook dependencies are optional. No PyPI publication is claimed.
 
 The installed wheel runs without R, Rscript, rpy2, Shiny, HTMLWidgets, an R package, or an R service. Native compilation, mapping, designs, frames, archives, live hosting and updates are implemented in Python. Shared JavaScript assets are bundled without an R build step. Python directly calls Grok's shared `mount()` API and existing lifecycle; there is no second renderer or capability registry.
 

@@ -197,6 +197,7 @@
     "vi-live.js"="htmlwidgets/lib/vi-live/vi-live.js",
     "vi-player.js"="htmlwidgets/lib/vi-live/vi-player.js",
     "vi-resize.js"="htmlwidgets/lib/vi-live/vi-resize.js",
+    "vi-table.js"="htmlwidgets/lib/vi-live/vi-table.js",
     "plotengine.js"="htmlwidgets/plotengine.js",
     "LICENSE"="LICENSE",
     "LICENSE.echarts"="htmlwidgets/lib/echarts-6.1.0/LICENSE",

@@ -1,5 +1,20 @@
 name: Installed package tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths-ignore: &docs
+      - '**/*.md'
+      - 'docs/**'
+      - 'docs-site/**'
+      - '**/images/**'
+      - 'man/figures/**'
+  pull_request:
+    paths-ignore: *docs
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
@@ -8,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
+        python: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["3.10","3.11","3.12","3.13","3.14","3.15"]' || '["3.12"]') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -60,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        r-version: ['4.5', '4.6']
+        r-version: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["4.5","4.6"]' || '["4.6"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2

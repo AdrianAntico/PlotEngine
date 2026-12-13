@@ -10,7 +10,7 @@ from .core import Chart,dumps,eval_paths
 from .experience import Composition
 from ._data import VIError
 
-_BASE=['vi-layout.js','python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','vi-resize.js','plotengine.js']
+_BASE=['vi-layout.js','python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','vi-resize.js', 'vi-table.js', 'plotengine.js']
 
 def chart_payload(chart: Chart) -> dict:
     if isinstance(chart,Composition):raise VIError('VI_LIVE: update individual chart indices with update_many; replacing the DOM composition is not supported')
