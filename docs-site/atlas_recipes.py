@@ -138,7 +138,18 @@ def author(key, plot, r):
         if "SeriesParams" in args
         else {"series": args.pop("series"), **args}
     )
-    call = emit("NativeChart", args)
+    family = spec["family"]
+    if family == "Surface3D":
+        inputs["columns"] = plot.data().to_dict(as_series=False)
+        args["media"] = args["media"][0]
+        # Both runtimes supply geometry identity and layout metadata.
+        args["series"][0].pop("id")
+        args["series"][0].pop("viHeaderAuto", None)
+        scene = emit("Grid3DParams", args.pop("grid3D"))
+        args["Grid3DParams"] = Raw("scene")
+        args["media"]["option"] = {"Grid3DParams": Raw("scene")}
+        args = {"data": Raw("delays"), **spec["mapping"], **args}
+    call = emit("NativeChart" if family == "native" else family, args)
     # Emit only the nested settings these repeated marks actually use.
     nested = sorted(
         {
@@ -178,6 +189,11 @@ def author(key, plot, r):
             + call
             + f'\npe.Export(chart, "{key}-python")'
         )
+    if family == "Surface3D":
+        if r:
+            code = code.replace("chart <- ", "scene <- " + scene + "\ndelays <- data.table::as.data.table(lapply(marks$columns, unlist))\nchart <- ")
+        else:
+            code = "import polars as pl\n" + code.replace("chart = ", 'scene = ' + scene + '\ndelays = pl.DataFrame(marks["columns"])\nchart = ')
     return code, inputs
 
 

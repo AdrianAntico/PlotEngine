@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from build_readme import positioning, showcase
+from build_readme import engine_credit, positioning, showcase
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -111,6 +111,7 @@ def main():
     benefits = positioning()
     intro=page("index","PlotEngine",
                "Build the same interactive chart in R and Python, refresh it with new data and share it offline."
+               + "\n\n" + engine_credit(REPO + "THIRD_PARTY_NOTICES") +
                "\n\n## Why PlotEngine?\n\n"+benefits+"\n\n## Try the chart\n\n"
                "**Which months paid for the year’s growth?** This illustrative shop gained 65 units. "
                "Hover over July and November to compare takings with last year and see the monthly difference.\n\n"

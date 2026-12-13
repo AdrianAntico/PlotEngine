@@ -4,6 +4,7 @@ from collections import Counter
 import datetime as dt
 
 import tempfile
+import polars as pl
 from pathlib import Path
 from fieldnotes import sample, observations, SKY, SUN, ICE, HOT, VIOLET, label
 from showcase import chart, many, S, pe, ramp, OUT
@@ -515,38 +516,41 @@ def surface3d():
         ]
         for r in rows
     ]
+    scene = pe.Grid3DParams(
+        show=False,
+        top=5, left=0, right=0, bottom=0, environment="#071127",
+        boxWidth=175,
+        boxHeight=72,
+        boxDepth=100,
+        ViewControlParams=pe.ViewControlParams(
+            alpha=26, beta=-24, distance=234, center=[0, 0, 0]
+        )
+    )
     return card(
-        chart(
-            [
-                S(
-                    type="surface",
-                    shading="color",
-                    data=data,
-                    WireframeParams=pe.WireframeParams(
-                        show=True,
-                        LineStyleParams=pe.LineStyleParams(color="#071127", width=1.5),
-                    ),
-                )
-            ],
+        pe.Surface3D(
+            pl.DataFrame(data, schema=["hour", "month", "late_pct"], orient="row"),
+            x="hour", y="month", z="late_pct",
+            backgroundColor="#071127", animation=False,
+            LegendParams=pe.LegendParams(show=False),
+            ToolboxParams=pe.ToolboxParams(show=False),
+            SeriesParams=pe.SeriesParams(
+                shading="color",
+                WireframeParams=pe.WireframeParams(
+                    show=True,
+                    LineStyleParams=pe.LineStyleParams(color="#071127", width=1.5),
+                ),
+            ),
             height=H,
             XAxis3DParams=pe.XAxis3DParams(type="value", show=False, min=6, max=21),
             YAxis3DParams=pe.YAxis3DParams(type="value", show=False, min=1, max=12),
             ZAxis3DParams=pe.ZAxis3DParams(type="value", show=False, min=0, max=65),
-            Grid3DParams=pe.Grid3DParams(
-                show=False,
-                top=5,
-                boxWidth=175,
-                boxHeight=72,
-                boxDepth=100,
-                ViewControlParams=pe.ViewControlParams(
-                    alpha=26, beta=-24, distance=234
-                ),
+            Grid3DParams=scene,
+            MediaParams=pe.MediaParams(
+                QueryParams=pe.QueryParams(maxWidth=W),
+                OptionParams=pe.OptionParams(Grid3DParams=scene),
             ),
             VisualMapParams=pe.VisualMapParams(
                 show=False,
-                dimension=2,
-                min=0,
-                max=60,
                 InRangeParams=pe.InRangeParams(color=["#4339cb", SKY, ICE, SUN, HOT]),
             ),
         ),

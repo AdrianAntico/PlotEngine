@@ -1,4 +1,5 @@
-<code class="language-python"><span class="hljs-keyword">import</span> json
+<code class="language-python"><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+<span class="hljs-keyword">import</span> json
 <span class="hljs-keyword">import</span> plotengine <span class="hljs-keyword">as</span> pe
 
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"card-surface3d.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
@@ -11,11 +12,25 @@
         <span class="hljs-keyword">return</span> make(**x)
     <span class="hljs-keyword">return</span> pe.ComponentsParams(*(build(**row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> rows))
 
-chart = pe.NativeChart(
+scene = pe.Grid3DParams(
+    show=<span class="hljs-literal">False</span>,
+    left=<span class="hljs-number">0</span>,
+    right=<span class="hljs-number">0</span>,
+    top=<span class="hljs-number">5</span>,
+    bottom=<span class="hljs-number">0</span>,
+    boxDepth=<span class="hljs-number">100</span>,
+    boxHeight=<span class="hljs-number">72</span>,
+    boxWidth=<span class="hljs-number">175</span>,
+    environment=<span class="hljs-string">'#071127'</span>,
+    ViewControlParams=pe.ViewControlParams(alpha=<span class="hljs-number">26</span>, beta=-<span class="hljs-number">24</span>, center=[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>], distance=<span class="hljs-number">234</span>))
+delays = pl.DataFrame(marks[<span class="hljs-string">"columns"</span>])
+chart = pe.Surface3D(
+    data=delays,
+    x=<span class="hljs-string">'hour'</span>,
+    y=<span class="hljs-string">'month'</span>,
+    z=<span class="hljs-string">'late_pct'</span>,
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        data=marks[<span class="hljs-string">"series1"</span>],
         shading=<span class="hljs-string">'color'</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'surface'</span>,
         WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#071127'</span>, width=<span class="hljs-number">1.5</span>), show=<span class="hljs-literal">True</span>))),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
@@ -23,14 +38,10 @@ chart = pe.NativeChart(
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
     GraphicParams=layers(pe.GraphicParams, marks[<span class="hljs-string">"graphic"</span>]),
-    Grid3DParams=pe.Grid3DParams(
-        boxDepth=<span class="hljs-number">100</span>,
-        boxHeight=<span class="hljs-number">72</span>,
-        boxWidth=<span class="hljs-number">175</span>,
-        show=<span class="hljs-literal">False</span>,
-        top=<span class="hljs-number">5</span>,
-        ViewControlParams=pe.ViewControlParams(alpha=<span class="hljs-number">26</span>, beta=-<span class="hljs-number">24</span>, distance=<span class="hljs-number">234</span>)),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
+    MediaParams=pe.MediaParams(
+        OptionParams=pe.OptionParams(Grid3DParams=scene),
+        QueryParams=pe.QueryParams(maxWidth=<span class="hljs-number">480</span>)),
     TitleParams=pe.TitleParams(
         itemGap=<span class="hljs-number">8</span>,
         left=<span class="hljs-number">17</span>,
@@ -42,12 +53,10 @@ chart = pe.NativeChart(
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
     TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>),
     VisualMapParams=pe.VisualMapParams(
-        dimension=<span class="hljs-number">2</span>,
         InRangeParams=pe.InRangeParams(color=[<span class="hljs-string">'#4339cb'</span>, <span class="hljs-string">'#51baff'</span>, <span class="hljs-string">'#54f4cf'</span>, <span class="hljs-string">'#ffc75a'</span>, <span class="hljs-string">'#ff5374'</span>]),
-        <span class="hljs-built_in">max</span>=<span class="hljs-number">60</span>,
-        <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>,
         show=<span class="hljs-literal">False</span>),
     XAxis3DParams=pe.XAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">21</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">6</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
     YAxis3DParams=pe.YAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">12</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">1</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
-    ZAxis3DParams=pe.ZAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">65</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>))
+    ZAxis3DParams=pe.ZAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">65</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
+    Grid3DParams=scene)
 pe.Export(chart, <span class="hljs-string">"card-surface3d-python"</span>)</code>

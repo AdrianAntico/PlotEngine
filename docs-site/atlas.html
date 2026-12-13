@@ -124,7 +124,14 @@ function openView(){
  if(data[key].option){
    fitCard();
    cardChart=echarts.init($("detail"),null,{devicePixelRatio:Math.max(2,devicePixelRatio)});
-   cardChart.setOption(data[key].option);
+   const option=data[key].option;
+   if(key==="card-surface3d"){
+     option.tooltip.formatter=({value:[hour,month,rate]})=>{
+       const name="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[month-1];
+       return `${name} 2013 · ${hour}:00<br>${rate.toFixed(1)}% departed at least 15 minutes late`;
+     };
+   }
+   cardChart.setOption(option);
  }
  const d=data[key];$("chart").src=$("full").href="images/"+d.image+".png";$("chart").alt=d.guide;
  $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";

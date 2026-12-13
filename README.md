@@ -8,6 +8,8 @@
 
 PlotEngine is a charting library for R and Python. Build interactive charts from your tables, refresh them with new data and share them offline.
 
+PlotEngine bundles [Apache ECharts 6.1.0](THIRD_PARTY_NOTICES) as its JavaScript rendering engine and ECharts-GL 2.1.0 for WebGL.
+
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
 ## Why PlotEngine?
@@ -182,6 +184,8 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 [Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
 
 ## Choose a chart
+
+Build the NYC delay ridge with `Surface3D`. Map hour, month and delay rate straight from your table. [R](docs-site/atlas-components/card-surface3d.R) · [Python](docs-site/atlas-components/card-surface3d.py) · [Download the inputs](docs-site/atlas-components/card-surface3d.json)
 
 Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 

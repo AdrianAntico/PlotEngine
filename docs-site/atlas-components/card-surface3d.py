@@ -1,3 +1,4 @@
+import polars as pl
 import json
 import plotengine as pe
 
@@ -11,11 +12,25 @@ def layers(make, rows):
         return make(**x)
     return pe.ComponentsParams(*(build(**row) for row in rows))
 
-chart = pe.NativeChart(
+scene = pe.Grid3DParams(
+    show=False,
+    left=0,
+    right=0,
+    top=5,
+    bottom=0,
+    boxDepth=100,
+    boxHeight=72,
+    boxWidth=175,
+    environment='#071127',
+    ViewControlParams=pe.ViewControlParams(alpha=26, beta=-24, center=[0, 0, 0], distance=234))
+delays = pl.DataFrame(marks["columns"])
+chart = pe.Surface3D(
+    data=delays,
+    x='hour',
+    y='month',
+    z='late_pct',
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        data=marks["series1"],
         shading='color',
-        type='surface',
         WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color='#071127', width=1.5), show=True))),
     width=480,
     height=330,
@@ -23,14 +38,10 @@ chart = pe.NativeChart(
     animation=False,
     backgroundColor='#071127',
     GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
-    Grid3DParams=pe.Grid3DParams(
-        boxDepth=100,
-        boxHeight=72,
-        boxWidth=175,
-        show=False,
-        top=5,
-        ViewControlParams=pe.ViewControlParams(alpha=26, beta=-24, distance=234)),
     LegendParams=pe.LegendParams(show=False),
+    MediaParams=pe.MediaParams(
+        OptionParams=pe.OptionParams(Grid3DParams=scene),
+        QueryParams=pe.QueryParams(maxWidth=480)),
     TitleParams=pe.TitleParams(
         itemGap=8,
         left=17,
@@ -42,12 +53,10 @@ chart = pe.NativeChart(
     ToolboxParams=pe.ToolboxParams(show=False),
     TooltipParams=pe.TooltipParams(confine=True, trigger='item'),
     VisualMapParams=pe.VisualMapParams(
-        dimension=2,
         InRangeParams=pe.InRangeParams(color=['#4339cb', '#51baff', '#54f4cf', '#ffc75a', '#ff5374']),
-        max=60,
-        min=0,
         show=False),
     XAxis3DParams=pe.XAxis3DParams(max=21, min=6, show=False, type='value'),
     YAxis3DParams=pe.YAxis3DParams(max=12, min=1, show=False, type='value'),
-    ZAxis3DParams=pe.ZAxis3DParams(max=65, min=0, show=False, type='value'))
+    ZAxis3DParams=pe.ZAxis3DParams(max=65, min=0, show=False, type='value'),
+    Grid3DParams=scene)
 pe.Export(chart, "card-surface3d-python")

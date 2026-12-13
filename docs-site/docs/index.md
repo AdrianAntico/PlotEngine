@@ -2,6 +2,8 @@
 
 Build the same interactive chart in R and Python, refresh it with new data and share it offline.
 
+PlotEngine bundles [Apache ECharts 6.1.0](https://github.com/AdrianAntico/PlotEngine/blob/main/THIRD_PARTY_NOTICES) as its JavaScript rendering engine and ECharts-GL 2.1.0 for WebGL.
+
 ## Why PlotEngine?
 
 - **Move between R and Python without relearning the chart.** The [R](reference/r.md) and [Python](reference/python.md) APIs share chart names and 250 named `*Params` constructors.

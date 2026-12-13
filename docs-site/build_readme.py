@@ -1,9 +1,18 @@
 """Generate the GitHub and PyPI pages with one shared quickstart."""
+import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SITE="docs-site/docs/"
 THUMBS=SITE+"images/showcase/"
+
+
+def engine_credit(notices):
+    assets = json.loads((ROOT / "python/src/plotengine/assets/shared-assets.json").read_text("utf8"))
+    return (f"PlotEngine bundles [Apache ECharts {assets['echarts']}]({notices}) "
+            f"as its JavaScript rendering engine and ECharts-GL {assets['echarts_gl']} for WebGL.")
+
+
 INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
 [![PyPI target 0.1.0](https://img.shields.io/badge/PyPI%20target-0.1.0-3776ab)](python/pyproject.toml)
@@ -15,6 +24,8 @@ INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs
 
 PlotEngine is a charting library for R and Python. Build interactive charts from your tables, refresh them with new data and share them offline.
 
+""" + engine_credit("THIRD_PARTY_NOTICES") + """
+
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
 <a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
@@ -22,6 +33,8 @@ PlotEngine is a charting library for R and Python. Build interactive charts from
 [Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
 
 ## Choose a chart
+
+Build the NYC delay ridge with `Surface3D`. Map hour, month and delay rate straight from your table. [R](docs-site/atlas-components/card-surface3d.R) · [Python](docs-site/atlas-components/card-surface3d.py) · [Download the inputs](docs-site/atlas-components/card-surface3d.json)
 
 Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 
@@ -314,6 +327,8 @@ if __name__=="__main__":
     package = f"""# PlotEngine
 
 Build an interactive chart from a Polars frame, refresh it with new data and share it offline.
+
+{engine_credit(base + "/blob/main/THIRD_PARTY_NOTICES")}
 
 ![PlotEngine for R and Python]({images}hero.png)
 

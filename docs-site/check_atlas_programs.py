@@ -37,6 +37,13 @@ def verify(rscript):
         source = {}
         for name, plot in plots():
             source[name] = plot.to_spec()["native"]
+            if name == "card-surface3d":
+                assert plot.to_spec()["family"] == "Surface3D"
+                series = source[name]["series"][0]
+                series["type"] = "surface"
+                series["dataShape"] = [12, 16]
+                series["data"] = [list(row) for row in plot.data().rows()]
+                assert len(series["data"]) == 192
             for ext in ("R", "py", "json"):
                 shutil.copyfile(CACHE / (name + "." + ext), base / (name + "." + ext))
         assert len(source) == 42
@@ -61,7 +68,7 @@ def verify(rscript):
 import json,runpy
 for f in Path(".").glob("*.py"):
     chart=runpy.run_path(str(f))["chart"]
-    Path(f.name+".out").write_text(json.dumps(chart.option))
+    Path(f.name+".out").write_text(json.dumps(chart.option, default=lambda callback: callback.javascript))
 """,
             ],
             cwd=base,
@@ -73,6 +80,8 @@ for f in Path(".").glob("*.py"):
                 result = json.loads(
                     (base / (name + "." + ext + ".out")).read_text("utf8")
                 )
+                if name == "card-surface3d":
+                    native["series"][0]["id"] = "supplied-surface" if host == "r" else "vi:geometry"
                 for key in ("series", "graphic"):
                     if key in native:
                         compare(result[key], native[key], name + "." + ext + "." + key)

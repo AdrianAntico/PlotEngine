@@ -30,9 +30,10 @@
   resolved<-.vi_basis_resolve(defaults=stats::setNames(list(base[[key]]),alias),user=stats::setNames(list(user[[key]]),alias),allow_unknown=TRUE,validate=FALSE,option_only=TRUE)$option[[alias]]
   base[key]<-list(resolved);user[[key]]<-NULL
  }
- saved<-list();series<-.vi_config_components(base$series)
+ # A visualMap patch can contain seriesIndex. Never partially match it as series.
+ saved<-list();series<-.vi_config_components(base[["series"]])
  known<-names(.vi_cfg_header()$series_types)
- patches<-.vi_native_series_align(series,user$series)
+ patches<-.vi_native_series_align(series,user[["series"]])
 
  for(i in seq_along(series)) {
   source<-series[[i]];opaque<-is.character(source$type)&&!source$type%in%known

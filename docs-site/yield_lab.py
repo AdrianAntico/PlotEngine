@@ -167,6 +167,10 @@ def datasets(standalone=False, dest=None):
         )
         if k in recipes:
             payload[k]["option"] = recipes[k]().option
+            if k == "card-surface3d":
+                # The default XYZ callback is executable JS. Keep the payload
+                # inert and label the coordinates with flight units in atlas.html.
+                payload[k]["option"]["tooltip"].pop("formatter", None)
     return payload
 
 
