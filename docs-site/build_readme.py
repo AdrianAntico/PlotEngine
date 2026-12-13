@@ -27,18 +27,15 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 
 ## Choose a chart
 
-<details><summary>Browse nine chart types with complete R and Python examples</summary>\n
-[Recreate these illustrations with synthetic data](docs-site/showcase.py).
+Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 
 <table>
 """
 GRID = [
-    [("Lines", "Six overlapping signals"), ("Bars", "Three stacked contributions"),
-     ("Points", "Three spiral clusters")],
-    [("Heatmap", "A grid of peaks and troughs"), ("Pie", "A radial rose with varying sector radii"),
-     ("Sankey", "Flow between three stages")],
-    [("Network", "Four connected communities"), ("Candles", "Rising and falling trading ranges"),
-     ("Surface3D", "A rippling three-dimensional surface")],
+    [("Lines","Solar nearly catches nuclear power in 2025"),("Sankey","Fossil fuels still supply 57.4% of global electricity"),("Candles","10-year Treasury yields jumped in 2022")],
+    [("Bars","52% of July departures at 7 pm were delayed"),("Network","New York departures to six destinations"),("Surface3D","New York delays by hour and month")],
+    [("Calendar","Central Park daily highs in 2025"),("Distribution","Winter and summer temperatures in Central Park"),("Heatmap","NASA monthly temperature anomalies from 2000 through 2025")],
+    [("Points","Earthquake magnitude versus depth"),("Pie","How astronomers found 6,063 planets"),("Treemap","Population across World Bank regions")],
 ]
 def positioning(base=""):
     copy = (ROOT / "docs-site/why.md").read_text(encoding="utf8")
@@ -50,7 +47,7 @@ def positioning(base=""):
 WHY, TABLE = positioning(SITE)
 END="""</table>
 
-[Distribution](docs-site/docs/charts/distribution.md) · [Forest](docs-site/docs/charts/forest.md) · [Calendar](docs-site/docs/charts/calendar.md) · [Treemap](docs-site/docs/charts/treemap.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+[Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
@@ -189,7 +186,7 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
-**Explore all 15 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+**Explore all 27 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
 Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields.
 
 **Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
@@ -271,9 +268,9 @@ def render():
         rows.append("<tr>")
         for name, description in group:
             slug=name.lower()
-            if not (ROOT / THUMBS / f"{slug}.png").is_file():
-                raise FileNotFoundError(f"Run docs-site/showcase.py to generate {slug}.png")
-            rows.append("".join(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
+            if not (ROOT / THUMBS / f"card-{slug}.png").is_file():
+                raise FileNotFoundError(f"Run docs-site/cards.py to generate card-{slug}.png")
+            rows.append("".join(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}card-{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
         rows.append("</tr>")
     page=INTRO+"\n".join(rows)+"\n"+END
     # Surface the value and working commands before the gallery.
@@ -289,7 +286,7 @@ def render():
             'Preview a chart in your interactive session.\n\n<table>'+preview+
             '## A line chart in 30 seconds'+example+
             '## Real-world examples'+tail.split('## Choose a theme')[0]+
-            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+'</details>\n\n'+
+            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+'\n\n'+
             '## How it compares'+comparison+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":

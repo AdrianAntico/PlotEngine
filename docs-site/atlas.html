@@ -3,10 +3,12 @@
 <title>PlotEngine · Field notes</title>
 <style>
 *{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}input{max-width:100%;cursor:text}section{margin-bottom:12px}table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}th{text-align:left;color:#7ae5ff;position:sticky;top:0;background:#102449}td,th{padding:8px;border-bottom:1px solid #183459;white-space:nowrap}tr:hover{background:#16355a}#rows{max-height:320px;overflow:auto}#jump{margin-left:auto}strong{color:#fff}#source{display:block;margin:14px 0}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
+nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
 </style>
 <header id="top">PlotEngine &nbsp; / &nbsp; Field notes <a href="treasury/index.html">Rotate the yield surface ↗</a></header>
 <nav aria-label="Find a chart"></nav>
 <div id="frame" style="overflow:hidden"><div id="map" style="width:1040px;height:608px;transform-origin:top left"></div></div>
+<div hidden id="small" style="max-width:720px;margin:12px auto;overflow:hidden"><div id="detail" style="width:480px;height:330px;transform-origin:top left"></div></div>
 <a id="full" title="View at full size"><img id="chart" alt=""></a>
 <article>
 <p id="guide"></p>
@@ -17,6 +19,7 @@
 <div id="rows"><table><thead></thead><tbody></tbody></table></div>
 </article>
 <script src="treasury/assets/echarts.min.js"></script>
+<script src="treasury/assets/echarts-gl.min.js"></script>
 <script>
 const maps=ROUTE_OPTIONS;
 let plot;
@@ -51,16 +54,30 @@ function compare(){
  rows=eligible.map(r=>r.map((v,i)=>[3,6,7].includes(i)?v.toFixed(2):v));
  header=["To","Late AM","AM total","AM %","Late PM","PM total","PM %","Gap (pp)"];render();
 }
+let cardChart;
+function fitCard(){
+ const scale=$("small").clientWidth/480;
+ $("small").style.height=330*scale+"px";
+ $("detail").style.transform="scale("+scale+")";
+}
+window.addEventListener("resize",fitCard);
 function openView(){
  key=Object.hasOwn(data,location.hash.slice(1))?location.hash.slice(1):"corridors";
- $("frame").hidden=key!=="corridors";$("full").hidden=key==="corridors";
+ $("frame").hidden=key!=="corridors";$("full").hidden=key==="corridors"||!!data[key].option;
+ if(cardChart){cardChart.dispose();cardChart=null}
+ $("small").hidden=!data[key].option;
+ if(data[key].option){
+   fitCard();
+   cardChart=echarts.init($("detail"),null,{devicePixelRatio:Math.max(2,devicePixelRatio)});
+   cardChart.setOption(data[key].option);
+ }
  const d=data[key];$("chart").src=$("full").href="images/"+d.image+".png";$("chart").alt=d.guide;
  $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.id===key)));
  $("search").value="";rows=d.rows;header=d.header;
  if(key==="corridors")compare();else render();
 }
-Object.entries(data).forEach(([k,d])=>{let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
+Object.entries(data).forEach(([k,d])=>{if(k==="card-lines")document.querySelector("nav").append(cell("strong","Chart recipes"));let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
 $("origin").onchange=$("limit").onchange=compare;$("search").oninput=render;
 window.onhashchange=openView;openView();
 </script></html>

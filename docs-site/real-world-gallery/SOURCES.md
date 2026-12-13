@@ -88,4 +88,4 @@ Nothing in a snapshot was changed to improve the picture. Display encodings are 
 
 ## Not drawn
 
-`data/central_park.csv` is the NOAA daily summary for station USW00094728, Central Park, 2025, retrieved the same day and left unused. A sea-ice series from NSIDC returned 404 and was not invented. HadCRUT5 was not used; GISTEMP is the temperature record in the gallery.
+`data/central_park.csv` is the NOAA daily summary for station USW00094728, Central Park, 2025, retrieved the same day and used in the calendar and distribution previews. A sea-ice series from NSIDC returned 404 and was not invented. HadCRUT5 was not used; GISTEMP is the temperature record in the gallery.

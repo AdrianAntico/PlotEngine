@@ -114,6 +114,31 @@ def build(folder, standalone=False):
             "Search a location. Circle size represents magnitude, color represents depth in km. Source: USGS.",
         ),
     ]
+    from cards import CARDS
+
+    recipes = {"card-" + family.lower(): fn for family, fn, _, _ in CARDS}
+    views.extend(
+        ("card-" + family.lower(), family, name, guide)
+        for family, _, name, guide in CARDS
+    )
+    subsets = {
+        "card-lines": lambda r: (
+            r["source"] in ("Solar", "Nuclear") and 2000 <= int(r["Year"]) <= 2025
+        ),
+        "card-bars": lambda r: r["airport"] == "NYC" and r["hour"] == "19",
+        "card-surface3d": lambda r: r["airport"] == "NYC" and 6 <= int(r["hour"]) <= 21,
+        "card-heatmap": lambda r: 2000 <= int(r["year"]) <= 2025,
+        "card-sankey": lambda r: r["Year"] == "2025",
+        "card-candles": lambda r: (
+            r["series"] == "DGS10" and 2010 <= int(r["month"][:4]) <= 2025
+        ),
+        "card-network": lambda r: (
+            r["origin"] in ("JFK", "EWR", "LGA")
+            and r["dest"] in ("SEA", "SFO", "LAX", "MIA", "ORD", "BOS")
+        ),
+        "card-treemap": lambda r: r["parent"] == "WLD",
+        "card-distribution": lambda r: int(r["date"][5:7]) in (1, 2, 3, 7, 8, 9),
+    }
     payload = {}
     for k, title, name, guide in views:
         rows = (
@@ -121,7 +146,9 @@ def build(folder, standalone=False):
             if name in {"routes", "flights", "fire", "sun"}
             else observations(name)
         )
-        image = k if k in ("power", "epicenters") else "story-" + k
+        if k in subsets:
+            rows = list(filter(subsets[k], rows))
+        image = k if k in recipes or k in ("power", "epicenters") else "story-" + k
         if standalone:
             images = dest.parent / "images"
             images.mkdir(exist_ok=True)
@@ -133,6 +160,8 @@ def build(folder, standalone=False):
             header=list(rows[0]),
             rows=[list(r.values()) for r in rows],
         )
+        if k in recipes:
+            payload[k]["option"] = recipes[k]().option
     template = Path(__file__).with_name("atlas.html").read_text("utf8")
     if not standalone:
         template = template.replace('"images/"', '"../images/showcase/"')

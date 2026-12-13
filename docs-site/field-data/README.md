@@ -1,6 +1,17 @@
 # Field notes
 
-Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Open the printed file offline. Choose a chart, then filter its records. Click the image to see it at full resolution.
+Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Open the printed file offline. Choose a chart, then filter its records. Click an annotated image for full resolution or choose one of the twelve live chart recipes. Drag the delay surface to look along the months. Search filters the records beneath the figure and leaves the chart unchanged.
+
+## Recreate a thumbnail
+
+From `docs-site`, use the [twelve recipes](../cards.py) with the supplied observations. Each recipe returns an editable PlotEngine chart.
+
+```python
+from cards import pe, calendar
+pe.Export(calendar(), "daily-highs")
+```
+
+The calendar and distribution use [NOAA station USW00094728](https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2025-01-01&endDate=2025-12-31&units=metric&format=csv) in Central Park. The [365 daily highs](../real-world-gallery/data/central_park.csv) cover 2025. The histogram compares January–March with July–September in 5 °C bins, including each lower bound.
 
 ## Export a single PlotEngine chart
 

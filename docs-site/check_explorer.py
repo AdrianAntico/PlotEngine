@@ -128,12 +128,24 @@ def check_views(page, site):
     assert "JFK" in page.locator("#result").inner_text()
     assert page.evaluate("plot.getOption().series.length") > 36
     assert "of 18 destinations" in page.locator("#result").inner_text()
-    assert page.locator("nav button").count()==15
+    assert page.locator('nav button:not([id^="card-"])').count()==15
+    assert page.locator('nav button[id^="card-"]').count()==12
+    counts = dict(lines=52,bars=12,points=2031,heatmap=312,pie=6063,sankey=9,network=15,
+                  candles=192,surface3d=192,calendar=365,treemap=7,distribution=182)
     for button in page.locator("nav button").all():
         button.click()
         page.wait_for_function("document.querySelector('nav [aria-current=true]').id===location.hash.slice(1)")
         page.wait_for_function("document.querySelector('img').naturalWidth>0")
         assert page.locator("tbody tr").count()>0
+        if button.get_attribute("id").startswith("card-"):
+            family = button.get_attribute("id")[5:]
+            assert page.locator("tbody tr").count()==counts[family]
+            assert page.locator("#detail canvas").first.is_visible()
+            if family=="bars":
+                box=page.locator("#detail").bounding_box()
+                page.mouse.move(box["x"]+box["width"]*258/480,box["y"]+box["height"]*160/330)
+                page.wait_for_function("document.querySelector('#detail').innerText.includes('Jul') && document.querySelector('#detail').innerText.includes('52')")
+            assert page.evaluate("cardChart.getOption().series.length>0")
     page.click("#ocean")
     page.fill("#search","melissa")
     page.wait_for_function("document.querySelector('tbody').innerText.includes('165')")
