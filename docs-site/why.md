@@ -7,6 +7,8 @@
 
 ## How it compares
 
+**Choose PlotEngine for recurring reports, especially when your team works in both R and Python.** Use the same chart and settings names in either language. When next month’s numbers arrive, [reopen the chart and refresh its data](guides/refresh.md), then share an [interactive offline copy](guides/lifecycle.md) or put it in [PowerPoint or Word](guides/office.md).
+
 | Library | Language and settings | Chart range and 3D | Themes | Sharing and editing |
 |---|---|---|---|---|
 | **PlotEngine** | R data.table and Python Polars, matching `*Params` | 33 families plus native variants, WebGL | 32 named designs | Editable [archives](guides/refresh.md), offline folder, slides and documents |
@@ -14,7 +16,7 @@
 | [Plotly](https://plotly.com/python/) | R lists and Python graph objects, different APIs | Statistical, scientific and [3D](https://plotly.com/python/3d-charts/) | Templates | Figure JSON, [single HTML file](https://plotly.com/python/interactive-html-export/), static images |
 | [pyecharts](https://github.com/pyecharts/pyecharts) | Python series and typed `opts` | ECharts and 3D chart classes | Named and custom themes | HTML templates and option JSON, local assets for offline use |
 
-**Prefer echarts4r** for an R pipeline built around pipes. **Prefer Plotly** for [Dash](https://dash.plotly.com/) or one-file delivery. **Prefer pyecharts** for direct Python control of ECharts options and templates.
+**When does another library fit better?** For a pipe-first R workflow, echarts4r fits naturally. Plotly is a good fit for [Dash](https://dash.plotly.com/) or delivery as a single HTML file. For direct control of ECharts options and HTML templates in Python, consider pyecharts.
 
 ### Opening a large line chart
 

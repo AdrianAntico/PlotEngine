@@ -286,7 +286,7 @@ def render():
             'Preview a chart in your interactive session.\n\n<table>'+preview+
             '## A line chart in 30 seconds'+example+
             '## Real-world examples'+tail.split('## Choose a theme')[0]+
-            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+'\n\n'+
+            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+
             '## How it compares'+comparison+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":
