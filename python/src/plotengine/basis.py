@@ -409,7 +409,9 @@ def _validated_rows(option: dict | None) -> pl.DataFrame | None:
     maximum = pl.col("maximum").cast(pl.Float64, strict=False)
     known_row = pl.col("parameter_id").is_not_null()
     flags = flags.with_columns(pl.lit(None, dtype=pl.Utf8).alias("reason"))
-    flags = flags.with_columns(
+    # Joined strings and broadcast literals can have different chunk boundaries.
+    # Polars 1.35 can panic when masking those strings in a chained when.
+    flags = flags.rechunk().with_columns(
         pl.when(pl.col("hostile") != "")
         .then(pl.col("hostile"))
         .when(pl.col("finite").eq(False))
