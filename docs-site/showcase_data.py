@@ -109,7 +109,8 @@ def render():
             runpy.run_path(str(script))
         finally:
             os.chdir(original)
-        figures = {"counter": None, "epicenters": epicenters(), "planets": planets(), "yields": yields(), "climate": climate()}
+        from counter import comparison, sales
+        figures = {"counter-comparison": comparison(sales), "counter": None, "epicenters": epicenters(), "planets": planets(), "yields": yields(), "climate": climate()}
         figures.update({theme: sample(theme) for theme in THEMES})
         for name, figure in figures.items():
             folder = root / name
@@ -117,7 +118,7 @@ def render():
                 folder = root / "counter-report"
             else:
                 pe.Export(figure, folder)
-            page = browser.new_page(viewport={"width": 1000 if name in ("counter","epicenters") else 442, "height": 620},
+            page = browser.new_page(viewport={"width": 1000 if name in ("counter","counter-comparison","epicenters") else 442, "height": 690 if name=="counter-comparison" else 620},
                                     device_scale_factor=2)
             errors = []
             page.on("pageerror", lambda exc: errors.append(str(exc)))

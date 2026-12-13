@@ -33,6 +33,8 @@ def on_files(files, config):
     try:
         from yield_lab import build
         build(output)
+        shop = runpy.run_path(str(SITE / "counter.py"))
+        pe.Export(shop["comparison"](shop["sales"]), output/"live"/"comparison")
     finally:
         sys.path.pop(0)
     for slug,key in [("counter","lines-single-minimal"),("density","distribution-facet"),("theme","theme-aurora")]:

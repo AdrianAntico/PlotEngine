@@ -13,6 +13,14 @@ Build the same interactive chart in R and Python, refresh it with new data and s
 
 ## Try the chart
 
+**Which months paid for the year’s growth?** This illustrative shop gained 65 units. Hover over July and November to compare takings with last year and see the monthly difference.
+
+<iframe src="live/comparison/index.html" title="Counter takings and monthly changes" width="100%" height="660"></iframe>
+
+[Full width](live/comparison/index.html) · [R recipe](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/counter.R) · [Python recipe](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/counter.py)
+
+### Start with a single line
+
 Hover over a month or drag the navigator to inspect a shorter period.
 
 <iframe src="live/counter/index.html" title="Monthly counter takings" loading="lazy" width="100%" height="490"></iframe>

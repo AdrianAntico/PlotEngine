@@ -55,7 +55,9 @@ print(out / "index.html")
 Open the printed `index.html` path and hover over July to compare 74 this year against 46 last year.
 Share the whole folder so the chart can load its local assets.
 
-![Monthly counter takings for two years](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/counter.png)
+[Add monthly gains and losses](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/counter.py) to see how July and August supplied 56 of the 65 extra units.
+
+![Counter takings with changes relative to last year](https://raw.githubusercontent.com/AdrianAntico/PlotEngine/main/docs-site/docs/images/showcase/counter-comparison.png)
 
 ## Explore real data
 

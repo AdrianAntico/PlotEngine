@@ -112,7 +112,11 @@ def main():
     intro=page("index","PlotEngine",
                "Build the same interactive chart in R and Python, refresh it with new data and share it offline."
                "\n\n## Why PlotEngine?\n\n"+benefits+"\n\n## Try the chart\n\n"
-               "Hover over a month or drag the navigator to inspect a shorter period.\n\n"
+               "**Which months paid for the year’s growth?** This illustrative shop gained 65 units. "
+               "Hover over July and November to compare takings with last year and see the monthly difference.\n\n"
+               '<iframe src="live/comparison/index.html" title="Counter takings and monthly changes" width="100%" height="660"></iframe>\n\n'
+               '[Full width](live/comparison/index.html) · [R recipe](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/counter.R) · [Python recipe](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/counter.py)\n\n'
+               "### Start with a single line\n\nHover over a month or drag the navigator to inspect a shorter period.\n\n"
                +embed("live/counter/index.html","Monthly counter takings")
                +"\n\n[Build this chart in R](start/r.md) · [Build it in Python](start/python.md) · "
                "[Choose a chart](gallery/types.md)\n\n## How it compares"+comparison)

@@ -70,10 +70,11 @@ chart.show()
 
 ## A line chart in 30 seconds
 
-When did this shop pull ahead of last year? Plot two years of monthly takings on the same axis.
-The chart below comes from the Python example. Both examples use the same illustrative figures.
+**July and August accounted for 56 of the shop’s 65 extra units.** November was 16 units below last year. The bars show what each month contributed to the year’s net gain.
+[Build the full comparison in R](docs-site/counter.R) · [Build it in Python](docs-site/counter.py)<br>
+[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter-comparison.png)](docs-site/docs/images/showcase/counter-comparison.png)
 
-[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
+Start with the two lines below using the same illustrative data. [Preview the basic chart](docs-site/docs/images/showcase/counter.png).
 
 <table><tr><th>R · data.table</th><th>Python · Polars</th></tr><tr><td valign="top">
 
@@ -238,8 +239,7 @@ These six previews use identical data. [Browse all 32 themes](docs-site/docs/gal
 
 **Build** · [Supply your own data](docs-site/docs/guides/data.md) · [Split into panels](docs-site/docs/guides/groups.md) · [Customize with Params](docs-site/docs/guides/params.md)<br>
 **Explore** · [Plot Studio](docs-site/docs/guides/studio.md) · [3D and maps](docs-site/docs/guides/spatial.md) · [Live updates in Shiny](docs-site/docs/guides/live.md)<br>
-**Share** · [Save, reopen and embed](docs-site/docs/guides/lifecycle.md) · [Slides and documents](docs-site/docs/guides/office.md)
-
+**Share** · [Save, reopen and embed](docs-site/docs/guides/lifecycle.md) · [Slides and documents](docs-site/docs/guides/office.md)<br>
 **Reference** · [R](docs-site/docs/reference/r.md) · [Python](docs-site/docs/reference/python.md) · [Host differences](docs-site/docs/guides/hosts.md) · [Limitations](docs-site/docs/guides/limits.md)
 
 Try `Discover("Lines")` in R or `pe.Discover("Lines")` in Python to see the available settings.

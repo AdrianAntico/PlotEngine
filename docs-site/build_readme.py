@@ -111,10 +111,11 @@ From a checkout, use `python -m pip install ./python`.
 
 ## A line chart in 30 seconds
 
-When did this shop pull ahead of last year? Plot two years of monthly takings on the same axis.
-The chart below comes from the Python example. Both examples use the same illustrative figures.
+**July and August accounted for 56 of the shop’s 65 extra units.** November was 16 units below last year. The bars show what each month contributed to the year’s net gain.
+[Build the full comparison in R](docs-site/counter.R) · [Build it in Python](docs-site/counter.py)<br>
+[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter-comparison.png)](docs-site/docs/images/showcase/counter-comparison.png)
 
-[![Monthly counter takings for two years, with the widest lead in July and August](docs-site/docs/images/showcase/counter.png)](docs-site/docs/charts/lines.md)
+Start with the two lines below using the same illustrative data. [Preview the basic chart](docs-site/docs/images/showcase/counter.png).
 
 <table>
 <tr><th>R · data.table</th><th>Python · Polars</th></tr>
@@ -296,7 +297,7 @@ if __name__=="__main__":
     for token in ("<td","<tr>","</tr>","</table>"):
         readme=readme.replace(">\n"+token,">"+token)
     readme=readme.replace(")\n\n[![",")\n[![").replace("```\n\n</td>","```\n</td>")
-    for section in ("Explore","Share"):
+    for section in ("Explore","Share","Reference"):
         readme=readme.replace("\n\n**"+section+"**","<br>\n**"+section+"**")
     readme=readme.replace("\n\n[Recreate these illustrations", "\n[Recreate these illustrations")
     (ROOT/"README.md").write_text(readme,encoding="utf8",newline="\n")
@@ -328,7 +329,9 @@ pip install plotengine
 Open the printed `index.html` path and hover over July to compare 74 this year against 46 last year.
 Share the whole folder so the chart can load its local assets.
 
-![Monthly counter takings for two years]({images}counter.png)
+[Add monthly gains and losses]({base}/blob/main/docs-site/counter.py) to see how July and August supplied 56 of the 65 extra units.
+
+![Counter takings with changes relative to last year]({images}counter-comparison.png)
 
 ## Explore real data
 

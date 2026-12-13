@@ -139,7 +139,11 @@ def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
         ident=id_prefix+str(count);count+=1;records.append(dict(id=ident,value=chart_payload(c)))
-        return '<div class="plotengine" id="'+ident+'" style="width:100%;height:100%;min-width:0" role="img" aria-label="'+escape(str(c._option.get('title',{}).get('text') or 'Interactive analytical visualization'),quote=True)+'"></div>'
+        titles = c._option.get("title")
+        if not isinstance(titles, list):
+            titles = [titles]
+        label = " · ".join(str(t["text"]) for t in titles if isinstance(t, dict) and t.get("text"))
+        return '<div class="plotengine" id="'+ident+'" style="width:100%;height:100%;min-width:0" role="img" aria-label="'+escape(str(label or 'Interactive analytical visualization'),quote=True)+'"></div>'
     body=node(chart)
     if leaf_overrides is not None and count!=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
     return body, records, layout_css
