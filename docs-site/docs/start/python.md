@@ -1,10 +1,12 @@
 # Getting started in Python
 
-Use Python 3.10 or newer. From a source checkout run `python -m pip install ./python`. For the published package use
+Use Python 3.10 or newer. Install from PyPI.
 
 ```sh
-python -m pip install plotengine
+pip install plotengine
 ```
+
+For a source checkout, run `python -m pip install ./python` from the repository root.
 
 ## Plot twelve months of counter takings
 

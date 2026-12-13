@@ -15,7 +15,7 @@ def engine_credit(notices):
 
 INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
-[![PyPI target 0.1.0](https://img.shields.io/badge/PyPI%20target-0.1.0-3776ab)](python/pyproject.toml)
+[![Python package 0.1.0](https://img.shields.io/badge/plotengine-0.1.0-3776ab)](python/pyproject.toml)
 [![Python 3.10 through 3.15](https://img.shields.io/badge/Python-3.10%20to%203.15-3776ab)](python/pyproject.toml)
 [![R 4.1 or newer](https://img.shields.io/badge/R-4.1%2B-276DC3)](DESCRIPTION)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -111,17 +111,15 @@ install.packages("remotes", repos="https://cloud.r-project.org")
 remotes::install_github("AdrianAntico/PlotEngine")
 ```
 
-**Python 3.10+** · Install the current GitHub version with Git and access to this repository.
+**Python 3.10+** · Install from PyPI.
 
 ```sh
-python -m pip install "git+https://github.com/AdrianAntico/PlotEngine.git#subdirectory=python"
+pip install plotengine
 ```
 
-From a checkout, use `python -m pip install ./python`.
+<details><summary>Install from a source checkout</summary>
 
-<details><summary>PyPI installation after the first release</summary>
-
-`pip install plotengine`
+From the repository root, run `python -m pip install ./python`.
 
 </details>
 

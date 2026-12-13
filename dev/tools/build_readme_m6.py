@@ -179,7 +179,7 @@ def render():
   front.append('| '+linked_shot('docs-site/real-world-gallery/screenshots/'+slug+'.png',title,href,520)+' | **['+title+']('+href+')**<br>'+sentence+'<br>'+source+' |')
  front+=['',
   '## Quick start','','<a id="start-here"></a>','',
-  'Install R with `remotes::install_github("AdrianAntico/PlotEngine")`. Build Python with `python -m pip install ./python` from a checkout or use `pip install plotengine` after registry publication. [Apache License 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES). The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.','',
+  'Install R with `remotes::install_github("AdrianAntico/PlotEngine")`. Install the Python package with `pip install plotengine` from PyPI or `python -m pip install ./python` from a source checkout. [Apache License 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES). The R examples also attach data.table. htmltools is the widget dependency. Omit `theme` to use Nocturne.','',
   'A line needs a prepared table, an x column and a y column. This example constructs and prints its own year of counter takings.','',
   '![Start here - Python]('+image(start['id'],'python')+')','']
  front+=host_example(start['python'],'python','Start here - Python / Polars')

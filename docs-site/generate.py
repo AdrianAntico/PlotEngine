@@ -126,8 +126,8 @@ def main():
         install = ('```r\ninstall.packages("remotes")\nremotes::install_github("AdrianAntico/PlotEngine")\n```\n\n'
                    'This package compiles C code. On Windows install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your version of R first.'
                    if lang == "r" else
-                   'Use Python 3.10 or newer. From a source checkout run `python -m pip install ./python`. '
-                   'For the published package use\n\n```sh\npython -m pip install plotengine\n```')
+                   'Use Python 3.10 or newer. Install from PyPI.\n\n```sh\npip install plotengine\n```\n\n'
+                   'For a source checkout, run `python -m pip install ./python` from the repository root.')
         # Keep construction and export together, even with a saved language preference.
         examples = []
         for label, language in [(host, lang), ("R", "r") if lang == "python" else ("Python", "python")]:
