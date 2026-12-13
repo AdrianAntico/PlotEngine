@@ -171,6 +171,14 @@ def datasets(standalone=False, dest=None):
                 # The default XYZ callback is executable JS. Keep the payload
                 # inert and label the coordinates with flight units in atlas.html.
                 payload[k]["option"]["tooltip"].pop("formatter", None)
+    from everyday import CASES
+    from atlas_components import CACHE
+    for key, (title, family, _, finding, columns) in CASES.items():
+        payload[key] = dict(title=title, family=family, guide=finding,
+                            header=list(columns), rows=list(zip(*columns.values())))
+        if dest is not None:
+            for mode, suffix in (("simple", ""), ("native", "-native")):
+                payload[key][mode] = json.loads((CACHE / (key + suffix + ".option")).read_text("utf8"))
     return payload
 
 

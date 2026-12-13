@@ -1,0 +1,22 @@
+<code class="language-python"><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+<span class="hljs-keyword">import</span> plotengine <span class="hljs-keyword">as</span> pe
+
+d = pl.DataFrame({
+    <span class="hljs-string">"Category"</span>: [<span class="hljs-string">"Rent"</span>, <span class="hljs-string">"Food"</span>, <span class="hljs-string">"Travel"</span>, <span class="hljs-string">"Utilities"</span>, <span class="hljs-string">"Health"</span>, <span class="hljs-string">"Other"</span>],
+    <span class="hljs-string">"Dollars"</span>: [<span class="hljs-number">1560</span>, <span class="hljs-number">530</span>, <span class="hljs-number">315</span>, <span class="hljs-number">235</span>, <span class="hljs-number">190</span>, <span class="hljs-number">150</span>]})
+
+chart = pe.NativeChart(
+    XAxisParams=pe.XAxisParams(name=<span class="hljs-string">"Category"</span>, nameLocation=<span class="hljs-string">"middle"</span>, nameGap=<span class="hljs-number">32</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"category"</span>, data=d[<span class="hljs-string">"Category"</span>].to_list()),
+    YAxisParams=pe.YAxisParams(name=<span class="hljs-string">"Dollars"</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"value"</span>),
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">"bar"</span>,
+        name=<span class="hljs-string">"Dollars"</span>,
+        data=d[<span class="hljs-string">"Dollars"</span>].to_list(),
+        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">"#55e6cc"</span>)),
+    LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
+    animation=<span class="hljs-literal">False</span>,
+    theme=<span class="hljs-string">"nocturne"</span>,
+    height=<span class="hljs-number">420</span>,
+    TitleParams=pe.TitleParams(text=<span class="hljs-string">"Household expenses · USD per month"</span>),
+    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>))
+pe.Export(chart, <span class="hljs-string">"daily-spend-native-python"</span>)</code>

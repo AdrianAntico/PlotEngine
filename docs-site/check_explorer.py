@@ -129,14 +129,21 @@ def check_views(page, site):
     assert "JFK" in page.locator("#result").inner_text()
     assert page.evaluate("plot.getOption().series.length") > 36
     assert "of 18 destinations" in page.locator("#result").inner_text()
-    assert page.locator('nav button:not([id^="card-"])').count()==15
+    assert page.locator('nav button:not([id^="card-"]):not([id^="daily-"])').count()==15
     assert page.locator('nav button[id^="card-"]').count()==12
+    everyday = {"daily-sales":12,"daily-work":12,"daily-queue":16,"daily-spend":6}
+    assert set(page.locator('nav button[id^="daily-"]').evaluate_all("bs=>bs.map(b=>b.id)")) == set(everyday)
     counts = dict(lines=52,bars=12,points=2031,heatmap=312,pie=6063,sankey=9,network=15,
                   candles=192,surface3d=192,calendar=365,treemap=7,distribution=182)
     for button in page.locator("nav button").all():
         button.click()
         page.wait_for_function("document.querySelector('nav [aria-current=true]').id===location.hash.slice(1)")
-        page.wait_for_function("document.querySelector('img').naturalWidth>0")
+        key = button.get_attribute("id")
+        if key in everyday:
+            page.locator("#daily canvas").first.wait_for()
+            page.click("#simple")
+        else:
+            page.wait_for_function("document.querySelector('img').naturalWidth>0")
         page.locator("#grid").element_handle().content_frame().wait_for_url("**/recipes/"+page.evaluate("recipe")+".html")
         grid.locator('.ag-row').first.wait_for()
         count=int(grid.locator('#te-grid-host').get_attribute('data-full-count'))
@@ -154,6 +161,18 @@ def check_views(page, site):
                     item=transfer.value
                     assert item.path().read_text("utf8")==(site/"live/recipes"/item.suggested_filename).read_text("utf8")
         page.click('#records')
+        if key in everyday:
+            assert count == everyday[key]
+            page.click("#native")
+            for lang in ("R","py"):
+                page.click("#"+lang)
+                name=key+"-native."+lang
+                assert page.locator("pre code").text_content()==(site/"live/recipes"/name).read_text("utf8")
+                assert page.locator("#script").get_attribute("download")==name
+                assert "NativeChart(" in page.locator("pre code").text_content()
+            page.click("#simple")
+            assert "NativeChart(" not in page.locator("pre code").text_content()
+            page.click("#records")
         if button.get_attribute("id").startswith("card-"):
             family = button.get_attribute("id")[5:]
             assert count==counts[family]

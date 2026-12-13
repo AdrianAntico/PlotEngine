@@ -4,6 +4,17 @@ Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Op
 
 For maintainers, the site copies frozen outputs from TableEngine 2.0.0 and TextEngine 2.2.0. After a data or chart edit, run `python docs-site/atlas_components.py` with those packages, Polars and Playwright Chromium installed. Run `python docs-site/check_atlas_programs.py` with both PlotEngine installations and Rscript on PATH. This executes both downloads for each plot, including all 16 route settings, and checks the supplied series and annotations.
 
+## Everyday charts
+
+Start with the column-based API, then choose **NativeChart** to control the axes and individual series. The chart and code change together. Each script includes the same illustrative observations shown in **Data**. Download just the script and run it with PlotEngine installed.
+
+| Question | High-level R · Python | NativeChart R · Python |
+| --- | --- | --- |
+| Which months beat plan? | [R](../atlas-components/daily-sales.R) · [Python](../atlas-components/daily-sales.py) | [R](../atlas-components/daily-sales-native.R) · [Python](../atlas-components/daily-sales-native.py) |
+| What costs the most each month? | [R](../atlas-components/daily-spend.R) · [Python](../atlas-components/daily-spend.py) | [R](../atlas-components/daily-spend-native.R) · [Python](../atlas-components/daily-spend-native.py) |
+| Is the ticket backlog shrinking? | [R](../atlas-components/daily-work.R) · [Python](../atlas-components/daily-work.py) | [R](../atlas-components/daily-work-native.R) · [Python](../atlas-components/daily-work-native.py) |
+| How much can waits vary at the same volume? | [R](../atlas-components/daily-queue.R) · [Python](../atlas-components/daily-queue.py) | [R](../atlas-components/daily-queue-native.R) · [Python](../atlas-components/daily-queue-native.py) |
+
 ## Recreate a thumbnail
 
 From `docs-site`, use the [twelve recipes](../cards.py) with the supplied observations. Each recipe returns an editable PlotEngine chart.

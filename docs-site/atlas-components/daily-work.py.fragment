@@ -1,0 +1,16 @@
+<code class="language-python"><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+<span class="hljs-keyword">import</span> plotengine <span class="hljs-keyword">as</span> pe
+
+d = pl.DataFrame({
+    <span class="hljs-string">"Week"</span>: [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">11</span>, <span class="hljs-number">12</span>],
+    <span class="hljs-string">"Tickets"</span>: [<span class="hljs-number">34</span>, <span class="hljs-number">42</span>, <span class="hljs-number">38</span>, <span class="hljs-number">55</span>, <span class="hljs-number">71</span>, <span class="hljs-number">89</span>, <span class="hljs-number">80</span>, <span class="hljs-number">58</span>, <span class="hljs-number">49</span>, <span class="hljs-number">39</span>, <span class="hljs-number">35</span>, <span class="hljs-number">28</span>]})
+
+chart = pe.Areas(
+    d, x=<span class="hljs-string">"Week"</span>, y=<span class="hljs-string">"Tickets"</span>,
+    LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
+    animation=<span class="hljs-literal">False</span>,
+    theme=<span class="hljs-string">"nocturne"</span>,
+    height=<span class="hljs-number">420</span>,
+    TitleParams=pe.TitleParams(text=<span class="hljs-string">"Support backlog · open tickets at Friday close"</span>),
+    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>))
+pe.Export(chart, <span class="hljs-string">"daily-work-python"</span>)</code>

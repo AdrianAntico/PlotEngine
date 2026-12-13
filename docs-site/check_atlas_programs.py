@@ -10,6 +10,40 @@ from pathlib import Path
 
 from atlas_components import CACHE
 from atlas_recipes import plots
+from everyday import CASES
+
+
+def check_daily(base, programs):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(offline=True, viewport={"width": 1000, "height": 600})
+        errors = []
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        for name in programs:
+            key = name.removesuffix("-native")
+            columns = CASES[key][-1]
+            x, *ys = columns
+            expected = [[[a, b] for a, b in zip(columns[x], columns[y])] for y in ys]
+            for host in ("r", "python"):
+                path = base / (name + "-" + host) / "index.html"
+                page.goto(path.as_uri())
+                page.wait_for_function("""()=>{const d=document.querySelector('[_echarts_instance_]');
+                    return d && echarts.getInstanceByDom(d)?.getModel()?.getSeries().length}""")
+                actual = page.evaluate("""()=>{
+                  const chart=echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));
+                  return chart.getModel().getSeries().map(s=>{
+                    const d=s.getData(), axis=s.coordinateSystem.getAxis('x');
+                    return Array.from({length:d.count()},(_,i)=>{
+                      const x=d.get(d.mapDimension('x'),i);
+                      return [axis.type==='category'?axis.scale.getLabel({value:x}):x,d.get(d.mapDimension('y'),i)]
+                    })
+                  })
+                }""")
+                compare(actual, expected, name+"."+host)
+                assert not errors, errors
+        browser.close()
+
 
 
 def compare(actual, expected, path):
@@ -47,8 +81,13 @@ def verify(rscript):
             for ext in ("R", "py", "json"):
                 shutil.copyfile(CACHE / (name + "." + ext), base / (name + "." + ext))
         assert len(source) == 42
+        daily = [key + suffix for key in CASES for suffix in ("", "-native")]
+        assert len(daily) == 8
+        for name in daily:
+            for ext in ("R", "py"):
+                shutil.copyfile(CACHE / (name + "." + ext), base / (name + "." + ext))
         assert (
-            len(list(CACHE.glob("*.R"))) == len(list(CACHE.glob("*.py"))) == len(source)
+            len(list(CACHE.glob("*.R"))) == len(list(CACHE.glob("*.py"))) == len(source) + len(daily)
         )
         driver = base / "verify.rscript"
         driver.write_text(
@@ -85,7 +124,8 @@ for f in Path(".").glob("*.py"):
                 for key in ("series", "graphic"):
                     if key in native:
                         compare(result[key], native[key], name + "." + ext + "." + key)
-        print(f"{len(source)} chart configurations × two installed hosts verified")
+        check_daily(base, daily)
+        print(f"{len(source)+len(daily)} chart configurations × two installed hosts verified")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,30 @@
+<code class="language-python"><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+<span class="hljs-keyword">import</span> plotengine <span class="hljs-keyword">as</span> pe
+
+d = pl.DataFrame({
+    <span class="hljs-string">"Month"</span>: [<span class="hljs-string">"Jan"</span>, <span class="hljs-string">"Feb"</span>, <span class="hljs-string">"Mar"</span>, <span class="hljs-string">"Apr"</span>, <span class="hljs-string">"May"</span>, <span class="hljs-string">"Jun"</span>, <span class="hljs-string">"Jul"</span>, <span class="hljs-string">"Aug"</span>, <span class="hljs-string">"Sep"</span>, <span class="hljs-string">"Oct"</span>, <span class="hljs-string">"Nov"</span>, <span class="hljs-string">"Dec"</span>],
+    <span class="hljs-string">"Sales"</span>: [<span class="hljs-number">38</span>, <span class="hljs-number">41</span>, <span class="hljs-number">46</span>, <span class="hljs-number">43</span>, <span class="hljs-number">54</span>, <span class="hljs-number">61</span>, <span class="hljs-number">67</span>, <span class="hljs-number">72</span>, <span class="hljs-number">60</span>, <span class="hljs-number">52</span>, <span class="hljs-number">65</span>, <span class="hljs-number">78</span>],
+    <span class="hljs-string">"Plan"</span>: [<span class="hljs-number">40</span>, <span class="hljs-number">42</span>, <span class="hljs-number">44</span>, <span class="hljs-number">46</span>, <span class="hljs-number">49</span>, <span class="hljs-number">52</span>, <span class="hljs-number">55</span>, <span class="hljs-number">58</span>, <span class="hljs-number">58</span>, <span class="hljs-number">58</span>, <span class="hljs-number">63</span>, <span class="hljs-number">70</span>]})
+
+chart = pe.NativeChart(
+    XAxisParams=pe.XAxisParams(name=<span class="hljs-string">"Month"</span>, nameLocation=<span class="hljs-string">"middle"</span>, nameGap=<span class="hljs-number">32</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"category"</span>, data=d[<span class="hljs-string">"Month"</span>].to_list()),
+    YAxisParams=pe.YAxisParams(name=<span class="hljs-string">"USD thousands"</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"value"</span>),
+    SeriesParams=pe.ComponentsParams(
+    pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">"line"</span>,
+        name=<span class="hljs-string">"Sales"</span>,
+        data=d[<span class="hljs-string">"Sales"</span>].to_list(),
+        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">"#55e6cc"</span>),
+        LineStyleParams=pe.LineStyleParams(width=<span class="hljs-number">3</span>)),
+    pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">"line"</span>,
+        name=<span class="hljs-string">"Plan"</span>,
+        data=d[<span class="hljs-string">"Plan"</span>].to_list(),
+        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">"#bf9bff"</span>),
+        LineStyleParams=pe.LineStyleParams(width=<span class="hljs-number">3</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"dashed"</span>))),
+    animation=<span class="hljs-literal">False</span>,
+    theme=<span class="hljs-string">"nocturne"</span>,
+    height=<span class="hljs-number">420</span>,
+    TitleParams=pe.TitleParams(text=<span class="hljs-string">"Monthly sales and plan · USD thousands"</span>),
+    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>))
+pe.Export(chart, <span class="hljs-string">"daily-sales-native-python"</span>)</code>

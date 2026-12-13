@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PlotEngine · Field notes</title>
 <style>
-*{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}section{margin-bottom:12px}#jump{margin-left:auto}strong{color:#fff}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
+*{box-sizing:border-box}body{background:#040b1b;color:#f5f8ff;margin:auto;max-width:1080px;padding:14px 20px;font:16px/1.5 system-ui}header,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:10px;font-weight:700}a,output{color:#64efce}button,input,select{background:#0d1d39;color:inherit;border:1px solid #2b4767;border-radius:5px;padding:6px 10px;font:inherit;cursor:pointer}button{font-size:14px}button:hover,button[aria-pressed=true],button[aria-current=true]{color:#071127;background:#5bf1ce}img{display:block;width:100%;margin:14px auto 0}article{background:#0a1830;padding:16px}p{margin:0 0 14px;color:#bad0eb}section{margin-bottom:12px}#jump{margin-left:auto}strong{color:#fff}nav{gap:5px}select{max-width:100%}option{background:#0d1d39}
 #tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-bottom:1px solid #284468;padding-bottom:10px}
 [role=tablist]{display:flex;gap:6px} [role=tab]{font-weight:650;padding:8px 18px}
 [aria-selected=true]{color:#071127;background:#5bf1ce}
@@ -13,9 +13,18 @@ code{font:inherit;color:#dfedff}.hljs-keyword,.hljs-literal,.hljs-built_in{color
 #actions a, #actions button{font-size:15px} #actions button{margin-left:auto}
 @media(max-width:560px){body{padding:10px}article{padding:10px}#jump{margin:0}iframe{height:700px}}
 nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
+#daily{height:420px;width:100%}
+[hidden]{display:none!important}
+#approach{margin:16px 0 8px}#why{font-size:14px;color:#bad0eb}
+nav strong{color:#83bafa;letter-spacing:.04em}
 </style>
 <header id="top">PlotEngine &nbsp; / &nbsp; Field notes <a href="treasury/index.html">Rotate the yield surface ↗</a></header>
 <nav aria-label="Find a chart"></nav>
+<section hidden id="approach" aria-label="Chart API">
+  <button id="simple"></button><button id="native">NativeChart</button>
+  <span id="why"></span>
+</section>
+<div hidden id="daily"></div>
 <div id="frame" style="overflow:hidden"><div id="map" style="width:1040px;height:608px;transform-origin:top left"></div></div>
 <div hidden id="small" style="max-width:720px;margin:12px auto;overflow:hidden"><div id="detail" style="width:480px;height:330px;transform-origin:top left"></div></div>
 <a id="full" title="View at full size"><img id="chart" alt=""></a>
@@ -36,7 +45,8 @@ nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
 <div role="tabpanel" id="tablePanel" aria-labelledby="records"><iframe title="Source records" id="grid"></iframe></div>
 <div role="tabpanel" id="sourcePanel" hidden>
 <div id="actions"><a id="script" download>Download script</a><a id="inputs" download>Download chart data</a><button id="copy">Copy code</button></div>
-<p>Save both files together. Run the script in that folder with PlotEngine installed. The JSON contains the prepared series and annotations. Data shows the source records.</p>
+<p id="inline" hidden>Illustrative data is included in the script. Replace the sample table with your own and keep the column names.</p>
+<p id="paired">Save both files together. Run the script in that folder with PlotEngine installed. The JSON contains the prepared series and annotations. Data shows the source records.</p>
 <pre tabindex="0"></pre>
 </div>
 </article>
@@ -65,7 +75,9 @@ function select(tab){
  $("sourcePanel").hidden=tab==="records";
  if(tab==="records")return;
  $("sourcePanel").setAttribute("aria-labelledby",tab);
- const name=recipe+"."+tab;
+ const name=recipe+(data[key].family && mode==="native"?"-native":"")+"."+tab;
+ $("inline").hidden=!data[key].family;
+ $("paired").hidden=!!data[key].family;
  document.querySelector("pre").innerHTML=programs[name];
  document.querySelector("pre").scrollTo(0,0);
  for(const [link,filename,value] of [
@@ -116,9 +128,26 @@ function fitCard(){
  $("detail").style.transform="scale("+scale+")";
 }
 window.addEventListener("resize",fitCard);
+let mode="simple", everydayChart;
+function drawDaily(next){
+ mode=next;
+ const d=data[key];
+ $("simple").textContent=d.family+" · High-level";
+ for(const id of ["simple","native"])$(id).setAttribute("aria-pressed",String(id===mode));
+ $("why").textContent=mode==="simple"?"Map columns directly from your table.":"Set the axes and style each series individually.";
+ everydayChart??=echarts.init($("daily"));
+ everydayChart.resize();
+ everydayChart.setOption(d[mode],{notMerge:true});
+ if(recipe===key)select(active)
+}
+for(const id of ["simple","native"])$(id).onclick=()=>drawDaily(id);
+window.addEventListener("resize",()=>{if(!$("daily").hidden)everydayChart?.resize()});
 function openView(){
  key=Object.hasOwn(data,location.hash.slice(1))?location.hash.slice(1):"corridors";
- $("frame").hidden=key!=="corridors";$("full").hidden=key==="corridors"||!!data[key].option;
+ const daily=!!data[key].family;
+ $("daily").hidden=$("approach").hidden=!daily;
+ if(daily)drawDaily(mode);
+ $("frame").hidden=key!=="corridors";$("full").hidden=daily||key==="corridors"||!!data[key].option;
  if(cardChart){cardChart.dispose();cardChart=null}
  $("small").hidden=!data[key].option;
  if(data[key].option){
@@ -133,12 +162,24 @@ function openView(){
    }
    cardChart.setOption(option);
  }
- const d=data[key];$("chart").src=$("full").href="images/"+d.image+".png";$("chart").alt=d.guide;
+ const d=data[key];
+ if(!daily){
+   $("chart").src=$("full").href="images/"+d.image+".png";
+   $("chart").alt=d.guide;
+ }
  $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.id===key)));
  if(key==="corridors")compare();else show(key,d.count);
 }
-Object.entries(data).forEach(([k,d])=>{if(k==="card-lines")document.querySelector("nav").append(cell("strong","Chart recipes"));let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
+const nav=document.querySelector("nav");
+for(const [heading,include] of [
+ ["Everyday charts · illustrative data", (k,d)=>d.family],
+ ["Field notes", (k,d)=>!d.family&&!k.startsWith("card-")],
+ ["Chart recipes", k=>k.startsWith("card-")]
+]){
+ nav.append(cell("strong",heading));
+ Object.entries(data).forEach(([k,d])=>{if(!include(k,d))return;let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("nav").append(b)});
+}
 $("origin").onchange=$("limit").onchange=compare;
 window.onhashchange=openView;openView();
 </script></html>

@@ -137,7 +137,7 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
-**[Explore the 27-view atlas offline](docs-site/field-data/README.md).** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+**[Explore the 31-view atlas offline](docs-site/field-data/README.md).** Try sales, bills, support tickets and wait times with either the high-level API or `NativeChart`. From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
 Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields. Each view has a searchable data table and downloadable R and Python scripts.
 
 <details><summary>Preview the atlas · Data, R and Python</summary>

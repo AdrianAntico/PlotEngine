@@ -1,0 +1,23 @@
+<code class="language-python"><span class="hljs-keyword">import</span> polars <span class="hljs-keyword">as</span> pl
+<span class="hljs-keyword">import</span> plotengine <span class="hljs-keyword">as</span> pe
+
+d = pl.DataFrame({
+    <span class="hljs-string">"Orders"</span>: [<span class="hljs-number">18</span>, <span class="hljs-number">21</span>, <span class="hljs-number">23</span>, <span class="hljs-number">24</span>, <span class="hljs-number">29</span>, <span class="hljs-number">32</span>, <span class="hljs-number">35</span>, <span class="hljs-number">37</span>, <span class="hljs-number">38</span>, <span class="hljs-number">42</span>, <span class="hljs-number">42</span>, <span class="hljs-number">45</span>, <span class="hljs-number">49</span>, <span class="hljs-number">53</span>, <span class="hljs-number">56</span>, <span class="hljs-number">61</span>],
+    <span class="hljs-string">"Minutes"</span>: [<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">3</span>, <span class="hljs-number">5</span>, <span class="hljs-number">6</span>, <span class="hljs-number">5</span>, <span class="hljs-number">7</span>, <span class="hljs-number">8</span>, <span class="hljs-number">6</span>, <span class="hljs-number">6</span>, <span class="hljs-number">14</span>, <span class="hljs-number">9</span>, <span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">12</span>, <span class="hljs-number">13</span>]})
+
+chart = pe.NativeChart(
+    XAxisParams=pe.XAxisParams(name=<span class="hljs-string">"Orders"</span>, nameLocation=<span class="hljs-string">"middle"</span>, nameGap=<span class="hljs-number">32</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"value"</span>),
+    YAxisParams=pe.YAxisParams(name=<span class="hljs-string">"Minutes"</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"value"</span>),
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">"scatter"</span>,
+        name=<span class="hljs-string">"Minutes"</span>,
+        data=d.select(<span class="hljs-string">"Orders"</span>, <span class="hljs-string">"Minutes"</span>).rows(),
+        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">"#55e6cc"</span>),
+        symbolSize=<span class="hljs-number">16</span>),
+    LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
+    animation=<span class="hljs-literal">False</span>,
+    theme=<span class="hljs-string">"nocturne"</span>,
+    height=<span class="hljs-number">420</span>,
+    TitleParams=pe.TitleParams(text=<span class="hljs-string">"Lunch orders and average wait · 16 shifts"</span>),
+    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>))
+pe.Export(chart, <span class="hljs-string">"daily-queue-native-python"</span>)</code>

@@ -10,6 +10,7 @@ BASE = Path(__file__).resolve().parent
 CACHE = BASE / "atlas-components"
 SOURCES = (
     "atlas_recipes.py",
+    "everyday.py",
     "fieldnotes.py",
     "showcase.py",
     "showcase_data.py",
@@ -131,6 +132,8 @@ def generate():
 
     payload = datasets()
     scripts(CACHE)
+    import everyday
+    everyday.generate(CACHE)
     runtimes = {}
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -145,8 +148,11 @@ def generate():
         page.goto(temp.as_uri())
         for key, fields, rows in records(payload):
             grid(key, fields, rows, runtimes)
-            for ext, lang in [("R", "r"), ("py", "python")]:
-                name = key + "." + ext
+            hosts = [("R", "r"), ("py", "python")]
+            if key in everyday.CASES:
+                hosts.extend([("native.R", "r"), ("native.py", "python")])
+            for ext, lang in hosts:
+                name = key + ("-" if ext.startswith("native.") else ".") + ext
                 code = (CACHE / name).read_text("utf8")
                 document = tx.Text(
                     tx.Code(code, language=lang, id="source"), id="recipe"
