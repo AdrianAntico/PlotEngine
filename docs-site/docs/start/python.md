@@ -6,6 +6,8 @@ Use Python 3.10 or newer. Install from PyPI.
 pip install plotengine
 ```
 
+PlotEngine accepts both **pandas and Polars DataFrames**. For pandas support, run `pip install "plotengine[pandas]"`. If your x-axis uses a pandas index, call `df.reset_index()` first to make it a column.
+
 For a source checkout, run `python -m pip install ./python` from the repository root.
 
 ## Plot twelve months of counter takings

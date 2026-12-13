@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from build_readme import engine_credit, positioning, showcase
+from build_readme import FRAME_NOTE, engine_credit, positioning, showcase
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -127,6 +127,7 @@ def main():
                    'This package compiles C code. On Windows install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) for your version of R first.'
                    if lang == "r" else
                    'Use Python 3.10 or newer. Install from PyPI.\n\n```sh\npip install plotengine\n```\n\n'
+                   + FRAME_NOTE + ' If your x-axis uses a pandas index, call `df.reset_index()` first to make it a column.\n\n'
                    'For a source checkout, run `python -m pip install ./python` from the repository root.')
         # Keep construction and export together, even with a saved language preference.
         examples = []

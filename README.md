@@ -35,6 +35,8 @@ remotes::install_github("AdrianAntico/PlotEngine")
 pip install plotengine
 ```
 
+PlotEngine accepts both **pandas and Polars DataFrames**. For pandas support, run `pip install "plotengine[pandas]"`.
+
 <details><summary>Install from a source checkout</summary>
 
 From the repository root, run `python -m pip install ./python`.

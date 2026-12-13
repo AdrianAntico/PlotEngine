@@ -13,6 +13,10 @@ def engine_credit(notices):
             f"as its JavaScript rendering engine and ECharts-GL {assets['echarts_gl']} for WebGL.")
 
 
+FRAME_NOTE = ('PlotEngine accepts both **pandas and Polars DataFrames**. '
+              'For pandas support, run `pip install "plotengine[pandas]"`.')
+
+
 INTRO="""# [![PlotEngine — Interactive charts for R and Python](docs-site/docs/images/showcase/hero.png)](docs-site/showcase.py)
 
 [![Python package 0.1.0](https://img.shields.io/badge/plotengine-0.1.0-3776ab)](python/pyproject.toml)
@@ -116,6 +120,8 @@ remotes::install_github("AdrianAntico/PlotEngine")
 ```sh
 pip install plotengine
 ```
+
+""" + FRAME_NOTE + """
 
 <details><summary>Install from a source checkout</summary>
 
@@ -324,7 +330,7 @@ if __name__=="__main__":
     code = readme.rsplit("```python\n", 1)[1].split("```")[0]
     package = f"""# PlotEngine
 
-Build an interactive chart from a Polars frame, refresh it with new data and share it offline.
+Build an interactive chart from your data, refresh it with new data and share it offline.
 
 {engine_credit(base + "/blob/main/THIRD_PARTY_NOTICES")}
 
@@ -333,6 +339,8 @@ Build an interactive chart from a Polars frame, refresh it with new data and sha
 ```sh
 pip install plotengine
 ```
+
+{FRAME_NOTE}
 
 ## Why PlotEngine?
 

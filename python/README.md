@@ -1,6 +1,6 @@
 # PlotEngine
 
-Build an interactive chart from a Polars frame, refresh it with new data and share it offline.
+Build an interactive chart from your data, refresh it with new data and share it offline.
 
 PlotEngine bundles [Apache ECharts 6.1.0](https://github.com/AdrianAntico/PlotEngine/blob/main/THIRD_PARTY_NOTICES) as its JavaScript rendering engine and ECharts-GL 2.1.0 for WebGL.
 
@@ -9,6 +9,8 @@ PlotEngine bundles [Apache ECharts 6.1.0](https://github.com/AdrianAntico/PlotEn
 ```sh
 pip install plotengine
 ```
+
+PlotEngine accepts both **pandas and Polars DataFrames**. For pandas support, run `pip install "plotengine[pandas]"`.
 
 ## Why PlotEngine?
 
