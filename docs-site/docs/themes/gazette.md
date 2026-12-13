@@ -1,4 +1,6 @@
-# gazette
+# light-gazette
+
+Use `gazette` in R and Python.
 
 === "R"
 

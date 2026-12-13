@@ -1,4 +1,6 @@
-# clinical
+# light-clinical
+
+Use `clinical` in R and Python.
 
 === "R"
 

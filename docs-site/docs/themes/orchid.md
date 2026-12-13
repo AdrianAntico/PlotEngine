@@ -1,4 +1,6 @@
-# orchid
+# light-orchid
+
+Use `orchid` in R and Python.
 
 === "R"
 

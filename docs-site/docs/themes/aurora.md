@@ -1,4 +1,6 @@
-# aurora
+# dark-aurora
+
+Use `aurora` in R and Python.
 
 === "R"
 

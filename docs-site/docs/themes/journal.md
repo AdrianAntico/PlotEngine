@@ -1,4 +1,6 @@
-# journal
+# light-journal
+
+Use `journal` in R and Python.
 
 === "R"
 

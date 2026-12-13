@@ -200,9 +200,17 @@
     openChart();
     draw();
   }
-  for(const t of themes) select.add(new Option(t,t));
+  for(const picker of [select, second]) {
+    for(const mode of ["light","dark"]) {
+      const group=node("optgroup","",picker);
+      group.label=mode==="dark" ? "Dark" : "Light";
+      for(const t of themes.filter(t=>window.example.modes[t]===mode).sort()) {
+        group.append(new Option(mode+"-"+t.replace(/-(dark|light)$/,""),t));
+      }
+    }
+  }
   select.value="nocturne";
-  for(const t of themes) second.add(new Option(t,t));
+
   el("pair").onclick=()=>{paired=!paired; update(language);};
   second.onchange=()=>update(language);
   select.onchange=()=>update(language);

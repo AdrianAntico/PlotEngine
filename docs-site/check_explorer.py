@@ -18,6 +18,28 @@ def run(browser):
     assert len(catalog["themes"]) == 32
     assert len(catalog["cards"]) == 60
     assert page.locator("#cards a").count() == len(catalog["cards"])
+    for picker in ["#picker", "#second"]:
+        labels = page.locator(picker+" option").all_text_contents()
+        assert len(set(labels)) == 32 and all(s.startswith(("light-", "dark-")) for s in labels)
+    # Inspect painted labels on both axes rather than just the submitted option.
+    for name in catalog["themes"]:
+        page.goto((SITE/"play/preview.html").as_uri()+"?chart=points&theme="+name)
+        print(name, flush=True)
+        page.wait_for_function("document.querySelector('[_echarts_instance_]') && echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]')).containPixel({gridIndex:0}, [330,250])")
+        page.mouse.move(0, 0)
+        page.mouse.move(330,250,steps=8)
+        page.wait_for_function("""() => {
+            const c=echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));
+            const o=c.getOption();
+            const authored=window.example[new URLSearchParams(location.search).get("theme")].charts[0].value.option;
+            const label=authored.tooltip.axisPointer.label || {};
+            const parts=c.getZr().storage.getDisplayList().filter(p=>p.z===50);
+            return parts.filter(p=>p.type==='rect' && p.style.fill===(label.backgroundColor||o.textStyle.color)).length===2 &&
+                parts.filter(p=>p.type==='tspan' && p.style.fill===(label.color||o.backgroundColor) &&
+                    p.style.font.includes(o.textStyle.fontFamily)).length===2;
+        }""")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight")
+    page.goto((SITE/"gallery/types.html").as_uri())
     page.locator("#actual").click()
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
     page.locator("#art").click()

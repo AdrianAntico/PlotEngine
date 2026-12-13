@@ -1,4 +1,6 @@
-# atlas
+# light-atlas
+
+Use `atlas` in R and Python.
 
 === "R"
 

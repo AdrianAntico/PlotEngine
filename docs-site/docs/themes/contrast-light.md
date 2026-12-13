@@ -1,4 +1,6 @@
-# contrast-light
+# light-contrast
+
+Use `contrast-light` in R and Python.
 
 === "R"
 

@@ -1,4 +1,6 @@
-# folio
+# light-folio
+
+Use `folio` in R and Python.
 
 === "R"
 

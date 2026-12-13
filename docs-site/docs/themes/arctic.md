@@ -1,4 +1,6 @@
-# arctic
+# light-arctic
+
+Use `arctic` in R and Python.
 
 === "R"
 

@@ -1,4 +1,6 @@
-# silence
+# dark-silence
+
+Use `silence` in R and Python.
 
 === "R"
 

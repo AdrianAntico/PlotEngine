@@ -1,4 +1,6 @@
-# slate
+# dark-slate
+
+Use `slate` in R and Python.
 
 === "R"
 

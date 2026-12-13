@@ -1,4 +1,6 @@
-# swiss
+# light-swiss
+
+Use `swiss` in R and Python.
 
 === "R"
 

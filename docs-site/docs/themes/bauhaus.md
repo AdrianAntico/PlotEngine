@@ -1,4 +1,6 @@
-# bauhaus
+# light-bauhaus
+
+Use `bauhaus` in R and Python.
 
 === "R"
 

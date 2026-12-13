@@ -2246,9 +2246,25 @@ var viDefinition={
       return next;
     }
 
+    // ECharts otherwise paints a fixed blue label on both crosshair axes.
+    // Invert the chart's own text and paper. Keep formatter, precision and
+    // explicit label choices at global, tooltip and individual axis scope.
+    function pointerContrast(option) {
+      var text = option.textStyle || {};
+      var paper = option.backgroundColor;
+      if (!text.color || typeof paper !== "string" || paper === "transparent") return option;
+      var pointer = option.axisPointer || {};
+      if (Array.isArray(pointer) || option.axisPointer === false) return option;
+      var label = Object.assign({
+        color: paper, backgroundColor: text.color, fontFamily: text.fontFamily || viFont,
+        fontSize: text.fontSize || 14, fontWeight: 600, padding: [4, 7]
+      }, pointer.label);
+      return Object.assign({}, option, {axisPointer: Object.assign({}, pointer, {label: label})});
+    }
+
     function shownOption(option, controls, omitDataset) {
       var shown = omitDataset ? displayOption(option || {}) : (option || {});
-      shown = releaseCalendarFill(shown);
+      shown = pointerContrast(releaseCalendarFill(shown));
       shown = containPointLabels(boundedTooltips(keepSpatialCamera(polishBars(shown, (controls && controls.theme) || ""))));
       if (shown && Object.prototype.hasOwnProperty.call(shown, "viVisualMotion")) {
         var quiet = {};

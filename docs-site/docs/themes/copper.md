@@ -1,4 +1,6 @@
-# copper
+# dark-copper
+
+Use `copper` in R and Python.
 
 === "R"
 

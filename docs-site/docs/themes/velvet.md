@@ -1,4 +1,6 @@
-# velvet
+# dark-velvet
+
+Use `velvet` in R and Python.
 
 === "R"
 

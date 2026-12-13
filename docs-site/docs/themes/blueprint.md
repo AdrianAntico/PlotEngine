@@ -1,4 +1,6 @@
-# blueprint
+# dark-blueprint
+
+Use `blueprint` in R and Python.
 
 === "R"
 

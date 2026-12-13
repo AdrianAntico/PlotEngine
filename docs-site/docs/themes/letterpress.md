@@ -1,4 +1,6 @@
-# letterpress
+# light-letterpress
+
+Use `letterpress` in R and Python.
 
 === "R"
 

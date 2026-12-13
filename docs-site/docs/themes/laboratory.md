@@ -1,4 +1,6 @@
-# laboratory
+# light-laboratory
+
+Use `laboratory` in R and Python.
 
 === "R"
 

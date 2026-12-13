@@ -1,4 +1,6 @@
-# signal
+# dark-signal
+
+Use `signal` in R and Python.
 
 === "R"
 

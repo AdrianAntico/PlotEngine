@@ -1,4 +1,6 @@
-# observatory
+# dark-observatory
+
+Use `observatory` in R and Python.
 
 === "R"
 

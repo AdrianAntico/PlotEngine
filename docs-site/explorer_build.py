@@ -83,6 +83,10 @@ def embed_exports(output):
         for host in ("html", "r-html"):
             folder = output / "docs-site" / "real-world-gallery" / host / key
             html = read(folder/"index.html")
+            # Use the current shared binding for previews only. Keep the
+            # original standalone publication and its assets unmodified.
+            html = re.sub(r'src="assets/(?:plotengine-binding-[^/"]+/)?plotengine\.js"',
+                          'src="../../../../play/assets/plotengine.js"', html)
             (folder/"embed.html").write_text(html.replace("</head>", style+"</head>", 1), encoding="utf8")
 
 
@@ -122,7 +126,9 @@ def compile_site(output):
         cards.append(dict(id=key, name=title, group="Real data", columns=tags.split(),
                           samples=[csv_name], guide="real-world.html#"+title.lower().replace(" ","-"),
                           image=f"../docs-site/real-world-gallery/screenshots/{key}.png"))
-    dump_js(dest/"catalog.js", dict(cards=cards, groups=list(GROUPS)+["Real data"], themes=themes))
+    designs = json.loads(read(ROOT / "inst/designs/curated.json"))["entries"]
+    modes = {name: designs[name]["settings"]["mode"] for name in themes}
+    dump_js(dest/"catalog.js", dict(modes=modes, cards=cards, groups=list(GROUPS)+["Real data"], themes=themes))
     runtime = pe.Assets(dest/"assets")
     tags = "".join(f'<script src="assets/{name}"></script>' for name in runtime["scripts"])
     (dest/"preview.html").write_text('<!DOCTYPE html><meta charset="utf-8"><title>Chart preview</title>'

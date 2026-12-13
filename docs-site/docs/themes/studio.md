@@ -1,4 +1,6 @@
-# studio
+# light-studio
+
+Use `studio` in R and Python.
 
 === "R"
 

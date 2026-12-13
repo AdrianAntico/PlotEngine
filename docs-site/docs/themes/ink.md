@@ -1,4 +1,6 @@
-# ink
+# light-ink
+
+Use `ink` in R and Python.
 
 === "R"
 

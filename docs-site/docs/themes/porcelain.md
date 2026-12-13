@@ -1,4 +1,6 @@
-# porcelain
+# light-porcelain
+
+Use `porcelain` in R and Python.
 
 === "R"
 

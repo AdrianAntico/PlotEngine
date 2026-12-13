@@ -99,10 +99,12 @@ def main():
         body=row["purpose"]+"\n\n"+tabs([(h,row[l],title,row["images"][l]) for h,l in [("R","r"),("Python","python")]])
         native_nav.append({title:page("native/"+slug,title,body)})
     themes=load(ROOT/"inst/designs/theme-catalog.json")
+    designs=load(ROOT/"inst/designs/curated.json")["entries"]
+    labels={n:designs[n]["settings"]["mode"]+"-"+n.split("-")[0] for n in themes}
     theme_nav=[]
-    for name in themes:
+    for name in sorted(themes,key=labels.get):
         k="theme-"+name
-        theme_nav.append({name:page("themes/"+name,name,example(k))})
+        theme_nav.append({labels[name]:page("themes/"+name,labels[name],f"Use `{name}` in R and Python.\n\n"+example(k))})
         represented.add(k)
     remaining=sorted(pairs.keys()-represented)
     recipes=page("guides/recipes","Composition and editing recipes","\n\n".join("## "+metadata.get(k,{}).get("title",k.replace("-"," ").capitalize())+"\n\n"+example(k) for k in remaining))
@@ -144,7 +146,7 @@ def main():
                  "For another export, choose a new folder name. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")
         start.append({host: page("start/"+lang, "Getting started in "+host, guide)})
     type_index=page("gallery/types","Chart types","Hover the example, then choose a family by its data shape.\n\n"+embed("../live/density/index.html","Grouped supplied densities")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards(cards)+"\n\n</div>\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
-    theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{n}**](../themes/{n}.md)" for n in themes])+"\n\n</div>")
+    theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{labels[n]}**](../themes/{n}.md)" for n in sorted(themes,key=labels.get)])+"\n\n</div>")
     real=[]
     labels={"earthquakes":"Earthquake magnitude and depth","storms":"North Atlantic storm tracks","yields":"Treasury yields by maturity","temperature":"Monthly temperature anomalies","carbon":"Atmospheric carbon dioxide","electricity":"Electricity generation by source","planets":"Exoplanet periods","wellbeing":"Income and well-being","longevity":"Life expectancy by country","population":"World population by region"}
     for k,label in labels.items():

@@ -1,4 +1,6 @@
-# graphite
+# light-graphite
+
+Use `graphite` in R and Python.
 
 === "R"
 

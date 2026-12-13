@@ -1,4 +1,6 @@
-# fieldnotes
+# light-fieldnotes
+
+Use `fieldnotes` in R and Python.
 
 === "R"
 

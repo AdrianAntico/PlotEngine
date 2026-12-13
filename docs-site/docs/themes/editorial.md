@@ -1,4 +1,6 @@
-# editorial
+# light-editorial
+
+Use `editorial` in R and Python.
 
 === "R"
 

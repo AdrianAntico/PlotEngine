@@ -1,4 +1,6 @@
-# ember
+# dark-ember
+
+Use `ember` in R and Python.
 
 === "R"
 

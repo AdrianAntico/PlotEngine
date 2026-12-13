@@ -1,4 +1,6 @@
-# circuit
+# dark-circuit
+
+Use `circuit` in R and Python.
 
 === "R"
 

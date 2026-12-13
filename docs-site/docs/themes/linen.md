@@ -1,4 +1,6 @@
-# linen
+# light-linen
+
+Use `linen` in R and Python.
 
 === "R"
 

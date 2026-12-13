@@ -27,6 +27,11 @@ script.onload = () => {
   }
   document.body.style.background=record.charts[0].value.option.backgroundColor;
   document.body.innerHTML = record.markup;
+  // The preview pane controls size. External resize grips otherwise extend
+  // three pixels beyond both edges of the embedded document.
+  const style=document.createElement("style");
+  style.textContent=".vi-resize-host > .vi-resize-handle{display:none!important}";
+  document.head.append(style);
   VIPython.install(document);
   record.charts.forEach(c => VIPython.mount(document.getElementById(c.id),
     VIPython.revive(c.value,c.value.evals)));
