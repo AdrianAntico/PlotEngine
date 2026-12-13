@@ -15,3 +15,14 @@ test_that("Data View is typed and uses a single shared TableEngine runtime", {
   expect_equal(sum(Assets()$scripts == "vi-table.js"), 1)
   expect_true(file.exists(Assets()$sources[["vi-table.js"]]))
 })
+
+test_that("Data View validates the same layout choices as Python", {
+  data <- data.table::data.table(month=c("Jan","Feb"),sales=c(8,9),plan=c(9,9))
+  for (layout in c("wide","long")) {
+    chart <- Lines(data, x="month", y=c("sales","plan"),
+                   ToolboxParams=ToolboxParams(FeatureParams=FeatureParams(
+                     DataViewParams=DataViewParams(layout=layout))))
+    expect_identical(PlotOption(chart)$toolbox$feature$dataView$layout,layout)
+  }
+  expect_error(DataViewParams(layout="diagonal"),"layout")
+})

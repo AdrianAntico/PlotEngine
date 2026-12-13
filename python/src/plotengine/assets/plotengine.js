@@ -1,175 +1,315 @@
 (function(){
-  // Resolve rows at click time. No table or duplicate records in the saved chart.
+  // The source is resolved at click time so Update and zoom never stale the table.
   let viewNumber = 0;
-  function viewPayload(chart, theme) {
-    const headings = [], vectors = [], identifiers = [], seen = new Set();
-    let count = 0;
-    function append(names, n, row) {
-      const used = new Set();
-      const columns = names.map((name, i) => {
-        const label = String(name || "Column " + (i+1));
-        let id = label, suffix = 2;
-        while (used.has(id)) id = label + " (" + suffix++ + ")";
-        used.add(id);
-        let at = identifiers.indexOf(id);
-        if (at < 0) {
-          at = identifiers.push(id)-1;
-          headings.push(id.replace(/_/g, " "));
-          vectors.push([]);
-        }
-        return vectors[at];
-      });
-      for (let i=0; i<n; i++, count++) {
-        const values = row(i);
-        columns.forEach((col,j) => { col[count] = values[j]; });
-      }
-    }
-    const models = chart.getModel().getSeries();
-    for (const model of models) {
-      const s = model.option, data = model.getRawData(), source = data.getStore().getSource();
-      const n = data.count();
-      if (s.data == null && source) {
-        // Multiple measures often share a dataset. Keep all original columns once.
-        if (seen.has(source.data)) continue;
-        seen.add(source.data);
-        const names = data.dimensions;
-        append(names, n, i => {
-          const item = data.getRawDataItem(i);
-          return Array.isArray(item) || ArrayBuffer.isView(item) ? item : names.map(k => item[k]);
-        });
-        continue;
-      }
-      const coord = model.coordinateSystem;
-      const axes = ["x","y"].map(k => coord?.type === "cartesian2d" ? coord.getAxis(k) : null);
-      const labels = [axes[0]?.model.get("name") || "X", axes[1]?.model.get("name") || "Y"];
-      const named = models.length > 1;
-      const name = s.name || "Series " + (model.seriesIndex+1);
-      const raw = i => data.getRawDataItem(i);
-      const value = item => item && item.value !== undefined ? item.value : item;
-      const first = value(raw(0));
-      const scalar = !(Array.isArray(first) || ArrayBuffer.isView(first));
-      const cat = axes[1]?.type === "category" ? 1 : 0;
-      const fields = scalar ? [axes[cat]?.model.get("name") || "Category", axes[1-cat]?.model.get("name") || s.name || "Value"] :
-        Array.from(first, (_, j) => s.dimensions?.[j]?.name || s.dimensions?.[j] ||
-          (s.type === "candlestick" ? ["Open","Close","Low","High"][j] : labels[j]) ||
-          (j === 2 ? "Value" : "Value " + (j+1)));
-      append(named ? ["Series", ...fields] : fields, n, i => {
-        const item = raw(i), v = value(item);
-        const cells = scalar ? [item?.name ?? axes[cat]?.model.getCategories?.()?.[i] ?? i+1, v] :
-          Array.from(v || [], (x,j) => {
-            const axis = axes[j];
-            if (axis?.type === "category" && Number.isInteger(x)) return axis.model.getCategories()[x] ?? x;
-            if (axis?.type === "time" && typeof x === "number" && Number.isFinite(x))
-              return new Date(x).toISOString().replace(/T00:00:00\.000Z$/, "");
-            return x;
-          });
-        return named ? [name, ...cells] : cells;
-      });
-    }
-    const text = {}, sort = {};
-    const format = new Intl.NumberFormat("en-US",{maximumFractionDigits:4});
-    const columns = vectors.map((values,i) => {
-      const id = "field"+i;
-      const numeric = values.every(v => v == null || typeof v === "number");
-      const dates = !numeric && values.every(v => v == null || /^\d{4}-\d\d-\d\dT.*(Z|[+-]\d\d:\d\d)$/.test(v));
-      sort[id] = Array.from({length:count},(_,j) => {
-        const v = values[j];
-        if (v == null || (typeof v === "number" && !Number.isFinite(v))) return null;
-        return dates && Number.isFinite(Date.parse(v)) ? String(Date.parse(v)) : String(v);
-      });
-      text[id] = sort[id].map((token,j) => {
-        if (token == null) return null;
-        const x = values[j];
-        if (!numeric) return String(x);
-        return x && (Math.abs(x)<0.0001 || Math.abs(x)>=1e15) ? String(x) : format.format(x);
-      });
-      return {id, field:"c"+i, header:headings[i], min:Math.max(112,Math.min(270, headings[i].length*9+56)),
-              mode:numeric || dates ? "number" : "text", numeric};
-    });
-    return {contract:"tableengine.grid",version:1,theme,density:"normal",layout:"normal",
-      count,fullCount:count,columns,ids:Array.from({length:count},(_,i)=>"r"+i),text,sort,
-      interaction:{sorting:true,resizing:true,keyboard:true}};
+  function displayName(value, fallback) {
+    const label = String(value || "");
+    return !label || label.includes("\0") ? fallback : label.replace(/_/g, " ");
   }
 
-  function tableView(chart, theme, look) {
-    const host = document.createElement("div"), grid = document.createElement("div");
-    const slot = document.createElement("script"), id = "pe-table-"+(++viewNumber);
-    host.id = id+"-host";
-    host.className = "pe-data-view";
-    host.dataset.dark = String(look.dark);
-    host.style.cssText = "height:100%;width:100%;overflow:hidden;box-sizing:border-box";
-    host.style.colorScheme = look.dark ? "dark" : "light";
-    for (const [key, val] of Object.entries(look.tokens)) host.style.setProperty("--te-"+key, val);
-    grid.id = id;
-    grid.className = "te-grid";
-    grid.style.cssText = "width:100%;height:100%";
-    slot.id = id+"-payload";
-    slot.type = "application/json";
-    host.append(grid,slot);
-    requestAnimationFrame(() => {
-      if (!host.isConnected || chart.isDisposed()) return;
-      const panel = host.parentElement;
-      panel.style.overflow = "hidden";
-      try {
-        if (!window.PlotEngineTable) throw Error("Include vi-table.js from PlotEngine Assets or re-export the chart.");
-        const payload = viewPayload(chart,theme);
-        if (!payload.count) { host.textContent="No chart observations to display."; return; }
-        const title = panel.previousElementSibling;
-        if (title) {
-          title.style.fontFamily = look.tokens.font;
-          title.style.fontSize = "16px";
-          title.style.fontWeight = "600";
-          title.textContent += "   ·   " + payload.count.toLocaleString("en-US") +
-            (payload.count === 1 ? " row" : " rows");
+  function chartRows(chart, layout) {
+    const models = chart.getModel().getSeries();
+    const headers = [], vectors = [], roles = [], seen = new Map();
+    let count = 0;
+    function append(names, fields, rows) {
+      const used = new Set();
+      const columns = names.map((name,i) => {
+        let label = name, k = 2;
+        while (used.has(label)) label = name+" ("+(k++)+")";
+        used.add(label);
+        if (!seen.has(label)) {
+          headers.push(label);
+          roles.push(fields[i]);
+          vectors.push([]);
+          seen.set(label,vectors.length-1);
         }
-        slot.textContent = JSON.stringify(payload);
-        const renderer = window.PlotEngineTable();
-        const cleanup = new MutationObserver(() => {
-          if (!host.isConnected) { cleanup.disconnect(); renderer.destroy(id); }
+        return vectors[seen.get(label)];
+      });
+      for (const row of rows) {
+        columns.forEach((col,j) => {col[count] = row[j];});
+        count++;
+      }
+    }
+    const heat = models.length===1 && models[0].subType==="heatmap";
+    const compare = models.length>1 && models.every(m=>["line","bar"].includes(m.subType));
+    const series = [], pivot = new Map(), visits = new Map();
+    let xName, yName;
+    for (const model of models) {
+      const data = model.getRawData(), s = model.option;
+      const axes = ["x","y"].map(k=>model.coordinateSystem?.type==="cartesian2d" ?
+        model.coordinateSystem.getAxis(k) : null);
+      const dims = data.dimensions;
+      const coords = ["x","y"].map((k,i)=>{
+        const mapped = dims.indexOf(data.mapDimensionsAll(k)[0]);
+        return mapped<0 ? i : mapped;
+      });
+      const names = axes.map((axis,i)=>displayName(axis?.model.get("name"),
+        displayName(dims[coords[i]], i ? "Y" : "X")));
+      const label = displayName(s.name, "Series "+(model.seriesIndex+1));
+      const raw = i=>data.getRawDataItem(i);
+      const unwrap = item=>item?.value !== undefined ? item.value : item;
+      const first = unwrap(raw(0));
+      const dataset = s.data == null;
+      const scalar = !dataset && !Array.isArray(first) && !ArrayBuffer.isView(first);
+      const horizontal = !heat && axes[1]?.type==="category" && axes[0]?.type!=="category";
+      const category = horizontal ? 1 : 0, measure = 1-category;
+      const rows = [];
+      const scatter = ["scatter","effectScatter"].includes(model.subType);
+      const positions = [...coords];
+      if (model.subType==="candlestick") {
+        names.splice(0,2,axes[0]?.model.get("name") || "Date","Open","Close","Low","High");
+        positions.splice(0,2,0,1,2,3);
+      }
+      const extras = [];
+      if (!compare && !heat && !scalar) {
+        const length = Array.isArray(first) ? first.length : dims.length;
+        for(let j=0;j<length;j++) if (!positions.includes(j)) {
+          positions.push(j);
+          const size = data.mapDimensionsAll("symbolSize").includes(dims[j]);
+          extras.push(displayName(dims[j],size || scatter && j===2 ? "Size" : "Value "+(j+1)));
+        }
+      }
+      const group = models.length>1 && !compare;
+      for(let i=0;i<data.count();i++) {
+        const item=raw(i), value=unwrap(item);
+        const cells = scalar ? [] : positions.map(j=>Array.isArray(value)||ArrayBuffer.isView(value) ?
+          value[j] : value?.[dims[j]]);
+        if (model.subType==="candlestick" && cells.length===4) {
+          cells.unshift(axes[0]?.model.getCategories?.()?.[i] ?? i+1);
+        }
+        if (scalar) {
+          cells[category]=item?.name ?? axes[category]?.model.getCategories?.()?.[i] ?? i+1;
+          cells[measure]=value;
+        }
+        axes.forEach((axis,j)=>{
+          const x=cells[j];
+          if(axis?.type==="category" && Number.isInteger(x) && !scalar)
+            cells[j]=axis.model.getCategories()[x] ?? x;
         });
-        cleanup.observe(document.documentElement,{childList:true,subtree:true});
-        const api = renderer.mount(id);
+        if (heat || compare) {
+          xName=names[category]; yName=names[measure];
+          const x=cells[category], key=heat ? cells[1] : label;
+          const v=heat ? (Array.isArray(value) || ArrayBuffer.isView(value) ? value[2] : value?.[dims[2]]) : cells[measure];
+          if(layout==="long") rows.push([x,key,v]);
+          else {
+            if(!series.includes(key)) series.push(key);
+            // Preserve repeated x values by occurrence, never sum or overwrite.
+            if(!visits.has(key)) visits.set(key,new Map());
+            const index=visits.get(key), occurrence=index.get(x)||0;
+            index.set(x,occurrence+1);
+            if(!pivot.has(x)) pivot.set(x,[]);
+            const groupRows=pivot.get(x);
+            if(!groupRows[occurrence]) groupRows.push(new Map());
+            groupRows[occurrence].set(key,v);
+          }
+        } else rows.push(group ? [...cells,label] : cells);
+      }
+      if(heat || compare) {
+        if(layout==="long") append([xName,heat?yName:"Series","Value"],[axes[category],null,null],rows);
+      } else {
+        // A grouped dataset can already carry the group field.
+        const already = extras.findIndex((_,j)=>rows.length && rows.every(r=>r[j+2]===label));
+        if (group && already>=0) rows.forEach(r=>r.pop());
+        else if(group) extras.push("Group");
+        append([...names,...extras],axes,rows);
+      }
+    }
+    if(pivot.size) {
+      const coord=models[0].coordinateSystem;
+      const axis=coord?.type==="cartesian2d" ? coord.getAxis(!heat && coord.getAxis("y").type==="category" ? "y":"x") : null;
+      append([xName,...series.map(k=>String(k))],[axis],
+        Array.from(pivot,([x,items])=>items.map(r=>[x,...series.map(k=>r.get(k))])).flat());
+    }
+    // Pivoted measures share a unit. Use one scale for their numeric cells.
+    return {headers,vectors,roles,count,pivoted:pivot.size>0};
+  }
+
+  function tableSpec(chart, layout, blueprint, name) {
+    const {headers,vectors,roles,count,pivoted}=chartRows(chart,layout);
+    function precision(values) {
+      let digits=0;
+      for(const v of values) {
+        if(typeof v!=="number" || !Number.isFinite(v)) continue;
+        const [mantissa,exponent]=String(v).split("e");
+        digits=Math.min(6,Math.max(digits,(mantissa.split(".")[1]?.length||0)-Number(exponent||0)));
+      }
+      return digits;
+    }
+    const scale=pivoted ? vectors.slice(1).reduce((m,v)=>Math.max(m,precision(v)),0) : null;
+    const template=blueprint.spec, text={}, sort={};
+    const columns=vectors.map((values,i)=>{
+      const id="field"+i, axis=roles[i];
+      const present=values.filter(v=>v!=null);
+      const date=axis?.type==="time" || (present.length && present.every(v=>typeof v==="string" && /^\d{4}-\d\d-\d\d(?:T.*)?$/.test(v)));
+      const numeric=!date && present.length && present.every(v=>typeof v==="number");
+      const digits=numeric ? (i && pivoted ? scale : precision(present)) : 0;
+      const kind=date?"Day":!numeric?"Label":digits?"Fixed"+digits:"Count";
+      const field=blueprint.fields[kind];
+      const fmt=numeric && new Intl.NumberFormat("en-US",{useGrouping:field.grouping,
+        minimumFractionDigits:field.digits,maximumFractionDigits:field.digits});
+      const formatDate=(v,j)=>{
+        const time=typeof v==="number"?v:Date.parse(v);
+        if(!Number.isFinite(time)) return String(v);
+        const format=axis?.model.get("axisLabel.formatter");
+        if(typeof format==="function") return String(format(axis.type==="time"?time:v,j));
+        if(typeof format==="string" && axis.type==="time") return echarts.time.format(time,format,true);
+        return new Date(time).toISOString().replace(/T00:00:00\.000Z$/,"");
+      };
+      sort[id]=Array.from({length:count},(_,j)=>{
+        const v=values[j];
+        if(v==null || typeof v==="number"&&!Number.isFinite(v)) return null;
+        return String(v);
+      });
+      text[id]=sort[id].map((raw,j)=>{
+        if(raw==null) return null;
+        const v=values[j];
+        if(date) return formatDate(v,j);
+        if(!numeric) return raw;
+        return v && Math.abs(v)<1e-6 ? v.toExponential(3) : fmt.format(v);
+      });
+      const header=headers[i];
+      return {...blueprint.fields[kind],id,field:"c"+i,header,
+        min:Math.min(320,Math.max(date?174:122,header.length*9+60)),max:undefined};
+    });
+    return {...template,theme:name,dark:blueprint.themes[name].dark,layout:"normal",
+      window:{...template.window,fullCount:count,limit:count},count,fullCount:count,columns,text,sort,
+      ids:Array.from({length:count},(_,i)=>"r"+i)};
+  }
+  function tableView(chart, theme, option, view) {
+    const host=document.createElement("div"), id="pe-table-"+(++viewNumber);
+    host.id=id+"-host";
+    host.className="pe-data-view te-grid-host";
+    requestAnimationFrame(()=>{
+      if(!host.isConnected || chart.isDisposed()) return;
+      const panel=host.parentElement;
+      panel.style.overflow="hidden";
+      let renderer, resize, observer, restore;
+      const destroy=()=>{
+        resize?.disconnect();
+        observer?.disconnect();
+        if(restore) window.removeEventListener("afterprint",restore);
+        renderer?.destroy(id);
+      };
+      try {
+        if(!window.PlotEngineTable) throw Error("Load vi-table.js from Assets or re-export the chart.");
+        renderer=window.PlotEngineTable();
+        const blueprint=renderer.blueprint;
+        const name=Object.hasOwn(blueprint.themes,theme)?theme:
+          (option.darkMode===true || theme==="vi-dark"?"nocturne":"studio");
+        const look=blueprint.themes[name];
+        const tokens={...look.tokens,"font-size":"15px"};
+        if(option.textStyle?.fontFamily) tokens.font=option.textStyle.fontFamily;
+        if(view.backgroundColor) tokens.surface=view.backgroundColor;
+        if(view.textColor) tokens.foreground=view.textColor;
+        for(const [key,value] of Object.entries(tokens)) host.style.setProperty("--te-"+key,value);
+        const payload=tableSpec(chart,view.layout||"wide",blueprint,name);
+        if(!payload.count) { host.textContent="No chart observations to display.";return; }
+        Object.assign(host.dataset,{theme:name,layout:"normal",renderer:payload.renderer,
+          agGrid:payload.ag,dark:look.dark,density:payload.density,rows:payload.count,
+          fullCount:payload.count,cols:payload.columns.length,materialization:"full",print:payload.print});
+        const title=panel.previousElementSibling;
+        const heading=(Array.isArray(option.title)?option.title[0]:option.title)?.text;
+        const close=panel.nextElementSibling?.firstElementChild;
+        if(close) {
+          Object.assign(close.style,{fontFamily:tokens.font,fontWeight:"600",fontSize:"13px",
+            borderRadius:"14px",padding:"3px 16px",lineHeight:"16px",cursor:"pointer"});
+        }
+        if(title) {
+          title.style.cssText+=";font:650 17px/1.5 var(--pe-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+          title.style.setProperty("--pe-font",tokens.font);
+          title.textContent=(heading||"Chart data")+"   ·   "+payload.count.toLocaleString("en-US")+
+            (payload.count===1?" row":" rows");
+          title.title=title.textContent;
+        }
+        const styles=document.createElement("style");
+        styles.textContent=`
+          .pe-data-view.te-grid-host{display:flex;flex-direction:column;box-sizing:border-box;width:100%;height:100%;margin:0;color:var(--te-foreground);font:var(--te-font-size) var(--te-font)}
+          .pe-data-view .te-grid{min-height:0;flex:1 1 0}
+          .pe-data-view .te-toolbar{padding:8px 12px;gap:8px}
+          .pe-data-view .te-toolbar button{cursor:pointer;font-weight:600}
+          .pe-data-view .te-toolbar button:hover{background:color-mix(in srgb,var(--te-emphasis) 20%,var(--te-surface))}
+          .pe-data-view .te-toolbar .te-export{background:var(--te-emphasis);border-color:transparent;color:var(--pe-contrast)}
+          .pe-data-view .ag-header-cell.te-align-right .te-header,.pe-data-view .ag-header-cell.te-align-right .ag-header-cell-label{justify-content:flex-end;text-align:right}
+          .pe-data-view .ag-header-cell.te-align-right .ag-header-cell-comp-wrapper{justify-content:flex-end;text-align:right}
+          .pe-data-view .ag-header{background:color-mix(in srgb,var(--te-emphasis) 10%,var(--te-surface))}
+          .pe-data-view .te-toolbar .te-export-pop{right:0;left:auto}
+          .pe-data-view .te-toolbar .te-search{min-width:5em;width:8em}
+          .pe-data-view .te-toolbar .te-jump-label{display:none}
+          .pe-data-view .ag-cell.te-number{font-variant-numeric:tabular-nums;text-align:right}
+          .pe-data-view .te-number .ag-cell-wrapper{justify-content:flex-end}
+          .pe-data-view .ag-header-cell{font-weight:700}
+          .pe-data-view .te-align-right .ag-cell-value{text-align:right}
+        `;
+        const rgb=tokens.emphasis.match(/[a-f0-9]{2}/gi)?.map(x=>parseInt(x,16)/255);
+        const lum=rgb?.reduce((t,c,i)=>t+[.2126,.7152,.0722][i]*Math.pow((c+.055)/1.055,2.4),0);
+        host.style.setProperty("--pe-contrast",lum>.179?"#000":"#fff");
+        host.style.colorScheme=look.dark?"dark":"light";
+        const grid=document.createElement("div"),slot=document.createElement("script");
+        grid.id=id;grid.className="te-grid";grid.setAttribute("role","region");grid.setAttribute("aria-label","Chart data");
+        slot.id=id+"-payload";slot.type="application/json";slot.textContent=JSON.stringify(payload);
+        // Only trusted, build-time TableEngine markup enters this template.
+        const toolbar=document.createElement("template");
+        toolbar.innerHTML=blueprint.toolbar.replaceAll("te-grid-jump",id+"-jump");
+        host.append(styles,toolbar.content,grid,slot);
+        const copy=host.querySelector(".te-copy");
+        copy.title="Select a row to copy it, or copy all matching rows when no row is selected";
+        const api=renderer.mount(id);
         slot.remove();
-        api.setGridOption("domLayout","normal");
-        grid.style.height = "100%";
-        api.sizeColumnsToFit();
-        const resize = new ResizeObserver(() => {
-          if (!grid.isConnected || api.isDestroyed()) { resize.disconnect(); return; }
-          if (grid.clientWidth) api.sizeColumnsToFit();
-        });
-        resize.observe(grid);
-        grid.setAttribute("aria-label","Chart data");
-      } catch (error) {
-        host.textContent = "Data View could not display this chart. " + error.message;
+        // Data View has a fixed viewport even for short tables.
+        const contain=()=>{
+          host.dataset.layout="normal";
+          api.setGridOption("domLayout","normal");
+          grid.style.height="100%";
+        };
+        contain();
+        window.addEventListener("afterprint",contain);
+        restore=contain;
+        // TableEngine handles selected rows. With no selection, copy visible results in sort order.
+        copy.addEventListener("click",event=>{
+          if(api.getSelectedRows().length) return;
+          event.stopImmediatePropagation();
+          const lines=[payload.columns.map(c=>c.header)];
+          api.forEachNodeAfterFilterAndSort(node=>lines.push(payload.columns.map(c=>node.data[c.field]?.t??"")));
+          const value=lines.map(row=>row.join("\t")).join("\n");
+          if(!navigator.clipboard?.writeText) {copy.textContent="Clipboard unavailable";return;}
+          navigator.clipboard.writeText(value).then(()=>{copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy",1200);},
+            ()=>copy.textContent="Clipboard blocked");
+        },true);
+        const fit=()=>{
+          if(!grid.isConnected || api.isDestroyed()) {destroy();return;}
+          if(grid.clientWidth) api.sizeColumnsToFit();
+        };
+        fit();
+        resize=new ResizeObserver(fit);resize.observe(grid);
+        observer=new MutationObserver(()=>{if(!host.isConnected) destroy();});
+        observer.observe(document.documentElement,{childList:true,subtree:true});
+      } catch(error) {
+        destroy();
+        host.textContent="Data View could not display this chart. "+error.message;
         console.error(error);
       }
     });
     return host;
   }
 
-  function installDataView(option, chart, theme) {
-    const boxes = Array.isArray(option.toolbox) ? option.toolbox : [option.toolbox];
-    let changed = false;
-    const updated = boxes.map(box => {
-      const view = box?.feature?.dataView;
-      if (!view || view.show === false || view.optionToContent || view.onclick) return box;
-      const dark = option.darkMode === true || theme === "vi-dark";
-      const fg = option.textStyle?.color || (dark ? "#edf4ff" : "#142337");
-      const bg = typeof option.backgroundColor === "string" && option.backgroundColor !== "transparent" ? option.backgroundColor : (dark ? "#101829" : "#ffffff");
-      const accent = option.color?.find(c=>typeof c==="string") || "#387ad6";
-      const tokens = {surface:bg,foreground:fg,label:fg,emphasis:accent,
-        border:dark?"#46546b":"#c1ccda",font:option.textStyle?.fontFamily || "system-ui",
-        "font-size":Math.max(14,Number(option.textStyle?.fontSize)||14)+"px"};
-      const dataView = Object.assign({backgroundColor:bg,textColor:fg,buttonColor:fg,buttonTextColor:bg,
+  function installDataView(option,chart,theme) {
+    const boxes=Array.isArray(option.toolbox)?option.toolbox:[option.toolbox];
+    let changed=false;
+    const updated=boxes.map(box=>{
+      const view=box?.feature?.dataView;
+      if(!view || view.show===false || view.optionToContent || view.onclick) return box;
+      const dark=option.darkMode===true || theme==="vi-dark";
+      const fg=option.textStyle?.color || (dark?"#edf4ff":"#142337");
+      const bg=typeof option.backgroundColor==="string" && option.backgroundColor!=="transparent"?
+        option.backgroundColor:(dark?"#101829":"#ffffff");
+      const dataView=Object.assign({backgroundColor:bg,textColor:fg,buttonColor:fg,buttonTextColor:bg,
         title:"Data",lang:["Chart data","Close","Refresh"]},view,{
-          readOnly:true,optionToContent:()=>tableView(chart,theme,{tokens,dark})
-        });
-      changed = true;
+        readOnly:true,optionToContent:()=>tableView(chart,theme,option,view)
+      });
+      changed=true;
       return {...box,feature:{...box.feature,dataView}};
     });
-    return changed ? {...option,toolbox:Array.isArray(option.toolbox)?updated:updated[0]} : option;
+    return changed?{...option,toolbox:Array.isArray(option.toolbox)?updated:updated[0]}:option;
   }
-
 
   // One document observer releases the existing renderer when a mounted widget leaves.
   // Hiding a tab or synchronously moving a node keeps its instance intact.

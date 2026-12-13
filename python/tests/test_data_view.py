@@ -29,3 +29,25 @@ def test_data_view_defaults_and_shared_asset(tmp_path):
         'src="assets/vi-table.js"'
     ) == 1
     assert "TableEngineGrid" in (target / "assets/vi-table.js").read_text("utf8")
+
+
+def test_data_view_layout():
+    import pytest
+
+    data = pl.DataFrame({"month": ["Jan", "Feb"], "sales": [8, 9], "plan": [9, 9]})
+    for layout in ("wide", "long"):
+        chart = pe.Lines(
+            data,
+            x="month",
+            y=["sales", "plan"],
+            ToolboxParams=pe.ToolboxParams(
+                FeatureParams=pe.FeatureParams(
+                    DataViewParams=pe.DataViewParams(layout=layout)
+                )
+            ),
+        )
+        assert (
+            pe.PlotOption(chart)["toolbox"]["feature"]["dataView"]["layout"] == layout
+        )
+    with pytest.raises(ValueError, match="layout"):
+        pe.DataViewParams(layout="diagonal")

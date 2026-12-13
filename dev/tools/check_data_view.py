@@ -29,7 +29,11 @@ def make(f, t):
         width=920,
         ToolboxParams=pe.ToolboxParams(
             FeatureParams=pe.FeatureParams(
-                DataViewParams=pe.DataViewParams(show=True, readOnly=True)
+                DataViewParams=pe.DataViewParams(
+                    show=True,
+                    readOnly=True,
+                    layout="long" if f == "heatmap" else "wide",
+                )
             )
         ),
     )
@@ -136,8 +140,9 @@ def check_groups(browser):
             """library(PlotEngine)
 library(data.table)
 d <- data.table(day=rep(as.Date("2026-12-01")+0:1,2), store=rep(c("West","East"),each=2), sales=c(4000.1256,10,30,3))
-Export(Lines(d,x="day",y="sales",group="store",theme="nocturne"),"r-group")
-Export(Heatmap(d[,.(day=as.character(day),store,sales)],x="day", y="store",value="sales",theme="porcelain"),"r-heat")
+long <- ToolboxParams(FeatureParams=FeatureParams(DataViewParams=DataViewParams(layout="long")))
+Export(Lines(d,ToolboxParams=long,x="day",y="sales",group="store",theme="nocturne"),"r-group")
+Export(Heatmap(ToolboxParams=long,d[,.(day=as.character(day),store,sales)],x="day", y="store",value="sales",theme="porcelain"),"r-heat")
 Export(Lines(d[1:2],x="day",y="sales",theme="nocturne"),"r-line")""",
             encoding="utf8",
         )
@@ -150,7 +155,18 @@ Export(Lines(d[1:2],x="day",y="sales",theme="nocturne"),"r-line")""",
             )
         )
         pe.Export(
-            pe.Lines(table, x="day", y="sales", group="store", theme="nocturne"),
+            pe.Lines(
+                table,
+                ToolboxParams=pe.ToolboxParams(
+                    FeatureParams=pe.FeatureParams(
+                        DataViewParams=pe.DataViewParams(layout="long")
+                    )
+                ),
+                x="day",
+                y="sales",
+                group="store",
+                theme="nocturne",
+            ),
             root / "py-group",
         )
         for name in ["r-group", "py-group", "r-line", "r-heat"]:
@@ -163,21 +179,17 @@ Export(Lines(d[1:2],x="day",y="sales",theme="nocturne"),"r-line")""",
                 box._features.get('dataView').model.iconPaths.dataView.trigger('click');
             }""")
             page.wait_for_selector(".ag-row")
-            records = page.locator(
-                ".pe-data-view .ag-row[row-index]"
-            ).all_inner_texts()
+            records = page.locator(".pe-data-view .ag-row[row-index]").all_inner_texts()
             assert len(records) == (2 if name == "r-line" else 4), records
             assert set(records[0].splitlines()) == {
                 "West",
-                "2026-12-01",
+                "2026-12-01" if name == "r-heat" else "1 Dec 2026",
                 "4,000.1256",
             }, records
             if name != "r-line":
-                page.locator(".ag-header-cell").filter(
-                    has_text="Value" if name == "r-heat" else "sales"
-                ).first.click()
+                page.locator(".ag-header-cell").filter(has_text="Value").first.click()
                 page.wait_for_function(
-                    """()=>document.querySelector('.ag-row[row-index="0"]').innerText.split('\\n').includes('3')"""
+                    """()=>document.querySelector('.ag-row[row-index="0"]').innerText.split('\\n').includes('3.0000')"""
                 )
                 assert (
                     "East" in page.locator('.ag-row[row-index="0"]').first.inner_text()

@@ -47,8 +47,8 @@
     },
     "plotengine.js": {
       "source": "inst/htmlwidgets/plotengine.js",
-      "sha256": "da5f517933c46c4ae53a8af5a4eb08e7fde21ab4104825e52a1573fce975bec1",
-      "source_sha256": "da5f517933c46c4ae53a8af5a4eb08e7fde21ab4104825e52a1573fce975bec1",
+      "sha256": "6f698bdc5867eed83351930b9f061c13f2eecb1ccf1c7760a56c30a950f8bca4",
+      "source_sha256": "6f698bdc5867eed83351930b9f061c13f2eecb1ccf1c7760a56c30a950f8bca4",
       "source_normalization": "none"
     },
     "capabilities.json": {
@@ -95,8 +95,8 @@
     },
     "vi-table.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-table.js",
-      "sha256": "f4fbae0091c8e5d3078db7b7c182e258fc26fb58e5c37edc2062c9f61be63755",
-      "source_sha256": "f4fbae0091c8e5d3078db7b7c182e258fc26fb58e5c37edc2062c9f61be63755",
+      "sha256": "597d11dd85e4715361b3820e1796f6746206e007c15b2ad1392772013484d787",
+      "source_sha256": "597d11dd85e4715361b3820e1796f6746206e007c15b2ad1392772013484d787",
       "source_normalization": "none"
     }
   }

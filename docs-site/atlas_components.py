@@ -91,10 +91,13 @@ def grid(key, fields, rows, runtimes):
             )
     floats = [k for k, t in frame.schema.items() if t == pl.Float64]
     digits = {k: 2 if key.startswith("corridors-") else 4 for k in floats}
+    alignment = {k: 'right' if t.is_numeric() else 'left' for k, t in frame.schema.items()}
     fmt = {
+        "HeaderStyleParams": te.HeaderStyleParams(fields, align=alignment, fontWeight=700),
         "ColumnStyleParams": te.ColumnStyleParams(
             fields,
-            minWidth=max(118, 942 // len(fields)),
+            align=alignment,
+            minWidth=134,
             maxWidth=1000,
             **({"digits": digits} if digits else {}),
         )
@@ -111,12 +114,7 @@ def grid(key, fields, rows, runtimes):
             border="#284468",
         ),
     )
-    # The Atlas has a dark canvas even when the browser defaults to light.
-    html = te.Render(chart).replace(
-        "</head>",
-        "<style>html{color-scheme:dark}.te-grid-host .te-hscroll{"
-        "scrollbar-color:#718fb5 #0d1d39}</style></head>", 1
-    )
+    html = te.Render(chart)
     # Share the two unmodified runtime scripts across every exported grid.
     for i, script in enumerate(re.findall(r"<script>(.*?)</script>", html, re.S)[:2]):
         filename = ("ag-grid-community.min.js", "tableengine.js")[i]

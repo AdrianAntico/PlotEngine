@@ -1336,7 +1336,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE. */
 
 PlotEngine Data View components
 TableEngine 2.0.0 (Apache-2.0), Copyright 2026 Adrian Antico
-https://github.com/AdrianAntico/TableEngine/commit/dbe6d50a94031b6963feaae14e04fa91428f963e
+https://github.com/AdrianAntico/TableEngine/commit/cd548bcc60a58b54cff675b66c0a412a1f3e0265
 The grid runtime is wrapped for isolated, on-demand initialization.
 AG Grid Community 36.3.0
 The MIT License

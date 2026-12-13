@@ -2,28 +2,58 @@
 
 ## Inspect the numbers behind a chart
 
-Choose **Data** in the chart toolbar. Click a column heading to sort, then click again to reverse the order. On a heatmap, each row pairs the two category labels with the cell value. Look for January sales of **38.25** in the example below.
+Choose **Data** in the chart toolbar to open the TableEngine table. January sales were **38,251.25** against a plan of **40,000**. Sort the Sales column, search for a month, or use **Export CSV** to download the matching records.
 
-![Dark heatmap grid showing each month, measure and value](../images/data-view/after-heatmap-nocturne.png)
+![Monthly revenue heatmap opened as a table with Sales and Plan side by side](../images/data-view/after-heatmap-nocturne.png)
 
-The grid shows the chart's source rows, including rows outside the zoom window. A shared dataset appears once. Sorting uses the underlying values even when the display rounds to four decimal places. The grid is read-only. Use `Update` to change the observations.
+### Choose a layout
 
-**Hide the Data button** by passing the following argument to your chart constructor. Set `show` to true to request it explicitly.
+The default `wide` layout places series side by side. A heatmap uses the vertical categories as columns. Repeated observations stay separate, and an absent combination stays empty. Scatter plots keep individual observations with their coordinates, size and group when supplied.
+
+![Two stores on each date](../images/data-view/after-date-porcelain.png)
+
+Use `layout="long"` for one row per series observation. The following examples use the same three months and two measures.
 
 === "R"
 
     ```r
-    ToolboxParams = ToolboxParams(
-      FeatureParams = FeatureParams(DataViewParams = DataViewParams(show = FALSE))
+    library(PlotEngine)
+    sales <- data.table::data.table(
+      Month = c("Jan", "Feb", "Mar"),
+      Sales = c(38251.25, 41300, 46020.40),
+      Plan = c(40000, 42000, 44000)
     )
+    chart <- Lines(sales, x = "Month", y = c("Sales", "Plan"),
+      ToolboxParams = ToolboxParams(
+        FeatureParams = FeatureParams(DataViewParams = DataViewParams(layout = "long"))
+      )
+    )
+    Export(chart, "monthly-r")
     ```
 
 === "Python"
 
     ```python
-    ToolboxParams=pe.ToolboxParams(
-        FeatureParams=pe.FeatureParams(DataViewParams=pe.DataViewParams(show=False))
+    import plotengine as pe
+    import polars as pl
+
+    sales = pl.DataFrame({
+        "Month": ["Jan", "Feb", "Mar"],
+        "Sales": [38251.25, 41300, 46020.40],
+        "Plan": [40000, 42000, 44000],
+    })
+    chart = pe.Lines(sales, x="Month", y=["Sales", "Plan"],
+        ToolboxParams=pe.ToolboxParams(
+            FeatureParams=pe.FeatureParams(DataViewParams=pe.DataViewParams(layout="long"))
+        )
     )
+    pe.Export(chart, "monthly-python")
     ```
 
-**Offline use.** `Export` includes the TableEngine browser runtime once per publication. When embedding with `Mount`, load all scripts from `Assets` once per page. The grid initializes when you open Data. You do not need a separate TableEngine installation.
+Pass `show=FALSE` in R or `show=False` in Python to `DataViewParams` to hide the button. Use `Update` to change the chart observations.
+
+### Copy or export
+
+**Copy** uses the selected row. With no selection it copies the matching rows in their current order. **Export CSV** offers all, filtered or selected rows. Numbers display with grouped thousands and a consistent precision per column. Sorting and CSV use the underlying numeric values.
+
+**Offline use.** `Export` includes the shared TableEngine runtime and theme definitions. With `Mount`, load the scripts from `Assets` once per page. No separate TableEngine installation is required.
