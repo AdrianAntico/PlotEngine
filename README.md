@@ -139,14 +139,17 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 
 ## Real-world examples
 
+**Explore all 15 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
+Change airports, follow a storm, find a planet or rotate the surface and slide through seven years of yields.
+
 **Would you take the morning flight?** For Chicago Midway, 122 of 1,298 morning departures left at least 15 minutes late. In the evening it was 541 of 1,114. The gap was smaller for Austin, but the direction held across every qualifying destination.
 
-[![New York departure delay differences for 37 destinations with at least 500 departures per window](docs-site/docs/images/showcase/story-corridors.png)](docs-site/field-data/routes.csv)
-[![Compare departure delays by local hour and month across Newark, JFK and LaGuardia](docs-site/docs/images/showcase/story-flight.png)](docs-site/field-data/flights.csv)
+[![New York departure delay differences for 37 destinations with at least 500 departures per window](docs-site/docs/images/showcase/story-corridors.png)](docs-site/field-data/README.md)
+[![Compare departure delays by local hour and month across Newark, JFK and LaGuardia](docs-site/docs/images/showcase/story-flight.png)](docs-site/fieldnotes.py)
 
-[Change the airport and sample minimum offline](docs-site/yield_lab.py) · [See the data and definitions](docs-site/field-data/README.md)
-[![The largest fireball in the 1990–2025 sample released nine times the energy of the next largest](docs-site/docs/images/showcase/story-entry.png)](docs-site/field-data/fire.csv)
-[![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/field-data/sun.csv)
+[Export your own map](docs-site/field-data/README.md) · [Route counts](docs-site/field-data/routes.csv) · [Hourly departures](docs-site/field-data/flights.csv) · [Explorer source](docs-site/yield_lab.py)
+[![The largest fireball in the 1990–2025 sample released nine times the energy of the next largest](docs-site/docs/images/showcase/story-entry.png)](docs-site/fieldnotes.py)
+[![Three decades of monthly NOAA sunspot numbers on a shared radial scale](docs-site/docs/images/showcase/story-solar.png)](docs-site/fieldnotes.py)
 [![Annual temperatures and 1,752 monthly anomalies show the 2024 peak of +1.28°C](docs-site/docs/images/showcase/story-climate.png)](docs-site/docs/gallery/real-world.md#monthly-temperature-anomalies)
 [![North Atlantic hurricane tracks with the peak winds of Melissa, Erin and Humberto](docs-site/docs/images/showcase/story-ocean.png)](docs-site/docs/gallery/real-world.md#north-atlantic-storm-tracks)
 
@@ -155,9 +158,6 @@ Drag the slider to isolate the autumn reversal. Share the whole export folder so
 | The white line marks a ten-day orbit. Discovery methods favor different parts of this sample. | Each red bar marks a month when the shorter Treasury paid a higher yield. |
 
 [![84 monthly yield curves across 11 maturities, rendered as a WebGL surface](docs-site/docs/images/showcase/story-terrain.png)](docs-site/yield_lab.py)
-
-**Explore all 15 views offline.** From a checkout with PlotEngine installed, run `python docs-site/yield_lab.py` and open the printed path.
-Follow a storm, inspect a month, find a planet or rotate the surface and slide through seven years of yields.
 
 [Recreate the annotated charts](docs-site/fieldnotes.py) · [Inspect the sources](docs-site/real-world-gallery/SOURCES.md)
 

@@ -2,6 +2,18 @@
 
 Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Open the printed file offline. Choose a chart, then filter its records. Click the image to see it at full resolution.
 
+## Export a single PlotEngine chart
+
+From the `docs-site` directory, export any of the 13 annotated figures without a browser.
+
+```python
+from fieldnotes import annotated, corridors, pe
+chart = annotated(corridors, "JFK", 500)
+pe.Export(chart, "jfk-departures")
+```
+
+For other views, replace `annotated(corridors, "JFK", 500)` with `annotated(flight)`, `annotated(solar)` or `annotated(entry)` after importing the chosen function from [fieldnotes](../fieldnotes.py). No report framework is required.
+
 ## Which New York flights were late?
 
 [Bureau of Transportation Statistics via nycflights13](https://nycflights13.tidyverse.org/reference/flights.html), calendar 2013. [Flight data](https://raw.githubusercontent.com/byuidatascience/data4python4ds/master/data-raw/flights/flights.csv) and [airport coordinates](https://raw.githubusercontent.com/byuidatascience/data4python4ds/master/data-raw/airports/airports.csv). The map pools JFK, EWR and LGA at one schematic origin. Natural Earth outlines are public domain. Arcs connect endpoints and do not describe flight paths.
@@ -21,12 +33,6 @@ Install PlotEngine and run `python docs-site/yield_lab.py` from the checkout. Op
 
 The [snapshot script](../snapshots.py) takes a directory for cached raw files. Network sources can be revised. Use the committed CSVs to reproduce this edition. The [remaining sources](../real-world-gallery/SOURCES.md) describe the original charts. These new views group and encode the same observations differently. Storm color now shows wind speed, and the temperature panel includes annual means. World Bank data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-To render the annotated images install Playwright and Chromium alongside PlotEngine, then run `python docs-site/fieldnotes.py`. PlotEngine draws both the marks and the annotations. From the `docs-site` directory, export any of the 13 annotated figures without a browser.
-
-```python
-from fieldnotes import annotated, corridors, pe
-chart = annotated(corridors, "JFK", 500)
-pe.Export(chart, "jfk-departures")
-```
+To render the annotated images install Playwright and Chromium alongside PlotEngine, then run `python docs-site/fieldnotes.py`. PlotEngine draws both the marks and the annotations.
 
 The atlas uses these PlotEngine options for all 16 route comparisons. JavaScript switches between the options and filters records. The other annotated previews are screenshots of exported charts. The live Treasury page adds a slider and maturity readout to a PlotEngine WebGL export.
