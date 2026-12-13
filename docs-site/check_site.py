@@ -50,6 +50,17 @@ def main():
     graph = defaultdict(set)
     errors = []
     checked = 0
+    comparison = re.compile(
+        r"\b(?:echarts4r|echarty|plotly|pyecharts|autoplots|vs|versus)\b|"
+        r"line_benchmark\.|line-results\.json|how[ -]it[ -]compares|opening a large line chart",
+        re.I,
+    )
+    def check_copy(page, text):
+        match = comparison.search(text)
+        if match:
+            errors.append(f"{page}: comparison copy or internal benchmark link {match[0]}")
+    for name in ("README.md", "python/README.md", "docs-site/why.md"):
+        check_copy(name, (ROOT / name).read_text("utf8"))
     for path in BUILD.rglob("*.html"):
         page = path.relative_to(BUILD).as_posix()
         parsed = Links()
@@ -58,6 +69,7 @@ def main():
             # The editor ships in the wheel. Its user guide must stand on its own.
             for match in re.finditer(r"Reviewed private main snapshots|ShinyCapabilitiesPrivate|shinycapabilities|AnalyticsWorkstation|DiagramEngine|ReportIntelligence", html, re.I):
                 errors.append(f"{page}: internal project reference {match[0]}")
+        check_copy(page, html)
         parsed.feed(html)
         pages[page] = parsed
     for page, parsed in pages.items():

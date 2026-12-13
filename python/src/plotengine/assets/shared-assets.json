@@ -65,8 +65,8 @@
     },
     "CONTRACT.md": {
       "source": "inst/CONTRACT.md",
-      "sha256": "78b2e67f3f8394179c4fa154102f3ec8bbd99f1a2616b1586f20169298a662dc",
-      "source_sha256": "78b2e67f3f8394179c4fa154102f3ec8bbd99f1a2616b1586f20169298a662dc",
+      "sha256": "a2faea71f9ec242b558de4b5fdaee9f72609a5c1bda2979f0209e7d7e93071b2",
+      "source_sha256": "a2faea71f9ec242b558de4b5fdaee9f72609a5c1bda2979f0209e7d7e93071b2",
       "source_normalization": "none"
     },
     "LICENSE": {

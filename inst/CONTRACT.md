@@ -58,7 +58,7 @@ Ordinary 3D constructors set `viVisualMotion=FALSE`, so current native coordinat
 
 ## Current extension-asset integration (2026-10-25)
 
-Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled **echarts-gl 2.1.0** extension while preserving the **ECharts 6.1.0** pin and payload **0.1.1** contract. This current development policy supersedes the historical no-GL/later-extension exclusions in the earlier sections below; those statements remain historical evidence, not current asset behavior. The extension ships with every widget, including ordinary 2D exports, enabling supported native 2D/3D live changes without asynchronous dependency installation or chart reinitialization. No D3, echarts4r binding, ecStat or remote CDN dependency is introduced.
+Grok source `fec0c34f710fcf95400e0c751a02540c5203f1bb` adds the locally bundled **echarts-gl 2.1.0** extension while preserving the **ECharts 6.1.0** pin and payload **0.1.1** contract. This current development policy supersedes the historical no-GL/later-extension exclusions in the earlier sections below; those statements remain historical evidence, not current asset behavior. The extension ships with every widget, including ordinary 2D exports, enabling supported native 2D/3D live changes without asynchronous dependency installation or chart reinitialization. All required scripts ship locally.
 
 Installed asset assertions require the exact local GL version. The supplied dimensional-evolution example actually paints WebGL and switches 2D/3D through one chart instance; 24 changes retain bounded DOM canvases (one 2D canvas plus the retained GL layer). This is scoped lifecycle evidence, not a sustained heap/GPU-memory plateau or all GL-family qualification. Ordinary exports pay the GL bundle size/parse cost. Conditional or lazy loading remains renderer-owned performance work and must retain explicit live-update behavior and offline export assets.
 
@@ -68,8 +68,7 @@ Payload, controls, and chart objects remain version 0.1.1. Package 0.2.0
 adds `connect`, `update`, element resize, and a placement board on that
 contract. The package transmits a native Apache ECharts option to a locally
 pinned ECharts 6.1.0 htmlwidget. Data preparation and chart constructors are
-other owners' work. They call this contract. They do not need the echarts4r
-or echarty R packages to render.
+other owners' work. They call this contract. No additional R chart binding is required.
 
 Normative source: `inst/CONTRACT.md` in the installed package
 (`system.file("CONTRACT.md", package = "PlotEngine")`).
@@ -85,8 +84,7 @@ Rendering owns:
 
 `DESCRIPTION` and `NAMESPACE` are shared. Rendering exports stay in place.
 `Imports` keeps `htmlwidgets`. The data-preparation owner may add
-`data.table`. These dependencies stay out of the package: `dplyr`, `tibble`,
-`echarts4r`, `echarty`, `shiny`, `crosstalk`, `countrycode`, and `data.tree`.
+`data.table`. Keep additional chart bindings, data manipulation and application frameworks out of the rendering dependencies.
 
 The renderer accepts a `data.table` because it is a data frame and uses base
 R to read it. Rendering code does not import `data.table`.
@@ -139,8 +137,7 @@ renderPlotEngine(expr, env = parent.frame(), quoted = FALSE)
 
 `vi_render()` accepts a `vi_chart()` or a bare named ECharts option list.
 A bare list uses default controls. A `vi_payload` or `vi_controls` object
-passed as `chart` is refused. Objects of class `echarts4r` or `echarty`
-are refused.
+passed as `chart` is refused. Foreign widget objects cannot be passed as chart options.
 
 ## Objects
 
@@ -470,9 +467,7 @@ the widget.
 - Apache-2.0 header left in the file
 - `LICENSE` and `NOTICE` beside the file
 
-The widget dependency name is `echarts`, version `6.1.0`. The R package
-does not load `echarts4r.js`, `echarts-gl`, or `ecStat`. Extension bundles
-are a later pin, not part of 0.1.1.
+The widget dependency name is `echarts`, version `6.1.0`. The original 0.1.1 widget loaded only the core runtime. See the extension-asset section above for the current bundle.
 
 ## What a caller writes
 
@@ -733,6 +728,5 @@ Data, component identities/types and callback/initialization changes are exclude
 from this fast path. Such edits retain the complete existing bind/compile path.
 Data-dependent scene paints can also require that path. A refused live style edit
 restores its R recipe. Model acknowledgement still does not assert finished paint.
-The player readback `presentation` field reports authored versus path-overlay
-presentation and the current override-path count. Existing public customization
+The player readback `presentation` field distinguishes authored presentation from path overlays and the current override-path count. Existing public customization
 arguments remain the configuration interface; path operations are transport detail.
