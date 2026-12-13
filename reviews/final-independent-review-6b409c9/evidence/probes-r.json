@@ -1,0 +1,166 @@
+{
+  "grouped": {
+    "names": ["Harbor", "Market"],
+    "endLabel": [
+      {
+        "show": true,
+        "formatter": "{a}",
+        "distance": 8
+      },
+      {
+        "show": true,
+        "formatter": "{a}",
+        "distance": 8
+      }
+    ],
+    "labelLayout": [
+      {
+        "moveOverlap": "shiftY",
+        "hideOverlap": false
+      },
+      {
+        "moveOverlap": "shiftY",
+        "hideOverlap": false
+      }
+    ],
+    "grid_right": 44
+  },
+  "linestyle": {
+    "constructed": [
+      {
+        "name": "a",
+        "width": 6,
+        "type": "dashed"
+      },
+      {
+        "name": "b",
+        "width": 6,
+        "type": "dashed"
+      }
+    ],
+    "via": [
+      {
+        "name": "a",
+        "width": 6,
+        "type": "dashed"
+      },
+      {
+        "name": "b",
+        "width": 2,
+        "type": {}
+      }
+    ],
+    "updated": [
+      {
+        "name": "a",
+        "width": 2,
+        "type": "solid"
+      },
+      {
+        "name": "b",
+        "width": 2,
+        "type": "solid"
+      }
+    ],
+    "updated_s": [
+      {
+        "name": "a",
+        "width": 6,
+        "type": "dashed"
+      },
+      {
+        "name": "b",
+        "width": 1,
+        "type": "dotted"
+      }
+    ]
+  },
+  "calendar": {
+    "base": [
+      "auto",
+      "auto"
+    ],
+    "data": [
+      [
+        "2026-01-01",
+        1
+      ],
+      [
+        "2026-01-02",
+        -0
+      ],
+      [
+        "2026-01-15",
+        3.5
+      ],
+      [
+        "2026-02-01",
+        8
+      ]
+    ],
+    "auto28": {
+      "ok": false,
+      "error": "calendar.cellSize violates native union/array/tuple element types"
+    },
+    "list_auto28": {
+      "ok": true,
+      "cell": [
+        "auto",
+        28
+      ]
+    },
+    "numeric": {
+      "ok": true,
+      "cell": 28
+    },
+    "pair": {
+      "ok": true,
+      "cell": [22, 28]
+    },
+    "auto": {
+      "ok": true,
+      "cell": "auto"
+    }
+  },
+  "heatmap": {
+    "toolbox": {
+      "saveAsImage": {
+        "title": "Save image",
+        "pixelRatio": 2
+      },
+      "restore": {
+        "title": "Reset view"
+      }
+    },
+    "grid": {
+      "containLabel": false,
+      "left": 44,
+      "right": 44,
+      "top": 100,
+      "bottom": 44,
+      "viCategoryAuto": true,
+      "outerBoundsMode": "same",
+      "outerBoundsContain": "all"
+    }
+  },
+  "dense_cells": 1600,
+  "pie_features": ["saveAsImage", "dataView", "restore"],
+  "bad_column": "mapping: missing",
+  "bad_theme": "Unknown design: not-a-theme. Supported designs: studio, nocturne, editorial, aurora, copper, ink, laboratory, fieldnotes, blueprint, observatory, clinical, journal, gazette, folio, atlas, letterpress, contrast-light, contrast-dark, signal, vellum, swiss, graphite, silence, porcelain, linen, arctic, slate, velvet, ember, circuit, bauhaus, orchid",
+  "forest": {
+    "neg": true,
+    "long": false,
+    "pi": false,
+    "types": ["lines", "scatter"]
+  },
+  "date_axis": "time",
+  "capture": {
+    "heights": [],
+    "widths": {}
+  },
+  "opened_class": ["vi_board", "list"],
+  "capture_raw": {
+    "h1": {},
+    "h2": {}
+  }
+}
