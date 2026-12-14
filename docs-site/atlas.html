@@ -15,6 +15,9 @@ code{font:inherit;color:#dfedff}.hljs-keyword,.hljs-literal,.hljs-built_in{color
 #actions a, #actions button{font-size:15px} #actions button{margin-left:auto}
 @media(max-width:560px){&{padding:10px}article{padding:10px}#jump{margin:0}iframe{height:700px}}
 nav strong{width:100%;margin-top:6px;font-size:14px;color:#a5c3ef}
+#field{position:relative;overflow:hidden;margin:12px 0}
+#fieldPlot{position:absolute;transform-origin:top left}
+#reading{position:fixed;z-index:20;pointer-events:none;max-width:min(380px,94vw);white-space:pre-line;background:#101d39;color:#f1f7ff;border:1px solid #68deff;box-shadow:0 4px 16px #0006;border-radius:8px;padding:9px 13px;font:600 15px/1.5 system-ui}
 #daily{height:420px;width:100%}
 [hidden]{display:none!important}
 #approach{margin:16px 0 8px}#why{font-size:14px;color:#bad0eb}
@@ -26,7 +29,7 @@ a{text-decoration:underline}
 </style>
 <div id="atlas-app">
 <header id="top"><h1 style="margin:0;font-size:clamp(24px,4vw,36px)">PlotEngine · Atlas</h1> <a href="treasury/index.html">Rotate the yield surface ↗</a></header>
-<p>Choose a chart to explore its data, then open the R or Python tab to see how to build it.</p>
+<p>Hover over a chart to inspect values, drag a 3D surface to rotate it, or open the R and Python tabs for the code.</p>
 <nav aria-label="Find a chart"></nav>
 <section hidden id="approach" aria-label="Chart API">
   <button id="simple"></button><button id="native">NativeChart</button>
@@ -35,7 +38,8 @@ a{text-decoration:underline}
 <div hidden id="daily"></div>
 <div id="frame" style="overflow:hidden"><div id="map" style="width:1040px;height:608px;transform-origin:top left"></div></div>
 <div hidden id="small" style="max-width:720px;margin:12px auto;overflow:hidden"><div id="detail" style="width:480px;height:330px;transform-origin:top left"></div></div>
-<a id="full" title="View at full size"><img id="chart" alt=""></a>
+<div id="field" hidden><div id="fieldPlot"></div></div>
+<output id="reading" hidden></output>
 <article>
 <p id="guide"></p>
 <section id="air"><label>Origin <select id="origin"><option value="NYC">All NYC</option><option>EWR</option><option>JFK</option><option>LGA</option></select></label>
@@ -121,12 +125,15 @@ function show(name,count){
  $("grid").src=grids[name];
  select(active)
 }
+ATLAS_INSPECTOR
 function compare(){
  fitMap();
  plot??=echarts.init($("map"));
- plot.setOption(maps[$("origin").value+"-"+$("limit").value],{notMerge:true});
+ const routeOption=maps[$("origin").value+"-"+$("limit").value];
+ plot.setOption({...routeOption,tooltip:{show:false}},{notMerge:true});
  const eligible=data.corridors.rows.filter(([o,d,x,y,n,a,m,b])=>o===$("origin").value&&Math.min(n,m)>=+$("limit").value)
  .map(([o,d,x,y,n,a,m,b])=>[d,+a,+n,100*a/n,+b,+m,100*b/m,100*(b/m-a/n)]).sort((a,b)=>b[7]-a[7]);
+ inspectMarks(plot,routeOption,eligible);
  const first=eligible[0];
  $("result").textContent=first?$("origin").value+" · Evening rates were higher for "+eligible.filter(r=>r[7]>0).length+" of "+eligible.length+" destinations. Largest difference at "+first[0]+" ("+first[3].toFixed(1)+"% → "+first[6].toFixed(1)+"%).":"No routes meet this minimum.";
  show("corridors-"+$("origin").value+"-"+$("limit").value,eligible.length)
@@ -157,7 +164,13 @@ function openView(){
  const daily=!!data[key].family;
  $("daily").hidden=$("approach").hidden=!daily;
  if(daily)drawDaily(mode);
- $("frame").hidden=key!=="corridors";$("full").hidden=daily||key==="corridors"||!!data[key].option;
+ $("frame").hidden=key!=="corridors";
+ $("reading").hidden=true;
+ if(fieldChart){fieldChart.dispose();fieldChart=null}
+ const host=$("fieldPlot");
+ host.onpointerdown=host.onpointermove=host.onpointerleave=null;
+ $("field").hidden=!data[key].live;
+ if(data[key].live)drawField(data[key]);
  if(cardChart){cardChart.dispose();cardChart=null}
  $("small").hidden=!data[key].option;
  if(data[key].option){
@@ -173,10 +186,6 @@ function openView(){
    cardChart.setOption(option);
  }
  const d=data[key];
- if(!daily){
-   $("chart").src=$("full").href=d.image;
-   $("chart").alt=d.guide;
- }
  $("guide").textContent=d.guide;$("result").textContent="";$("air").style.display=key==="corridors"?"flex":"none";
  document.querySelectorAll("#atlas-app nav button").forEach(b=>b.setAttribute("aria-current",String(b.id===key)));
  if(key==="corridors")compare();else show(key,d.count);

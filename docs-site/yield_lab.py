@@ -3,8 +3,8 @@
 from pathlib import Path
 import json
 import plotengine as pe
-from fieldnotes import history, terrain, sample, observations, OUT, annotated, corridors
-import shutil
+from fieldnotes import history, terrain, sample, observations, annotated, corridors
+from atlas_live import bind
 
 
 def build(folder, standalone=False):
@@ -62,7 +62,7 @@ def datasets(standalone=False, dest=None):
             "climate",
             "Temperature",
             "gistemp",
-            "Search 2024 to inspect the twelve monthly departures from the 1951–80 mean in °C. The chart ends in 2025.",
+            "Hover over an annual bar or a monthly cell. NASA GISTEMP begins in 1880. Each month is measured against its 1951–1980 average. Only complete years through 2025 are shown.",
         ),
         (
             "carbon",
@@ -86,7 +86,7 @@ def datasets(standalone=False, dest=None):
             "terrain",
             "Surface",
             "yields",
-            "Use Rotate the yield surface above to select any of 84 months and read all eleven yields.",
+            "Drag to rotate. Use Rotate the yield surface above to select any of 84 months and read all eleven yields.",
         ),
         (
             "people",
@@ -126,7 +126,14 @@ def datasets(standalone=False, dest=None):
         ("card-" + family.lower(), family, name, guide)
         for family, _, name, guide in CARDS
     )
+    _, keys, _ = history()
     subsets = {
+        "flight": lambda r: 6 <= int(r["hour"]) <= 22,
+        "climate": lambda r: 1880 <= int(r["year"]) <= 2025,
+        "carbon": lambda r: 1959 <= int(r["year"]) <= 2025 and r["monthly_average"],
+        "terrain": lambda r: "2019" <= r["month"] < "2026" and r["series"] in keys and r["yield_percent"],
+        "spread": lambda r: "2000" <= r["month"] < "2026" and r["series"] in ("DGS2","DGS10") and r["yield_percent"],
+        "power": lambda r: r["Year"] == "2025",
         "card-lines": lambda r: (
             r["source"] in ("Solar", "Nuclear") and 2000 <= int(r["Year"]) <= 2025
         ),
@@ -153,18 +160,14 @@ def datasets(standalone=False, dest=None):
         )
         if k in subsets:
             rows = list(filter(subsets[k], rows))
-        image = k if k in recipes or k in ("power", "epicenters") else "story-" + k
-        if standalone:
-            images = dest.parent / "images"
-            images.mkdir(exist_ok=True)
-            shutil.copyfile(OUT / (image + ".png"), images / (image + ".png"))
         payload[k] = dict(
             title=title,
             guide=guide,
-            image=image,
             header=list(rows[0]),
             rows=[list(r.values()) for r in rows],
         )
+        if k not in recipes and k != "corridors":
+            bind(payload[k], k, rows)
         if k in recipes:
             payload[k]["option"] = recipes[k]().option
             if k == "card-surface3d":
@@ -187,6 +190,7 @@ def assemble(dest, standalone, payload):
 
     programs = install(dest.parent, payload)
     template = Path(__file__).with_name("atlas.html").read_text("utf8")
+    template = template.replace("ATLAS_INSPECTOR", Path(__file__).with_name("atlas_inspect.js").read_text("utf8"))
     template = template.replace(
         "ATLAS_CODE", json.dumps(programs).replace("<", r"\u003c")
     )
@@ -201,10 +205,6 @@ def assemble(dest, standalone, payload):
             f'<script id="marks-{f.stem}" type="application/json">{value}</script>'
         )
     template = template.replace("<!-- CHART_INPUTS -->", "\n".join(marks))
-    images = "images" if standalone else "../images/showcase"
-    for view in payload.values():
-        if "image" in view:
-            view["image"] = f"{images}/{view['image']}.png"
     grids = {f.stem: f"recipes/{f.name}" for f in sorted((dest.parent / "recipes").glob("*.html"))}
     template = template.replace("ATLAS_GRIDS", json.dumps(grids))
     maps = {

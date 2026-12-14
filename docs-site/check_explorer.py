@@ -143,11 +143,37 @@ def check_views(page, site):
             page.locator("#daily canvas").first.wait_for()
             page.click("#simple")
         else:
-            page.wait_for_function("document.querySelector('#chart').naturalWidth>0")
+            host = "#map" if key == "corridors" else "#detail" if key.startswith("card-") else "#fieldPlot"
+            page.locator(host+" canvas").first.wait_for()
+            assert page.evaluate("h=>echarts.getInstanceByDom(document.querySelector(h)).getOption().series.length>0", host)
+            assert page.locator("#atlas-app img").count() == 0
         page.locator("#grid").element_handle().content_frame().wait_for_url("**/recipes/"+page.evaluate("recipe")+".html")
         grid.locator('.ag-row').first.wait_for()
         count=int(grid.locator('#te-grid-host').get_attribute('data-full-count'))
         assert count>0
+        if key == "climate":
+            assert count == 1752
+            assert grid.locator(".ag-row").nth(4).inner_text().split() == ["1880","May","5","-0.10"]
+        if key in {"spread","carbon","power","terrain","flight"}:
+            assert count == {"spread":624,"carbon":804,"power":9,"terrain":924,"flight":806}[key]
+        if page.evaluate("!!data[key].live") and key not in {"terrain","power"}:
+            field = page.locator("#fieldPlot")
+            field.scroll_into_view_if_needed()
+            box = field.bounding_box()
+            x, y, label = page.evaluate("""()=>{
+              const series=data[key].live.series;
+              const s=key==="climate" ? series[151] : series.find(v=>v.atlasLabels||v.atlasLabel);
+              const d=s.data[0];
+              const [x,y]=fieldChart.convertToPixel({seriesIndex:series.indexOf(s)}, d.coords?.[0]||d.value||d);
+              return [x/fieldChart.getWidth(), y/fieldChart.getHeight(), s.atlasLabels?.[0]||s.atlasLabel]
+            }""")
+            page.mouse.move(box["x"]+x*box["width"],box["y"]+y*box["height"])
+            tip=page.locator("#reading")
+            tip.wait_for()
+            assert tip.text_content()==label, key
+            if key=="climate":
+                assert label.startswith("Jan 1880 · -0.19 °C")
+                assert grid.locator(".ag-row").first.inner_text().split()==["1880","Jan","1","-0.19"]
         for lang in ['R','py']:
             page.locator('#'+lang).click()
             name=page.evaluate('recipe')+'.'+lang
@@ -178,7 +204,7 @@ def check_views(page, site):
             assert count==counts[family]
             assert page.locator("#detail canvas").first.is_visible()
             if family=="bars":
-                grid.get_by_text("delayed",exact=True).first.click()
+                grid.get_by_text("Delayed",exact=True).first.click()
                 grid.locator('.ag-row[row-index="0"]').filter(has_text="350").wait_for()
                 grid.locator(".te-search").fill("907")
                 grid.get_by_text("Export CSV",exact=True).click()

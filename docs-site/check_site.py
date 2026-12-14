@@ -91,7 +91,11 @@ def main():
             grids = atlas_records("grids")
             views = atlas_records("data")
             parsed.urls.update(grids.values())
-            parsed.urls.update(view["image"] for view in views.values() if "image" in view)
+            for key, view in views.items():
+                if key != "corridors" and not (view.get("live") or view.get("option") or view.get("simple")):
+                    errors.append("Missing interactive Atlas chart for " + key)
+            if len(views) < 31 or views["climate"]["count"] != 1752:
+                errors.append("Atlas view count or complete-year coverage changed")
             expected = set(views) - {"corridors"}
             expected.update("corridors-" + route for route in atlas_records("maps"))
             for key in sorted(expected - grids.keys()):

@@ -89,8 +89,24 @@ def grid(key, fields, rows, runtimes):
                     pl.Float64 if any("." in x for x in col) else pl.Int64
                 )
             )
-    floats = [k for k, t in frame.schema.items() if t == pl.Float64]
-    digits = {k: 2 if key.startswith("corridors-") else 4 for k in floats}
+    units = {
+        "anomaly_c": "Anomaly (°C)", "tmin_c": "Minimum (°C)", "tmax_c": "Maximum (°C)",
+        "yield_percent": "Yield (%)", "kt": "Energy (kt)", "swpc": "Sunspot number",
+        "wind_kt": "Wind (kt)", "depth": "Depth (km)", "mag": "Magnitude", "magType": "Magnitude type",
+        "life_expectancy": "Life expectancy (years)", "generation_twh": "Generation (TWh)",
+        "gdp_per_capita": "GDP per person (PPP)", "radius_earth": "Radius (Earth radii)",
+        "distance_parsec": "Distance (pc)", "period_days": "Period (days)",
+        "monthly_average": "Monthly mean (ppm)", "deseasonalized": "Seasonally adjusted (ppm)",
+        "utc": "Time (UTC)", "iso_time": "Time (UTC)", "dest": "Destination",
+        "iso3": "ISO3", "id": "ID", "lat": "Latitude", "lon": "Longitude",
+        "am": "AM", "pm": "PM", "late_am": "Late AM", "late_pm": "Late PM",
+    }
+    headings = {k: units.get(k, k.replace("_", " ").capitalize()) if k.islower() or k in units else k for k in fields}
+    digits = {headings[k]: (2 if key.startswith("corridors-") or k in {"anomaly_c", "yield_percent"}
+                            else min(6, max(len(str(x).partition(".")[2]) for x in frame[k])))
+              for k in fields if frame.schema[k] == pl.Float64}
+    frame = frame.rename(headings)
+    fields = frame.columns
     alignment = {k: 'right' if t.is_numeric() else 'left' for k, t in frame.schema.items()}
     fmt = {
         "HeaderStyleParams": te.HeaderStyleParams(fields, align=alignment, fontWeight=700),
