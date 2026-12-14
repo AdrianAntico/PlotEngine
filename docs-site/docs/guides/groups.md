@@ -52,7 +52,7 @@ Use `link_by="Region"` to select every store belonging to a clicked region. Othe
 
 #### Select several regions
 
-Add `link_selection="multiple"` alongside `link_by="Region"` in either language. The first plot stays at full volume so every bar remains clickable. Click North and then South to see all five stores and 63 orders across both regions. Each additional click toggles one category. The other plots, table, text and diagram follow the matching records. Search and column filters narrow that selection further.
+Add `link_selection="multiple"` alongside `link_by="Region"` in either language. The first plot keeps every category visible. Click a bar or its axis label, including a label with no matching orders. Click North and then South to see all five stores and 63 orders across both regions. Each additional click toggles one category. The other plots, table, text and diagram follow the matching records. Search and column filters narrow that selection further.
 
 Remove a region with its selection button or click its bar again. **Clear Region** removes the bar selection while preserving table filters. **Reset view** in the table clears both. Omit `link_selection` to keep the default single-category behavior.
 
@@ -60,9 +60,9 @@ Remove a region with its selection button or click its bar again. **Clear Region
 
 #### Combine selections across charts
 
-Set `link_by=["Region", "Product"]` in Python or `link_by=c("Region", "Product")` in R, with `link_selection="multiple"` and `link_aggregate="sum"`. Supply the original detail table. Each plot needs one linked field on an axis. The first plot for each field shows the full totals and stays available for selection. Subsequent plots show matching records grouped by their own field.
+Set `link_by=["Region", "Product"]` in Python or `link_by=c("Region", "Product")` in R, with `link_selection="multiple"` and `link_aggregate="sum"`. Supply the original detail table. Each plot needs one linked field on an axis. With aggregation enabled, each selector (the first plot for a field) applies every filter except its own column filter. A search applies to both. All categories stay on the axis. Empty groups show zero for sums and counts, and no value for means or extrema. Omit aggregation to keep authored selector values. Subsequent plots show matching records grouped by their own field.
 
-Click North and South, then Books and Games. A record must match either region **and** either product. The four matching records sum to 49 orders. Clear Region to include all regions while keeping Books and Games. The table's filtered CSV follows the same rules.
+Click North and South. Product now shows Books 30, Games 19 and Music 14. Click Books and Games. Region now shows North 22, South 27 and West 23. West remains available to add. A record must match either region **and** either product. The four matching records sum to 49 orders. Clear Region to include all regions while keeping Books and Games. The table's filtered CSV follows the same rules.
 
 Use `{{keys:Region}}` and `{{keys:Product}}` in text or diagram labels to list the distinct values in matching rows. `{{keys}}` uses the first field.
 

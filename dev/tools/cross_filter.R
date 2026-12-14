@@ -17,7 +17,7 @@ note <- TextEngine::Text(
   TextEngine::Heading("{{sum:Orders}} orders to dispatch", level = 2),
   TextEngine::Paragraph(paste("Records: {{count}}. Regions: {{keys:Region}}.",
                               "Products: {{keys:Product}}.")),
-  TextEngine::Paragraph("Choose North and South above, then Books and Games. The first two charts keep all choices visible."),
+  TextEngine::Paragraph("Choose North and South above, then Books and Games. Each selector reflects the other. Click a label to include a zero."),
   ThemeParams = TextEngine::ThemeParams(mode = "ink"),
   TypographyParams = TextEngine::TypographyParams(font_family = "sans-serif")
 )

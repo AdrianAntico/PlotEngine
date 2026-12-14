@@ -23,7 +23,7 @@ def panels():
         x.Heading("{{sum:Orders}} orders to dispatch", level=2),
         x.Paragraph("Records: {{count}}. Regions: {{keys:Region}}. "
                     "Products: {{keys:Product}}."),
-        x.Paragraph("Choose North and South above, then Books and Games. The first two charts keep all choices visible."),
+        x.Paragraph("Choose North and South above, then Books and Games. Each selector reflects the other. Click a label to include a zero."),
         ThemeParams=x.ThemeParams(mode="ink"), TypographyParams=x.TypographyParams(font_family="sans-serif"))
     nodes = [d.Node(key, label, NodeParams=d.NodeParams(x=20+i*180, y=100, width=140, height=72))
              for i, (key, label) in enumerate([("a", "Pack {{sum:Orders}}"), ("b", "Load vans"), ("c", "Batches: {{count}}")])]

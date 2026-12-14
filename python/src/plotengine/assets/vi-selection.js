@@ -142,6 +142,19 @@
             encode?.x === key ? encode.y : encode?.x));
           info = {source, key, measures, last:null};
           state.charts.set(chart, info);
+          if (multiple && aggregate && !first.has(key)) {
+            // Labels are hit targets even when a zero-height bar has no area.
+            const category = axis.x === key ? 'xAxis' : 'yAxis';
+            // A hidden chart can resize and change its domain together. Keep hit
+            // targets at the final coordinates even on the first frame after reveal.
+            chart.setOption({animationDurationUpdate:0,[category]:{triggerEvent:true},series:series.map(() => ({
+              animationDurationUpdate:0,
+              blur:{itemStyle:{opacity:0.55},label:{opacity:0.9}}
+            }))});
+            chart.on('click', category, event => {
+              if (event.targetType === 'axisLabel') post(table,{key,select:String(event.value)});
+            });
+          }
           chart.on('click','series',event => {
             const value = event.value?.[key] ?? info.keys[event.dataIndex];
             if (value != null) post(table,{key,select:!multiple && info.group.selected === value ? null : value});
@@ -153,35 +166,36 @@
         if (info.last === state.current && info.overview === overview) continue;
         info.overview = overview;
         const group = info.group = state.current.dimensions.find(d => d.key === key);
-        const visible = new Map(group.keys.map((k,i) => [k,i]));
-        if (overview) {
-          // The overview remains clickable even for categories outside the filter.
-          info.keys = info.source[key];
-          info.last = state.current;
-          const selected = new Set(group.selected);
-          const indices = info.keys.flatMap((k,i) => selected.has(k) ? [i] : []);
-          chart.dispatchAction({type:'downplay'});
-          if (indices.length) chart.dispatchAction({type:'highlight',dataIndex:indices});
-          continue;
-        }
-        const subset = info.source[key].map(k => visible.has(k));
+        const view = overview && group.overview ? group.overview : group;
+        const visible = new Map(view.keys.map((k,i) => [k,i]));
+        const subset = info.source[key].map(k => overview || visible.has(k));
         const filtered = Object.fromEntries(Object.entries(info.source).map(([k,v]) =>
           [k,v.filter((_,i) => subset[i])]));
         if (aggregate) {
           for (const measure of info.measures) {
-            const values = aggregate === 'count' ? group.counts : group.metrics[measure];
+            const values = aggregate === 'count' ? view.counts : view.metrics[measure];
             if (!values) return state.error('Missing numeric column '+measure);
-            filtered[measure] = filtered[key].map(k => values[visible.get(k)]);
+            const empty = aggregate === 'count' || aggregate === 'sum' ? 0 : null;
+            filtered[measure] = filtered[key].map(k => visible.has(k) ? values[visible.get(k)] : empty);
           }
         }
         info.keys = filtered[key];
         info.last = state.current;
-        if (aggregate || info.keys.length !== info.source[key].length || info.filtered) {
+        const changed = !overview || !info.previous || [...info.measures].some(name =>
+          filtered[name]?.some((v,i) => v !== info.previous[name]?.[i]));
+        if (changed && (aggregate || info.keys.length !== info.source[key].length || info.filtered)) {
           chart.dispatchAction({type:'hideTip'});
           chart.setOption({dataset:[{source:filtered}]});
           chart.dispatchAction({type:'hideTip'});
         }
+        info.previous = filtered;
         info.filtered = info.keys.length !== info.source[key].length;
+        if (overview) {
+          const selected = new Set(group.selected);
+          const indices = info.keys.flatMap((k,i) => selected.has(k) ? [i] : []);
+          chart.dispatchAction({type:'downplay'});
+          if (indices.length) chart.dispatchAction({type:'highlight',dataIndex:indices});
+        }
       }
     };
     state.update = data => {

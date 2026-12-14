@@ -20,7 +20,7 @@ def panels():
     note = x.Text(
         x.Heading("{{sum:Orders}} orders to dispatch", level=2),
         x.Paragraph("Stores: {{count}}. Regions: {{keys}}. "
-                    "The first chart always shows the full region totals."),
+                    "The first chart keeps every region available."),
         x.Paragraph("Click North and South for five stores. Click North again to keep South alone."),
         ThemeParams=x.ThemeParams(mode="ink"), TypographyParams=x.TypographyParams(font_family="sans-serif"))
     nodes = [d.Node(key, label, NodeParams=d.NodeParams(x=20+i*180, y=100, width=140, height=72))

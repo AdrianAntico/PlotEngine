@@ -21,7 +21,7 @@ Use HTML export for mixed displays. Readers need only a browser.}
 \item{theme}{Built-in theme name or immutable Theme value.}
 \item{height}{Existing native panel/host size. Scientific geometry is not distorted to fill space.}
 \item{kind}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
-\item{link_selection}{Use "multiple" to toggle categories independently. The first chart for each field retains its full dataset. The default is "single".}
+\item{link_selection}{Use "multiple" to toggle categories independently. The first chart for each field keeps all categories and, with aggregation, applies filters on the other fields. Click the axis label to select an empty category. The default is "single".}
 \item{link_aggregate}{Recompute each category from filtered rows with sum, count, mean, min or max. Omit to retain authored totals for matching categories.}
 \item{link_by}{One or more text columns (many table rows per chart category) shared by one TableEngine table and the chart datasets. Filtering updates the display. Clicking a mark toggles its key filter.}
 \item{titles}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}

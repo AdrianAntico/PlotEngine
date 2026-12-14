@@ -47,7 +47,21 @@
       }
       return {key, keys, counts, metrics, selected:multiple ? selectedKeys(key) : grid.getFilterModel()[key]?.filter ?? null};
     }
-    function report() {
+    let revision = 0;
+    async function report() {
+      const current = ++revision;
+      const filters = grid.getFilterModel();
+      // Use the grid's own predicate so search, other columns and native OR rules agree.
+      const facets = new Map();
+      if (multiple && aggregate) {
+        await Promise.all(fields.filter(key => filters[key]).map(async key => {
+          const filter = await grid.getColumnFilterInstance(key);
+          const passes = filter?.params?.doesRowPassOtherFilter;
+          if (!passes) throw Error('Linked selectors require the TableEngine text filter.');
+          facets.set(key, passes);
+        }));
+        if (current !== revision) return;
+      }
       const rows = [];
       grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
       const sums = Object.create(null);
@@ -57,7 +71,18 @@
         sums[col.id] = values.every(v => v != null && Number.isFinite(Number(v)))
           ? values.reduce((a,v) => a + Number(v), 0) : null;
       }
-      send({dimensions:fields.map(key => groupRows(key,rows)), sums, count:rows.length});
+      const dimensions = fields.map(key => {
+        const group = groupRows(key, rows);
+        if (facets.has(key)) {
+          const candidates = [], passes = facets.get(key);
+          grid.forEachNode(node => {
+            if (passes(node)) candidates.push(node.data.order);
+          });
+          group.overview = groupRows(key, candidates);
+        }
+        return group;
+      });
+      send({dimensions, sums, count:rows.length});
     }
     listen(async msg => {
       if (msg.fields && !fields) {
@@ -74,8 +99,9 @@
             return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
           }));
         }
-        grid.addEventListener('filterChanged', report);
-        report();
+        const refresh = () => report().catch(e => send({error:e.message}));
+        grid.addEventListener('filterChanged', refresh);
+        refresh();
       } else if (fields?.includes(msg.key) && 'select' in msg) {
         const key = msg.key;
         // Serialize quick clicks through the asynchronous column filter API.

@@ -39,10 +39,12 @@ def check(browser, folder):
         expect(scene.get_by_text(f"Pack {sum(orders)}", exact=True).first).to_be_visible()
         expect(scene.get_by_text(f"Stops: {rows}", exact=True).first).to_be_visible()
 
-    def click(region):
+    def click(region, label=False):
         panel(0)
-        x, y = chart.evaluate("""(el, name) => echarts.getInstanceByDom(el)
-            .convertToPixel({seriesIndex:0},[name,10])""", region)
+        x, y = chart.evaluate("""(el, [name,label]) => echarts.getInstanceByDom(el)
+            .convertToPixel({seriesIndex:0},[name,label ? 0 : 10])""", [region,label])
+        if label:
+            y += 18
         chart.click(position={"x": x, "y": y})
         page.mouse.move(0, 0)
 
@@ -78,7 +80,7 @@ def check(browser, folder):
     panel(1)
     expect(search).to_have_value("Park")
     verify(["South"], [9], 1)
-    click("West")
+    click("West", label=True)
     verify([], [], 0)
     panel(1)
     table.get_by_text("Reset view", exact=True).click()

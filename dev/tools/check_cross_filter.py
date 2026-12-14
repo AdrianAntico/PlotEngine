@@ -38,7 +38,19 @@ def check(browser, folder):
         expect(scene.get_by_text(f"Pack {sum(orders)}", exact=True).first).to_be_visible()
         expect(scene.get_by_text(f"Batches: {rows}", exact=True).first).to_be_visible()
 
-    def click(index, value):
+    def selector(index, totals):
+        panel(index)
+        page.wait_for_function("""([i,expected]) => {
+            const el = document.querySelectorAll('.plotengine')[i];
+            const chart = echarts.getInstanceByDom(el);
+            if (!chart) return false;
+            const data = chart.getModel().getSeriesByIndex(0).getData();
+            const labels = i ? ['Books','Games','Music'] : ['North','South','West'];
+            return data.count() === labels.length && labels.every((name,j) =>
+                data.getName(j) === name && data.get('Orders',j) === expected[j]);
+        }""", arg=[index, totals])
+
+    def click(index, value, label=False):
         panel(index)
         chart = page.locator(".plotengine").nth(index)
         page.wait_for_function("""i => {
@@ -47,19 +59,28 @@ def check(browser, folder):
             return el.clientWidth > 0 && instance && instance.getWidth() === el.clientWidth
                    && instance.getHeight() === el.clientHeight;
         }""", arg=index)
-        x, y = chart.evaluate("""(el, name) => echarts.getInstanceByDom(el)
-            .convertToPixel({seriesIndex:0},[name,10])""", value)
+        x, y = chart.evaluate("""(el, [name,label]) => echarts.getInstanceByDom(el)
+            .convertToPixel({seriesIndex:0},[name,label ? 0 : 5])""", [value, label])
+        if label:
+            y += 18
         chart.click(position={"x": x, "y": y})
         page.mouse.move(0, 0)
+        field = "Product" if index else "Region"
+        expect(page.get_by_role("button", name=f"Remove {field} {value}")).to_be_visible()
 
     regions = ["North", "South", "West"]
     verify(regions, [22, 41, 38], 7)
     click(0, "North")
     click(0, "South")
     verify(regions[:2], [22, 41], 5)
+    selector(0, [22, 41, 38])
+    selector(1, [30, 19, 14])
     click(1, "Books")
+    selector(0, [12, 18, 0])
     click(1, "Games")
     verify(regions[:2], [22, 27], 4)
+    selector(0, [22, 27, 23])
+    selector(1, [30, 19, 14])
     panel(4)
     expect(note.get_by_text("Products: Games, Books.", exact=False).first).to_be_visible()
     panel(2)
@@ -77,13 +98,22 @@ def check(browser, folder):
     verify(regions, [22, 27, 23], 5)
     page.get_by_role("button", name="Remove Product Games").click()
     verify(regions[:2], [12, 18], 2)
-    click(0, "West")
+    selector(0, [12, 18, 0])
+    selector(1, [30, 42, 29])
+    click(0, "West", label=True)
     verify([], [], 0)
+    selector(0, [12, 18, 0])
+    selector(1, [0, 23, 15])
     page.get_by_role("button", name="Clear Product").click()
     verify(["West"], [38], 2)
     panel(2)
     table.get_by_text("Reset view", exact=True).click()
     verify(regions, [22, 41, 38], 7)
+    panel(2)
+    search.fill("Games")
+    selector(0, [10, 9, 23])
+    selector(1, [0, 42, 0])
+    verify(regions, [10, 9, 23], 3)
     assert not errors, errors
     page.close()
     print(folder.name, "passed", flush=True)

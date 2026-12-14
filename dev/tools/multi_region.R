@@ -14,7 +14,7 @@ tbl <- TableEngine::Table(data[.N:1], ColumnStyleParams = TableEngine::ColumnSty
 note <- TextEngine::Text(
   TextEngine::Heading("{{sum:Orders}} orders to dispatch", level = 2),
   TextEngine::Paragraph(paste("Stores: {{count}}. Regions: {{keys}}.",
-                              "The first chart always shows the full region totals.")),
+                              "The first chart keeps every region available.")),
   TextEngine::Paragraph("Click North and South for five stores. Click North again to keep South alone."),
   ThemeParams = TextEngine::ThemeParams(mode = "ink"),
   TypographyParams = TextEngine::TypographyParams(font_family = "sans-serif")
