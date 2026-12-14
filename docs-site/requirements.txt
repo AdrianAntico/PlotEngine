@@ -1,2 +1,5 @@
 mkdocs-material==9.7.6
 beautifulsoup4>=4.12,<5
+tableengine==2.0.1
+textengine-py==2.2.0
+diagramengine==8.0.0

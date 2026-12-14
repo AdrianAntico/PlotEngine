@@ -1,8 +1,8 @@
 Package: PlotEngine
 Type: Package
 Title: Native ECharts Visualization and Capability Discovery
-Version: 0.3.0
-Date: 2026-12-13
+Version: 0.4.0
+Date: 2026-12-14
 Authors@R: c(
     person("Adrian", "Antico", email = "adrianantico@gmail.com", role = c("aut", "cre", "cph")),
     person("The Apache Software Foundation", role = c("ctb", "cph"), comment = "Apache ECharts"),
@@ -20,9 +20,9 @@ Description: Authors native Apache ECharts options, composes prepared analytical
     A locally pinned ECharts 6.1.0 htmlwidget owns rendering. Native data.table
     preparation and explicit semantic metadata remain separate from chart options.
     Scientific results are supplied by their analytical owners; no scientific
-    estimator is introduced by chart constructors. Rendering 0.2.0 adds
+    estimator is introduced by chart constructors. Rendering includes
     responsive resize, opt-in chart linking, merge updates, and a placement board.
-    Configuration 0.3.0 resolves native ECharts options from defaults, themes,
+    Configuration resolves native ECharts options from defaults, themes,
     reusable fragments, chart-family settings, series overrides, and explicit
     user values, and checks them against the pinned ECharts 6.1.0 option schema.
 License: Apache License (== 2.0)
@@ -34,6 +34,7 @@ Imports: htmlwidgets (>= 1.5.0), data.table (>= 1.14.0), tools, htmltools,
 Suggests: testthat (>= 3.0.0),
     knitr,
     shiny
+Enhances: TableEngine, TextEngine, DiagramEngine
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US

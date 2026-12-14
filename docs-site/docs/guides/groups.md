@@ -2,6 +2,31 @@
 
 Use a group column to distinguish series. Use `DisplayParams(type="grid")` to place groups in separate panels. Set common axis bounds when comparing magnitudes across panels.
 
+## Connected Analytics
+
+[Open the interactive dispatch board](../live/connected/index.html)
+
+[![Four records and 49 orders selected](../images/showcase/connected.png)](../live/connected/index.html)
+
+### Install the optional panels
+
+For all four engines use Python 3.11–3.14. The connected extra installs TableEngine, TextEngine (distributed as `textengine-py`) and DiagramEngine. For chart-only work install `plotengine` on Python 3.10 or newer.
+
+```sh
+python -m pip install "plotengine[connected]"
+```
+
+In R, install the authoring packages from GitHub. Windows source builds require Rtools.
+
+```r
+install.packages("remotes")
+for (pkg in c("PlotEngine", "TableEngine", "TextEngine", "DiagramEngine")) {
+  remotes::install_github(paste0("AdrianAntico/", pkg))
+}
+```
+
+Recipients need only the exported folder and a browser. The ordinary Data View toolbar ships with PlotEngine.
+
 ## Put the chart, data and explanation together
 
 Use `Display()` to place a chart beside an interactive table, a written finding and a process diagram. Pass the objects themselves. The same list works with `kind="board"`, `"tabs"` or `"sections"`.

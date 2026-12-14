@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plotengine"
-version = "0.3.0"
+version = "0.4.0"
 description = "Interactive charts and offline HTML reports from Polars and pandas DataFrames using Apache ECharts"
 requires-python = ">=3.10"
 dependencies = [
@@ -35,12 +35,14 @@ authors = [{name = "Adrian Antico"}]
 plot-studio = "plotengine.studio.__main__:main"
 
 [project.optional-dependencies]
+connected = ["tableengine>=2.0.1,<3", "textengine-py>=2.2,<3", "diagramengine>=8,<9"]
 pandas = ["pandas>=2", "pyarrow>=14"]
 notebook = ["ipython>=8"]
 slides = ["python-pptx>=1.0.2,<2"]
 test = ["pytest>=8", "pandas>=2", "pyarrow>=14"]
 
 [project.urls]
+Documentation = "https://adrianantico.github.io/PlotEngine/"
 Homepage = "https://github.com/AdrianAntico/PlotEngine"
 Issues = "https://github.com/AdrianAntico/PlotEngine/issues"
 Source = "https://github.com/AdrianAntico/PlotEngine"

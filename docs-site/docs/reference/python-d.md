@@ -626,10 +626,18 @@ Discover(name=None)
 
 ## Display
 
-<div class="api-doc">See the signature and parameter defaults below.</div>
+<div class="api-doc">Arrange charts, TableEngine tables, TextEngine text and DiagramEngine documents.
+
+Pass a sequence or mapping of titles to objects. Each companion keeps its
+authored theme and uses its installed renderer for offline HTML.
+Set link_by to a text column or list of columns. Selections intersect across columns. Repeated table keys are allowed.
+For unnamed marks pass link_marks=[{&quot;Store&quot;: labels}, None], one slot per plot.
+Set link_aggregate to sum, mean, min, max or count for dynamic group bars.
+With link_selection=&quot;multiple&quot;, the first chart for each column stays visible as a selector. Use
+kind=&quot;tabs&quot; for a single visible view, or &quot;sections&quot; for a vertical report.</div>
 
 ```python
-Display(charts, columns: int | None = 2, layout=None, widths=None, breakpoints: plotengine.display_params.DisplayBreakpointParams | plotengine._configuration.ComponentsParams | None = None, ids=None, gap: int = 18, min_column: int = 280, row_height: int = 220, aspects: plotengine.display_params.DisplayAspectParams | plotengine._configuration.ComponentsParams | None = None, theme=None, height='auto', width='100%', kind: Literal['board', 'tabs', 'sections'] = 'board', titles: list[str] | None = None)
+Display(charts, columns: int | None = 2, layout=None, widths=None, breakpoints: plotengine.display_params.DisplayBreakpointParams | plotengine._configuration.ComponentsParams | None = None, ids=None, gap: int = 18, min_column: int = 280, row_height: int = 220, aspects: plotengine.display_params.DisplayAspectParams | plotengine._configuration.ComponentsParams | None = None, theme=None, height='auto', width='100%', kind: Literal['board', 'tabs', 'sections'] = 'board', titles: list[str] | None = None, link_by: str | list[str] | None = None, link_aggregate: str | None = None, link_selection: Literal['single', 'multiple'] = 'single', link_marks: list[dict[str, list[str]] | None] | None = None)
 ```
 
 ## DisplayAspectParams

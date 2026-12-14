@@ -12,6 +12,14 @@ PlotEngine bundles [Apache ECharts 6.1.0](https://github.com/AdrianAntico/PlotEn
 - **Keep a Shiny chart live.** [Send updates from a reactive observer](guides/live.md) to the chart already mounted in the app.
 - **Deliver the format your audience needs.** [Offline HTML](guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](guides/office.md) support editable charts or image fallbacks by chart type.
 
+## Connected Analytics
+
+[![Select two regions and two products to see 49 orders](images/showcase/connected.png)](live/connected/index.html)
+
+[Try the dispatch board](live/connected/index.html) · [Build it in R or Python](guides/groups.md#connected-analytics)
+
+Select North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the selection across all panels.
+
 ## Try the chart
 
 **Which months paid for the year’s growth?** This illustrative shop gained 65 units. Hover over July and November to compare takings with last year and see the monthly difference.

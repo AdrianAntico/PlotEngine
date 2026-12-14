@@ -12,6 +12,14 @@ PlotEngine bundles [Apache ECharts 6.1.0](THIRD_PARTY_NOTICES) as its JavaScript
 
 [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
+## Connected Analytics
+
+[![Select North and South, then Books and Games to see 49 orders across four records](docs-site/docs/images/showcase/connected.png)](https://adrianantico.github.io/PlotEngine/live/connected/index.html)
+
+**[Try the interactive display](https://adrianantico.github.io/PlotEngine/live/connected/index.html)** · [Python](dev/tools/cross_filter.py) · [R](dev/tools/cross_filter.R) · [Installation and more examples](https://adrianantico.github.io/PlotEngine/guides/groups.html)
+
+Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
+
 ## Why PlotEngine?
 
 - **Move between R and Python without relearning the chart.** The [R](docs-site/docs/reference/r.md) and [Python](docs-site/docs/reference/python.md) APIs share chart names and 250 named `*Params` constructors.

@@ -309,7 +309,16 @@ def render():
     before, sculptures=intro.split('<a href="docs-site/sculptures.py">')
     benefits, preview=why.split("<table>",1)
     commands, example=start.split("## A line chart in 30 seconds",1)
-    return (before+'## Why PlotEngine?'+benefits+'## Install'+commands+
+    connected = """## Connected Analytics
+
+[![Select North and South, then Books and Games to see 49 orders across four records](docs-site/docs/images/showcase/connected.png)](https://adrianantico.github.io/PlotEngine/live/connected/index.html)
+
+**[Try the interactive display](https://adrianantico.github.io/PlotEngine/live/connected/index.html)** · [Python](dev/tools/cross_filter.py) · [R](dev/tools/cross_filter.R) · [Installation and more examples](https://adrianantico.github.io/PlotEngine/guides/groups.html)
+
+Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
+
+"""
+    return (before+connected+'## Why PlotEngine?' +benefits+'## Install'+commands+
             'Preview a chart in your interactive session.\n\n<table>'+preview+
             '## A line chart in 30 seconds'+example+
             '## Real-world examples'+tail.split('## Choose a theme')[0]+
@@ -343,11 +352,13 @@ pip install plotengine
 
 {FRAME_NOTE}
 
-## Why PlotEngine?
+## Connected Analytics
 
-{pitch}
+Click a region, narrow the results by product and export the matching orders. The charts, table, text and diagram update together offline.
 
-[Explore the chart showcase]({base}#chart-showcase)
+On Python 3.11–3.14, install `python -m pip install "plotengine[connected]"` to author all four panels. The chart library alone supports Python 3.10 and newer.
+
+[Run the linked example]({base}/blob/main/dev/tools/cross_filter.py) · [Explore the chart showcase]({base}#chart-showcase)
 
 ## Plot two years of sales in 30 seconds
 

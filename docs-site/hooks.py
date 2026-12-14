@@ -34,6 +34,8 @@ def on_files(files, config):
     import sys
     sys.path.insert(0, str(SITE))
     try:
+        import connected
+        connected.build(output)
         from yield_lab import build
         build(output)
         # Material supplies the same navigation, search and footer as every guide.

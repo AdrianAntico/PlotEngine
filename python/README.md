@@ -12,15 +12,13 @@ pip install plotengine
 
 PlotEngine accepts both **pandas and Polars DataFrames**. For pandas support, run `pip install "plotengine[pandas]"`.
 
-## Why PlotEngine?
+## Connected Analytics
 
-- **Move between R and Python without relearning the chart.** The [R](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/r.md) and [Python](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/reference/python.md) APIs share chart names and 250 named `*Params` constructors.
-- **Choose the view that fits the question.** Explore [33 chart families](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/types.md), [32 themes](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/gallery/themes.md) and [WebGL surfaces and 3D points](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/spatial.md) with runnable examples.
-- **Refresh a recurring report without rebuilding it.** [Save, reopen and update](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/refresh.md) the chart with new rows, then check the result against a fresh build.
-- **Keep a Shiny chart live.** [Send updates from a reactive observer](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/live.md) to the chart already mounted in the app.
-- **Deliver the format your audience needs.** [Offline HTML](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/lifecycle.md) keeps interactivity, while [PowerPoint and Word](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/docs/guides/office.md) support editable charts or image fallbacks by chart type.
+Click a region, narrow the results by product and export the matching orders. The charts, table, text and diagram update together offline.
 
-[Explore the chart showcase](https://github.com/AdrianAntico/PlotEngine#chart-showcase)
+On Python 3.11–3.14, install `python -m pip install "plotengine[connected]"` to author all four panels. The chart library alone supports Python 3.10 and newer.
+
+[Run the linked example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/cross_filter.py) · [Explore the chart showcase](https://github.com/AdrianAntico/PlotEngine#chart-showcase)
 
 ## Plot two years of sales in 30 seconds
 

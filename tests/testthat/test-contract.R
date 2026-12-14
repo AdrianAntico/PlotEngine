@@ -132,7 +132,7 @@ test_that("the foundation imports htmlwidgets and not the refused packages", {
   # Public live updates use Shiny only as an optional suggested host.
   expect_no_match(suggests, "dplyr|tibble|echarts4r|echarty|crosstalk|countrycode|data\\.tree")
   expect_match(suggests, "\\bshiny\\b")
-  expect_identical(description[["Version"]], "0.3.0")
+  expect_identical(description[["Version"]], "0.4.0")
   expect_identical(description[["License"]], "Apache License (== 2.0)")
 })
 
