@@ -105,24 +105,29 @@
   const states = new WeakMap();
   const post = (frame, data) => frame.contentWindow.postMessage({peDisplay:1,...data}, '*');
   function connect(root, table) {
-    const key = table.dataset.peLink, aggregate = table.dataset.peAggregate;
+    const fields = table.dataset.peFields ? JSON.parse(table.dataset.peFields) : [table.dataset.peLink];
+    const aggregate = table.dataset.peAggregate;
     const multiple = table.dataset.peMultiple === "true";
-    const state = {table, key, current:null, charts:new WeakMap()};
+    const state = {table, fields, current:null, charts:new WeakMap()};
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
-    const status = document.createElement('span'), clear = document.createElement('button');
+    const status = document.createElement('span');
     status.role = 'status';
-    clear.textContent = 'Clear '+key;
-    clear.style.cssText = 'border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:5px 10px';
-    clear.onclick = () => post(table,{select:null});
-    const chips = document.createElement('span');
-    chips.style.cssText = 'display:contents';
-    controls.append(status,chips,clear);
+    controls.append(status);
+    const groups = fields.map(key => {
+      const clear = document.createElement('button'), chips = document.createElement('span');
+      clear.textContent = 'Clear '+key;
+      clear.style.cssText = 'border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:5px 10px';
+      clear.onclick = () => post(table,{key,select:null});
+      chips.style.display = 'contents';
+      controls.append(chips,clear);
+      return {key,clear,chips};
+    });
     (root.closest(".vi-layout-frame") && root.matches(".vi-layout-grid,.vi-layout") ? root.parentNode : root).before(controls);
     state.error = reason => { status.textContent = 'Linked display: '+reason; };
     state.refresh = () => {
       if (!state.current) return;
-      const visible = new Map(state.current.keys.map((k,i) => [k,i]));
+      const first = new Set();
       for (const el of root.querySelectorAll('.plotengine')) {
         const chart = window.echarts?.getInstanceByDom(el);
         if (!chart) continue;
@@ -130,22 +135,30 @@
         if (!info) {
           const {dataset, series} = chart.getOption();
           const source = dataset?.[0]?.source;
+          const axis = series[0]?.encode;
+          const key = fields.length === 1 ? fields[0] : fields.find(k => axis?.x === k || axis?.y === k);
           if (!Array.isArray(source?.[key])) return state.error('Expected a column dataset keyed by '+key);
           const measures = new Set(series.map(({encode}) =>
             encode?.x === key ? encode.y : encode?.x));
-          info = {source, measures, last:null};
+          info = {source, key, measures, last:null};
           state.charts.set(chart, info);
           chart.on('click','series',event => {
             const value = event.value?.[key] ?? info.keys[event.dataIndex];
-            if (value != null) post(table,{select:!multiple && state.current.selected === value ? null : value});
+            if (value != null) post(table,{key,select:!multiple && info.group.selected === value ? null : value});
           });
         }
-        if (info.last === state.current) continue;
-        if (multiple && el === root.querySelector('.plotengine')) {
+        const key = info.key;
+        const overview = multiple && !first.has(key);
+        first.add(key);
+        if (info.last === state.current && info.overview === overview) continue;
+        info.overview = overview;
+        const group = info.group = state.current.dimensions.find(d => d.key === key);
+        const visible = new Map(group.keys.map((k,i) => [k,i]));
+        if (overview) {
           // The overview remains clickable even for categories outside the filter.
           info.keys = info.source[key];
           info.last = state.current;
-          const selected = new Set(state.current.selected);
+          const selected = new Set(group.selected);
           const indices = info.keys.flatMap((k,i) => selected.has(k) ? [i] : []);
           chart.dispatchAction({type:'downplay'});
           if (indices.length) chart.dispatchAction({type:'highlight',dataIndex:indices});
@@ -156,7 +169,7 @@
           [k,v.filter((_,i) => subset[i])]));
         if (aggregate) {
           for (const measure of info.measures) {
-            const values = aggregate === 'count' ? state.current.counts : state.current.metrics[measure];
+            const values = aggregate === 'count' ? group.counts : group.metrics[measure];
             if (!values) return state.error('Missing numeric column '+measure);
             filtered[measure] = filtered[key].map(k => values[visible.get(k)]);
           }
@@ -174,17 +187,20 @@
     state.update = data => {
       state.current = data;
       status.textContent = data.count ? data.count+' matching '+(data.count===1?'row':'rows') : 'No matching rows';
-      clear.disabled = multiple ? !data.selected.length : data.selected == null;
-      if (multiple) {
-        chips.replaceChildren(...data.selected.map(value => {
-          const chip = document.createElement('button');
-          chip.style.cssText = clear.style.cssText+';background:rgba(65,163,255,.18);border-radius:18px';
-          chip.textContent = value+' ×';
-          chip.setAttribute('aria-label','Remove '+value);
-          chip.onclick = () => post(table,{select:value});
-          return chip;
-        }));
-      }
+      groups.forEach(({key,clear,chips},i) => {
+        const {selected} = data.dimensions[i];
+        clear.disabled = multiple ? !selected.length : selected == null;
+        if (multiple) {
+          chips.replaceChildren(...selected.map(value => {
+            const chip = document.createElement('button');
+            chip.style.cssText = clear.style.cssText+';background:rgba(65,163,255,.18);border-radius:18px';
+            chip.textContent = value+' ×';
+            chip.setAttribute('aria-label','Remove '+(fields.length > 1 ? key+' ' : '')+value);
+            chip.onclick = () => post(table,{key,select:value});
+            return chip;
+          }));
+        }
+      });
       state.refresh();
       for (const frame of root.querySelectorAll(selector)) {
         if (frame !== table) post(frame,data);
@@ -207,8 +223,8 @@
     const state = states.get(root) || connect(root,table);
     if (data.error) state.error(data.error);
     else if (data.ready) {
-      if (frame === table) post(frame,{key:state.key,aggregate:table.dataset.peAggregate,multiple:table.dataset.peMultiple === 'true'});
+      if (frame === table) post(frame,{fields:state.fields,aggregate:table.dataset.peAggregate,multiple:table.dataset.peMultiple === 'true'});
       else if (state.current) post(frame,state.current);
-    } else if (frame === table && Array.isArray(data.keys)) state.update(data);
+    } else if (frame === table && Array.isArray(data.dimensions)) state.update(data);
   });
 })();

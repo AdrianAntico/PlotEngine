@@ -48,7 +48,8 @@ as.tags.pe_reader_panel <- function(x, ...) {
   }
   title <- value[["title"]]
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
-  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, `data-pe-aggregate`=x$link_aggregate,
+  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by[1L],
+    `data-pe-fields`=if (length(x$link_by)>1L) as.character(jsonlite::toJSON(unname(x$link_by))), `data-pe-aggregate`=x$link_aggregate,
     `data-pe-multiple`=if (identical(x$link_selection,"multiple")) "true", title=title,
     style="border:0;display:block;width:100%;height:100%",
     sandbox="allow-scripts allow-downloads allow-modals",
@@ -61,21 +62,25 @@ as.tags.pe_reader_panel <- function(x, ...) {
   readers <- vapply(charts, inherits, logical(1), "pe_reader_panel")
   tables <- which(readers & vapply(charts, function(x)
     inherits(x, "pe_reader_panel") && identical(x$engine, "TableEngine"), logical(1)))
-  if (!is.character(key) || length(key)!=1L || is.na(key) || !nzchar(trimws(key)) || length(tables)!=1L)
-    stop("Display.link_by requires a text column name and one TableEngine table",call.=FALSE)
+  if (!is.character(key) || !length(key) || anyNA(key) || anyDuplicated(key) || any(!nzchar(trimws(key))) || length(tables)!=1L)
+    stop("Display.link_by requires distinct text column names and one TableEngine table",call.=FALSE)
   if (!is.null(aggregate) && (!is.character(aggregate) || length(aggregate)!=1L ||
       !aggregate %in% c("sum","count","mean","min","max")))
     stop("Display.link_aggregate: choose sum, count, mean, min or max",call.=FALSE)
   table <- charts[[tables]]$document
-  keys <- unlist(table$columns[[key]], use.names=FALSE)
-  if (!is.character(keys) || !length(keys) || length(keys)!=length(table$columns[[key]]) ||
-      anyNA(keys) || any(!nzchar(trimws(keys))) || anyDuplicated(tolower(unique(keys))) || length(table$suppressed))
-    stop("Display.link_by: supply nonempty text keys with consistent casing in ", key, " and an unsuppressed table",call.=FALSE)
+  fields <- unname(key)
+  used <- character()
+  for (key in fields) {
+    keys <- unlist(table$columns[[key]], use.names=FALSE)
+    if (!is.character(keys) || !length(keys) || length(keys)!=length(table$columns[[key]]) ||
+        anyNA(keys) || any(!nzchar(trimws(keys))) || anyDuplicated(tolower(unique(keys))) || length(table$suppressed))
+      stop("Display.link_by: supply nonempty text keys with consistent casing in ", key, " and an unsuppressed table",call.=FALSE)
+  }
   for (i in seq_along(charts)) {
     if (readers[i]) {
       if (identical(charts[[i]]$document$format,"DiagramEngineScene3D"))
         stop("Display.link_by requires a 2D diagram",call.=FALSE)
-      charts[[i]]$link_by <- key
+      charts[[i]]$link_by <- fields
       if (i == tables) {
         charts[[i]]$link_aggregate <- aggregate
         charts[[i]]$link_selection <- selection
@@ -84,6 +89,14 @@ as.tags.pe_reader_panel <- function(x, ...) {
       option <- PlotOption(.vi_board_materialize(charts[[i]]))
       dataset <- option$dataset
       if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
+      if (length(fields)>1L) {
+        enc <- option$series[[1L]]$encode
+        key <- intersect(fields,c(enc$x,enc$y))
+        if (length(key)!=1L)
+          stop("Display.link_by: put exactly one linked field on each chart's axes",call.=FALSE)
+        used <- union(used,key)
+      }
+      keys <- unlist(table$columns[[key]], use.names=FALSE)
       values <- unlist(dataset$source[[key]], use.names=FALSE)
       if (!is.character(values) || length(values)!=length(unique(keys)) || !setequal(values,keys) || !length(option$series) ||
           any(vapply(option$series,function(s) !is.null(s[["data"]]),logical(1))))
@@ -97,5 +110,7 @@ as.tags.pe_reader_panel <- function(x, ...) {
       }
     }
   }
+  if (length(fields)>1L && !setequal(used,fields))
+    stop("Display.link_by: include a chart for each linked field",call.=FALSE)
   charts
 }

@@ -107,14 +107,14 @@ def State(handle):
     return handle.state()
 
 
-def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | None=None, link_aggregate: str | None=None, link_selection: Literal["single","multiple"]="single"):
+def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | list[str] | None=None, link_aggregate: str | None=None, link_selection: Literal["single","multiple"]="single"):
     """Arrange charts, TableEngine tables, TextEngine text and DiagramEngine documents.
 
     Pass a sequence or mapping of titles to objects. Each companion keeps its
     authored theme and uses its installed renderer for offline HTML.
-    Set link_by to a shared text column. Repeated table keys are allowed.
+    Set link_by to a text column or list of columns. Selections intersect across columns. Repeated table keys are allowed.
     Set link_aggregate to sum, mean, min, max or count for dynamic group bars.
-    With link_selection="multiple", the first chart stays visible as a selector. Use
+    With link_selection="multiple", the first chart for each column stays visible as a selector. Use
     kind="tabs" for a single visible view, or "sections" for a vertical report.
     """
     from .experience import Display as _display, Composition

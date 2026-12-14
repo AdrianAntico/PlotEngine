@@ -8,17 +8,15 @@
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
     const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
-    let key, aggregate, multiple;
+    let fields, aggregate, multiple;
     let pending = Promise.resolve();
-    function selectedKeys() {
+    function selectedKeys(key) {
       const model = grid.getFilterModel()[key];
       if (!model || (model.operator && model.operator !== 'OR')) return [];
       const parts = model.conditions || [model];
       return parts.every(p => p.type === 'equals') ? parts.map(p => p.filter) : [];
     }
-    function report() {
-      const rows = [];
-      grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
+    function groupRows(key, rows) {
       const groups = new Map();
       for (const i of rows) {
         const label = spec.text[key][i];
@@ -28,10 +26,10 @@
       const keys = [...groups.keys()];
       const metrics = Object.create(null);
       const counts = [...groups.values()].map(group => group.length);
-      const sums = Object.create(null);
+
       for (const col of spec.columns) {
         if (!col.numeric || !spec.sort[col.id]) continue;
-        const values = rows.map(i => spec.sort[col.id][i]);
+
         if (aggregate && aggregate !== 'count') {
           metrics[col.id] = [...groups.values()].map(group => {
             let result;
@@ -46,30 +44,43 @@
             return aggregate === 'mean' ? result/group.length : result;
           });
         }
+      }
+      return {key, keys, counts, metrics, selected:multiple ? selectedKeys(key) : grid.getFilterModel()[key]?.filter ?? null};
+    }
+    function report() {
+      const rows = [];
+      grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
+      const sums = Object.create(null);
+      for (const col of spec.columns) {
+        if (!col.numeric || !spec.sort[col.id]) continue;
+        const values = rows.map(i => spec.sort[col.id][i]);
         sums[col.id] = values.every(v => v != null && Number.isFinite(Number(v)))
           ? values.reduce((a,v) => a + Number(v), 0) : null;
       }
-      send({keys, sums, counts, metrics, count:rows.length, selected:multiple ? selectedKeys() : grid.getFilterModel()[key]?.filter ?? null});
+      send({dimensions:fields.map(key => groupRows(key,rows)), sums, count:rows.length});
     }
     listen(async msg => {
-      if (msg.key && !key) {
-        key = msg.key;
+      if (msg.fields && !fields) {
+        fields = msg.fields;
         aggregate = msg.aggregate;
-        if (!spec.interaction.filtering || spec.count !== spec.fullCount || !spec.text[key])
-          throw Error('Enable filtering and include the full key column in TableEngine.');
+        if (!spec.interaction.filtering || spec.count !== spec.fullCount || fields.some(k => !spec.text[k]))
+          throw Error('Enable filtering and include every linked column in TableEngine.');
         multiple = msg.multiple;
         if (multiple) {
-          // Use real OR conditions so TableEngine scopes both the grid and its CSV.
-          const limit = Math.max(2, new Set(spec.text[key]).size);
-          grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => col.colId !== key ? col :
-            {...col, filterParams:{...col.filterParams, maxNumConditions:limit}}));
+          // OR within each native column filter, AND across columns, including CSV export.
+          grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => {
+            if (!fields.includes(col.colId)) return col;
+            const limit = Math.max(2, new Set(spec.text[col.colId]).size);
+            return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
+          }));
         }
         grid.addEventListener('filterChanged', report);
         report();
-      } else if (key && 'select' in msg) {
+      } else if (fields?.includes(msg.key) && 'select' in msg) {
+        const key = msg.key;
         // Serialize quick clicks through the asynchronous column filter API.
         pending = pending.then(async () => {
-          const next = new Set(multiple ? selectedKeys() : []);
+          const next = new Set(multiple ? selectedKeys(key) : []);
           if (msg.select === null) next.clear();
           else if (!next.delete(msg.select)) next.add(msg.select);
           const conditions = Array.from(next, filter => ({filterType:'text',type:'equals',filter}));
@@ -82,11 +93,15 @@
   } else {
     const text = document.querySelector('[data-te-value]');
     const model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
-    listen(({keys,sums,count}) => {
-      if (!keys) return;
-      const fill = s => s.replace(/\{\{(count|keys|sum:([^{}]+))\}\}/g, (_, token, column) => {
+    listen(({dimensions,sums,count}) => {
+      if (!dimensions) return;
+      const fill = s => s.replace(/\{\{(count|keys(?::([^{}]+))?|sum:([^{}]+))\}\}/g, (_, token, field, column) => {
         if (token === 'count') return String(count);
-        if (token === 'keys') return keys.length ? keys.join(', ') : 'No matches';
+        if (token === 'keys' || field) {
+          const group = field ? dimensions.find(d => d.key === field) : dimensions[0];
+          if (!group) throw Error('Unknown linked field '+field);
+          return group.keys.length ? group.keys.join(', ') : 'No matches';
+        }
         if (!Object.hasOwn(sums,column)) throw Error('Check the numeric table column for '+token);
         return sums[column] == null ? '—' : sums[column].toLocaleString('en-US',{maximumFractionDigits: 10});
       });

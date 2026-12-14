@@ -54,6 +54,16 @@ Remove a region with its selection button or click its bar again. **Clear Region
 
 [Multi-select in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.py) · [Multi-select in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.R)
 
+#### Combine selections across charts
+
+Set `link_by=["Region", "Product"]` in Python or `link_by=c("Region", "Product")` in R, with `link_selection="multiple"` and `link_aggregate="sum"`. Supply the original detail table. Each plot needs one linked field on an axis. The first plot for each field shows the full totals and stays available for selection. Subsequent plots show matching records grouped by their own field.
+
+Click North and South, then Books and Games. A record must match either region **and** either product. The four matching records sum to 49 orders. Clear Region to include all regions while keeping Books and Games. The table's filtered CSV follows the same rules.
+
+Use `{{keys:Region}}` and `{{keys:Product}}` in text or diagram labels to list the distinct values in matching rows. `{{keys}}` uses the first field.
+
+[Cross-filter in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/cross_filter.py) · [Cross-filter in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/cross_filter.R)
+
 The links work offline. Saving captures the authored display, not a browser session's current filters.
 
 `Save()` captures the companion documents. After `Open()`, recreate the display with a revised document to change that panel. Chart options and live chart updates do not edit companion documents. `Mount()` includes them in the layout HTML and counts only charts in its chart list.

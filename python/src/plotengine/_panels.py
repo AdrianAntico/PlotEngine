@@ -96,7 +96,11 @@ class ReaderPanel(Chart):
             from importlib.resources import files
             script = files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
             body += "<script>" + script + "</script>"
-            link = ' data-pe-link="' + escape(self.link_by) + '"'
+            import json
+            fields = self.link_by if isinstance(self.link_by, list) else [self.link_by]
+            link = ' data-pe-link="' + escape(fields[0]) + '"'
+            if len(fields) > 1:
+                link += ' data-pe-fields="' + escape(json.dumps(fields)) + '"'
             if self.link_selection == "multiple":
                 link += ' data-pe-multiple="true"'
             if self.link_aggregate:
@@ -112,20 +116,24 @@ def link_panels(charts, key, aggregate, selection):
         raise VIError("Display.link_selection: choose single or multiple")
     import json
     tables = [x for x in charts if isinstance(x, ReaderPanel) and x.engine == "TableEngine"]
-    if not isinstance(key, str) or not key.strip() or len(tables) != 1:
-        raise VIError("Display.link_by requires a text column name and one TableEngine table")
+    fields = list(key) if isinstance(key, (list, tuple)) else [key]
+    if (not fields or not all(isinstance(k, str) and k.strip() for k in fields)
+            or len(set(fields)) != len(fields) or len(tables) != 1):
+        raise VIError("Display.link_by requires distinct text column names and one TableEngine table")
     if aggregate not in (None, "sum", "count", "mean", "min", "max"):
         raise VIError("Display.link_aggregate: choose sum, count, mean, min or max")
     table = json.loads(tables[0].document)
-    keys = table["columns"].get(key, [])
-    if (not keys or not all(isinstance(x, str) and x.strip() for x in keys)
-            or len({x.lower() for x in keys}) != len(set(keys)) or table.get("suppressed")):
-        raise VIError(f"Display.link_by: supply nonempty text keys with consistent casing in {key} and an unsuppressed table")
+    for key in fields:
+        keys = table["columns"].get(key, [])
+        if (not keys or not all(isinstance(x, str) and x.strip() for x in keys)
+                or len({x.lower() for x in keys}) != len(set(keys)) or table.get("suppressed")):
+            raise VIError(f"Display.link_by: supply nonempty text keys with consistent casing in {key} and an unsuppressed table")
+    used = set()
     for item in charts:
         if isinstance(item, ReaderPanel):
             if item.engine == "DiagramEngine" and json.loads(item.document)["format"] != "DiagramEngine":
                 raise VIError("Display.link_by requires a 2D diagram")
-            item.link_by = key
+            item.link_by = fields if len(fields) > 1 else fields[0]
             if item.engine == "TableEngine":
                 item.link_aggregate = aggregate
                 item.link_selection = selection
@@ -135,6 +143,15 @@ def link_panels(charts, key, aggregate, selection):
         if isinstance(datasets, dict):
             datasets = [datasets]
         source = datasets[0].get("source") if len(datasets) == 1 else None
+        key = fields[0]
+        if len(fields) > 1:
+            enc = option["series"][0].get("encode", {})
+            matches = [k for k in fields if k in (enc.get("x"), enc.get("y"))]
+            if len(matches) != 1:
+                raise VIError("Display.link_by: put exactly one linked field on each chart's axes")
+            key = matches[0]
+            used.add(key)
+        keys = table["columns"][key]
         values = source.get(key, []) if isinstance(source, dict) else []
         if (not isinstance(values, list) or len(values) != len(set(keys)) or not all(isinstance(k,str) for k in values)
                 or set(values) != set(keys)
@@ -147,3 +164,5 @@ def link_panels(charts, key, aggregate, selection):
                 if not isinstance(metric, str) or metric not in source or (aggregate != "count" and
                         table["types"].get(metric) not in ("integer", "number")):
                     raise VIError(f"Display.link_aggregate: use {key} on one axis and a numeric table column on the other (count needs only the key)")
+    if len(fields) > 1 and used != set(fields):
+        raise VIError("Display.link_by: include a chart for each linked field")
