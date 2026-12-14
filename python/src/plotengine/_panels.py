@@ -31,11 +31,12 @@ def _engine(name):
 
 class ReaderPanel(Chart):
     """A native document in a layout slot, never an ECharts series."""
-    def __init__(self, engine, document, link_by=None):
+    def __init__(self, engine, document, link_by=None, link_aggregate=None):
         super().__init__({})
         if not isinstance(engine, str) or engine not in _OWNERS or not isinstance(document, str):
             raise VIError("VI_DISPLAY: expected an owner and its saved document")
         self.link_by = link_by
+        self.link_aggregate = link_aggregate
         self.engine = engine
         self.document = document
 
@@ -51,7 +52,8 @@ class ReaderPanel(Chart):
 
     def to_spec(self):
         return dict(contract="plotengine.spec", version="1.0", family="reader_panel",
-                    args=dict(engine=self.engine, document=self.document, **({"link_by":self.link_by} if self.link_by else {})))
+                    args=dict(engine=self.engine, document=self.document, **({"link_by":self.link_by} if self.link_by else {}),
+                              **({"link_aggregate":self.link_aggregate} if self.link_aggregate else {})))
 
     def inspect(self):
         return dict(family="reader_panel", engine=self.engine)
@@ -91,27 +93,33 @@ class ReaderPanel(Chart):
             script = files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
             body += "<script>" + script + "</script>"
             link = ' data-pe-link="' + escape(self.link_by) + '"'
+            if self.link_aggregate:
+                link += ' data-pe-aggregate="' + escape(self.link_aggregate) + '"'
         title = value.get("title") or self.engine
         return ('<iframe data-pe-reader="' + self.engine + '"' + link + ' title="' + escape(str(title)) +
                 '" style="border:0;display:block;width:100%;height:100%" sandbox="allow-scripts allow-downloads allow-modals"'
                 ' allow="clipboard-write" srcdoc="' + escape(body) + '"></iframe>')
 
 
-def link_panels(charts, key):
+def link_panels(charts, key, aggregate):
     import json
     tables = [x for x in charts if isinstance(x, ReaderPanel) and x.engine == "TableEngine"]
     if not isinstance(key, str) or not key.strip() or len(tables) != 1:
         raise VIError("Display.link_by requires a text column name and one TableEngine table")
+    if aggregate not in (None, "sum", "count", "mean", "min", "max"):
+        raise VIError("Display.link_aggregate: choose sum, count, mean, min or max")
     table = json.loads(tables[0].document)
     keys = table["columns"].get(key, [])
     if (not keys or not all(isinstance(x, str) and x.strip() for x in keys)
-            or len({x.lower() for x in keys}) != len(keys) or table.get("suppressed")):
-        raise VIError(f"Display.link_by: supply unique nonempty text keys in {key} and an unsuppressed table")
+            or len({x.lower() for x in keys}) != len(set(keys)) or table.get("suppressed")):
+        raise VIError(f"Display.link_by: supply nonempty text keys with consistent casing in {key} and an unsuppressed table")
     for item in charts:
         if isinstance(item, ReaderPanel):
             if item.engine == "DiagramEngine" and json.loads(item.document)["format"] != "DiagramEngine":
                 raise VIError("Display.link_by requires a 2D diagram")
             item.link_by = key
+            if item.engine == "TableEngine":
+                item.link_aggregate = aggregate
             continue
         option = item.option
         datasets = option.get("dataset", [])
@@ -119,6 +127,14 @@ def link_panels(charts, key):
             datasets = [datasets]
         source = datasets[0].get("source") if len(datasets) == 1 else None
         values = source.get(key, []) if isinstance(source, dict) else []
-        if (not isinstance(values, list) or len(values) != len(keys) or set(values) != set(keys)
+        if (not isinstance(values, list) or len(values) != len(set(keys)) or not all(isinstance(k,str) for k in values)
+                or set(values) != set(keys)
                 or not option.get("series") or any("data" in s for s in option["series"])):
             raise VIError(f"Display.link_by: build each chart from a single dataset with the same {key} keys")
+        if aggregate:
+            for series in option["series"]:
+                enc = series.get("encode", {})
+                metric = enc.get("y") if enc.get("x") == key else enc.get("x") if enc.get("y") == key else None
+                if not isinstance(metric, str) or metric not in source or (aggregate != "count" and
+                        table["types"].get(metric) not in ("integer", "number")):
+                    raise VIError(f"Display.link_aggregate: use {key} on one axis and a numeric table column on the other (count needs only the key)")

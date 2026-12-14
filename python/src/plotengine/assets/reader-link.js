@@ -8,23 +8,46 @@
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
     const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
-    let key;
+    let key, aggregate;
     function report() {
       const rows = [];
       grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
-      const keys = rows.map(i => spec.text[key][i]);
+      const groups = new Map();
+      for (const i of rows) {
+        const label = spec.text[key][i];
+        if (!groups.has(label)) groups.set(label, []);
+        groups.get(label).push(i);
+      }
+      const keys = [...groups.keys()];
+      const metrics = Object.create(null);
+      const counts = [...groups.values()].map(group => group.length);
       const sums = Object.create(null);
       for (const col of spec.columns) {
         if (!col.numeric || !spec.sort[col.id]) continue;
         const values = rows.map(i => spec.sort[col.id][i]);
+        if (aggregate && aggregate !== 'count') {
+          metrics[col.id] = [...groups.values()].map(group => {
+            let result;
+            for (const i of group) {
+              const raw = spec.sort[col.id][i], value = Number(raw);
+              if (raw == null || !Number.isFinite(value)) return null;
+              if (result === undefined) result = value;
+              else if (aggregate === 'min') result = Math.min(result,value);
+              else if (aggregate === 'max') result = Math.max(result,value);
+              else result += value;
+            }
+            return aggregate === 'mean' ? result/group.length : result;
+          });
+        }
         sums[col.id] = values.every(v => v != null && Number.isFinite(Number(v)))
           ? values.reduce((a,v) => a + Number(v), 0) : null;
       }
-      send({keys, sums, selected:grid.getFilterModel()[key]?.filter ?? null});
+      send({keys, sums, counts, metrics, count:rows.length, selected:grid.getFilterModel()[key]?.filter ?? null});
     }
     listen(async msg => {
       if (msg.key && !key) {
         key = msg.key;
+        aggregate = msg.aggregate;
         if (!spec.interaction.filtering || spec.count !== spec.fullCount || !spec.text[key])
           throw Error('Enable filtering and include the full key column in TableEngine.');
         grid.addEventListener('filterChanged', report);
@@ -38,10 +61,10 @@
   } else {
     const text = document.querySelector('[data-te-value]');
     const model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
-    listen(({keys,sums}) => {
+    listen(({keys,sums,count}) => {
       if (!keys) return;
       const fill = s => s.replace(/\{\{(count|keys|sum:([^{}]+))\}\}/g, (_, token, column) => {
-        if (token === 'count') return String(keys.length);
+        if (token === 'count') return String(count);
         if (token === 'keys') return keys.length ? keys.join(', ') : 'No matches';
         if (!Object.hasOwn(sums,column)) throw Error('Check the numeric table column for '+token);
         return sums[column] == null ? '—' : sums[column].toLocaleString('en-US',{maximumFractionDigits: 10});

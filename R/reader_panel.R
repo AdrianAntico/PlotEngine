@@ -48,36 +48,47 @@ as.tags.pe_reader_panel <- function(x, ...) {
   }
   title <- value[["title"]]
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
-  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, title=title,
+  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, `data-pe-aggregate`=x$link_aggregate, title=title,
     style="border:0;display:block;width:100%;height:100%",
     sandbox="allow-scripts allow-downloads allow-modals",
     allow="clipboard-write", srcdoc=body)
 }
 
-.pe_link_panels <- function(charts, key) {
+.pe_link_panels <- function(charts, key, aggregate) {
   readers <- vapply(charts, inherits, logical(1), "pe_reader_panel")
   tables <- which(readers & vapply(charts, function(x)
     inherits(x, "pe_reader_panel") && identical(x$engine, "TableEngine"), logical(1)))
   if (!is.character(key) || length(key)!=1L || is.na(key) || !nzchar(trimws(key)) || length(tables)!=1L)
     stop("Display.link_by requires a text column name and one TableEngine table",call.=FALSE)
+  if (!is.null(aggregate) && (!is.character(aggregate) || length(aggregate)!=1L ||
+      !aggregate %in% c("sum","count","mean","min","max")))
+    stop("Display.link_aggregate: choose sum, count, mean, min or max",call.=FALSE)
   table <- charts[[tables]]$document
   keys <- unlist(table$columns[[key]], use.names=FALSE)
   if (!is.character(keys) || !length(keys) || length(keys)!=length(table$columns[[key]]) ||
-      anyNA(keys) || any(!nzchar(trimws(keys))) || anyDuplicated(tolower(keys)) || length(table$suppressed))
-    stop("Display.link_by: supply unique nonempty text keys in ", key, " and an unsuppressed table",call.=FALSE)
+      anyNA(keys) || any(!nzchar(trimws(keys))) || anyDuplicated(tolower(unique(keys))) || length(table$suppressed))
+    stop("Display.link_by: supply nonempty text keys with consistent casing in ", key, " and an unsuppressed table",call.=FALSE)
   for (i in seq_along(charts)) {
     if (readers[i]) {
       if (identical(charts[[i]]$document$format,"DiagramEngineScene3D"))
         stop("Display.link_by requires a 2D diagram",call.=FALSE)
       charts[[i]]$link_by <- key
+      if (i == tables) charts[[i]]$link_aggregate <- aggregate
     } else {
       option <- PlotOption(.vi_board_materialize(charts[[i]]))
       dataset <- option$dataset
       if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
       values <- unlist(dataset$source[[key]], use.names=FALSE)
-      if (length(values)!=length(keys) || !setequal(values,keys) || !length(option$series) ||
+      if (!is.character(values) || length(values)!=length(unique(keys)) || !setequal(values,keys) || !length(option$series) ||
           any(vapply(option$series,function(s) !is.null(s[["data"]]),logical(1))))
         stop("Display.link_by: build each chart from a single dataset with the same ",key," keys",call.=FALSE)
+      if (!is.null(aggregate)) for (series in option$series) {
+        enc <- series$encode
+        metric <- if (identical(enc$x,key)) enc$y else if (identical(enc$y,key)) enc$x
+        if (!is.character(metric) || length(metric)!=1L || !metric %in% names(dataset$source) ||
+            (aggregate!="count" && !isTRUE(table$types[[metric]] %in% c("integer","number"))))
+          stop("Display.link_aggregate: use ",key," on one axis and a numeric table column on the other (count needs only the key)",call.=FALSE)
+      }
     }
   }
   charts

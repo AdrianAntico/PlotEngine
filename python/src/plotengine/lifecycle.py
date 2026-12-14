@@ -107,12 +107,13 @@ def State(handle):
     return handle.state()
 
 
-def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | None=None):
+def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | None=None, link_aggregate: str | None=None):
     """Arrange charts, TableEngine tables, TextEngine text and DiagramEngine documents.
 
     Pass a sequence or mapping of titles to objects. Each companion keeps its
     authored theme and uses its installed renderer for offline HTML.
-    Set link_by to a shared unique text column for two-way table filtering. Use
+    Set link_by to a shared text column. Repeated table keys are allowed.
+    Set link_aggregate to sum, mean, min, max or count for dynamic group bars. Use
     kind="tabs" for a single visible view, or "sections" for a vertical report.
     """
     from .experience import Display as _display, Composition
@@ -128,8 +129,8 @@ def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
     charts=[ReaderPanel.capture(item) for item in charts]
-    if link_by is not None:
-        link_panels(charts, link_by)
+    if link_by is not None or link_aggregate is not None:
+        link_panels(charts, link_by, link_aggregate)
     # Explicit board titles are panel headers. They reuse the grouped-grid header
     # and do not write the child chart title. Omitted titles stay selectors only.
     board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width,_partitioned=kind=='board' and titles is not None)

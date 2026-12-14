@@ -105,7 +105,7 @@
   const states = new WeakMap();
   const post = (frame, data) => frame.contentWindow.postMessage({peDisplay:1,...data}, '*');
   function connect(root, table) {
-    const key = table.dataset.peLink;
+    const key = table.dataset.peLink, aggregate = table.dataset.peAggregate;
     const state = {table, key, current:null, charts:new WeakMap()};
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
@@ -119,16 +119,18 @@
     state.error = reason => { status.textContent = 'Linked display: '+reason; };
     state.refresh = () => {
       if (!state.current) return;
-      const visible = new Set(state.current.keys);
+      const visible = new Map(state.current.keys.map((k,i) => [k,i]));
       for (const el of root.querySelectorAll('.plotengine')) {
         const chart = window.echarts?.getInstanceByDom(el);
         if (!chart) continue;
         let info = state.charts.get(chart);
         if (!info) {
-          const {dataset} = chart.getOption();
+          const {dataset, series} = chart.getOption();
           const source = dataset?.[0]?.source;
           if (!Array.isArray(source?.[key])) return state.error('Expected a column dataset keyed by '+key);
-          info = {source, last:null};
+          const measures = new Set(series.map(({encode}) =>
+            encode?.x === key ? encode.y : encode?.x));
+          info = {source, measures, last:null};
           state.charts.set(chart, info);
           chart.on('click','series',event => {
             const value = event.value?.[key] ?? info.keys[event.dataIndex];
@@ -139,9 +141,16 @@
         const subset = info.source[key].map(k => visible.has(k));
         const filtered = Object.fromEntries(Object.entries(info.source).map(([k,v]) =>
           [k,v.filter((_,i) => subset[i])]));
+        if (aggregate) {
+          for (const measure of info.measures) {
+            const values = aggregate === 'count' ? state.current.counts : state.current.metrics[measure];
+            if (!values) return state.error('Missing numeric column '+measure);
+            filtered[measure] = filtered[key].map(k => values[visible.get(k)]);
+          }
+        }
         info.keys = filtered[key];
         info.last = state.current;
-        if (info.keys.length !== info.source[key].length || info.filtered) {
+        if (aggregate || info.keys.length !== info.source[key].length || info.filtered) {
           chart.dispatchAction({type:'hideTip'});
           chart.setOption({dataset:[{source:filtered}]});
           chart.dispatchAction({type:'hideTip'});
@@ -151,7 +160,7 @@
     };
     state.update = data => {
       state.current = data;
-      status.textContent = data.keys.length ? data.keys.length+' matching '+(data.keys.length===1?'row':'rows') : 'No matching rows';
+      status.textContent = data.count ? data.count+' matching '+(data.count===1?'row':'rows') : 'No matching rows';
       clear.disabled = data.selected == null;
       state.refresh();
       for (const frame of root.querySelectorAll(selector)) {
@@ -175,7 +184,7 @@
     const state = states.get(root) || connect(root,table);
     if (data.error) state.error(data.error);
     else if (data.ready) {
-      if (frame === table) post(frame,{key:state.key});
+      if (frame === table) post(frame,{key:state.key,aggregate:table.dataset.peAggregate});
       else if (state.current) post(frame,state.current);
     } else if (frame === table && Array.isArray(data.keys)) state.update(data);
   });

@@ -30,13 +30,21 @@ Open `dispatch/index.html` offline. Search for South in the table and download t
 
 ### Link the panels
 
-Add `link_by="Station"` to the same `Display()` call in either language. Use one filterable, unsuppressed table and a column dataset per chart. Supply the same unique, nonempty text keys in each. Row order can differ.
+Add `link_by="Station"` to the same `Display()` call in either language. Use one filterable, unsuppressed table and a column dataset per chart. Use a single chart category for each distinct nonempty text key. The table can have many rows for each key. Use consistent casing. Row order can differ.
 
 - Search the table for `th` to keep North and South. The bars show 22 and 41 orders.
 - Click South to apply an exact Station filter. The table and filtered CSV contain South alone. Click again or choose **Clear Station** to remove that column filter while retaining the search.
 - Use `{{sum:Orders}}`, `{{count}}` and `{{keys}}` in TextEngine text or a 2D diagram's title or node labels. These placeholders show the selected numeric sum, row count and keys. The diagram structure stays fixed. Static labels stay as written.
 
 [Linked Python example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/linked_mixed_display.py) · [Linked R example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/linked_mixed_display.R)
+
+#### Drill into a region
+
+Use `link_by="Region"` to select every store belonging to a clicked region. Other table filters still apply. With `link_aggregate="sum"`, filtering the table to one store changes its regional bar to that store's orders. The chart measure and numeric table column must have the same name. Also available are `mean`, `min`, `max` and `count` (number of rows). Omit the aggregation to retain the supplied chart values for categories with matching rows.
+
+`{{count}}` counts matching rows. `{{keys}}` lists distinct categories. `{{sum:Orders}}` sums all matching orders.
+
+[Regional drill-down in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/region_display.py) · [Regional drill-down in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/region_display.R)
 
 The links work offline. Saving captures the authored display, not a browser session's current filters.
 
