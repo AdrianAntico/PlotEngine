@@ -107,12 +107,13 @@ def State(handle):
     return handle.state()
 
 
-def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | list[str] | None=None, link_aggregate: str | None=None, link_selection: Literal["single","multiple"]="single"):
+def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None, link_by: str | list[str] | None=None, link_aggregate: str | None=None, link_selection: Literal["single","multiple"]="single", link_marks: list[dict[str, list[str]] | None] | None=None):
     """Arrange charts, TableEngine tables, TextEngine text and DiagramEngine documents.
 
     Pass a sequence or mapping of titles to objects. Each companion keeps its
     authored theme and uses its installed renderer for offline HTML.
     Set link_by to a text column or list of columns. Selections intersect across columns. Repeated table keys are allowed.
+    For unnamed marks pass link_marks=[{"Store": labels}, None], one slot per plot.
     Set link_aggregate to sum, mean, min, max or count for dynamic group bars.
     With link_selection="multiple", the first chart for each column stays visible as a selector. Use
     kind="tabs" for a single visible view, or "sections" for a vertical report.
@@ -130,8 +131,8 @@ def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
     charts=[ReaderPanel.capture(item) for item in charts]
-    if link_by is not None or link_aggregate is not None or link_selection != "single":
-        link_panels(charts, link_by, link_aggregate, link_selection)
+    if link_marks is not None or link_by is not None or link_aggregate is not None or link_selection != "single":
+        link_panels(charts, link_by, link_aggregate, link_selection, link_marks)
     # Explicit board titles are panel headers. They reuse the grouped-grid header
     # and do not write the child chart title. Omitted titles stay selectors only.
     board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width,_partitioned=kind=='board' and titles is not None)

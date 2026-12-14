@@ -64,9 +64,55 @@ Use `Points(data, x="Minutes", y="Orders", keys="Store")` as the first chart and
 
 Choose **Box Select** or **Lasso Select** in the plot toolbar. Draw around Port and Bay to see 28 orders in the detail chart, text and dispatch diagram. **Export CSV → Filtered rows** gives the two matching records. A new brush replaces the store selection. Brushing empty space gives zero rows. **Clear Store** removes that filter.
 
-This example uses one scatter series and a single column dataset. A visible mark must map to a linked field. Arbitrary 3D objects and network edges have no automatic table mapping.
+This example uses one scatter series and a single column dataset. A visible mark must map to a linked field. For 3D points and networks, see the mark mappings below.
 
 [Run in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/scatter_display.py) · [Run in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/scatter_display.R)
+
+#### Link slices, cells, nodes and 3D points
+
+[Run the 29-plot example in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/mark_display.R) · [Run it in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/mark_display.py)
+
+Select **Port** in the pie and **Bay** in the funnel. The reversed store table, order chart, dispatch text and diagram now show two stores and 28 orders. Search for Bay in the table to narrow the selection to 10 orders. Clear the search to recover both.
+
+Use `link_by` for the text field that connects records. Named slices, stages, tree nodes, regions and network nodes can match automatically when the labels or IDs identify a single table column. For a numeric mark such as a 3D point, supply its identity in `link_marks`. Each slot corresponds to a **plot** in display order. Omit the table, text and diagram from that list.
+
+=== "Python"
+
+    ```python
+    import plotengine as p
+    import polars as pl
+    import tableengine as t
+
+    data = pl.DataFrame({"Store": ["Lake", "Port", "Bay"], "Minutes": [3, 6, 8],
+                         "Orders": [12, 18, 10], "Staff": [2, 3, 1]})
+    points = p.Points3D(data, x="Minutes", y="Orders", z="Staff")
+    bars = p.Bars(data, x="Store", y="Orders")
+    board = p.Display([points, t.Table(data.reverse()), bars], link_by="Store",
+                      link_selection="multiple",
+                      link_marks=[{"Store": data["Store"].to_list()}, None])
+    p.Export(board, "stores")
+    ```
+
+=== "R"
+
+    ```r
+    library(PlotEngine)
+    data <- data.table::data.table(Store=c("Lake","Port","Bay"), Minutes=c(3,6,8),
+                                   Orders=c(12,18,10), Staff=c(2,3,1))
+    points <- Points3D(data, x="Minutes", y="Orders", z="Staff")
+    bars <- Bars(data, x="Store", y="Orders")
+    board <- Display(list(points, TableEngine::Table(data[.N:1]), bars), link_by="Store",
+                     link_selection="multiple",
+                     link_marks=list(list(Store=data$Store), NULL))
+    Export(board, "stores")
+    ```
+
+Supply labels in the series' original mark order, before interactive sorting or zoom. For a tree, visit the parent before its children. Each label must exist in the linked table. Repeated keys select every matching record. For a heatmap, use a unique cell ID to select one cell or repeat a region key across that region's cells. Rebuild the mapping when reordering the source observations.
+
+- Native selectors keep their original values, positions within the data and hierarchy. The selection emphasizes matches. Use a separate grouped detail chart with `link_aggregate` for recalculated totals.
+- A node click selects that node's key. In multiple mode a flow edge selects its two endpoints. This does not identify one transaction between them.
+- Clickable line and area points need visible symbols. Use `SeriesParams(showSymbol=True, symbolSize=10)` in Python or `SeriesParams(showSymbol=TRUE, symbolSize=10)` in R.
+- One mark per key is unnecessary. A meaningful identity for each selectable mark is essential. Continuous surfaces, 3D paths, river bands, arbitrary layered scenes and composite diagnostics have no general mark mapping. Use a discrete companion plot for those selections. Box and lasso linking applies to keyed Cartesian scatter plots. A 3D plot uses clicks.
 
 #### Combine selections across charts
 

@@ -31,7 +31,7 @@ def _engine(name):
 
 class ReaderPanel(Chart):
     """A native document in a layout slot, never an ECharts series."""
-    def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single", link_points=None):
+    def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single", link_points=None, link_marks=None):
         super().__init__({})
         if not isinstance(engine, str) or engine not in _OWNERS or not isinstance(document, str):
             raise VIError("VI_DISPLAY: expected an owner and its saved document")
@@ -39,6 +39,7 @@ class ReaderPanel(Chart):
             raise VIError("Display.link_selection: choose single or multiple")
         self.link_selection = link_selection
         self.link_points = link_points
+        self.link_marks = link_marks
         self.link_by = link_by
         self.link_aggregate = link_aggregate
         self.engine = engine
@@ -58,6 +59,7 @@ class ReaderPanel(Chart):
         return dict(contract="plotengine.spec", version="1.0", family="reader_panel",
                     args=dict(engine=self.engine, document=self.document, **({"link_by":self.link_by} if self.link_by else {}),
                               **({"link_aggregate":self.link_aggregate} if self.link_aggregate else {}),
+                              **({"link_marks":self.link_marks} if self.link_marks else {}),
                               **({"link_points":self.link_points} if self.link_points else {}),
                               **({"link_selection":"multiple"} if self.link_selection=="multiple" else {})))
 
@@ -103,6 +105,8 @@ class ReaderPanel(Chart):
             link = ' data-pe-link="' + escape(fields[0]) + '"'
             if len(fields) > 1:
                 link += ' data-pe-fields="' + escape(json.dumps(fields)) + '"'
+            if self.link_marks:
+                link += ' data-pe-marks="' + escape(json.dumps(self.link_marks)) + '"'
             if self.link_points:
                 link += ' data-pe-points="' + escape(json.dumps(self.link_points)) + '"'
             if self.link_selection == "multiple":
@@ -115,7 +119,64 @@ class ReaderPanel(Chart):
                 ' allow="clipboard-write" srcdoc="' + escape(body) + '"></iframe>')
 
 
-def link_panels(charts, key, aggregate, selection):
+def _mark_binding(option, fields, columns, supplied):
+    """Resolve against the rendered mark order, never the table row order."""
+    series = option.get("series", [])
+    if len(series) == 4 and series[-1].get("id") == "supplied-compositions":
+        series = series[-1:]
+    if supplied is not None and len(series) == 1 and "data" not in series[0]:
+        dataset = option.get("dataset", [])
+        if isinstance(dataset, dict):
+            dataset = [dataset]
+        source = dataset[0].get("source") if len(dataset) == 1 else None
+        if isinstance(source, dict) and source:
+            series = [dict(series[0], data=[None] * len(next(iter(source.values()))))]
+    if len(series) != 1 or not isinstance(series[0].get("data"), list):
+        if supplied is not None:
+            raise VIError("Display.link_marks requires one series with explicit data items")
+        return None
+    mark = series[0]
+    kind = mark.get("type")
+    if kind in ("surface", "line3D", "lines3D", "themeRiver"):
+        raise VIError("Display.link_by requires discrete marks. Use Points3D for sampled coordinates.")
+
+    def walk(items):
+        for item in items:
+            yield item
+            if isinstance(item, dict):
+                yield from walk(item.get("children") or [])
+
+    rows = list(walk(mark["data"]))
+    if supplied is not None:
+        if not isinstance(supplied, dict) or len(supplied) != 1:
+            raise VIError("Display.link_marks: supply {column: labels} for this plot")
+        candidates = list(supplied.items())
+    else:
+        vectors = [[row.get(attr) if isinstance(row, dict) else None for row in rows]
+                   for attr in ("id", "name")]
+        if mark.get("coordinateSystem") == "calendar":
+            vectors.append([row[0] for row in rows])
+        if kind in ("bar", "line", "boxplot", "candlestick"):
+            for axis in ("xAxis", "yAxis"):
+                spec = option.get(axis) or {}
+                if isinstance(spec, list):
+                    spec = spec[0]
+                if spec.get("type") == "category":
+                    vectors.append(spec.get("data"))
+        candidates = [(field, labels) for field in fields for labels in vectors]
+    matches = []
+    for field, labels in candidates:
+        if (field in fields and rows and isinstance(labels, (tuple, list)) and len(labels) == len(rows)
+                and all(isinstance(v, str) for v in labels) and set(labels) <= set(columns[field])
+                and (field, labels) not in matches):
+            matches.append((field, labels))
+    if len(matches) != 1:
+        raise VIError(f"Display.link_marks: supply one matching text key per {kind} mark, e.g. {{'Store': stores}} in the plot's slot")
+    field, labels = matches[0]
+    return dict(field=field, labels=list(labels), kind=kind)
+
+
+def link_panels(charts, key, aggregate, selection, marks):
     if selection not in ("single", "multiple"):
         raise VIError("Display.link_selection: choose single or multiple")
     import json
@@ -134,6 +195,11 @@ def link_panels(charts, key, aggregate, selection):
             raise VIError(f"Display.link_by: supply nonempty text keys with consistent casing in {key} and an unsuppressed table")
     used = set()
     tables[0].link_points = {}
+    count = sum(not isinstance(item, ReaderPanel) for item in charts)
+    if marks is not None and (not isinstance(marks, (tuple, list)) or len(marks) != count):
+        raise VIError("Display.link_marks: give one entry per plot, omitting companion panels")
+    bindings = []
+    tables[0].link_marks = None
     for item in charts:
         if isinstance(item, ReaderPanel):
             if item.engine == "DiagramEngine" and json.loads(item.document)["format"] != "DiagramEngine":
@@ -144,12 +210,18 @@ def link_panels(charts, key, aggregate, selection):
                 item.link_selection = selection
             continue
         option = item.option
+        binding = _mark_binding(option, fields, table["columns"], marks[len(bindings)] if marks is not None else None)
+        bindings.append(binding)
+        if binding:
+            tables[0].link_marks = bindings
+            used.add(binding["field"])
+            continue
         datasets = option.get("dataset", [])
         if isinstance(datasets, dict):
             datasets = [datasets]
         source = datasets[0].get("source") if len(datasets) == 1 else None
         series = option.get("series", [])
-        if (selection == "multiple" and isinstance(source, dict) and len(series) == 1
+        if (isinstance(source, dict) and len(series) == 1
                 and series[0].get("type") == "scatter" and "data" not in series[0]
                 and series[0].get("viKeyDimension")):
             import polars as pl

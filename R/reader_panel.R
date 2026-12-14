@@ -50,6 +50,7 @@ as.tags.pe_reader_panel <- function(x, ...) {
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
   htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by[1L],
     `data-pe-fields`=if (length(x$link_by)>1L) as.character(jsonlite::toJSON(unname(x$link_by))), `data-pe-aggregate`=x$link_aggregate,
+    `data-pe-marks`=if (length(x$link_marks)) as.character(jsonlite::toJSON(x$link_marks,auto_unbox=TRUE,null="null")),
     `data-pe-points`=if (length(x$link_points)) as.character(jsonlite::toJSON(x$link_points,auto_unbox=TRUE)),
     `data-pe-multiple`=if (identical(x$link_selection,"multiple")) "true", title=title,
     style="border:0;display:block;width:100%;height:100%",
@@ -57,7 +58,71 @@ as.tags.pe_reader_panel <- function(x, ...) {
     allow="clipboard-write", srcdoc=body)
 }
 
-.pe_link_panels <- function(charts, key, aggregate, selection) {
+.pe_mark_binding <- function(option, fields, columns, supplied) {
+  s <- option$series[[1L]]
+  if (length(option$series)==4L && identical(option$series[[4L]]$id,"supplied-compositions")) {
+    option$series <- option$series[4L]
+    s <- option$series[[1L]]
+  }
+  if (!is.null(supplied) && length(option$series)==1L && is.null(s[["data"]])) {
+    dataset <- option$dataset
+    if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
+    if (length(dataset$source)) s$data <- vector("list",length(dataset$source[[1L]]))
+  }
+  # Each forest estimate owns its shaft and two end caps.
+  if (identical(s$id,"supplied-effect-intervals") && length(option$series)==2L &&
+      identical(option$series[[2L]]$id,"supplied-effect-estimates")) {
+    option$series <- option$series[2L]
+    s <- option$series[[1L]]
+  }
+  if (length(option$series)!=1L || !length(s[["data"]])) {
+    if (!is.null(supplied)) stop("Display.link_marks requires one series with explicit data items",call.=FALSE)
+    return(NULL)
+  }
+  if (s$type %in% c("surface","line3D","lines3D","themeRiver"))
+    stop("Display.link_by requires discrete marks. Use Points3D for sampled coordinates.",call.=FALSE)
+  walk <- function(items) {
+    out <- list()
+    for (item in items) {
+      out <- c(out,list(item))
+      if (is.list(item) && length(item$children)) out <- c(out,walk(item$children))
+    }
+    out
+  }
+  items <- s[["data"]]
+  if (is.matrix(items)) items <- lapply(seq_len(nrow(items)),function(i) items[i,])
+  rows <- if (is.null(supplied) || s$type %in% c("tree","treemap","sunburst")) walk(items) else items
+  if (!is.null(supplied)) {
+    if (!is.list(supplied) || length(supplied)!=1L || !length(names(supplied)))
+      stop("Display.link_marks: supply list(column=labels) for this plot",call.=FALSE)
+    vectors <- supplied
+    candidates <- names(supplied)
+  } else {
+    vectors <- lapply(c("id","name"), function(attr) vapply(rows,function(row) {
+      value <- if (is.list(row)) row[[attr]]
+      if (is.character(value) && length(value)==1L) value else NA_character_
+    },character(1)))
+    if (identical(s$coordinateSystem,"calendar"))
+      vectors <- c(vectors,list(vapply(rows,function(row) as.character(row[[1L]]),character(1))))
+    if (s$type %in% c("bar","line","boxplot","candlestick")) for (axis in c("xAxis","yAxis")) {
+      spec <- option[[axis]]
+      if (length(spec) && is.null(spec$type) && is.list(spec[[1L]])) spec <- spec[[1L]]
+      if (identical(spec$type,"category")) vectors <- c(vectors,list(unlist(spec$data,use.names=FALSE)))
+    }
+    candidates <- fields
+  }
+  matches <- list()
+  for (field in intersect(candidates,fields)) for (labels in vectors) {
+    if (is.character(labels) && length(labels)==length(rows) && !anyNA(labels) &&
+        all(labels %in% unlist(columns[[field]],use.names=FALSE)))
+      matches <- unique(c(matches,list(list(field=field,labels=as.list(unname(labels)),kind=s$type))))
+  }
+  if (length(matches)!=1L)
+    stop("Display.link_marks: supply one matching text key per ",s$type," mark, e.g. list(Store=stores) in the plot's slot",call.=FALSE)
+  matches[[1L]]
+}
+
+.pe_link_panels <- function(charts, key, aggregate, selection, marks) {
   if (!identical(selection,"multiple") && !identical(selection,"single"))
     stop("Display.link_selection: choose single or multiple",call.=FALSE)
   readers <- vapply(charts, inherits, logical(1), "pe_reader_panel")
@@ -70,6 +135,10 @@ as.tags.pe_reader_panel <- function(x, ...) {
     stop("Display.link_aggregate: choose sum, count, mean, min or max",call.=FALSE)
   table <- charts[[tables]]$document
   fields <- unname(key)
+  if (!is.null(marks) && (!is.list(marks) || length(marks)!=sum(!readers)))
+    stop("Display.link_marks: give one entry per plot, omitting companion panels",call.=FALSE)
+  bindings <- vector("list",sum(!readers))
+  slot <- 0L
   used <- character()
   charts[[tables]]$link_points <- list()
   for (key in fields) {
@@ -89,10 +158,17 @@ as.tags.pe_reader_panel <- function(x, ...) {
       }
     } else {
       option <- PlotOption(.vi_board_materialize(charts[[i]]))
+      slot <- slot+1L
+      binding <- .pe_mark_binding(option,fields,table$columns,marks[[slot]])
+      if (!is.null(binding)) {
+        bindings[[slot]] <- binding
+        used <- union(used,binding$field)
+        next
+      }
       dataset <- option$dataset
       if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
       mark <- option$series[[1L]]
-      if (selection=="multiple" && length(option$series)==1L && identical(mark$type,"scatter") &&
+      if (length(option$series)==1L && identical(mark$type,"scatter") &&
           is.null(mark[["data"]]) && !is.null(mark$viKeyDimension)) {
         ids <- unlist(dataset$source[[mark$viKeyDimension]],use.names=FALSE)
         matches <- list()
@@ -128,6 +204,7 @@ as.tags.pe_reader_panel <- function(x, ...) {
       }
     }
   }
+  if (any(lengths(bindings)>0L)) charts[[tables]]$link_marks <- bindings
   if (length(fields)>1L && !setequal(used,fields))
     stop("Display.link_by: include a chart for each linked field",call.=FALSE)
   charts

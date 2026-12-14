@@ -109,6 +109,122 @@
     const points = JSON.parse(table.dataset.pePoints || "{}");
     const aggregate = table.dataset.peAggregate;
     const multiple = table.dataset.peMultiple === "true";
+    const bindings = JSON.parse(table.dataset.peMarks || '[]');
+    // A native selector keeps its geometry. Only the linked detail view
+    // recomputes measures. Filtering a flow must never invent new weights.
+    function connectMarks(chart, binding) {
+      const {field:key, labels, kind} = binding;
+      const series = chart.getOption().series;
+      const forest = series[0].id === 'supplied-effect-intervals' && series[1]?.id === 'supplied-effect-estimates';
+      const index = forest ? 1 : series[3]?.id === 'supplied-compositions' ? 3 : 0;
+      const s = series[index];
+      const columnData = !s.data && !s.nodes;
+      const tree = ['tree','sunburst','treemap'].includes(kind);
+      const flow = ['graph','sankey','chord'].includes(kind);
+      const items = [];
+      function collect(nodes) {
+        for (const node of nodes) {
+          items.push(node);
+          if (node?.children) collect(node.children);
+        }
+      }
+      collect(s.data || s.nodes || []);
+      if (s.type !== kind || (columnData ? chart.getModel().getSeriesByIndex(index).getRawData().count() : items.length) !== labels.length)
+        throw Error('The linked plot changed. Rebuild Display with current mark keys.');
+      const nodes = new Map();
+      items.forEach((item,i) => {
+        if (item?.name != null) nodes.set(item.name,labels[i]);
+      });
+      items.forEach((item,i) => {
+        if (item?.id != null) nodes.set(item.id,labels[i]);
+      });
+      const endpoint = id => typeof id === 'number' ? labels[id] : nodes.get(id);
+      const info = {key,labels,marks:true};
+      // WebGL scatter reports the picked point on hover, but some renderers
+      // omit the series click. Use a single click authority for this series.
+      const choose = value => {
+        if (value != null) post(table,{key,select:!multiple && info.group.selected === value ? null : value});
+      };
+      if (kind === 'scatter3D') {
+        let picked;
+        chart.on('mouseover', event => { if (event.seriesIndex === 0) picked = event.dataIndex; });
+        chart.on('mouseout', () => { picked = undefined; });
+        chart.getZr().on('globalout', () => { picked = undefined; });
+        // WebGL may forward the same pointer twice to zrender. Coalesce
+        // those callbacks and the native series click into a single commit.
+        let scheduled = false, index;
+        function commit(i) {
+          if (i == null) return;
+          index = i;
+          if (scheduled) return;
+          scheduled = true;
+          setTimeout(() => { scheduled = false; choose(labels[index]); }, 0);
+        }
+        chart.getZr().on('click', () => commit(picked));
+        chart.on('click', event => { if (event.seriesIndex === 0) commit(event.dataIndex); });
+      } else chart.on('click', event => {
+        if (event.componentType !== 'series') return;
+        if (forest) {
+          choose(labels[event.seriesIndex === 0 ? Math.floor(event.dataIndex/3) : event.dataIndex]);
+          return;
+        }
+        if (event.seriesIndex !== index) return;
+        if (flow && event.dataType === 'edge') {
+          const values = [...new Set([endpoint(event.data.source),endpoint(event.data.target)])];
+          if (multiple && values.every(v => v != null)) post(table,{key,brush:values});
+          return;
+        }
+        const value = tree || flow || kind === 'map'
+          ? nodes.get(event.data?.id ?? event.data?.name ?? event.name) : labels[event.dataIndex];
+        choose(value);
+      });
+      info.paint = group => {
+        const visible = new Set(group.keys);
+        if (columnData) {
+          const indices = labels.flatMap((k,i) => visible.has(k) ? [i] : []);
+          chart.dispatchAction({type:'downplay',seriesIndex:index});
+          if (indices.length && indices.length < labels.length)
+            chart.dispatchAction({type:'highlight',seriesIndex:index,dataIndex:indices});
+          return;
+        }
+        if (kind === 'custom') {
+          const data = chart.getModel().getSeriesByIndex(0).getData();
+          data.eachItemGraphicEl((el,i) => {
+            const opacity = visible.has(labels[data.getRawIndex(i)]) ? 1 : 0.22;
+            const dim = child => { if (child.setStyle) child.setStyle('opacity',opacity); };
+            dim(el);
+            if (el.isGroup) el.traverse(dim);
+          });
+          return;
+        }
+        const chosen = new Set(multiple ? group.selected : [group.selected]);
+        let i = 0;
+        function paint(item) {
+          const key = labels[i++];
+          const obj = Array.isArray(item) || typeof item !== 'object' || !item ? {value:item} : {...item};
+          const opacity = visible.has(key) ? (obj.itemStyle?.opacity ?? 1) : 0.22;
+          obj.itemStyle = {...obj.itemStyle,opacity};
+          if (chosen.has(key)) obj.itemStyle.borderWidth = Math.max(3,obj.itemStyle.borderWidth || 0);
+          if (obj.children) obj.children = obj.children.map(paint);
+          if (['radar','parallel','lines'].includes(kind)) obj.lineStyle = {...obj.lineStyle,opacity};
+          return obj;
+        }
+        const update = {data:(s.data || s.nodes).map(paint)};
+        if (flow && (s.links || s.edges)) {
+          update.links = (s.links || s.edges).map(edge =>
+            visible.has(endpoint(edge.source)) && visible.has(endpoint(edge.target)) ? edge :
+              {...edge,lineStyle:{...edge.lineStyle,opacity:0.08}});
+        }
+        const patches = [update];
+        if (s.id) update.id = s.id;
+        if (forest) patches.unshift({data:series[0].data.map((line,j) =>
+          visible.has(labels[Math.floor(j/3)]) ? line :
+            {...line,lineStyle:{...line.lineStyle,opacity:0.22}})});
+        chart.setOption({series:patches}, {silent:true});
+      };
+      return info;
+    }
+
     const state = {table, fields, current:null, charts:new WeakMap()};
     const controls = document.createElement('div');
     controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
@@ -129,10 +245,26 @@
     state.refresh = () => {
       if (!state.current) return;
       const first = new Set();
-      for (const el of root.querySelectorAll('.plotengine')) {
+      for (const [slot,el] of root.querySelectorAll('.plotengine').entries()) {
         const chart = window.echarts?.getInstanceByDom(el);
         if (!chart) continue;
         let info = state.charts.get(chart);
+        if (bindings[slot]) {
+          try {
+            if (!info) {
+              info = connectMarks(chart,bindings[slot]);
+              state.charts.set(chart,info);
+            }
+            first.add(info.key);
+            if (info.last !== state.current) {
+              info.group = state.current.dimensions.find(d => d.key === info.key);
+              if (info.last || state.current.count !== info.group.keys.length || info.group.active)
+                info.paint(info.group);
+              info.last = state.current;
+            }
+          } catch (err) { return state.error(err.message); }
+          continue;
+        }
         if (!info) {
           const {dataset, series} = chart.getOption();
           let source = dataset?.[0]?.source;
