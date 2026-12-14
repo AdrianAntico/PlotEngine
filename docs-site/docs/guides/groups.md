@@ -58,6 +58,16 @@ Remove a region with its selection button or click its bar again. **Clear Region
 
 [Multi-select in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.py) · [Multi-select in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.R)
 
+#### Brush a scatter plot
+
+Use `Points(data, x="Minutes", y="Orders", keys="Store")` as the first chart and set `link_by="Store", link_selection="multiple"` on `Display`. Give each point a text identifier. The table can contain several records per store and can be sorted independently. Use a unique record ID instead if you want each point to select a single record.
+
+Choose **Box Select** or **Lasso Select** in the plot toolbar. Draw around Port and Bay to see 28 orders in the detail chart, text and dispatch diagram. **Export CSV → Filtered rows** gives the two matching records. A new brush replaces the store selection. Brushing empty space gives zero rows. **Clear Store** removes that filter.
+
+This example uses one scatter series and a single column dataset. A visible mark must map to a linked field. Arbitrary 3D objects and network edges have no automatic table mapping.
+
+[Run in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/scatter_display.py) · [Run in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/scatter_display.R)
+
 #### Combine selections across charts
 
 Set `link_by=["Region", "Product"]` in Python or `link_by=c("Region", "Product")` in R, with `link_selection="multiple"` and `link_aggregate="sum"`. Supply the original detail table. Each plot needs one linked field on an axis. With aggregation enabled, each selector (the first plot for a field) applies every filter except its own column filter. A search applies to both. All categories stay on the axis. Empty groups show zero for sums and counts, and no value for means or extrema. Omit aggregation to keep authored selector values. Subsequent plots show matching records grouped by their own field.

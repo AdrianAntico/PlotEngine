@@ -50,6 +50,7 @@ as.tags.pe_reader_panel <- function(x, ...) {
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
   htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by[1L],
     `data-pe-fields`=if (length(x$link_by)>1L) as.character(jsonlite::toJSON(unname(x$link_by))), `data-pe-aggregate`=x$link_aggregate,
+    `data-pe-points`=if (length(x$link_points)) as.character(jsonlite::toJSON(x$link_points,auto_unbox=TRUE)),
     `data-pe-multiple`=if (identical(x$link_selection,"multiple")) "true", title=title,
     style="border:0;display:block;width:100%;height:100%",
     sandbox="allow-scripts allow-downloads allow-modals",
@@ -70,6 +71,7 @@ as.tags.pe_reader_panel <- function(x, ...) {
   table <- charts[[tables]]$document
   fields <- unname(key)
   used <- character()
+  charts[[tables]]$link_points <- list()
   for (key in fields) {
     keys <- unlist(table$columns[[key]], use.names=FALSE)
     if (!is.character(keys) || !length(keys) || length(keys)!=length(table$columns[[key]]) ||
@@ -89,6 +91,22 @@ as.tags.pe_reader_panel <- function(x, ...) {
       option <- PlotOption(.vi_board_materialize(charts[[i]]))
       dataset <- option$dataset
       if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
+      mark <- option$series[[1L]]
+      if (selection=="multiple" && length(option$series)==1L && identical(mark$type,"scatter") &&
+          is.null(mark[["data"]]) && !is.null(mark$viKeyDimension)) {
+        ids <- unlist(dataset$source[[mark$viKeyDimension]],use.names=FALSE)
+        matches <- list()
+        for (field in fields) {
+          labels <- unique(unlist(table$columns[[field]],use.names=FALSE))
+          encoded <- .vi_entity_keys(data.table::data.table(label=labels),"label","node")
+          if (setequal(encoded,ids)) matches[[field]] <- stats::setNames(as.list(labels),encoded)
+        }
+        if (length(matches)!=1L)
+          stop("Display.link_by: use Points(keys=...) matching exactly one linked text column",call.=FALSE)
+        charts[[tables]]$link_points[[names(matches)]] <- matches[[1L]]
+        used <- union(used,names(matches))
+        next
+      }
       if (length(fields)>1L) {
         enc <- option$series[[1L]]$encode
         key <- intersect(fields,c(enc$x,enc$y))

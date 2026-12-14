@@ -31,13 +31,14 @@ def _engine(name):
 
 class ReaderPanel(Chart):
     """A native document in a layout slot, never an ECharts series."""
-    def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single"):
+    def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single", link_points=None):
         super().__init__({})
         if not isinstance(engine, str) or engine not in _OWNERS or not isinstance(document, str):
             raise VIError("VI_DISPLAY: expected an owner and its saved document")
         if link_selection not in ("single", "multiple"):
             raise VIError("Display.link_selection: choose single or multiple")
         self.link_selection = link_selection
+        self.link_points = link_points
         self.link_by = link_by
         self.link_aggregate = link_aggregate
         self.engine = engine
@@ -57,6 +58,7 @@ class ReaderPanel(Chart):
         return dict(contract="plotengine.spec", version="1.0", family="reader_panel",
                     args=dict(engine=self.engine, document=self.document, **({"link_by":self.link_by} if self.link_by else {}),
                               **({"link_aggregate":self.link_aggregate} if self.link_aggregate else {}),
+                              **({"link_points":self.link_points} if self.link_points else {}),
                               **({"link_selection":"multiple"} if self.link_selection=="multiple" else {})))
 
     def inspect(self):
@@ -101,6 +103,8 @@ class ReaderPanel(Chart):
             link = ' data-pe-link="' + escape(fields[0]) + '"'
             if len(fields) > 1:
                 link += ' data-pe-fields="' + escape(json.dumps(fields)) + '"'
+            if self.link_points:
+                link += ' data-pe-points="' + escape(json.dumps(self.link_points)) + '"'
             if self.link_selection == "multiple":
                 link += ' data-pe-multiple="true"'
             if self.link_aggregate:
@@ -129,6 +133,7 @@ def link_panels(charts, key, aggregate, selection):
                 or len({x.lower() for x in keys}) != len(set(keys)) or table.get("suppressed")):
             raise VIError(f"Display.link_by: supply nonempty text keys with consistent casing in {key} and an unsuppressed table")
     used = set()
+    tables[0].link_points = {}
     for item in charts:
         if isinstance(item, ReaderPanel):
             if item.engine == "DiagramEngine" and json.loads(item.document)["format"] != "DiagramEngine":
@@ -143,6 +148,24 @@ def link_panels(charts, key, aggregate, selection):
         if isinstance(datasets, dict):
             datasets = [datasets]
         source = datasets[0].get("source") if len(datasets) == 1 else None
+        series = option.get("series", [])
+        if (selection == "multiple" and isinstance(source, dict) and len(series) == 1
+                and series[0].get("type") == "scatter" and "data" not in series[0]
+                and series[0].get("viKeyDimension")):
+            import polars as pl
+            from ._data import identity
+            ids = source[series[0]["viKeyDimension"]]
+            matches = {}
+            for field in fields:
+                labels = list(dict.fromkeys(table["columns"][field]))
+                encoded = identity(pl.DataFrame({field: labels}), [field])
+                if set(encoded) == set(ids):
+                    matches[field] = dict(zip(encoded, labels))
+            if len(matches) != 1:
+                raise VIError("Display.link_by: use Points(keys=...) matching exactly one linked text column")
+            tables[0].link_points.update(matches)
+            used.update(matches)
+            continue
         key = fields[0]
         if len(fields) > 1:
             enc = option["series"][0].get("encode", {})

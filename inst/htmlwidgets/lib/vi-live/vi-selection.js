@@ -106,6 +106,7 @@
   const post = (frame, data) => frame.contentWindow.postMessage({peDisplay:1,...data}, '*');
   function connect(root, table) {
     const fields = table.dataset.peFields ? JSON.parse(table.dataset.peFields) : [table.dataset.peLink];
+    const points = JSON.parse(table.dataset.pePoints || "{}");
     const aggregate = table.dataset.peAggregate;
     const multiple = table.dataset.peMultiple === "true";
     const state = {table, fields, current:null, charts:new WeakMap()};
@@ -134,15 +135,41 @@
         let info = state.charts.get(chart);
         if (!info) {
           const {dataset, series} = chart.getOption();
-          const source = dataset?.[0]?.source;
+          let source = dataset?.[0]?.source;
+          const ids = series[0]?.type === 'scatter' && source?.[series[0].viKeyDimension];
+          const pointKey = ids && fields.find(k => points[k] && ids.every(id => Object.hasOwn(points[k], id)));
+          if (pointKey) source = {...source,[pointKey]:ids.map(id => points[pointKey][id])};
           const axis = series[0]?.encode;
-          const key = fields.length === 1 ? fields[0] : fields.find(k => axis?.x === k || axis?.y === k);
+          const key = pointKey || (fields.length === 1 ? fields[0] : fields.find(k => axis?.x === k || axis?.y === k));
           if (!Array.isArray(source?.[key])) return state.error('Expected a column dataset keyed by '+key);
-          const measures = new Set(series.map(({encode}) =>
+          const measures = pointKey ? new Set() : new Set(series.map(({encode}) =>
             encode?.x === key ? encode.y : encode?.x));
           info = {source, key, measures, last:null};
           state.charts.set(chart, info);
-          if (multiple && aggregate && !first.has(key)) {
+          if (multiple && chart.getOption().brush?.length) {
+            // Only commit a user gesture. setOption also emits brushSelected.
+            let pending = false;
+            chart.on('brushEnd', () => { pending = true; });
+            chart.on('brush', ev => {
+              if (ev.areas?.length === 0) {
+                pending = false;
+                post(table,{key,select:null});
+              }
+            });
+            chart.on('brushSelected', ev => {
+              if (!pending) return;
+              pending = false;
+              const batch = ev.batch[0];
+              if (!batch?.areas?.length) return;
+              const keys = new Set();
+              for (const series of batch.selected) {
+                for (const i of series.dataIndex) keys.add(info.keys[i]);
+              }
+              chart.dispatchAction({type:'brush',areas:[]},{silent:true});
+              post(table,{key,brush:[...keys]});
+            });
+          }
+          if (!pointKey && multiple && aggregate && !first.has(key)) {
             // Labels are hit targets even when a zero-height bar has no area.
             const category = axis.x === key ? 'xAxis' : 'yAxis';
             // A hidden chart can resize and change its domain together. Keep hit
@@ -183,7 +210,7 @@
         info.last = state.current;
         const changed = !overview || !info.previous || [...info.measures].some(name =>
           filtered[name]?.some((v,i) => v !== info.previous[name]?.[i]));
-        if (changed && (aggregate || info.keys.length !== info.source[key].length || info.filtered)) {
+        if (changed && ((aggregate && info.measures.size) || info.keys.length !== info.source[key].length || info.filtered)) {
           chart.dispatchAction({type:'hideTip'});
           chart.setOption({dataset:[{source:filtered}]});
           chart.dispatchAction({type:'hideTip'});
@@ -203,7 +230,7 @@
       status.textContent = data.count ? data.count+' matching '+(data.count===1?'row':'rows') : 'No matching rows';
       groups.forEach(({key,clear,chips},i) => {
         const {selected} = data.dimensions[i];
-        clear.disabled = multiple ? !selected.length : selected == null;
+        clear.disabled = multiple ? !data.dimensions[i].active : selected == null;
         if (multiple) {
           chips.replaceChildren(...selected.map(value => {
             const chip = document.createElement('button');

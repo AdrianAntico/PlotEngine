@@ -45,7 +45,7 @@
           });
         }
       }
-      return {key, keys, counts, metrics, selected:multiple ? selectedKeys(key) : grid.getFilterModel()[key]?.filter ?? null};
+      return {key, keys, counts, metrics, active:!!grid.getFilterModel()[key], selected:multiple ? selectedKeys(key) : grid.getFilterModel()[key]?.filter ?? null};
     }
     let revision = 0;
     async function report() {
@@ -102,15 +102,20 @@
         const refresh = () => report().catch(e => send({error:e.message}));
         grid.addEventListener('filterChanged', refresh);
         refresh();
-      } else if (fields?.includes(msg.key) && 'select' in msg) {
+      } else if (fields?.includes(msg.key) && ('select' in msg || (multiple && Array.isArray(msg.brush)))) {
         const key = msg.key;
         // Serialize quick clicks through the asynchronous column filter API.
         pending = pending.then(async () => {
           const next = new Set(multiple ? selectedKeys(key) : []);
-          if (msg.select === null) next.clear();
+          if (msg.brush) {
+            next.clear();
+            for (const value of msg.brush) next.add(value);
+          } else if (msg.select === null) next.clear();
           else if (!next.delete(msg.select)) next.add(msg.select);
           const conditions = Array.from(next, filter => ({filterType:'text',type:'equals',filter}));
-          const model = conditions.length > 1 ? {filterType:'text',operator:'OR',conditions} : conditions[0] || null;
+          // Blank is guaranteed to match no rows by link_by validation.
+          const model = msg.brush?.length === 0 ? {filterType:'text',type:'blank'} :
+            conditions.length > 1 ? {filterType:'text',operator:'OR',conditions} : conditions[0] || null;
           await grid.setColumnFilterModel(key,model);
           grid.onFilterChanged();
         }).catch(e => send({error:e.message}));
