@@ -34,7 +34,8 @@ Imports: htmlwidgets (>= 1.5.0), data.table (>= 1.14.0), tools, htmltools,
 Suggests: testthat (>= 3.0.0),
     knitr,
     shiny
-Enhances: TableEngine, TextEngine, DiagramEngine
+Config/Needs/connected: AdrianAntico/TableEngine, AdrianAntico/TextEngine,
+    AdrianAntico/DiagramEngine
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
