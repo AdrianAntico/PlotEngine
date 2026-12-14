@@ -102,7 +102,7 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     if family == 'reader_panel':
         from ._panels import ReaderPanel
         args = s.get('args', {})
-        if set(args) != {'engine','document'} or not isinstance(args['document'],str):
+        if set(args) not in ({'engine','document'}, {'engine','document','link_by'}) or not isinstance(args['document'],str):
             raise VIError('SPEC_STRUCTURE: expected engine and saved panel document')
         return ReaderPanel(**args)
     if s.get('frames'):

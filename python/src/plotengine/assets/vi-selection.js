@@ -97,3 +97,86 @@
  function escape(v){return shown(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  root.VIGraphRelations={tooltip:function(p){var d=p.data||{};if(p.dataType==='edge')return (d.viLabel!=null?escape(d.viLabel)+'<br>':'')+escape(d.source)+' -> '+escape(d.target)+(d.value!=null?': '+escape(d.value):'');return escape(d.name||p.name||'');}};
 })(window);
+
+// Opt-in, scoped to a single Display. Only its table can issue a filtered set.
+(function () {
+  const selector = '[data-pe-link]';
+  const scope = frame => frame.closest('.vi-sections,[data-pe-sections],.vi-layout-grid,.vi-layout,[data-vi-tabs],.vi-tabs');
+  const states = new WeakMap();
+  const post = (frame, data) => frame.contentWindow.postMessage({peDisplay:1,...data}, '*');
+  function connect(root, table) {
+    const key = table.dataset.peLink;
+    const state = {table, key, current:null, charts:new WeakMap()};
+    const controls = document.createElement('div');
+    controls.style.cssText = 'display:flex;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
+    const status = document.createElement('span'), clear = document.createElement('button');
+    status.role = 'status';
+    clear.textContent = 'Clear '+key;
+    clear.style.cssText = 'border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:5px 10px';
+    clear.onclick = () => post(table,{select:null});
+    controls.append(status,clear);
+    (root.closest(".vi-layout-frame") && root.matches(".vi-layout-grid,.vi-layout") ? root.parentNode : root).before(controls);
+    state.error = reason => { status.textContent = 'Linked display: '+reason; };
+    state.refresh = () => {
+      if (!state.current) return;
+      const visible = new Set(state.current.keys);
+      for (const el of root.querySelectorAll('.plotengine')) {
+        const chart = window.echarts?.getInstanceByDom(el);
+        if (!chart) continue;
+        let info = state.charts.get(chart);
+        if (!info) {
+          const {dataset} = chart.getOption();
+          const source = dataset?.[0]?.source;
+          if (!Array.isArray(source?.[key])) return state.error('Expected a column dataset keyed by '+key);
+          info = {source, last:null};
+          state.charts.set(chart, info);
+          chart.on('click','series',event => {
+            const value = event.value?.[key] ?? info.keys[event.dataIndex];
+            if (value != null) post(table,{select:state.current.selected === value ? null : value});
+          });
+        }
+        if (info.last === state.current) continue;
+        const subset = info.source[key].map(k => visible.has(k));
+        const filtered = Object.fromEntries(Object.entries(info.source).map(([k,v]) =>
+          [k,v.filter((_,i) => subset[i])]));
+        info.keys = filtered[key];
+        info.last = state.current;
+        if (info.keys.length !== info.source[key].length || info.filtered) {
+          chart.dispatchAction({type:'hideTip'});
+          chart.setOption({dataset:[{source:filtered}]});
+          chart.dispatchAction({type:'hideTip'});
+        }
+        info.filtered = info.keys.length !== info.source[key].length;
+      }
+    };
+    state.update = data => {
+      state.current = data;
+      status.textContent = data.keys.length ? data.keys.length+' matching '+(data.keys.length===1?'row':'rows') : 'No matching rows';
+      clear.disabled = data.selected == null;
+      state.refresh();
+      for (const frame of root.querySelectorAll(selector)) {
+        if (frame !== table) post(frame,data);
+      }
+    };
+    const observer = new MutationObserver(() => requestAnimationFrame(state.refresh));
+    observer.observe(root,{subtree:true,childList:true,attributeFilter:['_echarts_instance_','hidden']});
+    root.addEventListener('click', () => requestAnimationFrame(state.refresh));
+    states.set(root,state);
+    return state;
+  }
+  window.addEventListener('message', event => {
+    const data = event.data;
+    if (data?.peReader !== 1) return;
+    const frame = Array.from(document.querySelectorAll(selector)).find(f => f.contentWindow === event.source);
+    const root = frame && scope(frame);
+    if (!root) return;
+    const table = root.querySelector('iframe[data-pe-link][data-pe-reader="TableEngine"]');
+    if (!table) return;
+    const state = states.get(root) || connect(root,table);
+    if (data.error) state.error(data.error);
+    else if (data.ready) {
+      if (frame === table) post(frame,{key:state.key});
+      else if (state.current) post(frame,state.current);
+    } else if (frame === table && Array.isArray(data.keys)) state.update(data);
+  });
+})();

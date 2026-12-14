@@ -30,7 +30,19 @@ Use `Display()` to place a chart beside an interactive table, a written finding 
 
 Install the packages for the panels you use when authoring or exporting. TableEngine supplies `Table()`, TextEngine supplies `Text()` and DiagramEngine supplies `Diagram()` and 3D scenes. Scene export also requires the scene renderer's dependencies. Chart-only displays need none of these packages.
 
-Open `dispatch/index.html` offline. Search for South in the table and download the filtered rows. The chart keeps all six stations for context. Each panel retains its own controls and appearance. Table filters apply only to the table.
+Open `dispatch/index.html` offline. Search for South in the table and download the filtered rows. The chart keeps all six stations for context. Each panel retains its own controls and appearance. By default, filters apply only to the table.
+
+### Link the panels
+
+Add `link_by="Station"` to the same `Display()` call in either language. Use one filterable, unsuppressed table and a column dataset per chart. Supply the same unique, nonempty text keys in each. Row order can differ.
+
+- Search the table for `th` to keep North and South. The bars show 22 and 41 orders.
+- Click South to apply an exact Station filter. The table and filtered CSV contain South alone. Click again or choose **Clear Station** to remove that column filter while retaining the search.
+- Use `{{sum:Orders}}`, `{{count}}` and `{{keys}}` in TextEngine text or a 2D diagram's title or node labels. These placeholders show the selected numeric sum, row count and keys. The diagram structure stays fixed. Static labels stay as written.
+
+[Linked Python example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/linked_mixed_display.py) · [Linked R example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/linked_mixed_display.R)
+
+The links work offline. Saving captures the authored display, not a browser session's current filters.
 
 `Save()` captures the companion documents. After `Open()`, recreate the display with a revised document to change that panel. Chart options and live chart updates do not edit companion documents. `Mount()` includes them in the layout HTML and counts only charts in its chart list.
 

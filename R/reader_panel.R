@@ -42,10 +42,43 @@ as.tags.pe_reader_panel <- function(x, ...) {
     body <- paste0('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%}',
                    style, '</style>', as.character(fragment))
   }
+  if (!is.null(x$link_by)) {
+    path <- system.file("htmlwidgets/lib/vi-live/reader-link.js",package="PlotEngine",mustWork=TRUE)
+    body <- paste0(body, "<script>", paste(readLines(path, encoding="UTF-8"),collapse="\n"), "</script>")
+  }
   title <- value[["title"]]
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
-  htmltools::tags$iframe(`data-pe-reader`=engine, title=title,
+  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, title=title,
     style="border:0;display:block;width:100%;height:100%",
     sandbox="allow-scripts allow-downloads allow-modals",
     allow="clipboard-write", srcdoc=body)
+}
+
+.pe_link_panels <- function(charts, key) {
+  readers <- vapply(charts, inherits, logical(1), "pe_reader_panel")
+  tables <- which(readers & vapply(charts, function(x)
+    inherits(x, "pe_reader_panel") && identical(x$engine, "TableEngine"), logical(1)))
+  if (!is.character(key) || length(key)!=1L || is.na(key) || !nzchar(trimws(key)) || length(tables)!=1L)
+    stop("Display.link_by requires a text column name and one TableEngine table",call.=FALSE)
+  table <- charts[[tables]]$document
+  keys <- unlist(table$columns[[key]], use.names=FALSE)
+  if (!is.character(keys) || !length(keys) || length(keys)!=length(table$columns[[key]]) ||
+      anyNA(keys) || any(!nzchar(trimws(keys))) || anyDuplicated(tolower(keys)) || length(table$suppressed))
+    stop("Display.link_by: supply unique nonempty text keys in ", key, " and an unsuppressed table",call.=FALSE)
+  for (i in seq_along(charts)) {
+    if (readers[i]) {
+      if (identical(charts[[i]]$document$format,"DiagramEngineScene3D"))
+        stop("Display.link_by requires a 2D diagram",call.=FALSE)
+      charts[[i]]$link_by <- key
+    } else {
+      option <- PlotOption(.vi_board_materialize(charts[[i]]))
+      dataset <- option$dataset
+      if (length(dataset)==1L && is.null(dataset$source)) dataset <- dataset[[1L]]
+      values <- unlist(dataset$source[[key]], use.names=FALSE)
+      if (length(values)!=length(keys) || !setequal(values,keys) || !length(option$series) ||
+          any(vapply(option$series,function(s) !is.null(s[["data"]]),logical(1))))
+        stop("Display.link_by: build each chart from a single dataset with the same ",key," keys",call.=FALSE)
+    }
+  }
+  charts
 }

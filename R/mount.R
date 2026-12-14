@@ -148,7 +148,8 @@
       paste0("<details", if (isTRUE(sections$open[[i]])) " open" else "", "><summary>", title, "</summary>", body, "</details>")
     } else paste0("<section><h2>", title, "</h2>", body, "</section>")
   }, "")
-  paste(parts, collapse="")
+  content <- paste(parts, collapse="")
+  if (grepl("data-pe-link=",content,fixed=TRUE)) paste0("<div data-pe-sections>",content,"</div>") else content
 }
 
 .pe_mount_layout <- function(layout, state) {

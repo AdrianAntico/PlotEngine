@@ -137,7 +137,10 @@ def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix
                 heights=[c.height if type(c.height) in (int,float) else height_hint(x) for x in c.charts]
                 layout_css.append(board_css('#'+key,container,c._placement_args,c.columns,heights))
                 return '<div class="vi-layout-frame" style="container-type:inline-size;container-name:'+container+';'+escape(_page_style(c),quote=True)+'"><div id="'+key+'" class="vi-board vi-layout">'+''.join(children)+'</div></div>'
-            return ''.join(children)
+            content = ''.join(children)
+            if any(isinstance(x,ReaderPanel) and x.link_by for x in c.charts):
+                return '<div data-pe-sections>'+content+'</div>'
+            return content
         if leaf_overrides is not None:
             if count>=len(leaf_overrides):raise VIError('VI_LIVE: mounted leaf count mismatch')
             c=leaf_overrides[count]
