@@ -124,6 +124,7 @@
 .pe_mount_tabs <- function(tabs, state) {
   if (!inherits(tabs, "vi_tabs") || !length(tabs$widgets)) stop("VI_MOUNT: tabs require charts", call.=FALSE)
   group <- paste0("vi-mount-tabs-", length(state$charts))
+  if(!is.null(state$readers)) group <- paste0(group, "-reader-", state$readers)
   buttons <- vapply(seq_along(tabs$titles), function(i) {
     selected <- identical(i, tabs$selected)
     paste0('<button type="button" role="tab" id="', group, '-tab-', i, '" aria-controls="', group, '-panel-', i, '" aria-selected="', if (selected) "true" else "false", '" tabindex="', if (selected) "0" else "-1", '">', .pe_html_escape(tabs$titles[[i]]), '</button>')
@@ -159,6 +160,10 @@
 
 .pe_mount_node <- function(node, state, framed=TRUE) {
   if (inherits(node, "vi_panel")) node <- if (!is.null(node$widget)) node$widget else node$chart
+  if (inherits(node, "pe_reader_panel")) {
+    state$readers <- if(is.null(state$readers)) 1L else state$readers+1L
+    return(as.character(htmltools::as.tags(node)))
+  }
   if (inherits(node, "vi_board")) return(.pe_mount_board(node, state))
   if (inherits(node, "vi_tabs")) return(.pe_mount_tabs(node, state))
   if (inherits(node, "vi_sections")) return(.pe_mount_sections(node, state))
@@ -269,7 +274,7 @@ Mount <- function(chart, options_only=FALSE) {
   if (is.null(chart)) stop("VI_MOUNT: requires a retained chart, widget or composition", call.=FALSE)
   state <- .pe_mount_state()
   markup <- .pe_mount_node(chart, state, framed=TRUE)
-  if (!length(state$charts)) stop("VI_MOUNT: chart produced no mountable leaf", call.=FALSE)
+  if (!length(state$charts) && is.null(state$readers)) stop("VI_MOUNT: chart produced no mountable leaf", call.=FALSE)
   if (options_only) return(lapply(state$charts, function(item) item$value$option))
   if (length(state$css) || inherits(chart, c("vi_board", "vi_tabs", "vi_sections", "vi_chart_layout"))) {
     markup <- paste0("<style>", .pe_mount_style(), paste(state$css, collapse=""), "</style>", markup)

@@ -37,6 +37,9 @@ def _retained_display(layout,leaves):
 
 class LiveSession:
     def __init__(self,chart: Chart,*,port: int=0,host: str='127.0.0.1'):
+        from ._panels import ReaderPanel
+        if any(isinstance(c, ReaderPanel) for c in _flatten_charts(chart)):
+            raise VIError('VI_DISPLAY: mixed displays use Export or Mount. Live requires only charts.')
         self.chart=chart;self._token=token_urlsafe(24);self._cv=Condition();self._admission=Lock();self._commands=Queue(maxsize=256)
         self._event_queue=Queue(maxsize=64);self._event_threads=[]
         self._sequence=0;self._inflight=set();self._waiters={};self._acks={};self._expired={};self._ready={};self._callbacks={};self.callback_errors=[];self._closed=False

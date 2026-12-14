@@ -83,7 +83,7 @@
   if(!is.null(x$partition_labels)) {
    heading<-paste0(key,"-",opt$ids[i],"-group")
    attrs$class<-paste(attrs$class,"vi-partition");attrs[["aria-label"]]<-NULL;attrs[["aria-labelledby"]]<-heading
-   attrs$style<-.vi_composition_style(list(p$widget))
+   if(!inherits(p$widget,"pe_reader_panel"))attrs$style<-.vi_composition_style(list(p$widget))
    body<-htmltools::tagList(htmltools::tags$h3(class="vi-partition-header",id=heading,dir="auto",x$partition_labels[[i]]),
     htmltools::tags$div(class="vi-layout-viewport vi-partition-body",style=paste0("min-height:",if(is.null(ratio))heights[i] else 0,"px;"),body))
   }

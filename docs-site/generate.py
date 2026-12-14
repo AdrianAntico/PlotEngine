@@ -172,6 +172,8 @@ def main():
     world=page("gallery/real-world","Real-world gallery","Ten interactive charts use published measurements. [Data sources and display choices]("+REPO+"docs-site/real-world-gallery/SOURCES.md).\n\n"+"\n\n".join(real))
     guides=[]
     for slug,title,description,source in GUIDES:
+        if slug == "groups":
+            description += "\n\n" + read(SITE/"source/docs/MIXED-DISPLAY.md").strip()
         guides.append({title:page("guides/"+slug,title,description+"\n\n"+f"[Detailed guide]({REPO}{source})")})
     guides.append({"Refresh a saved chart":"guides/refresh.md"})
     guides.append({"More recipes":recipes})

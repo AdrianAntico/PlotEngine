@@ -633,11 +633,15 @@ def _update(chart,values):
                 if isinstance(node,Composition):return [t for c in node.charts for t in types(c)]
                 return [s.get('type') for s in _series(node._option)]
             values=dict(values,_applicable_types=values.get('_applicable_types') or types(chart))
-            charts=[_update(child,dict(values,view=None)) for child in chart.charts]
+            from ._panels import ReaderPanel
+            charts=[child if isinstance(child,ReaderPanel) else _update(child,dict(values,view=None)) for child in chart.charts]
             if all(a is b for a,b in zip(charts,chart.charts)):return chart
             return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,partitioned=chart.partitioned,**chart._placement_args)
         at,tail=chart._view_child(selector)
         child_values=dict(values,view=tail if tail else None)
+        from ._panels import ReaderPanel
+        if isinstance(chart.charts[at],ReaderPanel):
+            raise ValueError('Edit this panel in its own engine and rebuild Display')
         charts=list(chart.charts);charts[at]=_update(charts[at],child_values)
         return Composition(charts,kind=chart.kind,columns=chart.columns,titles=chart.titles,height=chart.height,width=chart.width,label=chart.label,partitioned=chart.partitioned,**chart._placement_args)
     if not isinstance(chart,Chart):raise TypeError('Update requires an existing chart or mounted live handle')

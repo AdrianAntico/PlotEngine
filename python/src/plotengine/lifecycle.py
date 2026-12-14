@@ -94,6 +94,8 @@ def Export(chart, path: str | Path, overwrite: bool=False, *, format: str='html'
 
 def PlotOption(chart):
     from .experience import Composition
+    from ._panels import ReaderPanel
+    if isinstance(chart,ReaderPanel):return None
     if isinstance(chart,Composition):return [PlotOption(child) for child in chart.charts]
     return chart.option
 
@@ -106,15 +108,25 @@ def State(handle):
 
 
 def Display(charts, columns: int | None=2, layout=None, widths=None, breakpoints: DisplayBreakpointParams | ComponentsParams | None=None, ids=None, gap: int=18, min_column: int=280, row_height: int=220, aspects: DisplayAspectParams | ComponentsParams | None=None, theme=None, height='auto', width='100%', kind: Literal['board','tabs','sections']='board', titles: list[str] | None=None):
+    """Arrange charts, TableEngine tables, TextEngine text and DiagramEngine documents.
+
+    Pass a sequence or mapping of titles to objects. Each companion keeps its
+    authored theme and uses its installed renderer for offline HTML. Use
+    kind="tabs" for a single visible view, or "sections" for a vertical report.
+    """
     from .experience import Display as _display, Composition
     if kind not in ('board','tabs','sections'):raise ValueError('Display.kind is board, tabs or sections')
     if kind!='board' and any(v is not None for v in (layout,widths,breakpoints,aspects)):raise ValueError('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections')
     breakpoints=_layout_collection_value(breakpoints,'breakpoints')
     aspects=_layout_collection_value(aspects,'aspects')
+    from ._panels import ReaderPanel, owner
+    if owner(charts):
+        charts=[charts]
     if isinstance(charts,dict):
         if ids is not None:raise ValueError('Named charts already provide stable ids')
         ids=list(charts);charts=list(charts.values())
     if not isinstance(charts,(list,tuple)):charts=[charts]
+    charts=[ReaderPanel.capture(item) for item in charts]
     # Explicit board titles are panel headers. They reuse the grouped-grid header
     # and do not write the child chart title. Omitted titles stay selectors only.
     board=_display(*charts,columns=columns,titles=titles or ids,layout=layout,widths=widths,breakpoints=breakpoints,ids=ids,gap=gap,min_column=min_column,row_height=row_height,aspects=aspects,theme=theme,height=height,width=width,_partitioned=kind=='board' and titles is not None)

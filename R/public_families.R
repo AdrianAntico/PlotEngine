@@ -310,7 +310,7 @@ Display <- function(...,columns=NULL,height="auto",design=NULL,registry=NULL,lin
  if(!is.null(theme)){resolved<-.vi_public_theme(theme,design,registry);design<-resolved$design;registry<-resolved$registry}
 
  charts<-list(...)
- if(length(charts)==1L&&is.list(charts[[1L]])&&!inherits(charts[[1L]],c("vi_visualization","vi_chart","htmlwidget","vi_board","vi_tabs","vi_sections")))charts<-charts[[1L]]
+ if(length(charts)==1L&&is.list(charts[[1L]])&&!inherits(charts[[1L]],c("pe_reader_panel","vi_visualization","vi_chart","htmlwidget","vi_board","vi_tabs","vi_sections")))charts<-charts[[1L]]
  if(is.null(ids)&&!is.null(names(charts))&&all(nzchar(names(charts))))ids<-names(charts)
  if(!is.null(design))charts<-lapply(charts,function(c)vi_design_apply(c,design=design,registry=registry))
  if(is.numeric(gap))gap<-paste0(gap,"px")

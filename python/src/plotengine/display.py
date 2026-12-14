@@ -8,6 +8,7 @@ import hashlib
 import os
 from .core import Chart,dumps,eval_paths
 from .experience import Composition
+from ._panels import ReaderPanel
 from ._data import VIError
 
 _BASE=['vi-layout.js','python-mount.js','echarts.min.js','vi-selection.js','vi-live.js','vi-player.js','vi-resize.js', 'vi-table.js', 'plotengine.js']
@@ -28,7 +29,7 @@ def _page_style(chart: Chart) -> str:
     def walk(node):
         if isinstance(node,Composition):
             for child in node.charts:walk(child)
-        else:leaves.append(node._option)
+        elif not isinstance(node,ReaderPanel):leaves.append(node._option)
     walk(chart)
     def color(value,fallback):
         if isinstance(value,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',value):return value
@@ -100,6 +101,8 @@ def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix
     records=[];count=0;groups=0;layout_css=[]
     def node(c,fill=False):
         nonlocal count,groups
+        if isinstance(c, ReaderPanel):
+            return c.markup()
         if isinstance(c,Composition):
             # Allocate the existing DOM composition identity before recursion.
             # Leaf counts are not unique identities for nested tab containers.
@@ -120,7 +123,7 @@ def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix
                         heading=panel+'-group';minimum=0 if ratio is not None else (c.height if type(c.height) in (int,float) else height_hint(child))
                         header='<h3 class="vi-partition-header" id="'+heading+'" dir="auto">'+escape(title)+'</h3>'
                         body=header+'<div class="vi-layout-viewport vi-partition-body" style="min-height:'+str(minimum)+'px">'+body+'</div>'
-                        attrs=' class="vi-partition" aria-labelledby="'+heading+'" style="'+escape(_page_style(child),quote=True)+'"'
+                        attrs=' class="vi-partition" aria-labelledby="'+heading+'" style="'+escape(_page_style(c if isinstance(child,ReaderPanel) else child),quote=True)+'"'
                     else:attrs=' aria-label="'+escape(title,quote=True)+'"'
                     children.append('<section data-vi-panel="'+c.ids[i]+'"'+attrs+'>'+body+'</section>')
             if c.kind=='tabs':

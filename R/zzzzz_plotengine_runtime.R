@@ -736,6 +736,7 @@
 }
 
 .pe_update <- function(chart,values) {
+ if(inherits(chart,"pe_reader_panel"))stop("Edit this panel in its own engine and rebuild Display",call.=FALSE)
  sizes<-.pe_host_dimensions(values)
  placement<-values[intersect(names(values),c('columns','widths','breakpoints','min_column','row_height','aspects'))]
  placement<-placement[!vapply(placement,identical,logical(1),.pe_missing)]
@@ -771,7 +772,7 @@
     values$.pe_applicable_types<-types(PlotOption(chart))
    }
    count<-if(inherits(chart,'vi_board'))length(chart$panels) else if(inherits(chart,'vi_tabs'))length(chart$widgets) else if(inherits(chart,'vi_sections'))length(chart$boards) else length(chart$plots)
-   for(i in seq_len(count))chart<-vi_edit_view(chart,list(i),.transform=function(node).pe_update(node,values))
+   for(i in seq_len(count))chart<-vi_edit_view(chart,list(i),.transform=function(node)if(inherits(node,"pe_reader_panel"))node else .pe_update(node,values))
    return(chart)
   }
   selector<-values$view;values$view<-NULL
@@ -875,6 +876,7 @@ Export <- function(chart, path, overwrite=FALSE, format="html", PptxFrameParams=
  .pe_slides_export(chart, path, overwrite=overwrite, PptxFrameParams=PptxFrameParams, SlideExportParams=SlideExportParams)
 }
 PlotOption <- function(chart) {
+ if(inherits(chart,"pe_reader_panel"))return(NULL)
  if(inherits(chart,"vi_visualization"))return(vi_plot_option(chart))
  if(inherits(chart,'vi_board'))return(lapply(chart$panels,function(p)PlotOption(if(!is.null(p$chart))p$chart else p$widget)))
  if(inherits(chart,'vi_tabs'))return(lapply(chart$widgets,PlotOption))
@@ -906,13 +908,16 @@ Trust <- function(enabled=TRUE,session=NULL) {
 Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=NULL,ids=NULL,gap=18,min_column=280,row_height=220,aspects=NULL,theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL) {
  breakpoints<-.pe_layout_collection_value(breakpoints,'breakpoints');aspects<-.pe_layout_collection_value(aspects,'aspects')
  kind<-match.arg(kind)
+ if(!is.null(.pe_panel_owner(charts)))charts<-list(charts)
  if(!is.list(charts)||inherits(charts,c('vi_visualization','vi_chart','htmlwidget','vi_board','vi_tabs','vi_sections')))charts<-list(charts)
+ if(!is.data.frame(charts)) charts<-lapply(charts,.pe_panel_capture)
  if(kind!='board') {
   if(!is.null(layout)||!is.null(widths)||length(breakpoints)||length(aspects))stop('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections',call.=FALSE)
   if(!is.null(theme))charts<-lapply(charts,function(chart)vi_design_apply(chart,theme))
   if(is.null(titles))titles<-if(!is.null(ids))ids else names(charts)
   if(kind=='tabs')return(vi_tabs(charts,titles=titles,height=if(is.numeric(height))paste0(height,'px') else height))
   section_height<-if(identical(height,'auto'))'400px' else if(is.numeric(height))paste0(height,'px') else height
+  if(any(vapply(charts,inherits,logical(1),"pe_reader_panel")))columns<-1L
   return(vi_sections(charts,titles=titles,columns=columns,height=section_height,gap=if(is.numeric(gap))paste0(gap,'px') else gap))
  }
  if(!is.null(titles)) {

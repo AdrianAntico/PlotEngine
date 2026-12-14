@@ -40,6 +40,7 @@
   fn(display)
 }
 .vi_display_widgets <- function(display) {
+  if(inherits(display,"pe_reader_panel"))return(list())
   if(inherits(display,"vi_board"))return(unlist(lapply(display$panels,function(p).vi_display_widgets(p$widget)),recursive=FALSE))
   if(inherits(display,"vi_tabs"))return(unlist(lapply(display$widgets,.vi_display_widgets),recursive=FALSE))
   if(inherits(display,"vi_sections"))return(unlist(lapply(display$boards,.vi_display_widgets),recursive=FALSE))
@@ -106,6 +107,7 @@
 .vi_board_dark <- function(x) {
   if (!length(x$panels)) return(FALSE)
   leaves<-.vi_display_widgets(x)
+  if(!length(leaves))return(FALSE)
   dark <- vapply(leaves, function(w) isTRUE(.vi_color_dark(.vi_widget_background(w))), logical(1))
   sum(dark) * 2L >= length(dark)
 }
@@ -240,7 +242,7 @@ vi_tabs_html <- function(x) {
       tabindex = 0L,
       `data-vi-tab-panel` = i - 1L,
       hidden = if (i == x$selected) NULL else NA,
-      style = paste0("height:",if(identical(x$height,"auto")&&inherits(x$widgets[[i]],"htmlwidget"))"400px" else x$height,";",if(inherits(x$widgets[[i]],c("vi_board","vi_sections")))"overflow:auto;" else ""),
+      style = paste0("height:",if(identical(x$height,"auto")&&inherits(x$widgets[[i]],c("htmlwidget","pe_reader_panel")))"400px" else x$height,";",if(inherits(x$widgets[[i]],c("vi_board","vi_sections")))"overflow:auto;" else ""),
       x$widgets[[i]]
     )
   })
@@ -283,6 +285,7 @@ print.vi_tabs <- function(x, ...) {
 }
 
 .vi_section_charts <- function(section, index) {
+  if (inherits(section, "pe_reader_panel")) return(list(section))
   if (inherits(section, "htmlwidget") || inherits(section, "vi_chart") ||
       inherits(section, "vi_visualization")) {
     return(list(section))

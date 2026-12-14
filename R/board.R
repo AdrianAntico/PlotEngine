@@ -45,6 +45,7 @@
 }
 
 .vi_board_materialize <- function(chart) {
+  if (inherits(chart,"pe_reader_panel")) return(chart)
   if (is.data.frame(chart)) {
     stop("A panel holds one chart. A data frame is not placed on the board.", call. = FALSE)
   }

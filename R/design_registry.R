@@ -119,6 +119,7 @@ vi_design <- function(mode=c("light","dark"),colors=NULL,
  grDevices::hsv((h+offsets)%%1,sat,max(.55,v))
 }
 vi_design_apply <- function(chart,design=vi_design(),registry=NULL,native=list()) {
+ if(inherits(chart,"pe_reader_panel"))return(chart)
  if(inherits(chart,"vi_visualization")&&identical(chart$specification[["orientation"]],"horizontal")) {
   chart$specification$orientation<-NULL
   out<-vi_design_apply(chart,design,registry,native);out$specification$orientation<-"horizontal";return(.vi_resolution_store(out))

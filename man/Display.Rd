@@ -6,7 +6,9 @@
     ids = NULL, gap = 18, min_column = 280, row_height = 220, aspects = NULL, theme = NULL,
     height = "auto", kind = c("board", "tabs", "sections"), titles = NULL) }
 \arguments{
-\item{charts}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{charts}{A list of charts, nested displays, or native objects from TableEngine, TextEngine and DiagramEngine.
+Each companion uses its own installed renderer and theme. Diagrams open in reader mode.
+Use HTML export for mixed displays. Readers need only a browser.}
 \item{columns}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
 \item{layout}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
 \item{widths}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}

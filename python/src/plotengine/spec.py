@@ -99,6 +99,12 @@ def from_spec(s: dict, data: dict[str,Any] | None = None, *, designs: DesignRegi
     # The keyword is the same boolean as configure(), for one call.
     trust_javascript=trust_javascript or trust_enabled()
     validate_spec(s);data=data or {};designs=designs if designs is not None else curated_designs();family=s['family']
+    if family == 'reader_panel':
+        from ._panels import ReaderPanel
+        args = s.get('args', {})
+        if set(args) != {'engine','document'} or not isinstance(args['document'],str):
+            raise VIError('SPEC_STRUCTURE: expected engine and saved panel document')
+        return ReaderPanel(**args)
     if s.get('frames'):
         from .experience import _evolve
         return _evolve(s,data,designs,trust_javascript=trust_javascript)
