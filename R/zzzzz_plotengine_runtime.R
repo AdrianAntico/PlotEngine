@@ -905,13 +905,14 @@ Trust <- function(enabled=TRUE,session=NULL) {
 }
 
 .pe_display_engine <- Display
-Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=NULL,ids=NULL,gap=18,min_column=280,row_height=220,aspects=NULL,theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL,link_by=NULL,link_aggregate=NULL) {
+Display <- function(charts,columns=NULL,layout=NULL,widths=NULL,breakpoints=NULL,ids=NULL,gap=18,min_column=280,row_height=220,aspects=NULL,theme=NULL,height="auto",kind=c("board","tabs","sections"),titles=NULL,link_by=NULL,link_aggregate=NULL,link_selection="single") {
  breakpoints<-.pe_layout_collection_value(breakpoints,'breakpoints');aspects<-.pe_layout_collection_value(aspects,'aspects')
  kind<-match.arg(kind)
  if(!is.null(.pe_panel_owner(charts)))charts<-list(charts)
  if(!is.list(charts)||inherits(charts,c('vi_visualization','vi_chart','htmlwidget','vi_board','vi_tabs','vi_sections')))charts<-list(charts)
  if(!is.data.frame(charts)) charts<-lapply(charts,.pe_panel_capture)
- if(!is.null(link_by)||!is.null(link_aggregate)) charts<-.pe_link_panels(charts,link_by,link_aggregate)
+ if(!is.null(link_by)||!is.null(link_aggregate)||!identical(link_selection,"single"))
+   charts<-.pe_link_panels(charts,link_by,link_aggregate,link_selection)
  if(kind!='board') {
   if(!is.null(layout)||!is.null(widths)||length(breakpoints)||length(aspects))stop('Grid placement belongs to a board; nest Display(kind=board) inside tabs/sections',call.=FALSE)
   if(!is.null(theme))charts<-lapply(charts,function(chart)vi_design_apply(chart,theme))

@@ -17,8 +17,8 @@
     },
     "vi-selection.js": {
       "source": "inst/htmlwidgets/lib/vi-live/vi-selection.js",
-      "sha256": "bacd5ca23d38b276af390abca6549a7f239f18144f0ee5b4cda587b300c7a258",
-      "source_sha256": "bacd5ca23d38b276af390abca6549a7f239f18144f0ee5b4cda587b300c7a258",
+      "sha256": "1cfd5ce753f66cf4a35af85329461f153d1bd991b6df075e175e92fef6066a95",
+      "source_sha256": "1cfd5ce753f66cf4a35af85329461f153d1bd991b6df075e175e92fef6066a95",
       "source_normalization": "none"
     },
     "vi-live.js": {

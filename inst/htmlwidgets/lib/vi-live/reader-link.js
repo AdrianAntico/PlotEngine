@@ -8,7 +8,14 @@
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
     const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
-    let key, aggregate;
+    let key, aggregate, multiple;
+    let pending = Promise.resolve();
+    function selectedKeys() {
+      const model = grid.getFilterModel()[key];
+      if (!model || (model.operator && model.operator !== 'OR')) return [];
+      const parts = model.conditions || [model];
+      return parts.every(p => p.type === 'equals') ? parts.map(p => p.filter) : [];
+    }
     function report() {
       const rows = [];
       grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
@@ -42,7 +49,7 @@
         sums[col.id] = values.every(v => v != null && Number.isFinite(Number(v)))
           ? values.reduce((a,v) => a + Number(v), 0) : null;
       }
-      send({keys, sums, counts, metrics, count:rows.length, selected:grid.getFilterModel()[key]?.filter ?? null});
+      send({keys, sums, counts, metrics, count:rows.length, selected:multiple ? selectedKeys() : grid.getFilterModel()[key]?.filter ?? null});
     }
     listen(async msg => {
       if (msg.key && !key) {
@@ -50,12 +57,26 @@
         aggregate = msg.aggregate;
         if (!spec.interaction.filtering || spec.count !== spec.fullCount || !spec.text[key])
           throw Error('Enable filtering and include the full key column in TableEngine.');
+        multiple = msg.multiple;
+        if (multiple) {
+          // Use real OR conditions so TableEngine scopes both the grid and its CSV.
+          const limit = Math.max(2, new Set(spec.text[key]).size);
+          grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => col.colId !== key ? col :
+            {...col, filterParams:{...col.filterParams, maxNumConditions:limit}}));
+        }
         grid.addEventListener('filterChanged', report);
         report();
       } else if (key && 'select' in msg) {
-        const filter = msg.select === null ? null : {filterType:'text',type:'equals',filter:msg.select};
-        await grid.setColumnFilterModel(key,filter);
-        grid.onFilterChanged();
+        // Serialize quick clicks through the asynchronous column filter API.
+        pending = pending.then(async () => {
+          const next = new Set(multiple ? selectedKeys() : []);
+          if (msg.select === null) next.clear();
+          else if (!next.delete(msg.select)) next.add(msg.select);
+          const conditions = Array.from(next, filter => ({filterType:'text',type:'equals',filter}));
+          const model = conditions.length > 1 ? {filterType:'text',operator:'OR',conditions} : conditions[0] || null;
+          await grid.setColumnFilterModel(key,model);
+          grid.onFilterChanged();
+        }).catch(e => send({error:e.message}));
       }
     });
   } else {

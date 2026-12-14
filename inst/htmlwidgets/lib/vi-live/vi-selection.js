@@ -106,15 +106,18 @@
   const post = (frame, data) => frame.contentWindow.postMessage({peDisplay:1,...data}, '*');
   function connect(root, table) {
     const key = table.dataset.peLink, aggregate = table.dataset.peAggregate;
+    const multiple = table.dataset.peMultiple === "true";
     const state = {table, key, current:null, charts:new WeakMap()};
     const controls = document.createElement('div');
-    controls.style.cssText = 'display:flex;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
+    controls.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 14px;font:600 14px system-ui;background:var(--vi-surface,#15243a);color:var(--vi-ink,#fff)';
     const status = document.createElement('span'), clear = document.createElement('button');
     status.role = 'status';
     clear.textContent = 'Clear '+key;
     clear.style.cssText = 'border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer;padding:5px 10px';
     clear.onclick = () => post(table,{select:null});
-    controls.append(status,clear);
+    const chips = document.createElement('span');
+    chips.style.cssText = 'display:contents';
+    controls.append(status,chips,clear);
     (root.closest(".vi-layout-frame") && root.matches(".vi-layout-grid,.vi-layout") ? root.parentNode : root).before(controls);
     state.error = reason => { status.textContent = 'Linked display: '+reason; };
     state.refresh = () => {
@@ -134,10 +137,20 @@
           state.charts.set(chart, info);
           chart.on('click','series',event => {
             const value = event.value?.[key] ?? info.keys[event.dataIndex];
-            if (value != null) post(table,{select:state.current.selected === value ? null : value});
+            if (value != null) post(table,{select:!multiple && state.current.selected === value ? null : value});
           });
         }
         if (info.last === state.current) continue;
+        if (multiple && el === root.querySelector('.plotengine')) {
+          // The overview remains clickable even for categories outside the filter.
+          info.keys = info.source[key];
+          info.last = state.current;
+          const selected = new Set(state.current.selected);
+          const indices = info.keys.flatMap((k,i) => selected.has(k) ? [i] : []);
+          chart.dispatchAction({type:'downplay'});
+          if (indices.length) chart.dispatchAction({type:'highlight',dataIndex:indices});
+          continue;
+        }
         const subset = info.source[key].map(k => visible.has(k));
         const filtered = Object.fromEntries(Object.entries(info.source).map(([k,v]) =>
           [k,v.filter((_,i) => subset[i])]));
@@ -161,7 +174,17 @@
     state.update = data => {
       state.current = data;
       status.textContent = data.count ? data.count+' matching '+(data.count===1?'row':'rows') : 'No matching rows';
-      clear.disabled = data.selected == null;
+      clear.disabled = multiple ? !data.selected.length : data.selected == null;
+      if (multiple) {
+        chips.replaceChildren(...data.selected.map(value => {
+          const chip = document.createElement('button');
+          chip.style.cssText = clear.style.cssText+';background:rgba(65,163,255,.18);border-radius:18px';
+          chip.textContent = value+' ×';
+          chip.setAttribute('aria-label','Remove '+value);
+          chip.onclick = () => post(table,{select:value});
+          return chip;
+        }));
+      }
       state.refresh();
       for (const frame of root.querySelectorAll(selector)) {
         if (frame !== table) post(frame,data);
@@ -184,7 +207,7 @@
     const state = states.get(root) || connect(root,table);
     if (data.error) state.error(data.error);
     else if (data.ready) {
-      if (frame === table) post(frame,{key:state.key,aggregate:table.dataset.peAggregate});
+      if (frame === table) post(frame,{key:state.key,aggregate:table.dataset.peAggregate,multiple:table.dataset.peMultiple === 'true'});
       else if (state.current) post(frame,state.current);
     } else if (frame === table && Array.isArray(data.keys)) state.update(data);
   });

@@ -4,7 +4,7 @@
 \description{Compose independent retained charts with stable identities, responsive placement and nesting.}
 \usage{Display(charts, columns = NULL, layout = NULL, widths = NULL, breakpoints = NULL,
     ids = NULL, gap = 18, min_column = 280, row_height = 220, aspects = NULL, theme = NULL,
-    height = "auto", kind = c("board", "tabs", "sections"), titles = NULL, link_by = NULL, link_aggregate = NULL) }
+    height = "auto", kind = c("board", "tabs", "sections"), titles = NULL, link_by = NULL, link_aggregate = NULL, link_selection = "single") }
 \arguments{
 \item{charts}{A list of charts, nested displays, or native objects from TableEngine, TextEngine and DiagramEngine.
 Each companion uses its own installed renderer and theme. Diagrams open in reader mode.
@@ -21,6 +21,7 @@ Use HTML export for mixed displays. Readers need only a browser.}
 \item{theme}{Built-in theme name or immutable Theme value.}
 \item{height}{Existing native panel/host size. Scientific geometry is not distorted to fill space.}
 \item{kind}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}
+\item{link_selection}{Use "multiple" to toggle categories independently. The first chart retains its full dataset. The default is "single".}
 \item{link_aggregate}{Recompute each category from filtered rows with sum, count, mean, min or max. Omit to retain authored totals for matching categories.}
 \item{link_by}{Optional text column (many table rows per chart category)  shared by one TableEngine table and the chart datasets. Filtering updates the display. Clicking a mark toggles its key filter.}
 \item{titles}{Explicit host, representation or supplied-state option. Uses the existing lifecycle; omission preserves its documented default.}

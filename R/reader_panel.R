@@ -48,13 +48,16 @@ as.tags.pe_reader_panel <- function(x, ...) {
   }
   title <- value[["title"]]
   if (!is.character(title) || length(title)!=1L || !nzchar(title)) title <- engine
-  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, `data-pe-aggregate`=x$link_aggregate, title=title,
+  htmltools::tags$iframe(`data-pe-reader`=engine, `data-pe-link`=x$link_by, `data-pe-aggregate`=x$link_aggregate,
+    `data-pe-multiple`=if (identical(x$link_selection,"multiple")) "true", title=title,
     style="border:0;display:block;width:100%;height:100%",
     sandbox="allow-scripts allow-downloads allow-modals",
     allow="clipboard-write", srcdoc=body)
 }
 
-.pe_link_panels <- function(charts, key, aggregate) {
+.pe_link_panels <- function(charts, key, aggregate, selection) {
+  if (!identical(selection,"multiple") && !identical(selection,"single"))
+    stop("Display.link_selection: choose single or multiple",call.=FALSE)
   readers <- vapply(charts, inherits, logical(1), "pe_reader_panel")
   tables <- which(readers & vapply(charts, function(x)
     inherits(x, "pe_reader_panel") && identical(x$engine, "TableEngine"), logical(1)))
@@ -73,7 +76,10 @@ as.tags.pe_reader_panel <- function(x, ...) {
       if (identical(charts[[i]]$document$format,"DiagramEngineScene3D"))
         stop("Display.link_by requires a 2D diagram",call.=FALSE)
       charts[[i]]$link_by <- key
-      if (i == tables) charts[[i]]$link_aggregate <- aggregate
+      if (i == tables) {
+        charts[[i]]$link_aggregate <- aggregate
+        charts[[i]]$link_selection <- selection
+      }
     } else {
       option <- PlotOption(.vi_board_materialize(charts[[i]]))
       dataset <- option$dataset

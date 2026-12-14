@@ -31,10 +31,13 @@ def _engine(name):
 
 class ReaderPanel(Chart):
     """A native document in a layout slot, never an ECharts series."""
-    def __init__(self, engine, document, link_by=None, link_aggregate=None):
+    def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single"):
         super().__init__({})
         if not isinstance(engine, str) or engine not in _OWNERS or not isinstance(document, str):
             raise VIError("VI_DISPLAY: expected an owner and its saved document")
+        if link_selection not in ("single", "multiple"):
+            raise VIError("Display.link_selection: choose single or multiple")
+        self.link_selection = link_selection
         self.link_by = link_by
         self.link_aggregate = link_aggregate
         self.engine = engine
@@ -53,7 +56,8 @@ class ReaderPanel(Chart):
     def to_spec(self):
         return dict(contract="plotengine.spec", version="1.0", family="reader_panel",
                     args=dict(engine=self.engine, document=self.document, **({"link_by":self.link_by} if self.link_by else {}),
-                              **({"link_aggregate":self.link_aggregate} if self.link_aggregate else {})))
+                              **({"link_aggregate":self.link_aggregate} if self.link_aggregate else {}),
+                              **({"link_selection":"multiple"} if self.link_selection=="multiple" else {})))
 
     def inspect(self):
         return dict(family="reader_panel", engine=self.engine)
@@ -93,6 +97,8 @@ class ReaderPanel(Chart):
             script = files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
             body += "<script>" + script + "</script>"
             link = ' data-pe-link="' + escape(self.link_by) + '"'
+            if self.link_selection == "multiple":
+                link += ' data-pe-multiple="true"'
             if self.link_aggregate:
                 link += ' data-pe-aggregate="' + escape(self.link_aggregate) + '"'
         title = value.get("title") or self.engine
@@ -101,7 +107,9 @@ class ReaderPanel(Chart):
                 ' allow="clipboard-write" srcdoc="' + escape(body) + '"></iframe>')
 
 
-def link_panels(charts, key, aggregate):
+def link_panels(charts, key, aggregate, selection):
+    if selection not in ("single", "multiple"):
+        raise VIError("Display.link_selection: choose single or multiple")
     import json
     tables = [x for x in charts if isinstance(x, ReaderPanel) and x.engine == "TableEngine"]
     if not isinstance(key, str) or not key.strip() or len(tables) != 1:
@@ -120,6 +128,7 @@ def link_panels(charts, key, aggregate):
             item.link_by = key
             if item.engine == "TableEngine":
                 item.link_aggregate = aggregate
+                item.link_selection = selection
             continue
         option = item.option
         datasets = option.get("dataset", [])

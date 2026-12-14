@@ -50,6 +50,14 @@ Use `link_by="Region"` to select every store belonging to a clicked region. Othe
 
 [Regional drill-down in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/region_display.py) · [Regional drill-down in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/region_display.R)
 
+#### Select several regions
+
+Add `link_selection="multiple"` alongside `link_by="Region"` in either language. The first plot stays at full volume so every bar remains clickable. Click North and then South to see all five stores and 63 orders across both regions. Each additional click toggles one category. The other plots, table, text and diagram follow the matching records. Search and column filters narrow that selection further.
+
+Remove a region with its selection button or click its bar again. **Clear Region** removes the bar selection while preserving table filters. **Reset view** in the table clears both. Omit `link_selection` to keep the default single-category behavior.
+
+[Multi-select in Python](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.py) · [Multi-select in R](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/multi_region.R)
+
 The links work offline. Saving captures the authored display, not a browser session's current filters.
 
 `Save()` captures the companion documents. After `Open()`, recreate the display with a revised document to change that panel. Chart options and live chart updates do not edit companion documents. `Mount()` includes them in the layout HTML and counts only charts in its chart list.
