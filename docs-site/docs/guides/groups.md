@@ -202,4 +202,26 @@ app.ready.then(() => app.select("Region", ["North", "South"]));
 
 Include one complete linked TableEngine table. Its rows are embedded in the file. Filtering is for exploration and cannot restrict access to sensitive records. Only load trusted templates and mount records. Use Save on the display to retain the authored model and keep the template separately. Browser selections last until the page is reloaded.
 
+### Revisit a chart without rebuilding it
+
+For custom pages with canvas charts, create one cache per application after the scripts load.
+Give each chart a stable key and change its revision whenever its data, styling or options change.
+The option builder runs on a miss or a changed revision. Each call binds the current click handler.
+
+~~~js
+const charts = PlotEngine.application.chartCache({maxIdle: 12, maxCanvasBytes: 16 * 1024 * 1024})
+const chart = charts.show(host, 'rides', revision, () => option, onPoint)
+// Before removing the chart's sized container
+charts.release(host)
+// When the application closes
+charts.dispose()
+~~~
+
+Use a connected, dedicated container with a nonzero width and height. Releasing it detaches
+the chart and clears the click callback. Call `show` again with the same key to reattach it.
+`has(key)` checks for an idle instance. `inspect()` reports active and parked counts and
+estimated idle canvas bytes. The oldest inactive charts are disposed first. Active charts,
+JavaScript objects and GPU overhead are outside the idle pixel budget. This applies to
+individual figures. Continue to use `mount` and its handle for linked boards.
+
 [Detailed guide](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/source/docs/DISPLAY-PARAMS.md)

@@ -65,6 +65,7 @@ run('verify_bundle.py')
 run('interactions.py',True)
 run('profile_panels.py',True)
 run('stress.py',True)
+run('lifecycle.py',True)
 stress=read('stress.json')
 require(stress['mounts']==3 and stress['themeRemounts']==0 and len(stress['filters'])==12
         and not stress['errors'], 'Unexpected reader or theme rebuild')

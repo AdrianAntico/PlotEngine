@@ -150,3 +150,19 @@ Run `python examples/decomposition/paint.py out/index.html --trace-grid`
 to record grid reset, row replacement, mount and update calls alongside
 the visible results in `out/grid-trace.json`. Durations for nested calls
 overlap. Leave the flag off for benchmark runs.
+
+## Scrolling and returning to a page
+
+Run `python examples/decomposition/lifecycle.py out/index.html` to verify
+four loops of ten route changes and 86 chart visits per loop. The script
+checks series values, instance reuse, new filter and appearance state,
+resizing, listener replacement, eviction and post-GC heap growth. The first
+loop warms the cache. Each subsequent desktop loop must perform zero chart
+constructions, disposals or option rebuilds. The small-screen check also
+follows a point back to its filtered observation.
+
+The 32 idle slots and 24 MiB canvas budget apply to this example. Up to
+eight active figures stay available on a page. Canvas estimates exclude
+JavaScript, GPU overhead and browser bookkeeping. Run with `--baseline`
+only to measure an older publication without the chart cache. The ordinary
+qualification command requires the current behavior.

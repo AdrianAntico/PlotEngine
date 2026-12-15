@@ -12,7 +12,8 @@ with sync_playwright() as w:
     p.goto(Path(sys.argv[1]).resolve().as_uri())
     chart=p.locator('#c0')
     expect(chart.locator('canvas').first).to_be_visible()
-    x,y=chart.evaluate("""e=>{const c=echarts.getInstanceByDom(e);
+    x,y=chart.evaluate("""e=>{const c=echarts.getInstanceByDom(e.firstElementChild);
+    if(!c || live.get(e)!==c || c.isDisposed())throw Error('Missing live chart surface');
     return c.convertToPixel({seriesIndex:0},['2012-10-29',22])}""")
     chart.click(position={'x':x,'y':y})
     expect(p.locator('main select')).to_have_value('2012-10-29')

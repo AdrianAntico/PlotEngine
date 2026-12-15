@@ -52,7 +52,7 @@ nav.innerHTML=pages.map((p,i)=>link(i,p).replace(' →','')).join('')
 $('filters').innerHTML=fields.map(k=>'<label>'+k+' <select id="'+k+'"><option value="">All</option>'+[...new Set(D.rows.map(val(k)))].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button id="reset">Reset</button><span class="sub" id="n"></span>'
 $('board').innerHTML=opts(D.boards.map(b=>b[0]),0)
 const colors=()=>['--a','--b','--c','--ink','--soft','--line'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k))
-let plots=[],live=new Map()
+let plots=[],live=new Map(),lifecycle
 function plot(title,desc,kind,x,series,click=null){
  const id='c'+plots.length
  plots.push({id,kind,x,series,click})
@@ -61,8 +61,9 @@ function plot(title,desc,kind,x,series,click=null){
 function draw(el,refresh=false){
  if(live.has(el)&&!refresh)return
  const {kind,x,series,click}=plots[+el.id.slice(1)]
+ const revision=JSON.stringify([kind,x,series,!!click,x===D.names,document.documentElement.classList.contains('light')])
+ const chart=lifecycle.show(el,el.getAttribute('aria-label'),revision,()=>{
  const [a,b,c,ink,soft,line]=colors(),scatter=kind==='scatter',source=D.plots[kind],ar=Object.entries(series)
- const chart=live.get(el)||echarts.init(el,null,{renderer:'canvas'})
  const axis={axisLabel:{fontSize:13,color:soft,hideOverlap:true},axisLine:{lineStyle:{color:line}},axisTick:{show:false},splitLine:{lineStyle:{color:line}}}
  const opt={animation:false,backgroundColor:'transparent',color:[a,b,c],grid:{top:42,bottom:14,left:7,right:16,containLabel:true},
  tooltip:{trigger:scatter?'item':'axis',confine:true,valueFormatter:v=>typeof v==='number'?fmt(v,2):v},
@@ -75,11 +76,14 @@ function draw(el,refresh=false){
  itemStyle:{...defaults.itemStyle,borderWidth:0,color:[a,b,c][i],borderRadius:kind==='bar'?3:0,opacity:scatter?.67:1},symbolSize:scatter?8:x.length>60?3:5,
  lineStyle:{...defaults.lineStyle,shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,width:i?2:2.6,type:i?'dashed':'solid'},barMaxWidth:48,areaStyle:kind==='line'&&!i?{opacity:.09}:undefined}
  })}
- chart.setOption(opt)
- if(click&&!live.has(el))chart.on('click',p=>click(p.dataIndex))
+ return opt
+ },click && (p=>click(p.dataIndex)))
  live.set(el,chart)
 }
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.target.isConnected)return;if(e.isIntersecting)draw(e.target);else if(live.has(e.target)){live.get(e.target).dispose();live.delete(e.target)}}),{rootMargin:'280px'})
+// At most eight figures per route. Once visited, keep them until navigation.
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting && main.contains(e.target))draw(e.target)
+}),{rootMargin:'280px'})
 addEventListener('resize',()=>live.forEach(c=>c.resize()))
 function pair(...p){return '<div class="pair">'+p.join('')+'</div>'}
 function jump(i,j){if(i===3)feature=j;else day=rows[j].Date;if(page===i){render();scrollTo(0,0)}else location.hash=ids[i]}
@@ -254,13 +258,16 @@ $('board').onchange=openPanel
 $('reveal').onclick=()=>app?closePanel():openPanel()
 function render(){
  const wasOpen=!!app
- io.disconnect();live.forEach(c=>c.dispose());live.clear();plots=[]
+ io.disconnect();live.forEach((c,e)=>lifecycle.release(e));live.clear();plots=[]
  fields.forEach(k=>{$(k).value=sel[k]||''})
  rows=D.rows.filter(r=>fields.every(k=>!sel[k]||sel[k]===r[k]))
  $('n').textContent=rows.length+' of 184 evaluation days'
  ;[...nav.children].forEach((a,i)=>a.classList.toggle('on',i===page))
  main.innerHTML=rows.length?content():'<h1>No days match.</h1><p>Clear a filter or reset the selection.</p>'
- main.querySelectorAll('.chart').forEach(el=>io.observe(el))
+ main.querySelectorAll('.chart').forEach(el=>{
+   if(lifecycle.has(el.getAttribute('aria-label')))draw(el)
+   else io.observe(el)
+ })
  $('board').value=[24,25,29,feature,pc+12,27,28][page]
  $('inspect').hidden=!rows.length
  if(wasOpen){if(rows.length)openPanel();else closePanel()}
@@ -301,6 +308,7 @@ const controls=document.querySelectorAll('header button,select,#reveal')
 controls.forEach(el=>el.disabled=true)
 onhashchange=null
 unpack().then(pool=>{
+ lifecycle=PlotEngine.application.chartCache({maxIdle:32,maxCanvasBytes:24*1024*1024})
  D.pool=pool
  controls.forEach(el=>el.disabled=false)
  onhashchange=route

@@ -145,5 +145,76 @@
     }catch(error){ready.catch(()=>{});api.dispose();throw error;}
     return api;
   }
-  window.PlotEngine.application=Object.freeze({mount});
+  // One entry per logical chart. Inactive surfaces are evicted oldest first.
+  // The byte budget covers canvas backing pixels, not the JS heap.
+  function chartCache({maxIdle=12, maxCanvasBytes=16*1024*1024}={}) {
+    if (![maxIdle,maxCanvasBytes].every(n=>Number.isSafeInteger(n)&&n>=0))
+      throw RangeError('Use nonnegative integer chart and canvas limits.');
+    const active=new Map(), idle=new Map(), keys=new Map();
+    let bytes=0;
+    function destroy(entry){
+      keys.delete(entry.key);
+      entry.chart.dispose();
+      entry.surface.remove();
+    }
+    function release(host){
+      const entry=active.get(host);
+      if(!entry)return;
+      active.delete(host);
+      entry.click=null;
+      entry.surface.remove();
+      entry.chart.dispatchAction({type:'hideTip'});
+      entry.bytes=Array.from(entry.surface.querySelectorAll('canvas'))
+        .reduce((sum,c)=>sum+c.width*c.height*4,0);
+      idle.set(entry.key,entry);
+      bytes+=entry.bytes;
+      while(idle.size>maxIdle || bytes>maxCanvasBytes){
+        const oldest=idle.values().next().value;
+        idle.delete(oldest.key);
+        bytes-=oldest.bytes;
+        destroy(oldest);
+      }
+    }
+    function show(host,key,revision,options,click){
+      if(!host.isConnected || !host.clientWidth || !host.clientHeight)
+        throw Error('Show charts in a connected, sized element.');
+      if(typeof key!=='string'||!key||typeof revision!=='string'||typeof options!=='function')
+        throw TypeError('Supply a chart key, revision string and option builder.');
+      let entry=keys.get(key);
+      if(entry && !idle.has(key) && active.get(host)!==entry)
+        throw Error('Use distinct keys for simultaneous charts.');
+      if(active.has(host) && active.get(host)!==entry)release(host);
+      entry=keys.get(key);
+      if(entry){
+        if(idle.delete(key))bytes-=entry.bytes;
+        if(entry.surface.parentNode!==host)host.append(entry.surface);
+      }else{
+        const surface=document.createElement('div');
+        surface.style.cssText='width:100%;height:100%';
+        host.append(surface);
+        entry={key,surface,chart:echarts.init(surface,null,{renderer:'canvas'})};
+        keys.set(key,entry);
+        entry.chart.on('click',p=>entry.click?.(p));
+      }
+      active.set(host,entry);
+      entry.click=click;
+      const chart=entry.chart;
+      try{
+        if(chart.getWidth()!==host.clientWidth || chart.getHeight()!==host.clientHeight)
+          chart.resize();
+        if(entry.revision!==revision){
+          chart.setOption(options(),{notMerge:true});
+          entry.revision=revision;
+        }
+      }catch(error){active.delete(host);destroy(entry);throw error;}
+      return chart;
+    }
+    function dispose(){
+      for(const entry of keys.values())destroy(entry);
+      active.clear();idle.clear();bytes=0;
+    }
+    return Object.freeze({show,release,dispose,has:key=>idle.has(key),
+      inspect:()=>({active:active.size,parked:idle.size,bytes})});
+  }
+  window.PlotEngine.application=Object.freeze({mount,chartCache});
 })();
