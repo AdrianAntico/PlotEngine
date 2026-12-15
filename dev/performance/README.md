@@ -48,6 +48,11 @@ do not satisfy the full check. The board runner accepts `--browser-python` for i
 
 ## Dense numeric lines
 
+Use `python dev/performance/profile_line.py /results/current/line1000000` separately
+for a diagnostic comparison of stroke submission, forced readback, shadow removal
+and stroke removal in temporary browser contexts. The last two deliberately change
+pixels and must never count as performance results.
+
 After both runs, use `python dev/performance/verify_lines.py /results/previous /results/current`
 with the same offline browser. It compares the first and zoomed screenshots within each host,
 checks every x and y value, and requires two rendered coordinates per point at 100k and 1M.
@@ -57,6 +62,11 @@ For eligible non-animated canvas lines with two finite numeric columns and no sy
 the initial caption and axis layout uses the first, last and extreme observations.
 The full dataset is applied synchronously before the first visible frame. The final
 line, any later zoom and the exported data retain every observation.
+
+With the built-in continuous value gradient and hidden symbols, the initial
+paint uses the gradient stops directly. Marker colors for tooltips are resolved
+from the same map on access. The check also compares the item and tooltip colors
+at selected points before and after zoom against the previous publication.
 
 ## Large connected tables
 

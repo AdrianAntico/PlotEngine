@@ -2693,6 +2693,50 @@ var viDefinition={
       return Object.assign({},option,{dataset:Array.isArray(option.dataset)?[small]:small});
     }
 
+    // The line consumes the gradient metadata. Only a tooltip or highlight
+    // needs the individual marker colour. Use the renderer's own colour map.
+    function paintDenseDataset(option) {
+      var model=chart.getModel(), s=model.getSeriesByIndex(0), vm=model.getComponent('visualMap');
+      var spec=Array.isArray(option.visualMap)?option.visualMap[0]:option.visualMap;
+      var update={dataset:option.dataset};
+      if(!spec || spec.id!=='vi-theme-value' || spec.show!==false || spec.type!=='continuous' ||
+         spec.seriesIndex!==0 || spec.dimension!==1 || !spec.inRange || Object.keys(spec.inRange).join()!=='color' ||
+         spec.outOfRange || spec.range || spec.target || !vm || typeof vm.targetVisuals?.inRange?.color?.mapValueToVisual!=='function' ||
+         Object.keys(vm.targetVisuals.inRange).join()!=='color' || spec.calculable || spec.pieces || spec.categories ||
+         model.getComponent('visualMap',1) || !s || 'large' in s.option || 'largeThreshold' in s.option ||
+         s.option.sampling!=='none' || s.option.showSymbol!==false || s.option.colorBy==='data') {
+        chart.setOption(update);
+        return;
+      }
+      // Large mode suppresses the per-row visual pass. Limit it to this
+      // update so later option changes, brush and zoom use normal semantics.
+      s.option.large=true;
+      s.option.largeThreshold=50000;
+      try { chart.setOption(update); }
+      finally {
+        delete s.option.large;
+        delete s.option.largeThreshold;
+      }
+      var data=s.getData(), meta=data.getVisual('visualMeta'), get=data.getItemVisual;
+      if(!s.pipelineContext.large || !meta?.length) return;
+      var dim=vm.getDataDimensionIndex(data), clear=data.clearAllVisual;
+      // Drop the lookup when the same data object is restyled or filtered.
+      data.clearAllVisual=function() {
+        this.getItemVisual=get;
+        this.clearAllVisual=clear;
+        return clear.apply(this,arguments);
+      };
+      data.getItemVisual=function(index,key) {
+        var value=get.call(this,index,key);
+        if((key!=='style' && key!=='colorFromPalette') || this.getVisual('visualMeta')!==meta ||
+           !Number.isInteger(index) || index<0 || index>=this.count()) return value;
+        if(key==='colorFromPalette') return false;
+        var v=this.getStore().get(dim,index), map=vm.targetVisuals[vm.getValueState(v)].color;
+        if(!map) return value;
+        return Object.assign({},value,{[this.getVisual('drawType')]:map.mapValueToVisual(v)});
+      };
+    }
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -2740,7 +2784,7 @@ var viDefinition={
       if(layout) {
         receipt.finished=false;
         paintedChart.on('finished',initialFinished);
-        try { chart.setOption({dataset:full.dataset}); }
+        try { paintDenseDataset(full); }
         catch (error) {
           el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'};
           el.setAttribute('data-vi-render','VI_RENDER_INIT');

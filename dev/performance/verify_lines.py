@@ -21,6 +21,19 @@ CHECK = """n => {
   return {points:data.count(), coordinates:line.shape.points.length};
 }"""
 
+COLORS = """() => {
+  const c = echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));
+  const s = c.getModel().getSeriesByIndex(0), d=s.getData();
+  const visual = [];
+  for (const i of [0, 38, 156, 157, 15228, Math.floor(d.count()/2), d.count()-1]) {
+    const color = c.getVisual({seriesIndex:0,dataIndexInside:i}, 'color');
+    const params = s.getDataParams(i);
+    if (!color || color !== params.color) throw Error('Tooltip colour mismatch');
+    visual.push([params.dataIndex, color, params.borderColor, params.value]);
+  }
+  return visual;
+}"""
+
 ZOOM = """() => {
   const c = echarts.getInstanceByDom(document.querySelector('[_echarts_instance_]'));
   const span = () => c.getModel().getComponent('xAxis').axis.scale.getExtent();
@@ -42,6 +55,7 @@ def inspect(browser, folder, n):
         if name == "zoomed":
             result["extent"] = page.evaluate(ZOOM)
         page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+        result[name + "_colors"] = page.evaluate(COLORS)
         result[name] = hashlib.sha256(page.screenshot(timeout=120000)).hexdigest()
     page.close()
     if errors:
