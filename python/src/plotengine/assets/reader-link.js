@@ -128,9 +128,14 @@
       const sums = Object.create(null);
       for (const col of spec.columns) {
         if (!col.numeric || !spec.sort[col.id]) continue;
-        const values = rows.map(i => spec.sort[col.id][i]);
-        sums[col.id] = values.every(v => v != null && Number.isFinite(Number(v)))
-          ? values.reduce((a,v) => a + Number(v), 0) : null;
+        const values = spec.sort[col.id];
+        let sum = 0;
+        for (const i of rows) {
+          const raw = values[i], number = Number(raw);
+          if (raw == null || !Number.isFinite(number)) { sum = null; break; }
+          sum += number;
+        }
+        sums[col.id] = sum;
       }
       const dimensions = fields.map(key => {
         const group = groupRows(key, rows);

@@ -41,9 +41,38 @@
   .pe_mount_evals(value)
 }
 
+# Bound both caches to the most recent layout. Only plain atomic columns
+# can change without changing the JavaScript callback paths.
+.pe_mount_cache <- new.env(parent=emptyenv())
+
+.pe_mount_shape <- function(value) {
+  if (!is.list(value$option)) return(NULL)
+  dataset <- value$option[["dataset"]]
+  if (!is.list(dataset) || !is.list(dataset[["source"]])) return(NULL)
+  source <- dataset[["source"]]
+  fields <- names(source)
+  if (!length(fields) || any(lengths(source)>100000L) || anyNA(fields) || any(!nzchar(fields)) ||
+      !identical(names(attributes(source)), "names") ||
+      !all(vapply(source, function(x) typeof(x) %in% c("integer","double","logical","character") && is.null(attributes(x)), TRUE))) return(NULL)
+  value$option$dataset$source <- fields
+  value
+}
+
 .pe_mount_evals <- function(value) {
+  shape <- .pe_mount_shape(value)
+  if (!is.null(shape)) {
+    key <- serialize(shape, NULL, version=3)
+    if (identical(key, .pe_mount_cache$eval_key)) {
+      value$evals <- .pe_mount_cache$paths
+      return(value)
+    }
+  }
   paths <- htmlwidgets::JSEvals(value)
   value$evals <- if (length(paths)) lapply(paths, function(path) strsplit(path, ".", fixed=TRUE)[[1L]]) else list()
+  if (!is.null(shape) && length(key) <= 262144L) {
+    .pe_mount_cache$paths <- value$evals
+    .pe_mount_cache$eval_key <- key
+  }
   value
 }
 
@@ -187,6 +216,32 @@
 }
 
 .pe_mount_json <- function(record) {
+  if (length(record$charts) != 1L || nchar(record$markup, type="bytes") > 65536L)
+    return(.pe_mount_encode(record))
+  value <- record$charts[[1L]]$value
+  shape <- .pe_mount_shape(value)
+  if (is.null(shape)) return(.pe_mount_encode(record))
+  source <- value$option$dataset$source
+  record$charts[[1L]]$value <- shape
+  key <- serialize(record, NULL, version=3)
+  if (identical(key, .pe_mount_cache$wire_key))
+    return(paste0(.pe_mount_cache$left, .pe_mount_encode(source), .pe_mount_cache$right))
+  record$charts[[1L]]$value <- value
+  wire <- .pe_mount_encode(record)
+  if (length(key) > 262144L || nchar(wire, type="bytes") > 1048576L) return(wire)
+  # Split only an unambiguous, byte-identical source. Keep no row vectors.
+  field <- '"source":'
+  token <- paste0(field, .pe_mount_encode(source))
+  hits <- gregexpr(token, wire, fixed=TRUE)[[1L]]
+  if (length(hits) == 1L && hits[1L] > 0L) {
+    .pe_mount_cache$left <- substr(wire, 1L, hits[1L]+nchar(field)-1L)
+    .pe_mount_cache$right <- substring(wire, hits[1L]+nchar(token))
+    .pe_mount_cache$wire_key <- key
+  }
+  wire
+}
+
+.pe_mount_encode <- function(record) {
   attr(record, "TOJSON_ARGS") <- vi_json_args()
   text <- as.character(htmlwidgets:::toJSON(list(x=record)))
   if (!startsWith(text, "{\"x\":") || !endsWith(text, "}")) stop("VI_MOUNT: serializer wrapper changed", call.=FALSE)

@@ -190,3 +190,23 @@ test_that("mount and update payload cost stays with serialization, not a table c
     mount_seconds, update_seconds, copy_seconds, n
   ))
 })
+
+
+test_that("reusing the last mount never changes a callback, label or value", {
+  for (i in 1:6) {
+    d <- data.table::data.table(region=c("A", paste0("B\\\"",i)), units=c(1/3, i*1.01))
+    widget <- Bars(d, "region", "units", animation=i>3)
+    mounted <- Mount(widget)
+    record <- unclass(mounted)
+    record$json <- NULL
+    expect_identical(mounted$json, PlotEngine:::.pe_mount_encode(record))
+    value <- record$charts[[1]]$value
+    paths <- value$evals
+    value$evals <- NULL
+    expected <- lapply(htmlwidgets::JSEvals(value), function(x) strsplit(x, ".", fixed=TRUE)[[1]])
+    expect_identical(paths, expected)
+  }
+  for (x in list(as.Date("2020-01-01"), htmlwidgets::JS("function(x){return x}"), list(1), matrix(1))) {
+    expect_null(PlotEngine:::.pe_mount_shape(list(option=list(dataset=list(source=list(x=x))))))
+  }
+})

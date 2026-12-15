@@ -65,7 +65,8 @@ credentials, private conversations or protected evaluation material.
 ## Performance is a release criterion
 
 A 10/10 claim requires a passing [PRF workload](examples/decomposition/README.md#performance-qualification-prf)
-and release-to-release evidence on the supported configurations. Re-run it when
+and the [four-engine scale checks](dev/performance/README.md) in both R and
+Python, with release-to-release evidence on the supported configurations. Re-run it when
 changing publication, validation, asset transport, browser updates, or any of
 the four installed engines. Archive raw receipts outside the checkout. An old
 ledger or a green unit suite alone cannot establish current performance.
