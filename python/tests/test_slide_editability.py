@@ -340,3 +340,17 @@ def test_libreoffice_24_and_25_keep_box_and_rose(tmp_path):
     assert all(item['rose_angle_72'] for item in (record['24.2.7.2']['rose'], record['25.2.7.2']['rose']))
     (tmp_path / 'lo-box-rose.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     Path('/tmp/plotengine-box-rose-lo.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+
+
+@pytest.mark.parametrize("kind", ["bar", "line"])
+def test_inline_categories_keep_labels_and_values(tmp_path, kind):
+    path = tmp_path / "monthly sales.pptx"
+    chart = pe.NativeChart(
+        XAxisParams=pe.XAxisParams(type="category", data=["Jan", "Feb"]),
+        YAxisParams=pe.YAxisParams(type="value"),
+        SeriesParams=pe.SeriesParams(type=kind, name="Orders", data=[1.3, 2]))
+    _export(chart, path)
+    obj = next(s.chart for s in Presentation(str(path)).slides[0].shapes if s.has_chart)
+    assert obj.series[0].name == "Orders"
+    assert obj.series[0].values == (1.3, 2)
+    assert [x.label for x in obj.plots[0].categories] == ["Jan", "Feb"]

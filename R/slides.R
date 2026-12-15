@@ -1,4 +1,4 @@
-# PowerPoint slides/1. R validates arguments, saves the chart, and runs
+# PowerPoint slides/1. R validates arguments, encodes a component, and runs
 # python -m plotengine.slides. The writer is Python; the manifest says so.
 
 .pe_slides_stop <- function(code, message) stop(paste0(code, ": ", message), call.=FALSE)
@@ -78,15 +78,25 @@ SlideTargetParams <- function(path, index) {
 
 .pe_slides_component <- function(chart) {
   if(is.character(chart) && length(chart)==1L && !is.na(chart) && nzchar(chart) && file.exists(chart) && !dir.exists(chart))
-    return(normalizePath(chart, winslash="/", mustWork=TRUE))
+    if (tolower(tools::file_ext(chart))=="rds") chart <- Open(chart)
+    else return(normalizePath(chart, winslash="/", mustWork=TRUE))
   if(!inherits(chart, c("vi_visualization","vi_chart","vi_board","vi_tabs","vi_sections")))
     .pe_slides_stop("SLIDES_TARGET", "component requires a retained chart or a saved PlotEngine archive")
-  saved <- tempfile(fileext=".rds")
-  Save(chart, saved)
   table <- NULL
   if(inherits(chart, "vi_visualization") && is.list(chart$prepared) && is.data.frame(chart$prepared$data))
     table <- chart$prepared$data
-  if(is.null(table)) return(saved)
+  if(is.null(table)) {
+    if(!inherits(chart, "vi_chart"))
+      .pe_slides_stop("SLIDES_UNSUPPORTED", "Export one chart at a time. Use AddToSlide for multiple charts.")
+    option <- PlotOption(chart)
+    callbacks <- htmlwidgets::JSEvals(option)
+    if(any(grepl("\\.(formatter|valueFormatter)$", callbacks)))
+      .pe_slides_stop("SLIDES_UNSUPPORTED", "Remove JavaScript formatters or supply a static chart.")
+    path <- tempfile(fileext=".json")
+    writeLines(.pe_mount_encode(list(contract="plotengine.slides.component", version=1L,
+      family="NativeChart", option=option)), path, useBytes=TRUE)
+    return(path)
+  }
   spec <- chart$specification
   option <- tryCatch(PlotOption(chart), error=function(e) NULL)
   family <- "Lines"
@@ -141,7 +151,7 @@ SlideTargetParams <- function(path, index) {
     rose <- unlist(lapply(series, function(item) if(is.list(item)) item$roseType else NULL))
     if(length(rose)) flags$rose <- rose[[1]]
   }
-  payload <- list(contract="plotengine.slides.component", version=1L, family=family, roles=roles, columns=columns, saved_rds=saved, option_flags=flags)
+  payload <- list(contract="plotengine.slides.component", version=1L, family=family, roles=roles, columns=columns, option_flags=flags)
   if(is.list(spec) && is.character(spec$id) && length(spec$id)==1L) payload$id <- spec$id
   path <- tempfile(fileext=".json")
   jsonlite::write_json(payload, path, auto_unbox=TRUE, null="null", digits=NA)
@@ -166,7 +176,7 @@ SlideTargetParams <- function(path, index) {
   args <- c(args, "--options", paste0("@", options_file))
   if(isTRUE(overwrite)) args <- c(args, "--overwrite")
   err <- tempfile()
-  out <- suppressWarnings(system2(python, args, stdout=TRUE, stderr=err))
+  out <- suppressWarnings(system2(python, shQuote(args), stdout=TRUE, stderr=err))
   status <- attr(out, "status")
   if(is.null(status)) status <- 0L
   if(status!=0L) {
@@ -190,7 +200,7 @@ SlideCapabilities <- function(family=NULL, kind=NULL) {
   if(!is.null(family)) args <- c(args, "--family", family)
   if(!is.null(kind)) args <- c(args, "--kind", kind)
   err <- tempfile()
-  out <- suppressWarnings(system2(python, args, stdout=TRUE, stderr=err))
+  out <- suppressWarnings(system2(python, shQuote(args), stdout=TRUE, stderr=err))
   status <- attr(out, "status")
   if(is.null(status)) status <- 0L
   if(status!=0L) {

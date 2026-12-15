@@ -754,12 +754,49 @@ def _plot_of(item):
     return item.get('type') or 'other'
 
 
+def _inline_cartesian(option):
+    """Translate unambiguous inline category series for the ordinary slide planner."""
+    from .core import Chart
+    series = _series_list(option)
+    kinds = {s.get("type") for s in series}
+    if kinds not in ({"bar"}, {"line"}) or option.get("dataset") or option.get("timeline"):
+        return None
+    axes = [_axis(option.get(k)) for k in ("xAxis", "yAxis")]
+    horizontal = axes[1].get("type") == "category"
+    category, value = axes[::-1] if horizontal else axes
+    labels = category.get("data")
+    if (category.get("type") != "category" or value.get("type", "value") != "value"
+            or not isinstance(labels, list) or not labels or (horizontal and kinds == {"line"})
+            or any(not isinstance(v, (str, int, float)) for v in labels)
+            or any(axis.get("inverse") for axis in axes)):
+        return None
+    columns = {"Category": [str(label) for label in labels]}
+    items = []
+    for i, item in enumerate(series):
+        values = item.get("data")
+        if (not isinstance(values, list) or len(values) != len(labels)
+                or item.get("encode") or item.get("coordinateSystem") not in (None, "cartesian2d")
+                or any(v is not None and type(v) not in (int, float) for v in values)):
+            return None
+        key = f"Series {i + 1}"
+        columns[key] = pl.Series(key, values, dtype=pl.Float64)
+        encode = dict(x=key, y="Category") if horizontal else dict(x="Category", y=key)
+        items.append(dict(item, encode=encode))
+    family = "Bars" if kinds == {"bar"} else "Lines"
+    return Chart(dict(option, series=items), datasets={"data": pl.DataFrame(columns)},
+                 recipe={"family": family, "args": {"orientation": "horizontal" if horizontal else "vertical"}})
+
+
 def _plan_native(chart):
     """Return ('native', plan) or ('fallback', reason)."""
     option = chart._option
     recipe = chart._recipe or {}
     family = _resolve_family(chart)
-    args = recipe.get('args') or {}
+    if family == "PlotOption" and not getattr(chart, "_frames", None):
+        inline = _inline_cartesian(option)
+        if inline is not None:
+            return _plan_native(inline)
+    args = recipe.get("args") or {}
     mapping = recipe.get('mapping') or {}
     series = _series_list(option)
     notes = []
@@ -1953,8 +1990,11 @@ def _load_component(path: Path):
     if zipfile.is_zipfile(path):
         from .lifecycle import Open
         return Open(path)
-    payload = json.loads(path.read_text(encoding='utf-8'))
-    if payload.get('contract') != 'plotengine.slides.component':
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise SlidesError("SLIDES_TARGET", "Open RDS files in R with Open() before slide export. Supply a PlotEngine archive or slides component.") from exc
+    if not isinstance(payload, dict) or payload.get('contract') != 'plotengine.slides.component':
         raise SlidesError('SLIDES_TARGET', 'component file is not a PlotEngine archive or slides component')
     return _component_from_json(payload)
 
@@ -1962,7 +2002,13 @@ def _load_component(path: Path):
 def _component_from_json(payload):
     """Rebuild a chart from the R bridge's column document."""
     import plotengine as pe
-    columns = payload.get('columns') or {}
+    if payload.get("family") == "NativeChart":
+        from .core import Chart
+        option = payload.get("option")
+        if not isinstance(option, dict):
+            raise SlidesError("SLIDES_TARGET", "NativeChart needs a chart option object.")
+        return Chart(option)
+    columns = payload.get("columns") or {}
     data = {}
     for name, column in columns.items():
         kind = column.get('type')

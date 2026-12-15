@@ -91,3 +91,29 @@ test_that("R pptx export matches the Python object inventory for one saved chart
   expect_identical(payload$name, "PlotEngine:shared:chart")
   expect_true(any(grepl("0\\.30000000000000004|0\\.3", payload$values)))
 })
+
+test_that("NativeChart, saved R charts and data-backed charts survive spaced slide paths", {
+  folder <- tempfile("project folder ")
+  dir.create(folder)
+  deck <- file.path(folder,"output deck.pptx")
+  saved <- file.path(folder,"native chart.rds")
+  chart <- NativeChart(SeriesParams=SeriesParams(type="bar", name="Orders", data=c(1.3,2)),
+    XAxisParams=XAxisParams(type="category", data=c("Jan","Feb")),
+    YAxisParams=YAxisParams(type="value"))
+  Save(chart, saved)
+  expect_identical(Export(chart, deck, format="pptx")$editability, "native")
+  target <- SlideTargetParams(deck, 0L)
+  frame <- PptxFrameParams(0L, 0L, 2000000L, 1500000L)
+  expect_identical(AddToSlide(saved, target, frame)$editability, "native")
+  bars <- Bars(data.frame(month=c("Jan","Feb"), Orders=c(3,4)), x="month", y="Orders")
+  expect_identical(AddToSlide(bars, target, frame)$editability, "native")
+  checked <- .pe_slides_py(PlotEngine:::.pe_slides_python(), c(
+    "from pptx import Presentation",
+    paste0("deck = Presentation(", jsonlite::toJSON(deck, auto_unbox=TRUE), ")"),
+    "charts = [s.chart for s in deck.slides[0].shapes if s.has_chart]",
+    "assert [c.series[0].values for c in charts] == [(1.3,2),(1.3,2),(3,4)]",
+    "assert all([x.label for x in c.plots[0].categories] == ['Jan','Feb'] for c in charts)",
+    "assert all(c.series[0].name == 'Orders' for c in charts)",
+    "print('verified')"))
+  expect_identical(checked, "verified")
+})

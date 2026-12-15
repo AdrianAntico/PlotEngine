@@ -46,6 +46,18 @@ do not satisfy the full check. The board runner accepts `--browser-python` for i
   Inspect the individual JSON files for ranges, CPU-independent work counts and local outliers.
 
 
+## Dense numeric lines
+
+After both runs, use `python dev/performance/verify_lines.py /results/previous /results/current`
+with the same offline browser. It compares the first and zoomed screenshots within each host,
+checks every x and y value, and requires two rendered coordinates per point at 100k and 1M.
+These checks are outside the timed run.
+
+For eligible non-animated canvas lines with two finite numeric columns and no symbols,
+the initial caption and axis layout uses the first, last and extreme observations.
+The full dataset is applied synchronously before the first visible frame. The final
+line, any later zoom and the exported data retain every observation.
+
 ## Large connected tables
 
 For a large single-select linked table in an offline Display, PlotEngine compresses

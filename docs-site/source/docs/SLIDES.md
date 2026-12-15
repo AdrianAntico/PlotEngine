@@ -21,6 +21,28 @@ Install the optional writer with `pip install plotengine[slides]`
 (`python-pptx>=1.0.2,<2`). Importing PlotEngine does not require it. Calling
 the slide functions without it raises `SLIDES_UNAVAILABLE`.
 
+## Export an R chart to an editable slide
+
+Set `PLOTENGINE_PYTHON` to the Python executable with the matching
+`plotengine[slides]` installation. With a category axis and one numeric
+value per label, an inline bar or line chart can carry its values into
+the PowerPoint workbook.
+
+```r
+library(PlotEngine)
+orders <- NativeChart(
+  XAxisParams = XAxisParams(type = "category", data = c("Jan", "Feb")),
+  YAxisParams = YAxisParams(type = "value"),
+  SeriesParams = SeriesParams(type = "bar", name = "Orders", data = c(12, 18))
+)
+receipt <- Export(orders, "Monthly orders.pptx", format = "pptx")
+receipt$objects[[1]]$editability_class
+```
+
+For an R archive use `Open("orders.rds")` in R. The bridge sends the chart
+options to the writer. The writer cannot read R serialization directly.
+For complex options check the manifest before promising editable output.
+
 ## Constructors
 
 ```python

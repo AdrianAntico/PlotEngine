@@ -2665,6 +2665,34 @@ var viDefinition={
       });
     }
 
+    // Measure automatic chrome with the real numeric extents. Only the
+    // synchronous layout pass sees this scaffold, never the public model.
+    function lineLayout(option) {
+      function one(v) { return Array.isArray(v) ? (v.length===1 ? v[0] : null) : v; }
+      var series=one(option.series), ds=one(option.dataset);
+      if(!series || series.type!=='line' || series.data || series.stack || series.showSymbol!==false ||
+         series.endLabel?.show || series.label?.show || series.markLine || series.markArea || series.markPoint ||
+         option.animation!==false || option.options || !ds || !ds.source || ds.transform || option.graphic ||
+         option.timeline || option.baseOption || Array.isArray(option.media) && option.media.some(m=>m?.option?.series || m?.option?.dataset) ||
+         one(option.xAxis)?.type!=='value' || one(option.yAxis)?.type!=='value' ||
+         !Array.isArray(option.media || []) || !Array.isArray(ds.dimensions) || ds.dimensions.length!==2 || !series.encode) return;
+      var src=ds.source, x=src[series.encode.x], y=src[series.encode.y];
+      if(!Array.isArray(x) || !Array.isArray(y) || x.length<50000 || x.length!==y.length ||
+         Object.keys(src).length!==2 || x===y) return;
+      var loX=0,hiX=0,loY=0,hiY=0;
+      for(var i=0;i<x.length;i++){
+        if(!Number.isFinite(x[i])||!Number.isFinite(y[i])) return;
+        if(x[i]<x[loX])loX=i;
+        if(x[i]>x[hiX])hiX=i;
+        if(y[i]<y[loY])loY=i;
+        if(y[i]>y[hiY])hiY=i;
+      }
+      var indices=[0,loX,hiX,loY,hiY,x.length-1].sort((a,b)=>a-b);
+      var source=Object.fromEntries(Object.keys(src).map(k=>[k,indices.map(i=>src[k][i])]));
+      var small=Object.assign({},ds,{source:source});
+      return Object.assign({},option,{dataset:Array.isArray(option.dataset)?[small]:small});
+    }
+
     function initChart(x, controls) {
       var initOpts = plainInit(controls.init);
       initOpts.renderer = controls.renderer || "canvas";
@@ -2692,7 +2720,9 @@ var viDefinition={
       var paintedChart=chart, receipt={chart:chart,finished:false};initialPaint=receipt;
       function initialFinished(){receipt.finished=true;paintedChart.off('finished',initialFinished);}
       paintedChart.on('finished',initialFinished);
-      try { chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true}); }
+      var full=shownOption((x && x.option) || {}, controls, true);
+      var layout=lastWidth>0 && lastHeight>0 && initOpts.renderer==='canvas' && !controls.on?.length && lineLayout(full);
+      try { chart.setOption(layout || full, {notMerge: true}); }
       catch (optionError) { el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'}; el.setAttribute('data-vi-render','VI_RENDER_INIT'); throw optionError; }
       viMarkPaint(el, chart, lastShown);
       motionFrom = (x && x.option) || null;
@@ -2706,6 +2736,17 @@ var viDefinition={
       appliedHeight = chart.getHeight();
       if (lastWidth > 0 && lastHeight > 0) {
         resizeTo(lastWidth, lastHeight);
+      }
+      if(layout) {
+        receipt.finished=false;
+        paintedChart.on('finished',initialFinished);
+        try { chart.setOption({dataset:full.dataset}); }
+        catch (error) {
+          el.__viPaint={ok:false,empty:false,missing:[],code:'VI_RENDER_INIT'};
+          el.setAttribute('data-vi-render','VI_RENDER_INIT');
+          throw error;
+        }
+        viMarkPaint(el,chart,full);
       }
       mark(controls, bound, connected);
       observe();
