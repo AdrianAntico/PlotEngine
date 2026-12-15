@@ -73,6 +73,14 @@ ignoring random document identifiers while preserving their relationships.
 python examples/decomposition/verify_bundle.py previous/index.html run-1/index.html
 ```
 
+Run `python examples/decomposition/trace_bars.py run-1/index.html` to time
+the 90 selector builds on the saved values. Input preparation, comparison of
+mounted records and the separate cold layout count are outside the timer.
+The temporary borrowed-design run is a diagnostic for copy cost. Simple
+two-column categorical bars reuse up to 32 data-free layouts per thread.
+Each call still validates and encodes current rows. Grouped, layered and
+custom-theme charts go through the full compiler.
+
 For many linked displays, keep a single bundle per publication.
 
 ```python

@@ -375,7 +375,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
                 scoped=scoped.with_columns(pl.lit(str(l['native']['id'])).alias(field))
                 entry['id']=identity(scoped,[field,group],kind='series')[0]
             series.append(entry)
-    semantic=registry.get(design) if isinstance(design,str) and registry else design if isinstance(design,dict) else {}
+    semantic=selected
     if semantic and semantic.get('labels','auto')!='auto':
         for entry in series:entry['label']=dict(show=semantic['labels']=='all')
     dense=max((sub.height for sub in groups),default=0)>240 and any(s['type']=='line' for s in series)
@@ -518,7 +518,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     # Null optional constructor arguments remain explicit and portable.
     controls=dict(renderer='canvas',theme=theme_name(selected.get('mode') if isinstance(selected,dict) else None),update='replace',connect=False)
     if selection_group:controls['group']=selection_group
-    if isinstance(design,str) and registry and registry.inspect(design)['kind']=='theme':controls.update(theme=design,registerTheme=dict(name=design,theme=registry.inspect(design).get('native') or {}))
+    if isinstance(design,str) and registry and registry._read_record(design)['kind']=='theme':controls.update(theme=design,registerTheme=dict(name=design,theme=registry.inspect(design).get('native') or {}))
     c=Chart(option,controls=controls,metadata=dict(contract='plotengine.payload',version='0.1.1',roles=dict(x=XVar,y=ys),schema=schema),
             recipe=recipe,datasets={'data':original},width=width,height=height,designs=registry)
     c=c._customize(native=native,**settings)

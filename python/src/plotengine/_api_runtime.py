@@ -2,6 +2,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from copy import deepcopy, copy
+from threading import local
 import re, math
 from ._configuration import UNSET,ComponentsParams,Configuration,SCHEMA,_native,_configuration,_shape_matches,_resolve_target,_has_assignments
 from .design import merge, native_overlay
@@ -394,7 +395,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
             # option here would overwrite unrelated authored series leaves.
             label_requests=[entry for entry in _series(patch) if isinstance(entry.get('label'),dict)]
             if label_requests and result._recipe.get('design'):
-                definition=result._designs.inspect(result._recipe['design'])
+                definition=result._designs._read_record(result._recipe['design'])
                 entries=list(_series(result._option));media_defaults={}
                 for at,entry in enumerate(entries):
                     request=next((p for p in label_requests if p.get('id')==entry.get('id')),None) if entry.get('id') else next((p for i,p in enumerate(_series(patch)) if i==at and isinstance(p.get('label'),dict)),None)
@@ -435,7 +436,7 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
         # component fields or a recompilation of supplied observations.
         from .design import design_option
         from .theme_application import apply_theme_appearance
-        definition=result._designs.inspect(result._recipe['design'])
+        definition=result._designs._read_record(result._recipe['design'])
         defaults=design_option(definition.get('settings') or definition)
         for key in ('title','legend','tooltip','toolbox','dataZoom','visualMap'):
             current=result._option.get(key)
@@ -471,6 +472,72 @@ def _updated_chart(chart,patch,*,constructing=False,replace_merge=()):
     authored=patch.get('calendar') if isinstance(patch,dict) else None
     result._option=release_calendar_fill(result._option,authored)
     return result
+
+def _bar_key(values, table, x, y):
+    """Only cache plain categorical layouts. Never capture supplied rows."""
+    import polars as pl
+    from .design import _chart_defaults
+    if (type(x) is not str or type(y) is not str or x == y or
+            table.columns != [x, y] or table[x].dtype != pl.String or
+            type(values.get("theme")) is not str or values["theme"] not in _chart_defaults()):
+        return None
+
+    # Restrict reuse to scalar presentation and typed visibility settings.
+    # Grouping, linked identities, layers, formatters and custom themes go
+    # through the full compiler. Include types to distinguish False from 0.
+    signature = []
+    for name, value in values.items():
+        if name == "data":
+            continue
+        if name in ("x","y","width","height","theme","animation","y_axis"):
+            if type(value) not in (str,int,bool) or (type(value) is str and len(value)>256):
+                return None
+            signature.append((name,type(value),value))
+        elif name == "layers" and type(value) is tuple and not value:
+            continue
+        elif name == "display" and value is None:
+            continue
+        elif name in ("label","title","toolbox","dataZoom"):
+            items = value if type(value) is list else [value]
+            options = []
+            for item in items:
+                if (not isinstance(item,Configuration) or set(item._values)!={"show"}
+                        or type(item._values["show"]) is not bool):
+                    return None
+                options.append((type(item),item._name,item._values["show"]))
+            signature.append((name,type(value),tuple(options)))
+        else:
+            return None
+    # Row count controls label density, bar widths and responsive media.
+    # Cardinality controls the short-category tick policy.
+    return (_chart_defaults(),tuple(signature),str(table[y].dtype),table.height,
+            table[x].n_unique()<=8)
+
+
+# A thread's publishers can reuse up to 32 data-free templates.
+_bar_local = local()
+
+
+def _bar_from_layout(template, data, x, y):
+    from ._data import transport
+    source,_ = transport(data,[x,y])
+    chart = deepcopy(template, {id(template._designs):template._designs})
+    chart._option["dataset"][0]["source"] = source
+    chart._datasets = {"data":data}
+    return chart
+
+
+def _remember_bar(layouts, key, chart):
+    # Strip observations before copying so even the first call on a large
+    # frame never duplicates its columns or retains the originating frame.
+    template = copy(chart)
+    template._datasets = {}
+    dataset, = chart._option["dataset"]
+    template._option = dict(chart._option,dataset=[dict(dataset,source={})])
+    if len(layouts)>=32:
+        del layouts[next(iter(layouts))]
+    layouts[key] = deepcopy(template, {id(chart._designs):chart._designs})
+
 
 def _construct(family,values):
     from .core import Chart
@@ -518,6 +585,12 @@ def _construct(family,values):
         return _construct(family,child)
     composed=compose_groups(build_group,data,values.get('group'),values.get('display'),{},series=True,family=family)
     if composed is not None:return composed
+    key = _bar_key(values, data, x, y) if family == "Bars" else None
+    if key is not None:
+        if not hasattr(_bar_local,"layouts"):
+            _bar_local.layouts = {}
+        if key in _bar_local.layouts:
+            return _bar_from_layout(_bar_local.layouts[key],data,x,y)
     kind={'Lines':'line','Bars':'bar','Areas':'area','Points':'scatter'}[family]
     encoded=[]
     for l in layers:
@@ -554,10 +627,12 @@ def _construct(family,values):
     if chart._recipe is not None:chart._recipe['native']=merge(chart._recipe.get('native',{}),patch)
     from .theme_application import apply_theme_appearance
     if chart._recipe and chart._recipe.get('design'):
-        theme_record=chart._designs.inspect(chart._recipe['design'])
+        theme_record=chart._designs._read_record(chart._recipe['design'])
         chart._option=apply_theme_appearance(chart._option,theme_record.get('native') or {},chart._recipe.get('args') or {},chart._recipe)
     config=_patch(chart._option,values,SCHEMA['public_api']['charts'][family]['components'])
     if config:chart=_updated_chart(chart,config,constructing=True)
+    if key is not None:
+        _remember_bar(_bar_local.layouts,key,chart)
     return chart
 
 def _keep_mounted_initialization(edited,template):

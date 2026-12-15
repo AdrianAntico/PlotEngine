@@ -549,7 +549,7 @@ class Chart:
             selected_name=values.get('design',self._recipe.get('design'))
             if isinstance(selected_name,str) and selected_name in active:
                 from .theme_application import apply_theme_appearance, clear_theme_series_appearance
-                definition=active.inspect(selected_name)
+                definition=active._read_record(selected_name)
                 if definition.get('kind')=='theme':
                     supplied_dataset=out.get('dataset',_UNSET)
                     previous_name=self._recipe.get('design')
