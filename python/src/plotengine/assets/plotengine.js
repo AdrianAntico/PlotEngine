@@ -2698,6 +2698,13 @@ var viDefinition={
     function paintDenseDataset(option) {
       var model=chart.getModel(), s=model.getSeriesByIndex(0), vm=model.getComponent('visualMap');
       var spec=Array.isArray(option.visualMap)?option.visualMap[0]:option.visualMap;
+      // Measuring the gradient bounds rebuilds the path proxy. Detach the
+      // layout canvas so that measurement cannot append the entire line
+      // to the live stroke. The painter attaches its context for drawing.
+      var view=chart.getViewOfSeriesModel(s);
+      view.group.traverse(function(node) {
+        if(node.type==='ec-polyline') node.path?.setContext(null);
+      });
       var update={dataset:option.dataset};
       if(!spec || spec.id!=='vi-theme-value' || spec.show!==false || spec.type!=='continuous' ||
          spec.seriesIndex!==0 || spec.dimension!==1 || !spec.inRange || Object.keys(spec.inRange).join()!=='color' ||

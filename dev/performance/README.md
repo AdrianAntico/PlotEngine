@@ -67,6 +67,11 @@ With the built-in continuous value gradient and hidden symbols, the initial
 paint uses the gradient stops directly. Marker colors for tooltips are resolved
 from the same map on access. The check also compares the item and tooltip colors
 at selected points before and after zoom against the previous publication.
+It also compares the resized chart and counts canvas commands on initial paint.
+The continuous stress fixture must produce exactly one large stroke with one
+subpath. During layout a gradient bounds calculation can rebuild the line.
+Detaching the old canvas from the renderer's path proxy before installing the
+full dataset keeps that measurement out of the visible stroke.
 
 ## Large connected tables
 

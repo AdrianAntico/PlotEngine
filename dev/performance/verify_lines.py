@@ -45,13 +45,51 @@ ZOOM = """() => {
 }"""
 
 
-def inspect(browser, folder, n):
+# Detect a bounds pass leaking the same subpath into the actual stroke.
+# Measure outside timed trials, without changing the canvas calls.
+PATHS = """
+const proto = CanvasRenderingContext2D.prototype;
+const {beginPath, moveTo, lineTo, stroke} = proto;
+const paths = new WeakMap();
+window.largePaths = [];
+proto.beginPath = function(...a) {
+  paths.set(this, {moves:0, lines:0});
+  return beginPath.apply(this,a);
+};
+proto.moveTo = function(...a) {
+  if (paths.has(this)) paths.get(this).moves++;
+  return moveTo.apply(this,a);
+};
+proto.lineTo = function(...a) {
+  if (paths.has(this)) paths.get(this).lines++;
+  return lineTo.apply(this,a);
+};
+proto.stroke = function(...a) {
+  const path = paths.get(this);
+  if (path?.lines > 5000) largePaths.push({...path});
+  return stroke.apply(this,a);
+};
+"""
+
+
+def inspect(browser, folder, n, candidate):
     errors = []
     page = browser.new_page(offline=True, viewport=dict(width=1100, height=600))
+    page.add_init_script(PATHS)
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto((folder / "index.html").as_uri(), timeout=120000)
     result = page.evaluate(CHECK, n)
-    for name in ("initial", "zoomed"):
+    paths = page.evaluate("largePaths")
+    print(folder, paths, flush=True)
+    if candidate and (len(paths) != 1 or paths[0]["moves"] != 1):
+        raise RuntimeError(f"Expected one continuous canvas path, got {paths}")
+    for name in ("initial", "zoomed", "resized"):
+        if name == "resized":
+            page.set_viewport_size(dict(width=900, height=600))
+            page.wait_for_function("""() => {
+              const el = document.querySelector('[_echarts_instance_]');
+              return echarts.getInstanceByDom(el).getWidth() < 900;
+            }""")
         if name == "zoomed":
             result["extent"] = page.evaluate(ZOOM)
         page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
@@ -72,8 +110,8 @@ if __name__ == "__main__":
         browser = pw.chromium.launch()
         for host in ("py", "r"):
             for n in (100000, 1000000):
-                pair = [inspect(browser, root.resolve() / f"line{n}" / host, n)
-                        for root in (args.baseline, args.candidate)]
+                pair = [inspect(browser, root.resolve() / f"line{n}" / host, n, candidate)
+                        for candidate, root in enumerate((args.baseline, args.candidate))]
                 print(host, json.dumps(pair), flush=True)
                 if pair[0] != pair[1]:
                     raise RuntimeError(f"Line fidelity mismatch for {host} at {n}")
