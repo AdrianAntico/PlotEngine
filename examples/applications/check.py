@@ -14,6 +14,27 @@ cases = [
     ('models', '0.15248', 'Airport', 'EWR', '0.17024')]
 
 
+def check_frames(page):
+    # Browsers suspend animation frames in offscreen sandboxed readers.
+    page.locator('iframe[data-pe-reader="DiagramEngine"]').scroll_into_view_if_needed()
+    diagram=page.locator('iframe[data-pe-reader="DiagramEngine"]').element_handle().content_frame()
+    diagram.wait_for_function("""()=>{
+        const box=document.querySelector('.de-canvas')?.getBoundingClientRect();
+        const nodes=[...document.querySelectorAll('.react-flow__node')];
+        const reader=document.querySelector('.de-reader');
+        return box && nodes.length===3 && reader.clientHeight===innerHeight &&
+            getComputedStyle(reader).borderRadius==='0px' && nodes.every(n=>{
+                const r=n.getBoundingClientRect();
+                return r.width>0 && r.top>=box.top-1 && r.bottom<=box.bottom+1 &&
+                    r.left>=box.left-1 && r.right<=box.right+1;
+            });
+    }""")
+    page.locator('iframe[data-pe-reader="TableEngine"]').scroll_into_view_if_needed()
+    table=page.locator('iframe[data-pe-reader="TableEngine"]').element_handle().content_frame()
+    table.wait_for_function("""()=>document.documentElement.scrollHeight<=innerHeight+1 &&
+        document.querySelector('.te-grid').clientHeight>=100""")
+
+
 def investigate(page):
     def select(index,name):
         chart=page.locator('.plotengine').nth(index)
@@ -64,6 +85,7 @@ with sync_playwright() as pw:
         page.evaluate("""()=>{window.changes=0;window.stopListening=plotApplication.subscribe(s=>{
             changes++;s.count=-1});plotApplication.update(0,{backgroundColor:'#101d31'})}""")
         assert page.evaluate('plotApplication.inspect().count>0')
+        check_frames(page)
         if name=='dispatch':
             assert page.evaluate('plotApplication.inspect().count')==initial
             page.get_by_role('button',name='North',exact=True).click()
@@ -86,6 +108,7 @@ with sync_playwright() as pw:
             table=page.frame_locator('[data-pe-reader="TableEngine"]')
             expect(table.locator('.te-search')).to_have_css('background-color',
                 'rgb(255, 255, 255)' if mode=='light' else 'rgb(16, 29, 49)')
+            check_frames(page)
             assert state==page.evaluate('plotApplication.inspect()')
         if name!='dispatch':
             page.get_by_role("button",name="Records",exact=True).click()
@@ -102,6 +125,7 @@ with sync_playwright() as pw:
         page.set_viewport_size({"width":390,"height":860})
         page.wait_for_function("""()=>[...document.querySelectorAll('.plotengine')].every(el=>
             el.clientWidth>0&&el.clientWidth<390&&echarts.getInstanceByDom(el)?.getWidth()===el.clientWidth)""")
+        check_frames(page)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),name
         page.evaluate('plotApplication.dispose();plotApplication.dispose()')
         assert page.locator('[data-pe-application] > *').count()==0

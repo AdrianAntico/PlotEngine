@@ -5,6 +5,45 @@
     if (event.source !== parent || event.data?.peDisplay !== 1) return;
     Promise.resolve().then(() => fn(event.data)).catch(e => send({error: e.message}));
   });
+  // Only the embedded reader owns its viewport. Let the grid own row scrolling.
+  const sheet=document.createElement('style');
+  sheet.textContent=`
+    html {scrollbar-color:#647d99 transparent;scrollbar-width:thin}
+    .diagramengine-embed .de-app.de-reader {
+      height:100vh!important;max-height:none;min-height:0;border-radius:0;border:0;
+    }
+
+    .te-wrap:has(>.te-grid-host) {padding:0}
+    .te-wrap>.te-grid-host {margin:0;border-radius:0}
+    .te-wrap:has(>.te-grid-host[data-layout="normal"]) {
+      height:100vh;box-sizing:border-box;
+    }
+    .te-wrap>.te-grid-host[data-layout="normal"] {
+      display:flex;flex-direction:column;height:100%;box-sizing:border-box;
+    }
+    .te-wrap>.te-grid-host[data-layout="normal"]>.te-toolbar {flex:none}
+    .te-wrap>.te-grid-host[data-layout="normal"]>.te-grid {
+      flex:1 1 auto;min-height:100px;height:auto;
+    }
+  `;
+  document.head.append(sheet);
+  const diagram=document.querySelector('[data-de-mount]');
+  let fit;
+  if(diagram){
+    let pending;
+    fit=()=>{
+      cancelAnimationFrame(pending);
+      pending=requestAnimationFrame(()=>{
+        // Open replaces the canvas. Fit after its own resize observer has run.
+        pending=requestAnimationFrame(()=>{
+          if(diagram.clientWidth && diagram.clientHeight)
+            diagram.diagramEngine.Fit().catch(error=>send({error:error.message}));
+        });
+      });
+    };
+    new ResizeObserver(fit).observe(diagram);
+    fit();
+  }
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
     const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
@@ -177,7 +216,8 @@
       } else {
         doc.title = fill(doc.title);
         for (const node of doc.nodes) node.label = fill(node.label);
-        document.querySelector('[data-de-mount]').diagramEngine.Open(JSON.stringify(doc));
+        diagram.diagramEngine.Open(JSON.stringify(doc));
+        fit();
       }
     });
   }
