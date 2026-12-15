@@ -1,0 +1,128 @@
+"""Build from day.csv with installed plotengine[connected] and numpy."""
+import json, sys, calendar, re
+from pathlib import Path
+from html import unescape
+import numpy as np
+import polars as pl
+import plotengine as pe
+import tableengine as te
+import textengine as tx
+import diagramengine as de
+
+here=Path(__file__).resolve().parent
+out=Path(sys.argv[1]).resolve()
+out.parent.mkdir(parents=True,exist_ok=True)
+data=pl.read_csv(here/'day.csv')
+assert data.height==731 and (data['casual']+data['registered']).equals(data['cnt'])
+def col(k): return data[k].to_numpy()
+names=['Temperature','Humidity','Wind','Weather','Workday','Workday heat','Saturday','Sunday','Trend','Winter cycle','Summer cycle','Heat curve']
+units=['normalized','%','normalized','code 1–3','0 or 1','normalized','0 or 1','0 or 1','days','cosine','sine','squared distance']
+t=col('temp')
+phase=2*np.pi*(col('instant')-1)/365.25
+X=np.column_stack([t,100*col('hum'),col('windspeed'),col('weathersit'),col('workingday'),t*col('workingday'),col('weekday')==6,col('weekday')==0,col('instant'),np.cos(phase),np.sin(phase),(t-.5)**2])
+cut=547
+Z=(X-X[:cut].mean(0))/X[:cut].std(0)
+# Holiday is redundant given workday and weekend indicators in the training data.
+assert np.linalg.matrix_rank(Z[:cut])==len(names)
+_,s,V=np.linalg.svd(Z[:cut],full_matrices=False)
+V*=np.sign(V[np.arange(len(V)),abs(V).argmax(1)])[:,None]
+P=Z@V.T
+Y=np.column_stack([col('cnt'),col('registered'),col('casual')])
+base=Y[:cut].mean(0)
+B=np.linalg.lstsq(Z[:cut],Y[:cut]-base,rcond=None)[0]
+fit=base+Z@B
+assert np.allclose(fit[:,0],fit[:,1:].sum(1))
+rows=[]
+for i,r in enumerate(data.to_dicts()):
+    if i<cut: continue
+    rows.append(dict(Date=r['dteday'],Month=calendar.month_abbr[r['mnth']],Day='Workday' if r['workingday'] else 'Other',
+        Weather=['Clear','Mist','Rain / snow'][r['weathersit']-1],Actual=r['cnt'],Member=r['registered'],Casual=r['casual'],
+        Estimate=round(fit[i,0],3),Prior=int(Y[i-7,0]),Error=round(Y[i,0]-fit[i,0],3),
+        x=X[i].tolist(),z=Z[i].tolist(),pc=P[i].tolist()))
+print(len(rows),base,abs(Y[cut:,0]-fit[cut:,0]).mean(),abs(Y[cut:,0]-Y[cut-7:-7,0]).mean(),flush=True)
+db=dict(rows=rows,base=base.tolist(),names=names,units=units,b=B.tolist(),v=V.tolist(),
+        variance=(100*s**2/(s@s)).tolist(),mean=X[:cut].mean(0).tolist(),sd=X[:cut].std(0).tolist())
+# Public PlotOption output supplies chart structures. Data and palette change in the browser.
+db['plots']={}
+for fn in [pe.Bars,pe.Lines,pe.Points]:
+    f=pl.DataFrame({'Key':X[cut:,0] if fn==pe.Points else col('dteday')[cut:],'Value':col('cnt')[cut:]})
+    opt=pe.PlotOption(fn(f,'Key','Value',animation=False))
+    db['plots'][opt['series'][0]['type']]={key:opt[key] for key in ('series','xAxis','yAxis')}
+
+notes=[
+('Rider mix','Member rides','Casual rides','Count each ride once. Membership is an observed split.'),
+('Model estimate','Training mean','Signed effects','Sum the standardized contributions and the intercept.'),
+('Remaining gap','Observed rides','Less estimate','Positive errors mean that the model underestimated volume.'),
+('Pilot economics','Added rides','Pilot cost','Use a randomized pilot before committing spend.'),
+('Rider share','Casual %','Member %','Each day has equal weight in the chart. The executive share weights individual rides.'),
+('Feature value','Center and scale','Apply weight','Each contribution compares the day to the training mean.'),
+('Shared signal','Weather inputs','Calendar inputs','Correlated inputs can exchange coefficient weight.'),
+('Training matrix','Standardize','Rotate axes','PCA uses no ride counts and no test dates.'),
+('New day','Frozen axes','Project scores','The selected period cannot change component weights.'),
+('Scorecard','Weather model','Seven-day lag','The weather model sees realized conditions. The lag needs only history.'),
+('Observed weather','Humidity %','Temperature','Temperature uses the supplied normalized scale.'),
+('Interpretation','Observed input','Assumed action','Record what was measured separately from what could be changed.')]
+fields=['Date','Month','Day','Weather','Actual','Member','Casual','Estimate','Prior','Error']
+def board(i):
+    if i<12:
+        extra=['Effect','Input']
+        label=names[i]+' · daily effect'
+        message=(names[i], 'Input − mean', 'Weight × z',notes[5][3])
+    elif i<24:
+        extra=['Score']
+        label='PC'+str(i-11)+' · daily projection'
+        message=('PC '+str(i-11)+' score',names[int(abs(V[i-12]).argmax())], 'Other 11 terms',notes[7+i%2][3])
+    else:
+        label=['Rider split','Fitted split','Baseline gap','Forecast misses','Weather slice','Casual share'][i-24]
+        message=notes[[0,1,2,9,10,4][i-24]]
+    records=[]
+    for r in rows:
+        row={n:r[n] for n in fields}
+        if i<12: row.update(Input=r['x'][i],Effect=r['z'][i]*B[i,0])
+        elif i<24: row.update(Score=r['pc'][i-12])
+        else:
+            extra=[['Member','Casual'],['FitMember','FitCasual'],['VsMean','Unexplained'],['Absolute','LagMiss'],['Humidity','Temp'],['CasualPct','MemberPct']][i-24]
+            pred=base+np.array(r['z'])@B
+            row.update(zip(extra,[[r['Member'],r['Casual']],pred[1:].tolist(),[r['Actual']-base[0],r['Error']],[abs(r['Error']),abs(r['Actual']-r['Prior'])],[r['x'][1],r['x'][0]],[100*r['Casual']/r['Actual'],100*r['Member']/r['Actual']]][i-24]))
+        records.append(row)
+    frame=pl.DataFrame(records).select(list(dict.fromkeys(['Day','Date',*extra,'Actual','Estimate','Error','Prior','Member','Casual','Weather','Month'])))
+    grid=te.Table(frame,ColumnStyleParams=te.ColumnStyleParams(extra+['Estimate','Error'],digits=3,minWidth=125,align='right'))
+    measure=extra[0]
+    bars=[pe.Bars(frame.group_by(field,maintain_order=True).agg(pl.col(measure).mean()),field,measure,
+        animation=False, LabelParams=pe.LabelParams(show=False),TitleParams=pe.TitleParams(show=False),ToolboxParams=pe.ToolboxParams(show=False),
+        DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(show=False))) for field in ['Day','Month','Weather']]
+    text=tx.Text(tx.Heading('{{sum:Actual}} rides on {{count}} days',level=2),
+        tx.Paragraph(message[3]),tx.Paragraph('Search the records below to narrow this evidence panel.'),
+        ThemeParams=tx.ThemeParams(mode='ink'),TypographyParams=tx.TypographyParams(font_family='sans-serif'))
+    nodes=[de.Node(key,title,NodeParams=de.NodeParams(x=x,y=y,width=195,height=62)) for key,title,x,y in
+        [('a',message[0],0,85),('b',message[1],260,15),('c',message[2],260,155)]]
+    diagram=de.Diagram(nodes,[de.Edge('ab','a','b'),de.Edge('ac','a','c')],title=message[0],ThemeParams=de.ThemeParams(mode='ink'))
+    return label,pe.Display([*bars,text,diagram,grid],kind='board',columns=2,link_by=['Day','Month','Weather'],link_aggregate='mean',link_selection='multiple',
+        titles=['Mean '+measure+' by '+key for key in ('day type','month','weather')]+['Reading the records','Calculation',label])
+# Pool exact repeated lines, including minified scripts in the sandboxed readers.
+pool={}
+def pack(record):
+    # Keep sandbox attributes intact. Load the reader document via srcdoc after
+    # mounting so the outer HTML parser does not decode megabytes of attributes.
+    readers=[]
+    def extract(match):
+        readers.append([pool.setdefault(x,len(pool)) for x in unescape(match[1]).splitlines(keepends=True)])
+        return 'src="READER_'+str(len(readers)-1)+'"'
+    record['markup']=re.sub(r'srcdoc="([^"]*)"',extract,record['markup'])
+    assert len(readers)==3
+    return [record,readers]
+db['boards']=[]
+for i in range(30):
+    label,display=board(i)
+    db['boards'].append([label,*pack(json.loads(pe.Mount(display)['json']))])
+    if i%5==0: print(i,len(pool),flush=True)
+db['pool']=list(pool)
+print('pool bytes',sum(map(len,pool)),flush=True)
+# Carry runtime and redistribution notices from an ordinary full-board export.
+from tempfile import TemporaryDirectory
+with TemporaryDirectory() as tmp:
+    html=pe.ExportApplication(display,Path(tmp)/'base.html','<!--plotengine-->').read_text(encoding='utf8')
+    assets=html[html.index('<script>'):html.index('<script type="application/json">')]+html[html.index('<template data-pe-license='):]
+template=(here/'desk.html').read_text(encoding='utf8')
+out.write_text(template.replace('<!--assets-->',assets).replace('<!--analysis-->',json.dumps(db,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')),encoding='utf8')
+print(out,out.stat().st_size)

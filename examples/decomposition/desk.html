@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>District / Demand lab · Capital Bikeshare</title>
+<style>
+*{box-sizing:border-box}html{--bg:#08131d;--panel:#10212f;--ink:#f0f7fa;--line:#254050;--soft:#afc5d3;--a:#5de3c1;--b:#ffb175;--c:#77baff;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+html.light{color-scheme:light;--bg:#edf3f6;--ink:#112839;--panel:white;--soft:#445f70;--a:#007961;--b:#b34708;--c:#1268c4;--line:#c7d7df}
+body{margin:auto;max-width:1720px;padding:0 4vw 48px}header,nav,.row,.tools,.pair,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0 18px}header strong{font-size:22px;letter-spacing:-.7px}header strong:before{content:'◉ ◉';color:var(--a);margin-right:10px;letter-spacing:-2px}small,.sub,p,footer{color:var(--soft)}small,.tag{font-weight:650;letter-spacing:1.5px;font-size:12px;text-transform:uppercase}.tag,a{color:var(--a)}
+button,select,nav a,input{font:600 15px "Segoe UI",sans-serif;padding:9px 12px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:var(--ink);cursor:pointer;max-width:100%}nav{border-block:1px solid var(--line);gap:4px;padding:8px 0}
+nav a{text-decoration:none;border:0;background:none;padding:11px;color:var(--soft)}a:hover,button:hover,select:hover{color:var(--a)}
+nav a.on,.primary{background:var(--a);color:var(--bg)}.primary:hover{color:var(--bg);filter:brightness(1.08)}
+.tools{padding:14px 0;justify-content:flex-start}.tools span{margin-left:auto}label{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+main{min-height:70vh}h1{font-size:clamp(30px,3vw,51px);line-height:1.1;letter-spacing:-1.5px;margin:12px 0}h2{font-size:22px;letter-spacing:-.4px;margin:6px 0}h3{font-size:17px;margin:0 0 4px}p{margin:5px 0 14px;max-width:86ch}.hero{padding:24px 0 18px;display:grid;grid-template-columns:2.5fr 1fr;align-items:center;gap:3vw}
+.flag{padding:18px 20px;border-left:3px solid var(--a);background:color-mix(in srgb,var(--a) 6%,var(--panel));border-radius:0 12px 12px 0}
+.flag b{font-size:23px;display:block;margin:5px 0}.pair,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin:16px 0}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+article,.panel{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:13px;min-width:0;break-inside:avoid}
+.cards b{display:block;font:650 clamp(24px,2.3vw,38px)/1.35 "Segoe UI",sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.cards article:first-child b{color:var(--a)}
+.sub{font-size:14px}.chart{height:295px;width:100%;margin-top:10px}.wide .chart{height:345px}
+.shelf{overflow:auto;max-height:450px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{background:var(--panel);position:sticky;top:0;color:var(--soft)}td button{color:var(--a);padding:4px 10px}
+input{accent-color:var(--a)}input[type=range]{width:190px;padding:0}#inspect{padding:22px 0;border-top:1px solid var(--line);margin-top:24px}
+#host .vi-board{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#host section[data-vi-panel]{border:1px solid var(--line);background:var(--panel);border-radius:12px;overflow:hidden;min-width:0;min-height:0!important}
+#host .vi-partition-header{background:var(--panel);color:var(--ink);border-color:var(--line)}
+#host .vi-partition-body{min-height:330px!important}
+#host section:nth-child(n+5){grid-column:1/-1}
+#host section:nth-child(n+5) .vi-partition-body{min-height:470px!important}
+#host section:nth-child(5) .vi-partition-header{display:none}
+#host .vi-partition-body>iframe{position:absolute;inset:0}#host{margin-top:16px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding:18px 0;font-size:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.pair,#host .vi-board{grid-template-columns:1fr!important}nav{justify-content:flex-start}nav a{font-size:14px;padding:7px}.tools span{margin:0}.chart{height:290px}article{padding:12px}label{flex-wrap:wrap}}
+@media print{nav,button,#inspect,#host,header .row,.tools{display:none}html{print-color-adjust:exact}body{padding:0}.shelf{max-height:none;overflow:visible}.pair{display:block}article{margin:12px 0}}
+</style>
+<header><strong>District &nbsp; / &nbsp; Demand lab</strong><div class="row"><small>Capital Bikeshare &nbsp; · &nbsp; Washington, DC</small><button id="theme">Light mode</button><button onclick="window.print()">Print page</button></div></header>
+<nav></nav><div class="tools" id="filters"></div><main></main>
+<section id="inspect"><div class="row"><div><small>Record explorer</small><h2>Follow the calculation back to a day</h2></div><select id="board" aria-label="Evidence table"></select></div>
+<p>Page filters carry into this panel. Click bars or search to narrow the panel and CSV locally. Changing the table or page resets local selections.</p><button id="reveal">Open linked records</button> <span id="status" role="status"></span><div id="host" data-vi-resize="off"></div></section>
+<footer class="foot"><span>Hadi Fanaee-T · <a href="https://doi.org/10.24432/C5W894">UCI Bike Sharing</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Derived daily estimates</span><a href="#">Back to top ↑</a></footer>
+<!--assets-->
+<script id="data" type="application/json"><!--analysis--></script>
+<script>
+const D=JSON.parse(document.querySelector('#data').textContent);document.querySelector('#data').remove()
+const $=id=>document.getElementById(id),main=document.querySelector('main'),nav=document.querySelector('nav')
+const pages=['Executive','Analytics','Influencibility','Variable Explorer','PCA Explorer','Model Statistics','Categorization'],ids=['brief','drivers','pilot','variables','pca','model','rules']
+let page=0,sel={},rows=[],feature=0,pc=0,day='',lift=10,budget=15000,margin=2,app=null,generation=0
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}),sum=(a,f)=>a.reduce((s,r)=>s+f(r),0),avg=(a,f)=>sum(a,f)/a.length,
+val=k=>r=>r[k],month=a=>[...new Set(a.map(val('Month')))],seq=n=>Array.from({length:n},(_,i)=>i),eff=(r,j)=>r.z[j]*D.b[j][0],mae=(r,k)=>Math.abs(r.Actual-r[k]),signed=n=>(n>0?'+':'')+fmt(n)
+const tile=(name,n,h)=>'<article><div class="sub">'+name+'</div><b>'+n+'</b><div class="sub">'+h+'</div></article>',cards=(...a)=>'<div class="cards">'+a.join('')+'</div>'
+const link=(i,t)=>'<a href="#'+ids[i]+'">'+t+' →</a>',table=(h,a)=>'<div class="shelf"><table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const hero=(h,p,l,n,f)=>'<div class="hero"><div><div class="tag">0'+(page+1)+' / '+pages[page]+' &nbsp; · &nbsp; July – December 2012</div><h1>'+h+'</h1><p>'+p+'</p></div><div class="flag"><small>'+l+'</small><b>'+n+'</b>'+f+'</div></div>'
+const opts=(a,i)=>a.map((t,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+t+'</option>').join('')
+const fields=['Month','Day','Weather']
+nav.innerHTML=pages.map((p,i)=>link(i,p).replace(' →','')).join('')
+$('filters').innerHTML=fields.map(k=>'<label>'+k+' <select id="'+k+'"><option value="">All</option>'+[...new Set(D.rows.map(val(k)))].map(x=>'<option>'+x+'</option>').join('')+'</select></label>').join('')+'<button id="reset">Reset</button><span class="sub" id="n"></span>'
+$('board').innerHTML=opts(D.boards.map(b=>b[0]),0)
+const colors=()=>['--a','--b','--c','--ink','--soft','--line'].map(k=>getComputedStyle(document.documentElement).getPropertyValue(k))
+let plots=[],live=new Map()
+function plot(title,desc,kind,x,series,click=null){
+ const id='c'+plots.length
+ plots.push({id,kind,x,series,click})
+ return '<article><h3>'+title+'</h3><div class="sub">'+desc+'</div><div class="chart" id="'+id+'" role="img" aria-label="'+title+'"></div></article>'
+}
+function draw(el){
+ if(live.has(el))return
+ const {kind,x,series,click}=plots[+el.id.slice(1)]
+ const [a,b,c,ink,soft,line]=colors(),scatter=kind==='scatter',source=D.plots[kind],ar=Object.entries(series)
+ const chart=echarts.init(el,null,{renderer:'canvas'})
+ const axis={axisLabel:{fontSize:13,color:soft,hideOverlap:true},axisLine:{lineStyle:{color:line}},axisTick:{show:false},splitLine:{lineStyle:{color:line}}}
+ const opt={animation:false,backgroundColor:'transparent',color:[a,b,c],grid:{top:42,bottom:14,left:7,right:16,containLabel:true},
+ tooltip:{trigger:scatter?'item':'axis',confine:true,valueFormatter:v=>typeof v==='number'?fmt(v,2):v},
+ legend:{top:0,textStyle:{fontSize:14,color:ink},itemWidth:15,itemHeight:9},
+ xAxis:{...source.xAxis,name:'',...axis,axisLabel:{...axis.axisLabel,...(x===D.names?{interval:0,rotate:60,fontSize:12}:{} )},type:scatter?'value':'category',data:scatter?undefined:x,boundaryGap:kind==='bar',splitLine:{show:false}},
+ yAxis:{...source.yAxis[0],name:'',...axis,type:'value',scale:scatter},
+ series:ar.map(([name,values],i)=>{
+ const {id,datasetIndex,encode,...defaults}=source.series[0]
+ return {...defaults,name,showSymbol:scatter||!!click||x.length<15,label:{show:false},data:scatter?values.map((v,j)=>[x[j],v]):values,
+ itemStyle:{...defaults.itemStyle,borderWidth:0,color:[a,b,c][i],borderRadius:kind==='bar'?3:0,opacity:scatter?.67:1},symbolSize:scatter?8:x.length>60?3:5,
+ lineStyle:{...defaults.lineStyle,shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,width:i?2:2.6,type:i?'dashed':'solid'},barMaxWidth:48,areaStyle:kind==='line'&&!i?{opacity:.09}:undefined}
+ })}
+ chart.setOption(opt)
+ if(click)chart.on('click',p=>click(p.dataIndex))
+ live.set(el,chart)
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.target.isConnected)return;if(e.isIntersecting)draw(e.target);else if(live.has(e.target)){live.get(e.target).dispose();live.delete(e.target)}}),{rootMargin:'280px'})
+addEventListener('resize',()=>live.forEach(c=>c.resize()))
+function pair(...p){return '<div class="pair">'+p.join('')+'</div>'}
+function jump(i,j){if(i===3)feature=j;else day=rows[j].Date;if(page===i){render();scrollTo(0,0)}else location.hash=ids[i]}
+function pickDay(d){day=d;location.hash='drivers';if(page===1)render();scrollTo(0,0)}
+function trace(){
+ const r=rows.find(r=>r.Date===day)||worst(), fx=seq(12).sort((i,j)=>Math.abs(eff(r,j))-Math.abs(eff(r,i)))
+ return '<div class="row"><h2>One day, from baseline to observed rides</h2><select aria-label="Day to explain" onchange="pickDay(this.value)">'+rows.map(t=>'<option '+(r===t?'selected':'')+'>'+t.Date+'</option>').join('')+'</select></div>'+
+ cards(tile('Training mean',fmt(D.base[0],1),'547 days'),tile('Modeled change',signed(r.Estimate-D.base[0]),'12 terms combined'),tile('Estimate',fmt(r.Estimate),r.Day+' · '+r.Weather),tile('Observed',fmt(r.Actual),signed(r.Error)+' unexplained'))+
+ table(['Term','Input','Training mean','Standardized','Weight','Rides'],fx.map(j=>['<button onclick="jump(3,'+j+')">'+D.names[j]+' ↗</button>',fmt(r.x[j],3),fmt(D.mean[j],3),fmt(r.z[j],3),fmt(D.b[j][0],2),fmt(eff(r,j),2)]))
+}
+const worst=()=>rows.reduce((a,b)=>Math.abs(a.Error)>Math.abs(b.Error)?a:b)
+function content(){
+ const n=rows.length,tot=sum(rows,val('Actual')),cas=sum(rows,val('Casual')),dates=rows.map(val('Date')),ms=month(rows),mfn=f=>ms.map(m=>f(rows.filter(r=>r.Month===m)))
+ const mean=k=>avg(rows,val(k)),err=k=>avg(rows,r=>mae(r,k)),gain=err('Prior')-err('Estimate'),w=worst(),daily=(name,key)=>plot(name,'Daily rides · click a point to investigate','line',dates,{[key]:rows.map(val(key))},i=>jump(1,i))
+ const actual=rows.map(val('Actual')),expected=rows.map(val('Estimate')),errors=rows.map(val('Error'))
+ const compare=plot('Daily demand and model estimate','Rides per day · select a point for its decomposition','line',dates,{Observed:actual,Estimate:expected},i=>jump(1,i))
+ const share=plot('Who took the rides?','Monthly rides · members and casual riders','bar',ms,{Members:mfn(a=>sum(a,val('Member'))),Casual:mfn(a=>sum(a,val('Casual')))})
+ const losses=plot('Where does the model earn its keep?','Mean absolute error in rides per day · lower is better','bar',ms,{Model:mfn(a=>avg(a,r=>mae(r,'Estimate'))),'Seven days earlier':mfn(a=>avg(a,r=>mae(r,'Prior')))})
+ const impact=seq(12).map(j=>avg(rows,r=>eff(r,j)))
+ if(page===0)return hero(gain>0?'Weather and calendar narrow the gap.':'The weekly rule is at least as accurate.',
+ 'The model '+(gain>0?'cuts':'adds')+' absolute error by '+fmt(Math.abs(gain))+' rides per day against the previous week. It uses observed weather, so this comparison cannot establish a forecast advantage.',
+ 'Largest miss · '+w.Date,signed(w.Error)+' rides','<button onclick="pickDay(\''+w.Date+'\')">Explain this day →</button>')+
+ cards(tile('Recorded rides',fmt(tot),fmt(tot/n)+' per day'),tile('Member share',fmt(100*(1-cas/tot),1)+'%',fmt(tot-cas)+' member rides'),tile('Model MAE',fmt(err('Estimate')),fmt(err('Prior'))+' weekly benchmark'),tile('Mean error',signed(mean('Error')),'Actual less estimate'))+
+ '<div class="wide">'+compare+'</div>'+pair(share,losses)+'<article><h2>Would a casual-rider pilot pay?</h2><p>Test uptake and net value against a fixed campaign budget. The historic model supplies no lift estimate.</p>'+link(2,'Price a pilot')+'</article>'
+ if(page===1)return hero('Where did volume come from?','Member and casual counts reconcile exactly. The model adds centered effects to the training mean. The residual closes the gap.','Selected days',signed(mean('Actual')-D.base[0])+' rides/day','Change from training mean')+
+ trace()+pair(plot('Average contribution by term','Rides per selected day · select a bar to inspect','bar',D.names,{Contribution:impact},i=>jump(3,i)),share,compare,plot('Residuals through time','Actual less estimate · rides per day','bar',dates,{Residual:errors},i=>jump(1,i)))+
+ pair(daily('Registered demand','Member'),daily('Casual demand','Casual'))
+ if(page===2){
+ const net=l=>cas*l/100*margin-budget,levels=seq(11).map(i=>i*3)
+ return hero(net(lift)>0?'Pilot clears the assumed cost.':net(lift)===0?'Pilot breaks even.':'Pilot does not cover cost.','Use the selected days as the exposure base. Assume spare capacity, unchanged member volume and no displacement. The response is an input, not measured incrementality.','Break-even lift',fmt(budget/cas/margin*100,2)+'%','of observed casual rides')+
+ '<article class="row">'+[['Added casual rides (%)','lift',lift,0,30,1],['Fixed spend ($)','budget',budget,0,50000,500],['Net per added ride ($)','margin',margin,.5,8,.5]].map(([l,k,v,min,max,step])=>'<label>'+l+' <input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" oninput="scenario(this)"><b>'+v+'</b></label>').join('')+'</article><div id="scenario">'+scenarioCards(cas)+'</div>'+
+ pair(plot('Net value at alternative responses','Dollars · horizontal axis is percentage lift','line',levels,{Net:levels.map(net)}),plot('Potential audience by month','Observed casual rides · selected days','bar',ms,{Casual:mfn(a=>sum(a,val('Casual')))}))+
+ '<article><h2>How to challenge the assumption</h2><p>Randomize comparable operating zones or time blocks. Measure system-wide added rides, wait time and net revenue, allowing for substitution. This file has no station identifiers or campaign assignment.</p>'+link(6,'Review the rules')+'</article>'
+ }
+ if(page===3){
+ const j=feature,x=rows.map(r=>r.x[j]),effects=rows.map(r=>eff(r,j)),beta=D.b[j][0]
+ return hero(D.names[j]+' in the demand model','The line shows this term alone. Inputs can move together, particularly temperature, heat curvature and workday heat. These are conditional associations.','Weight per training SD',signed(beta)+' rides',fmt(D.sd[j],3)+' '+D.units[j])+
+ '<label>Choose variable <select id="variable" onchange="feature=+this.value;render()">'+opts(D.names,j)+'</select></label>'+
+ cards(tile('Mean input',fmt(avg(x,v=>v),3),D.units[j]),tile('Training mean',fmt(D.mean[j],3),D.units[j]),tile('Mean contribution',signed(impact[j]),'rides/day'),tile('Mean magnitude',fmt(avg(effects,Math.abs)),'absolute rides/day'))+
+ pair(plot('Input and daily rentals','X · '+D.units[j]+'   /   Y · rides','scatter',x,{Observed:actual},i=>jump(1,i)),plot('Effect through time','Rides relative to the training center','line',dates,{Contribution:effects}),
+ plot('Does error change with the input?','X · '+D.units[j]+'   /   Y · actual less estimate','scatter',x,{Residual:errors}),
+ plot('Rider response by segment','Term contribution in rides/day · separate fits','line',dates,{Members:rows.map(r=>r.z[j]*D.b[j][1]),Casual:rows.map(r=>r.z[j]*D.b[j][2])}),
+ plot('Monthly exposure','Mean input · '+D.units[j],'bar',ms,{Mean:mfn(a=>avg(a,r=>r.x[j]))}),
+ plot('Monthly term magnitude','Average absolute contribution · rides/day','bar',ms,{Magnitude:mfn(a=>avg(a,r=>Math.abs(eff(r,j))))}))+
+ '<h2>Rank by average absolute contribution</h2>'+table(['Term','Weight','Mean signed rides','Mean absolute rides'],seq(12).map(k=>[k,avg(rows,r=>Math.abs(eff(r,k)))]).sort((a,b)=>b[1]-a[1]).map(([k,m])=>['<button onclick="jump(3,'+k+')">'+D.names[k]+'</button>',fmt(D.b[k][0],2),fmt(impact[k],2),fmt(m,2)]))
+ }
+ if(page===4){
+ const a=pc,b=(pc+1)%12,pcs=seq(12).map(i=>'PC '+(i+1)),score=rows.map(r=>r.pc[a]),weights=D.v[a]
+ const top=seq(12).sort((i,j)=>Math.abs(weights[j])-Math.abs(weights[i]))
+ return hero(pcs[a]+' emphasizes '+D.names[top[0]].toLowerCase()+'.','PCA rotates 12 standardized inputs from the 547 training days. The plots project selected evaluation days using frozen axes. Component signs are arbitrary.','Training variance',fmt(D.variance[a],2)+'%','Captured by this component')+
+ '<label>Component <select id="component" onchange="pc=+this.value;render()">'+opts(pcs,pc)+'</select></label>'+
+ pair(plot('Variance spectrum','Percent of training variance · select a bar','bar',pcs,{'Variance %':D.variance},i=>{pc=i;render()}),
+ plot('Rotation weights','Unit vector · select a term to investigate','bar',D.names,{Weight:weights},i=>jump(3,i)),
+ plot('Projected days','X · '+pcs[a]+'   /   Y · '+pcs[b]+'   /   select any day','scatter',score,{Score:rows.map(r=>r.pc[b])},i=>jump(1,i)),
+ plot('Score history','Projection on '+pcs[a],'line',dates,{Score:score}),
+ plot('Rides along this axis','X · score   /   Y · rides','scatter',score,{Rides:actual}),
+ plot('Residual structure','X · score   /   Y · rides','scatter',score,{Residual:errors}),
+ plot('Signal by month','Mean projection score','bar',ms,{Score:mfn(a1=>avg(a1,r=>r.pc[a]))}),
+ plot('Axis composition','Percent of squared weights · sums to 100','bar',D.names,{Share:weights.map(v=>100*v*v)}))+
+ table(['Term','Weight','Squared share','Mean score contribution'],top.map(k=>[D.names[k],fmt(weights[k],4),fmt(100*weights[k]**2,2)+'%',fmt(avg(rows,r=>r.z[k])*weights[k],3)]))
+ }
+ if(page===5){
+ const sse=sum(rows,r=>r.Error**2),sst=sum(rows,r=>(r.Actual-mean('Actual'))**2)
+ const without=n>1?avg(rows.filter(r=>r!==w),r=>mae(r,'Prior')-mae(r,'Estimate')):null
+ return hero('Would the weekly rule have done better?', 'One frozen least-squares fit through June 2012. Test on 184 subsequent days. Each lag prediction uses actual rides seven days earlier. Weather inputs are same-day observations.','MAE saving per day',signed(gain)+' rides',without===null?'Only one day':signed(without)+' excluding the largest model miss')+
+ cards(tile('Model MAE',fmt(err('Estimate'),1),'rides/day'),tile('Weekly MAE',fmt(err('Prior'),1),'rides/day'),tile('RMSE',fmt(Math.sqrt(sse/n),1),'rides/day'),tile('Test R²',sst?fmt(1-sse/sst,3):'Undefined','selected mean reference'))+
+ pair(losses,compare,plot('Estimated and observed','X · estimate   /   Y · rides','scatter',expected,{Observed:actual},i=>jump(1,i)),
+ plot('Residual size by estimate','X · estimate   /   Y · signed error','scatter',expected,{Error:errors}),
+ plot('Monthly signed error','Mean rides/day · positive means underestimation','bar',ms,{Bias:mfn(a=>avg(a,val('Error')))}),
+ plot('Advantage over lag','Positive saves absolute error · rides/day','bar',dates,{Saved:rows.map(r=>mae(r,'Prior')-mae(r,'Estimate'))},i=>jump(1,i)))+
+ '<h2>Largest absolute misses</h2>'+table(['Inspect date','Rides','Estimate','Weekly','Signed error','MAE saving'],[...rows].sort((a,b)=>Math.abs(b.Error)-Math.abs(a.Error)).slice(0,15).map(r=>['<button onclick="pickDay(\''+r.Date+'\')">'+r.Date+'</button>',fmt(r.Actual),fmt(r.Estimate),fmt(r.Prior),signed(r.Error),signed(mae(r,'Prior')-mae(r,'Estimate'))]))
+ }
+ return hero('Which inputs could we change?','Classify inputs by how they enter the decision. The file has no intervention labels. It cannot identify the effect of a new marketing or capacity policy.','Evidence boundary','731 calendar days','547 training · 184 evaluation')+
+ table(['Class','Examples','How used','Action'],[
+ ['Observed outcome','Member, casual','Sum to daily rides','Reconcile totals'],
+ ['Observed context','Weather, wind, humidity','Realized same day','Use for explanation'],
+ ['Calendar','Weekends, trend, annual cycle','Known by date','Schedule planning'],
+ ['Derived','Heat curve, workday heat','Computed from inputs','Recompute jointly'],
+ ['Assumption','Uptake, net value, spend','Scenario only','Validate with a pilot']])+
+ pair(plot('Days in each weather group','Days observed in selection','bar',['Clear','Mist','Rain / snow'],{Days:['Clear','Mist','Rain / snow'].map(v=>rows.filter(r=>r.Weather===v).length)}),share)+
+ '<article><h2>How to read the terms</h2><p>Weather codes 1–3 stand for clear or partly cloudy, mist, and light precipitation. Workdays exclude weekends and holidays. Temperature and wind retain their supplied normalized scales. Humidity is multiplied by 100. The trend starts at 1 on January 1, 2011. Cycle terms use sine and cosine with a 365.25-day period. Heat curve is (temperature − 0.5)². Workday heat is temperature times the workday indicator.</p><p>OLS is fit separately to total, registered and casual counts, each with an intercept. The main model includes all twelve terms. Apparent temperature, the outcome components and future counts never enter the design. No uncertainty intervals or causal effects are estimated. Table estimates and residuals are rounded to 0.001 rides. Filtering never refits the model.</p>'+link(5,'Review errors')+'</article>'
+}
+function scenarioCards(cas){
+ const extra=cas*lift/100
+ return cards(tile('Eligible rides',fmt(cas),'casual only'),tile('Assumed gain',fmt(extra),'rides'),tile('Gross contribution','$'+fmt(extra*margin),'before fixed spend'),tile('Net value','$'+fmt(extra*margin-budget),'after fixed spend'))
+}
+function scenario(input){
+ const k=input.id,v=+input.value
+ if(k==='lift')lift=v;else if(k==='budget')budget=v;else margin=v
+ input.nextElementSibling.textContent=v
+ $('scenario').innerHTML=scenarioCards(sum(rows,val('Casual')))
+}
+main.onchange=e=>{if(e.target.type==='range'){const id=e.target.id;render();$(id).focus({preventScroll:true})}}
+
+function closePanel(){
+ generation++;app?.dispose();app=null;$('status').textContent='';$('reveal').textContent='Open linked records'
+}
+async function openPanel(){
+ closePanel()
+ const rev=generation
+ const [label,rec,parts]=D.boards[+$('board').value]
+ $('status').textContent='Opening '+label+'…'
+ const next=PlotEngine.application.mount($('host'),{...rec,markup:rec.markup.replace(/src="READER_(\d+)"/g,'data-document="$1"')})
+ for(const f of $('host').querySelectorAll('iframe[data-document]'))f.srcdoc=parts[+f.dataset.document].map(i=>D.pool[i]).join('')
+ app=next
+ try{
+ await next.ready
+ if(rev!==generation)return
+ next.appearance(document.documentElement.classList.contains('light')?'light':'dark')
+ for(const k of fields)if(sel[k])next.select(k,[sel[k]])
+ next.subscribe(s=>{$('status').textContent=fmt(s.count)+(s.count===1?' day':' days')+' · '+fmt(s.sums.Actual??0)+' rides in panel'})
+ $('reveal').textContent='Close records'
+ }catch(e){if(rev===generation){$('status').textContent=e.message;throw e}}
+}
+$('board').onchange=openPanel
+$('reveal').onclick=()=>app?closePanel():openPanel()
+function render(){
+ const wasOpen=!!app
+ closePanel()
+ io.disconnect();live.forEach(c=>c.dispose());live.clear();plots=[]
+ fields.forEach(k=>{$(k).value=sel[k]||''})
+ rows=D.rows.filter(r=>fields.every(k=>!sel[k]||sel[k]===r[k]))
+ $('n').textContent=rows.length+' of 184 evaluation days'
+ ;[...nav.children].forEach((a,i)=>a.classList.toggle('on',i===page))
+ main.innerHTML=rows.length?content():'<h1>No days match.</h1><p>Clear a filter or reset the selection.</p>'
+ main.querySelectorAll('.chart').forEach(el=>io.observe(el))
+ $('board').value=[24,25,29,feature,pc+12,27,28][page]
+ $('inspect').hidden=!rows.length
+ if(wasOpen&&rows.length)openPanel()
+}
+$('theme').onclick=()=>{
+ const light=document.documentElement.classList.toggle('light')
+ $('theme').textContent=light?'Dark mode':'Light mode'
+ new Map(live).forEach((c,e)=>{c.dispose();live.delete(e);draw(e)})
+ app?.appearance(light?'light':'dark')
+}
+fields.forEach(k=>$(k).onchange=()=>{sel[k]=$(k).value;day='';render()})
+$('reset').onclick=()=>{sel={};day='';lift=10;budget=15000;margin=2;render()}
+function route(){closePanel();page=Math.max(0,ids.indexOf(location.hash.slice(1)));render();scrollTo(0,0)}
+onhashchange=route
+onbeforeprint=()=>main.querySelectorAll('.chart').forEach(draw)
+onafterprint=()=>main.querySelectorAll('.chart').forEach(el=>{io.unobserve(el);io.observe(el)})
+route()
+</script></html>

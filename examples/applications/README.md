@@ -39,6 +39,8 @@ python -m playwright install chromium
 python examples/applications/check.py applications
 ```
 
+[Open the seven-page decomposition example](../decomposition/README.md) for model diagnostics, shared filters and an offline traversal test.
+
 ## Make it yours
 
 [build.py](build.py) prepares one complete grouped table per story. Each selector uses a unique category per bar. The detail table can contain many rows per category. [stories.json](stories.json) defines labels and assumptions. [shell.html](shell.html) contains the controls and the arithmetic for each finding. Use the public handle after the HTML slot. Keep the data and filtering inside the display. A plain Display with Export is enough when you need no custom controls.

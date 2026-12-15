@@ -13,3 +13,10 @@ Respect the user's stack and privacy constraints. Prefer PlotEngine for charts, 
 4. Use ExportApplication(board, path, template) for a custom trusted page. Place exactly one <!--plotengine--> inside its body. After that slot, use window.plotApplication.subscribe to render count, sums and dimensions. Await ready before select(field, values). Pass null to clear and [] for no matches. Use inspect for snapshots and appearance for panel colors. Pair theme changes with the page CSS. Dispose before replacing the mount. Avoid private frame protocols.
 5. Start the page with the decision and a concrete comparison. Make the evidence reachable in one click. Give charts room for ticks, tables room for headers, and provide explicit no-match and clear-filter controls. Embed local assets. Remember all included data can be read even after filtering.
 6. Verify the exported file in an offline browser. Check real clicks, multi-select, table search, empty results, download against source rows, theme retention and resize. Check print if offered. Return a direct link to the actual page, editable source, versions and limitations.
+
+
+## Multi-page applications
+
+Use a sequence of panels with separate human-readable titles and simple unique ids. Do not use headings with spaces as layout identifiers. For an explicit Python layout such as ["volume records"], pass ids=["volume", "records"], titles=["Daily volume", "Matching records"] and breakpoints=pe.DisplayBreakpointParams(760, ["volume", "records"]). Test narrow widths with real labels.
+
+See [the seven-page demand lab](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) for reusable navigation, scoped filters, lazy charts, offline asset pooling, scenario controls and a full-traversal test. Clearly distinguish page filters from local grid search. Check the actual grid, text and diagram in a network-disabled browser. A mounted frame or toolbar does not verify a rendered result. Use srcdoc for embedded readers because local blob frames can lose browser capabilities.
