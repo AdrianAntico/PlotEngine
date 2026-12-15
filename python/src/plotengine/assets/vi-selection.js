@@ -320,6 +320,14 @@
           });
         }
         const key = info.key;
+        const binding=state.current.selectors?.[slot];
+        const measure=binding?.measure;
+        const rebind=measure && info.measures.size===1 && !info.measures.has(measure);
+        if(rebind){
+          info.source={[key]:info.source[key]};
+          info.measures=new Set([measure]);
+          info.previous=null;
+        }
         const overview = multiple && !first.has(key);
         first.add(key);
         if (info.last === state.current && info.overview === overview) continue;
@@ -344,7 +352,14 @@
           filtered[name]?.some((v,i) => v !== info.previous[name]?.[i]));
         if (changed && ((aggregate && info.measures.size) || info.keys.length !== info.source[key].length || info.filtered)) {
           chart.dispatchAction({type:'hideTip'});
-          chart.setOption({dataset:[{source:filtered}]});
+          if(rebind){
+            chart.setOption({
+              dataset:[{dimensions:[key,measure],source:filtered}],
+              series:[structuredClone(binding.series)],
+              aria:{label:{description:binding.description}},
+              yAxis:[{name:binding.axis}],title:{text:binding.title}
+            },{replaceMerge:['dataset','series']});
+          } else chart.setOption({dataset:[{source:filtered}]});
           chart.dispatchAction({type:'hideTip'});
         }
         info.previous = filtered;

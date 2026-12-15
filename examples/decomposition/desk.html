@@ -190,20 +190,26 @@ function closePanel(){
 }
 async function openPanel(){
  const [label,rec,parts,layout,slots]=D.boards[+$('board').value]
- if(app && activeLayout===layout && !fields.some(k=>sel[k])){
+ if(app && activeLayout===layout){
    const template=document.createElement('template')
    template.innerHTML=rec.markup
+   const charts=template.content.querySelectorAll('.plotengine')
+   $('host').querySelectorAll('.plotengine').forEach((c,i)=>c.setAttribute('aria-label',charts[i].getAttribute('aria-label')))
    const headers=template.content.querySelectorAll('.vi-partition-header')
    const frames=template.content.querySelectorAll('iframe')
    $('host').querySelectorAll('.vi-partition-header').forEach((h,i)=>h.textContent=headers[i].textContent)
    $('status').textContent='Opening '+label
    const batch=++generation
    activeLayout=null
+   const selectors=rec.charts.map(({value:{option:o}})=>({
+     measure:o.dataset[0].dimensions[1],series:o.series[0],axis:o.yAxis[0].name,title:o.title.text,
+     description:o.title.text+'. Interactive visualization. Supplied series: '+o.series[0].name+' ('+o.series[0].type+').'
+   }))
    $('host').querySelectorAll('iframe').forEach((f,i)=>{
      f.title=frames[i].title
      const [index,start,end]=slots[i]
      const value=D.pool[index].slice(start,end)
-     f.contentWindow.postMessage({peDisplay:1,batch,...(i===2?{replaceRows:value}:{replaceModel:value})},'*')
+     f.contentWindow.postMessage({peDisplay:1,batch,...(i===2?{replaceRows:value,selectors,filters:sel}:{replaceModel:value})},'*')
    })
    return
  }

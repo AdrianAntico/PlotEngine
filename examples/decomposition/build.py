@@ -107,7 +107,14 @@ def pack(record):
     # mounting so the outer HTML parser does not decode megabytes of attributes.
     readers=[]
     def extract(match):
-        readers.append([pool.setdefault(x,len(pool)) for x in unescape(match[1]).splitlines(keepends=True)])
+        document=unescape(match[1])
+        if len(readers)==2:
+            # Use TableEngine's semantic alignment class instead of positions
+            # that become stale when a column moves.
+            document,count=re.subn(r'(?m)^(?:\.te-cell-\d+\{text-align:right\})+$',
+                                   '.te-grid-host .te-align-right{text-align:right}',document)
+            assert count==1
+        readers.append([pool.setdefault(x,len(pool)) for x in document.splitlines(keepends=True)])
         return 'src="READER_'+str(len(readers)-1)+'"'
     record['markup']=re.sub(r'srcdoc="([^"]*)"',extract,record['markup'])
     assert len(readers)==3
@@ -129,17 +136,32 @@ def pack(record):
                     table=json.loads(m[1])
                 shell.append(line[:m.start(1)]+line[m.end(1):])
             else:
-                shell.append(index)
+                if line.startswith('<div class="te-grid-host"'):
+                    shell.append(re.sub(r'data-cols="[0-9]+"','',line))
+                else:
+                    shell.append(index)
         skeleton.append(shell)
     assert len(slots)==3
-    skeleton.extend([{k:v for k,v in table.items() if k not in ('text','sort')},
+    skeleton.extend([{k:v for k,v in table.items() if k not in ('text','sort','columns')},
                      [table['text'][k] for k in ('Day','Month','Weather')]])
     charts=json.loads(json.dumps(record['charts']))
     for chart in charts:
         dataset=chart['value']['option']['dataset'][0]
-        dataset['source'].pop(dataset['dimensions'][1])
+        key,measure=dataset['dimensions']
+        dataset['source'].pop(measure)
+        # Only these single-measure bar selectors support rebinding.
+        value=chart['value']
+        option=value['option']
+        series,=option['series']
+        assert series['type']=='bar' and series['encode']=={'x':key,'y':measure}
+        assert not value['evals'] and table['columns'][2]['id']==measure
+        dataset['dimensions']=[key]
+        for k in ('name','id','encode'):
+            del series[k]
+        del option['title']['text'],option['yAxis'][0]['name']
+        del value['metadata']
     skeleton.append(charts)
-    layout=re.sub(r'title="[^"]*"|>[^<>]+</h3>', '',record['markup'])
+    layout=re.sub(r'(?:aria-label|title)="[^"]*"|>[^<>]+</h3>', '',record['markup'])
     skeleton.append(layout)
     key=json.dumps(skeleton,sort_keys=True)
     return [record,readers,layouts.setdefault(key,len(layouts)),slots]

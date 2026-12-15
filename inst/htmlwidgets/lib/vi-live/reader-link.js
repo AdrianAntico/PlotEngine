@@ -46,7 +46,7 @@
   }
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
-    const grid = TableEngineGrid.api();
+    let grid = TableEngineGrid.api(), selectors;
     let spec = JSON.parse(payload.textContent), batch = 0, changing = false;
     const baseTheme = grid.getGridOption('theme');
     listen(({appearance}) => {
@@ -143,27 +143,54 @@
         }
         return group;
       });
-      send({dimensions, sums, count:rows.length, batch});
+      send({dimensions, sums, count:rows.length, batch, selectors});
+    }
+    function bindFilters(){
+      if (multiple) {
+        // OR within each native column filter, AND across columns, including CSV export.
+        grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => {
+          if (!fields.includes(col.colId)) return col;
+          const limit = Math.max(2, new Set(spec.text[col.colId]).size);
+          return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
+        }));
+      }
+      const refresh = () => { if (!changing) report().catch(e => send({error:e.message})); };
+      grid.addEventListener('filterChanged', refresh);
     }
     listen(async msg => {
       if (msg.replaceRows && fields) {
         pending = pending.then(async () => {
           const next = JSON.parse(msg.replaceRows);
           if (next.count !== next.fullCount || next.window?.materialization !== 'full' ||
-              JSON.stringify(next.columns)!==JSON.stringify(spec.columns) ||
+              msg.selectors?.some(s=>!next.columns.some(c=>c.id===s.measure && c.numeric)) ||
               JSON.stringify(next.ids)!==JSON.stringify(spec.ids) ||
               fields.some(k=>JSON.stringify(next.text[k])!==JSON.stringify(spec.text[k])))
-            throw Error('Remount the board when columns, row keys or selector domains change.');
+            throw Error('Use a numeric measure. Remount when row keys or selector domains change.');
           changing = true;
           ++revision;
           try {
             const theme = grid.getGridOption('theme');
             document.querySelector('.te-reset').click();
             grid.deselectAll();
+            const schema=JSON.stringify(next.columns)!==JSON.stringify(spec.columns);
+            selectors=msg.selectors;
             spec = next;
             payload.textContent = msg.replaceRows;
-            TableEngineGrid.update('te-grid', next);
+            if(schema){
+              // The full grid owns its typed columns and CSV closure. Replace
+              // just that instance, retaining the sandbox, scripts and theme.
+              const host=document.getElementById('te-grid-host');
+              host.dataset.cols=String(next.columns.length);
+              TableEngineGrid.mount('te-grid');
+              grid=TableEngineGrid.api();
+              bindFilters();
+            } else TableEngineGrid.update('te-grid', next);
             grid.setGridOption('theme',theme);
+            for(const key of fields){
+              const filter=msg.filters?.[key];
+              if(filter)await grid.setColumnFilterModel(key,{filterType:'text',type:'equals',filter});
+            }
+            if(fields.some(k=>msg.filters?.[k]))grid.onFilterChanged();
             grid.ensureIndexVisible(0,'top');
             grid.ensureColumnVisible(next.columns[0].id,'start');
             batch = msg.batch;
@@ -176,17 +203,8 @@
         if (!spec.interaction.filtering || spec.count !== spec.fullCount || fields.some(k => !spec.text[k]))
           throw Error('Enable filtering and include every linked column in TableEngine.');
         multiple = msg.multiple;
-        if (multiple) {
-          // OR within each native column filter, AND across columns, including CSV export.
-          grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => {
-            if (!fields.includes(col.colId)) return col;
-            const limit = Math.max(2, new Set(spec.text[col.colId]).size);
-            return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
-          }));
-        }
-        const refresh = () => { if (!changing) report().catch(e => send({error:e.message})); };
-        grid.addEventListener('filterChanged', refresh);
-        refresh();
+        bindFilters();
+        await report();
       } else if (fields?.includes(msg.key) && ('select' in msg || (multiple && Array.isArray(msg.brush)))) {
         const key = msg.key;
         // Serialize quick clicks through the asynchronous column filter API.

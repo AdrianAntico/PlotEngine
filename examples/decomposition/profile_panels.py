@@ -38,6 +38,14 @@ with sync_playwright() as pw:
         p.locator('#host iframe[data-pe-reader=TableEngine]').scroll_into_view_if_needed()
         frames={f.frame_element().get_attribute('data-pe-reader'):f for f in p.frames[1:]}
         grid=frames['TableEngine']
+        if i==0:
+            p.evaluate("window.firstCharts=[...document.querySelectorAll('#host .plotengine')].map(el=>echarts.getInstanceByDom(el))")
+            original=frames
+        assert original==frames
+        assert p.evaluate("firstCharts.length===3 && firstCharts.every((c,j)=>!c.isDisposed() && echarts.getInstanceByDom(document.querySelectorAll('#host .plotengine')[j])===c)")
+        assert grid.evaluate("TableEngineGrid.instances()===1")
+        replaced=grid.evaluate("()=>{const api=TableEngineGrid.api(),same=window.lastGrid===api;window.lastGrid=api;return !same}")
+        assert replaced==(i==0 or i==12 or i>=24),i
         grid.wait_for_function("""()=>document.querySelector('.ag-row[row-index="0"]')?.innerText.includes("2012-07-01")""")
         frames['TextEngine'].wait_for_function("""()=>document.body.innerText.includes('1,111,901')""")
         frames['DiagramEngine'].wait_for_function("""()=>document.querySelectorAll('.react-flow__node').length===3""")
@@ -54,7 +62,14 @@ with sync_playwright() as pw:
         col=data['columns'][2]['id']
         assert grid.locator(f'.ag-row[row-index="0"] [col-id="{col}"]').first.inner_text()==data['text'][col][0]
         assert data==spec
-        if i in (1,13):
+        assert p.evaluate("""i=>D.boards[i][1].charts.every(({value:{option:o}},j)=>{
+          const el=document.querySelectorAll('#host .plotengine')[j]
+          const current=echarts.getInstanceByDom(el).getOption()
+          return current.series.length===1 && current.series[0].name===o.series[0].name &&
+             current.series[0].encode.y===o.series[0].encode.y &&
+             current.yAxis[0].name===o.yAxis[0].name && el.getAttribute('aria-label').startsWith(o.title.text) && current.title[0].text===o.title.text
+        })""",i),i
+        if i in (1,12,13,24,25,26,27,28,29):
             grid.get_by_placeholder('Search',exact=True).fill('2012-10-29')
             p.wait_for_function("document.querySelector('#status').innerText.includes('1 day ')")
             grid.get_by_text('Export CSV',exact=True).click()
@@ -65,6 +80,23 @@ with sync_playwright() as pw:
             j=data['text']['Date'].index('2012-10-29')
             assert row['Date']=='2012-10-29' and row[col]==spec['sort'][col][j],(row,col,spec['sort'][col][j])
     rows=p.evaluate('trace')
+    assert sum('TableEngine' in t for t in rows)==1
+    p.locator('#Month').select_option('Oct')
+    p.wait_for_function("document.querySelector('#status').innerText.includes('198,841 rides')")
+    for i in [24,12,0,29]:
+        p.locator('#board').select_option(str(i))
+        p.wait_for_function("document.querySelector('#status').innerText.includes('198,841 rides')")
+        grid=next(f for f in p.frames[1:] if f.frame_element().get_attribute('data-pe-reader')=='TableEngine')
+        assert grid.evaluate("TableEngineGrid.api().getDisplayedRowCount()")==31
+    bar=p.locator('#host .plotengine').first
+    point=bar.evaluate("""el=>{
+        const c=echarts.getInstanceByDom(el),d=c.getOption().dataset[0].source
+        const [x,y]=c.convertToPixel({seriesIndex:0},['Workday',d.CasualPct[d.Day.indexOf('Workday')]/2])
+        return {x,y}
+    }""")
+    bar.click(position=point)
+    p.wait_for_function("document.querySelector('#status').innerText.includes('22 days')")
+    assert grid.evaluate("TableEngineGrid.api().getDisplayedRowCount()")==22
     assert not errors,errors
     path.with_name('profile.json').write_text(json.dumps(rows,indent=2))
     print(sum(t['verified'] for t in rows),statistics.median(t['verified'] for t in rows))
