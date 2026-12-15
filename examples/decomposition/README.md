@@ -14,6 +14,8 @@ python -m pip install playwright
 python -m playwright install chromium
 python examples/decomposition/check.py output/index.html
 python examples/decomposition/interactions.py output/index.html
+python examples/decomposition/profile_panels.py output/index.html
+python examples/decomposition/paint.py output/index.html
 ```
 
 [build.py](build.py) fits the models, assembles the tables, narrative and diagrams, and exports the page. [desk.html](desk.html) is the editable shell. It uses PlotOption series and axes for the page charts and the bundled browser renderer for dynamic data. The evidence boards use Display, Mount and the public application handle. Repeated reader resources share a dictionary. The browser only mounts the requested board. Full-page exports require no additional files. Print captures the current analysis without the record explorer.
@@ -28,7 +30,7 @@ python examples/decomposition/interactions.py output/index.html
 6. **Model Statistics** ranks the worst misses. Select a date to return to the calculation.
 7. **Categorization** explains observed quantities, derived features, contextual variables and assumptions.
 
-Month, workday status and weather carry across pages. Filters are intersected. The record explorer has its own search, bar selections and filtered CSV. They narrow the local view. Changing the evidence source or page clears that local view. The evidence charts show means per day. All 30 boards have the same 184 days and three selector dimensions, with different measures and detail fields. The 90 selector instances reuse this design. The 33 page chart slots include repeated comparison charts. Variable and component selectors reuse slots.
+Month, workday status and weather carry across pages. Filters are intersected. The record explorer has its own search, bar selections and filtered CSV. They narrow the local view. Changing the evidence source or page clears that local view. The evidence charts show means per day. All 30 boards have the same 184 days and three selector dimensions, with different measures and detail fields. The 90 selector views reuse this design. Consecutive boards with identical layout, chart encodings, row identities, and selector domains refresh in place when page filters are clear. A new layout or a page filter uses a full mount. Local search and chart selections reset on a switch. The 33 page chart slots include repeated comparison charts. Variable and component selectors reuse slots.
 
 ## Data and interpretation
 
@@ -36,4 +38,4 @@ Month, workday status and weather carry across pages. Filters are intersected. T
 
 Ordinary least squares and PCA use January 2011 through June 2012 only. The lag comparison uses actual rentals seven days earlier. Realized weather makes the model a retrospective diagnostic. The fitted effects reconcile to predictions and are conditional associations. The pilot is a sensitivity analysis with no estimated causal return. The report does not identify station bottlenecks, provide prediction intervals or recommend an operating forecast.
 
-[audit.py](audit.py) recomputes predictions from an unscaled design, checks each day and reconstructs standardized inputs from component scores. [check.py](check.py) records offline page loads in new browser contexts, an investigation ending in a verified CSV and a traversal of all seven pages and 30 boards. Times include automation and scrolling. [interactions.py](interactions.py) tests a real chart click, scenario changes, all terms and components, table search, appearance switching and state after PDF export.
+[audit.py](audit.py) recomputes predictions from an unscaled design, checks each day and reconstructs standardized inputs from component scores. [check.py](check.py) records offline page loads in new browser contexts, an investigation ending in a verified CSV and a traversal of all seven pages and 30 boards. Times include automation and scrolling. [profile_panels.py](profile_panels.py) checks all selector values, table payloads, text and node labels, and full-precision filtered exports after switches. [paint.py](paint.py) instruments the sandbox readers in memory. It measures from the change event through matching content and a subsequent animation frame in all four engines. The 1440 by 2400 viewport fits the complete board. This proxy includes one scripted scroll to the board and excludes locator checks. It does not measure physical screen presentation. [interactions.py](interactions.py) tests a real chart click, scenario changes, all terms and components, table search, appearance switching and state after PDF export.

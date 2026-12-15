@@ -101,6 +101,7 @@ def board(i):
         titles=['Mean '+measure+' by '+key for key in ('day type','month','weather')]+['Reading the records','Calculation',label])
 # Pool exact repeated lines, including minified scripts in the sandboxed readers.
 pool={}
+layouts={}
 def pack(record):
     # Keep sandbox attributes intact. Load the reader document via srcdoc after
     # mounting so the outer HTML parser does not decode megabytes of attributes.
@@ -110,7 +111,38 @@ def pack(record):
         return 'src="READER_'+str(len(readers)-1)+'"'
     record['markup']=re.sub(r'srcdoc="([^"]*)"',extract,record['markup'])
     assert len(readers)==3
-    return [record,readers]
+    # Match the complete immutable shell. Only documents, labels and measure
+    # values may vary. An unfamiliar schema always gets a new mount.
+    list_pool=list(pool)
+    skeleton=[]
+    slots=[]
+    for parts in readers:
+        shell=[]
+        for index in parts:
+            line=list_pool[index]
+            m=None if not line.startswith(("</script><div data-","<script type=")) else re.search(r'<script type="application/json" (?:data-[td]e-value|id="te-grid-payload")>(\{.*?\})</script>',line)
+            if m:
+                # Browser string offsets count UTF-16 units, including surrogate pairs.
+                slots.append((index,len(line[:m.start(1)].encode('utf-16-le'))//2,
+                              len(line[:m.end(1)].encode('utf-16-le'))//2))
+                if len(slots)==3:
+                    table=json.loads(m[1])
+                shell.append(line[:m.start(1)]+line[m.end(1):])
+            else:
+                shell.append(index)
+        skeleton.append(shell)
+    assert len(slots)==3
+    skeleton.extend([{k:v for k,v in table.items() if k not in ('text','sort')},
+                     [table['text'][k] for k in ('Day','Month','Weather')]])
+    charts=json.loads(json.dumps(record['charts']))
+    for chart in charts:
+        dataset=chart['value']['option']['dataset'][0]
+        dataset['source'].pop(dataset['dimensions'][1])
+    skeleton.append(charts)
+    layout=re.sub(r'title="[^"]*"|>[^<>]+</h3>', '',record['markup'])
+    skeleton.append(layout)
+    key=json.dumps(skeleton,sort_keys=True)
+    return [record,readers,layouts.setdefault(key,len(layouts)),slots]
 db['boards']=[]
 for i in range(30):
     label,display=board(i)

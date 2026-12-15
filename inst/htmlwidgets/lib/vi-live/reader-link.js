@@ -46,7 +46,8 @@
   }
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
-    const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
+    const grid = TableEngineGrid.api();
+    let spec = JSON.parse(payload.textContent), batch = 0, changing = false;
     const baseTheme = grid.getGridOption('theme');
     listen(({appearance}) => {
       if(!appearance)return;
@@ -142,10 +143,34 @@
         }
         return group;
       });
-      send({dimensions, sums, count:rows.length});
+      send({dimensions, sums, count:rows.length, batch});
     }
     listen(async msg => {
-      if (msg.fields && !fields) {
+      if (msg.replaceRows && fields) {
+        pending = pending.then(async () => {
+          const next = JSON.parse(msg.replaceRows);
+          if (next.count !== next.fullCount || next.window?.materialization !== 'full' ||
+              JSON.stringify(next.columns)!==JSON.stringify(spec.columns) ||
+              JSON.stringify(next.ids)!==JSON.stringify(spec.ids) ||
+              fields.some(k=>JSON.stringify(next.text[k])!==JSON.stringify(spec.text[k])))
+            throw Error('Remount the board when columns, row keys or selector domains change.');
+          changing = true;
+          ++revision;
+          try {
+            const theme = grid.getGridOption('theme');
+            document.querySelector('.te-reset').click();
+            grid.deselectAll();
+            spec = next;
+            payload.textContent = msg.replaceRows;
+            TableEngineGrid.update('te-grid', next);
+            grid.setGridOption('theme',theme);
+            grid.ensureIndexVisible(0,'top');
+            grid.ensureColumnVisible(next.columns[0].id,'start');
+            batch = msg.batch;
+          } finally { changing = false; }
+          await report();
+        }).catch(e => send({error:e.message}));
+      } else if (msg.fields && !fields) {
         fields = msg.fields;
         aggregate = msg.aggregate;
         if (!spec.interaction.filtering || spec.count !== spec.fullCount || fields.some(k => !spec.text[k]))
@@ -159,7 +184,7 @@
             return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
           }));
         }
-        const refresh = () => report().catch(e => send({error:e.message}));
+        const refresh = () => { if (!changing) report().catch(e => send({error:e.message})); };
         grid.addEventListener('filterChanged', refresh);
         refresh();
       } else if (fields?.includes(msg.key) && ('select' in msg || (multiple && Array.isArray(msg.brush)))) {
@@ -183,9 +208,18 @@
     });
   } else {
     const text = document.querySelector('[data-te-value]');
-    const model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
-    let last, mode;
+    let model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
+    let last, mode, batch = 0, rendered;
+    const slot=text || document.querySelector('[data-de-value]');
     listen(message => {
+      if(message.replaceModel){
+        model=JSON.parse(message.replaceModel);
+        slot.textContent=message.replaceModel;
+        batch=message.batch;
+        last=null;
+        return;
+      }
+      if (message.dimensions && (message.batch || 0)!==batch) return;
       if(message.appearance){
         mode=message.appearance==='dark'?'ink':'paper';
         document.body.style.background=mode==='ink'?'#101d31':'#ffffff';
@@ -212,11 +246,17 @@
           node.content?.forEach(visit);
         }
         visit(doc.content);
-        document.querySelector('[data-te-mount]').textEngine.Open(JSON.stringify(doc));
+        const value=JSON.stringify(doc);
+        if(value===rendered)return;
+        document.querySelector('[data-te-mount]').textEngine.Open(value);
+        rendered=value;
       } else {
         doc.title = fill(doc.title);
         for (const node of doc.nodes) node.label = fill(node.label);
-        diagram.diagramEngine.Open(JSON.stringify(doc));
+        const value=JSON.stringify(doc);
+        if(value===rendered)return;
+        diagram.diagramEngine.Open(value);
+        rendered=value;
         fit();
       }
     });

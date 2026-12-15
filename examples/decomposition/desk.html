@@ -174,16 +174,61 @@ function scenario(input){
 }
 main.onchange=e=>{if(e.target.type==='range'){const id=e.target.id;render();$(id).focus({preventScroll:true})}}
 
+let activeLayout=null
+addEventListener('message',e=>{
+ const table=$('host').querySelector('iframe[data-pe-reader="TableEngine"]')
+ if(table && e.source===table.contentWindow && e.data?.peReader && e.data.batch===generation && e.data.dimensions)
+   activeLayout=D.boards[+$('board').value][3]
+})
+$('host').addEventListener('plotengine:error',e=>{
+ closePanel()
+ $('status').textContent=e.detail
+})
 function closePanel(){
+ activeLayout=null
  generation++;app?.dispose();app=null;$('status').textContent='';$('reveal').textContent='Open linked records'
 }
 async function openPanel(){
+ const [label,rec,parts,layout,slots]=D.boards[+$('board').value]
+ if(app && activeLayout===layout && !fields.some(k=>sel[k])){
+   const template=document.createElement('template')
+   template.innerHTML=rec.markup
+   const headers=template.content.querySelectorAll('.vi-partition-header')
+   const frames=template.content.querySelectorAll('iframe')
+   $('host').querySelectorAll('.vi-partition-header').forEach((h,i)=>h.textContent=headers[i].textContent)
+   $('status').textContent='Opening '+label
+   const batch=++generation
+   activeLayout=null
+   $('host').querySelectorAll('iframe').forEach((f,i)=>{
+     f.title=frames[i].title
+     const [index,start,end]=slots[i]
+     const value=D.pool[index].slice(start,end)
+     f.contentWindow.postMessage({peDisplay:1,batch,...(i===2?{replaceRows:value}:{replaceModel:value})},'*')
+   })
+   return
+ }
  closePanel()
  const rev=generation
- const [label,rec,parts]=D.boards[+$('board').value]
  $('status').textContent='Opening '+label+'…'
  const next=PlotEngine.application.mount($('host'),{...rec,markup:rec.markup.replace(/src="READER_(\d+)"/g,'data-document="$1"')})
- for(const f of $('host').querySelectorAll('iframe[data-document]'))f.srcdoc=parts[+f.dataset.document].map(i=>D.pool[i]).join('')
+ // Keep megabytes of runtime source out of persistent DOM attributes.
+ // The sandbox accepts its one bootstrap document from this parent only.
+ for(const f of $('host').querySelectorAll('iframe[data-document]')){
+   const doc=parts[+f.dataset.document].map(i=>D.pool[i]).join('')
+   f.onload=()=>{
+     if(!f.isConnected||!f.contentWindow)return
+     f.onload=null
+     f.contentWindow.postMessage({peDocument:doc},'*')
+   }
+   f.srcdoc=`<script>
+     function boot(e){
+       if(e.source!==parent||typeof e.data?.peDocument!=='string')return
+       removeEventListener('message',boot)
+       document.open();document.write(e.data.peDocument);document.close()
+     }
+     addEventListener('message',boot)
+   <\/script>`
+ }
  app=next
  try{
  await next.ready
@@ -191,6 +236,7 @@ async function openPanel(){
  next.appearance(document.documentElement.classList.contains('light')?'light':'dark')
  for(const k of fields)if(sel[k])next.select(k,[sel[k]])
  next.subscribe(s=>{$('status').textContent=fmt(s.count)+(s.count===1?' day':' days')+' · '+fmt(s.sums.Actual??0)+' rides in panel'})
+ activeLayout=layout
  $('reveal').textContent='Close records'
  }catch(e){if(rev===generation){$('status').textContent=e.message;throw e}}
 }
