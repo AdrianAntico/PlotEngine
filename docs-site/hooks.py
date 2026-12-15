@@ -36,6 +36,8 @@ def on_files(files, config):
     try:
         import connected
         connected.build(output)
+        apps = runpy.run_path(str(ROOT / "examples/applications/build.py"))
+        apps["build"](output / "live/applications")
         from yield_lab import build
         build(output)
         # Material supplies the same navigation, search and footer as every guide.
@@ -123,4 +125,3 @@ def on_post_build(config):
     compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
     compile_site(Path(config.site_dir))
     temp.cleanup()
-

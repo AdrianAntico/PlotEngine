@@ -153,4 +153,53 @@ The links work offline. Saving captures the authored display, not a browser sess
 
 `Save()` captures the companion documents. After `Open()`, recreate the display with a revised document to change that panel. Chart options and live chart updates do not edit companion documents. `Mount()` includes them in the layout HTML and counts only charts in its chart list.
 
+
+## Connected Applications
+
+Build a page around a linked board with your own controls and calculations. Each example opens as a single file. Save it locally to keep the charts, filters, narrative, diagram and data available offline. The source links in the footer require a connection.
+
+| Open an example | Try this |
+| --- | --- |
+| [Flight desk](../live/applications/flights.html) | Choose 19:00, then JFK and EWR, then July. Export the two matching rows. |
+| [Campaign desk](../live/applications/campaign.html) | Change the price per contact and compare the historical response rates. |
+| [Curve watch](../live/applications/yields.html) | Choose 2023. How far must long yields rise to reverse the mean inversion? |
+| [Stock room](../live/applications/inventory.html) | Select item 47566. The cheaper ordering policy changes. |
+| [Model lab](../live/applications/models.html) | Adding airport improves the overall holdout score. Does it help at Newark? |
+
+[Build all five examples or start with the R dispatch desk](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/applications)
+
+Use the dispatch board from the cross-filter scripts above with Region and Product linked and multiple selection enabled. In Python assign the display to `board` and import PlotEngine as `pe`. In both languages, place exactly one `<!--plotengine-->` inside your trusted HTML body. Put scripts that use the handle after that slot.
+
+=== "Python"
+
+    ```python
+    template = '<!doctype html><title>Orders</title><h1>Orders</h1><!--plotengine-->'
+    pe.ExportApplication(board, "orders.html", template)
+    ```
+
+=== "R"
+
+    ```r
+    template <- "<!doctype html><title>Orders</title><h1>Orders</h1><!--plotengine-->"
+    PlotEngine::ExportApplication(board, "orders.html", template)
+    ```
+
+Use the handle from a script after the slot. The table owns the filters. Values within a field combine with OR, separate fields combine with AND. Each selector reflects the other fields.
+
+```js
+const app = window.plotApplication;
+const unsubscribe = app.subscribe(({count, sums}) => {
+  document.querySelector("h1").textContent = count + " records";
+});
+app.ready.then(() => app.select("Region", ["North", "South"]));
+```
+
+- `inspect()` returns a copy of the latest count, sums and dimensions. Before the first result it returns null. Subscribe to observe changes after asynchronous selections.
+- Use `link_selection="multiple"` for sets. Select text keys. Pass `null` to clear that field or `[]` to match nothing.
+- `appearance("light")` and `appearance("dark")` change the panels. Style the surrounding page in your template.
+- `update(0, {title: {text: "Selected orders"}})` styles the first chart. The index counts charts only, starting at zero. Supported settings are title, grid, legend, tooltip, textStyle, color and backgroundColor.
+- Call `unsubscribe()` to stop listening. `dispose()` removes the mounted panels and observers. For new data, use the ordered scripts from Assets once and call `PlotEngine.application.mount(emptyElement, record)` with the parsed JSON from a new Mount. Each mount returns its own handle.
+
+Include one complete linked TableEngine table. Its rows are embedded in the file. Filtering is for exploration and cannot restrict access to sensitive records. Only load trusted templates and mount records. Use Save on the display to retain the authored model and keep the template separately. Browser selections last until the page is reloaded.
+
 [Detailed guide](https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/source/docs/DISPLAY-PARAMS.md)

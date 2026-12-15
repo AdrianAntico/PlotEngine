@@ -1,0 +1,3 @@
+interface:
+  display_name: "Analytical Reports"
+  short_description: "Build interactive offline reports with four native engines"

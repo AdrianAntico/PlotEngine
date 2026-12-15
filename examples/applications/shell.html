@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@title@@ · @@year@@</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#07101e;color:#f0f6ff;font:16px/1.5 "Segoe UI",sans-serif;scroll-padding-top:20px}
+body{margin:0 auto;max-width:1480px;padding:0 4vw 40px}
+header,nav,.actions,.measure,footer{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid #27384e}
+a{color:#a5c5ef;text-decoration:none}a:hover{text-decoration:underline}
+nav,footer{font-size:14px;color:#b2c6df}b{color:#53e4c4}
+.brand,small{font:700 13px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:13px}.brand svg{width:34px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;padding:34px 0}
+h1{font-size:clamp(32px,3.65vw,61px);line-height:1.06;letter-spacing:-.046em;margin:10px 0 16px}
+p{max-width:60ch;color:#b9cbe1;margin:0 0 14px}small{color:#66dec9}
+.stats{background:linear-gradient(118deg,#12354a,#101e35 73%);padding:22px 26px;border:1px solid #265368;border-radius:16px}
+.measure{justify-content:space-between}.measure strong{font-size:clamp(44px,4vw,64px);letter-spacing:-.04em;line-height:1.25}
+#delta{font-size:16px;background:#071624;padding:5px 10px;border-radius:7px}
+#count{color:#d0e4f4;font-variant-numeric:tabular-nums}
+.track{height:8px;background:#061225;border-radius:4px;position:relative;margin:16px 0 9px}
+.track i{display:block;height:100%;background:#53e4c4;border-radius:4px;width:0}
+.track:after{display:none;content:"";position:absolute;left:22.194%;width:2px;height:16px;top:-4px;background:white}
+.muted{font-size:14px;color:#b5cce4}.actions{gap:8px}
+button{font:600 14px "Segoe UI",sans-serif;background:#132239;color:#def;border:1px solid #3a5069;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#091c2b;background:#60efd0}
+:focus-visible{outline:3px solid #faab82;outline-offset:3px}
+h2{font-size:22px;margin:0 0 4px}.tools{padding:14px 0;border-top:1px solid #27384e}
+.vi-layout-frame>.vi-board{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:16px!important}
+.vi-board>section[data-vi-panel]{grid-column:span 5!important;min-width:0;min-height:0!important;background:#101d31;border:1px solid #253956;border-radius:13px;overflow:hidden}
+.vi-board>section:is(:nth-child(1),:nth-child(3),:nth-child(6)){grid-column:span 7!important}
+.vi-board .vi-partition-header{font:650 17px "Segoe UI",sans-serif;color:#ecf5ff;background:#101d31;padding:14px 18px;border-color:#2b4058}
+.vi-board .vi-partition-body{min-height:268px!important}
+.vi-board>section:nth-child(n+5) .vi-partition-body{min-height:430px!important}
+.vi-partition-body>iframe{position:absolute;inset:0}
+#explore>div:has(>[role=status]){border-radius:10px;margin-bottom:14px;background:#132239!important;color:#bcd5ec!important}
+#explore>div:has(>[role=status]) button:hover{color:#4de9c9}
+#source{padding-top:28px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.vi-board>section[data-vi-panel]:nth-child(n){grid-column:1/-1!important}.stats{padding:14px}.brand,small{letter-spacing:1px}}
+</style>
+<style>
+h1{font-size:clamp(32px,3.05vw,53px);text-wrap:balance}
+body{--soft:#b6cbe4;--paper:#101d31;--ink:#edf6ff;--edge:#29405e;color:var(--ink)}
+html.light{background:#eef4fa;color-scheme:light}
+.light body{--soft:#415875;--paper:#fff;--ink:#132843;--edge:#c1d3e7}
+.light :is(p,.muted,#count,a,footer,small,.brand b){color:#194163}
+.light .stats{background:#fff;border-color:#afc9d9}
+.light .stats #delta{color:white}
+.light button,.light select{background:white;color:#142741;border-color:#88a2ba}
+.light button:hover{background:#cce7f6}
+.light .track{background:#bbd4e5}
+.vi-board>section[data-vi-panel],.vi-board .vi-partition-header{background:var(--paper);color:var(--ink);border-color:var(--edge)}
+[data-pe-application]>div:has(>[role=status]){background:var(--paper)!important;color:var(--ink)!important;border:1px solid var(--edge);border-radius:10px;margin-bottom:15px}
+[data-pe-application]>div:has(>[role=status]) button:disabled{opacity:.6;cursor:default}
+[data-pe-application]{min-width:0}
+.vi-board .vi-partition-body{min-height:285px!important}
+.vi-board>section:has(iframe[data-pe-reader=TableEngine]){grid-column:1/-1!important}
+.vi-board>section:has(iframe[data-pe-reader=TableEngine]) .vi-partition-body{min-height:480px!important}
+.vi-board>section:has(iframe[data-pe-reader=DiagramEngine]) .vi-partition-body{min-height:400px!important}
+.vi-board>section:has(iframe[data-pe-reader=DiagramEngine]){grid-column:span 5!important}
+.vi-board:has(section:nth-child(6))>section:nth-child(6){grid-column:span 7!important}
+.vi-board:not(:has(section:nth-child(6)))>section:nth-child(4){grid-column:span 5!important}
+@media(max-width:900px){.vi-board.vi-layout>section[data-vi-panel]:nth-child(n){grid-column:1/-1!important}}
+select{padding:9px;font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:7px}
+input{width:100%;accent-color:#39b99c}label{color:var(--soft)}#rate{font-size:clamp(32px,3.3vw,52px)}
+#source p{max-width:90ch}summary{cursor:pointer}
+</style></head><body>
+<header><div class="brand"><b>◈</b> @@title@@</div><nav><a href="#explore">Explore</a><button onclick="document.getElementById('records').scrollIntoView()">Records</button><a href="#source">Method</a><button id="theme">Light mode</button></nav></header>
+<div class="hero"><div><small>@@year@@</small><h1>@@headline@@</h1><p>@@intro@@</p>
+<div class="actions"><label for="choice">Choose @@first@@</label><select id="choice" disabled></select><button onclick="location.reload()">Reset all</button></div></div>
+<div class="stats"><small id="caption">Current selection</small><div class="measure" aria-live="polite"><strong id="rate">—</strong><span id="delta">Loading</span></div>
+<div id="count">Reading records…</div><div class="track"><i id="meter"></i></div>
+<div id="control" hidden><label for="slider" id="label"></label><input id="slider" type="range"></div><div id="sample" class="muted"></div></div></div>
+<div class="tools"><h2>@@scale@@</h2><div class="muted">Click bars to combine choices. Each chart follows filters on the other fields. Search or download matching rows below.</div></div>
+<main id="explore"><!--plotengine--></main>
+<section id="source"><h2>Method and assumptions</h2><p>@@method@@</p><a href="@@url@@">@@source@@ ↗</a>@@license@@</section>
+<footer>PlotEngine · Connected Applications <a href="#">Back to top ↑</a></footer>
+<script>
+const c=@@CONFIG@@, app=window.plotApplication;
+const el=id=>document.getElementById(id), choice=el('choice'), slider=el('slider');
+document.querySelector('iframe[data-pe-reader="TableEngine"]').closest('section').id='records';
+choice.add(new Option('All',''));
+for(const v of c.options)choice.add(new Option(v,v));
+choice.onchange=()=>app.select(c.fields[0],choice.value?[choice.value]:null);
+el('theme').onclick=()=>{
+ const light=document.documentElement.classList.toggle('light');
+ app.appearance(light?'light':'dark');
+ el('theme').textContent=light?'Dark mode':'Light mode';
+};
+if(c.slider){
+ const [label,min,max,value]=c.slider;
+ Object.assign(slider,{min,max,value});
+ el('control').hidden=false;
+ slider.oninput=()=>paint(app.inspect());
+}
+const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:1});
+function paint(state){
+ if(!state)return;
+ const {count,sums:s,dimensions}=state, v=Number(slider.value);
+ choice.disabled=false;
+ const first=dimensions[0];
+ choice.selectedIndex=first.selected.length===1?c.options.indexOf(first.selected[0])+1:first.active?-1:0;
+ if(c.slider)el('label').textContent=c.slider[0]+'  /  '+v;
+ el('sample').textContent=fmt(count)+' matching groups · '+fmt(s[c.measure])+' of '+fmt(c.total[c.measure])+' '+c.scale.toLowerCase();
+ el('meter').style.width=(100*s[c.measure]/c.total[c.measure])+'%';
+ let title='Selection',amount='—',badge='No matches',note='Clear a filter to see results.';
+ if(count)switch(c.id){
+ case 'flights':{
+  const pct=100*s.Late/s.Flights, d=pct-100*c.total.Late/c.total.Flights;
+  title='Departure delay rate'; amount=pct.toFixed(1)+'%';
+  badge=Math.abs(d)<.05?'At annual rate':fmt(Math.abs(d))+' pp '+(d>0?'above':'below')+' annual';
+  note=fmt(s.Late)+' late out of '+fmt(s.Flights)+' recorded flights';break;
+ }
+ case 'campaign':{
+  const n=Math.floor(10000/v),p=s.Subscribed/s.Contacts;
+  title='Estimated subscriptions · €10,000';amount=fmt(Math.round(n*p));badge=(100*p).toFixed(1)+'% historical';
+  note=fmt(n)+' potential calls at €'+v+' each';break;
+ }
+ case 'yields':{
+  const spread=s.Spread/s.Months;title='Mean spread after shock';amount=fmt(spread+v)+' bp';badge=spread+v<0?'Inverted':'Flat or positive';
+  note=fmt(spread)+' bp observed · '+s.Inverted+' of '+s.Months+' month ends inverted';break;
+ }
+ case 'inventory':{
+  const last=s.LastShort*v+s.LastOver, mean=s.MeanShort*v+s.MeanOver;
+  title='Lower cost · '+(mean===last?'tie':mean<last?'rolling mean':'last month');amount=fmt(Math.abs(mean-last));badge='units saved';
+  note='Last month '+fmt(last)+' · rolling mean '+fmt(mean)+' at '+v+':1';break;
+ }
+ case 'models':{
+  const x=s.HourOnly/s.Flights,y=s.WithAirport/s.Flights;
+  title='Brier score · hour + airport';amount=y.toFixed(5);badge=x===y?'Tie':y<x?'Airport helps':'Airport hurts';
+  note='Hour alone '+x.toFixed(5)+' · '+fmt(s.Flights)+' flights';break;
+ }}
+ el('caption').textContent=title;el('rate').textContent=amount;
+ el('delta').textContent=badge;el('count').textContent=note;
+}
+app.subscribe(paint);
+app.ready.catch(e=>el('count').textContent=e.message);
+</script></body></html>

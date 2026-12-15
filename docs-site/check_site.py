@@ -69,7 +69,18 @@ def main():
             # The editor ships in the wheel. Its user guide must stand on its own.
             for match in re.finditer(r"Reviewed private main snapshots|ShinyCapabilitiesPrivate|shinycapabilities|AnalyticsWorkstation|DiagramEngine|ReportIntelligence", html, re.I):
                 errors.append(f"{page}: internal project reference {match[0]}")
-        check_copy(page, html)
+        if page.startswith("live/applications/"):
+            # Runtime bundles contain minified identifiers named vs. Check the
+            # entire author template and story copy, including inline JS, and
+            # the published page outside the generated mount payload.
+            source = ROOT / "examples/applications"
+            for name in ("stories.json", "shell.html"):
+                check_copy(name, (source / name).read_text("utf8"))
+            start = html.index("<div data-pe-application ")
+            end = html.index("</main>", start)
+            check_copy(page, html[:start] + html[end:])
+        else:
+            check_copy(page, html)
         if page == "index.html":
             from bs4 import BeautifulSoup
             home = BeautifulSoup(html, "html.parser")

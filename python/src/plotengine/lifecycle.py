@@ -26,7 +26,7 @@ def Open(path: str | Path):
 def AssetSources():
     """Return ordered scripts and installed resource handles for offline embedding."""
     from importlib.resources import files
-    scripts = ['vi-layout.js', 'python-mount.js', 'echarts.min.js', 'echarts-gl.min.js', 'vi-selection.js', 'vi-live.js', 'vi-player.js', 'vi-resize.js', 'vi-table.js', 'plotengine.js']
+    scripts = ['vi-layout.js', 'python-mount.js', 'echarts.min.js', 'echarts-gl.min.js', 'vi-selection.js', 'vi-live.js', 'vi-player.js', 'vi-resize.js', 'vi-table.js', 'plotengine.js', 'pe-application.js']
     notices = ['LICENSE', 'LICENSE.echarts', 'NOTICE.echarts', 'LICENSE.echarts-gl']
     root = files('plotengine').joinpath('assets')
     return {'scripts': scripts, 'sources': {name: root.joinpath(name) for name in scripts + notices}}

@@ -317,6 +317,8 @@ def render():
 
 Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
 
+[Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
+
 """
     return (before+connected+'## Why PlotEngine?' +benefits+'## Install'+commands+
             'Preview a chart in your interactive session.\n\n<table>'+preview+

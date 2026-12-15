@@ -43,3 +43,6 @@ docs-site/atlas-components/*.fragment text eol=lf
 inst/htmlwidgets/lib/vi-live/vi-table.js -text -diff
 python/src/plotengine/assets/vi-table.js -text -diff
 inst/htmlwidgets/plotengine.yaml text eol=lf
+
+inst/htmlwidgets/lib/vi-live/pe-application.js text eol=lf
+inst/htmlwidgets/lib/vi-live/reader-link.js text eol=lf

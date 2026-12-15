@@ -64,18 +64,11 @@ if (!is_smi_failure(structural_weak)) {
 }
 
 structural_one <- function(name, fit) {
-  rbind(
-    data.table(
-      scenario = name,
-      indicator = paste0("x", seq_along(fit$loadings_x)),
-      loading = as.numeric(fit$loadings_x)
-    ),
-    data.table(
-      scenario = name,
-      indicator = paste0("y", seq_along(fit$loadings_y)),
-      loading = as.numeric(fit$loadings_y)
-    )
-  )
+  if (!all(c("indicator", "loading") %in% names(fit$loadings))) {
+    stop("Expected a labeled loadings table. Check the installed smi_structural_score() result.")
+  }
+  data.table(scenario = name, indicator = fit$loadings$indicator,
+             loading = fit$loadings$loading)
 }
 structural_loadings <- rbindlist(list(
   structural_one("strong", structural_strong),

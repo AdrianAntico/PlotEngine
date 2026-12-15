@@ -593,3 +593,15 @@ to the slide minus a half-inch margin. See docs-site/source/docs/SLIDES.md.</div
 ```python
 Export(chart, path: str | pathlib.Path, overwrite: bool = False, *, format: str = 'html', PptxFrameParams=None, SlideExportParams=None)
 ```
+
+## ExportApplication
+
+<div class="api-doc">Publish a connected Display in trusted HTML with one &lt;!--plotengine--&gt; slot.
+
+Place scripting after the slot. window.plotApplication is the public handle.
+No web resources are required by the generated runtime. The caller owns any
+additional script, style, URL, and image references in the template.</div>
+
+```python
+ExportApplication(chart, path, template, overwrite=False)
+```

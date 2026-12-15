@@ -104,6 +104,7 @@ Help topics from the package manual. Each topic includes its usage and arguments
 - [EnterFromParams](../rd/EnterFromParams.html) — EnterFromParams typed configuration
 - [EquationParams](../rd/EquationParams.html) — EquationParams typed configuration
 - [Export](../rd/Export.html) — Export interactive HTML using the existing local renderer assets.
+- [ExportApplication](../rd/ExportApplication.html) — Publish a connected Display inside a custom HTML page
 - [FeatureParams](../rd/FeatureParams.html) — FeatureParams typed configuration
 - [FillerColorParams](../rd/FillerColorParams.html) — FillerColorParams typed configuration
 - [FillParams](../rd/FillParams.html) — FillParams typed configuration

@@ -8,6 +8,27 @@
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
     const grid = TableEngineGrid.api(), spec = JSON.parse(payload.textContent);
+    const baseTheme = grid.getGridOption('theme');
+    listen(({appearance}) => {
+      if(!appearance)return;
+      const dark=appearance==='dark', surface=dark?'#101d31':'#ffffff',
+        foreground=dark?'#e2edff':'#132843', border=dark?'#39506d':'#cbd9eb',
+        accent=dark?'#53e4c4':'#006f70';
+      const host=document.querySelector('.te-wrap');
+      for(const el of [host,document.body,document.documentElement]){
+        el.style.colorScheme=appearance;
+        el.style.background=surface;
+        el.style.color=foreground;
+        for(const [name,value] of Object.entries({surface,foreground,label:foreground,border,emphasis:accent,
+            background:surface,track:surface,muted:foreground,canvas:surface}))
+          el.style.setProperty('--te-'+name,value);
+      }
+      grid.setGridOption('theme',baseTheme.withParams({
+        browserColorScheme:appearance,backgroundColor:surface,foregroundColor:foreground,
+        headerBackgroundColor:surface,headerTextColor:foreground,borderColor:border,accentColor:accent,
+        oddRowBackgroundColor:dark?'#16283c':'#f0f5fb',rowHoverColor:dark?'#234260':'#deebf8'
+      }));
+    });
     let fields, aggregate, multiple;
     let pending = Promise.resolve();
     function selectedKeys(key) {
@@ -124,7 +145,15 @@
   } else {
     const text = document.querySelector('[data-te-value]');
     const model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
-    listen(({dimensions,sums,count}) => {
+    let last, mode;
+    listen(message => {
+      if(message.appearance){
+        mode=message.appearance==='dark'?'ink':'paper';
+        document.body.style.background=mode==='ink'?'#101d31':'#ffffff';
+      }
+      if(message.dimensions)last=message;
+      if(!last)return;
+      const {dimensions,sums,count}=last;
       if (!dimensions) return;
       const fill = s => s.replace(/\{\{(count|keys(?::([^{}]+))?|sum:([^{}]+))\}\}/g, (_, token, field, column) => {
         if (token === 'count') return String(count);
@@ -137,6 +166,7 @@
         return sums[column] == null ? '—' : sums[column].toLocaleString('en-US',{maximumFractionDigits: 10});
       });
       const doc = structuredClone(model);
+      if(mode)(text?doc.theme:doc.ThemeParams).mode=mode;
       if (text) {
         function visit(node) {
           if (node.type === 'text') node.text = fill(node.text);

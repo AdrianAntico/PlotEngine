@@ -153,8 +153,15 @@ testthat::test_that("structural loadings are the fit and a weak block is refused
   testthat::expect_false(isTRUE(env$structural_strong$pca_path))
   testthat::expect_equal(
     env$structural_loadings[scenario == "strong" & indicator == "x1", loading],
-    env$structural_strong$loadings_x[[1]]
+    env$structural_strong$loadings[indicator == 'x1', loading]
   )
+  for (which_fit in c("strong", "mild")) {
+    fitted <- env[[paste0("structural_", which_fit)]]$loadings
+    plotted <- env$structural_loadings[scenario == which_fit]
+    testthat::expect_setequal(plotted$indicator, c("x1","x2","x3","y1","y2","y3"))
+    testthat::expect_equal(nrow(plotted), 6L)
+    testthat::expect_identical(plotted$loading, fitted$loading[match(plotted$indicator, fitted$indicator)])
+  }
   testthat::expect_true(env$structural_strong$beta_hat != env$structural_mild$beta_hat)
   testthat::expect_identical(env$structural_weak$code, "WEAKLY_IDENTIFIED")
   testthat::expect_s3_class(env$structural_compiled, "vi_visualization")
