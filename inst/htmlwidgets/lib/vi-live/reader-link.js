@@ -170,9 +170,13 @@
           ++revision;
           try {
             const theme = grid.getGridOption('theme');
-            document.querySelector('.te-reset').click();
-            grid.deselectAll();
             const schema=JSON.stringify(next.columns)!==JSON.stringify(spec.columns);
+            const replaced=!schema && TableEngineGrid.replaceRows?.('te-grid',next);
+            // A remount discards the old grid. Reset just the persistent inputs.
+            if(!replaced && !(schema && TableEngineGrid.replaceRows)){
+              document.querySelector('.te-reset').click();
+              grid.deselectAll();
+            }
             selectors=msg.selectors;
             spec = next;
             payload.textContent = msg.replaceRows;
@@ -181,11 +185,11 @@
               // just that instance, retaining the sandbox, scripts and theme.
               const host=document.getElementById('te-grid-host');
               host.dataset.cols=String(next.columns.length);
-              TableEngineGrid.mount('te-grid');
+              TableEngineGrid.mount('te-grid',{resetControls:true});
               grid=TableEngineGrid.api();
               bindFilters();
-            } else TableEngineGrid.update('te-grid', next);
-            grid.setGridOption('theme',theme);
+            } else if(!replaced) TableEngineGrid.update('te-grid', next);
+            if(!replaced) grid.setGridOption('theme',theme);
             for(const key of fields){
               const filter=msg.filters?.[key];
               if(filter)await grid.setColumnFilterModel(key,{filterType:'text',type:'equals',filter});

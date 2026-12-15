@@ -30,6 +30,9 @@ with sync_playwright() as pw:
         })
       }
     }"""
+    if "--trace-grid" in sys.argv[2:]:
+        probe = probe.replace("if (parent!==window) {", "if (parent!==window) {\n" +
+                              Path(__file__).with_name("trace_grid.js").read_text(encoding="utf8"))
     p.goto(path.as_uri())
     p.wait_for_function("D.pool && live.size")
     p.locator('nav a').last.click()
@@ -44,6 +47,7 @@ with sync_playwright() as pw:
       window.addEventListener('message',e=>{
         const t=samples.at(-1)
         if(!t)return
+        if(e.data?.timing)t.stages=e.data.timing
         const frames=[...document.querySelectorAll('#host iframe')]
         if(!frames.some(f=>f.contentWindow===e.source))return
         if(e.data?.paint && e.data.id===t.id)t[e.data.paint]=performance.now()-t.start
@@ -76,7 +80,7 @@ with sync_playwright() as pw:
     for r in result:
         r['all']=max(v for k,v in r.items() if k.endswith('Engine'))
     assert not errors,errors
-    path.with_name('paint.json').write_text(json.dumps(result,indent=2))
+    path.with_name('grid-trace.json' if '--trace-grid' in sys.argv[2:] else 'paint.json').write_text(json.dumps(result,indent=2))
     for k in ('data','PlotEngine','TableEngine','TextEngine','DiagramEngine','all'):
         vals=[r[k] for r in result]
         print(k, round(statistics.median(vals)),round(sum(vals)))

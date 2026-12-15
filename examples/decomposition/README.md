@@ -145,3 +145,8 @@ OpenBytes. Expect zero temporary panel opens for this fixture, or 60 with
 file-only TableEngine releases. Restored text and diagrams, edited wire text
 and 3D scenes still use their file readers. Compare two complete publications with
 `python examples/decomposition/verify_bundle.py old.html new.html`.
+
+Run `python examples/decomposition/paint.py out/index.html --trace-grid`
+to record grid reset, row replacement, mount and update calls alongside
+the visible results in `out/grid-trace.json`. Durations for nested calls
+overlap. Leave the flag off for benchmark runs.
