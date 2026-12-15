@@ -123,10 +123,66 @@
       }
       return {key, keys, counts, metrics, active:!!grid.getFilterModel()[key], selected:multiple ? selectedKeys(key) : grid.getFilterModel()[key]?.filter ?? null};
     }
+    // Fold the common single-dimension report directly over the grid's
+    // matching rows. Preserve source order for both totals and group sums.
+    function summarize(key, filters) {
+      const labels=spec.text[key], keys=[], positions=new Map(), counts=[];
+      const sums=Object.create(null), metrics=Object.create(null);
+      const grouped=aggregate && aggregate!=='count';
+      const columns=[];
+      for(const col of spec.columns) {
+        const values=spec.sort[col.id];
+        if(!col.numeric || !values) continue;
+        const parts=[];
+        if(grouped) metrics[col.id]=parts;
+        columns.push({id:col.id,values,parts,total:0});
+      }
+      let count=0;
+      function visit(i) {
+        const label=labels[i];
+        let j=positions.get(label);
+        if(j===undefined) {
+          j=keys.length;
+          keys.push(label);
+          positions.set(label,j);
+          counts.push(0);
+        }
+        counts[j]++;
+        count++;
+        for(let k=0;k<columns.length;k++) {
+          const column=columns[k], parts=column.parts;
+          const raw=column.values[i], v=Number(raw);
+          if(raw==null || !Number.isFinite(v)) {
+            column.total=null;
+            if(grouped) parts[j]=null;
+            continue;
+          }
+          if(column.total!==null) column.total+=v;
+          if(!grouped || parts[j]===null) continue;
+          if(parts[j]===undefined) parts[j]=v;
+          else if(aggregate==='min') parts[j]=Math.min(parts[j],v);
+          else if(aggregate==='max') parts[j]=Math.max(parts[j],v);
+          else parts[j]+=v;
+        }
+      }
+      if(reader?.indices) {
+        const rows=reader.indices();
+        if(rows) for(let j=0;j<rows.length;j++) visit(rows[j]);
+        else for(let j=0;j<spec.count;j++) visit(j);
+      } else grid.forEachNodeAfterFilter(node=>visit(node.data.order));
+      for(const {id,total,parts} of columns) {
+        sums[id]=total;
+        if(aggregate==='mean') for(let j=0;j<parts.length;j++)
+          if(parts[j]!==null) parts[j]/=counts[j];
+      }
+      const dimensions=[{key,keys,counts,metrics,active:!!filters[key],selected:filters[key]?.filter ?? null}];
+      send({dimensions,sums,count,batch,selectors});
+    }
     let revision = 0;
     async function report() {
       const current = ++revision;
       const filters = grid.getFilterModel();
+      if(!multiple && fields.length===1) return summarize(fields[0],filters);
       // Use the grid's own predicate so search, other columns and native OR rules agree.
       const facets = new Map();
       if (multiple && aggregate) {
@@ -174,6 +230,10 @@
       send({dimensions, sums, count:rows.length, batch, selectors});
     }
     function bindFilters(){
+      // Bound the offscreen DOM churn when linked filters replace every
+      // visible row. Keep the grid's ordinary paging and auto-height rules.
+      if(!multiple && spec.layout==='normal' && !spec.interaction.pagination)
+        grid.setGridOption('rowBuffer',2);
       if (multiple) {
         // OR within each native column filter, AND across columns, including CSV export.
         grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => {
@@ -182,7 +242,11 @@
           return {...col, filterParams:{...col.filterParams, maxNumConditions:limit}};
         }));
       }
-      const refresh = () => { if (!changing) report().catch(e => send({error:e.message})); };
+      // Report chart-driven filters immediately after the grid commits.
+      // Its deferred event is still delivered to other grid listeners.
+      const refresh = event => {
+        if (!changing && event.source!=='plotengine') report().catch(e => send({error:e.message}));
+      };
       grid.addEventListener('filterChanged', refresh);
     }
     listen(async msg => {
@@ -223,7 +287,7 @@
               const filter=msg.filters?.[key];
               if(filter)await grid.setColumnFilterModel(key,{filterType:'text',type:'equals',filter});
             }
-            if(fields.some(k=>msg.filters?.[k]))grid.onFilterChanged();
+            if(fields.some(k=>msg.filters?.[k]))grid.onFilterChanged('plotengine');
             grid.ensureIndexVisible(0,'top');
             grid.ensureColumnVisible(next.columns[0].id,'start');
             batch = msg.batch;
@@ -253,7 +317,11 @@
           const model = msg.brush?.length === 0 ? {filterType:'text',type:'blank'} :
             conditions.length > 1 ? {filterType:'text',operator:'OR',conditions} : conditions[0] || null;
           await grid.setColumnFilterModel(key,model);
-          grid.onFilterChanged();
+          if(multiple) grid.onFilterChanged();
+          else {
+            grid.onFilterChanged('plotengine');
+            await report();
+          }
         }).catch(e => send({error:e.message}));
       }
     });

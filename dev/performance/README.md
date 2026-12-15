@@ -12,6 +12,7 @@ builds, raw run directories and result files together. Rscript must be on PATH. 
 ```sh
 python dev/performance/run.py /results/current
 python dev/performance/lines.py /results/current
+python dev/performance/verify_filters.py /results/current
 python dev/performance/verify_large.py /results/current/volume1000000
 python dev/performance/check.py /results/current
 python examples/decomposition/qualify.py /results/investigation
@@ -21,6 +22,11 @@ On subsequent releases pass `--baseline /results/previous/result.json` to check.
 corresponding prior investigation receipt to qualify.py. A scored run cannot overwrite a result.
 Keep failed runs. Diagnostic subsets via `--cases`, `--hosts`, `--runs` and `--stage`
 do not satisfy the full check. The board runner accepts `--browser-python` for isolated Playwright.
+
+Run verify_filters.py outside the timing window with the installed engines and Playwright.
+It exercises rapid changes and native column filters on both published hosts at 10,000
+and 100,000 rows. A separate public Python export checks all five aggregate modes,
+including nulls and nonalphabetical group order.
 
 ## What the numbers measure
 
