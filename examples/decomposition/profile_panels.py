@@ -4,6 +4,10 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 path=Path(sys.argv[1]).resolve()
 source=json.loads(path.read_text(encoding="utf8").split('<script id="data" type="application/json">')[1].split('</script>')[0])
+if 'pool' not in source:
+    import gzip,base64
+    packed=path.read_text(encoding='utf8').split('<script id="bundle" type="application/octet-stream">')[1].split('</script>')[0]
+    source['pool']=json.loads(gzip.decompress(base64.b64decode(packed)))[1]
 def records(i):
     for parts in source['boards'][i][2]:
         line=next(source['pool'][k] for k in parts if source['pool'][k].startswith(
@@ -15,6 +19,7 @@ with sync_playwright() as pw:
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.goto(path.as_uri())
+    p.wait_for_function("D.pool && live.size")
     p.locator('nav a').last.click()
     p.wait_for_function("page===6")
     p.evaluate("""()=>{

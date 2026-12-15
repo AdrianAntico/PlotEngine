@@ -297,7 +297,7 @@ class Chart:
         patch={}; controls=dict(self._controls)
         if 'design' in values:
             registry=active_registry
-            if isinstance(values['design'],str) and values['design'] not in registry.inspect():
+            if isinstance(values['design'],str) and values['design'] not in registry:
                 payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries'])
                 registry=DesignRegistry(payload)
             d=values['design'];d=registry.get(d) if isinstance(d,str) else d
@@ -547,13 +547,13 @@ class Chart:
         if self._recipe:
             active=registry if 'design' in values else self._designs
             selected_name=values.get('design',self._recipe.get('design'))
-            if isinstance(selected_name,str) and selected_name in active.inspect():
+            if isinstance(selected_name,str) and selected_name in active:
                 from .theme_application import apply_theme_appearance, clear_theme_series_appearance
                 definition=active.inspect(selected_name)
                 if definition.get('kind')=='theme':
                     supplied_dataset=out.get('dataset',_UNSET)
                     previous_name=self._recipe.get('design')
-                    if 'design' in values and previous_name and previous_name!=selected_name and previous_name in self._designs.inspect():
+                    if 'design' in values and previous_name and previous_name!=selected_name and previous_name in self._designs:
                         out=clear_theme_series_appearance(out,self._designs.inspect(previous_name).get('native') or {})
                     choices=merge(self._recipe.get('args',{}),values)
                     if target is not None:

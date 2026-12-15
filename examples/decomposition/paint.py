@@ -31,6 +31,7 @@ with sync_playwright() as pw:
       }
     }"""
     p.goto(path.as_uri())
+    p.wait_for_function("D.pool && live.size")
     p.locator('nav a').last.click()
     p.wait_for_function("page===6")
     p.evaluate("""probe=>{

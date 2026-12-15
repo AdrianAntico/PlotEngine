@@ -39,3 +39,63 @@ Month, workday status and weather carry across pages. Filters are intersected. T
 Ordinary least squares and PCA use January 2011 through June 2012 only. The lag comparison uses actual rentals seven days earlier. Realized weather makes the model a retrospective diagnostic. The fitted effects reconcile to predictions and are conditional associations. The pilot is a sensitivity analysis with no estimated causal return. The report does not identify station bottlenecks, provide prediction intervals or recommend an operating forecast.
 
 [audit.py](audit.py) recomputes predictions from an unscaled design, checks each day and reconstructs standardized inputs from component scores. [check.py](check.py) records offline page loads in new browser contexts, an investigation ending in a verified CSV and a traversal of all seven pages and 30 boards. Times include automation and scrolling. [profile_panels.py](profile_panels.py) checks all selector values, table payloads, text and node labels, and full-precision filtered exports after switches. It also checks accessible chart names, reverse switches under an October filter, and a Workday bar click that leaves 22 days. [paint.py](paint.py) instruments the sandbox readers in memory. It measures from the change event through matching content and a subsequent animation frame in all four engines. The 1440 by 2400 viewport fits the complete board. This proxy includes one scripted scroll to the board and excludes locator checks. It does not measure physical screen presentation. [interactions.py](interactions.py) tests a real chart click, scenario changes, all terms and components, table search, appearance switching and state after PDF export.
+
+## Performance qualification (PRF)
+
+Use the installed packages above and Chromium on a quiet machine. The reader
+needs a modern browser with offline gzip support via DecompressionStream.
+Use a new output directory each time. The first run establishes a local
+reference. Compare subsequent releases on the same computer.
+
+```sh
+python examples/decomposition/qualify.py run-1
+python examples/decomposition/qualify.py run-2 --baseline run-1/result.json
+```
+
+[qualify.py](qualify.py) exits unsuccessfully on missing work, wrong results,
+network requests during the offline stress test, or a budget failure. Keep
+result.json with the exact source revision and installed builds. The receipt
+records input and output hashes, versions, hardware, timings and limits.
+Use --browser-python to select a separate Playwright interpreter.
+
+| Engine | Work to avoid | Correctness to retain |
+| --- | --- | --- |
+| PlotEngine | Copying all designs for membership, rebuilding default registries, disposing charts on theme changes | Recheck changed settings, keep custom designs and verify actual selector values |
+| TableEngine | Rebuilding grids on a row filter | Replace rows for the same schema, rebuild for changed columns, check dates and full-precision filtered CSV |
+| TextEngine | Rebuilding identical narratives and packing unused math fonts into plain text panels | Verify the updated ride count and day count after each filter |
+| DiagramEngine | Recreating the reader and redrawing constant geometry on each selection | Check node labels after rebinding and preserve updates to dynamic content |
+
+For custom hosts, Mount(board, separate_readers=True) supplies documents in
+index order. Assign each document to the corresponding sandboxed iframe's
+srcdoc via its data-document index. The [shell](desk.html) shows how to
+store shared assets once. Regular Mount embeds the documents as before.
+
+Measure work from fresh publication through a browser launch, first open,
+investigation and separate cold traversal. Visits must reach all seven pages,
+33 plot slots and 30 boards. Panel timings are a separate diagnostic and
+are never added again to the total. The [reader checks](profile_panels.py)
+also exercise all 90 selectors. Include deferred work, print restoration,
+CSV correctness and [repeated state changes](stress.py) in qualification.
+The heap check measures retained JS after collection, not system memory.
+
+Local limits are 12 s to publish, 950 ms to open, 2.2 s to investigate,
+9 s to traverse, 24 s complete and 15 MB offline. Across three trials use
+medians for durations, a 4 s panel total, 1.1 s first panel, 200 ms pooled
+panel p95 and 450 ms filter p95 (the maximum of 12). Allow three initial
+reader mounts, zero chart disposals on theme switches and less than 8 MiB
+retained growth after warmup. A matched passing baseline also caps each
+timing increase at 15%. Keep the raw failures when investigating regressions.
+
+For alternating measurements use the same interpreter with a second version
+installed in a separate target directory and its corresponding example source.
+
+```sh
+python examples/decomposition/paired.py trials /path/to/browser-python /previous/examples/decomposition /previous/installed
+```
+
+[paired.py](paired.py) matches the input bytes and runs three pairs in AB,
+BA, AB order. Compare within pairs. This single Python workload is a local
+regression gate. A top rating also requires repeated independent evidence
+across supported hosts, hardware and releases, including peak loads,
+concurrency, adverse inputs and graceful resource limits. A faster run with
+lost precision, missing content or stale selections fails.

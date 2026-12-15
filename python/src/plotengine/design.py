@@ -155,12 +155,16 @@ class DesignRegistry:
         value=authored
         payload=self.to_dict();payload['entries'][name]=dict(name=name,kind=kind,version=version,settings=value,native=extension)
         return DesignRegistry(payload)
+    def __contains__(self,name: str) -> bool:
+        return name in self._records
+
     def get(self,name: str) -> dict:
         if name not in self._entries:raise VIError(f'VI_DESIGN: unknown registered name {name!r}')
         return deepcopy(self._entries[name])
     def inspect(self,name: str | None=None) -> dict:
         if name is None:return deepcopy(self._records)
-        self.get(name);return deepcopy(self._records[name])
+        if name not in self:raise VIError(f'VI_DESIGN: unknown registered name {name!r}')
+        return deepcopy(self._records[name])
     def _serialization_view(self) -> dict:
         # The JSON writer only reads the records. Public callers receive a copy.
         return dict(contract='plotengine.designs', version='1.0', entries=self._records)

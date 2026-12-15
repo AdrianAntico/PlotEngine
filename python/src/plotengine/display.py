@@ -97,12 +97,12 @@ def _standalone_shell(chart: Chart, inner: str, resize: str = 'standalone') -> s
     height=_css_length(getattr(chart, 'height', None), '460px')
     return '<div class="vi-resize-host" data-vi-resize="'+resize+'" style="position:relative;box-sizing:border-box;width:'+escape(width,quote=True)+';height:'+escape(height,quote=True)+';min-width:160px;min-height:120px;border:1px solid #2458a659;border-radius:12px">'+inner+'</div>'
 
-def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix: str='vi-python-') -> tuple[str,list[dict],list[str]]:
+def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix: str='vi-python-', documents=None) -> tuple[str,list[dict],list[str]]:
     records=[];count=0;groups=0;layout_css=[]
     def node(c,fill=False):
         nonlocal count,groups
         if isinstance(c, ReaderPanel):
-            return c.markup()
+            return c.markup(documents)
         if isinstance(c,Composition):
             # Allocate the existing DOM composition identity before recursion.
             # Leaf counts are not unique identities for nested tab containers.
@@ -203,9 +203,12 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
     sizing=' data-vi-sizing="host"' if host else ''
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotEngine</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'"'+sizing+'>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
 
-def mount_record(chart: Chart) -> dict:
+def mount_record(chart: Chart, *, separate_readers=False) -> dict:
     """Host-page record. ``json`` is the text a page passes to ``VIPython.mount``."""
-    body, records, layout_css = _compose(chart, id_prefix='vi-mount-')
+    if type(separate_readers) is not bool:
+        raise TypeError('Set separate_readers to True or False.')
+    documents=[] if separate_readers else None
+    body, records, layout_css = _compose(chart, id_prefix='vi-mount-', documents=documents)
     if not isinstance(chart, Composition):
         body = _standalone_shell(chart, body, resize='frame')
     markup = '<style>'+_fragment_style(layout_css)+'</style>'+body
@@ -214,6 +217,8 @@ def mount_record(chart: Chart) -> dict:
         scripts.insert(scripts.index('echarts.min.js')+1, 'echarts-gl.min.js')
     record = dict(contract='plotengine.mount', version='1.0.0', charts=records, markup=markup, scripts=scripts)
     record['json'] = dumps(dict(contract=record['contract'], version=record['version'], charts=records, markup=markup), host_trust=True)
+    if separate_readers:
+        record['documents']=documents
     return record
 
 def html_document(chart: Chart, *, inline: bool=True, host: bool=False) -> str:

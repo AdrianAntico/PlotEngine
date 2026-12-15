@@ -226,7 +226,7 @@ def _cartesian(dt: Any, XVar: str, YVar: str | Sequence[str], *, kind: str,
     design,registry=_theme_design(theme,design,registry)
     if design is None:
         design='nocturne'
-        if registry is not None and 'nocturne' not in registry.inspect():
+        if registry is not None and 'nocturne' not in registry:
             payload=designs().to_dict();payload['entries'].update(registry.to_dict()['entries']);registry=DesignRegistry(payload)
     if isinstance(design,str) and registry is None:registry=designs()
     if layers is not None:_validate_layers(layers)

@@ -228,10 +228,19 @@
     const text = document.querySelector('[data-te-value]');
     let model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
     let last, mode, batch = 0, rendered;
+    const dynamic = doc => String(doc.title).includes('{{') || doc.nodes.some(n=>String(n.label).includes('{{'));
+    let staticDiagram=!text && !dynamic(model);
     const slot=text || document.querySelector('[data-de-value]');
     listen(message => {
+      if(message.retainModel){
+        batch=message.batch;
+        last=null;
+        return;
+      }
       if(message.replaceModel){
         model=JSON.parse(message.replaceModel);
+        staticDiagram=!text && !dynamic(model);
+        rendered=undefined;
         slot.textContent=message.replaceModel;
         batch=message.batch;
         last=null;
@@ -244,6 +253,7 @@
       }
       if(message.dimensions)last=message;
       if(!last)return;
+      if(staticDiagram && rendered && !message.appearance)return;
       const {dimensions,sums,count}=last;
       if (!dimensions) return;
       const fill = s => s.replace(/\{\{(count|keys(?::([^{}]+))?|sum:([^{}]+))\}\}/g, (_, token, field, column) => {

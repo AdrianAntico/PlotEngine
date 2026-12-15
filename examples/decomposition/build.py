@@ -1,7 +1,6 @@
 """Build from day.csv with installed plotengine[connected] and numpy."""
 import json, sys, calendar, re
 from pathlib import Path
-from html import unescape
 import numpy as np
 import polars as pl
 import plotengine as pe
@@ -63,6 +62,16 @@ notes=[
 ('Observed weather','Humidity %','Temperature','Temperature uses the supplied normalized scale.'),
 ('Interpretation','Observed input','Assumed action','Record what was measured separately from what could be changed.')]
 fields=['Date','Month','Day','Weather','Actual','Member','Casual','Estimate','Prior','Error']
+from functools import lru_cache
+
+
+@lru_cache(maxsize=30)
+def explanation(message):
+    return tx.Text(tx.Heading('{{sum:Actual}} rides on {{count}} days',level=2),
+        tx.Paragraph(message),tx.Paragraph('Search the records below to narrow this evidence panel.'),
+        ThemeParams=tx.ThemeParams(mode='ink'),TypographyParams=tx.TypographyParams(font_family='sans-serif'))
+
+
 def board(i):
     if i<12:
         extra=['Effect','Input']
@@ -91,9 +100,7 @@ def board(i):
     bars=[pe.Bars(frame.group_by(field,maintain_order=True).agg(pl.col(measure).mean()),field,measure,
         animation=False, LabelParams=pe.LabelParams(show=False),TitleParams=pe.TitleParams(show=False),ToolboxParams=pe.ToolboxParams(show=False),
         DataZoomParams=pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(show=False))) for field in ['Day','Month','Weather']]
-    text=tx.Text(tx.Heading('{{sum:Actual}} rides on {{count}} days',level=2),
-        tx.Paragraph(message[3]),tx.Paragraph('Search the records below to narrow this evidence panel.'),
-        ThemeParams=tx.ThemeParams(mode='ink'),TypographyParams=tx.TypographyParams(font_family='sans-serif'))
+    text=explanation(message[3])
     nodes=[de.Node(key,title,NodeParams=de.NodeParams(x=x,y=y,width=195,height=62)) for key,title,x,y in
         [('a',message[0],0,85),('b',message[1],260,15),('c',message[2],260,155)]]
     diagram=de.Diagram(nodes,[de.Edge('ab','a','b'),de.Edge('ac','a','c')],title=message[0],ThemeParams=de.ThemeParams(mode='ink'))
@@ -102,12 +109,12 @@ def board(i):
 # Pool exact repeated lines, including minified scripts in the sandboxed readers.
 pool={}
 layouts={}
-def pack(record):
+def pack(mount):
+    record=json.loads(mount["json"])
     # Keep sandbox attributes intact. Load the reader document via srcdoc after
     # mounting so the outer HTML parser does not decode megabytes of attributes.
     readers=[]
-    def extract(match):
-        document=unescape(match[1])
+    for document in mount["documents"]:
         if len(readers)==2:
             # Use TableEngine's semantic alignment class instead of positions
             # that become stale when a column moves.
@@ -115,8 +122,6 @@ def pack(record):
                                    '.te-grid-host .te-align-right{text-align:right}',document)
             assert count==1
         readers.append([pool.setdefault(x,len(pool)) for x in document.splitlines(keepends=True)])
-        return 'src="READER_'+str(len(readers)-1)+'"'
-    record['markup']=re.sub(r'srcdoc="([^"]*)"',extract,record['markup'])
     assert len(readers)==3
     # Match the complete immutable shell. Only documents, labels and measure
     # values may vary. An unfamiliar schema always gets a new mount.
@@ -168,7 +173,7 @@ def pack(record):
 db['boards']=[]
 for i in range(30):
     label,display=board(i)
-    db['boards'].append([label,*pack(json.loads(pe.Mount(display)['json']))])
+    db['boards'].append([label,*pack(pe.Mount(display,separate_readers=True))])
     if i%5==0: print(i,len(pool),flush=True)
 db['pool']=list(pool)
 print('pool bytes',sum(map(len,pool)),flush=True)
@@ -178,5 +183,20 @@ with TemporaryDirectory() as tmp:
     html=pe.ExportApplication(display,Path(tmp)/'base.html','<!--plotengine-->').read_text(encoding='utf8')
     assets=html[html.index('<script>'):html.index('<script type="application/json">')]+html[html.index('<template data-pe-license='):]
 template=(here/'desk.html').read_text(encoding='utf8')
-out.write_text(template.replace('<!--assets-->',assets).replace('<!--analysis-->',json.dumps(db,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c')),encoding='utf8')
+from base64 import b64encode
+from gzip import compress
+
+def bundle(assets,db,template):
+    # One local stream for trusted package scripts and the data dictionary.
+    # Keep all licenses in the original inert HTML templates.
+    scripts,notices=assets.split('<template data-pe-license=',1)
+    parts=re.findall(r'<script>(.*?)</script>',scripts,re.S)
+    assert ''.join('<script>'+part+'</script>' for part in parts)==scripts.strip()
+    raw=json.dumps([parts,db['pool']],ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
+    encoded=b64encode(compress(raw,compresslevel=1,mtime=0)).decode()
+    db={k:v for k,v in db.items() if k!='pool'}
+    start,end=template.split('<!--assets-->')
+    end=end.replace('<!--analysis-->',json.dumps(db,ensure_ascii=False,allow_nan=False,separators=(',',':')).replace('<',r'\u003c'))
+    return start+'<template data-pe-license='+notices+'<script id="bundle" type="application/octet-stream">'+encoded+'</script>'+end
+out.write_text(bundle(assets,db,template),encoding='utf8')
 print(out,out.stat().st_size)

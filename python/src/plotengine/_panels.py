@@ -1,5 +1,7 @@
 """Isolated reader panels. Owners validate, serialize and render their own objects."""
 from html import escape
+from functools import lru_cache
+from importlib.resources import files
 from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -27,6 +29,11 @@ def _engine(name):
         return import_module(name.lower())
     except ImportError as exc:
         raise VIError(f"VI_DISPLAY: install {name.lower()} to use this panel. {exc}") from exc
+
+
+@lru_cache(maxsize=1)
+def _reader_script():
+    return files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
 
 
 class ReaderPanel(Chart):
@@ -73,7 +80,7 @@ class ReaderPanel(Chart):
     def _replace_data(self, *args, **kwargs):
         raise VIError(f"VI_DISPLAY: edit the {self.engine} object and rebuild Display")
 
-    def markup(self):
+    def markup(self, documents=None):
         engine = _engine(self.engine)
         with TemporaryDirectory() as root:
             path = Path(root) / "panel.json"
@@ -88,7 +95,12 @@ class ReaderPanel(Chart):
             elif self.engine == "TableEngine":
                 body = engine.Render(value)
             else:
-                fragment = engine.Render(value, **({"mode":"reader"} if self.engine == "DiagramEngine" else {}))
+                if self.engine == "DiagramEngine":
+                    fragment = engine.Render(value, mode="reader")
+                elif documents is not None:
+                    fragment = engine.Render(value, AssetParams=engine.AssetParams(fonts="document"))
+                else:
+                    fragment = engine.Render(value)
                 style = ""
                 if self.engine == "TextEngine":
                     paper = "#101827" if value["theme"]["mode"] == "ink" else "#fff"
@@ -97,8 +109,7 @@ class ReaderPanel(Chart):
                         + style + '</style>' + str(fragment))
         link = ""
         if self.link_by:
-            from importlib.resources import files
-            script = files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
+            script = _reader_script()
             body += "<script>" + script + "</script>"
             import json
             fields = self.link_by if isinstance(self.link_by, list) else [self.link_by]
@@ -114,9 +125,14 @@ class ReaderPanel(Chart):
             if self.link_aggregate:
                 link += ' data-pe-aggregate="' + escape(self.link_aggregate) + '"'
         title = value.get("title") or self.engine
+        if documents is None:
+            source='srcdoc="' + escape(body) + '"'
+        else:
+            source='data-document="' + str(len(documents)) + '"'
+            documents.append(body)
         return ('<iframe data-pe-reader="' + self.engine + '"' + link + ' title="' + escape(str(title)) +
                 '" style="border:0;display:block;width:100%;height:100%" sandbox="allow-scripts allow-downloads allow-modals"'
-                ' allow="clipboard-write" srcdoc="' + escape(body) + '"></iframe>')
+                ' allow="clipboard-write" ' + source + '></iframe>')
 
 
 def _mark_binding(option, fields, columns, supplied):

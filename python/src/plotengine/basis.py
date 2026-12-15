@@ -353,12 +353,27 @@ def _validated_rows(option: dict | None) -> pl.DataFrame | None:
         option = {}
     if not isinstance(option, dict):
         raise VIError("CONFIG_BASIS: option must be a named object.")
-    basis = _load()
     rows: list[dict[str, Any]] = []
     for key, value in option.items():
         _flatten(value, key, rows)
     if not rows:
         return None
+    # Always inspect the current input, including hostile and non-finite values.
+    # Cache only small, immutable rule inputs, never a chart or an identity.
+    if len(rows) <= 32 and sum(len(row['value_text']) + len(row['path']) +
+                                len(row['member_kinds']) for row in rows) <= 2048:
+        key=tuple(tuple(row.items()) for row in rows)
+        return _checked_small(key).clone()
+    return _check_rows(rows)
+
+
+@lru_cache(maxsize=32)
+def _checked_small(key):
+    return _check_rows([dict(pairs) for pairs in key])
+
+
+def _check_rows(rows):
+    basis = _load()
     supplied = pl.DataFrame(rows, schema={
         "path": pl.Utf8,
         "value_type": pl.Utf8,

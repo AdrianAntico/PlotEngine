@@ -62,6 +62,14 @@ caches, screenshots and machine-specific logs outside the source tree unless the
 are deliberately maintained documentation or reproducibility inputs. Do not commit
 credentials, private conversations or protected evaluation material.
 
+## Performance is a release criterion
+
+A 10/10 claim requires a passing [PRF workload](examples/decomposition/README.md#performance-qualification-prf)
+and release-to-release evidence on the supported configurations. Re-run it when
+changing publication, validation, asset transport, browser updates, or any of
+the four installed engines. Archive raw receipts outside the checkout. An old
+ledger or a green unit suite alone cannot establish current performance.
+
 ## Evidence and integration
 
 Keep essential scientific fixtures, expected failures and source-bound qualification

@@ -58,11 +58,11 @@ function plot(title,desc,kind,x,series,click=null){
  plots.push({id,kind,x,series,click})
  return '<article><h3>'+title+'</h3><div class="sub">'+desc+'</div><div class="chart" id="'+id+'" role="img" aria-label="'+title+'"></div></article>'
 }
-function draw(el){
- if(live.has(el))return
+function draw(el,refresh=false){
+ if(live.has(el)&&!refresh)return
  const {kind,x,series,click}=plots[+el.id.slice(1)]
  const [a,b,c,ink,soft,line]=colors(),scatter=kind==='scatter',source=D.plots[kind],ar=Object.entries(series)
- const chart=echarts.init(el,null,{renderer:'canvas'})
+ const chart=live.get(el)||echarts.init(el,null,{renderer:'canvas'})
  const axis={axisLabel:{fontSize:13,color:soft,hideOverlap:true},axisLine:{lineStyle:{color:line}},axisTick:{show:false},splitLine:{lineStyle:{color:line}}}
  const opt={animation:false,backgroundColor:'transparent',color:[a,b,c],grid:{top:42,bottom:14,left:7,right:16,containLabel:true},
  tooltip:{trigger:scatter?'item':'axis',confine:true,valueFormatter:v=>typeof v==='number'?fmt(v,2):v},
@@ -76,7 +76,7 @@ function draw(el){
  lineStyle:{...defaults.lineStyle,shadowBlur:0,shadowOffsetX:0,shadowOffsetY:0,width:i?2:2.6,type:i?'dashed':'solid'},barMaxWidth:48,areaStyle:kind==='line'&&!i?{opacity:.09}:undefined}
  })}
  chart.setOption(opt)
- if(click)chart.on('click',p=>click(p.dataIndex))
+ if(click&&!live.has(el))chart.on('click',p=>click(p.dataIndex))
  live.set(el,chart)
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.target.isConnected)return;if(e.isIntersecting)draw(e.target);else if(live.has(e.target)){live.get(e.target).dispose();live.delete(e.target)}}),{rootMargin:'280px'})
@@ -174,7 +174,7 @@ function scenario(input){
 }
 main.onchange=e=>{if(e.target.type==='range'){const id=e.target.id;render();$(id).focus({preventScroll:true})}}
 
-let activeLayout=null
+let activeLayout=null, lastBoard=null
 addEventListener('message',e=>{
  const table=$('host').querySelector('iframe[data-pe-reader="TableEngine"]')
  if(table && e.source===table.contentWindow && e.data?.peReader && e.data.batch===generation && e.data.dimensions)
@@ -185,11 +185,12 @@ $('host').addEventListener('plotengine:error',e=>{
  $('status').textContent=e.detail
 })
 function closePanel(){
- activeLayout=null
+ activeLayout=null;lastBoard=null
  generation++;app?.dispose();app=null;$('status').textContent='';$('reveal').textContent='Open linked records'
 }
 async function openPanel(){
- const [label,rec,parts,layout,slots]=D.boards[+$('board').value]
+ const board=D.boards[+$('board').value]
+ const [label,rec,parts,layout,slots]=board
  if(app && activeLayout===layout){
    const template=document.createElement('template')
    template.innerHTML=rec.markup
@@ -208,15 +209,18 @@ async function openPanel(){
    $('host').querySelectorAll('iframe').forEach((f,i)=>{
      f.title=frames[i].title
      const [index,start,end]=slots[i]
+     const unchanged=lastBoard?.[4][i][0]===index
      const value=D.pool[index].slice(start,end)
-     f.contentWindow.postMessage({peDisplay:1,batch,...(i===2?{replaceRows:value,selectors,filters:sel}:{replaceModel:value})},'*')
+     f.contentWindow.postMessage({peDisplay:1,batch,...(i===2?{replaceRows:value,selectors,filters:sel}:unchanged?{retainModel:true}:{replaceModel:value})},'*')
    })
+   lastBoard=board
    return
  }
  closePanel()
+ lastBoard=board
  const rev=generation
  $('status').textContent='Opening '+label+'…'
- const next=PlotEngine.application.mount($('host'),{...rec,markup:rec.markup.replace(/src="READER_(\d+)"/g,'data-document="$1"')})
+ const next=PlotEngine.application.mount($('host'),rec)
  // Keep megabytes of runtime source out of persistent DOM attributes.
  // The sandbox accepts its one bootstrap document from this parent only.
  for(const f of $('host').querySelectorAll('iframe[data-document]')){
@@ -250,7 +254,6 @@ $('board').onchange=openPanel
 $('reveal').onclick=()=>app?closePanel():openPanel()
 function render(){
  const wasOpen=!!app
- closePanel()
  io.disconnect();live.forEach(c=>c.dispose());live.clear();plots=[]
  fields.forEach(k=>{$(k).value=sel[k]||''})
  rows=D.rows.filter(r=>fields.every(k=>!sel[k]||sel[k]===r[k]))
@@ -260,19 +263,50 @@ function render(){
  main.querySelectorAll('.chart').forEach(el=>io.observe(el))
  $('board').value=[24,25,29,feature,pc+12,27,28][page]
  $('inspect').hidden=!rows.length
- if(wasOpen&&rows.length)openPanel()
+ if(wasOpen){if(rows.length)openPanel();else closePanel()}
 }
 $('theme').onclick=()=>{
  const light=document.documentElement.classList.toggle('light')
  $('theme').textContent=light?'Dark mode':'Light mode'
- new Map(live).forEach((c,e)=>{c.dispose();live.delete(e);draw(e)})
+ live.forEach((c,e)=>draw(e,true))
  app?.appearance(light?'light':'dark')
 }
 fields.forEach(k=>$(k).onchange=()=>{sel[k]=$(k).value;day='';render()})
 $('reset').onclick=()=>{sel={};day='';lift=10;budget=15000;margin=2;render()}
 function route(){closePanel();page=Math.max(0,ids.indexOf(location.hash.slice(1)));render();scrollTo(0,0)}
-onhashchange=route
-onbeforeprint=()=>main.querySelectorAll('.chart').forEach(draw)
+onbeforeprint=()=>main.querySelectorAll('.chart').forEach(el=>draw(el))
 onafterprint=()=>main.querySelectorAll('.chart').forEach(el=>{io.unobserve(el);io.observe(el)})
-route()
+async function unpack(){
+ const tag=document.getElementById('bundle')
+ const encoded=tag.textContent
+ let bytes
+ if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(encoded)
+ else {
+   const str=atob(encoded)
+   bytes=new Uint8Array(str.length)
+   for(let i=0;i<bytes.length;i++)bytes[i]=str.charCodeAt(i)
+ }
+ tag.remove()
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+ const [parts,pool]=await new Response(stream).json()
+ for(const source of parts){
+   const script=document.createElement('script')
+   script.textContent=source
+   document.head.append(script)
+   script.remove()
+ }
+ return pool
+}
+const controls=document.querySelectorAll('header button,select,#reveal')
+controls.forEach(el=>el.disabled=true)
+onhashchange=null
+unpack().then(pool=>{
+ D.pool=pool
+ controls.forEach(el=>el.disabled=false)
+ onhashchange=route
+ route()
+}).catch(error=>{
+ main.textContent='Unable to open the offline application. Open the original file in a current browser with gzip stream support. '+error.message
+ throw error
+})
 </script></html>

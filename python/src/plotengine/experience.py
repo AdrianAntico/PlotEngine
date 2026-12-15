@@ -46,7 +46,14 @@ class Composition(Chart):
             for name,value in c._designs._records.items():
                 if name in entries and entries[name]!=value:raise VIError('VI_DESIGN: conflicting registered designs in composition')
                 entries[name]=value
-        self._datasets=datasets;self._designs=DesignRegistry(dict(contract='plotengine.designs',version='1.0',entries=entries))
+        self._datasets=datasets
+        # The installed registry is immutable to callers. Keep custom registries
+        # isolated and validate their union, including conflicting names above.
+        from .design import _chart_defaults
+        if entries and all(not c._designs._records or c._designs is _chart_defaults() for c in charts):
+            self._designs=_chart_defaults()
+        elif entries:
+            self._designs=DesignRegistry(dict(contract='plotengine.designs',version='1.0',entries=entries))
         self._recipe=dict(contract='plotengine.spec',version='1.0',family=kind,args=dict(columns=columns,titles=self.titles,height=height,width=width,label=label,**self._placement_args,**({'partitioned':True} if partitioned else {})),children=children)
     def _customize(self,**settings):
         return Composition([c._customize(**settings) for c in self.charts],kind=self.kind,columns=self.columns,titles=self.titles,height=self.height,width=self.width,label=self.label,partitioned=self.partitioned,**self._placement_args)
@@ -439,4 +446,3 @@ def World(data: Any, *views: Chart, time: str, keys: str | list[str],
         player._recipe.setdefault("args",{})["height"]=height
         result.append(player)
     return Display(*result,columns=columns,titles=titles or [v._option.get("title",{}).get("text",f"View {i+1}") for i,v in enumerate(views)],height=height,width=width)
-

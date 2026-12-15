@@ -58,7 +58,7 @@ def Assets(path: str | Path, overwrite: bool=False):
     return {'path': str(path.resolve()), 'scripts': scripts, 'files': written}
 
 
-def Mount(chart):
+def Mount(chart, *, separate_readers=False):
     """Return the record a host page passes to ``VIPython.mount``.
 
     Insert ``markup`` into the host document, load :func:`Assets`, then call
@@ -67,9 +67,14 @@ def Mount(chart):
     using the same numeric and callback encoding as ``Export``. One leaf keeps
     a resize frame inside a host page. A display mounts one element per chart.
     Supplied tables are not copied.
+
+    With separate_readers=True, the returned documents list holds the original
+    reader HTML outside the JSON. After mounting, assign each sandboxed iframe
+    its indexed document using frame.srcdoc = documents[+frame.dataset.document].
+    Use this for hosts that pool assets across multiple connected displays.
     """
     from .display import mount_record
-    return mount_record(chart)
+    return mount_record(chart, separate_readers=separate_readers)
 
 
 def Export(chart, path: str | Path, overwrite: bool=False, *, format: str='html', PptxFrameParams=None, SlideExportParams=None):
