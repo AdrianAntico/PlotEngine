@@ -36,6 +36,10 @@ def _reader_script():
     return files("plotengine").joinpath("assets/reader-link.js").read_text(encoding="utf8")
 
 
+def _bridge():
+    return "<script>" + _reader_script() + "</script>"
+
+
 class ReaderPanel(Chart):
     """A native document in a layout slot, never an ECharts series."""
     def __init__(self, engine, document, link_by=None, link_aggregate=None, link_selection="single", link_points=None, link_marks=None):
@@ -57,6 +61,8 @@ class ReaderPanel(Chart):
         name = owner(value)
         if not name:
             return value
+        if name == "TableEngine":
+            return cls(name, _engine(name).ArchiveBytes(value).decode("utf8"))
         with TemporaryDirectory() as root:
             path = Path(root) / "panel.json"
             _engine(name).Save(value, path)
@@ -107,10 +113,13 @@ class ReaderPanel(Chart):
                     style = "body{padding:clamp(14px,4vw,32px);box-sizing:border-box;background:" + paper + "}"
                 body = ('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%}'
                         + style + '</style>' + str(fragment))
+        if self.link_by:
+            body += _bridge()
+        return self.frame(value.get("title"), documents, body)
+
+    def frame(self, title, documents, body):
         link = ""
         if self.link_by:
-            script = _reader_script()
-            body += "<script>" + script + "</script>"
             import json
             fields = self.link_by if isinstance(self.link_by, list) else [self.link_by]
             link = ' data-pe-link="' + escape(fields[0]) + '"'
@@ -124,7 +133,7 @@ class ReaderPanel(Chart):
                 link += ' data-pe-multiple="true"'
             if self.link_aggregate:
                 link += ' data-pe-aggregate="' + escape(self.link_aggregate) + '"'
-        title = value.get("title") or self.engine
+        title = title or self.engine
         if documents is None:
             source='srcdoc="' + escape(body) + '"'
         else:

@@ -18,7 +18,7 @@ python examples/decomposition/profile_panels.py output/index.html
 python examples/decomposition/paint.py output/index.html
 ```
 
-[build.py](build.py) fits the models, assembles the tables, narrative and diagrams, and exports the page. [desk.html](desk.html) is the editable shell. It uses PlotOption series and axes for the page charts and the bundled browser renderer for dynamic data. The evidence boards use Display, Mount and the public application handle. Repeated reader resources share a dictionary. The browser only mounts the requested board. Full-page exports require no additional files. Print captures the current analysis without the record explorer.
+[build.py](build.py) fits the models, assembles the tables, narrative and diagrams, and exports the page. [desk.html](desk.html) is the editable shell. It uses PlotOption series and axes for the page charts and the bundled browser renderer for dynamic data. The evidence boards use Display, ApplicationBundle and the public application handle. Repeated reader resources share a dictionary. The browser only mounts the requested board. Full-page exports require no additional files. Print captures the current analysis without the record explorer.
 
 ## An investigation to try
 
@@ -64,6 +64,28 @@ Use --browser-python to select a separate Playwright interpreter.
 | TableEngine | Rebuilding grids on a row filter | Replace rows for the same schema, rebuild for changed columns, check dates and full-precision filtered CSV |
 | TextEngine | Rebuilding identical narratives and packing unused math fonts into plain text panels | Verify the updated ride count and day count after each filter |
 | DiagramEngine | Recreating the reader and redrawing constant geometry on each selection | Check node labels after rebinding and preserve updates to dynamic content |
+
+[verify_bundle.py](verify_bundle.py) checks data and style edits against separate
+renders. Pass two generated files to also compare every document and chart,
+ignoring random document identifiers while preserving their relationships.
+
+```sh
+python examples/decomposition/verify_bundle.py previous/index.html run-1/index.html
+```
+
+For many linked displays, keep a single bundle per publication.
+
+```python
+publication = pe.ApplicationBundle()
+records = [publication.mount(board) for board in boards]
+scripts, notices = publication.resources()
+```
+
+Each entry in record["documents"] contains a prefix, the current JSON and
+a suffix. Join them for the matching sandboxed iframe. Reuse only identical
+text archives, verified grid structures and the static diagram wrapper. Keep
+the owner-rendered data for each board. Include scripts and notices once
+after mounting all boards. See [build.py](build.py) for a complete example.
 
 For custom hosts, Mount(board, separate_readers=True) supplies documents in
 index order. Assign each document to the corresponding sandboxed iframe's

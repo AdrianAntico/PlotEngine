@@ -25,7 +25,10 @@ html=out/'index.html'
 
 def run(script, browser=False):
     t=perf_counter()
-    subprocess.run([opts.browser_python if browser else sys.executable,here/script,html],check=True,cwd=out)
+    command = [opts.browser_python if browser else sys.executable, here/script]
+    if script != "verify_bundle.py":
+        command.append(html)
+    subprocess.run(command,check=True,cwd=out)
     return round((perf_counter()-t)*1000,1)
 
 
@@ -58,6 +61,7 @@ for i in range(3):
     trial['html_sha256']=sha(html)
     trials.append(trial)
 run('audit.py')
+run('verify_bundle.py')
 run('interactions.py',True)
 run('profile_panels.py',True)
 run('stress.py',True)

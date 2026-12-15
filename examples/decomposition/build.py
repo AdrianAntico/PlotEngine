@@ -109,43 +109,46 @@ def board(i):
 # Pool exact repeated lines, including minified scripts in the sandboxed readers.
 pool={}
 layouts={}
+@lru_cache(maxsize=32)
+def prefix(before,grid):
+    if grid:
+        before,count=re.subn(r'(?m)^(?:\.te-cell-\d+\{text-align:right\})+$',
+                             '.te-grid-host .te-align-right{text-align:right}',before)
+        assert count==1
+    *lines,left=before.splitlines(keepends=True)
+    if left.endswith('\n'):
+        lines.append(left)
+        left=''
+    ids=tuple(pool.setdefault(line,len(pool)) for line in lines)
+    skeleton=tuple(re.sub(r'data-cols="[0-9]+"','',line)
+                   if line.startswith('<div class="te-grid-host"') else idx
+                   for line,idx in zip(lines,ids))
+    return ids,left,skeleton
+
+@lru_cache(maxsize=32)
+def suffix(after):
+    right,sep,tail=after.partition('\n')
+    return right+sep,pool.setdefault(tail,len(pool))
+
+shells={}
+
 def pack(mount):
     record=json.loads(mount["json"])
     # Keep sandbox attributes intact. Load the reader document via srcdoc after
     # mounting so the outer HTML parser does not decode megabytes of attributes.
     readers=[]
-    for document in mount["documents"]:
-        if len(readers)==2:
-            # Use TableEngine's semantic alignment class instead of positions
-            # that become stale when a column moves.
-            document,count=re.subn(r'(?m)^(?:\.te-cell-\d+\{text-align:right\})+$',
-                                   '.te-grid-host .te-align-right{text-align:right}',document)
-            assert count==1
-        readers.append([pool.setdefault(x,len(pool)) for x in document.splitlines(keepends=True)])
-    assert len(readers)==3
-    # Match the complete immutable shell. Only documents, labels and measure
-    # values may vary. An unfamiliar schema always gets a new mount.
-    list_pool=list(pool)
     skeleton=[]
     slots=[]
-    for parts in readers:
-        shell=[]
-        for index in parts:
-            line=list_pool[index]
-            m=None if not line.startswith(("</script><div data-","<script type=")) else re.search(r'<script type="application/json" (?:data-[td]e-value|id="te-grid-payload")>(\{.*?\})</script>',line)
-            if m:
-                # Browser string offsets count UTF-16 units, including surrogate pairs.
-                slots.append((index,len(line[:m.start(1)].encode('utf-16-le'))//2,
-                              len(line[:m.end(1)].encode('utf-16-le'))//2))
-                if len(slots)==3:
-                    table=json.loads(m[1])
-                shell.append(line[:m.start(1)]+line[m.end(1):])
-            else:
-                if line.startswith('<div class="te-grid-host"'):
-                    shell.append(re.sub(r'data-cols="[0-9]+"','',line))
-                else:
-                    shell.append(index)
-        skeleton.append(shell)
+    for i,(before,data,after) in enumerate(mount["documents"]):
+        if i==2:
+            table=json.loads(data)
+        ids,left,shell=prefix(before,i==2)
+        right,end=suffix(after)
+        index=pool.setdefault(left+data+right,len(pool))
+        readers.append([*ids,index,end])
+        assert left.isascii()
+        slots.append((index,len(left),len(left)+len(data.encode('utf-16-le'))//2))
+        skeleton.append([shells.setdefault(shell,len(shells)),left,right,end])
     assert len(slots)==3
     skeleton.extend([{k:v for k,v in table.items() if k not in ('text','sort','columns')},
                      [table['text'][k] for k in ('Day','Month','Weather')]])
@@ -170,18 +173,15 @@ def pack(mount):
     skeleton.append(layout)
     key=json.dumps(skeleton,sort_keys=True)
     return [record,readers,layouts.setdefault(key,len(layouts)),slots]
+publication=pe.ApplicationBundle()
 db['boards']=[]
 for i in range(30):
     label,display=board(i)
-    db['boards'].append([label,*pack(pe.Mount(display,separate_readers=True))])
+    db['boards'].append([label,*pack(publication.mount(display))])
     if i%5==0: print(i,len(pool),flush=True)
 db['pool']=list(pool)
 print('pool bytes',sum(map(len,pool)),flush=True)
-# Carry runtime and redistribution notices from an ordinary full-board export.
-from tempfile import TemporaryDirectory
-with TemporaryDirectory() as tmp:
-    html=pe.ExportApplication(display,Path(tmp)/'base.html','<!--plotengine-->').read_text(encoding='utf8')
-    assets=html[html.index('<script>'):html.index('<script type="application/json">')]+html[html.index('<template data-pe-license='):]
+assets="".join(publication.resources())
 template=(here/'desk.html').read_text(encoding='utf8')
 from base64 import b64encode
 from gzip import compress

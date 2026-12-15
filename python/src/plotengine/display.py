@@ -102,6 +102,8 @@ def _compose(chart: Chart, *, leaf_overrides: list[Chart] | None=None, id_prefix
     def node(c,fill=False):
         nonlocal count,groups
         if isinstance(c, ReaderPanel):
+            if isinstance(documents, _BundleDocuments):
+                return documents.render(c)
             return c.markup(documents)
         if isinstance(c,Composition):
             # Allocate the existing DOM composition identity before recursion.
@@ -203,11 +205,21 @@ details{margin-bottom:16px;border:1px solid var(--vi-border);background:var(--vi
     sizing=' data-vi-sizing="host"' if host else ''
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotEngine</title><link rel="icon" href="data:,"><style>'+css+'</style>'+''.join(tags)+'</head><body style="'+escape(_page_style(chart),quote=True)+'"'+sizing+'>'+body+'<script type="application/json" id="vi-python-data">'+payload+'</script>'+behavior+'</body></html>',scripts
 
-def mount_record(chart: Chart, *, separate_readers=False) -> dict:
+class _BundleDocuments(list):
+    def __init__(self, bundle):
+        super().__init__()
+        self.bundle = bundle
+
+    def render(self, panel):
+        title, parts = self.bundle._reader(panel)
+        return panel.frame(title, self, parts)
+
+
+def mount_record(chart: Chart, *, separate_readers=False, bundle=None) -> dict:
     """Host-page record. ``json`` is the text a page passes to ``VIPython.mount``."""
     if type(separate_readers) is not bool:
         raise TypeError('Set separate_readers to True or False.')
-    documents=[] if separate_readers else None
+    documents=_BundleDocuments(bundle) if bundle is not None else [] if separate_readers else None
     body, records, layout_css = _compose(chart, id_prefix='vi-mount-', documents=documents)
     if not isinstance(chart, Composition):
         body = _standalone_shell(chart, body, resize='frame')

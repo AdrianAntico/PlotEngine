@@ -54,3 +54,40 @@ def test_separate_readers_keep_sandbox_and_content(monkeypatch):
     assert json.loads(raw["json"])["markup"]==raw["markup"]
     with pytest.raises(TypeError):
         pe.Mount(chart,separate_readers=1)
+
+
+def test_bundle_reuses_only_exact_text_and_keeps_frame_attributes(monkeypatch):
+    rendered = []
+
+    class Text:
+        @staticmethod
+        def Open(path):
+            return json.loads(path.read_text())
+
+        @staticmethod
+        def AssetParams(**kwargs):
+            return kwargs
+
+        @staticmethod
+        def Render(value, AssetParams):
+            rendered.append(value["title"])
+            return '<script type="application/json" data-te-value>'+json.dumps(value)+'</script>'
+
+    monkeypatch.setattr("plotengine._panels._engine",lambda name: Text)
+    bundle = pe.ApplicationBundle()
+    for title in ["One", "One", "Two"]:
+        wire = json.dumps(dict(format="TextEngine", theme={"mode":"ink"}, title=title))
+        panel = ReaderPanel("TextEngine",wire,link_by="group")
+        display = pe.Display([panel],kind="board")
+        result = bundle.mount(display)
+        before, payload, after = result["documents"][0]
+        assert json.loads(payload)["title"] == title
+        assert 'data-pe-link="group"' in result["markup"]
+        assert 'sandbox="allow-scripts allow-downloads allow-modals"' in result["markup"]
+        assert before.endswith('data-te-value>') and after.startswith('</script>')
+    assert rendered == ["One", "Two"]
+
+
+def test_bundle_rejects_unknown_reader_contract():
+    with pytest.raises(ValueError, match="companion reader format"):
+        pe.ApplicationBundle._split("<script>broken</script>", "data-te-value")
