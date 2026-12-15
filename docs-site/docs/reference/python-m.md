@@ -502,10 +502,15 @@ Insert ``markup`` into the host document, load :func:`Assets`, then call
 entry of ``charts``. ``json`` is that record without this ``json`` field,
 using the same numeric and callback encoding as ``Export``. One leaf keeps
 a resize frame inside a host page. A display mounts one element per chart.
-Supplied tables are not copied.</div>
+Supplied tables are not copied.
+
+With separate_readers=True, the returned documents list holds the original
+reader HTML outside the JSON. After mounting, assign each sandboxed iframe
+its indexed document using frame.srcdoc = documents[+frame.dataset.document].
+Use this for hosts that pool assets across multiple connected displays.</div>
 
 ```python
-Mount(chart)
+Mount(chart, *, separate_readers=False)
 ```
 
 ## MoveHandleStyleParams

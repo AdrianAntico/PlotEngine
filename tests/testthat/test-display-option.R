@@ -5,7 +5,12 @@ test_that("replace rendering omits an unread dataset and leaves the option in pl
     system.file("htmlwidgets/plotengine.js", package = "PlotEngine"),
     warn = FALSE
   ), collapse = "\n")
-  expect_match(script, "chart.setOption(shownOption((x && x.option) || {}, controls, true), {notMerge: true})", fixed = TRUE)
+  # Both the ordinary first paint and the deferred dense line use the
+  # same replace-mode projection. Check the full path through both branches.
+  expect_match(script, "var full=shownOption((x && x.option) || {}, controls, true);", fixed = TRUE)
+  expect_match(script, "&& lineLayout(full);", fixed = TRUE)
+  expect_match(script, "chart.setOption(layout || full, {notMerge: true})", fixed = TRUE)
+  expect_match(script, "try { paintDenseDataset(full); }", fixed = TRUE)
   expect_match(script, "chart.setOption(shownOption((x && x.option) || {}, controls, false), mergeUpdate(controls))", fixed = TRUE)
   expect_match(script, "notMerge: false", fixed = TRUE)
   expect_no_match(script, "eval(", fixed = TRUE)

@@ -18,6 +18,8 @@ Click a region, narrow the results by product and export the matching orders. Th
 
 On Python 3.11–3.14, install `python -m pip install "plotengine[connected]"` to author all four panels. The chart library alone supports Python 3.10 and newer.
 
+[Build a seven-page demand analysis](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) with a custom HTML layout, linked filters and a record explorer. The offline file contains all embedded rows.
+
 [Run the linked example](https://github.com/AdrianAntico/PlotEngine/blob/main/dev/tools/cross_filter.py) · [Explore the chart showcase](https://github.com/AdrianAntico/PlotEngine#chart-showcase)
 
 ## Plot two years of sales in 30 seconds

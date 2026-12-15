@@ -156,6 +156,10 @@ The links work offline. Saving captures the authored display, not a browser sess
 
 ## Connected Applications
 
+PlotEngine 0.5.0 lets you publish a custom HTML page with linked charts, tables, text and diagrams. Follow the [seven-page bike demand example](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) to inspect prediction errors, change the selected measure and explore the underlying records.
+
+Use TableEngine 2.0.2 or newer for large linked tables. Eligible read-only tables with at least 50,000 rows display the visible blocks while calculating filters and totals over all matching records. The file still includes every row. Share it only with readers who can access the full dataset.
+
 Build a page around a linked board with your own controls and calculations. Each example opens as a single file. Save it locally to keep the charts, filters, narrative, diagram and data available offline. The source links in the footer require a connection.
 
 | Open an example | Try this |

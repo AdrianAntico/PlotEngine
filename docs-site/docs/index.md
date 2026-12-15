@@ -20,6 +20,8 @@ PlotEngine bundles [Apache ECharts 6.1.0](https://github.com/AdrianAntico/PlotEn
 
 Select North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the selection across all panels.
 
+[Build a seven-page demand analysis](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) with your own layout, linked charts and a searchable record explorer.
+
 ## Try the chart
 
 **Which months paid for the year’s growth?** This illustrative shop gained 65 units. Hover over July and November to compare takings with last year and see the monthly difference.

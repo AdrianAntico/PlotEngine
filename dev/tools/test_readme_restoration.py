@@ -47,7 +47,10 @@ class RestorationTests(unittest.TestCase):
   from check_configuration_consistency import inventory
   result=inventory();self.assertEqual(result['errors'],[]);self.assertEqual(result['native_constructors'],238);links = {f['parameter'] for f in result['fields'] if f['owner']=='Display' and f['parameter'].startswith('link_')}
   self.assertEqual(links, {'link_by', 'link_aggregate', 'link_selection', 'link_marks'})
-  self.assertEqual(len(result['fields']) - len(links), 11004)
+  application_fields = [(f['owner'], f['parameter']) for f in result['fields']
+                        if f['owner'] == 'ExportApplication' or (f['owner'], f['parameter']) == ('Mount', 'separate_readers')]
+  self.assertCountEqual(application_fields, [('ExportApplication', name) for name in ('chart', 'path', 'template', 'overwrite')] + [('Mount', 'separate_readers')])
+  self.assertEqual(len(result['fields']) - len(links) - len(application_fields), 11004)
   layout=[f for f in result['fields'] if f['owner']=='DataViewParams' and f['parameter']=='layout']
   self.assertEqual([f['native'] for f in layout],['layout'])
  def test_progressive_disclosure_and_visible_indexes(self):

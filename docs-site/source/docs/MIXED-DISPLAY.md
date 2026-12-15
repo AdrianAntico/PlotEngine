@@ -152,6 +152,10 @@ The links work offline. Saving captures the authored display, not a browser sess
 
 ## Connected Applications
 
+PlotEngine 0.5.0 lets you publish a custom HTML page with linked charts, tables, text and diagrams. Follow the [seven-page bike demand example](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) to inspect prediction errors, change the selected measure and explore the underlying records.
+
+Use TableEngine 2.0.2 or newer for large linked tables. Eligible read-only tables with at least 50,000 rows display the visible blocks while calculating filters and totals over all matching records. The file still includes every row. Share it only with readers who can access the full dataset.
+
 Build a page around a linked board with your own controls and calculations. Each example opens as a single file. Save it locally to keep the charts, filters, narrative, diagram and data available offline. The source links in the footer require a connection.
 
 | Open an example | Try this |
@@ -197,3 +201,25 @@ app.ready.then(() => app.select("Region", ["North", "South"]));
 - Call `unsubscribe()` to stop listening. `dispose()` removes the mounted panels and observers. For new data, use the ordered scripts from Assets once and call `PlotEngine.application.mount(emptyElement, record)` with the parsed JSON from a new Mount. Each mount returns its own handle.
 
 Include one complete linked TableEngine table. Its rows are embedded in the file. Filtering is for exploration and cannot restrict access to sensitive records. Only load trusted templates and mount records. Use Save on the display to retain the authored model and keep the template separately. Browser selections last until the page is reloaded.
+
+### Revisit a chart without rebuilding it
+
+For custom pages with canvas charts, create one cache per application after the scripts load.
+Give each chart a stable key and change its revision whenever its data, styling or options change.
+The option builder runs on a miss or a changed revision. Each call binds the current click handler.
+
+~~~js
+const charts = PlotEngine.application.chartCache({maxIdle: 12, maxCanvasBytes: 16 * 1024 * 1024})
+const chart = charts.show(host, 'rides', revision, () => option, onPoint)
+// Before removing the chart's sized container
+charts.release(host)
+// When the application closes
+charts.dispose()
+~~~
+
+Use a connected, dedicated container with a nonzero width and height. Releasing it detaches
+the chart and clears the click callback. Call `show` again with the same key to reattach it.
+`has(key)` checks for an idle instance. `inspect()` reports active and parked counts and
+estimated idle canvas bytes. The oldest inactive charts are disposed first. Active charts,
+JavaScript objects and GPU overhead are outside the idle pixel budget. This applies to
+individual figures. Continue to use `mount` and its handle for linked boards.

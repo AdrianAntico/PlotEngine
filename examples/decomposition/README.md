@@ -4,10 +4,10 @@ Build one portable seven-page HTML file. No server, API key, or live data connec
 
 ## Reproduce from the repository root
 
-Use a fresh Python 3.12 environment. This example uses the 0.5.0 code in the checkout.
+Use a fresh Python 3.12 environment. Run the example from the 0.5.0 checkout with these published packages.
 
 ```sh
-python -m pip install "./python[connected]" "numpy==2.3.2" "polars==1.35.2" "tableengine==2.0.1" "textengine-py==2.2.0" "diagramengine==8.0.0"
+python -m pip install "plotengine[connected]==0.5.0" "numpy==2.3.2" "polars==1.35.2" "tableengine==2.0.2" "textengine-py==2.2.0" "diagramengine==8.0.0"
 python examples/decomposition/build.py output/index.html
 python examples/decomposition/audit.py output/index.html
 python -m pip install playwright

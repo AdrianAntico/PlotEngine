@@ -116,7 +116,7 @@ def main():
                "[![Select two regions and two products to see 49 orders](images/showcase/connected.png)](live/connected/index.html)\n\n"
                "[Try the dispatch board](live/connected/index.html) · [Build it in R or Python](guides/groups.md#connected-analytics)\n\n"
                "Select North and South, then Books and Games. Four records account for 49 orders. "
-               "Search the table to narrow the selection across all panels.\n\n## Try the chart\n\n"
+               "Search the table to narrow the selection across all panels.\n\n[Build a seven-page demand analysis](https://github.com/AdrianAntico/PlotEngine/tree/main/examples/decomposition) with your own layout, linked charts and a searchable record explorer.\n\n## Try the chart\n\n"
                "**Which months paid for the year’s growth?** This illustrative shop gained 65 units. "
                "Hover over July and November to compare takings with last year and see the monthly difference.\n\n"
                '<iframe src="live/comparison/index.html" title="Counter takings and monthly changes" width="100%" height="660"></iframe>\n\n'

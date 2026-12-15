@@ -20,6 +20,8 @@ PlotEngine bundles [Apache ECharts 6.1.0](THIRD_PARTY_NOTICES) as its JavaScript
 
 Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
 
+[Explore the seven-page bike demand example](examples/decomposition/README.md) to trace a model error from the executive summary to the daily records.
+
 [Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
 
 ## Why PlotEngine?

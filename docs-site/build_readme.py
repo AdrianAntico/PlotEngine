@@ -317,6 +317,8 @@ def render():
 
 Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
 
+[Explore the seven-page bike demand example](examples/decomposition/README.md) to trace a model error from the executive summary to the daily records.
+
 [Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
 
 """
@@ -359,6 +361,8 @@ pip install plotengine
 Click a region, narrow the results by product and export the matching orders. The charts, table, text and diagram update together offline.
 
 On Python 3.11–3.14, install `python -m pip install "plotengine[connected]"` to author all four panels. The chart library alone supports Python 3.10 and newer.
+
+[Build a seven-page demand analysis]({base}/tree/main/examples/decomposition) with a custom HTML layout, linked filters and a record explorer. The offline file contains all embedded rows.
 
 [Run the linked example]({base}/blob/main/dev/tools/cross_filter.py) · [Explore the chart showcase]({base}#chart-showcase)
 

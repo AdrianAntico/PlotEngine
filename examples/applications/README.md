@@ -4,10 +4,10 @@ Start with [the R dispatch desk](dispatch.R) for a small linked board or [the Py
 
 ## Run from the repository root
 
-Use Python 3.12 with PlotEngine 0.5.0 from this checkout. Build the wheel through pip so it includes the license records.
+Use Python 3.12 with the 0.5.0 examples and the published connected extra.
 
 ```sh
-python -m pip install "./python[connected]"
+python -m pip install "plotengine[connected]==0.5.0"
 python examples/applications/build.py applications
 ```
 
@@ -20,7 +20,7 @@ install.packages("remotes")
 for (pkg in c("TableEngine", "TextEngine", "DiagramEngine")) {
   remotes::install_github(paste0("AdrianAntico/", pkg))
 }
-remotes::install_local(".")
+remotes::install_github("AdrianAntico/PlotEngine@py-v0.5.0")
 ```
 
 Run from the output directory in a fresh R session.
