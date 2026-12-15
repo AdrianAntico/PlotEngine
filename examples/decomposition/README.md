@@ -140,7 +140,8 @@ includes imports, excludes subsequent reads and writes, and can include
 overlapping worker time. Use the uninstrumented paired runs for elapsed time.
 
 Fresh text and 2D diagram panels use their owners' native document readers.
-Saved archives, changed wire text, 3D scenes and TableEngine tables retain
-their file readers. For the 30-board fixture, expect 60 temporary panel opens
-(one write and one read per table). Compare two complete publications with
+TableEngine validates tables directly from archive bytes when it provides
+OpenBytes. Expect zero temporary panel opens for this fixture, or 60 with
+file-only TableEngine releases. Restored text and diagrams, edited wire text
+and 3D scenes still use their file readers. Compare two complete publications with
 `python examples/decomposition/verify_bundle.py old.html new.html`.

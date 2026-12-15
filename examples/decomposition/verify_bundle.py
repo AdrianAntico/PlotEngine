@@ -37,10 +37,13 @@ for i in range(5):
     graph = de.Diagram([de.Node("a", "Label "+str(i))], [], title=title)
     board = pe.Display([pe.Bars(data,"Place",metric),text,graph,table],link_by="Place")
     reference = pe.Mount(board, separate_readers=True)
-    with patch.object(te,"Render",wraps=te.Render) as grid, \
+    reader = "OpenBytes" if hasattr(te, "OpenBytes") else "Open"
+    with patch.object(te,reader,wraps=getattr(te,reader)) as restores, \
+         patch.object(te,"Render",wraps=te.Render) as grid, \
          patch.object(tx,"Render",wraps=tx.Render) as narrative, \
          patch.object(de,"Render",wraps=de.Render) as diagram:
         actual = bundle.mount(board)
+        assert restores.call_count == 1
         counts["tables"] += grid.call_count
         counts["texts"] += narrative.call_count
         counts["diagrams"] += sum(call.kwargs.get("assets",True) for call in diagram.call_args_list)

@@ -99,6 +99,8 @@ class ReaderPanel(Chart):
     def open_value(self, engine):
         # Only our own validated captures qualify. Restored or edited archives
         # go through the owner's file decoder, including its wire-level checks.
+        if self.engine == "TableEngine" and hasattr(engine, "OpenBytes"):
+            return engine.OpenBytes(self.document.encode("utf8"))
         name, wire = getattr(self, "_captured", (None, None))
         if self.engine == name and self.document is wire:
             return json.loads(wire)
@@ -109,7 +111,9 @@ class ReaderPanel(Chart):
 
     def markup(self, documents=None):
         engine = _engine(self.engine)
-        value = self.open_value(engine)
+        return self._markup(engine, self.open_value(engine), documents)
+
+    def _markup(self, engine, value, documents):
         if owner(value) != self.engine:
             raise VIError("VI_DISPLAY: expected a saved table, text or diagram")
         if value.get("format") == "DiagramEngineScene3D":

@@ -198,3 +198,21 @@ def test_native_panel_keeps_detached_wire_and_revalidates_edits(name, monkeypatc
     with pytest.raises(ValueError, match="wrong owner"):
         panel.open_value(Engine)
     assert opened == [True, False, False]
+
+
+def test_table_opens_once_from_bytes_and_never_retries_invalid_input():
+    calls = []
+
+    class Engine:
+        @staticmethod
+        def OpenBytes(wire):
+            calls.append(wire)
+            return json.loads(wire)
+
+    panel = ReaderPanel("TableEngine", '{"label":"\u03b1"}')
+    assert panel.open_value(Engine) == {"label": "\u03b1"}
+    assert calls == [panel.document.encode()]
+    panel.document = "{"
+    with pytest.raises(json.JSONDecodeError):
+        panel.open_value(Engine)
+    assert calls[-1] == b"{"

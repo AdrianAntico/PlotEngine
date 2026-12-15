@@ -116,7 +116,7 @@ class ApplicationBundle:
         if name == "TableEngine":
             # Only reuse plain grid shells. Dynamic row styles, hierarchy and
             # conditional cells can emit CSS outside the JSON payload.
-            archive = json.loads(panel.document)
+            archive = panel.open_value(engine)
             presentation = archive["presentation"]
             plain = not any(presentation.get(key) for key in (
                 "ConditionalStyleParams", "CellStyleParams", "HierarchyStyleParams",
@@ -124,21 +124,23 @@ class ApplicationBundle:
             key = json.dumps([presentation, archive["order"], archive["types"],
                               len(archive["columns"][archive["order"][0]])], sort_keys=True)
             if plain and key in self._tables:
-                table = panel.open_value(engine)
-                payload = engine.grid_payload(table)
+                payload = engine.grid_payload(archive)
                 prefix, suffix, shell = self._tables[key]
                 if self._structure(payload) == shell:
                     data = json.dumps(payload, ensure_ascii=True, allow_nan=False,
                                       separators=(',', ':')).replace('<', r'\u003c')
-                    return table.get("title"), (prefix, data, suffix)
+                    return archive.get("title"), (prefix, data, suffix)
 
         documents = []
-        panel.markup(documents)
+        if name == "TableEngine":
+            panel._markup(engine, archive, documents)
+        else:
+            panel.markup(documents)
         marker = {"TableEngine": 'id="te-grid-payload"', "TextEngine": "data-te-value",
                   "DiagramEngine": "data-de-value"}[name]
         parts = self._split(documents[0], marker)
         prefix, data, suffix = parts
-        title = json.loads(panel.document).get("title")
+        title = (archive if name == "TableEngine" else json.loads(panel.document)).get("title")
         if name == "DiagramEngine":
             anchor = '<div data-de-mount></div><script type="application/json" data-de-value>'
             if not prefix.endswith(anchor):

@@ -32,6 +32,9 @@ for path, ms in samples:
            "runtime" if item.suffix == ".js" else
            "metadata" if item.name == "RECORD" else "other")
     groups[key].append(ms)
+groups.setdefault("temporary panel", [])
 summary = {k: [len(v), round(sum(v),1)] for k,v in groups.items()}
 print(summary)
+if hasattr(sys.modules["tableengine"], "OpenBytes") and groups["temporary panel"]:
+    raise AssertionError("Unexpected panel file round trip")
 target.with_suffix(".opens.json").write_text(json.dumps(dict(summary=summary,opens_ms_by_group=groups),indent=2))
