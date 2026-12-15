@@ -1,5 +1,5 @@
 // Runs inside a sandboxed companion, never in the chart's browsing context.
-(() => {
+(async () => {
   const send = data => parent.postMessage({peReader: 1, ...data}, '*');
   const listen = fn => addEventListener('message', event => {
     if (event.source !== parent || event.data?.peDisplay !== 1) return;
@@ -46,8 +46,23 @@
   }
   const payload = document.getElementById('te-grid-payload');
   if (payload) {
+    if (payload.hasAttribute('data-pe-packed')) {
+      try {
+        const binary=atob(payload.textContent), bytes=new Uint8Array(binary.length);
+        for(let i=0;i<bytes.length;i++) bytes[i]=binary.charCodeAt(i);
+        const stream=new Blob([bytes]).stream().pipeThrough(
+          new DecompressionStream(payload.dataset.pePacked || 'deflate'));
+        payload.textContent=await new Response(stream).text();
+        TableEngineGrid.mount('te-grid',{linkedReader:true});
+      } catch (e) {
+        const error='Cannot open the offline table. Use a browser with DecompressionStream. '+e.message;
+        document.body.innerText=error;
+        send({error});
+        return;
+      }
+    }
     let grid = TableEngineGrid.api(), selectors;
-    let spec = JSON.parse(payload.textContent), batch = 0, changing = false;
+    let reader = TableEngineGrid.linkedReader?.(), spec = reader?.payload ?? JSON.parse(payload.textContent), batch = 0, changing = false;
     const baseTheme = grid.getGridOption('theme');
     listen(({appearance}) => {
       if(!appearance)return;
@@ -123,8 +138,16 @@
         }));
         if (current !== revision) return;
       }
-      const rows = [];
-      grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
+      let rows;
+      if (reader?.indices) {
+        rows = reader.indices();
+        if (!rows) rows = {length:spec.count, *[Symbol.iterator]() {
+          for(let i=0;i<spec.count;i++) yield i;
+        }};
+      } else {
+        rows = [];
+        grid.forEachNodeAfterFilter(node => rows.push(node.data.order));
+      }
       const sums = Object.create(null);
       for (const col of spec.columns) {
         if (!col.numeric || !spec.sort[col.id]) continue;
@@ -185,12 +208,13 @@
             selectors=msg.selectors;
             spec = next;
             payload.textContent = msg.replaceRows;
-            if(schema){
+            if(schema || reader?.indices){
               // The full grid owns its typed columns and CSV closure. Replace
               // just that instance, retaining the sandbox, scripts and theme.
               const host=document.getElementById('te-grid-host');
               host.dataset.cols=String(next.columns.length);
-              TableEngineGrid.mount('te-grid',{resetControls:true});
+              TableEngineGrid.mount('te-grid',{resetControls:true,linkedReader:!!reader?.indices});
+              reader=TableEngineGrid.linkedReader?.();
               grid=TableEngineGrid.api();
               bindFilters();
             } else if(!replaced) TableEngineGrid.update('te-grid', next);

@@ -123,6 +123,17 @@ class ReaderPanel(Chart):
                 body = html.read_text(encoding="utf8")
         elif self.engine == "TableEngine":
             body = engine.Render(value)
+            if self.link_by and self.link_selection != "multiple" and documents is None and len(body) > 3000000:
+                # Compress only the inert data before nested HTML and JSON escaping.
+                import base64
+                import zlib
+                start = 'id="te-grid-payload">'
+                end = '</script>\n<script>TableEngineGrid.mount("te-grid");</script>'
+                before, found, tail = body.partition(start)
+                data, mounted, after = tail.partition(end)
+                if found and mounted and len(data) > 1000000:
+                    packed = base64.b64encode(zlib.compress(data.encode("utf8"), 1)).decode("ascii")
+                    body = before + 'id="te-grid-payload" data-pe-packed>' + packed + '</script>' + after
         else:
             if self.engine == "DiagramEngine":
                 fragment = engine.Render(value, mode="reader")

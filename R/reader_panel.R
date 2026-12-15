@@ -33,6 +33,20 @@ as.tags.pe_reader_panel <- function(x, ...) {
     Encoding(body) <- "UTF-8"
   } else if (engine == "TableEngine") {
     body <- render(value)
+    if (!is.null(x$link_by) && !identical(x$link_selection,"multiple") && nchar(body,type="bytes") > 3000000L) {
+      start <- 'id="te-grid-payload">'
+      end <- '</script>\n<script>TableEngineGrid.mount("te-grid");</script>'
+      i <- regexpr(start,body,fixed=TRUE)[1L]
+      j <- regexpr(end,body,fixed=TRUE)[1L]
+      if (i>0L && j-i>1000000L) {
+        data <- substr(body,i+nchar(start),j-1L)
+        compressed <- memCompress(charToRaw(enc2utf8(data)),"gzip")
+        # R's gzip method emits a zlib stream on supported hosts.
+        encoding <- if (identical(compressed[1:2],as.raw(c(31,139)))) "gzip" else "deflate"
+        body <- paste0(substr(body,1L,i-1L),'id="te-grid-payload" data-pe-packed="',encoding,'">',
+                       jsonlite::base64_enc(compressed),'</script>',substring(body,j+nchar(end)))
+      }
+    }
   } else {
     fragment <- if (engine == "DiagramEngine") render(value, mode="reader") else render(value)
     style <- if (engine == "TextEngine") {

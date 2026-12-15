@@ -12,6 +12,7 @@ builds, raw run directories and result files together. Rscript must be on PATH. 
 ```sh
 python dev/performance/run.py /results/current
 python dev/performance/lines.py /results/current
+python dev/performance/verify_large.py /results/current/volume1000000
 python dev/performance/check.py /results/current
 python examples/decomposition/qualify.py /results/investigation
 ```
@@ -43,3 +44,25 @@ do not satisfy the full check. The board runner accepts `--browser-python` for i
   distinct chart exactly once, stay within 20 idle surfaces and 16 MiB of estimated idle pixels,
   and finish within 115% of the direct control. Missing observations or incorrect values fail the run.
   Inspect the individual JSON files for ranges, CPU-independent work counts and local outliers.
+
+
+## Large connected tables
+
+For a large single-select linked table in an offline Display, PlotEngine compresses
+the inert table payload before embedding it in the iframe. Opening requires
+DecompressionStream. The reader decodes the payload locally and TableEngine
+can serve the grid in blocks of 200 rows from the full columns. Changing a
+column filter or quick search computes matching indices across the full dataset.
+The chart, text, diagram and filtered CSV share those indices. A sort changes
+display order while the export retains source order.
+
+This path requires the TableEngine local reader hook and at least 50,000 rows
+in a plain read-only grid. Trees, annotations, suppression, editing, pagination,
+multiple selection, fit-to-page printing and supplied windows retain the ordinary
+row model. No partial result is sent to a linked chart. The entire dataset
+remains in the file, including rows excluded by filters.
+
+Run verify_large.py with Playwright and assertions enabled. It requires both
+host exports, checks the last row, selects a record, verifies all 250,000 East
+CSV records, then checks search, reset, descending numeric sort and dark mode.
+These checks are outside the timed traversal.
