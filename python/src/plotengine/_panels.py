@@ -1,4 +1,5 @@
 """Isolated reader panels. Owners validate, serialize and render their own objects."""
+import json
 from html import escape
 from functools import lru_cache
 from importlib.resources import files
@@ -63,6 +64,15 @@ class ReaderPanel(Chart):
             return value
         if name == "TableEngine":
             return cls(name, _engine(name).ArchiveBytes(value).decode("utf8"))
+        if name == "TextEngine" or value.get("format") == "DiagramEngine":
+            # Both JSON readers accept native documents. Validate and detach before
+            # retaining only the immutable wire, using the owners' Save whitespace.
+            snapshot = _engine(name).Open(value)
+            options = {"indent": 2} if name == "TextEngine" else {"separators": (",", ":")}
+            wire = json.dumps(snapshot, ensure_ascii=False, allow_nan=False, **options) + "\n"
+            panel = cls(name, wire)
+            panel._captured = (name, wire)
+            return panel
         with TemporaryDirectory() as root:
             path = Path(root) / "panel.json"
             _engine(name).Save(value, path)
@@ -86,33 +96,42 @@ class ReaderPanel(Chart):
     def _replace_data(self, *args, **kwargs):
         raise VIError(f"VI_DISPLAY: edit the {self.engine} object and rebuild Display")
 
-    def markup(self, documents=None):
-        engine = _engine(self.engine)
+    def open_value(self, engine):
+        # Only our own validated captures qualify. Restored or edited archives
+        # go through the owner's file decoder, including its wire-level checks.
+        name, wire = getattr(self, "_captured", (None, None))
+        if self.engine == name and self.document is wire:
+            return json.loads(wire)
         with TemporaryDirectory() as root:
             path = Path(root) / "panel.json"
             path.write_text(self.document, encoding="utf8")
-            value = engine.Open(path)
-            if owner(value) != self.engine:
-                raise VIError("VI_DISPLAY: expected a saved table, text or diagram")
-            if value.get("format") == "DiagramEngineScene3D":
-                html = path.with_suffix(".html")
+            return engine.Open(path)
+
+    def markup(self, documents=None):
+        engine = _engine(self.engine)
+        value = self.open_value(engine)
+        if owner(value) != self.engine:
+            raise VIError("VI_DISPLAY: expected a saved table, text or diagram")
+        if value.get("format") == "DiagramEngineScene3D":
+            with TemporaryDirectory() as root:
+                html = Path(root) / "panel.html"
                 engine.Export(value, html)
                 body = html.read_text(encoding="utf8")
-            elif self.engine == "TableEngine":
-                body = engine.Render(value)
+        elif self.engine == "TableEngine":
+            body = engine.Render(value)
+        else:
+            if self.engine == "DiagramEngine":
+                fragment = engine.Render(value, mode="reader")
+            elif documents is not None:
+                fragment = engine.Render(value, AssetParams=engine.AssetParams(fonts="document"))
             else:
-                if self.engine == "DiagramEngine":
-                    fragment = engine.Render(value, mode="reader")
-                elif documents is not None:
-                    fragment = engine.Render(value, AssetParams=engine.AssetParams(fonts="document"))
-                else:
-                    fragment = engine.Render(value)
-                style = ""
-                if self.engine == "TextEngine":
-                    paper = "#101827" if value["theme"]["mode"] == "ink" else "#fff"
-                    style = "body{padding:clamp(14px,4vw,32px);box-sizing:border-box;background:" + paper + "}"
-                body = ('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%}'
-                        + style + '</style>' + str(fragment))
+                fragment = engine.Render(value)
+            style = ""
+            if self.engine == "TextEngine":
+                paper = "#101827" if value["theme"]["mode"] == "ink" else "#fff"
+                style = "body{padding:clamp(14px,4vw,32px);box-sizing:border-box;background:" + paper + "}"
+            body = ('<!doctype html><meta charset="utf-8"><style>html,body{margin:0;height:100%}'
+                    + style + '</style>' + str(fragment))
         if self.link_by:
             body += _bridge()
         return self.frame(value.get("title"), documents, body)

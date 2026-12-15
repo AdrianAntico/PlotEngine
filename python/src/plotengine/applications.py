@@ -93,7 +93,6 @@ class ApplicationBundle:
 
     def _reader(self, panel):
         from ._panels import _engine
-        from tempfile import TemporaryDirectory
         import json
 
         if not panel.link_by:
@@ -104,10 +103,7 @@ class ApplicationBundle:
         if name == "TextEngine" and panel.document in self._texts:
             return self._texts[panel.document]
         if name == "DiagramEngine" and self._diagram:
-            with TemporaryDirectory() as root:
-                path = Path(root) / "panel.json"
-                path.write_text(panel.document, encoding="utf8")
-                value = engine.Open(path)
+            value = panel.open_value(engine)
             if value.get("format") != "DiagramEngine":
                 raise ValueError("Supply a linked 2D diagram.")
             # Keep the owner's encoding and bootstrap. Only its assets are shared.
@@ -128,10 +124,7 @@ class ApplicationBundle:
             key = json.dumps([presentation, archive["order"], archive["types"],
                               len(archive["columns"][archive["order"][0]])], sort_keys=True)
             if plain and key in self._tables:
-                with TemporaryDirectory() as root:
-                    path = Path(root) / "panel.json"
-                    path.write_text(panel.document, encoding="utf8")
-                    table = engine.Open(path)
+                table = panel.open_value(engine)
                 payload = engine.grid_payload(table)
                 prefix, suffix, shell = self._tables[key]
                 if self._structure(payload) == shell:

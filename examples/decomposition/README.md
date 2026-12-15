@@ -129,3 +129,18 @@ regression gate. A top rating also requires repeated independent evidence
 across supported hosts, hardware and releases, including peak loads,
 concurrency, adverse inputs and graceful resource limits. A faster run with
 lost precision, missing content or stale selections fails.
+
+
+## Trace publication I/O
+
+Run `python examples/decomposition/trace_io.py out/index.html` in the same
+installed environment. The sibling `index.opens.json` counts calls to
+`io.open` and records milliseconds spent opening each group. The diagnostic
+includes imports, excludes subsequent reads and writes, and can include
+overlapping worker time. Use the uninstrumented paired runs for elapsed time.
+
+Fresh text and 2D diagram panels use their owners' native document readers.
+Saved archives, changed wire text, 3D scenes and TableEngine tables retain
+their file readers. For the 30-board fixture, expect 60 temporary panel opens
+(one write and one read per table). Compare two complete publications with
+`python examples/decomposition/verify_bundle.py old.html new.html`.

@@ -8,6 +8,23 @@ import tableengine as te
 import textengine as tx
 import diagramengine as de
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from plotengine._panels import ReaderPanel
+
+# A native capture must preserve the owner's exact archive, including whitespace.
+with TemporaryDirectory() as root:
+    path = Path(root) / "native.json"
+    for engine, doc in (
+        (tx, tx.Text(tx.Paragraph("First\nSecond \u2192 {{count}}"))),
+        (de, de.Diagram([de.Node("node", "\u03b1 & B")], [], title='A "quote"')),
+    ):
+        engine.Save(doc, path)
+        panel = ReaderPanel.capture(doc)
+        assert panel.document == path.read_text(encoding="utf8")
+        assert panel.open_value(engine) == engine.Open(path)
+        assert panel.to_spec() == ReaderPanel(**panel.to_spec()["args"]).to_spec()
+
 bundle = pe.ApplicationBundle()
 text = tx.Text(tx.Paragraph("Read {{count}} rows"))
 counts = Counter()
@@ -44,7 +61,6 @@ print("PASS 15 documents, 5 mounts, 4 license sets",counts)
 # random document IDs, preserving their equality relationships and all data.
 import base64
 import gzip
-from pathlib import Path
 import re
 import sys
 

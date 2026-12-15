@@ -170,3 +170,31 @@ def test_bar_cache_evicts_old_layouts_and_bypasses_custom_labels(monkeypatch):
     custom = pe.Bars(df,"Place","Total",LabelParams=pe.LabelParams(position="inside"))
     assert pe.PlotOption(custom)["series"][0]["label"]["position"] == "inside"
     assert tuple(layouts) == original
+
+
+@pytest.mark.parametrize("name", ["TextEngine", "DiagramEngine"])
+def test_native_panel_keeps_detached_wire_and_revalidates_edits(name, monkeypatch):
+    opened = []
+
+    class Engine:
+        @staticmethod
+        def Open(source):
+            opened.append(isinstance(source, dict))
+            doc = source if isinstance(source, dict) else json.loads(source.read_text(encoding="utf8"))
+            if doc.get("format") != name:
+                raise ValueError("wrong owner")
+            return doc
+
+    monkeypatch.setattr("plotengine._panels._engine", lambda _: Engine)
+    source = dict(format=name, items=["A \u2192 B"])
+    panel = ReaderPanel.capture(source)
+    source["items"].clear()
+    panel.open_value(Engine)["items"].clear()
+    assert panel.open_value(Engine)["items"] == ["A \u2192 B"]
+    assert opened == [True]
+    restored = ReaderPanel(**panel.to_spec()["args"])
+    assert restored.open_value(Engine) == json.loads(panel.document)
+    panel.document = "{}"
+    with pytest.raises(ValueError, match="wrong owner"):
+        panel.open_value(Engine)
+    assert opened == [True, False, False]
