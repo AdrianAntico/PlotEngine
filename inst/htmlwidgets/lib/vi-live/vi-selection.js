@@ -374,6 +374,10 @@
     };
     state.update = data => {
       state.current = data;
+      // Queue sandbox updates before synchronous chart layout.
+      for (const frame of root.querySelectorAll(selector)) {
+        if (frame !== table) post(frame,data);
+      }
       status.textContent = data.count ? data.count+' matching '+(data.count===1?'row':'rows') : 'No matching rows';
       groups.forEach(({key,clear,chips},i) => {
         const {selected} = data.dimensions[i];
@@ -390,13 +394,25 @@
         }
       });
       state.refresh();
-      for (const frame of root.querySelectorAll(selector)) {
-        if (frame !== table) post(frame,data);
-      }
     };
-    const observer = new MutationObserver(() => requestAnimationFrame(state.refresh));
+    // A canvas redraw can mutate tooltip and label children. Only a new
+    // chart, visibility change or interaction needs a binding refresh.
+    let scheduled=false;
+    function scheduleRefresh() {
+      if (scheduled) return;
+      scheduled=true;
+      requestAnimationFrame(()=>{scheduled=false;state.refresh();});
+    }
+    const observer = new MutationObserver(records => {
+      for(const change of records) {
+        if(change.type==='attributes')return scheduleRefresh();
+        for(const node of [...change.addedNodes,...change.removedNodes])
+          if(node.nodeType===1 && (node.matches('.plotengine') || node.querySelector('.plotengine')))
+            return scheduleRefresh();
+      }
+    });
     observer.observe(root,{subtree:true,childList:true,attributeFilter:['_echarts_instance_','hidden']});
-    root.addEventListener('click', () => requestAnimationFrame(state.refresh));
+    root.addEventListener('click', scheduleRefresh);
     states.set(root,state);
     return state;
   }

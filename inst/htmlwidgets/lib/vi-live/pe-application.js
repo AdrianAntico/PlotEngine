@@ -176,7 +176,12 @@
       }
     }
     function show(host,key,revision,options,click){
-      if(!host.isConnected || !host.clientWidth || !host.clientHeight)
+      // Measure the content box before inserting the canvas. Avoid another
+      // synchronous layout for initialization or a same-size revisit.
+      const style=getComputedStyle(host);
+      const width=host.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+      const height=host.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+      if(!host.isConnected || !(width>0 && height>0))
         throw Error('Show charts in a connected, sized element.');
       if(typeof key!=='string'||!key||typeof revision!=='string'||typeof options!=='function')
         throw TypeError('Supply a chart key, revision string and option builder.');
@@ -187,12 +192,12 @@
       entry=keys.get(key);
       if(entry){
         if(idle.delete(key))bytes-=entry.bytes;
-        if(entry.surface.parentNode!==host)host.append(entry.surface);
       }else{
         const surface=document.createElement('div');
         surface.style.cssText='width:100%;height:100%';
-        host.append(surface);
-        entry={key,surface,chart:echarts.init(surface,null,{renderer:'canvas'})};
+        // A sized canvas can be initialized outside the document. Attach
+        // only after the first synchronous draw has completed.
+        entry={key,surface,chart:echarts.init(surface,null,{renderer:'canvas',width,height})};
         keys.set(key,entry);
         entry.chart.on('click',p=>entry.click?.(p));
       }
@@ -200,13 +205,14 @@
       entry.click=click;
       const chart=entry.chart;
       try{
-        if(chart.getWidth()!==host.clientWidth || chart.getHeight()!==host.clientHeight)
-          chart.resize();
+        if(chart.getWidth()!==width || chart.getHeight()!==height)
+          chart.resize({width,height});
         if(entry.revision!==revision){
           chart.setOption(options(),{notMerge:true});
           entry.revision=revision;
         }
       }catch(error){active.delete(host);destroy(entry);throw error;}
+      if(entry.surface.parentNode!==host)host.append(entry.surface);
       return chart;
     }
     function dispose(){

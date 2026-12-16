@@ -16,6 +16,13 @@ def check(browser, root, host, n):
     page.wait_for_function("plotApplication.inspect().dimensions[0].selected==='North'")
     grid.wait_for_function("document.querySelector('.ag-row[row-index=\"0\"]')?.innerText.includes('North')")
     assert page.evaluate("updates") == [n] + [n//4]*3
+    grid.evaluate('''async () => {
+        const g=TableEngineGrid.api();
+        await g.setColumnFilterModel('Region',{filterType:'text',type:'equals',filter:'nOrTh'});
+        g.onFilterChanged();
+    }''')
+    page.wait_for_function("plotApplication.inspect().dimensions[0].selected==='nOrTh'")
+    assert page.evaluate("plotApplication.inspect().dimensions[0].keys") == ["North"]
     grid.evaluate("""async () => {
         const g=TableEngineGrid.api();
         await g.setColumnFilterModel('Orders',{filterType:'text',type:'equals',filter:'5'});
@@ -69,6 +76,17 @@ def check_metrics(browser, root):
         page.evaluate("plotApplication.select('Region',['B'])")
         page.wait_for_function("plotApplication.inspect().count===2")
         assert page.evaluate("plotApplication.inspect().sums.Optional") == 5
+        if method == "sum":
+            page.evaluate("plotApplication.select('Region',['A'])")
+            page.wait_for_function("plotApplication.inspect().count===3")
+            subset = page.evaluate("plotApplication.inspect()")
+            assert subset["sums"]["Optional"] is None and subset["sums"]["Value"] == 3
+            assert subset["dimensions"][0]["metrics"] == {"Value": [3], "Optional": [None]}
+            page.evaluate("plotApplication.select('Region',null)")
+            page.wait_for_function("plotApplication.inspect().count===5")
+            restored = page.evaluate("plotApplication.inspect()")
+            assert restored["dimensions"] == state["dimensions"]
+            assert restored["sums"] == state["sums"]
         page.close()
         print(method, "group order, totals and null handling passed", flush=True)
 

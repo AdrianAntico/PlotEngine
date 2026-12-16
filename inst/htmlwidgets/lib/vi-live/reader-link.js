@@ -125,7 +125,46 @@
     }
     // Fold the common single-dimension report directly over the grid's
     // matching rows. Preserve source order for both totals and group sums.
+    // Cache only a complete fold over the immutable source, in source order.
+    // For a subset, verify the actual row labels and cardinality. A native
+    // search, case-insensitive match or extra filter may split a group.
+    let complete;
     function summarize(key, filters) {
+      let rows;
+      if(reader?.indices) rows=reader.indices();
+      else if(!spec.tree && !spec.interaction.editable && !spec.interaction.pagination && aggregate==='sum') {
+        // The client grid also owns its filter predicate. Check the IDs
+        // it returns, including native search and secondary filters.
+        const n=grid.getDisplayedRowCount();
+        if(n===spec.count) rows=null;
+        else if(complete && n>0) {
+          const selectedRows=[];
+          grid.forEachNodeAfterFilter(node=>selectedRows.push(node.data.order));
+          rows=selectedRows;
+        }
+      }
+      const active=!!filters[key], selected=filters[key]?.filter ?? null;
+      if(complete && complete.spec===spec) {
+        if(rows===null && !active) {
+          send({...complete.report,batch,selectors});
+          return;
+        }
+        if(rows?.length && aggregate==='sum') {
+          const label=spec.text[key][rows[0]], j=complete.positions.get(label);
+          const group=complete.report.dimensions[0];
+          if(j!==undefined && group.counts[j]===rows.length && rows.every(i=>spec.text[key][i]===label)) {
+            const sums=Object.create(null), metrics=Object.create(null);
+            for(const id of Object.keys(group.metrics)) {
+              const value=group.metrics[id][j];
+              metrics[id]=[value];
+              sums[id]=value===0 ? 0 : value;
+            }
+            const dimensions=[{key,keys:[label],counts:[rows.length],metrics,active,selected}];
+            send({count:rows.length,dimensions,sums,batch,selectors});
+            return;
+          }
+        }
+      }
       const labels=spec.text[key], keys=[], positions=new Map(), counts=[];
       const sums=Object.create(null), metrics=Object.create(null);
       const grouped=aggregate && aggregate!=='count';
@@ -165,8 +204,7 @@
           else parts[j]+=v;
         }
       }
-      if(reader?.indices) {
-        const rows=reader.indices();
+      if(rows!==undefined) {
         if(rows) for(let j=0;j<rows.length;j++) visit(rows[j]);
         else for(let j=0;j<spec.count;j++) visit(j);
       } else grid.forEachNodeAfterFilter(node=>visit(node.data.order));
@@ -175,7 +213,9 @@
         if(aggregate==='mean') for(let j=0;j<parts.length;j++)
           if(parts[j]!==null) parts[j]/=counts[j];
       }
-      const dimensions=[{key,keys,counts,metrics,active:!!filters[key],selected:filters[key]?.filter ?? null}];
+      const dimensions=[{key,keys,counts,metrics,active,selected}];
+      if(rows===null && !active && keys.length<=1024)
+        complete={spec,positions,report:{dimensions,sums,count}};
       send({dimensions,sums,count,batch,selectors});
     }
     let revision = 0;
@@ -234,6 +274,20 @@
       // visible row. Keep the grid's ordinary paging and auto-height rules.
       if(!multiple && spec.layout==='normal' && !spec.interaction.pagination)
         grid.setGridOption('rowBuffer',2);
+      // The text filter already normalizes both operands for equality.
+      // Read display text once rather than resolving the cell again for
+      // every row. Retain the owner's matcher for all other operators.
+      if(!multiple && !reader?.indices && !spec.tree && !spec.interaction.editable &&
+         !spec.cells?.length && !Object.keys(spec.suppressed || {}).length) {
+        grid.setGridOption('columnDefs',grid.getColumnDefs().map(col=>{
+          if(!fields.includes(col.colId) || !col.field || col.filter!=='agTextColumnFilter' ||
+             !col.filterParams?.textMatcher || col.filterParams.caseSensitive)return col;
+          return {...col,filterValueGetter:p=>p.data?.[col.field]?.t ?? null,
+            filterParams:{...col.filterParams,textMatcher:p=>
+              p.filterOption==='equals' && typeof p.value==='string' && typeof p.filterText==='string'
+                ? p.value===p.filterText : col.filterParams.textMatcher(p)}};
+        }));
+      }
       if (multiple) {
         // OR within each native column filter, AND across columns, including CSV export.
         grid.setGridOption('columnDefs',grid.getColumnDefs().map(col => {
@@ -270,6 +324,7 @@
               grid.deselectAll();
             }
             selectors=msg.selectors;
+            complete = undefined;
             spec = next;
             payload.textContent = msg.replaceRows;
             if(schema || reader?.indices){
@@ -328,7 +383,7 @@
   } else {
     const text = document.querySelector('[data-te-value]');
     let model = JSON.parse((text || document.querySelector('[data-de-value]')).textContent);
-    let last, mode, batch = 0, rendered;
+    let last, mode, batch = 0, rendered, sumFormat;
     const dynamic = doc => String(doc.title).includes('{{') || doc.nodes.some(n=>String(n.label).includes('{{'));
     let staticDiagram=!text && !dynamic(model);
     const slot=text || document.querySelector('[data-de-value]');
@@ -365,7 +420,7 @@
           return group.keys.length ? group.keys.join(', ') : 'No matches';
         }
         if (!Object.hasOwn(sums,column)) throw Error('Check the numeric table column for '+token);
-        return sums[column] == null ? '—' : sums[column].toLocaleString('en-US',{maximumFractionDigits: 10});
+        return sums[column] == null ? '—' : (sumFormat ??= new Intl.NumberFormat('en-US',{maximumFractionDigits: 10})).format(sums[column]);
       });
       const doc = structuredClone(model);
       if(mode)(text?doc.theme:doc.ThemeParams).mode=mode;
