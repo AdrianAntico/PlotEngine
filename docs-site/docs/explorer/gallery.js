@@ -77,7 +77,7 @@
       const image=node("img","",a);
       image.alt="";
       image.loading="lazy";
-      image.src=designShelf ? "../images/showcase/"+c.id+".png" : c.image;
+      image.src=designShelf ? c.designImage : c.image;
       const footer=node("div","",a);
       node("small",c.group,footer);
       node("strong",c.name,footer);
@@ -174,7 +174,7 @@
     }
     let code="";
     if (liveDesign) {
-      code=`# From the PlotEngine checkout, with PlotEngine installed:\npython docs-site/live_showcase.py ${id} ${id}-design`;
+      code=`# From the PlotEngine checkout, with PlotEngine installed:\npython docs-site/${c.designProgram} ${id} ${id}-design`;
     } else if (c.code) {
       code=c.code[language]+"\n\n"+(python ?
         `chart = pe.Update(chart, theme="${theme}")\npe.Export(chart, "${id}-report")` :
@@ -217,7 +217,8 @@
       el("save").textContent="View recipe ↗";
     }
     el("note").textContent=liveDesign ?
-      (c.showcase==="observed" ? "PlotEngine design using published observations." : "PlotEngine design using synthetic data.")+
+      (c.showcase==="observed" ? "PlotEngine design using published observations." :
+       c.showcase==="sample" ? "PlotEngine design using the bundled example inputs." : "PlotEngine design using synthetic data.")+
       " The original styling is fixed here. Open the chart recipe for the general-purpose example." : c.code ?
       "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
       "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";

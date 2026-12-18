@@ -18,13 +18,13 @@ def run(browser):
     assert len(catalog["themes"]) == 32
     assert len(catalog["cards"]) == 60
     live_ids = {c["id"] for c in catalog["cards"] if c.get("showcase")}
-    assert len(live_ids) == 11
+    assert len(live_ids) == len(catalog["cards"]) == 60
     assert page.locator("#cards a").count() == len(live_ids)
     assert set(page.locator("#cards img").evaluate_all(
         "images=>images.map(i=>i.getAttribute('src'))"
-    )) == {f"../images/showcase/{key}.png" for key in live_ids}
-    assert page.locator("#groups button").first.locator("small").inner_text() == "11"
-    assert not page.get_by_role("button", name="Geography").is_visible()
+    )) == {c["designImage"] for c in catalog["cards"]}
+    assert page.locator("#groups button").first.locator("small").inner_text() == "60"
+    assert page.get_by_role("button", name="Geography").is_visible()
     for picker in ["#picker", "#second"]:
         labels = page.locator(picker+" option").all_text_contents()
         assert len(set(labels)) == 32 and all(s.startswith(("light-", "dark-")) for s in labels)
@@ -55,7 +55,7 @@ def run(browser):
         "candles": "candlestick", "surface3d": "surface",
         "planets": "scatter", "yields": "line",
     }
-    assert {c["id"] for c in catalog["cards"] if c.get("showcase")} == references.keys()
+    assert {c["id"] for c in catalog["cards"] if c["designProgram"] == "live_showcase.py"} == references.keys()
     for slug, series_type in references.items():
         page.locator(f'#cards a[href^="#{slug}?"][href$="view=design"]').click()
         frame = page.frame_locator("#mount iframe")
@@ -93,6 +93,19 @@ def run(browser):
             assert 'theme = "aurora"' in page.locator("#explorer code").inner_text()
         page.keyboard.press("Escape")
         page.wait_for_function("!document.querySelector('dialog[open]')")
+    for card in catalog["cards"]:
+        if card["id"] in references:
+            continue
+        slug = card["id"]
+        page.locator(f'#cards a[href^="#{slug}?"][href$="view=design"]').click()
+        iframe = page.locator("#mount iframe").element_handle().content_frame()
+        iframe.locator("[_echarts_instance_] canvas, [_echarts_instance_] svg").first.wait_for()
+        assert iframe.evaluate("""() => [...document.querySelectorAll('[_echarts_instance_]')]
+            .every(d => echarts.getInstanceByDom(d).getOption().backgroundColor.toLowerCase()==='#071127')""")
+        assert not iframe.locator("[data-vi-error]").count()
+        assert "gallery_expansion.py " + slug in page.locator("#explorer code").inner_text()
+        page.keyboard.press("Escape")
+        page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
     assert page.locator("#cards a").count() == len(catalog["cards"])
@@ -100,7 +113,9 @@ def run(browser):
     page.locator("input[type=search]").fill("monthly temperature")
     assert page.locator("#cards a").count() == 1
     page.locator("#art").click()
-    assert page.locator("#cards a").count() == 0
+    assert page.locator("#cards a").count() == 1
+    assert "view=design" in page.locator("#cards a").get_attribute("href")
+    page.locator("input[type=search]").fill("no chart has this phrase")
     page.get_by_role("button", name="No matches. Show all live designs").click()
     assert page.locator("#cards a").count() == len(live_ids)
     page.locator("#actual").click()

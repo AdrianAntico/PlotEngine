@@ -10,6 +10,7 @@ import plotengine as pe
 import polars as pl
 
 from live_showcase import DESIGNS, OBSERVED, REFINED, chart_for
+from gallery_expansion import ART, DESIGNED, authored_chart, world_chart
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -112,9 +113,11 @@ def compile_site(output):
     for row in native:
         inputs.append((Path(row["python"]).stem, ROOT / row["python"], row["images"]["python"], True))
     cards = []
+    originals = {}
     for args in inputs:
         card, chart = compile_one(dest, *args)
         key = card["id"]
+        originals[key] = chart
         records = {}
         for theme in themes:
             styled = pe.Update(chart, theme=theme)
@@ -130,15 +133,26 @@ def compile_site(output):
         cards.append(dict(id=key, name=title, group="Real data", columns=tags.split(),
                           samples=[csv_name], guide="real-world.html#"+title.lower().replace(" ","-"),
                           image=f"../docs-site/real-world-gallery/screenshots/{key}.png"))
-    # Publish the same PlotEngine specifications that produced the art cards.
-    # Reuse the shared renderer rather than bundling a runtime per design.
+    # Every entry has an independently authored dark design, served through
+    # the normal PlotEngine mount. Recipes and their theme catalog stay intact.
+    if set(DESIGNS) & ART.keys() or set(DESIGNS) | ART.keys() != {c["id"] for c in cards}:
+        raise ValueError("The Live designs and recipe catalogs must have the same IDs")
     for card in cards:
-        key = card["id"]
+        key, group = card["id"], card["group"]
         if key in DESIGNS:
             card["showcase"] = "observed" if key in OBSERVED else "synthetic"
             card["designSource"] = "gallery_illustrations.py" if key in REFINED else "showcase.py"
-            mount = json.loads(pe.Mount(chart_for(key))["json"])
-            dump_js(dest / ("design" + key + ".js"), {"design": mount})
+            card["designProgram"] = "live_showcase.py"
+            card["designImage"] = "../images/showcase/" + key + ".png"
+            opted = chart_for(key)
+        else:
+            observed = group == "Real data"
+            card["showcase"] = "observed" if observed else ("synthetic" if key in DESIGNED else "sample")
+            card["designSource"] = card["designProgram"] = "gallery_expansion.py"
+            card["designImage"] = "../images/gallery-designs/" + key + ".webp"
+            opted = authored_chart(world_chart(key) if observed else originals[key], key, group)
+        mount = json.loads(pe.Mount(opted)["json"])
+        dump_js(dest / ("design" + key + ".js"), {"design": mount})
     designs = json.loads(read(ROOT / "inst/designs/curated.json"))["entries"]
     modes = {name: designs[name]["settings"]["mode"] for name in themes}
     dump_js(dest/"catalog.js", dict(modes=modes, cards=cards, groups=list(GROUPS)+["Real data"], themes=themes))
