@@ -17,7 +17,14 @@ def run(browser):
     catalog = page.evaluate("example")
     assert len(catalog["themes"]) == 32
     assert len(catalog["cards"]) == 60
-    assert page.locator("#cards a").count() == len(catalog["cards"])
+    live_ids = {c["id"] for c in catalog["cards"] if c.get("showcase")}
+    assert len(live_ids) == 11
+    assert page.locator("#cards a").count() == len(live_ids)
+    assert set(page.locator("#cards img").evaluate_all(
+        "images=>images.map(i=>i.getAttribute('src'))"
+    )) == {f"../images/showcase/{key}.png" for key in live_ids}
+    assert page.locator("#groups button").first.locator("small").inner_text() == "11"
+    assert not page.get_by_role("button", name="Geography").is_visible()
     for picker in ["#picker", "#second"]:
         labels = page.locator(picker+" option").all_text_contents()
         assert len(set(labels)) == 32 and all(s.startswith(("light-", "dark-")) for s in labels)
@@ -88,10 +95,15 @@ def run(browser):
         page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
-    page.locator("#art").click()
+    assert page.locator("#cards a").count() == len(catalog["cards"])
+    assert page.get_by_role("button", name="Geography").is_visible()
     page.locator("input[type=search]").fill("monthly temperature")
     assert page.locator("#cards a").count() == 1
-    page.locator("#groups button").first.click()
+    page.locator("#art").click()
+    assert page.locator("#cards a").count() == 0
+    page.get_by_role("button", name="No matches. Show all live designs").click()
+    assert page.locator("#cards a").count() == len(live_ids)
+    page.locator("#actual").click()
     # The queued close for Tree must not consume a new Treemap deep link.
     page.evaluate("location.hash='tree'")
     page.wait_for_selector("dialog[open]")

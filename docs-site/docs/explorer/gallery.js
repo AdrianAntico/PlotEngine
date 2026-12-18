@@ -35,8 +35,9 @@
   };
   el("reset").onclick=()=>{edited=null; update(language);};
   amounts.onkeydown=e=>{if(e.key==="Enter") el("apply").click();};
-  let group = "All examples", current, language = "Python", illustrated = true, liveDesign = false, download, timer;
+  let group = "All examples", current, language = "Python", designShelf = true, liveDesign = false, download, timer;
   const all = [group,...groups];
+  const designs = cards.filter(c => c.showcase);
   function node(tag, text, parent) {
     const n = document.createElement(tag);
     n.textContent = text;
@@ -48,37 +49,46 @@
     const b = node("button","",el("groups"));
     b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[i]}"/></svg>`;
     node("span",name,b);
-    node("small",String(i ? cards.filter(c=>c.group===name).length : cards.length),b);
+    node("small","",b);
     b.onclick = () => { group=name; search.value=""; draw(); };
   });
   function draw() {
-    [...el("groups").children].forEach((b,i)=>pressed(b,all[i]===group));
+    const shelf = designShelf ? designs : cards;
+    const counts = new Map(all.map(name => [name, 0]));
+    counts.set(all[0], shelf.length);
+    for (const c of shelf) counts.set(c.group, counts.get(c.group)+1);
+    if (!counts.get(group)) group = all[0];
+    [...el("groups").children].forEach((b,i)=>{
+      const n = counts.get(all[i]);
+      b.style.display = n ? "" : "none";
+      b.querySelector("small").textContent = n;
+      pressed(b,all[i]===group);
+    });
     const words=search.value.trim().toLowerCase().split(/\s+/);
-    const matches=cards.filter(c => (group===all[0] || c.group===group) &&
+    const matches=shelf.filter(c => (group===all[0] || c.group===group) &&
       words.every(w => [c.id,c.name,c.group,...c.columns].join(" ").toLowerCase().includes(w)));
     el("result").textContent=group+" · "+matches.length;
     const grid=el("cards");
     grid.replaceChildren();
-    if (illustrated) matches.sort((a,b) => Number(!!b.showcase)-Number(!!a.showcase));
     for (const c of matches) {
       const a=node("a","",grid);
-      a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(illustrated && c.showcase?"&view=design":"");
+      a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(designShelf?"&view=design":"");
       a.setAttribute("aria-label","Open "+c.name);
       const image=node("img","",a);
       image.alt="";
       image.loading="lazy";
-      image.src=illustrated && c.showcase ? "../images/showcase/"+c.id+".png" : c.image;
+      image.src=designShelf ? "../images/showcase/"+c.id+".png" : c.image;
       const footer=node("div","",a);
       node("small",c.group,footer);
       node("strong",c.name,footer);
       node("span","↗",footer);
     }
     if (!matches.length) {
-      const clear=node("button","No matches. Show all examples",grid);
+      const clear=node("button",designShelf ? "No matches. Show all live designs" : "No matches. Show all chart recipes",grid);
       clear.onclick=()=>el("groups").firstChild.click();
     }
-    pressed(el("art"),illustrated);
-    pressed(el("actual"),!illustrated);
+    pressed(el("art"),designShelf);
+    pressed(el("actual"),!designShelf);
   }
   function message(text) {
     el("message").textContent=text;
@@ -212,8 +222,11 @@
       "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
       "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";
     el("family").replaceChildren();
-    node("strong",c.values?"Same data":"Related",el("family"));
-    cards.filter(x=>x!==c && (c.values ? x.values : x.group===c.group)).sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4).forEach(x=>{
+    const related = (liveDesign ? designs : cards)
+      .filter(x=>x!==c && (!liveDesign && c.values ? x.values : x.group===c.group))
+      .sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4);
+    if (related.length) node("strong",!liveDesign && c.values?"Same data":"Related",el("family"));
+    related.forEach(x=>{
       node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(liveDesign && x.showcase?"&view=design":(x.values?serial():"")+pairQuery());
     });
     if(!modal.open) modal.showModal();
@@ -253,8 +266,8 @@
     const light=root.classList.toggle("light");
     el("appearance").textContent=light?"◐ Dark":"☼ Light";
   };
-  el("art").onclick=()=>{illustrated=true;draw();};
-  el("actual").onclick=()=>{illustrated=false;draw();};
+  el("art").onclick=()=>{designShelf=true;draw();};
+  el("actual").onclick=()=>{designShelf=false;draw();};
   search.oninput=draw;
   window.addEventListener("keydown",e=>{
     if(e.key==="/" && !modal.open && e.target!==search){e.preventDefault();search.focus();}
