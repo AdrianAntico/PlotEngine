@@ -9,7 +9,7 @@ import runpy
 import plotengine as pe
 import polars as pl
 
-from live_showcase import DESIGNS, OBSERVED, chart_for
+from live_showcase import DESIGNS, OBSERVED, REFINED, chart_for
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -136,6 +136,7 @@ def compile_site(output):
         key = card["id"]
         if key in DESIGNS:
             card["showcase"] = "observed" if key in OBSERVED else "synthetic"
+            card["designSource"] = "gallery_illustrations.py" if key in REFINED else "showcase.py"
             mount = json.loads(pe.Mount(chart_for(key))["json"])
             dump_js(dest / ("design" + key + ".js"), {"design": mount})
     designs = json.loads(read(ROOT / "inst/designs/curated.json"))["entries"]

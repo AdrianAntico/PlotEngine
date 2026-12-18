@@ -192,7 +192,7 @@
     if (download) URL.revokeObjectURL(download);
     const ext=python?"py":"R";
     if (liveDesign) {
-      const source=c.showcase==="observed" ? "showcase_data.py" : "showcase.py";
+      const source=c.designSource;
       el("save").href="https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/"+source;
       el("save").removeAttribute("download");
       el("save").textContent="View PlotEngine source ↗";

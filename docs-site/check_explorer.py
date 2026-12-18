@@ -54,8 +54,21 @@ def run(browser):
         frame = page.frame_locator("#mount iframe")
         frame.locator("[_echarts_instance_] canvas").first.wait_for()
         instance = page.locator("#mount iframe").element_handle().content_frame()
-        assert instance.evaluate("""() => echarts.getInstanceByDom(
-            document.querySelector('[_echarts_instance_]')).getOption().series[0].type""") == series_type
+        series = instance.evaluate("""() => echarts.getInstanceByDom(
+            document.querySelector('[_echarts_instance_]')).getOption().series
+            .map(s => ({type:s.type, name:s.name, data:s.data}))""")
+        assert series[0]["type"] == series_type
+        if slug == "bars":
+            assert [sum(values) for values in zip(*(s["data"] for s in series[:3]), strict=True)] == series[3]["data"]
+        elif slug == "candles":
+            closes = [candle[1] for candle in series[0]["data"]]
+            assert series[1]["data"] == [None]*6 + [
+                round(sum(closes[i-6:i+1])/7, 2) for i in range(6, len(closes))
+            ]
+        elif slug == "planets":
+            assert sum(len(s["data"]) for s in series) == 6063
+        elif slug == "yields":
+            assert len(series) == 11 and {s["name"] for s in series[-2:]} == {"2 year", "10 year"}
         assert not frame.locator("[data-vi-error]").count()
         assert "live_showcase.py " + slug in page.locator("#explorer code").inner_text()
         assert not page.locator("#picker").is_visible()
