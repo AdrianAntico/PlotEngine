@@ -40,6 +40,39 @@ def run(browser):
         }""")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight")
     page.goto((SITE/"gallery/types.html").as_uri())
+    # The authored thumbnails must open real PlotEngine canvases, not generic
+    # chart presets or an enlarged image. The hash must retain the live design.
+    references = {
+        "lines": "line", "points": "scatter", "heatmap": "heatmap",
+        "bars": "bar", "network": "graph", "pie": "pie", "sankey": "sankey",
+        "candles": "candlestick", "surface3d": "surface",
+        "planets": "scatter", "yields": "line",
+    }
+    assert {c["id"] for c in catalog["cards"] if c.get("showcase")} == references.keys()
+    for slug, series_type in references.items():
+        page.locator(f'#cards a[href^="#{slug}?"][href$="view=design"]').click()
+        frame = page.frame_locator("#mount iframe")
+        frame.locator("[_echarts_instance_] canvas").first.wait_for()
+        instance = page.locator("#mount iframe").element_handle().content_frame()
+        assert instance.evaluate("""() => echarts.getInstanceByDom(
+            document.querySelector('[_echarts_instance_]')).getOption().series[0].type""") == series_type
+        assert not frame.locator("[data-vi-error]").count()
+        assert "live_showcase.py " + slug in page.locator("#explorer code").inner_text()
+        assert not page.locator("#picker").is_visible()
+        assert page.locator("#preview-mode").inner_text() == "Open chart recipe"
+        if slug == "surface3d":
+            page.reload()
+            frame.locator("[_echarts_instance_] canvas").first.wait_for()
+            page.set_viewport_size({"width":390,"height":844})
+            assert page.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1")
+            page.set_viewport_size({"width":1440,"height":900})
+            page.locator("#preview-mode").click()
+            assert "view=design" not in page.url
+            page.locator("#picker select").select_option("aurora")
+            page.locator("#r").click()
+            assert 'theme = "aurora"' in page.locator("#explorer code").inner_text()
+        page.keyboard.press("Escape")
+        page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
     page.locator("#art").click()
@@ -87,6 +120,7 @@ def run(browser):
             errors.clear()
             page.keyboard.press("Escape")
             page.wait_for_function("!document.querySelector('dialog[open]')")
+    page.locator("#actual").click()
     page.locator('#cards a[href^="#bars?"]').click()
     page.locator("#picker select").select_option("aurora")
     page.locator("#r").click()

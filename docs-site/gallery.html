@@ -8,15 +8,15 @@
     <aside><p class="eyebrow">Browse by task</p><div id="groups"></div>
     <p class="eyebrow">Resources</p><a href="../live/atlas.html">Explore 27 data views ↗</a><a href="themes.html">32 chart themes ↗</a><a href="../guides/refresh.html">Refresh a saved chart ↗</a><a href="../guides/lifecycle.html">Export &amp; embed ↗</a></aside>
     <section class="shelf">
-      <div class="headline"><div><h1>Chart gallery</h1><p>Pick a chart. Change its theme. Take the R or Python code.</p></div>
+      <div class="headline"><div><h1>Chart gallery</h1><p>Open a live design or explore the R and Python chart recipes.</p></div>
       <label class="query"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search charts, columns, topics" aria-label="Find examples"><kbd>/</kbd></label></div>
       <div class="bar"><strong id="result" aria-live="polite"></strong>
-      <div class="switch"><button id="art" aria-pressed="true">Illustrations</button><button id="actual" aria-pressed="false">Example plots</button></div></div>
+      <div class="switch"><button id="art" aria-pressed="true">Live designs</button><button id="actual" aria-pressed="false">Chart recipes</button></div></div>
       <div id="cards"></div>
     </section>
   </div>
   <dialog id="bars" aria-labelledby="heading">
-    <div class="head"><h2 id="heading"></h2><a id="guide">Full example ↗</a><button id="close" aria-label="Close preview">✕</button></div>
+    <div class="head"><h2 id="heading"></h2><button id="preview-mode" type="button" hidden></button><a id="guide">Full example ↗</a><button id="close" aria-label="Close preview">✕</button></div>
     <div class="split">
       <div class="stage">
         <div class="actions"><label id="picker">Theme <select aria-label="Chart theme"></select></label>

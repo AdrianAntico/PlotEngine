@@ -5,7 +5,6 @@
   const select = root.querySelector("select");
   const modal = root.querySelector("dialog");
   const search = root.querySelector(".query input");
-  const art = new Set("lines points heatmap bars network pie sankey candles surface3d planets yields".split(" "));
   const priority = "sankey points surface3d heatmap network bars pie candles lines planets yields earthquakes".split(" ");
   const rank = id => priority.includes(id) ? priority.indexOf(id) : 99;
   cards.sort((a,b) => rank(a.id)-rank(b.id));
@@ -36,7 +35,7 @@
   };
   el("reset").onclick=()=>{edited=null; update(language);};
   amounts.onkeydown=e=>{if(e.key==="Enter") el("apply").click();};
-  let group = "All examples", current, language = "Python", illustrated = true, download, timer;
+  let group = "All examples", current, language = "Python", illustrated = true, liveDesign = false, download, timer;
   const all = [group,...groups];
   function node(tag, text, parent) {
     const n = document.createElement(tag);
@@ -60,14 +59,15 @@
     el("result").textContent=group+" · "+matches.length;
     const grid=el("cards");
     grid.replaceChildren();
+    if (illustrated) matches.sort((a,b) => Number(!!b.showcase)-Number(!!a.showcase));
     for (const c of matches) {
       const a=node("a","",grid);
-      a.href="#"+c.id+"?theme="+select.value+"&lang="+language;
+      a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(illustrated && c.showcase?"&view=design":"");
       a.setAttribute("aria-label","Open "+c.name);
       const image=node("img","",a);
       image.alt="";
       image.loading="lazy";
-      image.src=illustrated && art.has(c.id) ? "../images/showcase/"+c.id+".png" : c.image;
+      image.src=illustrated && c.showcase ? "../images/showcase/"+c.id+".png" : c.image;
       const footer=node("div","",a);
       node("small",c.group,footer);
       node("strong",c.name,footer);
@@ -101,25 +101,38 @@
     current=c;
     activeHash=location.hash;
     const state=new URLSearchParams(query);
+    liveDesign=!!c.showcase && state.get("view")==="design";
     const theme=themes.includes(state.get("theme")) ? state.get("theme") : (id==="bars"?"aurora":"nocturne");
-    paired=!!c.code && themes.includes(state.get("second"));
+    paired=!liveDesign && !!c.code && themes.includes(state.get("second"));
     second.value=paired ? state.get("second") : (theme==="porcelain"?"nocturne":"porcelain");
-    el("pair").hidden=!c.code;
+    el("pair").hidden=liveDesign || !c.code;
     pressed(el("pair"),paired);
     modal.classList.toggle("paired",paired);
     el("other").hidden=!paired;
     language=state.get("lang")==="R" ? "R" : "Python";
     const python=language==="Python";
     edited = c.values && parse(state.get("values") || "");
-    el("edits").hidden=!c.values;
+    el("edits").hidden=liveDesign || !c.values;
     if (c.values) amounts.value=(edited || c.values).join(", ");
     select.value=theme;
     el("heading").textContent=c.name;
     el("guide").href=c.guide;
     pressed(el("python"),python);
     pressed(el("r"),!python);
-    el("picker").hidden=!c.code;
-    const url=c.code ? "../play/preview.html?chart="+id+"&theme="+theme+serial() :
+    el("picker").hidden=liveDesign || !c.code;
+    el("preview-mode").hidden=!c.showcase;
+    el("preview-mode").textContent=liveDesign ? "Open chart recipe" : "Open live design";
+    el("preview-mode").onclick=()=>{
+      const next=new URL(location.href);
+      const args=new URLSearchParams(next.hash.split("?")[1]);
+      if (liveDesign) args.delete("view");
+      else args.set("view","design");
+      next.hash=id+"?"+args;
+      location.hash=next.hash;
+    };
+    el("python").parentElement.hidden=liveDesign;
+    const url=liveDesign ? "../play/preview.html?chart=design"+id+"&theme=design" :
+      c.code ? "../play/preview.html?chart="+id+"&theme="+theme+serial() :
       "../docs-site/real-world-gallery/"+(python?"html":"r-html")+"/"+id+"/index.html";
     el("full").href=url;
 
@@ -133,14 +146,14 @@
       frame.onload=()=>pending.remove();
       el(target).replaceChildren(frame,pending);
     }
-    show("mount",c.code ? url : url.replace("/index.html","/embed.html"));
+    show("mount",liveDesign || c.code ? url : url.replace("/index.html","/embed.html"));
     if (paired) {
       const other=url.replace("theme="+theme,"theme="+second.value);
       el("otherfull").href=other;
       show("secondmount",other);
     } else el("secondmount").replaceChildren();
     el("files").replaceChildren();
-    for (const file of c.samples) {
+    for (const file of liveDesign && c.showcase==="synthetic" ? [] : c.samples) {
       const a=node("a","↓ "+file,el("files"));
       a.href="../play/"+file; a.download=file;
       if (edited) {
@@ -150,12 +163,14 @@
       }
     }
     let code="";
-    if (c.code) {
+    if (liveDesign) {
+      code=`# From the PlotEngine checkout, with PlotEngine installed:\npython docs-site/live_showcase.py ${id} ${id}-design`;
+    } else if (c.code) {
       code=c.code[language]+"\n\n"+(python ?
         `chart = pe.Update(chart, theme="${theme}")\npe.Export(chart, "${id}-report")` :
         `chart <- Update(chart, theme = "${theme}")\nExport(chart, "${id}-report")`);
     }
-    if (edited) {
+    if (!liveDesign && edited) {
       code=code.replace(python ? /("amount"\s*:\s*\[)[^\]]+/ : /(amount\s*=\s*c\()[^)]+/, (_, prefix)=>prefix+edited.join(", "));
     }
     if (paired) {
@@ -171,12 +186,17 @@
       else if (/^\d/.test(part)) token.className="number";
       else if (/^\w+$/.test(part)) token.className="operation";
     }
-    src.parentElement.hidden=!c.code;
-    el("copy").hidden=!c.code;
+    src.parentElement.hidden=!liveDesign && !c.code;
+    el("copy").hidden=!liveDesign && !c.code;
     el("copy").onclick=()=>copy(code);
     if (download) URL.revokeObjectURL(download);
     const ext=python?"py":"R";
-    if(c.code) {
+    if (liveDesign) {
+      const source=c.showcase==="observed" ? "showcase_data.py" : "showcase.py";
+      el("save").href="https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/"+source;
+      el("save").removeAttribute("download");
+      el("save").textContent="View PlotEngine source ↗";
+    } else if(c.code) {
       download=URL.createObjectURL(new Blob([code+"\n"],{type:"text/plain"}));
       el("save").href=download;
       el("save").download=id+"."+ext;
@@ -186,13 +206,15 @@
       el("save").removeAttribute("download");
       el("save").textContent="View recipe ↗";
     }
-    el("note").textContent=c.code ?
+    el("note").textContent=liveDesign ?
+      (c.showcase==="observed" ? "PlotEngine design using published observations." : "PlotEngine design using synthetic data.")+
+      " The original styling is fixed here. Open the chart recipe for the general-purpose example." : c.code ?
       "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
       "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";
     el("family").replaceChildren();
     node("strong",c.values?"Same data":"Related",el("family"));
     cards.filter(x=>x!==c && (c.values ? x.values : x.group===c.group)).sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4).forEach(x=>{
-      node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(x.values?serial():"")+pairQuery();
+      node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(liveDesign && x.showcase?"&view=design":(x.values?serial():"")+pairQuery());
     });
     if(!modal.open) modal.showModal();
   }

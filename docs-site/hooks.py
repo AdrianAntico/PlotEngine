@@ -122,6 +122,12 @@ def on_page_context(context, page, config, nav):
 
 
 def on_post_build(config):
-    compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
-    compile_site(Path(config.site_dir))
+    import sys
+
+    sys.path.insert(0, str(SITE))
+    try:
+        compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
+        compile_site(Path(config.site_dir))
+    finally:
+        sys.path.pop(0)
     temp.cleanup()

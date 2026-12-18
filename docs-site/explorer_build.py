@@ -9,6 +9,8 @@ import runpy
 import plotengine as pe
 import polars as pl
 
+from live_showcase import DESIGNS, OBSERVED, chart_for
+
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 EX = ROOT / "inst/examples/plotengine"
@@ -128,6 +130,14 @@ def compile_site(output):
         cards.append(dict(id=key, name=title, group="Real data", columns=tags.split(),
                           samples=[csv_name], guide="real-world.html#"+title.lower().replace(" ","-"),
                           image=f"../docs-site/real-world-gallery/screenshots/{key}.png"))
+    # Publish the same PlotEngine specifications that produced the art cards.
+    # Reuse the shared renderer rather than bundling a runtime per design.
+    for card in cards:
+        key = card["id"]
+        if key in DESIGNS:
+            card["showcase"] = "observed" if key in OBSERVED else "synthetic"
+            mount = json.loads(pe.Mount(chart_for(key))["json"])
+            dump_js(dest / ("design" + key + ".js"), {"design": mount})
     designs = json.loads(read(ROOT / "inst/designs/curated.json"))["entries"]
     modes = {name: designs[name]["settings"]["mode"] for name in themes}
     dump_js(dest/"catalog.js", dict(modes=modes, cards=cards, groups=list(GROUPS)+["Real data"], themes=themes))

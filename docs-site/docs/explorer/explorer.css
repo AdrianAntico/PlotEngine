@@ -181,3 +181,14 @@ html:has(#explorer dialog[open]) {overflow:hidden}
  #explorer .paired .stage .actions,#explorer .paired #files,#explorer .paired #family {margin:10px 0}
  #explorer .paired #family{justify-content:start}
 }
+
+#explorer #preview-mode:not([hidden]) {
+  border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--a);
+}
+@media(max-width:640px){
+  #explorer .head:has(#preview-mode:not([hidden])){flex-wrap:wrap;gap:6px 10px}
+  #explorer .head:has(#preview-mode:not([hidden])) h2{flex-basis:72%;font-size:20px}
+  #explorer .head:has(#preview-mode:not([hidden])) #close{order:-1}
+}
+
+#explorer .switch[hidden]{display:none}
