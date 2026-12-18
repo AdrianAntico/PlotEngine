@@ -10,19 +10,17 @@ PlotEngine is a charting library for R and Python. Build interactive charts from
 
 PlotEngine bundles [Apache ECharts 6.1.0](THIRD_PARTY_NOTICES) as its JavaScript rendering engine and ECharts-GL 2.1.0 for WebGL.
 
-[Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
+[Choose a chart](#choose-a-chart) · [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
-## Connected Analytics
+## Choose a chart
 
-[![Select North and South, then Books and Games to see 49 orders across four records](docs-site/docs/images/showcase/connected.png)](https://adrianantico.github.io/PlotEngine/live/connected/index.html)
+Build the NYC delay ridge with `Surface3D`. Map hour, month and delay rate straight from your table. [R](docs-site/atlas-components/card-surface3d.R) · [Python](docs-site/atlas-components/card-surface3d.py) · [Download the inputs](docs-site/atlas-components/card-surface3d.json)
 
-**[Try the interactive display](https://adrianantico.github.io/PlotEngine/live/connected/index.html)** · [Python](dev/tools/cross_filter.py) · [R](dev/tools/cross_filter.R) · [Installation and more examples](https://adrianantico.github.io/PlotEngine/guides/groups.html)
+Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 
-Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
+<table><tr><td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/card-lines.png" width="300" alt="Solar nearly catches nuclear power in 2025"><br><strong>Lines</strong></a></td><td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/card-sankey.png" width="300" alt="Fossil fuels still supply 57.4% of global electricity"><br><strong>Sankey</strong></a></td><td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/card-candles.png" width="300" alt="10-year Treasury yields jumped in 2022"><br><strong>Candles</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/card-bars.png" width="300" alt="52% of July departures at 7 pm were delayed"><br><strong>Bars</strong></a></td><td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/card-network.png" width="300" alt="New York departures to six destinations"><br><strong>Network</strong></a></td><td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/card-surface3d.png" width="300" alt="New York delays by hour and month"><br><strong>Surface3D</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/calendar.md"><img src="docs-site/docs/images/showcase/card-calendar.png" width="300" alt="Central Park daily highs in 2025"><br><strong>Calendar</strong></a></td><td align="center"><a href="docs-site/docs/charts/distribution.md"><img src="docs-site/docs/images/showcase/card-distribution.png" width="300" alt="Winter and summer temperatures in Central Park"><br><strong>Distribution</strong></a></td><td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/card-heatmap.png" width="300" alt="NASA monthly temperature anomalies from 2000 through 2025"><br><strong>Heatmap</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/card-points.png" width="300" alt="Earthquake magnitude and depth"><br><strong>Points</strong></a></td><td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/card-pie.png" width="300" alt="How astronomers found 6,063 planets"><br><strong>Pie</strong></a></td><td align="center"><a href="docs-site/docs/charts/treemap.md"><img src="docs-site/docs/images/showcase/card-treemap.png" width="300" alt="Population across World Bank regions"><br><strong>Treemap</strong></a></td></tr></table>
 
-[Explore the seven-page bike demand example](examples/decomposition/README.md) to trace a model error from the executive summary to the daily records.
-
-[Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
+[Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
@@ -196,16 +194,6 @@ Larger dots mean higher magnitudes. Cyan marks depths below 70 km, violet 70 to 
 
 [Build a trefoil, a spiral galaxy and a folded shell in WebGL](docs-site/sculptures.py) · [Still image](docs-site/docs/images/showcase/sculptures.png)
 
-## Choose a chart
-
-Build the NYC delay ridge with `Surface3D`. Map hour, month and delay rate straight from your table. [R](docs-site/atlas-components/card-surface3d.R) · [Python](docs-site/atlas-components/card-surface3d.py) · [Download the inputs](docs-site/atlas-components/card-surface3d.json)
-
-Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
-
-<table><tr><td align="center"><a href="docs-site/docs/charts/lines.md"><img src="docs-site/docs/images/showcase/card-lines.png" width="300" alt="Solar nearly catches nuclear power in 2025"><br><strong>Lines</strong></a></td><td align="center"><a href="docs-site/docs/charts/sankey.md"><img src="docs-site/docs/images/showcase/card-sankey.png" width="300" alt="Fossil fuels still supply 57.4% of global electricity"><br><strong>Sankey</strong></a></td><td align="center"><a href="docs-site/docs/charts/candles.md"><img src="docs-site/docs/images/showcase/card-candles.png" width="300" alt="10-year Treasury yields jumped in 2022"><br><strong>Candles</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/bars.md"><img src="docs-site/docs/images/showcase/card-bars.png" width="300" alt="52% of July departures at 7 pm were delayed"><br><strong>Bars</strong></a></td><td align="center"><a href="docs-site/docs/charts/network.md"><img src="docs-site/docs/images/showcase/card-network.png" width="300" alt="New York departures to six destinations"><br><strong>Network</strong></a></td><td align="center"><a href="docs-site/docs/charts/surface3d.md"><img src="docs-site/docs/images/showcase/card-surface3d.png" width="300" alt="New York delays by hour and month"><br><strong>Surface3D</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/calendar.md"><img src="docs-site/docs/images/showcase/card-calendar.png" width="300" alt="Central Park daily highs in 2025"><br><strong>Calendar</strong></a></td><td align="center"><a href="docs-site/docs/charts/distribution.md"><img src="docs-site/docs/images/showcase/card-distribution.png" width="300" alt="Winter and summer temperatures in Central Park"><br><strong>Distribution</strong></a></td><td align="center"><a href="docs-site/docs/charts/heatmap.md"><img src="docs-site/docs/images/showcase/card-heatmap.png" width="300" alt="NASA monthly temperature anomalies from 2000 through 2025"><br><strong>Heatmap</strong></a></td></tr><tr><td align="center"><a href="docs-site/docs/charts/points.md"><img src="docs-site/docs/images/showcase/card-points.png" width="300" alt="Earthquake magnitude and depth"><br><strong>Points</strong></a></td><td align="center"><a href="docs-site/docs/charts/pie.md"><img src="docs-site/docs/images/showcase/card-pie.png" width="300" alt="How astronomers found 6,063 planets"><br><strong>Pie</strong></a></td><td align="center"><a href="docs-site/docs/charts/treemap.md"><img src="docs-site/docs/images/showcase/card-treemap.png" width="300" alt="Population across World Bank regions"><br><strong>Treemap</strong></a></td></tr></table>
-
-[Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
-
 ## Chart showcase
 
 ### The yield curve turned upside down
@@ -246,6 +234,18 @@ Plot Studio edits one chart at a time in a local browser. Build Lines, Areas, Ba
 <a href="docs-site/docs/guides/studio.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/tour.png"><img src="docs-site/docs/images/showcase/tour.webp" alt="In Plot Studio, inspect July sales, drag the time slider to zoom and switch from Nocturne to Porcelain."></picture></a>
 
 [Plot Studio guide](docs-site/docs/guides/studio.md) · `python -m plotengine.studio` · [Recreate this tour](docs-site/tour.py) · [Still image](docs-site/docs/images/showcase/tour.png)
+
+## Connected Analytics
+
+[![Select North and South, then Books and Games to see 49 orders across four records](docs-site/docs/images/showcase/connected.png)](https://adrianantico.github.io/PlotEngine/live/connected/index.html)
+
+**[Try the interactive display](https://adrianantico.github.io/PlotEngine/live/connected/index.html)** · [Python](dev/tools/cross_filter.py) · [R](dev/tools/cross_filter.R) · [Installation and more examples](https://adrianantico.github.io/PlotEngine/guides/groups.html)
+
+Click North and South, then Books and Games. Four records account for 49 orders. Search the table to narrow the charts, text and dispatch plan together. Everything runs in the browser, even offline.
+
+[Explore the seven-page bike demand example](examples/decomposition/README.md) to trace a model error from the executive summary to the daily records.
+
+[Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
 
 ## Continue with your chart
 
