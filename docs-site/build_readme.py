@@ -30,7 +30,7 @@ PlotEngine is a charting library for R and Python. Build interactive charts from
 
 """ + engine_credit("THIRD_PARTY_NOTICES") + """
 
-[Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
+[Choose a chart](#choose-a-chart) · [Install](#install) · [Try the 30-second example](#a-line-chart-in-30-seconds) · [Explore real data](#real-world-examples)
 
 <a href="docs-site/sculptures.py"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs-site/docs/images/showcase/sculptures.png"><img src="docs-site/docs/images/showcase/sculptures.webp" alt="Rotating 3D point clouds of a trefoil knot, a spiral galaxy and a folded shell"></picture></a>
 
@@ -301,7 +301,7 @@ def render():
             rows.append("".join(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}card-{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
         rows.append("</tr>")
     page=INTRO+"\n".join(rows)+"\n"+END
-    # Surface the value and working commands before the gallery.
+    # Lead with the chart gallery rather than connected applications.
     intro, rest=page.split('## Choose a chart',1)
     grid, rest=rest.split('## Why PlotEngine?',1)
     why, rest=rest.split('## Install',1)
@@ -322,12 +322,14 @@ Click North and South, then Books and Games. Four records account for 49 orders.
 [Build your own offline application](examples/applications/README.md) with a custom page, shared filters and a live decision calculator. Explore flight delays, campaign costs, inventory, bond yields and model errors.
 
 """
-    return (before+connected+'## Why PlotEngine?' +benefits+'## Install'+commands+
+    real_world, theme_and_after = tail.split('## Choose a theme', 1)
+    theme_and_after = theme_and_after.replace('## Continue with your chart', connected+'## Continue with your chart', 1)
+    return (before+'## Choose a chart'+grid+'## Why PlotEngine?' +benefits+'## Install'+commands+
             'Preview a chart in your interactive session.\n\n<table>'+preview+
             '## A line chart in 30 seconds'+example+
-            '## Real-world examples'+tail.split('## Choose a theme')[0]+
-            '<a href="docs-site/sculptures.py">'+sculptures+'## Choose a chart'+grid+
-            showcase(THUMBS,'docs-site/')+'## Choose a theme'+tail.split('## Choose a theme')[1]).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
+            '## Real-world examples'+real_world+
+            '<a href="docs-site/sculptures.py">'+sculptures+
+            showcase(THUMBS,'docs-site/')+'## Choose a theme'+theme_and_after).replace('</td>\n<td valign=', '</td><td valign=').replace('<table>\n<tr><th>', '<table><tr><th>').replace('</th></tr>\n<tr>', '</th></tr><tr>').replace('</td>\n</tr>\n</table>', '</td></tr></table>')
 
 if __name__=="__main__":
     readme=render()
