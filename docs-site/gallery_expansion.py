@@ -28,29 +28,29 @@ PALETTES = {
     "Parts of a whole": ("#8aafff", "#67eccc", "#b999ff", "#ff9cc8", "#ffcc80"),
     "Connections & flow": ("#6ee6f7", "#b08fff", "#ff9bb5", "#7af3bb"),
     "Geography": ("#6ae8fa", "#ffca86", "#c5a1ff", "#67edc6"),
-    "Explore in 3D": ("#66edfc", "#9b8bff", "#8cf4c6", "#ff9fbe"),
+    "Explore in 3D": ("#6edffe", "#bf8fff", "#fbc184", "#82eed0"),
     "Real data": ("#79defd", "#ffca7e", "#ad9dff", "#71edc9", "#ff94b3"),
 }
 
 # Captions describe the encoding, not a result inferred from toy inputs.
 ART = {
     "areas": ("The shape of the year", "Observed and planned profiles"),
-    "bar3d": ("A skyline of values", "Height encodes the supplied value"),
+    "bar3d": ("Twin Peaks", "Height encodes the supplied value"),
     "boxes": ("The spread matters", "Quartiles, median and endpoints"),
     "calendar": ("A year in cells", "One cell per supplied day"),
     "diagnostics": ("Signal or structure?", "Fitted values and residuals"),
-    "distribution": ("Where values gather", "Supplied density curves"),
+    "distribution": ("Three Signals", "Supplied density curves"),
     "forest": ("Estimates with room to move", "Point estimates and supplied intervals"),
     "funnel": ("What makes it through", "Widths compare stage counts"),
     "gauge": ("One reading, in context", "Position on the supplied scale"),
-    "histogram": ("The distribution in bins", "Counts by value interval"),
-    "parallel": ("Profiles across dimensions", "One trace per observation"),
-    "path3d": ("Trajectories in space", "Follow ordered positions in 3D"),
-    "points3d": ("A cloud you can orbit", "Points in three coordinates"),
+    "histogram": ("Double Exposure", "Counts by value interval"),
+    "parallel": ("Chromatic Fibers", "One trace per observation"),
+    "path3d": ("Triple Helix", "Three ordered paths winding along a shared axis"),
+    "points3d": ("Torus Knots", "Two interlaced point clouds • rotate to untangle them"),
     "radar": ("The profile has a shape", "Compare dimensions on their own spokes"),
-    "scene": ("A system in one view", "Nodes and relationships"),
+    "scene": ("Relay Array", "Nodes and relationships"),
     "sunburst": ("The hierarchy unfolds", "Move from the center to the leaves"),
-    "surfaceviews": ("One surface, two views", "Compare the shape and its projection"),
+    "surfaceviews": ("Fault Lines", "A regular field and two cross-sections"),
     "ternary": ("Three parts, one point", "Each corner is a pure composition"),
     "transitions": ("How states connect", "Links show supplied transitions"),
     "tree": ("Follow the branches", "Relationships from root to leaf"),
@@ -108,94 +108,145 @@ def _targets(option, colors, observed):
         p = {"target": target}
         # Preserve explicit legend/category encodings for published observations.
         if kind == "line" and not observed:
-            p["LineStyleParams"] = pe.LineStyleParams(width=2.8, color=c, shadowBlur=7, shadowColor=c)
+            p["LineStyleParams"] = pe.LineStyleParams(width=3.1, color=c, shadowBlur=9, shadowColor=c)
             if series.get("areaStyle") is not None:
-                p["AreaStyleParams"] = pe.AreaStyleParams(ColorParams=paint(edge, NIGHT), opacity=.65)
+                p["AreaStyleParams"] = pe.AreaStyleParams(ColorParams=paint(c, edge), opacity=.50)
             p["ItemStyleParams"] = pe.ItemStyleParams(color=c)
         elif kind in {"bar", "pictorialBar"} and not observed:
             p["ItemStyleParams"] = pe.ItemStyleParams(ColorParams=paint(c, edge),
                 borderRadius=3, borderColor=edge, borderWidth=.75, shadowBlur=4, shadowColor=edge)
         elif kind in {"scatter", "effectScatter"} and not series.get("coordinateSystem") in {"geo","geo3D"} and not observed:
+            if target == "supplied-compositions":
+                p["symbolSize"] = 5
             p["ItemStyleParams"] = pe.ItemStyleParams(color=c, opacity=.86,
                 borderColor=edge, borderWidth=.75, shadowBlur=6, shadowColor=edge)
+        elif kind == "scatter3D":
+            p["symbolSize"] = 4 if target.endswith("orbit") else 7
+            p["ItemStyleParams"] = pe.ItemStyleParams(color=c, opacity=.83)
         elif kind == "funnel":
             p["ItemStyleParams"] = pe.ItemStyleParams(borderWidth=2, borderColor=NIGHT)
             p["LabelParams"] = pe.LabelParams(color="#ebf5ff", fontSize=12)
         elif kind in {"boxplot", "candlestick"} and not observed:
             p["ItemStyleParams"] = pe.ItemStyleParams(color=edge, borderColor=c, borderWidth=1.5)
+        elif kind == "sunburst":
+            p.update(radius=["10%","87%"],center=["50%","50%"])
+        elif kind == "gauge":
+            p.update(radius="91%",center=["50%","56%"])
         elif kind in {"graph", "tree"}:
+            if kind=="tree":
+                p.update(top=14,bottom=13,left=24,right=24)
             p["LineStyleParams"] = pe.LineStyleParams(width=1.6, opacity=.66, color="#7f97d7")
             if not observed:
                 p["ItemStyleParams"] = pe.ItemStyleParams(color=c, shadowBlur=10, shadowColor=edge)
         elif kind == "chord":
-            p.update(radius=["58%","69%"], center=["50%","58%"],
+            p.update(radius=["72%","84%"], center=["50%","50%"],
                      LineStyleParams=pe.LineStyleParams(opacity=.74),
                      LabelParams=pe.LabelParams(color=INK,fontSize=11))
         elif kind == "treemap":
-            p["LabelParams"] = pe.LabelParams(color="#091a2d", fontWeight=700, fontSize=12)
-            p["ItemStyleParams"] = pe.ItemStyleParams(borderColor=NIGHT, borderWidth=2, gapWidth=3)
+            p.update(top=11,left=11,right=11,bottom=31,squareRatio=1.15,
+                     LabelParams=pe.LabelParams(color=INK,fontSize=10,formatter="{b}"),
+                     UpperLabelParams=pe.UpperLabelParams(textBorderWidth=0,color=INK,height=14),
+                     ItemStyleParams=pe.ItemStyleParams(borderColor=NIGHT,borderWidth=1.5,gapWidth=2))
         elif kind == "radar":
             p["LineStyleParams"] = pe.LineStyleParams(width=2.5)
             p["AreaStyleParams"] = pe.AreaStyleParams(opacity=.23)
         elif kind == "parallel":
-            p["LineStyleParams"] = pe.LineStyleParams(width=2, opacity=.78)
+            p["LineStyleParams"] = pe.LineStyleParams(width=1.65, opacity=.39, color=c)
         elif kind in {"line3D", "lines3D"}:
-            p["LineStyleParams"] = pe.LineStyleParams(width=4, opacity=.9)
+            p["LineStyleParams"] = pe.LineStyleParams(width=5.5, opacity=.94, color=c)
         if len(p) > 1:
             out.append(pe.SeriesParams(**p))
     return out
 
 
-def _leaf(chart, key, group, observed, *, header=True):
+def _leaf(chart, key, group, observed):
     option = pe.PlotOption(chart)
     colors = PALETTES[group]
-    headline, caption = ART[key]
-    if key in DESIGNED:
-        caption += "  •  Illustration"
     zoom = option.get("dataZoom") or []
     if isinstance(zoom, dict):
         zoom = [zoom]
     has_slider = any(z.get("type") == "slider" for z in zoom)
     kwargs = {
         "width": "100%",
-        "height": 520 if observed else 420,
+        "height": 360,
+        "TitleParams": pe.TitleParams(show=False),
         "backgroundColor": NIGHT,
         "darkMode": True,
         "animation": False,
         "ToolboxParams": pe.ToolboxParams(show=False),
         "TextStyleParams": pe.TextStyleParams(color=INK, fontFamily="Segoe UI, Arial, sans-serif"),
     }
-    if header:
-        kwargs["TitleParams"] = pe.TitleParams(text=headline, subtext=caption, top=13, left=19,
-            itemGap=7, TextStyleParams=pe.TextStyleParams(
-                color=INK, fontSize=21, fontWeight=700, textShadowColor=colors[0], textShadowBlur=4),
-            SubtextStyleParams=pe.SubtextStyleParams(color=MUTED, fontSize=11))
-    grid = option.get("grid")
-    if grid and (isinstance(grid, dict) or len(grid)==1):
-        kwargs["GridParams"] = pe.GridParams(top=(105 if observed else 85) if header else 48, bottom=70 if has_slider else 48,
-            left=65 if observed or key in {"forest","boxes","distribution"} else 48, right=25,
-            containLabel=True)
+    # Let the marks occupy the image. The gallery supplies the headline and
+    # caption in HTML; axes, native tooltips and meaningful scales stay live.
+    if option.get("grid"):
+        grids = option["grid"] if isinstance(option["grid"], list) else [option["grid"]]
+        if len(grids) == 1:
+            kwargs["GridParams"] = pe.GridParams(top=20, bottom=57 if has_slider else 24,
+                left=24, right=22, containLabel=True)
     legend = option.get("legend")
     if legend and (isinstance(legend, dict) or len(legend)==1):
-        kwargs["LegendParams"] = pe.LegendParams(top=(79 if observed else 62) if header else 26, left="center",
-            TextStyleParams=pe.TextStyleParams(color=MUTED, fontSize=10), itemWidth=12)
-    if key in {"path3d","bar3d","points3d","vectors3d"} and option.get("grid3D"):
-        kwargs["Grid3DParams"] = pe.Grid3DParams(top=47, bottom=4,
-            ViewControlParams=pe.ViewControlParams(alpha=24,beta=37,distance=117))
+        kwargs["LegendParams"] = pe.LegendParams(bottom=1, top="auto", left="center",
+            type="scroll", TextStyleParams=pe.TextStyleParams(color=MUTED, fontSize=10),
+            itemWidth=11, itemHeight=7)
+    if option.get("grid3D") and key in {"path3d","bar3d","points3d","vectors3d","surfaceviews"}:
+        camera = {
+            "bar3d": (32, -31, 132, 124, 76, 51),
+            "path3d": (17, -24, 125, 114, 80, 74),
+            "points3d": (31, 24, 125, 117, 96, 57),
+            "vectors3d": (25, -32, 130, 100, 91, 73),
+            "surfaceviews": (35, -28, 135, 117, 89, 59),
+        }[key]
+        alpha,beta,size,width,depth,height = camera
+        kwargs["Grid3DParams"] = pe.Grid3DParams(top=0, bottom=0, left=0, right=0,
+            width="100%", height="100%", boxWidth=width, boxDepth=depth, boxHeight=height,
+            AxisTickParams=pe.AxisTickParams(show=False),
+            AxisLabelParams=pe.AxisLabelParams(color=MUTED, fontSize=10),
+            SplitLineParams=pe.SplitLineParams(LineStyleParams=pe.LineStyleParams(color="#253654")),
+            ViewControlParams=pe.ViewControlParams(alpha=alpha,beta=beta,projection="orthographic",
+                orthographicSize=size,minOrthographicSize=35,maxOrthographicSize=260,rotateMouseButton="left"))
+    if option.get("polar"):
+        kwargs["PolarParams"] = pe.PolarParams(radius="81%", center=["50%","50%"])
+    if option.get("radar"):
+        kwargs["RadarParams"] = pe.RadarParams(radius="70%", center=["50%","49%"])
+    if option.get("parallel"):
+        kwargs["ParallelParams"] = pe.ParallelParams(top=38,bottom=35,left=40,right=36)
+    if option.get("singleAxis"):
+        kwargs["SingleAxisParams"] = pe.SingleAxisParams(top=20,bottom=28,left=18,right=18)
+    if key == "ternary":
+        kw = lambda w: pe.GridParams(top=22,left="center",right="auto",bottom="auto",
+                                    width=w,height=round(w/1.18),containLabel=False,outerBoundsMode="none")
+        kwargs["GridParams"] = kw(364)
+        kwargs["MediaParams"] = MANY(pe.MediaParams(
+            QueryParams=pe.QueryParams(maxWidth=430),OptionParams=pe.OptionParams(GridParams=kw(270))))
+    if key in {"treemap","sunburst"} and not observed:
+        kwargs["MediaParams"]=None
+    if key=="surfaceviews" and any(v.get("id")=="supplied-section" for v in option.get("series", [])):
+        kwargs["TitleParams"]=pe.TitleParams(show=True,left=12,top=0,
+             TextStyleParams=pe.TextStyleParams(fontSize=13,color=INK),
+             SubtextStyleParams=pe.SubtextStyleParams(fontSize=10,color=MUTED))
+        kwargs["GridParams"]=pe.GridParams(top=50,left=25,right=20,bottom=24,containLabel=True)
     if key == "forest":
         kwargs["GraphicParams"] = MANY()
     if key == "calendar":
         kwargs["CalendarParams"] = pe.CalendarParams(
-            orient="horizontal",top=132,bottom=95,left=46,right=18,
+            orient="horizontal",top=47,bottom=78,left=45,right=22,
             cellSize=["auto","auto"])
-    if key in {"matrixheatmap","calendar","bar3d"} and (option.get("visualMap") or key=="bar3d"):
+    if key in {"matrixheatmap","calendar","bar3d","surfaceviews"} and (option.get("visualMap") or key=="bar3d"):
         kwargs["VisualMapParams"] = pe.VisualMapParams(
             **({"show":False,"min":0,"max":22,"dimension":2} if key=="bar3d" else {}),
-            InRangeParams=pe.InRangeParams(color=["#244398","#7955e7","#39c9f8","#a3ffdb"]))
+            InRangeParams=pe.InRangeParams(color=(["#502092","#864be8","#122a55","#25a5dc","#94fff0"]
+                if key=="surfaceviews" else ["#253180","#7854f1","#39c9f8","#a3ffdb"])))
     if option.get("geo"):
-        kwargs["GeoParams"] = pe.GeoParams(top=102 if observed else 87, bottom=25,
+        zoom = {"geopoints":1.21,"geobubbles":1.21,"georoutes":1.21,"choropleth":1.18,
+                "earthquakes":1.12,"longevity":1.12}
+        kwargs["GeoParams"] = pe.GeoParams(top=13, bottom=18, left=12, right=12,
+            **({"layoutCenter":["50%","48%"],"layoutSize":"100%","zoom":zoom[key]} if key in zoom else {}),
             ItemStyleParams=pe.ItemStyleParams(areaColor="#17264a", borderColor="#586f9a", borderWidth=.6),
             EmphasisParams=pe.EmphasisParams(ItemStyleParams=pe.ItemStyleParams(areaColor="#375c82")))
+    if key == "carbon":
+        kwargs["GridParams"] = pe.GridParams(top=18,bottom=58,left=45,right=20,containLabel=True)
+    if key == "transitions":
+        kwargs["LineStyleParams"] = pe.LineStyleParams(width=2.8,color="#b18cff",opacity=.8,curveness=.19)
     mark = _targets(option, colors, observed)
     if mark:
         kwargs["SeriesParams"] = MANY(*mark)
@@ -216,7 +267,7 @@ def authored_chart(chart, key, group):
         # Retain panel structure and spatial bindings. Style panels individually.
         for index, child in enumerate(chart.charts):
             chart = pe.Update(chart, view=index, replacement=_leaf(
-                child, key, group, is_world, header=index==0))
+                child, key, group, is_world))
         return chart
     return _leaf(chart, key, group, is_world)
 

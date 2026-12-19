@@ -1,6 +1,6 @@
 /* The explorer owns the first screen. The original linked index stays below. */
 .md-container:has(#explorer) .md-sidebar, body:has(#explorer) .md-header,
-body:has(#explorer) .md-top,body:has(#explorer) .md-footer {display:none}
+body:has(#explorer) .md-tabs, body:has(#explorer) .md-top,body:has(#explorer) .md-footer {display:none}
 body:has(#explorer) .md-main__inner {display:block;max-width:none;margin:0}
 body:has(#explorer) .md-content__inner {margin:0;padding:0}
 body:has(#explorer) .md-content__inner:before {display:none}
@@ -192,3 +192,38 @@ html:has(#explorer dialog[open]) {overflow:hidden}
 }
 
 #explorer .switch[hidden]{display:none}
+
+/* The visual index is a design shelf, not the same UI as the recipe grid. */
+#explorer .headline {column-gap:26px;padding-block:28px 22px}
+#explorer .headline .gallery-kicker {margin:0 0 6px;color:var(--a);font:650 11px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.17em}
+#explorer .headline h1 {font-size:clamp(32px,4.6vw,70px);letter-spacing:-.06em}
+#explorer #cards.designs {gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+#explorer #cards.designs a {--edge:#73d9ed;display:flex;flex-direction:column;border-radius:12px}
+#explorer #cards.designs a[data-group="1"],#explorer #cards.designs a[data-group="4"] {--edge:#7ae8b5}
+#explorer #cards.designs a[data-group="3"],#explorer #cards.designs a[data-group="7"] {--edge:#af99ff}
+#explorer #cards.designs a[data-group="5"],#explorer #cards.designs a[data-group="8"] {--edge:#ffc281}
+#explorer #cards.designs img {aspect-ratio:16/9;object-fit:contain;background:#071127}
+#explorer #cards.designs a div {flex:1;border-top:1px solid var(--line);padding:12px 15px}
+#explorer #cards.designs small {display:block;font:650 10px/1.45 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+#explorer #cards.designs strong {margin-block:5px;font-size:clamp(17px,1.55vw,24px);letter-spacing:-.035em}
+#explorer #cards.designs p {color:var(--dim);font-size:13px;line-height:1.35;margin-right:8px}
+#explorer #cards.designs span {top:25px;right:13px}
+#explorer #cards.designs a:hover {border-color:var(--edge)}
+#explorer #cards.designs .lead strong {font-size:clamp(24px,3vw,42px)}
+#explorer #cards.designs .lead div {padding:17px 21px}
+#explorer #design-caption {padding:10px 24px 0;color:var(--dim);font-size:13px}
+#explorer .live-design .split {grid-template-columns:minmax(0,1fr) minmax(225px,24%)}
+#explorer .live-design #mount {border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(min-width:1151px) {
+ #explorer #cards.designs.spotlight {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #explorer #cards.designs.spotlight .lead {grid-column:span 2;grid-row:span 2}
+ #explorer #cards.designs.spotlight .lead img {flex:1;min-height:0}
+ #explorer #cards.designs.spotlight .lead div {flex:0}
+}
+@media(max-width:640px) {
+ #explorer #cards.designs {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #explorer #cards.designs .lead {grid-column:1/-1}
+ #explorer #cards.designs a div {padding:8px 10px}
+ #explorer #cards.designs small {font-size:9px}
+ #explorer #cards.designs p {font-size:11px}
+}

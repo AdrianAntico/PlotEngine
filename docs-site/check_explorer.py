@@ -24,6 +24,19 @@ def run(browser):
         "images=>images.map(i=>i.getAttribute('src'))"
     )) == {c["designImage"] for c in catalog["cards"]}
     assert page.locator("#groups button").first.locator("small").inner_text() == "60"
+    assert all(c["designTitle"] and c["designCaption"] for c in catalog["cards"])
+    page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
+    assert page.locator("#cards a.lead").count()==1
+    assert page.locator("#cards a.spot").count()==2
+    assert page.locator("#cards a.lead").get_attribute("href").startswith("#sankey?")
+    phone=browser.new_page(viewport={"width":390,"height":844},offline=True)
+    phone.goto((SITE/"gallery/types.html").as_uri())
+    phone.wait_for_selector("#explorer.ready")
+    assert phone.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    phone.locator("#cards a.lead").click()
+    phone.frame_locator("#mount iframe").locator("[_echarts_instance_] canvas").first.wait_for()
+    assert phone.locator("#design-caption").is_visible()
+    phone.close()
     assert page.get_by_role("button", name="Geography").is_visible()
     for picker in ["#picker", "#second"]:
         labels = page.locator(picker+" option").all_text_contents()

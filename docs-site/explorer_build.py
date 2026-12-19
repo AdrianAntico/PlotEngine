@@ -25,6 +25,20 @@ GROUPS = {
     "Geography": "choropleth geopoints geobubbles georoutes flowgl",
     "Explore in 3D": "surface3d points3d bar3d path3d vectors3d surfaceviews",
 }
+FEATURE_LABELS = {
+    "sankey": ("Current Lines", "Follow the flow from source to destination"),
+    "surface3d": ("Signal Terrain", "Orbit a field of interlocking waves"),
+    "points": ("Orbital Drift", "A spiral traced in thousands of points"),
+    "network": ("Constellation", "A network of hubs and their connections"),
+    "heatmap": ("Signal Mosaic", "A field of values rendered as color"),
+    "lines": ("Phase Shift", "Curves tracing oscillations in time"),
+    "bars": ("Signal Stack", "Layers and their combined total"),
+    "pie": ("Radial Spectrum", "Compare values around a ring"),
+    "candles": ("After the Bell", "Price ranges and a seven-session mean · synthetic"),
+    "planets": ("Distant Worlds", "Orbital periods and planetary mass"),
+    "yields": ("The Yield Curve", "Treasury rates across eleven maturities"),
+}
+
 WORLD = [
     ("earthquakes", "Earthquake magnitude and depth", "earthquakes depth seismic USGS map", "earthquakes"),
     ("planets", "Exoplanet periods", "planets space astronomy scatter", "exoplanets"),
@@ -95,6 +109,30 @@ def embed_exports(output):
             (folder/"embed.html").write_text(html.replace("</head>", style+"</head>", 1), encoding="utf8")
 
 
+def compile_designs(dest, cards, originals):
+    # Every entry has an independently authored dark design, served through
+    # the normal PlotEngine mount. Recipes and their theme catalog stay intact.
+    if set(DESIGNS) & ART.keys() or set(DESIGNS) | ART.keys() != {c["id"] for c in cards}:
+        raise ValueError("The Live designs and recipe catalogs must have the same IDs")
+    for card in cards:
+        key, group = card["id"], card["group"]
+        if key in DESIGNS:
+            card["showcase"] = "observed" if key in OBSERVED else "synthetic"
+            card["designSource"] = "gallery_illustrations.py" if key in REFINED else "showcase.py"
+            card["designProgram"] = "live_showcase.py"
+            card["designImage"] = "../images/showcase/" + key + ".png"
+            opted = chart_for(key)
+        else:
+            observed = group == "Real data"
+            card["showcase"] = "observed" if observed else ("synthetic" if key in DESIGNED else "sample")
+            card["designSource"] = card["designProgram"] = "gallery_expansion.py"
+            card["designImage"] = "../images/gallery-designs/" + key + ".webp"
+            opted = authored_chart(world_chart(key) if observed else originals[key], key, group)
+        card["designTitle"], card["designCaption"] = ART.get(key, FEATURE_LABELS.get(key, (card["name"], "")))
+        mount = json.loads(pe.Mount(opted)["json"])
+        dump_js(dest / ("design" + key + ".js"), {"design": mount})
+
+
 def compile_site(output):
     embed_exports(output)
     dest = output / "play"
@@ -133,26 +171,7 @@ def compile_site(output):
         cards.append(dict(id=key, name=title, group="Real data", columns=tags.split(),
                           samples=[csv_name], guide="real-world.html#"+title.lower().replace(" ","-"),
                           image=f"../docs-site/real-world-gallery/screenshots/{key}.png"))
-    # Every entry has an independently authored dark design, served through
-    # the normal PlotEngine mount. Recipes and their theme catalog stay intact.
-    if set(DESIGNS) & ART.keys() or set(DESIGNS) | ART.keys() != {c["id"] for c in cards}:
-        raise ValueError("The Live designs and recipe catalogs must have the same IDs")
-    for card in cards:
-        key, group = card["id"], card["group"]
-        if key in DESIGNS:
-            card["showcase"] = "observed" if key in OBSERVED else "synthetic"
-            card["designSource"] = "gallery_illustrations.py" if key in REFINED else "showcase.py"
-            card["designProgram"] = "live_showcase.py"
-            card["designImage"] = "../images/showcase/" + key + ".png"
-            opted = chart_for(key)
-        else:
-            observed = group == "Real data"
-            card["showcase"] = "observed" if observed else ("synthetic" if key in DESIGNED else "sample")
-            card["designSource"] = card["designProgram"] = "gallery_expansion.py"
-            card["designImage"] = "../images/gallery-designs/" + key + ".webp"
-            opted = authored_chart(world_chart(key) if observed else originals[key], key, group)
-        mount = json.loads(pe.Mount(opted)["json"])
-        dump_js(dest / ("design" + key + ".js"), {"design": mount})
+    compile_designs(dest, cards, originals)
     designs = json.loads(read(ROOT / "inst/designs/curated.json"))["entries"]
     modes = {name: designs[name]["settings"]["mode"] for name in themes}
     dump_js(dest/"catalog.js", dict(modes=modes, cards=cards, groups=list(GROUPS)+["Real data"], themes=themes))

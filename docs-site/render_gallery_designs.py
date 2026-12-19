@@ -49,7 +49,7 @@ def render(keys, output, executable=None):
             chart = authored_chart(original, key, group)
             result = pe.Mount(chart)
             dump_js(play/("design"+key+".js"), {"design":json.loads(result["json"])})
-            page = browser.new_page(viewport={"width":520,"height":620},
+            page = browser.new_page(viewport={"width":640,"height":840},
                                     device_scale_factor=1.5,offline=True)
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -62,8 +62,10 @@ def render(keys, output, executable=None):
             if errors or page.locator("[data-vi-error]").count():
                 raise RuntimeError((key, errors))
             dest = root/"preview.png"
-            (page.locator("body") if mounts.count()>1 else mounts.first).screenshot(path=dest)
-            subprocess.run(["magick",str(dest),"-strip","-resize","700x480","-quality","87",
+            # For linked views, use the lead panel as the cover; the full
+            # interactive entry keeps every panel, and the index says so.
+            mounts.first.screenshot(path=dest)
+            subprocess.run(["magick",str(dest),"-strip","-resize","720x405","-quality","87",
                             str(output/(key+".webp"))], check=True)
             page.close()
         browser.close()

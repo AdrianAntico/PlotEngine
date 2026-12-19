@@ -70,18 +70,25 @@
     el("result").textContent=group+" · "+matches.length;
     const grid=el("cards");
     grid.replaceChildren();
+    grid.classList.toggle("designs",designShelf);
+    const spotlight=designShelf && group===all[0] && !search.value.trim();
+    grid.classList.toggle("spotlight",spotlight);
     for (const c of matches) {
       const a=node("a","",grid);
       a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(designShelf?"&view=design":"");
       a.setAttribute("aria-label","Open "+c.name);
+      a.dataset.group=groups.indexOf(c.group);
+      if (spotlight && c.id==="sankey") a.classList.add("lead");
+      if (spotlight && ["points","surface3d"].includes(c.id)) a.classList.add("spot");
       const image=node("img","",a);
       image.alt="";
-      image.loading="lazy";
+      image.loading=spotlight && (a.classList.contains("lead") || a.classList.contains("spot")) ? "eager" : "lazy";
       image.src=designShelf ? c.designImage : c.image;
       const footer=node("div","",a);
-      node("small",c.group,footer);
-      node("strong",c.name,footer);
-      node("span","↗",footer);
+      node("small",designShelf ? c.group+" / "+c.name : c.group,footer);
+      node("strong",designShelf ? c.designTitle : c.name,footer);
+      if (designShelf) node("p",c.designCaption,footer);
+      node("span","↗︎",footer);
     }
     if (!matches.length) {
       const clear=node("button",designShelf ? "No matches. Show all live designs" : "No matches. Show all chart recipes",grid);
@@ -125,7 +132,10 @@
     el("edits").hidden=liveDesign || !c.values;
     if (c.values) amounts.value=(edited || c.values).join(", ");
     select.value=theme;
-    el("heading").textContent=c.name;
+    el("heading").textContent=liveDesign ? c.designTitle : c.name;
+    modal.classList.toggle("live-design",liveDesign);
+    el("design-caption").hidden=!liveDesign;
+    el("design-caption").textContent=liveDesign ? c.name+"  /  "+c.designCaption : "";
     el("guide").href=c.guide;
     pressed(el("python"),python);
     pressed(el("r"),!python);
