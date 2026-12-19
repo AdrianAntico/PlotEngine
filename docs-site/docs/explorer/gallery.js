@@ -35,9 +35,11 @@
   };
   el("reset").onclick=()=>{edited=null; update(language);};
   amounts.onkeydown=e=>{if(e.key==="Enter") el("apply").click();};
-  let group = "All examples", current, language = "Python", designShelf = true, liveDesign = false, download, timer;
+  let group = "All examples", current, language = "Python", designShelf = location.hash!=="#recipes" && !location.hash.includes("view=recipe"), liveDesign = false, recipeView = false, download, timer;
   const all = [group,...groups];
   const designs = cards.filter(c => c.showcase);
+  const featured = ["bars","heatmap","points","lines","sankey","surface3d","candles","network","pie","yields","planets"];
+  const recipes = [...featured.map(id=>cards.find(c=>c.id===id)),...cards.filter(c=>!featured.includes(c.id))];
   function node(tag, text, parent) {
     const n = document.createElement(tag);
     n.textContent = text;
@@ -53,7 +55,7 @@
     b.onclick = () => { group=name; search.value=""; draw(); };
   });
   function draw() {
-    const shelf = designShelf ? designs : cards;
+    const shelf = designShelf ? designs : recipes;
     const counts = new Map(all.map(name => [name, 0]));
     counts.set(all[0], shelf.length);
     for (const c of shelf) counts.set(c.group, counts.get(c.group)+1);
@@ -70,12 +72,13 @@
     el("result").textContent=group+" · "+matches.length;
     const grid=el("cards");
     grid.replaceChildren();
-    grid.classList.toggle("designs",designShelf);
+    grid.classList.add("designs");
+    grid.classList.toggle("recipes",!designShelf);
     const spotlight=designShelf && group===all[0] && !search.value.trim();
     grid.classList.toggle("spotlight",spotlight);
     for (const c of matches) {
       const a=node("a","",grid);
-      a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(designShelf?"&view=design":"");
+      a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(designShelf?"&view=design":"&view=recipe");
       a.setAttribute("aria-label","Open "+c.name);
       a.dataset.group=groups.indexOf(c.group);
       if (spotlight && c.id==="sankey") a.classList.add("lead");
@@ -83,11 +86,11 @@
       const image=node("img","",a);
       image.alt="";
       image.loading=spotlight && (a.classList.contains("lead") || a.classList.contains("spot")) ? "eager" : "lazy";
-      image.src=designShelf ? c.designImage : c.image;
+      image.src=c.designImage;
       const footer=node("div","",a);
-      node("small",designShelf ? c.group+" / "+c.name : c.group,footer);
+      node("small",designShelf ? c.group+" / "+c.name : c.group+(c.recipeCode?" / R + Python":" / Source"),footer);
       node("strong",designShelf ? c.designTitle : c.name,footer);
-      if (designShelf) node("p",c.designCaption,footer);
+      node("p",designShelf ? c.designCaption : c.designTitle,footer);
       node("span","↗︎",footer);
     }
     if (!matches.length) {
@@ -114,11 +117,18 @@
   function openChart() {
     const [id,query]=location.hash.slice(1).split("?");
     const c=cards.find(x=>x.id===id);
-    if (!c) {modal.close();return;}
+    if (!c) {
+      modal.close();
+      if (designShelf!==(id!=="recipes")) shelf(id!=="recipes");
+      return;
+    }
     current=c;
     activeHash=location.hash;
     const state=new URLSearchParams(query);
-    liveDesign=!!c.showcase && state.get("view")==="design";
+    recipeView=state.get("view")==="recipe";
+    liveDesign=!!c.showcase && (recipeView || state.get("view")==="design");
+    const scripts=recipeView && c.recipeCode;
+    modal.classList.toggle("recipe",!!scripts);
     const theme=themes.includes(state.get("theme")) ? state.get("theme") : (id==="bars"?"aurora":"nocturne");
     paired=!liveDesign && !!c.code && themes.includes(state.get("second"));
     second.value=paired ? state.get("second") : (theme==="porcelain"?"nocturne":"porcelain");
@@ -141,16 +151,17 @@
     pressed(el("r"),!python);
     el("picker").hidden=liveDesign || !c.code;
     el("preview-mode").hidden=!c.showcase;
-    el("preview-mode").textContent=liveDesign ? "Open chart recipe" : "Open live design";
+    el("preview-mode").textContent=recipeView ? "Open starter example" : liveDesign ? (c.recipeCode ? "Open chart recipe" : "Open starter example") : "Open live design";
     el("preview-mode").onclick=()=>{
       const next=new URL(location.href);
       const args=new URLSearchParams(next.hash.split("?")[1]);
-      if (liveDesign) args.delete("view");
+      if (liveDesign && !recipeView && c.recipeCode) args.set("view","recipe");
+      else if (liveDesign) args.delete("view");
       else args.set("view","design");
       next.hash=id+"?"+args;
       location.hash=next.hash;
     };
-    el("python").parentElement.hidden=liveDesign;
+    el("python").parentElement.hidden=liveDesign && !scripts;
     const url=liveDesign ? "../play/preview.html?chart=design"+id+"&theme=design" :
       c.code ? "../play/preview.html?chart="+id+"&theme="+theme+serial() :
       "../docs-site/real-world-gallery/"+(python?"html":"r-html")+"/"+id+"/index.html";
@@ -173,7 +184,12 @@
       show("secondmount",other);
     } else el("secondmount").replaceChildren();
     el("files").replaceChildren();
-    for (const file of liveDesign && c.showcase==="synthetic" ? [] : c.samples) {
+    if (scripts) {
+      const data=node("a","↓ "+c.recipeData,el("files"));
+      data.download=c.recipeData;
+      data.href="../play/"+c.recipeData;
+    }
+    for (const file of recipeView || (liveDesign && c.showcase==="synthetic") ? [] : c.samples) {
       const a=node("a","↓ "+file,el("files"));
       a.href="../play/"+file; a.download=file;
       if (edited) {
@@ -183,7 +199,9 @@
       }
     }
     let code="";
-    if (liveDesign) {
+    if (scripts) {
+      code=scripts[language];
+    } else if (liveDesign) {
       code=`# From the PlotEngine checkout, with PlotEngine installed:\npython docs-site/${c.designProgram} ${id} ${id}-design`;
     } else if (c.code) {
       code=c.code[language]+"\n\n"+(python ?
@@ -211,12 +229,12 @@
     el("copy").onclick=()=>copy(code);
     if (download) URL.revokeObjectURL(download);
     const ext=python?"py":"R";
-    if (liveDesign) {
+    if (liveDesign && !scripts) {
       const source=c.designSource;
       el("save").href="https://github.com/AdrianAntico/PlotEngine/blob/main/docs-site/"+source;
       el("save").removeAttribute("download");
       el("save").textContent="View PlotEngine source ↗";
-    } else if(c.code) {
+    } else if(scripts || c.code) {
       download=URL.createObjectURL(new Blob([code+"\n"],{type:"text/plain"}));
       el("save").href=download;
       el("save").download=id+"."+ext;
@@ -226,10 +244,11 @@
       el("save").removeAttribute("download");
       el("save").textContent="View recipe ↗";
     }
-    el("note").textContent=liveDesign ?
+    el("note").textContent=scripts ?
+      "Save the JSON and script together. Run the script from that folder to export this design." : liveDesign ?
       (c.showcase==="observed" ? "PlotEngine design using published observations." :
        c.showcase==="sample" ? "PlotEngine design using the bundled example inputs." : "PlotEngine design using synthetic data.")+
-      " The original styling is fixed here. Open the chart recipe for the general-purpose example." : c.code ?
+      " Use the source link to inspect the design." : c.code ?
       "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
       "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";
     el("family").replaceChildren();
@@ -238,12 +257,12 @@
       .sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4);
     if (related.length) node("strong",!liveDesign && c.values?"Same data":"Related",el("family"));
     related.forEach(x=>{
-      node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(liveDesign && x.showcase?"&view=design":(x.values?serial():"")+pairQuery());
+      node("a",x.name,el("family")).href="#"+x.id+"?theme="+theme+"&lang="+language+(liveDesign && x.showcase?(recipeView?"&view=recipe":"&view=design"):(x.values?serial():"")+pairQuery());
     });
     if(!modal.open) modal.showModal();
   }
   function update(lang) {
-    history.replaceState(null,"","#"+current.id+"?theme="+select.value+"&lang="+lang+serial()+pairQuery());
+    history.replaceState(null,"","#"+current.id+"?theme="+select.value+"&lang="+lang+(recipeView?"&view=recipe":serial()+pairQuery()));
     openChart();
     draw();
   }
@@ -270,15 +289,20 @@
     el("mount").replaceChildren();
     el("secondmount").replaceChildren();
     if (current && location.hash===activeHash)
-      history.replaceState(null,"",location.pathname+location.search);
+      history.replaceState(null,"",location.pathname+location.search+(designShelf?"":"#recipes"));
     draw();
   };
   el("appearance").onclick=()=>{
     const light=root.classList.toggle("light");
     el("appearance").textContent=light?"◐ Dark":"☼ Light";
   };
-  el("art").onclick=()=>{designShelf=true;draw();};
-  el("actual").onclick=()=>{designShelf=false;draw();};
+  function shelf(live) {
+    designShelf=live;
+    history.replaceState(null,"",location.pathname+location.search+(live?"":"#recipes"));
+    draw();
+  }
+  el("art").onclick=()=>shelf(true);
+  el("actual").onclick=()=>shelf(false);
   search.oninput=draw;
   window.addEventListener("keydown",e=>{
     if(e.key==="/" && !modal.open && e.target!==search){e.preventDefault();search.focus();}

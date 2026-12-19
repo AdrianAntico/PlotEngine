@@ -227,3 +227,15 @@ html:has(#explorer dialog[open]) {overflow:hidden}
  #explorer #cards.designs small {font-size:9px}
  #explorer #cards.designs p {font-size:11px}
 }
+
+#explorer #cards.recipes strong {font-size:21px}
+#explorer #cards.recipes p {font-size:15px;line-height:1.4}
+#explorer #cards.recipes small {color:var(--edge)}
+@media(min-width:1050px) {
+  #explorer #cards.recipes {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  #explorer .live-design.recipe .split {grid-template-columns:minmax(0,1fr) minmax(340px,39%)}
+}
+@media(max-width:620px) {
+  #explorer #cards.recipes {grid-template-columns:minmax(0,1fr)}
+}
+#explorer.light #cards.recipes small {color:var(--a)}

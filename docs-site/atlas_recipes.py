@@ -27,7 +27,7 @@ def plots():
         yield "card-" + name.lower(), fn()
 
 
-def author(key, plot, r):
+def author(key, plot, r, *, inline_series=False):
     spec = plot.to_spec()
     opts = spec["native"]
     host = "" if r else "pe."
@@ -129,7 +129,7 @@ def author(key, plot, r):
             many = isinstance(v, list)
             items = v if many else [v]
             # Group repeated mark shapes and keep the data in a separate file.
-            if len(items) > 5 or k == "graphic":
+            if k == "graphic" or (len(items) > 5 and not (inline_series and k == "series")):
                 inputs[k] = items
                 name = k[0].upper() + k[1:] + "Params"
                 args[name] = components(name, k, items, 1)

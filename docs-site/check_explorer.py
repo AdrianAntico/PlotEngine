@@ -100,6 +100,10 @@ def run(browser):
             assert page.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1")
             page.set_viewport_size({"width":1440,"height":900})
             page.locator("#preview-mode").click()
+            page.wait_for_selector('#files a[download="studio-surface3d.json"]')
+            assert "view=recipe" in page.url
+            page.locator("#preview-mode").click()
+            page.wait_for_selector("#picker select")
             assert "view=design" not in page.url
             page.locator("#picker select").select_option("aurora")
             page.locator("#r").click()
@@ -120,8 +124,14 @@ def run(browser):
         page.keyboard.press("Escape")
         page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
+    assert page.url.endswith("#recipes")
+    page.reload()
+    page.wait_for_selector("#cards.recipes img")
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
     assert page.locator("#cards a").count() == len(catalog["cards"])
+    for card in catalog["cards"]:
+        recipe = page.locator(f'#cards a[href^="#{card["id"]}?"][href$="view=recipe"]')
+        assert recipe.locator("img").get_attribute("src") == card["designImage"]
     assert page.get_by_role("button", name="Geography").is_visible()
     page.locator("input[type=search]").fill("monthly temperature")
     assert page.locator("#cards a").count() == 1
@@ -175,6 +185,13 @@ def run(browser):
             page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
     page.locator('#cards a[href^="#bars?"]').click()
+    page.wait_for_selector('#mount iframe[src*="chart=designbars"]')
+    for tab, export in (("r", "Export(chart,"), ("python", "pe.Export(chart,")):
+        page.locator("#"+tab).click()
+        assert export in page.locator("#explorer code").inner_text()
+        assert page.locator("#files a").get_attribute("download") == "studio-bars.json"
+        assert "view=recipe" in page.url
+    page.locator("#preview-mode").click()
     page.locator("#picker select").select_option("aurora")
     page.locator("#r").click()
     values = "1,2,3,4,5,6,123,8,9,10,11,12"

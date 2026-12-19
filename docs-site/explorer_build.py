@@ -122,6 +122,19 @@ def compile_designs(dest, cards, originals):
             card["designProgram"] = "live_showcase.py"
             card["designImage"] = "../images/showcase/" + key + ".png"
             opted = chart_for(key)
+            from atlas_recipes import author
+            stem = "studio-" + key
+            card["recipeCode"] = {}
+            card["recipeData"] = stem + ".json"
+            for lang, ext in (("R", ".R"), ("Python", ".py")):
+                code, inputs = author(stem, opted, lang == "R", inline_series=True)
+                card["recipeCode"][lang] = code
+                (dest / (stem + ext)).write_text(code + "\n", encoding="utf-8")
+                payload = json.dumps(inputs, allow_nan=False, ensure_ascii=False)
+                if lang == "R":
+                    (dest / card["recipeData"]).write_text(payload, encoding="utf-8")
+                elif payload != (dest / card["recipeData"]).read_text(encoding="utf-8"):
+                    raise ValueError(f"Different recipe inputs for {key}")
         else:
             observed = group == "Real data"
             card["showcase"] = "observed" if observed else ("synthetic" if key in DESIGNED else "sample")
