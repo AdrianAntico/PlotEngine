@@ -181,8 +181,10 @@ def run(browser):
             plot = page.frame_locator("#mount iframe")
             plot.locator("canvas,svg").first.wait_for()
             if card.get("code"):
+                assert page.locator('#explorer code.language-python[data-renderer="TextEngine"] .hljs-string').count()
                 assert theme in page.locator("#explorer code").inner_text()
                 page.locator("#r").click()
+                assert page.locator('#explorer code.language-r[data-renderer="TextEngine"] .hljs-string').count()
                 assert "Update(chart" in page.locator("#explorer code").inner_text()
             else:
                 for lang in ["python", "r"]:
@@ -205,7 +207,12 @@ def run(browser):
     page.wait_for_selector('#mount iframe[src*="chart=designbars"]')
     for tab, export in (("r", "Export(chart,"), ("python", "pe.Export(chart,")):
         page.locator("#"+tab).click()
-        assert export in page.locator("#explorer code").inner_text()
+        rendered = page.locator('#explorer code[data-renderer="TextEngine"]')
+        assert export in rendered.inner_text()
+        assert rendered.locator(".hljs-string").count()
+        with page.expect_download() as pending:
+            page.locator("#save").click()
+        assert pending.value.path().read_text("utf8") == rendered.text_content()+"\n"
         assert page.locator("#files a").get_attribute("download") == "studio-bars.json"
         assert "view=recipe" in page.url
     page.locator("#preview-mode").click()

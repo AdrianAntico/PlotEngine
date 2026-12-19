@@ -34,6 +34,8 @@ def on_files(files, config):
     import sys
     sys.path.insert(0, str(SITE))
     try:
+        import code_display
+        code_display.assets(output)
         import connected
         connected.build(output)
         apps = runpy.run_path(str(ROOT / "examples/applications/build.py"))
@@ -126,6 +128,8 @@ def on_post_build(config):
 
     sys.path.insert(0, str(SITE))
     try:
+        import code_display
+        code_display.render(Path(config.site_dir))
         compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
         compile_site(Path(config.site_dir))
     finally:

@@ -153,12 +153,6 @@ html:has(#explorer dialog[open]) {overflow:hidden}
  #explorer .eyebrow{margin-top:18px}
 }
 
-#explorer .literal{color:#7fe7cc}
-#explorer .operation{color:#8ebbff}
-#explorer .number{color:#ffc580}
-#explorer.light .literal{color:#036147}
-#explorer.light .operation{color:#1356b1}
-#explorer.light .number{color:#903300}
 #explorer .md-code__button{display:none}
 
 #explorer #secondmount{position:relative}

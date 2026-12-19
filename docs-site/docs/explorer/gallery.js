@@ -246,13 +246,15 @@
         `\n\nalternative = pe.Update(chart, theme="${second.value}")\npe.Export(alternative, "${id}-alternative")` :
         `\n\nalternative <- Update(chart, theme = "${second.value}")\nExport(alternative, "${id}-alternative")`;
     }
-    const src=modal.querySelector("code");
-    src.replaceChildren();
-    for (const part of code.split(/("[^\"\n]*"|'[^'\n]*'|\b\d+(?:\.\d+)?\b|\b\w+(?=\())/g)) {
-      const token=node("span",part,src);
-      if (/^["']/.test(part)) token.className="literal";
-      else if (/^\d/.test(part)) token.className="number";
-      else if (/^\w+$/.test(part)) token.className="operation";
+    let src=modal.querySelector("code");
+    if (liveDesign && !scripts || !code) {
+      src.textContent=code; // Shell command, not an R or Python program.
+      src.removeAttribute("class");
+      delete src.dataset.renderer;
+    } else {
+      const block=renderPlotCode(code,python?"python":"r");
+      src.replaceWith(block);
+      src=block;
     }
     src.parentElement.hidden=!liveDesign && !c.code;
     el("copy").hidden=!liveDesign && !c.code;

@@ -86,6 +86,7 @@ def main():
     errors = []
     check_public_settings(errors)
     checked = 0
+    code_counts = defaultdict(int)
     comparison = re.compile(
         r"\b(?:echarts4r|echarty|plotly|pyecharts|autoplots|vs|versus)\b|"
         r"line_benchmark\.|line-results\.json|how[ -]it[ -]compares|opening a large line chart",
@@ -101,6 +102,19 @@ def main():
         page = path.relative_to(BUILD).as_posix()
         parsed = Links()
         html = path.read_bytes().decode("utf8")
+        if page=="gallery/types.html":
+            for file in ("textengine.js", "code.js", "gallery.js"):
+                if f'src="../explorer/{file}"' not in html:
+                    errors.append("Missing gallery renderer asset: " + file)
+        if '<code data-inline="true"' in html and not re.search(r'<code data-inline="true" [^>]*data-renderer="TextEngine"', html):
+            errors.append(f"{page}: missing inline rendering")
+        if "<pre" in html:
+            for lang, attrs in re.findall(r'<code class="language-(python|r)"([^>]*)>', html):
+                if 'data-renderer="TextEngine"' not in attrs:
+                    errors.append(f"{page}: {lang} block bypassed TextEngine")
+                code_counts[lang] += 1
+            if page.startswith("rd/") and html.count('data-renderer="TextEngine"') != 1 + int("Examples:" in html.splitlines()):
+                errors.append(f"{page}: missing R usage or example rendering")
         if page in {"guides/studio.html", "manual/studio.html"}:
             # The editor ships in the wheel. Its user guide must stand on its own.
             for match in re.finditer(r"Reviewed private main snapshots|ShinyCapabilitiesPrivate|shinycapabilities|AnalyticsWorkstation|DiagramEngine|ReportIntelligence", html, re.I):
@@ -200,6 +214,8 @@ def main():
                 require(path)
                 if (BUILD / path).is_file() and sha256((BUILD / path).read_bytes()).hexdigest() != example[field+"_sha256"]:
                     errors.append("Content mismatch: " + path)
+    if code_counts["python"] < 855 or code_counts["r"] < 1098:
+        errors.append(f"TextEngine coverage fell below baseline: {dict(code_counts)}")
     if errors:
         raise SystemExit("\n".join(sorted(set(errors))))
     subprocess.run([sys.executable, str(Path(__file__).with_name("check_api_design.py")),
