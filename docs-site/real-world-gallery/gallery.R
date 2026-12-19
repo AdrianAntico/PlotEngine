@@ -9,7 +9,7 @@ root <- local({
 })
 data_dir <- file.path(root, "data")
 html_dir <- file.path(root, "r-html")
-map_path <- file.path(root, "..", "inst", "examples", "plotengine", "domains", "ne_110m_admin_0_countries.geojson")
+map_path <- file.path(root, "..", "..", "inst", "examples", "plotengine", "domains", "ne_110m_admin_0_countries.geojson")
 
 suppressPackageStartupMessages(library(PlotEngine))
 suppressPackageStartupMessages(library(data.table))
@@ -32,40 +32,10 @@ region_color <- c(
   `North America` = "#67e8f9"
 )
 
-load_dt <- function(name) fread(file.path(data_dir, name))
+load_dt <- function(name) fread(file.path(data_dir, name), encoding = "UTF-8")
 
 world <- function() {
   MapDefinition("Natural Earth 1:110m countries", jsonlite::fromJSON(map_path, simplifyVector = FALSE))
-}
-
-heading <- function(text, subtext) {
-  TitleParams(
-    text = text, subtext = subtext, left = 18, top = 10, width = "78%", itemGap = 6,
-    TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
-    SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
-  )
-}
-
-x_zoom <- function(start = 0, end = 100, start_value = NULL, end_value = NULL) {
-  if (is.null(start_value)) {
-    inside <- InsideZoomParams(xAxisIndex = 0, filterMode = "none", start = start, end = end)
-    slider <- SliderZoomParams(xAxisIndex = 0, filterMode = "none", show = TRUE, height = 18, bottom = 12, start = start, end = end)
-  } else {
-    inside <- InsideZoomParams(xAxisIndex = 0, filterMode = "none", startValue = start_value, endValue = end_value)
-    slider <- SliderZoomParams(xAxisIndex = 0, filterMode = "none", show = TRUE, height = 18, bottom = 12, startValue = start_value, endValue = end_value)
-  }
-  DataZoomParams(InsideZoomParams = inside, SliderZoomParams = slider)
-}
-
-y_zoom <- function() {
-  DataZoomParams(
-    InsideZoomParams = InsideZoomParams(yAxisIndex = 0, start = 0, end = 100, filterMode = "none"),
-    SliderZoomParams = SliderZoomParams(yAxisIndex = 0, start = 0, end = 100, filterMode = "none", show = TRUE, width = 16, right = 8)
-  )
-}
-
-frame <- function(top = 118, bottom = 78, left = 64, right = 36) {
-  GridParams(top = top, bottom = bottom, left = left, right = right, containLabel = TRUE)
 }
 
 series_target <- function(series) {
@@ -92,9 +62,12 @@ earthquakes <- function(atlas) {
   GeoBubbles(
     raw, longitude = "longitude", latitude = "latitude", value = "mag", color_value = "depth",
     name = "event", map = atlas, symbolSize = c(5, 36), theme = "nocturne", height = 780,
-    TitleParams = heading(
-      "Earthquakes of magnitude 5 and larger",
-      "USGS, 1 Nov 2025 through 31 Oct 2026. Diameter follows magnitude. Color follows depth, shallow to deep."
+    TitleParams = TitleParams(
+      text = "Earthquakes of magnitude 5 and larger",
+      subtext = "USGS, 1 Nov 2025 through 31 Oct 2026. Diameter follows magnitude. Color follows depth, shallow to deep.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     SeriesParams = SeriesParams(LabelParams = LabelParams(show = FALSE)),
     LegendParams = LegendParams(show = FALSE),
@@ -112,9 +85,12 @@ storms <- function(atlas) {
     from_longitude = "from_longitude", from_latitude = "from_latitude",
     to_longitude = "to_longitude", to_latitude = "to_latitude",
     name = "segment", group = "storm", map = atlas, theme = "nocturne", height = 780,
-    TitleParams = heading(
-      "North Atlantic named storms, 2025",
-      "IBTrACS. Six-hour segments joined when the gap is 12 hours or less. Color identifies the storm. Wind in the hover is USA wind, knots."
+    TitleParams = TitleParams(
+      text = "North Atlantic named storms, 2025",
+      subtext = "IBTrACS. Six-hour segments joined when the gap is 12 hours or less. Color identifies the storm. Wind in the hover is USA wind, knots.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     GeoParams = GeoParams(center = c(-45, 28), zoom = 3.2, layoutCenter = NULL, layoutSize = NULL, roam = TRUE),
     SeriesParams = SeriesParams(symbol = c("none", "none"), LineStyleParams = LineStyleParams(curveness = 0, width = 1.8, opacity = 0.92)),
@@ -132,15 +108,25 @@ yields <- function() {
   high <- max(ladder$yield_percent)
   Heatmap(
     ladder, x = "month_label", y = "maturity", value = "yield_percent", theme = "nocturne", height = 720,
-    TitleParams = heading(
-      "US Treasury yields, month by month",
-      "FRED constant maturity, percent. Each cell is the last published business day of that month, January 1990 through October 2026. Short maturities that begin later are left blank."
+    TitleParams = TitleParams(
+      text = "US Treasury yields, month by month",
+      subtext = "FRED constant maturity, percent. Each cell is the last published business day of that month, January 1990 through October 2026. Short maturities that begin later are left blank.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(name = "Month", AxisLabelParams = AxisLabelParams(hideOverlap = TRUE)),
     YAxisParams = YAxisParams(name = "Maturity", inverse = TRUE),
-    GridParams = frame(top = 118, bottom = 72, left = 108, right = 78),
+    GridParams = GridParams(top = 118, bottom = 72, left = 108, right = 78, containLabel = TRUE),
     SeriesParams = SeriesParams(ItemStyleParams = ItemStyleParams(borderWidth = 0)),
-    DataZoomParams = x_zoom(),
+    DataZoomParams = DataZoomParams(
+      InsideZoomParams = InsideZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none"
+      ),
+      SliderZoomParams = SliderZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none", show = TRUE, height = 18, bottom = 12
+      )
+    ),
     LegendParams = LegendParams(show = FALSE),
     VisualMapParams = VisualMapParams(
       min = low, max = high, precision = 2, calculable = TRUE, orient = "vertical",
@@ -159,15 +145,25 @@ temperature <- function() {
   Heatmap(
     record, x = "month", y = "year", value = "anomaly_c", domain = c(-1.48, 1.48),
     theme = "nocturne", height = 860,
-    TitleParams = heading(
-      "Global temperature anomaly, month by month",
-      "NASA GISTEMP, land-ocean, degrees Celsius relative to 1951-1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 C."
+    TitleParams = TitleParams(
+      text = "Global temperature anomaly, month by month",
+      subtext = "NASA GISTEMP, land-ocean, degrees Celsius relative to 1951-1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 C.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(name = "Month", AxisLabelParams = AxisLabelParams(interval = 0)),
     YAxisParams = YAxisParams(name = "Year", AxisLabelParams = AxisLabelParams(hideOverlap = TRUE)),
-    GridParams = frame(top = 124, bottom = 78, left = 72, right = 36),
+    GridParams = GridParams(top = 124, bottom = 78, left = 72, right = 36, containLabel = TRUE),
     SeriesParams = SeriesParams(ItemStyleParams = ItemStyleParams(borderWidth = 0)),
-    DataZoomParams = y_zoom(),
+    DataZoomParams = DataZoomParams(
+      InsideZoomParams = InsideZoomParams(
+        yAxisIndex = 0, start = 0, end = 100, filterMode = "none"
+      ),
+      SliderZoomParams = SliderZoomParams(
+        yAxisIndex = 0, start = 0, end = 100, filterMode = "none", show = TRUE, width = 16, right = 8
+      )
+    ),
     LegendParams = LegendParams(show = FALSE),
     VisualMapParams = VisualMapParams(
       min = -1.48, max = 1.48, precision = 2, calculable = TRUE, orient = "horizontal",
@@ -184,16 +180,26 @@ carbon <- function() {
   chart <- Lines(
     series, x = "decimal_date", y = c("Monthly average", "Deseasonalized trend"),
     theme = "observatory", height = 680,
-    TitleParams = heading(
-      "Mauna Loa carbon dioxide",
-      "NOAA monthly average and the published deseasonalized trend, parts per million. March 1958 through September 2026. The vertical scale is fit to the measured range. The dashed line marks 400 ppm."
+    TitleParams = TitleParams(
+      text = "Mauna Loa carbon dioxide",
+      subtext = "NOAA monthly average and the published deseasonalized trend, parts per million. March 1958 through September 2026. The vertical scale is fit to the measured range. The dashed line marks 400 ppm.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(name = "Decimal year", nameLocation = "middle", nameGap = 36, scale = TRUE),
     YAxisParams = YAxisParams(name = "ppm", scale = TRUE, nameLocation = "middle", nameGap = 48),
     EndLabelParams = EndLabelParams(show = FALSE),
-    GridParams = frame(top = 124, bottom = 86, left = 72, right = 128),
+    GridParams = GridParams(top = 124, bottom = 86, left = 72, right = 128, containLabel = TRUE),
     LegendParams = LegendParams(show = TRUE, top = 58, left = "center"),
-    DataZoomParams = x_zoom()
+    DataZoomParams = DataZoomParams(
+      InsideZoomParams = InsideZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none"
+      ),
+      SliderZoomParams = SliderZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none", show = TRUE, height = 18, bottom = 12
+      )
+    )
   )
   chart <- paint(chart, c(`Monthly average` = "#38bdf8", `Deseasonalized trend` = "#fbbf24"))
   trend <- Filter(function(s) startsWith(s$name, "Deseasonalized"), PlotOption(chart)$series)[[1]]
@@ -219,15 +225,25 @@ electricity <- function() {
   chart <- Areas(
     ordered, x = "Year", y = "generation_twh", group = "source", stacked = TRUE, smooth = FALSE,
     theme = "nocturne", height = 720,
-    TitleParams = heading(
-      "World electricity by source",
-      "Our World in Data and Ember, terawatt-hours, 1900-2025. Published zeros stay zero. Bands connect the annual totals. Coal sits at the bottom of the stack."
+    TitleParams = TitleParams(
+      text = "World electricity by source",
+      subtext = "Our World in Data and Ember, terawatt-hours, 1900-2025. Published zeros stay zero. Bands connect the annual totals. Coal sits at the bottom of the stack.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(name = "Year", nameLocation = "middle", nameGap = 32, AxisLabelParams = AxisLabelParams(hideOverlap = TRUE)),
     YAxisParams = YAxisParams(name = "Terawatt-hours", min = 0, nameLocation = "middle", nameGap = 56),
-    GridParams = frame(top = 132, bottom = 86, left = 78, right = 28),
+    GridParams = GridParams(top = 132, bottom = 86, left = 78, right = 28, containLabel = TRUE),
     LegendParams = LegendParams(show = TRUE, type = "scroll", top = 62, left = "center"),
-    DataZoomParams = x_zoom()
+    DataZoomParams = DataZoomParams(
+      InsideZoomParams = InsideZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none"
+      ),
+      SliderZoomParams = SliderZoomParams(
+        xAxisIndex = 0, start = 0, end = 100, filterMode = "none", show = TRUE, height = 18, bottom = 12
+      )
+    )
   )
   paint(chart, source_color, area = TRUE)
 }
@@ -236,16 +252,26 @@ planets <- function() {
   catalog <- load_dt("exoplanets.csv")[, .(period_days, radius_earth, year, planet, method, distance_parsec)]
   Points(
     catalog, x = "period_days", y = "radius_earth", theme = "observatory", height = 740,
-    TitleParams = heading(
-      "Confirmed planets",
-      "NASA Exoplanet Archive. Period and radius use logarithmic scales. Color is the year the planet was reported. The window opens on 0.3 to 1,000 days; the slider still reaches the longest published period."
+    TitleParams = TitleParams(
+      text = "Confirmed planets",
+      subtext = "NASA Exoplanet Archive. Period and radius use logarithmic scales. Color is the year the planet was reported. The window opens on 0.3 to 1,000 days; the slider still reaches the longest published period.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(type = "log", name = "Orbital period (days)", nameLocation = "middle", nameGap = 36, min = 0.1),
     YAxisParams = YAxisParams(type = "log", name = "Radius (Earth radii)", nameLocation = "middle", nameGap = 48, scale = TRUE),
-    GridParams = frame(top = 124, bottom = 86, left = 72, right = 88),
+    GridParams = GridParams(top = 124, bottom = 86, left = 72, right = 88, containLabel = TRUE),
     SeriesParams = SeriesParams(ItemStyleParams = ItemStyleParams(opacity = 0.55)),
     LegendParams = LegendParams(show = FALSE),
-    DataZoomParams = x_zoom(start_value = 0.3, end_value = 1000),
+    DataZoomParams = DataZoomParams(
+      InsideZoomParams = InsideZoomParams(
+        xAxisIndex = 0, startValue = 0.3, endValue = 1000, filterMode = "none"
+      ),
+      SliderZoomParams = SliderZoomParams(
+        xAxisIndex = 0, startValue = 0.3, endValue = 1000, filterMode = "none", show = TRUE, height = 18, bottom = 12
+      )
+    ),
     TooltipParams = TooltipParams(formatter = "{@planet}<br/>{@method}<br/>Reported {@year}<br/>{@period_days} days<br/>{@radius_earth} Earth radii"),
     VisualMapParams = VisualMapParams(
       dimension = 2, min = 1992, max = 2026, precision = 0, calculable = TRUE,
@@ -271,13 +297,16 @@ wellbeing <- function() {
   })
   chart <- Points(
     view, x = "gdp_per_capita", y = "life_expectancy", group = "region", theme = "editorial", height = 740,
-    TitleParams = heading(
-      "Income and length of life, 2023",
-      "World Bank. Income is GDP per capita, PPP, constant international dollars. Diameter is a display scale of the square root of population, from 6 to 64 pixels. The hover shows the population count."
+    TitleParams = TitleParams(
+      text = "Income and length of life, 2023",
+      subtext = "World Bank. Income is GDP per capita, PPP, constant international dollars. Diameter is a display scale of the square root of population, from 6 to 64 pixels. The hover shows the population count.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     XAxisParams = XAxisParams(type = "log", name = "GDP per capita", nameLocation = "middle", nameGap = 36),
     YAxisParams = YAxisParams(scale = TRUE, name = "Life expectancy (years)", nameLocation = "middle", nameGap = 48),
-    GridParams = frame(top = 128, bottom = 78, left = 72, right = 250),
+    GridParams = GridParams(top = 128, bottom = 78, left = 72, right = 250, containLabel = TRUE),
     LegendParams = LegendParams(show = TRUE, type = "scroll", orient = "vertical", right = 12, top = 108, left = "auto"),
     TooltipParams = TooltipParams(formatter = "{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people"),
     VisualMapParams = do.call(ComponentsParams, maps)
@@ -290,9 +319,12 @@ longevity <- function(atlas) {
   Choropleth(
     measured, region = "region_name", value = "life_expectancy", map = atlas,
     theme = "nocturne", height = 760,
-    TitleParams = heading(
-      "Life expectancy, 2023",
-      "World Bank, years. Countries without a published 2023 value, or without a matching name on this map, stay unshaded. The scale runs from the shortest to the longest life in the matched table."
+    TitleParams = TitleParams(
+      text = "Life expectancy, 2023",
+      subtext = "World Bank, years. Countries without a published 2023 value, or without a matching name on this map, stay unshaded. The scale runs from the shortest to the longest life in the matched table.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     TooltipParams = TooltipParams(formatter = "{b}: {c} years"),
     LegendParams = LegendParams(show = FALSE),
@@ -314,9 +346,12 @@ population <- function() {
   ordered <- rbindlist(list(root_row, regions, countries), use.names = TRUE)
   Sunburst(
     ordered, roots = "WLD", label = "label", theme = "nocturne", height = 820,
-    TitleParams = heading(
-      "Where the world's people lived, 2023",
-      "World Bank population. The center is the sum of the countries in this chart, 8,039,550,134. Click a region to open it. Supplied additive values. Sibling order is the input order."
+    TitleParams = TitleParams(
+      text = "Where the world's people lived, 2023",
+      subtext = "World Bank population. The center is the sum of the countries in this chart, 8,039,550,134. Click a region to open it. Supplied additive values. Sibling order is the input order.",
+      left = 18, top = 10, width = "78%", itemGap = 6,
+      TextStyleParams = TextStyleParams(fontSize = 20, fontWeight = "bold"),
+      SubtextStyleParams = SubtextStyleParams(fontSize = 13, lineHeight = 18)
     ),
     TooltipParams = TooltipParams(formatter = "{b}: {c}"),
     SeriesParams = SeriesParams(radius = c("0%", "78%"), center = c("50%", "56%"), minAngle = 0, LabelParams = LabelParams(fontSize = 12))

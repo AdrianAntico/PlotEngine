@@ -170,6 +170,12 @@ def main():
             else:
                 fn=next(n for n in ast.parse(source).body if getattr(n,"name",None)==k)
                 code=ast.get_source_segment(source,fn)
+            # Keep the actual public constructors visible in both code tabs.
+            for setting in ("TitleParams", "GridParams", "DataZoomParams",
+                            "InsideZoomParams", "SliderZoomParams"):
+                prefix = r"pe\." if ext == "py" else ""
+                if re.search(rf"\b{setting}\s*=\s*(?!\s*{prefix}{setting}\()", code):
+                    raise ValueError(f"{k} ({host}): show {setting} directly with named arguments")
             body += "\n\n```"+("r" if ext=="R" else "python")+"\n"+code+"\n```"
             parts.append(f'=== "{host}"\n\n'+textwrap.indent(body,"    "))
         real.extend(["## "+label,*parts])

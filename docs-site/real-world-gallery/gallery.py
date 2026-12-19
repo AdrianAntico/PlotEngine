@@ -28,7 +28,7 @@ import plotengine as pe
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 HTML = ROOT / "html"
-MAP_PATH = ROOT.parent / "inst" / "examples" / "plotengine" / "domains" / "ne_110m_admin_0_countries.geojson"
+MAP_PATH = ROOT.parent.parent / "inst" / "examples" / "plotengine" / "domains" / "ne_110m_admin_0_countries.geojson"
 
 TENORS = [
     "1 month", "3 month", "6 month", "1 year", "2 year", "3 year",
@@ -66,45 +66,6 @@ def world():
     return pe.MapDefinition("Natural Earth 1:110m countries", json.loads(MAP_PATH.read_text(encoding="utf-8")))
 
 
-def heading(text, subtext):
-    return pe.TitleParams(
-        text=text,
-        subtext=subtext,
-        left=18,
-        top=10,
-        width="78%",
-        itemGap=6,
-        TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
-        SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
-    )
-
-
-def x_zoom(start=0, end=100, start_value=None, end_value=None):
-    inside = dict(xAxisIndex=0, filterMode="none")
-    slider = dict(xAxisIndex=0, filterMode="none", show=True, height=18, bottom=12)
-    if start_value is None:
-        inside.update(start=start, end=end)
-        slider.update(start=start, end=end)
-    else:
-        inside.update(startValue=start_value, endValue=end_value)
-        slider.update(startValue=start_value, endValue=end_value)
-    return pe.DataZoomParams(
-        InsideZoomParams=pe.InsideZoomParams(**inside),
-        SliderZoomParams=pe.SliderZoomParams(**slider),
-    )
-
-
-def y_zoom():
-    return pe.DataZoomParams(
-        InsideZoomParams=pe.InsideZoomParams(yAxisIndex=0, start=0, end=100, filterMode="none"),
-        SliderZoomParams=pe.SliderZoomParams(yAxisIndex=0, start=0, end=100, filterMode="none", show=True, width=16, right=8),
-    )
-
-
-def frame(top=118, bottom=78, left=64, right=36):
-    return pe.GridParams(top=top, bottom=bottom, left=left, right=right, containLabel=True)
-
-
 def paint(chart, colors, *, area=False, scatter=False):
     pieces = []
     for series in pe.PlotOption(chart)["series"]:
@@ -136,9 +97,12 @@ def earthquakes(atlas):
         symbolSize=(5, 36),
         theme="nocturne",
         height=780,
-        TitleParams=heading(
-            "Earthquakes of magnitude 5 and larger",
-            "USGS, 1 Nov 2025 through 31 Oct 2026. Diameter follows magnitude. Color follows depth, shallow to deep.",
+        TitleParams=pe.TitleParams(
+            text="Earthquakes of magnitude 5 and larger",
+            subtext="USGS, 1 Nov 2025 through 31 Oct 2026. Diameter follows magnitude. Color follows depth, shallow to deep.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         SeriesParams=pe.SeriesParams(LabelParams=pe.LabelParams(show=False)),
         LegendParams=pe.LegendParams(show=False),
@@ -164,9 +128,12 @@ def storms(atlas):
         map=atlas,
         theme="nocturne",
         height=780,
-        TitleParams=heading(
-            "North Atlantic named storms, 2025",
-            "IBTrACS. Six-hour segments joined when the gap is 12 hours or less. Color identifies the storm. Wind in the hover is USA wind, knots.",
+        TitleParams=pe.TitleParams(
+            text="North Atlantic named storms, 2025",
+            subtext="IBTrACS. Six-hour segments joined when the gap is 12 hours or less. Color identifies the storm. Wind in the hover is USA wind, knots.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         GeoParams=pe.GeoParams(center=[-45, 28], zoom=3.2, layoutCenter=None, layoutSize=None, roam=True),
         SeriesParams=pe.SeriesParams(
@@ -196,18 +163,28 @@ def yields():
         value="yield_percent",
         theme="nocturne",
         height=720,
-        TitleParams=heading(
-            "US Treasury yields, month by month",
-            "FRED constant maturity, percent. Each cell is the last published business day of that month, January 1990 through October 2026. Short maturities that begin later are left blank.",
+        TitleParams=pe.TitleParams(
+            text="US Treasury yields, month by month",
+            subtext="FRED constant maturity, percent. Each cell is the last published business day of that month, January 1990 through October 2026. Short maturities that begin later are left blank.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(
             name="Month",
             AxisLabelParams=pe.AxisLabelParams(hideOverlap=True),
         ),
         YAxisParams=pe.YAxisParams(name="Maturity", inverse=True),
-        GridParams=frame(top=118, bottom=72, left=108, right=78),
+        GridParams=pe.GridParams(top=118, bottom=72, left=108, right=78, containLabel=True),
         SeriesParams=pe.SeriesParams(ItemStyleParams=pe.ItemStyleParams(borderWidth=0)),
-        DataZoomParams=x_zoom(),
+        DataZoomParams=pe.DataZoomParams(
+            InsideZoomParams=pe.InsideZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none"
+            ),
+            SliderZoomParams=pe.SliderZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none", show=True, height=18, bottom=12
+            ),
+        ),
         LegendParams=pe.LegendParams(show=False),
         VisualMapParams=pe.VisualMapParams(
             min=low,
@@ -244,15 +221,25 @@ def temperature():
         domain=(-1.48, 1.48),
         theme="nocturne",
         height=860,
-        TitleParams=heading(
-            "Global temperature anomaly, month by month",
-            "NASA GISTEMP, land-ocean, degrees Celsius relative to 1951–1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 °C.",
+        TitleParams=pe.TitleParams(
+            text="Global temperature anomaly, month by month",
+            subtext="NASA GISTEMP, land-ocean, degrees Celsius relative to 1951–1980. January 1880 through the published months of 2026. Blank cells are unpublished. The scale is symmetric about zero at 1.48 °C.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(name="Month", AxisLabelParams=pe.AxisLabelParams(interval=0)),
         YAxisParams=pe.YAxisParams(name="Year", AxisLabelParams=pe.AxisLabelParams(hideOverlap=True)),
-        GridParams=frame(top=124, bottom=78, left=72, right=36),
+        GridParams=pe.GridParams(top=124, bottom=78, left=72, right=36, containLabel=True),
         SeriesParams=pe.SeriesParams(ItemStyleParams=pe.ItemStyleParams(borderWidth=0)),
-        DataZoomParams=y_zoom(),
+        DataZoomParams=pe.DataZoomParams(
+            InsideZoomParams=pe.InsideZoomParams(
+                yAxisIndex=0, start=0, end=100, filterMode="none"
+            ),
+            SliderZoomParams=pe.SliderZoomParams(
+                yAxisIndex=0, start=0, end=100, filterMode="none", show=True, width=16, right=8
+            ),
+        ),
         LegendParams=pe.LegendParams(show=False),
         VisualMapParams=pe.VisualMapParams(
             min=-1.48,
@@ -283,16 +270,26 @@ def carbon():
         theme="observatory",
         height=680,
         color=["#38bdf8", "#fbbf24"],
-        TitleParams=heading(
-            "Mauna Loa carbon dioxide",
-            "NOAA monthly average and the published deseasonalized trend, parts per million. March 1958 through September 2026. The vertical scale is fit to the measured range. The dashed line marks 400 ppm.",
+        TitleParams=pe.TitleParams(
+            text="Mauna Loa carbon dioxide",
+            subtext="NOAA monthly average and the published deseasonalized trend, parts per million. March 1958 through September 2026. The vertical scale is fit to the measured range. The dashed line marks 400 ppm.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(name="Decimal year", nameLocation="middle", nameGap=36, scale=True),
         YAxisParams=pe.YAxisParams(name="ppm", scale=True, nameLocation="middle", nameGap=48),
         EndLabelParams=pe.EndLabelParams(show=False),
-        GridParams=frame(top=124, bottom=86, left=72, right=128),
+        GridParams=pe.GridParams(top=124, bottom=86, left=72, right=128, containLabel=True),
         LegendParams=pe.LegendParams(show=True, top=58, left="center"),
-        DataZoomParams=x_zoom(),
+        DataZoomParams=pe.DataZoomParams(
+            InsideZoomParams=pe.InsideZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none"
+            ),
+            SliderZoomParams=pe.SliderZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none", show=True, height=18, bottom=12
+            ),
+        ),
     )
     chart = paint(chart, {"Monthly average": "#38bdf8", "Deseasonalized trend": "#fbbf24"})
     trend = next(s for s in pe.PlotOption(chart)["series"] if s["name"].startswith("Deseasonalized"))
@@ -326,15 +323,25 @@ def electricity():
         smooth=False,
         theme="nocturne",
         height=720,
-        TitleParams=heading(
-            "World electricity by source",
-            "Our World in Data and Ember, terawatt-hours, 1900–2025. Published zeros stay zero. Bands connect the annual totals. Coal sits at the bottom of the stack.",
+        TitleParams=pe.TitleParams(
+            text="World electricity by source",
+            subtext="Our World in Data and Ember, terawatt-hours, 1900–2025. Published zeros stay zero. Bands connect the annual totals. Coal sits at the bottom of the stack.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(name="Year", nameLocation="middle", nameGap=32, AxisLabelParams=pe.AxisLabelParams(hideOverlap=True)),
         YAxisParams=pe.YAxisParams(name="Terawatt-hours", min=0, nameLocation="middle", nameGap=56),
-        GridParams=frame(top=132, bottom=86, left=78, right=28),
+        GridParams=pe.GridParams(top=132, bottom=86, left=78, right=28, containLabel=True),
         LegendParams=pe.LegendParams(show=True, type="scroll", top=62, left="center"),
-        DataZoomParams=x_zoom(),
+        DataZoomParams=pe.DataZoomParams(
+            InsideZoomParams=pe.InsideZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none"
+            ),
+            SliderZoomParams=pe.SliderZoomParams(
+                xAxisIndex=0, start=0, end=100, filterMode="none", show=True, height=18, bottom=12
+            ),
+        ),
     )
     return paint(chart, SOURCE_COLOR, area=True)
 
@@ -349,16 +356,26 @@ def planets():
         y="radius_earth",
         theme="observatory",
         height=740,
-        TitleParams=heading(
-            "Confirmed planets",
-            "NASA Exoplanet Archive. Period and radius use logarithmic scales. Color is the year the planet was reported. The window opens on 0.3 to 1,000 days; the slider still reaches the longest published period.",
+        TitleParams=pe.TitleParams(
+            text="Confirmed planets",
+            subtext="NASA Exoplanet Archive. Period and radius use logarithmic scales. Color is the year the planet was reported. The window opens on 0.3 to 1,000 days; the slider still reaches the longest published period.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(type="log", name="Orbital period (days)", nameLocation="middle", nameGap=36, min=0.1),
         YAxisParams=pe.YAxisParams(type="log", name="Radius (Earth radii)", nameLocation="middle", nameGap=48, scale=True),
-        GridParams=frame(top=124, bottom=86, left=72, right=88),
+        GridParams=pe.GridParams(top=124, bottom=86, left=72, right=88, containLabel=True),
         SeriesParams=pe.SeriesParams(ItemStyleParams=pe.ItemStyleParams(opacity=0.55)),
         LegendParams=pe.LegendParams(show=False),
-        DataZoomParams=x_zoom(start_value=0.3, end_value=1000),
+        DataZoomParams=pe.DataZoomParams(
+            InsideZoomParams=pe.InsideZoomParams(
+                xAxisIndex=0, startValue=0.3, endValue=1000, filterMode="none"
+            ),
+            SliderZoomParams=pe.SliderZoomParams(
+                xAxisIndex=0, startValue=0.3, endValue=1000, filterMode="none", show=True, height=18, bottom=12
+            ),
+        ),
         TooltipParams=pe.TooltipParams(
             formatter="{@planet}<br/>{@method}<br/>Reported {@year}<br/>{@period_days} days<br/>{@radius_earth} Earth radii",
         ),
@@ -405,13 +422,16 @@ def wellbeing():
         group="region",
         theme="editorial",
         height=740,
-        TitleParams=heading(
-            "Income and length of life, 2023",
-            "World Bank. Income is GDP per capita, PPP, constant international dollars. Diameter is a display scale of the square root of population, from 6 to 64 pixels. The hover shows the population count.",
+        TitleParams=pe.TitleParams(
+            text="Income and length of life, 2023",
+            subtext="World Bank. Income is GDP per capita, PPP, constant international dollars. Diameter is a display scale of the square root of population, from 6 to 64 pixels. The hover shows the population count.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         XAxisParams=pe.XAxisParams(type="log", name="GDP per capita", nameLocation="middle", nameGap=36),
         YAxisParams=pe.YAxisParams(scale=True, name="Life expectancy (years)", nameLocation="middle", nameGap=48),
-        GridParams=frame(top=128, bottom=78, left=72, right=250),
+        GridParams=pe.GridParams(top=128, bottom=78, left=72, right=250, containLabel=True),
         LegendParams=pe.LegendParams(show=True, type="scroll", orient="vertical", right=12, top=108, left="auto"),
         TooltipParams=pe.TooltipParams(
             formatter="{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people",
@@ -433,9 +453,12 @@ def longevity(atlas):
         map=atlas,
         theme="nocturne",
         height=760,
-        TitleParams=heading(
-            "Life expectancy, 2023",
-            "World Bank, years. Countries without a published 2023 value, or without a matching name on this map, stay unshaded. The scale runs from the shortest to the longest life in the matched table.",
+        TitleParams=pe.TitleParams(
+            text="Life expectancy, 2023",
+            subtext="World Bank, years. Countries without a published 2023 value, or without a matching name on this map, stay unshaded. The scale runs from the shortest to the longest life in the matched table.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         TooltipParams=pe.TooltipParams(formatter="{b}: {c} years"),
         LegendParams=pe.LegendParams(show=False),
@@ -465,9 +488,12 @@ def population():
         label="label",
         theme="nocturne",
         height=820,
-        TitleParams=heading(
-            "Where the world's people lived, 2023",
-            "World Bank population. The center is the sum of the countries in this chart, 8,039,550,134. Click a region to open it. Supplied additive values. Sibling order is the input order.",
+        TitleParams=pe.TitleParams(
+            text="Where the world's people lived, 2023",
+            subtext="World Bank population. The center is the sum of the countries in this chart, 8,039,550,134. Click a region to open it. Supplied additive values. Sibling order is the input order.",
+            left=18, top=10, width="78%", itemGap=6,
+            TextStyleParams=pe.TextStyleParams(fontSize=20, fontWeight="bold"),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=13, lineHeight=18),
         ),
         TooltipParams=pe.TooltipParams(formatter="{b}: {c}"),
         SeriesParams=pe.SeriesParams(
