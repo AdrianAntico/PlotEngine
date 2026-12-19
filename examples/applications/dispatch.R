@@ -11,7 +11,7 @@ chart <- PlotEngine::Bars(totals, x = "Region", y = "Orders")
 by_product <- data[, list(Orders = sum(Orders)), by = Product]
 products <- PlotEngine::Bars(by_product, x = "Product", y = "Orders")
 detail <- PlotEngine::Bars(totals, x = "Region", y = "Orders", TitleParams = PlotEngine::TitleParams(text = "Matching orders"))
-tbl <- TableEngine::Table(data[.N:1], ColumnStyleParams = TableEngine::ColumnStyleParams("Orders", align = "right"))
+tbl <- TableEngine::Table(data[.N:1], ColumnStyleParams = TableEngine::ColumnStyleParams(column = "Orders", align = "right"))
 note <- TextEngine::Text(
   TextEngine::Heading("{{sum:Orders}} orders to dispatch", level = 2),
   TextEngine::Paragraph(paste("Records: {{count}}. Regions: {{keys:Region}}.",

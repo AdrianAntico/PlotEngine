@@ -99,3 +99,5 @@ Run verify_large.py with Playwright and assertions enabled. It requires both
 host exports, checks the last row, selects a record, verifies all 250,000 East
 CSV records, then checks search, reset, descending numeric sort and dark mode.
 These checks are outside the timed traversal.
+
+Current 10/10 qualification also requires the [API Design 2.0 checks](../../CONTRIBUTING.md#api-design-20-qualification) on the candidate revision.

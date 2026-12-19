@@ -28,8 +28,8 @@ inserted. A missing file is created when `index` is 0. `PDFParams` width and
 height are positive integers in PDF points (72 per inch).
 
 ```python
-AddToDocument(chart, DocumentParams=DocumentParams(path, 0, width, height))
-SavePDF(chart, PDFParams=PDFParams(path, width, height))
+AddToDocument(chart, DocumentParams=DocumentParams(path=path, index=0, width=width, height=height))
+SavePDF(chart, PDFParams=PDFParams(path=path, width=width, height=height))
 ```
 
 R uses the same argument names. R checks them, saves the chart, and runs

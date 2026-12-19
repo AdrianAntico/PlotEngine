@@ -82,6 +82,8 @@ jobs:
         with:
           r-version: ${{ matrix.r-version }}
           use-public-rspm: true
+      - name: Check API Design 2.0 in both example languages
+        run: python docs-site/check_api_design.py
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::bit64

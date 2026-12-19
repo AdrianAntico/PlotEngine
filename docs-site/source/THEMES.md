@@ -87,8 +87,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -157,8 +157,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -240,8 +240,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -310,8 +310,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -393,8 +393,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -463,8 +463,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -546,8 +546,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -616,8 +616,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -699,8 +699,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -769,8 +769,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -852,8 +852,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -922,8 +922,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1011,8 +1011,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1081,8 +1081,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1164,8 +1164,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1234,8 +1234,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1317,8 +1317,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1387,8 +1387,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1470,8 +1470,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1540,8 +1540,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1623,8 +1623,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1693,8 +1693,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1776,8 +1776,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -1846,8 +1846,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -1935,8 +1935,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2005,8 +2005,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2088,8 +2088,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2158,8 +2158,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2241,8 +2241,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2311,8 +2311,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2394,8 +2394,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2464,8 +2464,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2547,8 +2547,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2617,8 +2617,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2706,8 +2706,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2776,8 +2776,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -2859,8 +2859,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -2929,8 +2929,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3012,8 +3012,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3082,8 +3082,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3165,8 +3165,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3235,8 +3235,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3318,8 +3318,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3388,8 +3388,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3477,8 +3477,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3547,8 +3547,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3630,8 +3630,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3700,8 +3700,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3783,8 +3783,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -3853,8 +3853,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -3936,8 +3936,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4006,8 +4006,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4089,8 +4089,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4159,8 +4159,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4242,8 +4242,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4312,8 +4312,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4401,8 +4401,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4471,8 +4471,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4554,8 +4554,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4624,8 +4624,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4707,8 +4707,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4777,8 +4777,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460
@@ -4860,8 +4860,8 @@ chart = pe.Display(
     layout=['main main', 'bars points'],
     breakpoints=pe.ComponentsParams(
         pe.DisplayBreakpointParams(
-            700,
-            ['main', 'bars', 'points'],
+            max_width=700,
+            layout=['main', 'bars', 'points'],
         ),
     ),
     row_height=460,
@@ -4930,8 +4930,8 @@ chart <- Display(
   layout = c("main main", "bars points"),
   breakpoints = ComponentsParams(
     DisplayBreakpointParams(
-      700L,
-      c("main", "bars", "points")
+      max_width = 700L,
+      layout = c("main", "bars", "points")
     )
   ),
   row_height = 460

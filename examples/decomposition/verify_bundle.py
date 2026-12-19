@@ -33,7 +33,7 @@ for i in range(5):
     title = 'City & "</script>" ' + str(i)
     data = pl.DataFrame({"Place":["North","South"], metric:[i + 1/3, 1.7e-9]})
     table = te.Table(data, ColumnStyleParams=te.ColumnStyleParams(
-        [metric], digits=3 if i<2 else 4, align="right"))
+        column=[metric], digits=3 if i<2 else 4, align="right"))
     graph = de.Diagram([de.Node("a", "Label "+str(i))], [], title=title)
     board = pe.Display([pe.Bars(data,"Place",metric),text,graph,table],link_by="Place")
     reference = pe.Mount(board, separate_readers=True)

@@ -95,7 +95,7 @@ def board(i):
             row.update(zip(extra,[[r['Member'],r['Casual']],pred[1:].tolist(),[r['Actual']-base[0],r['Error']],[abs(r['Error']),abs(r['Actual']-r['Prior'])],[r['x'][1],r['x'][0]],[100*r['Casual']/r['Actual'],100*r['Member']/r['Actual']]][i-24]))
         records.append(row)
     frame=pl.DataFrame(records).select(list(dict.fromkeys(['Day','Date',*extra,'Actual','Estimate','Error','Prior','Member','Casual','Weather','Month'])))
-    grid=te.Table(frame,ColumnStyleParams=te.ColumnStyleParams(extra+['Estimate','Error'],digits=3,minWidth=125,align='right'))
+    grid=te.Table(frame,ColumnStyleParams=te.ColumnStyleParams(column=extra+['Estimate','Error'],digits=3,minWidth=125,align='right'))
     measure=extra[0]
     bars=[pe.Bars(frame.group_by(field,maintain_order=True).agg(pl.col(measure).mean()),field,measure,
         animation=False, LabelParams=pe.LabelParams(show=False),TitleParams=pe.TitleParams(show=False),ToolboxParams=pe.ToolboxParams(show=False),

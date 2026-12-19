@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import re
+import subprocess
+import sys
 import json
 import posixpath
 
@@ -200,6 +202,8 @@ def main():
                     errors.append("Content mismatch: " + path)
     if errors:
         raise SystemExit("\n".join(sorted(set(errors))))
+    subprocess.run([sys.executable, str(Path(__file__).with_name("check_api_design.py")),
+                    "--site", str(BUILD)], check=True)
     print(f"{len(pages)} HTML pages, {checked} internal references, 344 programs verified")
 
 

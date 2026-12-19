@@ -105,7 +105,7 @@ def board(data,c):
     flow=de.Diagram(nodes,[de.Edge("top","root","a"),de.Edge("bottom","root","b")],
                     title=c["flow"],ThemeParams=de.ThemeParams(mode="ink"))
     numeric=[k for k,t in data.schema.items() if t.is_numeric()]
-    grid=te.Table(data,ColumnStyleParams=te.ColumnStyleParams(numeric,align="right"))
+    grid=te.Table(data,ColumnStyleParams=te.ColumnStyleParams(column=numeric,align="right"))
     return pe.Display([*charts,text,flow,grid],kind="board",columns=2,
         link_by=fields,link_selection="multiple",link_aggregate="sum",
         titles=[*c["titles"],"Reading the selection",c["flow"],"Records  /  search, sort or export"])
