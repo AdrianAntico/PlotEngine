@@ -19,6 +19,11 @@ def run(browser):
     assert len(catalog["cards"]) == 60
     live_ids = {c["id"] for c in catalog["cards"] if c.get("showcase")}
     assert len(live_ids) == len(catalog["cards"]) == 60
+    assert page.locator("#cards a").count() == 11
+    assert page.locator("#cards a.lead").count()==1
+    assert page.locator("#cards a.spot").count()==2
+    assert page.locator("#cards a.lead").get_attribute("href").startswith("#sankey?")
+    page.locator("#catalog").click()
     assert page.locator("#cards a").count() == len(live_ids)
     assert set(page.locator("#cards img").evaluate_all(
         "images=>images.map(i=>i.getAttribute('src'))"
@@ -26,9 +31,6 @@ def run(browser):
     assert page.locator("#groups button").first.locator("small").inner_text() == "60"
     assert all(c["designTitle"] and c["designCaption"] for c in catalog["cards"])
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
-    assert page.locator("#cards a.lead").count()==1
-    assert page.locator("#cards a.spot").count()==2
-    assert page.locator("#cards a.lead").get_attribute("href").startswith("#sankey?")
     phone=browser.new_page(viewport={"width":390,"height":844},offline=True)
     phone.goto((SITE/"gallery/types.html").as_uri())
     phone.wait_for_selector("#explorer.ready")
@@ -60,6 +62,7 @@ def run(browser):
         }""")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && document.documentElement.scrollHeight<=innerHeight")
     page.goto((SITE/"gallery/types.html").as_uri())
+    page.locator("#catalog").click()
     # The authored thumbnails must open real PlotEngine canvases, not generic
     # chart presets or an enlarged image. The hash must retain the live design.
     references = {
@@ -103,6 +106,9 @@ def run(browser):
             page.wait_for_selector('#files a[download="studio-surface3d.json"]')
             assert "view=recipe" in page.url
             page.locator("#preview-mode").click()
+            page.wait_for_url("**/*view=design")
+            assert not page.locator("#guide").is_visible()
+            page.evaluate("location.hash='surface3d?theme=nocturne'")
             page.wait_for_selector("#picker select")
             assert "view=design" not in page.url
             page.locator("#picker select").select_option("aurora")
@@ -110,6 +116,8 @@ def run(browser):
             assert 'theme = "aurora"' in page.locator("#explorer code").inner_text()
         page.keyboard.press("Escape")
         page.wait_for_function("!document.querySelector('dialog[open]')")
+    if page.locator("#catalog").is_visible():
+        page.locator("#catalog").click()
     for card in catalog["cards"]:
         if card["id"] in references:
             continue
@@ -127,6 +135,14 @@ def run(browser):
     assert page.url.endswith("#recipes")
     page.reload()
     page.wait_for_selector("#cards.recipes img")
+    studies = page.locator("#cards a")
+    assert studies.count() == 12
+    for study in studies.all():
+        key = study.get_attribute("href").split("#")[1]
+        assert study.get_attribute("href") == "../live/atlas.html#" + key
+        assert study.locator("img").get_attribute("src") == "../images/showcase/"+key+".png"
+    page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
+    page.locator("#catalog").click()
     page.locator("#cards img").evaluate_all("imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}))")
     assert page.locator("#cards a").count() == len(catalog["cards"])
     for card in catalog["cards"]:
@@ -184,6 +200,7 @@ def run(browser):
             page.keyboard.press("Escape")
             page.wait_for_function("!document.querySelector('dialog[open]')")
     page.locator("#actual").click()
+    page.locator("#catalog").click()
     page.locator('#cards a[href^="#bars?"]').click()
     page.wait_for_selector('#mount iframe[src*="chart=designbars"]')
     for tab, export in (("r", "Export(chart,"), ("python", "pe.Export(chart,")):
@@ -192,6 +209,8 @@ def run(browser):
         assert page.locator("#files a").get_attribute("download") == "studio-bars.json"
         assert "view=recipe" in page.url
     page.locator("#preview-mode").click()
+    page.wait_for_url("**/*view=design")
+    page.evaluate("location.hash='bars?theme=nocturne'")
     page.locator("#picker select").select_option("aurora")
     page.locator("#r").click()
     values = "1,2,3,4,5,6,123,8,9,10,11,12"

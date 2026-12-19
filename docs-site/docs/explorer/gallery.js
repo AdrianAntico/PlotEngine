@@ -38,8 +38,22 @@
   let group = "All examples", current, language = "Python", designShelf = location.hash!=="#recipes" && !location.hash.includes("view=recipe"), liveDesign = false, recipeView = false, download, timer;
   const all = [group,...groups];
   const designs = cards.filter(c => c.showcase);
-  const featured = ["bars","heatmap","points","lines","sankey","surface3d","candles","network","pie","yields","planets"];
-  const recipes = [...featured.map(id=>cards.find(c=>c.id===id)),...cards.filter(c=>!featured.includes(c.id))];
+  const studies = [
+    ["surface3d","Flight delays by hour and month","NYC departures · 2013"],
+    ["network","Flights from New York","Six destinations · Three airports"],
+    ["calendar","A year of daily highs","Central Park · 2025"],
+    ["sankey","Where electricity comes from","Global generation · 2025"],
+    ["points","Earthquake depth and magnitude","USGS · 2,031 observations"],
+    ["lines","The rise of solar power","Global generation · 2000–2025"],
+    ["bars","How often the 7 pm flight ran late","NYC departures · 2013"],
+    ["heatmap","Monthly temperature anomalies","NASA · 2000–2025"],
+    ["pie","How astronomers found 6,063 planets","NASA Exoplanet Archive"],
+    ["candles","The range of Treasury yields","10-year maturities · FRED"],
+    ["distribution","Winter and summer in New York","Daily highs · Central Park"],
+    ["treemap","Where people live","World Bank · Seven regions"]
+  ].map(([id,title,detail])=>({...cards.find(c=>c.id===id),title,detail}));
+  const highlights = designs.filter(c=>c.recipeCode);
+  let browsing = false;
   function node(tag, text, parent) {
     const n = document.createElement(tag);
     n.textContent = text;
@@ -50,34 +64,49 @@
   all.forEach((name,i) => {
     const b = node("button","",el("groups"));
     b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${glyphs[i]}"/></svg>`;
-    node("span",name,b);
+    node("span",name==="Real data" ? "Public datasets" : name,b);
     node("small","",b);
-    b.onclick = () => { group=name; search.value=""; draw(); };
+    b.onclick = () => { browsing=true; group=name; search.value=""; draw(); };
   });
   function draw() {
-    const shelf = designShelf ? designs : recipes;
+    const curated = !browsing && !search.value.trim();
+    const shelf = curated ? (designShelf ? highlights : studies) : designs;
+    el("catalog").hidden=!curated;
     const counts = new Map(all.map(name => [name, 0]));
-    counts.set(all[0], shelf.length);
-    for (const c of shelf) counts.set(c.group, counts.get(c.group)+1);
+    counts.set(all[0], designs.length);
+    for (const c of designs) counts.set(c.group, counts.get(c.group)+1);
     if (!counts.get(group)) group = all[0];
     [...el("groups").children].forEach((b,i)=>{
       const n = counts.get(all[i]);
       b.style.display = n ? "" : "none";
       b.querySelector("small").textContent = n;
-      pressed(b,all[i]===group);
+      pressed(b,!curated && all[i]===group);
     });
     const words=search.value.trim().toLowerCase().split(/\s+/);
     const matches=shelf.filter(c => (group===all[0] || c.group===group) &&
-      words.every(w => [c.id,c.name,c.group,...c.columns].join(" ").toLowerCase().includes(w)));
-    el("result").textContent=group+" · "+matches.length;
+      words.every(w => [c.id,c.name,c.group,c.designTitle,c.designCaption,...c.columns].join(" ").toLowerCase().includes(w)));
+    el("result").textContent=(curated ? (designShelf ? "Featured designs" : "Real data") : group)+" · "+matches.length;
     const grid=el("cards");
     grid.replaceChildren();
     grid.classList.add("designs");
     grid.classList.toggle("recipes",!designShelf);
-    const spotlight=designShelf && group===all[0] && !search.value.trim();
+    const spotlight=designShelf && curated;
     grid.classList.toggle("spotlight",spotlight);
     for (const c of matches) {
       const a=node("a","",grid);
+      if (c.detail) {
+        a.href="../live/atlas.html#card-"+c.id;
+        const img=node("img","",a);
+        img.src="../images/showcase/card-"+c.id+".png";
+        img.alt=c.title;
+        img.loading="lazy";
+        const footer=node("div","",a);
+        node("small",c.name+" / R + Python",footer);
+        node("strong",c.title,footer);
+        node("p",c.detail,footer);
+        node("span","↗",footer);
+        continue;
+      }
       a.href="#"+c.id+"?theme="+select.value+"&lang="+language+(designShelf?"&view=design":"&view=recipe");
       a.setAttribute("aria-label","Open "+c.name);
       a.dataset.group=groups.indexOf(c.group);
@@ -90,15 +119,15 @@
       const footer=node("div","",a);
       node("small",designShelf ? c.group+" / "+c.name : c.group+(c.recipeCode?" / R + Python":" / Source"),footer);
       node("strong",designShelf ? c.designTitle : c.name,footer);
-      node("p",designShelf ? c.designCaption : c.designTitle,footer);
+      node("p",designShelf ? c.designCaption : c.designTitle+" · "+c.designCaption,footer);
       node("span","↗︎",footer);
     }
     if (!matches.length) {
-      const clear=node("button",designShelf ? "No matches. Show all live designs" : "No matches. Show all chart recipes",grid);
+      const clear=node("button",designShelf ? "No matches. Show all live designs" : "No matches. Show all examples",grid);
       clear.onclick=()=>el("groups").firstChild.click();
     }
-    pressed(el("art"),designShelf);
-    pressed(el("actual"),!designShelf);
+    pressed(el("art"),curated && designShelf);
+    pressed(el("actual"),curated && !designShelf);
   }
   function message(text) {
     el("message").textContent=text;
@@ -119,7 +148,8 @@
     const c=cards.find(x=>x.id===id);
     if (!c) {
       modal.close();
-      if (designShelf!==(id!=="recipes")) shelf(id!=="recipes");
+      if (id==="recipes" && designShelf) shelf(false);
+      if (!id && !designShelf) shelf(true);
       return;
     }
     current=c;
@@ -146,17 +176,17 @@
     modal.classList.toggle("live-design",liveDesign);
     el("design-caption").hidden=!liveDesign;
     el("design-caption").textContent=liveDesign ? c.name+"  /  "+c.designCaption : "";
+    el("guide").hidden=liveDesign;
     el("guide").href=c.guide;
     pressed(el("python"),python);
     pressed(el("r"),!python);
     el("picker").hidden=liveDesign || !c.code;
-    el("preview-mode").hidden=!c.showcase;
-    el("preview-mode").textContent=recipeView ? "Open starter example" : liveDesign ? (c.recipeCode ? "Open chart recipe" : "Open starter example") : "Open live design";
+    el("preview-mode").hidden=!c.showcase || (liveDesign && !c.recipeCode);
+    el("preview-mode").textContent=liveDesign && !recipeView ? "Open chart recipe" : "Open live design";
     el("preview-mode").onclick=()=>{
       const next=new URL(location.href);
       const args=new URLSearchParams(next.hash.split("?")[1]);
       if (liveDesign && !recipeView && c.recipeCode) args.set("view","recipe");
-      else if (liveDesign) args.delete("view");
       else args.set("view","design");
       next.hash=id+"?"+args;
       location.hash=next.hash;
@@ -252,7 +282,7 @@
       "Preview built in Python. Run in "+language+" with PlotEngine installed. "+(c.samples.some(x=>x.endsWith(".geojson"))?"Save the map and CSV beside the script. ":"")+"Use a new export folder each time." :
       "Published "+language+" export. Open the full example for the dataset, source and chart recipe.";
     el("family").replaceChildren();
-    const related = (liveDesign ? designs : cards)
+    const related = (liveDesign ? highlights : cards)
       .filter(x=>x!==c && (!liveDesign && c.values ? x.values : x.group===c.group))
       .sort((a,b)=>Number(!!b.values)-Number(!!a.values)).slice(0,4);
     if (related.length) node("strong",!liveDesign && c.values?"Same data":"Related",el("family"));
@@ -298,9 +328,12 @@
   };
   function shelf(live) {
     designShelf=live;
+    browsing=false;
+    group=all[0];
     history.replaceState(null,"",location.pathname+location.search+(live?"":"#recipes"));
     draw();
   }
+  el("catalog").onclick=()=>{el("groups").firstChild.click();root.scrollIntoView();};
   el("art").onclick=()=>shelf(true);
   el("actual").onclick=()=>shelf(false);
   search.oninput=draw;

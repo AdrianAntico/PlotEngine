@@ -194,7 +194,7 @@ const nav=document.querySelector("#atlas-app nav");
 for(const [heading,include] of [
  ["Everyday charts · illustrative data", (k,d)=>d.family],
  ["Field notes", (k,d)=>!d.family&&!k.startsWith("card-")],
- ["Chart recipes", k=>k.startsWith("card-")]
+ ["Real data · R + Python", k=>k.startsWith("card-")]
 ]){
  nav.append(cell("strong",heading));
  Object.entries(data).forEach(([k,d])=>{if(!include(k,d))return;let b=cell("button",d.title);b.id=k;b.onclick=()=>location.hash=k;document.querySelector("#atlas-app nav").append(b)});

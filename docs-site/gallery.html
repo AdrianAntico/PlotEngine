@@ -1,18 +1,19 @@
 <div id="explorer">
   <header class="mast">
     <a class="brand" href="../index.html"><svg viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><path fill="#70e8ff" d="M2 22 11 4h7L9 22z"/><path fill="#4984ff" d="M9 28 21 4h8L17 28z"/><path fill="#aa8cff" d="M21 28l6-12 5 12z"/></svg>PlotEngine</a>
-    <nav><a href="../index.html">Home</a> <b>Gallery</b> <a href="#bars">Playground</a> <a href="../start/r.html">R</a> <a href="../start/python.html">Python</a> <a href="../reference/python.html">API</a></nav>
+    <nav><a href="../index.html">Home</a> <b>Gallery</b> <a href="../live/atlas.html">Atlas</a> <a href="../start/r.html">R</a> <a href="../start/python.html">Python</a> <a href="../reference/python.html">API</a></nav>
     <button id="appearance" aria-label="Switch light and dark appearance">☼ Light</button>
   </header>
   <div class="desk">
     <aside><p class="eyebrow">Browse by task</p><div id="groups"></div>
-    <p class="eyebrow">Resources</p><a href="../live/atlas.html">Explore 27 data views ↗</a><a href="themes.html">32 chart themes ↗</a><a href="../guides/refresh.html">Refresh a saved chart ↗</a><a href="../guides/lifecycle.html">Export &amp; embed ↗</a></aside>
+    <p class="eyebrow">Resources</p><a href="../live/atlas.html">Explore the Atlas ↗</a><a href="themes.html">32 chart themes ↗</a><a href="../guides/refresh.html">Refresh a saved chart ↗</a><a href="../guides/lifecycle.html">Export &amp; embed ↗</a></aside>
     <section class="shelf">
-      <div class="headline"><div><p class="gallery-kicker">PlotEngine / Visual index</p><h1>Chart gallery</h1><p>Open a live chart to explore it, or take the R or Python recipe and make it yours.</p></div>
+      <div class="headline"><div><p class="gallery-kicker">PlotEngine / Visual index</p><h1>Chart gallery</h1><p>Explore a design, then download its data and rebuild it in R or Python.</p></div>
       <label class="query"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search charts, columns, topics" aria-label="Find examples"><kbd>/</kbd></label></div>
       <div class="bar"><strong id="result" aria-live="polite"></strong>
-      <div class="switch"><button id="art" aria-pressed="true">Live designs</button><button id="actual" aria-pressed="false">Chart recipes</button></div></div>
+      <div class="switch"><button id="art" aria-pressed="true">Live designs</button><button id="actual" aria-pressed="false">Real data · R + Python</button></div></div>
       <div id="cards"></div>
+      <button id="catalog" type="button">Browse all 60 examples</button>
     </section>
   </div>
   <dialog id="bars" aria-labelledby="heading">

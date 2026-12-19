@@ -71,8 +71,7 @@ def main():
     for name in charts:
         slug = name.lower()
         images = [x for x in atlas if x.get("family")==slug]
-        minimal = next(x for x in images if x["language"]=="python" and x["stage"]=="minimal")
-        cards.append(f'[![{name}]({RAW}{minimal["image"]}) **{name}**](../charts/{slug}.md)')
+        cards.append(f'[{name}](../charts/{slug}.md)')
         entries = []
         for host,lang in [("R","r"),("Python","python")]:
             row = next(x for x in images if x["language"].lower()==lang and x["stage"]=="customized")
@@ -155,7 +154,7 @@ def main():
                  "Open `counter-report/index.html` in a browser. Hover over July to check the peak of 74. "
                  "For another export, choose a new folder name. Share the directory with its assets. [Save and reopen an editable chart](../guides/lifecycle.md).")
         start.append({host: page("start/"+lang, "Getting started in "+host, guide)})
-    type_index=page("gallery/types","Chart types","Hover the example, then choose a family by its data shape.\n\n"+embed("../live/density/index.html","Grouped supplied densities")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards(cards)+"\n\n</div>\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
+    type_index=page("gallery/types","Chart types","[Explore the interactive gallery](https://adrianantico.github.io/PlotEngine/gallery/types.html) · [Get the R and Python recipes](https://adrianantico.github.io/PlotEngine/gallery/types.html#recipes)\n\n## Chart family reference\n\n"+index_cards(cards)+"\n\n## Native chart types and variants\n\n"+index([(next(iter(n)), "../"+next(iter(n.values()))) for n in native_nav]))
     theme_index=page("gallery/themes","Theme gallery","Compare the same observations across 32 themes. Open a theme for both host programs.\n\n"+embed("../live/theme/index.html","Theme example")+"\n\n<div class=\"grid cards\" markdown>\n\n"+index_cards([f"[![{n}]({RAW}man/figures/plotengine-atlas/thumbs/{n}-theme-python.png) **{labels[n]}**](../themes/{n}.md)" for n in sorted(themes,key=labels.get)])+"\n\n</div>")
     real=[]
     labels={"earthquakes":"Earthquake magnitude and depth","storms":"North Atlantic storm tracks","yields":"Treasury yields by maturity","temperature":"Monthly temperature anomalies","carbon":"Atmospheric carbon dioxide","electricity":"Electricity generation by source","planets":"Exoplanet periods","wellbeing":"Income and well-being","longevity":"Life expectancy by country","population":"World population by region"}

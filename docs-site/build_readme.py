@@ -40,7 +40,7 @@ PlotEngine is a charting library for R and Python. Build interactive charts from
 
 Build the NYC delay ridge with `Surface3D`. Map hour, month and delay rate straight from your table. [R](docs-site/atlas-components/card-surface3d.R) · [Python](docs-site/atlas-components/card-surface3d.py) · [Download the inputs](docs-site/atlas-components/card-surface3d.json)
 
-Select a chart for examples in R and Python. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
+Select a chart to open its interactive view, data and code in the Atlas. [Build these twelve views in Python](docs-site/cards.py) · [Data sources](docs-site/field-data/README.md)
 
 <table>
 """
@@ -72,7 +72,7 @@ def showcase(images, scripts):
 WHY = positioning(SITE)
 END="""</table>
 
-[Forest plots](docs-site/docs/charts/forest.md) · [Browse 33 chart families and native types](docs-site/docs/gallery/types.md) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
+[Explore the interactive gallery](https://adrianantico.github.io/PlotEngine/gallery/types.html) · [Explore the real-world gallery](docs-site/docs/gallery/real-world.md)
 
 ## Why PlotEngine?
 
@@ -298,7 +298,7 @@ def render():
             slug=name.lower()
             if not (ROOT / THUMBS / f"card-{slug}.png").is_file():
                 raise FileNotFoundError(f"Run docs-site/cards.py to generate card-{slug}.png")
-            rows.append("".join(["<td align=\"center\">",f'<a href="{SITE}charts/{slug}.md">',f'<img src="{THUMBS}card-{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
+            rows.append("".join(["<td align=\"center\">",f'<a href="https://adrianantico.github.io/PlotEngine/live/atlas.html#card-{slug}">',f'<img src="{THUMBS}card-{slug}.png" width="300" alt="{description}">',f'<br><strong>{name}</strong></a>',"</td>"]))
         rows.append("</tr>")
     page=INTRO+"\n".join(rows)+"\n"+END
     # Lead with the chart gallery rather than connected applications.
