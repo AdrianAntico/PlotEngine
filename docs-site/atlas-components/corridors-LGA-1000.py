@@ -4,25 +4,25 @@ import plotengine as pe
 with open("corridors-LGA-1000.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        if "itemStyle" in x:
-            x["ItemStyleParams"] = pe.ItemStyleParams(**x.pop("itemStyle"))
-        if "lineStyle" in x:
-            x["LineStyleParams"] = pe.LineStyleParams(**x.pop("lineStyle"))
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
-    SeriesParams=layers(pe.SeriesParams, marks["series"]),
+    SeriesParams=pe.ComponentsParams(*(
+        pe.SeriesParams(
+            **{key: value for key, value in row.items() if key not in ('itemStyle', 'lineStyle')},
+            **({"ItemStyleParams": pe.ItemStyleParams(**row["itemStyle"])} if "itemStyle" in row else {}),
+            **({"LineStyleParams": pe.LineStyleParams(**row["lineStyle"])} if "lineStyle" in row else {}),
+        ) for row in marks["series"]
+    )),
     width=1040,
     height=608,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
     GridParams=pe.GridParams(containLabel=False, height=608, left=0, top=0, width=1040),
     LegendParams=pe.LegendParams(show=False),
     ToolboxParams=pe.ToolboxParams(show=False),

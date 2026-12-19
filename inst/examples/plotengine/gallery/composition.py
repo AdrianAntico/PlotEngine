@@ -4,5 +4,5 @@ data = pl.DataFrame({'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 
 print(data)
 chart = pe.Areas(data, x='Month', y=['Observed', 'Comparison'], theme='nocturne', TitleParams=pe.TitleParams(text='Supplied series', subtext='Illustrative supplied observations; no analytical result asserted'))
 support = pe.Bars(data, x='Month', y='Observed')
-chart = pe.Display({'main': chart, 'support': support}, layout=['main main support'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(700, ['main', 'support'])), row_height=340)
+chart = pe.Display({'main': chart, 'support': support}, layout=['main main support'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(max_width=700, layout=['main', 'support'])), row_height=340)
 chart

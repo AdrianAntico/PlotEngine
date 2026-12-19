@@ -1,20 +1,11 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("card-sankey.json", simplifyVector = FALSE)
 
-layers <- function(make, rows) {
-    build <- function(x) {
-        if (!is.null(x$style)) {
-            x$StyleParams <- do.call(StyleParams, x$style)
-            x$style <- NULL
-        }
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
-        LinksParams=layers(LinksParams, marks$links1),
+        LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
+            do.call(LinksParams, row)
+        })),
         bottom=26,
         data=marks$series1,
         LabelParams=LabelParams(show=FALSE),
@@ -31,7 +22,13 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=layers(GraphicParams, marks$graphic),
+    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+        if (!is.null(row$style)) {
+            row$StyleParams <- do.call(StyleParams, row$style)
+            row$style <- NULL
+        }
+        do.call(GraphicParams, row)
+    })),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

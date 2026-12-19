@@ -47,8 +47,12 @@ paint <- function(chart, colors, area = FALSE, scatter = FALSE) {
   pieces <- lapply(PlotOption(chart)$series, function(series) {
     name <- strsplit(series$name, " / ", fixed = TRUE)[[1]][[1]]
     color <- unname(colors[[name]])
-    item <- if (isTRUE(scatter)) ItemStyleParams(color = color, opacity = 0.9) else ItemStyleParams(color = color)
-    args <- list(target = series_target(series), ItemStyleParams = item)
+    args <- list(target = series_target(series))
+    if (isTRUE(scatter)) {
+      args$ItemStyleParams <- ItemStyleParams(color = color, opacity = 0.9)
+    } else {
+      args$ItemStyleParams <- ItemStyleParams(color = color)
+    }
     if (isTRUE(area) || !isTRUE(scatter)) args$LineStyleParams <- LineStyleParams(color = color, width = 1.6)
     if (isTRUE(area)) args$AreaStyleParams <- AreaStyleParams(color = color, opacity = 0.92)
     do.call(SeriesParams, args)

@@ -4,18 +4,14 @@ import plotengine as pe
 with open("card-network.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        if "lineStyle" in x:
-            x["LineStyleParams"] = pe.LineStyleParams(**x.pop("lineStyle"))
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=layers(pe.LinksParams, marks["links1"]),
+        LinksParams=pe.ComponentsParams(*(
+            pe.LinksParams(
+                **{key: value for key, value in row.items() if key not in ('lineStyle',)},
+                **({"LineStyleParams": pe.LineStyleParams(**row["lineStyle"])} if "lineStyle" in row else {}),
+            ) for row in marks["links1"]
+        )),
         bottom=52,
         data=marks["series1"],
         layout='none',
@@ -28,7 +24,12 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

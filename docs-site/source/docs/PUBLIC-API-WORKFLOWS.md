@@ -597,7 +597,7 @@ chart
 support <- Bars(data, x = "Month", y = "Volume")
 
 board <- Display(list(main = chart, support = support), columns = 3L, layout = c("main main support"),
-    breakpoints = ComponentsParams(DisplayBreakpointParams(700L, c("main", "support"))))
+    breakpoints = ComponentsParams(DisplayBreakpointParams(max_width = 700L, layout = c("main", "support"))))
 
 board <- Update(board, view = "support", TitleParams = TitleParams(text = "Supplied volume"))
 
@@ -619,7 +619,7 @@ print(data)
 chart = pe.Lines(data, x='Month', y=['Revenue', 'Forecast'])
 chart
 support = pe.Bars(data, x='Month', y='Volume')
-board = pe.Display({'main': chart, 'support': support}, columns=3, layout=['main main support'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(700, ['main', 'support'])))
+board = pe.Display({'main': chart, 'support': support}, columns=3, layout=['main main support'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(max_width=700, layout=['main', 'support'])))
 board = pe.Update(board, view='support', TitleParams=pe.TitleParams(text='Supplied volume'))
 board
 ```

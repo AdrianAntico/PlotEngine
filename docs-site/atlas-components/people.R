@@ -1,29 +1,26 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("people.json", simplifyVector = FALSE)
 
-layers <- function(make, rows) {
-    build <- function(x) {
-        if (!is.null(x$itemStyle)) {
-            x$ItemStyleParams <- do.call(ItemStyleParams, x$itemStyle)
-            x$itemStyle <- NULL
-        }
-        if (!is.null(x$style)) {
-            x$StyleParams <- do.call(StyleParams, x$style)
-            x$style <- NULL
-        }
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
 chart <- NativeChart(
-    SeriesParams=layers(SeriesParams, marks$series),
+    SeriesParams=do.call(ComponentsParams, lapply(marks$series, function(row) {
+        if (!is.null(row$itemStyle)) {
+            row$ItemStyleParams <- do.call(ItemStyleParams, row$itemStyle)
+            row$itemStyle <- NULL
+        }
+        do.call(SeriesParams, row)
+    })),
     width=1040,
     height=536,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=layers(GraphicParams, marks$graphic),
+    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+        if (!is.null(row$style)) {
+            row$StyleParams <- do.call(StyleParams, row$style)
+            row$style <- NULL
+        }
+        do.call(GraphicParams, row)
+    })),
     GridParams=GridParams(containLabel=FALSE, height=536, left=0, top=0, width=1040),
     LegendParams=LegendParams(show=FALSE),
     ToolboxParams=ToolboxParams(show=FALSE),

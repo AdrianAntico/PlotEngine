@@ -8,7 +8,7 @@ import math
 from pathlib import Path
 from statistics import mean
 import tempfile
-from showcase import pe, S, curve, chart, OUT, ramp, sync_playwright
+from showcase import pe, curve, chart, OUT, ramp, sync_playwright
 from showcase_data import observations
 
 HERE = Path(__file__).parent
@@ -96,7 +96,7 @@ def climate():
     series.append(curve(trend, "#ffffff", 2.6, 1, 5))
     for m in range(12):
         series.append(
-            S(
+            pe.SeriesParams(
                 type="scatter",
                 symbol="rect",
                 symbolSize=[5.8, 9.2],
@@ -184,7 +184,7 @@ def ocean():
             if bucket(r["wind_kt"]) == k
         ]
         series.append(
-            S(
+            pe.SeriesParams(
                 type="lines",
                 coordinateSystem="cartesian2d",
                 data=segments,
@@ -272,7 +272,7 @@ def worlds():
             == method
         ]
         series.append(
-            S(
+            pe.SeriesParams(
                 type="scatter",
                 data=points,
                 symbolSize=4,
@@ -377,7 +377,7 @@ def terrain():
     ]
     graphic = chart(
         [
-            S(
+            pe.SeriesParams(
                 type="surface",
                 data=data,
                 shading="color",
@@ -434,7 +434,7 @@ def sample(name):
 
 
 def dots(points, c, size, opacity=1, glow=0):
-    return S(
+    return pe.SeriesParams(
         type="scatter",
         data=points,
         symbolSize=size,
@@ -495,7 +495,7 @@ def flight():
                 note += label(
                     x + 6 + (h - 6) * 13, 420, f"{h:02}", size=15, align="center"
                 )
-        series.append(S(type="scatter", symbol="rect", symbolSize=[12, 18], data=cells))
+        series.append(pe.SeriesParams(type="scatter", symbol="rect", symbolSize=[12, 18], data=cells))
     for m, t in enumerate("JFMAMJJASOND", 1):
         note += label(12, 161 + m * 19, t, size=14)
     note += label(
@@ -566,7 +566,7 @@ def entry():
                 if abs(a[0] - b[0]) < 180 and min(a[1], b[1]) > -80
             )
     series.append(
-        S(
+        pe.SeriesParams(
             type="lines",
             coordinateSystem="cartesian2d",
             data=coasts,
@@ -742,7 +742,7 @@ def people():
             w = float(m["value"]) * 2.78e-7
             if w >= 1:
                 series.append(
-                    S(
+                    pe.SeriesParams(
                         type="scatter",
                         symbol="rect",
                         symbolSize=[max(0.5, w - 1), 29],

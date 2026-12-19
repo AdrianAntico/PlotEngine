@@ -1,0 +1,263 @@
+{
+  "previous": "3e2fa65181aa251a27fb23834d94925b356d3c6028bf0a89d022baea3745443d",
+  "current": "b6bd3b9bce7d1a191bb6463fb1f06161035e1c34c0ad1fcb17b54cb67df57438",
+  "runtime": "PlotEngine 0.5.0 installed R and Python at a8d33645",
+  "programs": {
+    "inst/examples/plotengine/readme/theme-arctic.R": [
+      "421ca30e306996f91c76a2d8a91edcb1cb272d5acc16da8ebc9010fa67ad5669",
+      "0ec7dfd77e47a0146b5829bc860b7ac9200d132cf0bb0197a4d64675b2bd9d84"
+    ],
+    "inst/examples/plotengine/readme/theme-atlas.R": [
+      "b6badcea9b34b0d34669118dc4733fe62623d73f896d4a85a435e2c216ca9bd3",
+      "dbefc1e02b7df86d86c83ad496d94813aa92cc1c56875d09a911b7571916a8e8"
+    ],
+    "inst/examples/plotengine/readme/theme-aurora.R": [
+      "27ce74202ae69c7e546049f027216b104203e7d28d90bddeeca343229f3ccce4",
+      "8197377bd4fb7e10f3e7ba18c00b2af73ac9ce369d79276b8502b8fe4df48e94"
+    ],
+    "inst/examples/plotengine/readme/theme-bauhaus.R": [
+      "f036b2d66daf81c6e852990b6d71c5b61afd1db26e727b8b47c075144e43a36e",
+      "c6b47ac6b7f94b567627d633e343125833011592601f670f1db2d2b587d64acc"
+    ],
+    "inst/examples/plotengine/readme/theme-blueprint.R": [
+      "8fadba03417442e8d8d942e3601b851d8d60414041174ca4aacbad1564033e2b",
+      "36b3f97a44175420b2b411313f758862bdcfc217deef8f6c0859bd2ea9e2f98f"
+    ],
+    "inst/examples/plotengine/readme/theme-circuit.R": [
+      "8d0f5bfc79fd2b7616a06d510117382a01bb4e30b7cf4eef872c75845ed2026e",
+      "abfa0362e78775d70c7af712fbfb04af25337bf2a0f9f7d21a1df1433ea87860"
+    ],
+    "inst/examples/plotengine/readme/theme-clinical.R": [
+      "1b6d4b570cb2fa325225108f1e4f8dafeab4aa6f70670917dc9c2313330bd274",
+      "76da7686dacd0ecc732a07d892178f84a144a5fed38504a5e2b9ccd61b88f3d8"
+    ],
+    "inst/examples/plotengine/readme/theme-contrast-dark.R": [
+      "53338b48c02dcb139740139bfa74c1dffead84a3cb1f413e0a11593b4bc0c5ca",
+      "293d3d0ab1e7751a3518bdc52c93aa36872e391ebf0b09f27bc9636861b96f25"
+    ],
+    "inst/examples/plotengine/readme/theme-contrast-light.R": [
+      "916627047e0f233261265585eb9b4cec03c6625058bf3270cd8f50867b88ab3b",
+      "e0a06baf15683480a6aafb8e2282f985b68381cf64bf4a23fac630db4b21d81c"
+    ],
+    "inst/examples/plotengine/readme/theme-copper.R": [
+      "e2d7cd2f74115f426f2c71cee5003e7e3212f0e365a631ee267a9f4303c8e2f2",
+      "c428cc771a0872dcd9ee146044890c7392889dd9211f9e7a82d597bd4cb22c53"
+    ],
+    "inst/examples/plotengine/readme/theme-editorial.R": [
+      "58cc23d3f305d6c21f33936411c61f18509c296634578f09f3e28034f5bb15fc",
+      "88dbe2ea74ee8bd39fa22e70bd887265bee3f463cbc406784e2bdc75d8dd8a0b"
+    ],
+    "inst/examples/plotengine/readme/theme-ember.R": [
+      "1ac9e4b5c9b68f6174a7183ca76fe2df8bd93015c4897b17b506a196259d3ac3",
+      "4703611063145faa3bf9e711c047bb246a7ec7f605d606be8bd0b3e80a223e6c"
+    ],
+    "inst/examples/plotengine/readme/theme-fieldnotes.R": [
+      "413209d873963f78aa75224d3e09c6808dc9e3d2b4badce328fd7ba03a821f2f",
+      "847d74bc46769e788474898d99b65d43e206d664f5b0fd98cab25f09a5de18f3"
+    ],
+    "inst/examples/plotengine/readme/theme-folio.R": [
+      "5b9a6caae89275622128879bf2be7045833e7ae760045b333b3b330de3d50ce3",
+      "568300c1eb9f5a860b0180a04db565b6510c5f69beb310ba835f37d3721390df"
+    ],
+    "inst/examples/plotengine/readme/theme-gazette.R": [
+      "b17ce15b54da6ab6a26c3ef1c97b892954ca2957772c1c4e4e4dfa1a0d8fc39b",
+      "f640ac00fd5e8872599dfffcf7d76c81a0bf811eb54f0ff50c130ed75830c471"
+    ],
+    "inst/examples/plotengine/readme/theme-graphite.R": [
+      "8b6c7f18485545e3f647fad51cf1c41795e5b54b0c7828eef5af18c1ea6f8794",
+      "81e1ac344f9f7ecea2f38cbbefb8b8b53b2ac34ed3219e14aacd3572822c7673"
+    ],
+    "inst/examples/plotengine/readme/theme-ink.R": [
+      "23faa7f89fbfc5dbbac94f562e01e976f7dabb044286fc18f1d93ce2d842527a",
+      "6b50cd4cf9e68d3ca2155093cbc48600b9c56582e73974357fe29510641e1d30"
+    ],
+    "inst/examples/plotengine/readme/theme-journal.R": [
+      "9245d0deafa5f35694ef78261659b7638c4257f49bcea7aefa0294ee0a977626",
+      "e2d05f74a594f563bb723aaea608aed508f147aa20f641aad5bfd76a05b15df3"
+    ],
+    "inst/examples/plotengine/readme/theme-laboratory.R": [
+      "60eca900d11d91555b8f1845a1afeb652ed6f89ba242eaa4c5cab22418336ac6",
+      "ce241e88d69f96760014ed0cc4d1aee98a3a4d692f9298a2689a2ca83ade2acd"
+    ],
+    "inst/examples/plotengine/readme/theme-letterpress.R": [
+      "330539ebc2ad4b8b8e3ffa08991b12d429393e53fa2d7f677a363b2a21f5a6b9",
+      "27c2f7b715623f62307654608f1038ce0c45d1c3e4b1759f076cd5dbe50b9075"
+    ],
+    "inst/examples/plotengine/readme/theme-linen.R": [
+      "720c08b9b04eb8e909325e5f2134aedc3f066d060b74ff17d707a77112fe837f",
+      "fc98353d22fd0a8fad6344c0c767ead003bddb3cfb635c9ed1e731fc655b543f"
+    ],
+    "inst/examples/plotengine/readme/theme-nocturne.R": [
+      "c9b4d12fb53416376d53e5e4114e9debe20f02f4811fa0cf9866b2e035114289",
+      "766ab8e669801ef8d0e7702d30bff1b17d13b6425df4c475c9d6a78fdf220944"
+    ],
+    "inst/examples/plotengine/readme/theme-observatory.R": [
+      "9dd1ba0a437653d809fe39e8048afebae5075bc7de2691982dc340b4cbb5b0f4",
+      "4e7b7199becf727b302092dc5e5987fb4a4d914367e61540e54bb116d8fe0fce"
+    ],
+    "inst/examples/plotengine/readme/theme-orchid.R": [
+      "9802588ae5c93c1dc6c9749fe9e00614dfa35637371278004c313f124eff641e",
+      "be0e9a8a42bc11b5522a0870993278afefeba8afc2b22d0f12366355222b8664"
+    ],
+    "inst/examples/plotengine/readme/theme-porcelain.R": [
+      "3298a41bd56480d0c1dff28d17e6fe3c027385dcff813004fd527fe4fb2aca91",
+      "0bfe32d0ec743d124356031a9c5a0070a6b80e81c2374fb273d9c6814f90817b"
+    ],
+    "inst/examples/plotengine/readme/theme-signal.R": [
+      "6d0db6d533d820df516f6b35e3c027f642224bf41d1a9f5b33b23a0b26ae2395",
+      "460c585190024fc88715fe4cab6dea3879382e7f891a34a5ef0f6c0a65d6d7b3"
+    ],
+    "inst/examples/plotengine/readme/theme-silence.R": [
+      "cde8a12dd242c9ea6438749da2a2bed6c1186c4ffcc0d5dae14178bbc13e6557",
+      "4f9f0be77f11b97b2fc9ae2cb0a89e8ade2c63eeedbd07ec02e560f8e694a59d"
+    ],
+    "inst/examples/plotengine/readme/theme-slate.R": [
+      "67fb77596b06c282e3b8616e1f9469817c94ea0a6388268757be8588defc777c",
+      "81f7cfbd7679ae69907788276dc26f9423565f5e6f72e26c640237bce181d7f0"
+    ],
+    "inst/examples/plotengine/readme/theme-studio.R": [
+      "b4d9f8ddda494b0057475362250a06be81ba98ddd2f249736bfe0067043c3714",
+      "9a9ad70fb9323807edf6e93f4693140aa04cf52fe044b501f84be3ff8f2ea980"
+    ],
+    "inst/examples/plotengine/readme/theme-swiss.R": [
+      "355dc1deac46a448028898f6e24df404638f24c43bc2c688d5985e9d3866c8bb",
+      "9eaa8fa8284516274365d881af5282407e062a3606663c6659ef43af777fbeee"
+    ],
+    "inst/examples/plotengine/readme/theme-vellum.R": [
+      "5085b933c974a9bad97edd06235655de04fca42469203e7affeb1b283fc14f22",
+      "ae4c3f6f0f4bbf57977aba98a81dde8c46bc1176d65f06ee09278ceffc16199b"
+    ],
+    "inst/examples/plotengine/readme/theme-velvet.R": [
+      "30f7573ce1a3df51b27535f9d223ffc5b2dd1f6746ee152fd74864934f9e47cc",
+      "ae6dac94810dfcbb26d195b4b6b5d159ef28a03011cf8d326c82aaad7879b2ea"
+    ],
+    "inst/examples/plotengine/readme/theme-arctic.py": [
+      "a45db2392947ccbb7fe1fe26a5b27ec1a96e6c9cf8936721cd3d56157b9e5dae",
+      "1d75335b11abc02f3ab3820cce98200359f4587943c0ba89aef7d65365368e75"
+    ],
+    "inst/examples/plotengine/readme/theme-atlas.py": [
+      "ba8f00cebe46ebe6ca443b3ed1a5736ff665f1a0d28a35d9aa21e5bfac3120ea",
+      "ec303ca3d8f019621d8e1d28480112480853854ef15c3d2009edbebd35aed5fe"
+    ],
+    "inst/examples/plotengine/readme/theme-aurora.py": [
+      "44747a6a3569850b7c25007868e3decaa2ae087968faff12eb4ed1f32172a7d6",
+      "f59b489087a0154fdd40968abe365251880e3277e38c37e8eb5f85d3fa1c4c5d"
+    ],
+    "inst/examples/plotengine/readme/theme-bauhaus.py": [
+      "613ab7fdef6287ae8e617aed7e1d3613c0a4540a616f6b8e23bfc9abd2dd737c",
+      "8cabc35d8ce82012e602e1dfbd30afe1f38c05aa1b41f7ac841b64193aff9556"
+    ],
+    "inst/examples/plotengine/readme/theme-blueprint.py": [
+      "85c8ad47bb275888c35aa4236f76cfa8e359997117f0c0e6e2d141fce2ce2936",
+      "db2ed01def0dbe3131b9ba2841d6f35f35c481d80fc1ba1968171191091ca0d4"
+    ],
+    "inst/examples/plotengine/readme/theme-circuit.py": [
+      "9c6058ce9ac400368c2682129aea76d6632860dcdf6903d23ad437da47423ab4",
+      "a83152ee77d87521e5f372d88f599d7a5705f994958f658f8ff0fca190adb05d"
+    ],
+    "inst/examples/plotengine/readme/theme-clinical.py": [
+      "ca99d685139656cd188c11eb7f0830f48f4941b590f150bf38fa9098ba1011af",
+      "028ac35eb4997dacf3391756fc4801b23b6ebeac57bb5e38e697bbb998d6eb27"
+    ],
+    "inst/examples/plotengine/readme/theme-contrast-dark.py": [
+      "f148ca56f84d1cdf20e1db170c646685e643796c408865299f67d71fe1759ce3",
+      "c3c2d0d42953059988777452646802fa4e007ed2b8ed0dc7c45a21b5672dda86"
+    ],
+    "inst/examples/plotengine/readme/theme-contrast-light.py": [
+      "3d6d01302c93917da82a96b021ea0119299e3b55b469c13d1f70f4ad60a4fa0c",
+      "f47692122d334fb66bb916fa7232966dcbcb8536a05cadec28968239919b98ce"
+    ],
+    "inst/examples/plotengine/readme/theme-copper.py": [
+      "1c440a51ab18121631437775291c4a4314ae52ef9ec0f393c8673930197a67eb",
+      "c3c1432c0fd4f66d945658e49731360bcded2db026f18393e78a94f04beb9317"
+    ],
+    "inst/examples/plotengine/readme/theme-editorial.py": [
+      "d1c31aa3bd1a262c6617d0262c70ab041e5c539ee93a8fd2075c6489073516cd",
+      "6dea2ecc9d6aff3dd02dedab1fdb90ec1f24afdd1b24c83a104d1893b9f4352b"
+    ],
+    "inst/examples/plotengine/readme/theme-ember.py": [
+      "ee6640f86ecb26f498fff08729ad3b2ea22c4c078faa4a6d74a684f014391bb5",
+      "2593e4fb649534f2badb0ae6ba75016788cfad0ab2317432c2e07981a0606ed5"
+    ],
+    "inst/examples/plotengine/readme/theme-fieldnotes.py": [
+      "e76d63ed772489d3fe7d68d763995ad80329c4e9a2c0c5c3451c460574e95d21",
+      "15f8268258c5c2a2c68bebb10624e6282cb0b3a9e59b9e9a8a3ed48aacbe2560"
+    ],
+    "inst/examples/plotengine/readme/theme-folio.py": [
+      "4a0ca92f4a210a827b28177fd7b88c0e06fdb964b5b750164499d70abc1c330b",
+      "203c6abfd71fafc7f7765a8d70bedee949fff518201fe2d142ba01489dc87912"
+    ],
+    "inst/examples/plotengine/readme/theme-gazette.py": [
+      "c0ca5ce1895e0e06b88ee3b4a11f74a5001f9f5d31dd179cc31b8f9f228912db",
+      "2793ab6af03dde1f391c31b57b360aef0b795757a8639e357d7431e0cb5a4435"
+    ],
+    "inst/examples/plotengine/readme/theme-graphite.py": [
+      "25d4ac16586b6fed6a1e6bc8dc9de2511388cb0e0f33f38144cddb162d76b878",
+      "a42f424d5d455406b113ff6ea29dc8c68c35c6fdb938d857c14d14605162985d"
+    ],
+    "inst/examples/plotengine/readme/theme-ink.py": [
+      "90171fb9957ed8d235dd257181ceb0585e0dd2529819e797a49ff5610115dda6",
+      "2959eae21efbf7c5c1624e2ebb6d0d09e6321815738149cee8e0971e4e49f514"
+    ],
+    "inst/examples/plotengine/readme/theme-journal.py": [
+      "09864b357f54f035c03a12a2b7b6bfef84c31d5e8b406b1777a6ae2987c1cf2f",
+      "5e6a5f567f98d0b477b207e79c42754b64554507d2305288e749284183476c96"
+    ],
+    "inst/examples/plotengine/readme/theme-laboratory.py": [
+      "5603dd2757b2bf83d8961775492f04e60b1fb513b8bc0fe2b765250649cb3dbc",
+      "8d0e533fcf1d67f87b7449e89014cc6b41d2c34b4425db4501c150c55cbee7c6"
+    ],
+    "inst/examples/plotengine/readme/theme-letterpress.py": [
+      "51d3accb84258ef5a519c49b2104824c69185c97cbb91d872f3e932b83e9dfa5",
+      "a60448b8261d09d7a36ed237a0c003d0630357e9c2bd34dc40eac9b6efacdf33"
+    ],
+    "inst/examples/plotengine/readme/theme-linen.py": [
+      "031f2be2727371d802a835e8d04c173dc1ddeaf78570d1ff7ff84df00f293f78",
+      "b6b4bf2b19a77124540550781c6c346ae1fcd84c5754d613c84c9da1a31002d8"
+    ],
+    "inst/examples/plotengine/readme/theme-nocturne.py": [
+      "e3a1dacfcb88bb086ac9284e95fe84dcefb67ce45f4eabb1f7b515154a54c457",
+      "22dc8ac050159683531a425d004f8e2c3efde9910240bdd097bf820abcd07ab2"
+    ],
+    "inst/examples/plotengine/readme/theme-observatory.py": [
+      "fb1849abbc8470a19502e0a72bed86a2a3242e862fa34b08fd58fc85dc41ab01",
+      "549d87e4f9064a4dede367ade7a677c09c612327de8c5fb925e4149c2362a17b"
+    ],
+    "inst/examples/plotengine/readme/theme-orchid.py": [
+      "b65cfa99eebd21f820af32a6119eb2f8bf8720f8811e312153d0aecc5d238168",
+      "eab0258c049e6d0c50175b97493a4ac681c6154da17a41dfa286d38398fd34e9"
+    ],
+    "inst/examples/plotengine/readme/theme-porcelain.py": [
+      "86814bdadb811d8bbab7b1d4bef0bce4e4f061c71f6431c48b34d907dcf33f3e",
+      "9e66bd11c3a0e3edd139480dabc81170fb7e171e4889a855b3150721770166b0"
+    ],
+    "inst/examples/plotengine/readme/theme-signal.py": [
+      "0eda4a01e41dce1f6cffb2815b020a715d0b9eb09e5465b701cbf93bfbd568c4",
+      "55c759f885ad4855a18bee2f0043f673949c88fc76b6f8b54fe366eed8aca1b7"
+    ],
+    "inst/examples/plotengine/readme/theme-silence.py": [
+      "353b2c078c52d15f78326f48d2c7762dd59ba17095fdc97d5558ccc3cb7c85a9",
+      "cd902c1c099fae3c075c1175de42170ce8fb5658457f75d95cad8524f6e7afad"
+    ],
+    "inst/examples/plotengine/readme/theme-slate.py": [
+      "24e87e9cae613e85e099d65c91ffe9a0cdde1381ed2ee3d3753fc08954c314f7",
+      "804aa8a1ce56603204ebe4055401f7c02c1adbe1778f5377636ddcc0e4b033be"
+    ],
+    "inst/examples/plotengine/readme/theme-studio.py": [
+      "e1f271f11edddf5cb71b26e1c69023842d1f1884457c8e700028adeca7e5be64",
+      "2f40c9077c6806552621d94840a933233329825cdc47e6591292da6b4a7de4c2"
+    ],
+    "inst/examples/plotengine/readme/theme-swiss.py": [
+      "8ec5903eca1a316b0cfc29f14cd9b389f94e6d907962c72a0249811965140e9c",
+      "8884da05c93b6ec4c10764d7d47c7a177e1e69dbd26cc4ef4fabe45f1b258ed1"
+    ],
+    "inst/examples/plotengine/readme/theme-vellum.py": [
+      "9ac6c0265ce2a9c230522586b5b4cd00c9da5f2bb00800a64fa4c1354a7d563f",
+      "a2830668cc9d66584032e6058f1e823d5e2a093d4f9f920d5bbd7fa01c3db4e0"
+    ],
+    "inst/examples/plotengine/readme/theme-velvet.py": [
+      "f4853045e498a4586b86616fe67707d9905f0ff4b23edee505ef5c55538059aa",
+      "7ac3c756a2d3262fb16bc82d3db9aeaeb20222b4b540829548f5b1d0a597aceb"
+    ]
+  }
+}

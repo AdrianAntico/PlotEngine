@@ -17,31 +17,6 @@ m = pl.read_csv(HERE / "heatmap.csv")
 if d["alpha"].null_count() != 1 or m["intensity"].null_count() != 2:
     raise SystemExit("supplied gaps were not read")
 
-def fade(top, bottom, opacity):
-    stops = pe.ComponentsParams(
-        pe.ColorStopsParams(offset=0, color=top),
-        pe.ColorStopsParams(offset=1, color=bottom),
-    )
-    paint = pe.ColorParams(type="linear", x=0, y=0, x2=0, y2=1, ColorStopsParams=stops)
-    return pe.AreaStyleParams(opacity=opacity, ColorParams=paint)
-
-def zero_line(level, name=None):
-    return pe.MarkLineParams(
-        silent=True,
-        symbol="none",
-        DataParams=pe.ComponentsParams(pe.DataParams(yAxis=level, name=name)),
-        LineStyleParams=pe.LineStyleParams(type="dashed", color="#7D8794", width=1),
-        LabelParams=pe.LabelParams(show=False),
-    )
-
-ramp = pe.VisualMapParams(
-    min=-1,
-    max=1,
-    orient="horizontal",
-    left="center",
-    bottom=8,
-    InRangeParams=pe.InRangeParams(color=["#3182bd", "#F8FAFC", "#ef6a55"]),
-)
 charts = {
     "area-gradient": pe.Areas(
         data=d,
@@ -50,7 +25,16 @@ charts = {
         theme="nocturne",
         TitleParams=pe.TitleParams(text="A luminous supplied signal"),
         YAxisParams=pe.YAxisParams(name="Supplied display units"),
-        AreaStyleParams=fade("#7DD3FC", "#0B1B2B", 0.9),
+        AreaStyleParams=pe.AreaStyleParams(
+            opacity=0.9,
+            ColorParams=pe.ColorParams(
+                type="linear", x=0, y=0, x2=0, y2=1,
+                ColorStopsParams=pe.ComponentsParams(
+                    pe.ColorStopsParams(offset=0, color="#7DD3FC"),
+                    pe.ColorStopsParams(offset=1, color="#0B1B2B"),
+                ),
+            ),
+        ),
     ),
     "area-overlap": pe.Areas(
         data=d,
@@ -90,7 +74,13 @@ charts = {
         y="net",
         theme="studio",
         TitleParams=pe.TitleParams(text="Values on both sides of zero"),
-        MarkLineParams=zero_line(0, "Zero"),
+        MarkLineParams=pe.MarkLineParams(
+            silent=True,
+            symbol="none",
+            DataParams=pe.ComponentsParams(pe.DataParams(yAxis=0, name="Zero")),
+            LineStyleParams=pe.LineStyleParams(type="dashed", color="#7D8794", width=1),
+            LabelParams=pe.LabelParams(show=False),
+        ),
     ),
     "area-mixed": pe.Areas(
         data=d,
@@ -132,7 +122,14 @@ charts["heat-diverging"] = pe.Heatmap(
     theme="nocturne",
     height=540,
     TitleParams=pe.TitleParams(text="Signed supplied values"),
-    VisualMapParams=ramp,
+    VisualMapParams=pe.VisualMapParams(
+        min=-1,
+        max=1,
+        orient="horizontal",
+        left="center",
+        bottom=8,
+        InRangeParams=pe.InRangeParams(color=["#3182bd", "#F8FAFC", "#ef6a55"]),
+    ),
     ItemStyleParams=pe.ItemStyleParams(borderWidth=1, borderColor="#18283D"),
     LabelParams=pe.LabelParams(show=False),
     LegendParams=pe.LegendParams(show=False),
@@ -158,7 +155,14 @@ charts["heat-annotated"] = pe.Heatmap(
     theme="editorial",
     height=540,
     TitleParams=pe.TitleParams(text="Readable supplied cell values"),
-    VisualMapParams=ramp,
+    VisualMapParams=pe.VisualMapParams(
+        min=-1,
+        max=1,
+        orient="horizontal",
+        left="center",
+        bottom=8,
+        InRangeParams=pe.InRangeParams(color=["#3182bd", "#F8FAFC", "#ef6a55"]),
+    ),
     LabelParams=pe.LabelParams(show=True),
     LegendParams=pe.LegendParams(show=False),
 )
@@ -183,7 +187,13 @@ charts["area-compact-card"] = pe.Areas(
     XAxisParams=pe.XAxisParams(show=False, SplitLineParams=pe.SplitLineParams(show=False)),
     YAxisParams=pe.YAxisParams(show=False, min=97, max=102, SplitLineParams=pe.SplitLineParams(show=False)),
     GridParams=pe.GridParams(top=90, bottom=18, left=16, right=16),
-    MarkLineParams=zero_line(100),
+    MarkLineParams=pe.MarkLineParams(
+        silent=True,
+        symbol="none",
+        DataParams=pe.ComponentsParams(pe.DataParams(yAxis=100, name=None)),
+        LineStyleParams=pe.LineStyleParams(type="dashed", color="#7D8794", width=1),
+        LabelParams=pe.LabelParams(show=False),
+    ),
     GraphicParams=pe.GraphicParams(
         type="text",
         right=22,

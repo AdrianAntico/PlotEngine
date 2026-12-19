@@ -11,35 +11,21 @@ d <- fread(file.path(here, "area.csv"))
 m <- fread(file.path(here, "heatmap.csv"))
 stopifnot(sum(is.na(d$alpha)) == 1L, sum(is.na(m$intensity)) == 2L)
 
-fade <- function(top, bottom, opacity) {
-  stops <- ComponentsParams(
-    ColorStopsParams(offset = 0, color = top),
-    ColorStopsParams(offset = 1, color = bottom)
-  )
-  AreaStyleParams(
-    opacity = opacity,
-    ColorParams = ColorParams(type = "linear", x = 0, y = 0, x2 = 0, y2 = 1, ColorStopsParams = stops)
-  )
-}
-zero_line <- function(level, name = NULL) {
-  MarkLineParams(
-    silent = TRUE,
-    symbol = "none",
-    DataParams = ComponentsParams(DataParams(yAxis = level, name = name)),
-    LineStyleParams = LineStyleParams(type = "dashed", color = "#7D8794", width = 1),
-    LabelParams = LabelParams(show = FALSE)
-  )
-}
-ramp <- VisualMapParams(
-  min = -1, max = 1, orient = "horizontal", left = "center", bottom = 8,
-  InRangeParams = InRangeParams(color = list("#3182bd", "#F8FAFC", "#ef6a55"))
-)
 plots <- list(
   area_gradient = Areas(
     data = d, x = "step", y = "alpha", theme = "nocturne",
     TitleParams = TitleParams(text = "A luminous supplied signal"),
     YAxisParams = YAxisParams(name = "Supplied display units"),
-    AreaStyleParams = fade("#7DD3FC", "#0B1B2B", 0.9)
+    AreaStyleParams = AreaStyleParams(
+      opacity = 0.9,
+      ColorParams = ColorParams(
+        type = "linear", x = 0, y = 0, x2 = 0, y2 = 1,
+        ColorStopsParams = ComponentsParams(
+          ColorStopsParams(offset = 0, color = "#7DD3FC"),
+          ColorStopsParams(offset = 1, color = "#0B1B2B")
+        )
+      )
+    )
   ),
   area_overlap = Areas(
     data = d, x = "step", y = c("alpha", "beta", "gamma"), theme = "aurora",
@@ -65,7 +51,13 @@ plots <- list(
   area_signed = Areas(
     data = d, x = "step", y = "net", theme = "studio",
     TitleParams = TitleParams(text = "Values on both sides of zero"),
-    MarkLineParams = zero_line(0, "Zero")
+    MarkLineParams = MarkLineParams(
+      silent = TRUE,
+      symbol = "none",
+      DataParams = ComponentsParams(DataParams(yAxis = 0, name = "Zero")),
+      LineStyleParams = LineStyleParams(type = "dashed", color = "#7D8794", width = 1),
+      LabelParams = LabelParams(show = FALSE)
+    )
   ),
   area_mixed = Areas(
     data = d, x = "step", y = "alpha", theme = "nocturne",
@@ -98,7 +90,10 @@ plots <- list(
     data = m, x = "period", y = "feature", value = "intensity", domain = c(-1, 1),
     theme = "nocturne", height = 540,
     TitleParams = TitleParams(text = "Signed supplied values"),
-    VisualMapParams = ramp,
+    VisualMapParams = VisualMapParams(
+      min = -1, max = 1, orient = "horizontal", left = "center", bottom = 8,
+      InRangeParams = InRangeParams(color = list("#3182bd", "#F8FAFC", "#ef6a55"))
+    ),
     ItemStyleParams = ItemStyleParams(borderWidth = 1, borderColor = "#18283D"),
     LabelParams = LabelParams(show = FALSE),
     LegendParams = LegendParams(show = FALSE)
@@ -116,7 +111,10 @@ plots <- list(
     x = "period", y = "feature", value = "intensity", domain = c(-1, 1),
     theme = "editorial", height = 540,
     TitleParams = TitleParams(text = "Readable supplied cell values"),
-    VisualMapParams = ramp,
+    VisualMapParams = VisualMapParams(
+      min = -1, max = 1, orient = "horizontal", left = "center", bottom = 8,
+      InRangeParams = InRangeParams(color = list("#3182bd", "#F8FAFC", "#ef6a55"))
+    ),
     LabelParams = LabelParams(show = TRUE),
     LegendParams = LegendParams(show = FALSE)
   )
@@ -134,7 +132,13 @@ plots$area_compact_card <- Areas(
   XAxisParams = XAxisParams(show = FALSE, SplitLineParams = SplitLineParams(show = FALSE)),
   YAxisParams = YAxisParams(show = FALSE, min = 97, max = 102, SplitLineParams = SplitLineParams(show = FALSE)),
   GridParams = GridParams(top = 90, bottom = 18, left = 16, right = 16),
-  MarkLineParams = zero_line(100),
+  MarkLineParams = MarkLineParams(
+    silent = TRUE,
+    symbol = "none",
+    DataParams = ComponentsParams(DataParams(yAxis = 100, name = NULL)),
+    LineStyleParams = LineStyleParams(type = "dashed", color = "#7D8794", width = 1),
+    LabelParams = LabelParams(show = FALSE)
+  ),
   GraphicParams = GraphicParams(
     type = "text", right = 22, top = 22,
     StyleParams = StyleParams(text = "\u22121.56%", fill = "#E65C70", font = "600 18px sans-serif")

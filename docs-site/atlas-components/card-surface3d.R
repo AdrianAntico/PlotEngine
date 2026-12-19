@@ -1,29 +1,7 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("card-surface3d.json", simplifyVector = FALSE)
-
-layers <- function(make, rows) {
-    build <- function(x) {
-        if (!is.null(x$style)) {
-            x$StyleParams <- do.call(StyleParams, x$style)
-            x$style <- NULL
-        }
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
-scene <- Grid3DParams(
-    show=FALSE,
-    left=0,
-    right=0,
-    top=5,
-    bottom=0,
-    boxDepth=100,
-    boxHeight=72,
-    boxWidth=175,
-    environment="#071127",
-    ViewControlParams=ViewControlParams(alpha=26, beta=-24, center=list(0, 0, 0), distance=234))
 delays <- data.table::as.data.table(lapply(marks$columns, unlist))
+
 chart <- Surface3D(
     data=delays,
     x="hour",
@@ -37,9 +15,39 @@ chart <- Surface3D(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=layers(GraphicParams, marks$graphic),
+    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+        if (!is.null(row$style)) {
+            row$StyleParams <- do.call(StyleParams, row$style)
+            row$style <- NULL
+        }
+        do.call(GraphicParams, row)
+    })),
+    Grid3DParams=Grid3DParams(
+        bottom=0,
+        boxDepth=100,
+        boxHeight=72,
+        boxWidth=175,
+        environment="#071127",
+        left=0,
+        right=0,
+        show=FALSE,
+        top=5,
+        ViewControlParams=ViewControlParams(alpha=26, beta=-24, center=list(0, 0, 0), distance=234)),
     LegendParams=LegendParams(show=FALSE),
-    MediaParams=MediaParams(OptionParams=OptionParams(Grid3DParams=scene), QueryParams=QueryParams(maxWidth=480)),
+    MediaParams=MediaParams(
+        OptionParams=OptionParams(
+            Grid3DParams=Grid3DParams(
+                bottom=0,
+                boxDepth=100,
+                boxHeight=72,
+                boxWidth=175,
+                environment="#071127",
+                left=0,
+                right=0,
+                show=FALSE,
+                top=5,
+                ViewControlParams=ViewControlParams(alpha=26, beta=-24, center=list(0, 0, 0), distance=234))),
+        QueryParams=QueryParams(maxWidth=480)),
     TitleParams=TitleParams(
         itemGap=8,
         left=17,
@@ -55,6 +63,5 @@ chart <- Surface3D(
         show=FALSE),
     XAxis3DParams=XAxis3DParams(max=21, min=6, show=FALSE, type="value"),
     YAxis3DParams=YAxis3DParams(max=12, min=1, show=FALSE, type="value"),
-    ZAxis3DParams=ZAxis3DParams(max=65, min=0, show=FALSE, type="value"),
-    Grid3DParams=scene)
+    ZAxis3DParams=ZAxis3DParams(max=65, min=0, show=FALSE, type="value"))
 Export(chart, "card-surface3d-r")

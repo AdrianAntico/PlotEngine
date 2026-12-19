@@ -21,51 +21,6 @@ def comparison(frame):
     best = data.sort("change", descending=True, maintain_order=True).head(2)
     months = " and ".join(best["month"])
     cyan, violet, coral, mint = "#54e7ff", "#bc9aff", "#ff708f", "#55f4bf"
-    group = pe.ComponentsParams
-
-    def text(size, color):
-        return pe.TextStyleParams(
-            fontSize=size, color=color, fontWeight="bold", textShadowBlur=0
-        )
-
-    def heading(title, subtitle, top, left="5%", size=28, color="#f2f7ff"):
-        return pe.TitleParams(
-            text=title,
-            subtext=subtitle,
-            left=left,
-            top=top,
-            itemGap=9,
-            TextStyleParams=text(size, color),
-            SubtextStyleParams=pe.SubtextStyleParams(fontSize=16, color="#bdcee8"),
-        )
-
-    def months_axis():
-        return pe.XAxisParams(
-            type="category",
-            data=data["month"].to_list(),
-            AxisTickParams=pe.AxisTickParams(show=False),
-            AxisLineParams=pe.AxisLineParams(show=False),
-            AxisLabelParams=pe.AxisLabelParams(
-                margin=13, fontSize=15, fontWeight="bold", color="#c8dbf6"
-            ),
-        )
-
-    def line(field, title, color):
-        return pe.SeriesParams(
-            type="line",
-            name=title,
-            data=data[field].to_list(),
-            symbol="circle",
-            symbolSize=9,
-            smooth=0.28,
-            ItemStyleParams=pe.ItemStyleParams(
-                color=color, borderWidth=2, borderColor="#081327"
-            ),
-            LineStyleParams=pe.LineStyleParams(
-                color=color, width=3.5, shadowBlur=9, shadowColor=color + "62"
-            ),
-            AreaStyleParams=pe.AreaStyleParams(color=color, opacity=0.04),
-        )
 
     bars = [
         dict(
@@ -86,55 +41,98 @@ def comparison(frame):
         height=590,
         backgroundColor="#061328",
         animation=False,
-        TitleParams=group(
-            heading(
-                "Counter takings",
-                f"{months} added {best['change'].sum()} of the {lead} extra units",
-                12,
+        TitleParams=pe.ComponentsParams(
+            pe.TitleParams(
+                text="Counter takings",
+                subtext=f"{months} added {best['change'].sum()} of the {lead} extra units",
+                left="5%",
+                top=12,
+                itemGap=9,
+                TextStyleParams=pe.TextStyleParams(
+                    fontSize=28, color="#f2f7ff", fontWeight="bold", textShadowBlur=0
+                ),
+                SubtextStyleParams=pe.SubtextStyleParams(fontSize=16, color="#bdcee8"),
             ),
-            heading(
-                f"{prior:,} → {total:,}",
-                f"{lead:+d} for the year   /   {lead / prior:+.1%}",
-                12,
-                "64%",
-                27,
-                mint,
+            pe.TitleParams(
+                text=f"{prior:,} → {total:,}",
+                subtext=f"{lead:+d} for the year   /   {lead / prior:+.1%}",
+                left="64%",
+                top=12,
+                itemGap=9,
+                TextStyleParams=pe.TextStyleParams(
+                    fontSize=27, color=mint, fontWeight="bold", textShadowBlur=0
+                ),
+                SubtextStyleParams=pe.SubtextStyleParams(fontSize=16, color="#bdcee8"),
             ),
-            heading(
-                "Monthly change  /  units above or below last year",
-                "",
-                544,
-                size=16,
-                color="#b7cde8",
+            pe.TitleParams(
+                text="Monthly change  /  units above or below last year",
+                subtext="",
+                left="5%",
+                top=544,
+                itemGap=9,
+                TextStyleParams=pe.TextStyleParams(
+                    fontSize=16, color="#b7cde8", fontWeight="bold", textShadowBlur=0
+                ),
+                SubtextStyleParams=pe.SubtextStyleParams(fontSize=16, color="#bdcee8"),
             ),
         ),
         LegendParams=pe.LegendParams(
             top=90,
             left="5%",
             data=["This year", "Last year"],
-            TextStyleParams=pe.TextStyleParams(
-                color="#ecf6ff", fontSize=16, fontWeight="bold"
-            ),
+            TextStyleParams=pe.TextStyleParams(color="#ecf6ff", fontSize=16, fontWeight="bold"),
         ),
         ToolboxParams=pe.ToolboxParams(show=False),
         TooltipParams=pe.TooltipParams(trigger="axis"),
-        GridParams=pe.GridParams(
-            top=133, height=394, left="7%", right="4%", containLabel=False
+        GridParams=pe.GridParams(top=133, height=394, left="7%", right="4%", containLabel=False),
+        XAxisParams=pe.XAxisParams(
+            type="category",
+            data=data["month"].to_list(),
+            AxisTickParams=pe.AxisTickParams(show=False),
+            AxisLineParams=pe.AxisLineParams(show=False),
+            AxisLabelParams=pe.AxisLabelParams(
+                margin=13, fontSize=15, fontWeight="bold", color="#c8dbf6"
+            ),
         ),
-        XAxisParams=months_axis(),
         YAxisParams=pe.YAxisParams(
             type="value",
             min=-40,
             max=80,
             interval=20,
             AxisLabelParams=pe.AxisLabelParams(fontSize=14, color="#adc5e6"),
-            SplitLineParams=pe.SplitLineParams(
-                LineStyleParams=pe.LineStyleParams(color="#263b59")
-            ),
+            SplitLineParams=pe.SplitLineParams(LineStyleParams=pe.LineStyleParams(color="#263b59")),
         ),
-        SeriesParams=group(
-            line("current", "This year", cyan),
-            line("prior", "Last year", violet),
+        SeriesParams=pe.ComponentsParams(
+            pe.SeriesParams(
+                type="line",
+                name="This year",
+                data=data["current"].to_list(),
+                symbol="circle",
+                symbolSize=9,
+                smooth=0.28,
+                ItemStyleParams=pe.ItemStyleParams(
+                    color=cyan, borderWidth=2, borderColor="#081327"
+                ),
+                LineStyleParams=pe.LineStyleParams(
+                    color=cyan, width=3.5, shadowBlur=9, shadowColor=cyan + "62"
+                ),
+                AreaStyleParams=pe.AreaStyleParams(color=cyan, opacity=0.04),
+            ),
+            pe.SeriesParams(
+                type="line",
+                name="Last year",
+                data=data["prior"].to_list(),
+                symbol="circle",
+                symbolSize=9,
+                smooth=0.28,
+                ItemStyleParams=pe.ItemStyleParams(
+                    color=violet, borderWidth=2, borderColor="#081327"
+                ),
+                LineStyleParams=pe.LineStyleParams(
+                    color=violet, width=3.5, shadowBlur=9, shadowColor=violet + "62"
+                ),
+                AreaStyleParams=pe.AreaStyleParams(color=violet, opacity=0.04),
+            ),
             pe.SeriesParams(
                 type="bar",
                 name="Change",

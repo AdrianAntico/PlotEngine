@@ -12,7 +12,7 @@ chart <- Areas(data, x = "Month", y = c("Observed", "Comparison"), theme = "noct
 
 support <- Bars(data, x = "Month", y = "Observed")
 
-chart <- Display(list(main = chart, support = support), layout = "main main support", breakpoints = ComponentsParams(DisplayBreakpointParams(700L,
-    c("main", "support"))), row_height = 340)
+chart <- Display(list(main = chart, support = support), layout = "main main support", breakpoints = ComponentsParams(DisplayBreakpointParams(max_width = 700L,
+    layout = c("main", "support"))), row_height = 340)
 
 chart

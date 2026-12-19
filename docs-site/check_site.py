@@ -45,10 +45,44 @@ def resolve(page, url):
     return target, unquote(parts.fragment)
 
 
+def check_public_settings(errors):
+    """Check current examples, including both language tabs and offline code."""
+    class Code(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.parts = []
+
+        def handle_data(self, data):
+            self.parts.append(data)
+
+    roots = [ROOT / name for name in ("inst/examples/plotengine", "inst/examples/visual-excellence-2",
+                                      "python/examples", "examples/applications", "docs-site/atlas-components",
+                                      "docs-site/real-world-gallery", "docs-site/docs")]
+    paths = [ROOT / name for name in ("README.md", "python/README.md")]
+    for folder in roots:
+        paths.extend(p for p in folder.rglob("*") if p.suffix in (".py", ".R", ".md"))
+    for path in paths:
+        source = path.read_text("utf8")
+        for match in re.finditer(r"\b(\w+Params)\s*=\s*(?:\w+::|pe\.)?(?:do\.call\(\s*)?(\w+)\s*([,(])", source):
+            key, ctor, separator = match.groups()
+            if ctor not in (key, "ComponentsParams", "NamedComponentsParams", "NULL", "None"):
+                errors.append(f"{path}: show {key} directly instead of {ctor}")
+        if re.search(r"DisplayBreakpointParams\(\s*\d", source):
+            errors.append(f"{path}: name max_width and layout")
+        if path.parent.name == "atlas-components":
+            fragment = Path(str(path) + ".fragment")
+            parsed = Code()
+            parsed.feed(fragment.read_text("utf8"))
+            parsed.close()
+            if "".join(parsed.parts) != source:
+                errors.append(f"{fragment}: code tab differs from downloadable recipe")
+
+
 def main():
     pages = {}
     graph = defaultdict(set)
     errors = []
+    check_public_settings(errors)
     checked = 0
     comparison = re.compile(
         r"\b(?:echarts4r|echarty|plotly|pyecharts|autoplots|vs|versus)\b|"

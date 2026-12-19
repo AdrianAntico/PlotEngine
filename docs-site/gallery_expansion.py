@@ -1,4 +1,5 @@
 """Author the expanded Live designs. The R/Python recipes remain unchanged."""
+
 from __future__ import annotations
 
 import argparse
@@ -16,7 +17,6 @@ EX = ROOT / "inst/examples/plotengine"
 NIGHT = "#071127"
 INK = "#e4efff"
 MUTED = "#a5bcdb"
-MANY = pe.ComponentsParams
 
 # One design direction per collection. Marks, guides and captions are then
 # authored for the geometry and data of the individual view.
@@ -86,15 +86,8 @@ ART = {
 }
 
 
-def paint(c0, c1):
-    return pe.ColorParams(type="linear", x=0, y=0, x2=0, y2=1,
-        ColorStopsParams=MANY(pe.ColorStopsParams(offset=0, color=c0),
-                              pe.ColorStopsParams(offset=1, color=c1)))
-
-
 def merge(a, b):
-    return "#" + "".join(f"{int(.48*int(a[i:i+2],16)+.52*int(b[i:i+2],16)):02x}"
-                         for i in (1, 3, 5))
+    return "#" + "".join(f"{int(.48*int(a[i:i+2],16)+.52*int(b[i:i+2],16)):02x}" for i in (1, 3, 5))
 
 
 def _targets(option, colors, observed):
@@ -108,52 +101,102 @@ def _targets(option, colors, observed):
         p = {"target": target}
         # Preserve explicit legend/category encodings for published observations.
         if kind == "line" and not observed:
-            p["LineStyleParams"] = pe.LineStyleParams(width=3.1, color=c, shadowBlur=9, shadowColor=c)
+            p["LineStyleParams"] = pe.LineStyleParams(
+                width=3.1, color=c, shadowBlur=9, shadowColor=c
+            )
             if series.get("areaStyle") is not None:
-                p["AreaStyleParams"] = pe.AreaStyleParams(ColorParams=paint(c, edge), opacity=.50)
+                p["AreaStyleParams"] = pe.AreaStyleParams(
+                    ColorParams=pe.ColorParams(
+                        type="linear",
+                        x=0,
+                        y=0,
+                        x2=0,
+                        y2=1,
+                        ColorStopsParams=pe.ComponentsParams(
+                            pe.ColorStopsParams(offset=0, color=c),
+                            pe.ColorStopsParams(offset=1, color=edge),
+                        ),
+                    ),
+                    opacity=0.50,
+                )
             p["ItemStyleParams"] = pe.ItemStyleParams(color=c)
         elif kind in {"bar", "pictorialBar"} and not observed:
-            p["ItemStyleParams"] = pe.ItemStyleParams(ColorParams=paint(c, edge),
-                borderRadius=3, borderColor=edge, borderWidth=.75, shadowBlur=4, shadowColor=edge)
-        elif kind in {"scatter", "effectScatter"} and not series.get("coordinateSystem") in {"geo","geo3D"} and not observed:
+            p["ItemStyleParams"] = pe.ItemStyleParams(
+                ColorParams=pe.ColorParams(
+                    type="linear",
+                    x=0,
+                    y=0,
+                    x2=0,
+                    y2=1,
+                    ColorStopsParams=pe.ComponentsParams(
+                        pe.ColorStopsParams(offset=0, color=c),
+                        pe.ColorStopsParams(offset=1, color=edge),
+                    ),
+                ),
+                borderRadius=3,
+                borderColor=edge,
+                borderWidth=0.75,
+                shadowBlur=4,
+                shadowColor=edge,
+            )
+        elif (
+            kind in {"scatter", "effectScatter"}
+            and not series.get("coordinateSystem") in {"geo", "geo3D"}
+            and not observed
+        ):
             if target == "supplied-compositions":
                 p["symbolSize"] = 5
-            p["ItemStyleParams"] = pe.ItemStyleParams(color=c, opacity=.86,
-                borderColor=edge, borderWidth=.75, shadowBlur=6, shadowColor=edge)
+            p["ItemStyleParams"] = pe.ItemStyleParams(
+                color=c,
+                opacity=0.86,
+                borderColor=edge,
+                borderWidth=0.75,
+                shadowBlur=6,
+                shadowColor=edge,
+            )
         elif kind == "scatter3D":
             p["symbolSize"] = 4 if target.endswith("orbit") else 7
-            p["ItemStyleParams"] = pe.ItemStyleParams(color=c, opacity=.83)
+            p["ItemStyleParams"] = pe.ItemStyleParams(color=c, opacity=0.83)
         elif kind == "funnel":
             p["ItemStyleParams"] = pe.ItemStyleParams(borderWidth=2, borderColor=NIGHT)
             p["LabelParams"] = pe.LabelParams(color="#ebf5ff", fontSize=12)
         elif kind in {"boxplot", "candlestick"} and not observed:
             p["ItemStyleParams"] = pe.ItemStyleParams(color=edge, borderColor=c, borderWidth=1.5)
         elif kind == "sunburst":
-            p.update(radius=["10%","87%"],center=["50%","50%"])
+            p.update(radius=["10%", "87%"], center=["50%", "50%"])
         elif kind == "gauge":
-            p.update(radius="91%",center=["50%","56%"])
+            p.update(radius="91%", center=["50%", "56%"])
         elif kind in {"graph", "tree"}:
-            if kind=="tree":
-                p.update(top=14,bottom=13,left=24,right=24)
-            p["LineStyleParams"] = pe.LineStyleParams(width=1.6, opacity=.66, color="#7f97d7")
+            if kind == "tree":
+                p.update(top=14, bottom=13, left=24, right=24)
+            p["LineStyleParams"] = pe.LineStyleParams(width=1.6, opacity=0.66, color="#7f97d7")
             if not observed:
                 p["ItemStyleParams"] = pe.ItemStyleParams(color=c, shadowBlur=10, shadowColor=edge)
         elif kind == "chord":
-            p.update(radius=["72%","84%"], center=["50%","50%"],
-                     LineStyleParams=pe.LineStyleParams(opacity=.74),
-                     LabelParams=pe.LabelParams(color=INK,fontSize=11))
+            p.update(
+                radius=["72%", "84%"],
+                center=["50%", "50%"],
+                LineStyleParams=pe.LineStyleParams(opacity=0.74),
+                LabelParams=pe.LabelParams(color=INK, fontSize=11),
+            )
         elif kind == "treemap":
-            p.update(top=11,left=11,right=11,bottom=31,squareRatio=1.15,
-                     LabelParams=pe.LabelParams(color=INK,fontSize=10,formatter="{b}"),
-                     UpperLabelParams=pe.UpperLabelParams(textBorderWidth=0,color=INK,height=14),
-                     ItemStyleParams=pe.ItemStyleParams(borderColor=NIGHT,borderWidth=1.5,gapWidth=2))
+            p.update(
+                top=11,
+                left=11,
+                right=11,
+                bottom=31,
+                squareRatio=1.15,
+                LabelParams=pe.LabelParams(color=INK, fontSize=10, formatter="{b}"),
+                UpperLabelParams=pe.UpperLabelParams(textBorderWidth=0, color=INK, height=14),
+                ItemStyleParams=pe.ItemStyleParams(borderColor=NIGHT, borderWidth=1.5, gapWidth=2),
+            )
         elif kind == "radar":
             p["LineStyleParams"] = pe.LineStyleParams(width=2.5)
-            p["AreaStyleParams"] = pe.AreaStyleParams(opacity=.23)
+            p["AreaStyleParams"] = pe.AreaStyleParams(opacity=0.23)
         elif kind == "parallel":
-            p["LineStyleParams"] = pe.LineStyleParams(width=1.65, opacity=.39, color=c)
+            p["LineStyleParams"] = pe.LineStyleParams(width=1.65, opacity=0.39, color=c)
         elif kind in {"line3D", "lines3D"}:
-            p["LineStyleParams"] = pe.LineStyleParams(width=5.5, opacity=.94, color=c)
+            p["LineStyleParams"] = pe.LineStyleParams(width=5.5, opacity=0.94, color=c)
         if len(p) > 1:
             out.append(pe.SeriesParams(**p))
     return out
@@ -181,14 +224,21 @@ def _leaf(chart, key, group, observed):
     if option.get("grid"):
         grids = option["grid"] if isinstance(option["grid"], list) else [option["grid"]]
         if len(grids) == 1:
-            kwargs["GridParams"] = pe.GridParams(top=20, bottom=57 if has_slider else 24,
-                left=24, right=22, containLabel=True)
+            kwargs["GridParams"] = pe.GridParams(
+                top=20, bottom=57 if has_slider else 24, left=24, right=22, containLabel=True
+            )
     legend = option.get("legend")
-    if legend and (isinstance(legend, dict) or len(legend)==1):
-        kwargs["LegendParams"] = pe.LegendParams(bottom=1, top="auto", left="center",
-            type="scroll", TextStyleParams=pe.TextStyleParams(color=MUTED, fontSize=10),
-            itemWidth=11, itemHeight=7)
-    if option.get("grid3D") and key in {"path3d","bar3d","points3d","vectors3d","surfaceviews"}:
+    if legend and (isinstance(legend, dict) or len(legend) == 1):
+        kwargs["LegendParams"] = pe.LegendParams(
+            bottom=1,
+            top="auto",
+            left="center",
+            type="scroll",
+            TextStyleParams=pe.TextStyleParams(color=MUTED, fontSize=10),
+            itemWidth=11,
+            itemHeight=7,
+        )
+    if option.get("grid3D") and key in {"path3d", "bar3d", "points3d", "vectors3d", "surfaceviews"}:
         camera = {
             "bar3d": (32, -31, 132, 124, 76, 51),
             "path3d": (17, -24, 125, 114, 80, 74),
@@ -196,65 +246,149 @@ def _leaf(chart, key, group, observed):
             "vectors3d": (25, -32, 130, 100, 91, 73),
             "surfaceviews": (35, -28, 135, 117, 89, 59),
         }[key]
-        alpha,beta,size,width,depth,height = camera
-        kwargs["Grid3DParams"] = pe.Grid3DParams(top=0, bottom=0, left=0, right=0,
-            width="100%", height="100%", boxWidth=width, boxDepth=depth, boxHeight=height,
+        alpha, beta, size, width, depth, height = camera
+        kwargs["Grid3DParams"] = pe.Grid3DParams(
+            top=0,
+            bottom=0,
+            left=0,
+            right=0,
+            width="100%",
+            height="100%",
+            boxWidth=width,
+            boxDepth=depth,
+            boxHeight=height,
             AxisTickParams=pe.AxisTickParams(show=False),
             AxisLabelParams=pe.AxisLabelParams(color=MUTED, fontSize=10),
             SplitLineParams=pe.SplitLineParams(LineStyleParams=pe.LineStyleParams(color="#253654")),
-            ViewControlParams=pe.ViewControlParams(alpha=alpha,beta=beta,projection="orthographic",
-                orthographicSize=size,minOrthographicSize=35,maxOrthographicSize=260,rotateMouseButton="left"))
+            ViewControlParams=pe.ViewControlParams(
+                alpha=alpha,
+                beta=beta,
+                projection="orthographic",
+                orthographicSize=size,
+                minOrthographicSize=35,
+                maxOrthographicSize=260,
+                rotateMouseButton="left",
+            ),
+        )
     if option.get("polar"):
-        kwargs["PolarParams"] = pe.PolarParams(radius="81%", center=["50%","50%"])
+        kwargs["PolarParams"] = pe.PolarParams(radius="81%", center=["50%", "50%"])
     if option.get("radar"):
-        kwargs["RadarParams"] = pe.RadarParams(radius="70%", center=["50%","49%"])
+        kwargs["RadarParams"] = pe.RadarParams(radius="70%", center=["50%", "49%"])
     if option.get("parallel"):
-        kwargs["ParallelParams"] = pe.ParallelParams(top=38,bottom=35,left=40,right=36)
+        kwargs["ParallelParams"] = pe.ParallelParams(top=38, bottom=35, left=40, right=36)
     if option.get("singleAxis"):
-        kwargs["SingleAxisParams"] = pe.SingleAxisParams(top=20,bottom=28,left=18,right=18)
+        kwargs["SingleAxisParams"] = pe.SingleAxisParams(top=20, bottom=28, left=18, right=18)
     if key == "ternary":
-        kw = lambda w: pe.GridParams(top=22,left="center",right="auto",bottom="auto",
-                                    width=w,height=round(w/1.18),containLabel=False,outerBoundsMode="none")
-        kwargs["GridParams"] = kw(364)
-        kwargs["MediaParams"] = MANY(pe.MediaParams(
-            QueryParams=pe.QueryParams(maxWidth=430),OptionParams=pe.OptionParams(GridParams=kw(270))))
-    if key in {"treemap","sunburst"} and not observed:
-        kwargs["MediaParams"]=None
-    if key=="surfaceviews" and any(v.get("id")=="supplied-section" for v in option.get("series", [])):
-        kwargs["TitleParams"]=pe.TitleParams(show=True,left=12,top=0,
-             TextStyleParams=pe.TextStyleParams(fontSize=13,color=INK),
-             SubtextStyleParams=pe.SubtextStyleParams(fontSize=10,color=MUTED))
-        kwargs["GridParams"]=pe.GridParams(top=50,left=25,right=20,bottom=24,containLabel=True)
+
+        kwargs["GridParams"] = pe.GridParams(
+            top=22,
+            left="center",
+            right="auto",
+            bottom="auto",
+            width=364,
+            height=round(364 / 1.18),
+            containLabel=False,
+            outerBoundsMode="none",
+        )
+        kwargs["MediaParams"] = pe.ComponentsParams(
+            pe.MediaParams(
+                QueryParams=pe.QueryParams(maxWidth=430),
+                OptionParams=pe.OptionParams(
+                    GridParams=pe.GridParams(
+                        top=22,
+                        left="center",
+                        right="auto",
+                        bottom="auto",
+                        width=270,
+                        height=round(270 / 1.18),
+                        containLabel=False,
+                        outerBoundsMode="none",
+                    )
+                ),
+            )
+        )
+    if key in {"treemap", "sunburst"} and not observed:
+        kwargs["MediaParams"] = None
+    if key == "surfaceviews" and any(
+        v.get("id") == "supplied-section" for v in option.get("series", [])
+    ):
+        kwargs["TitleParams"] = pe.TitleParams(
+            show=True,
+            left=12,
+            top=0,
+            TextStyleParams=pe.TextStyleParams(fontSize=13, color=INK),
+            SubtextStyleParams=pe.SubtextStyleParams(fontSize=10, color=MUTED),
+        )
+        kwargs["GridParams"] = pe.GridParams(
+            top=50, left=25, right=20, bottom=24, containLabel=True
+        )
     if key == "forest":
-        kwargs["GraphicParams"] = MANY()
+        kwargs["GraphicParams"] = pe.ComponentsParams()
     if key == "calendar":
         kwargs["CalendarParams"] = pe.CalendarParams(
-            orient="horizontal",top=47,bottom=78,left=45,right=22,
-            cellSize=["auto","auto"])
-    if key in {"matrixheatmap","calendar","bar3d","surfaceviews"} and (option.get("visualMap") or key=="bar3d"):
+            orient="horizontal", top=47, bottom=78, left=45, right=22, cellSize=["auto", "auto"]
+        )
+    if key in {"matrixheatmap", "calendar", "bar3d", "surfaceviews"} and (
+        option.get("visualMap") or key == "bar3d"
+    ):
         kwargs["VisualMapParams"] = pe.VisualMapParams(
-            **({"show":False,"min":0,"max":22,"dimension":2} if key=="bar3d" else {}),
-            InRangeParams=pe.InRangeParams(color=(["#502092","#864be8","#122a55","#25a5dc","#94fff0"]
-                if key=="surfaceviews" else ["#253180","#7854f1","#39c9f8","#a3ffdb"])))
+            **({"show": False, "min": 0, "max": 22, "dimension": 2} if key == "bar3d" else {}),
+            InRangeParams=pe.InRangeParams(
+                color=(
+                    ["#502092", "#864be8", "#122a55", "#25a5dc", "#94fff0"]
+                    if key == "surfaceviews"
+                    else ["#253180", "#7854f1", "#39c9f8", "#a3ffdb"]
+                )
+            ),
+        )
     if option.get("geo"):
-        zoom = {"geopoints":1.21,"geobubbles":1.21,"georoutes":1.21,"choropleth":1.18,
-                "earthquakes":1.12,"longevity":1.12}
-        kwargs["GeoParams"] = pe.GeoParams(top=13, bottom=18, left=12, right=12,
-            **({"layoutCenter":["50%","48%"],"layoutSize":"100%","zoom":zoom[key]} if key in zoom else {}),
-            ItemStyleParams=pe.ItemStyleParams(areaColor="#17264a", borderColor="#586f9a", borderWidth=.6),
-            EmphasisParams=pe.EmphasisParams(ItemStyleParams=pe.ItemStyleParams(areaColor="#375c82")))
+        zoom = {
+            "geopoints": 1.21,
+            "geobubbles": 1.21,
+            "georoutes": 1.21,
+            "choropleth": 1.18,
+            "earthquakes": 1.12,
+            "longevity": 1.12,
+        }
+        kwargs["GeoParams"] = pe.GeoParams(
+            top=13,
+            bottom=18,
+            left=12,
+            right=12,
+            **(
+                {"layoutCenter": ["50%", "48%"], "layoutSize": "100%", "zoom": zoom[key]}
+                if key in zoom
+                else {}
+            ),
+            ItemStyleParams=pe.ItemStyleParams(
+                areaColor="#17264a", borderColor="#586f9a", borderWidth=0.6
+            ),
+            EmphasisParams=pe.EmphasisParams(
+                ItemStyleParams=pe.ItemStyleParams(areaColor="#375c82")
+            ),
+        )
     if key == "carbon":
-        kwargs["GridParams"] = pe.GridParams(top=18,bottom=58,left=45,right=20,containLabel=True)
+        kwargs["GridParams"] = pe.GridParams(
+            top=18, bottom=58, left=45, right=20, containLabel=True
+        )
     if key == "transitions":
-        kwargs["LineStyleParams"] = pe.LineStyleParams(width=2.8,color="#b18cff",opacity=.8,curveness=.19)
+        kwargs["LineStyleParams"] = pe.LineStyleParams(
+            width=2.8, color="#b18cff", opacity=0.8, curveness=0.19
+        )
     mark = _targets(option, colors, observed)
     if mark:
-        kwargs["SeriesParams"] = MANY(*mark)
+        kwargs["SeriesParams"] = pe.ComponentsParams(*mark)
     # World charts already carry named colors and meaningful scales. Keep them,
     # while giving the demo samples a coordinated dark presentation palette.
     if not observed:
-        kwargs["theme"] = pe.Theme("gallery-"+key, extends="nocturne", background=NIGHT,
-                                   foreground=INK, colors=list(colors), grid_color="#243753")
+        kwargs["theme"] = pe.Theme(
+            "gallery-" + key,
+            extends="nocturne",
+            background=NIGHT,
+            foreground=INK,
+            colors=list(colors),
+            grid_color="#243753",
+        )
     return pe.Update(chart, **kwargs)
 
 
@@ -262,19 +396,18 @@ def authored_chart(chart, key, group):
     if key in DESIGNED:
         chart = DESIGNED[key]()
     option = pe.PlotOption(chart)
-    is_world = group=="Real data"
+    is_world = group == "Real data"
     if isinstance(option, list):
         # Retain panel structure and spatial bindings. Style panels individually.
         for index, child in enumerate(chart.charts):
-            chart = pe.Update(chart, view=index, replacement=_leaf(
-                child, key, group, is_world))
+            chart = pe.Update(chart, view=index, replacement=_leaf(child, key, group, is_world))
         return chart
     return _leaf(chart, key, group, is_world)
 
 
 @lru_cache(maxsize=1)
 def world_programs():
-    return runpy.run_path(str(SITE/"real-world-gallery/gallery.py"))
+    return runpy.run_path(str(SITE / "real-world-gallery/gallery.py"))
 
 
 def world_chart(key):
@@ -282,29 +415,37 @@ def world_chart(key):
     fn = env[key]
     if key in {"earthquakes", "storms", "longevity"}:
         path = EX / "domains/ne_110m_admin_0_countries.geojson"
-        atlas = pe.MapDefinition("Natural Earth 1:110m countries", json.loads(path.read_text(encoding="utf8")))
+        atlas = pe.MapDefinition(
+            "Natural Earth 1:110m countries", json.loads(path.read_text(encoding="utf8"))
+        )
         return fn(atlas)
     return fn()
 
 
 def example_sources():
-    atlas = json.loads((EX/"atlas/BUILD-MANIFEST.json").read_text(encoding="utf8"))["images"]
-    native = json.loads((EX/"domains/CAPABILITIES.json").read_text(encoding="utf8"))["types"]
-    sources = {r["family"]: ROOT/r["source"] for r in atlas if r.get("family") and
-               r.get("stage")=="customized" and r.get("language")=="python"}
-    sources.update({Path(r["python"]).stem.lower():ROOT/r["python"] for r in native})
+    atlas = json.loads((EX / "atlas/BUILD-MANIFEST.json").read_text(encoding="utf8"))["images"]
+    native = json.loads((EX / "domains/CAPABILITIES.json").read_text(encoding="utf8"))["types"]
+    sources = {
+        r["family"]: ROOT / r["source"]
+        for r in atlas
+        if r.get("family") and r.get("stage") == "customized" and r.get("language") == "python"
+    }
+    sources.update({Path(r["python"]).stem.lower(): ROOT / r["python"] for r in native})
     return sources
 
 
 if __name__ == "__main__":
     from explorer_build import GROUPS, WORLD
-    parser=argparse.ArgumentParser(description=__doc__)
+
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("design", choices=ART)
     parser.add_argument("output", type=Path)
-    args=parser.parse_args()
+    args = parser.parse_args()
     if args.design in {w[0] for w in WORLD}:
-        chart=authored_chart(world_chart(args.design), args.design, "Real data")
+        chart = authored_chart(world_chart(args.design), args.design, "Real data")
     else:
-        group, = [g for g,names in GROUPS.items() if args.design in names.split()]
-        chart=authored_chart(runpy.run_path(str(example_sources()[args.design]))["chart"], args.design, group)
-    pe.Export(chart,args.output)
+        (group,) = [g for g, names in GROUPS.items() if args.design in names.split()]
+        chart = authored_chart(
+            runpy.run_path(str(example_sources()[args.design]))["chart"], args.design, group
+        )
+    pe.Export(chart, args.output)

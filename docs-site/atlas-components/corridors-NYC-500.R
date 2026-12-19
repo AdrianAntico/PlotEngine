@@ -1,33 +1,30 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("corridors-NYC-500.json", simplifyVector = FALSE)
 
-layers <- function(make, rows) {
-    build <- function(x) {
-        if (!is.null(x$itemStyle)) {
-            x$ItemStyleParams <- do.call(ItemStyleParams, x$itemStyle)
-            x$itemStyle <- NULL
-        }
-        if (!is.null(x$lineStyle)) {
-            x$LineStyleParams <- do.call(LineStyleParams, x$lineStyle)
-            x$lineStyle <- NULL
-        }
-        if (!is.null(x$style)) {
-            x$StyleParams <- do.call(StyleParams, x$style)
-            x$style <- NULL
-        }
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
 chart <- NativeChart(
-    SeriesParams=layers(SeriesParams, marks$series),
+    SeriesParams=do.call(ComponentsParams, lapply(marks$series, function(row) {
+        if (!is.null(row$itemStyle)) {
+            row$ItemStyleParams <- do.call(ItemStyleParams, row$itemStyle)
+            row$itemStyle <- NULL
+        }
+        if (!is.null(row$lineStyle)) {
+            row$LineStyleParams <- do.call(LineStyleParams, row$lineStyle)
+            row$lineStyle <- NULL
+        }
+        do.call(SeriesParams, row)
+    })),
     width=1040,
     height=608,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=layers(GraphicParams, marks$graphic),
+    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+        if (!is.null(row$style)) {
+            row$StyleParams <- do.call(StyleParams, row$style)
+            row$style <- NULL
+        }
+        do.call(GraphicParams, row)
+    })),
     GridParams=GridParams(containLabel=FALSE, height=608, left=0, top=0, width=1040),
     LegendParams=LegendParams(show=FALSE),
     ToolboxParams=ToolboxParams(show=FALSE),

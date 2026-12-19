@@ -1,17 +1,6 @@
 <code class="language-r">library<span class="hljs-punctuation">(</span>PlotEngine<span class="hljs-punctuation">)</span>
 marks <span class="hljs-operator">&lt;-</span> jsonlite<span class="hljs-operator">::</span>read_json<span class="hljs-punctuation">(</span><span class="hljs-string">"card-calendar.json"</span><span class="hljs-punctuation">,</span> simplifyVector <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span>
 
-layers <span class="hljs-operator">&lt;-</span> <span class="hljs-keyword">function</span><span class="hljs-punctuation">(</span>make<span class="hljs-punctuation">,</span> rows<span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
-    build <span class="hljs-operator">&lt;-</span> <span class="hljs-keyword">function</span><span class="hljs-punctuation">(</span>x<span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-keyword">if</span> <span class="hljs-punctuation">(</span><span class="hljs-operator">!</span><span class="hljs-built_in">is.null</span><span class="hljs-punctuation">(</span>x<span class="hljs-operator">$</span>style<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
-            x<span class="hljs-operator">$</span>StyleParams <span class="hljs-operator">&lt;-</span> do.call<span class="hljs-punctuation">(</span>StyleParams<span class="hljs-punctuation">,</span> x<span class="hljs-operator">$</span>style<span class="hljs-punctuation">)</span>
-            x<span class="hljs-operator">$</span>style <span class="hljs-operator">&lt;-</span> <span class="hljs-literal">NULL</span>
-        <span class="hljs-punctuation">}</span>
-        do.call<span class="hljs-punctuation">(</span>make<span class="hljs-punctuation">,</span> x<span class="hljs-punctuation">)</span>
-    <span class="hljs-punctuation">}</span>
-    do.call<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-punctuation">,</span> lapply<span class="hljs-punctuation">(</span>rows<span class="hljs-punctuation">,</span> build<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>
-<span class="hljs-punctuation">}</span>
-
 chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punctuation">(</span>
     SeriesParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>SeriesParams<span class="hljs-punctuation">(</span>coordinateSystem<span class="hljs-operator">=</span><span class="hljs-string">"calendar"</span><span class="hljs-punctuation">,</span> data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span> type<span class="hljs-operator">=</span><span class="hljs-string">"heatmap"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     width<span class="hljs-operator">=</span><span class="hljs-number">480</span><span class="hljs-punctuation">,</span>
@@ -30,7 +19,13 @@ chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punc
         SplitLineParams<span class="hljs-operator">=</span>SplitLineParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
         top<span class="hljs-operator">=</span><span class="hljs-number">110</span><span class="hljs-punctuation">,</span>
         YearLabelParams<span class="hljs-operator">=</span>YearLabelParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-    GraphicParams<span class="hljs-operator">=</span>layers<span class="hljs-punctuation">(</span>GraphicParams<span class="hljs-punctuation">,</span> marks<span class="hljs-operator">$</span>graphic<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    GraphicParams<span class="hljs-operator">=</span>do.call<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-punctuation">,</span> lapply<span class="hljs-punctuation">(</span>marks<span class="hljs-operator">$</span>graphic<span class="hljs-punctuation">,</span> <span class="hljs-keyword">function</span><span class="hljs-punctuation">(</span>row<span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-punctuation">(</span><span class="hljs-operator">!</span><span class="hljs-built_in">is.null</span><span class="hljs-punctuation">(</span>row<span class="hljs-operator">$</span>style<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
+            row<span class="hljs-operator">$</span>StyleParams <span class="hljs-operator">&lt;-</span> do.call<span class="hljs-punctuation">(</span>StyleParams<span class="hljs-punctuation">,</span> row<span class="hljs-operator">$</span>style<span class="hljs-punctuation">)</span>
+            row<span class="hljs-operator">$</span>style <span class="hljs-operator">&lt;-</span> <span class="hljs-literal">NULL</span>
+        <span class="hljs-punctuation">}</span>
+        do.call<span class="hljs-punctuation">(</span>GraphicParams<span class="hljs-punctuation">,</span> row<span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     LegendParams<span class="hljs-operator">=</span>LegendParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     TitleParams<span class="hljs-operator">=</span>TitleParams<span class="hljs-punctuation">(</span>
         itemGap<span class="hljs-operator">=</span><span class="hljs-number">8</span><span class="hljs-punctuation">,</span>

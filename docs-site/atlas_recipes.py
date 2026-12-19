@@ -58,35 +58,56 @@ def author(key, plot, r):
             elif isinstance(v, Raw):
                 val = str(v)
             elif isinstance(v, list) and r:
-                val = (
-                    "list("
-                    + ", ".join(json.dumps(x, ensure_ascii=False) for x in v)
-                    + ")"
-                )
+                val = "list(" + ", ".join(json.dumps(x, ensure_ascii=False) for x in v) + ")"
             elif r:
                 val = (
                     "NULL"
                     if v is None
-                    else str(v).upper()
-                    if isinstance(v, bool)
-                    else json.dumps(v, ensure_ascii=True)
+                    else str(v).upper() if isinstance(v, bool) else json.dumps(v, ensure_ascii=True)
                 )
             else:
                 val = repr(v)
             params.append(k + "=" + val)
         indent = "    " * (level + 1)
         glue = ",\n" + indent if level == 0 or sum(map(len, params)) > 85 else ", "
-        return (
-            host
-            + cls
-            + "("
-            + ("\n" + indent if "\n" in glue else "")
-            + glue.join(params)
-            + ")"
-        )
+        return host + cls + "(" + ("\n" + indent if "\n" in glue else "") + glue.join(params) + ")"
 
     class Raw(str):
         pass
+
+    def components(name, key, rows, depth):
+        # Keep typed constructors visible even for large, data-driven groups.
+        pad = "    " * depth
+        nested = sorted({k for row in rows for k, v in row.items() if isinstance(v, dict)})
+        lines = []
+        if r:
+            lines.append(f"do.call(ComponentsParams, lapply(marks${key}, function(row) {{")
+            for k in nested:
+                param = k[0].upper() + k[1:] + "Params"
+                lines.extend(
+                    [
+                        f"    if (!is.null(row${k})) {{",
+                        f"        row${param} <- do.call({param}, row${k})",
+                        f"        row${k} <- NULL",
+                        "    }",
+                    ]
+                )
+            lines.extend([f"    do.call({name}, row)", "}))"])
+        else:
+            lines.extend(["pe.ComponentsParams(*(", f"    pe.{name}("])
+            if nested:
+                lines.append(
+                    f"        **{{key: value for key, value in row.items() if key not in {tuple(nested)!r}}},"
+                )
+                for k in nested:
+                    param = k[0].upper() + k[1:] + "Params"
+                    lines.append(
+                        f'        **({{"{param}": pe.{param}(**row["{k}"])}} if "{k}" in row else {{}}),'
+                    )
+            else:
+                lines.append("        **row")
+            lines.extend([f'    ) for row in marks["{key}"]', "))"])
+        return Raw(("\n" + pad).join(lines))
 
     inputs = {}
     args = dict(width=plot.width, height=plot.height, theme=spec["design"])
@@ -111,11 +132,7 @@ def author(key, plot, r):
             if len(items) > 5 or k == "graphic":
                 inputs[k] = items
                 name = k[0].upper() + k[1:] + "Params"
-                args[name] = Raw(
-                    f"layers({name}, marks${k})"
-                    if r
-                    else f'layers(pe.{name}, marks["{k}"])'
-                )
+                args[name] = components(name, k, items, 1)
                 continue
             for i, item in enumerate(items):
                 if "data" in item:
@@ -127,11 +144,7 @@ def author(key, plot, r):
                         ref = sub + str(i + 1)
                         inputs[ref] = item.pop(sub)
                         name = sub.capitalize() + "Params"
-                        item[name] = Raw(
-                            f"layers({name}, marks${ref})"
-                            if r
-                            else f'layers(pe.{name}, marks["{ref}"])'
-                        )
+                        item[name] = components(name, ref, inputs[ref], 2)
         args[k] = v
     args = (
         {"SeriesParams": args.pop("SeriesParams"), **args}
@@ -145,55 +158,21 @@ def author(key, plot, r):
         # Both runtimes supply geometry identity and layout metadata.
         args["series"][0].pop("id")
         args["series"][0].pop("viHeaderAuto", None)
-        scene = emit("Grid3DParams", args.pop("grid3D"))
-        args["Grid3DParams"] = Raw("scene")
-        args["media"]["option"] = {"Grid3DParams": Raw("scene")}
+        args["media"]["option"] = {"grid3D": args["grid3D"]}
         args = {"data": Raw("delays"), **spec["mapping"], **args}
     call = emit("NativeChart" if family == "native" else family, args)
-    # Emit only the nested settings these repeated marks actually use.
-    nested = sorted(
-        {
-            k
-            for name, rows in inputs.items()
-            if name in {"graphic", "series", "links1", "nodes1", "edges1"}
-            for row in rows
-            for k, v in row.items()
-            if isinstance(v, dict)
-        }
-    )
     if r:
-        head = f'library(PlotEngine)\nmarks <- jsonlite::read_json("{path}", simplifyVector = FALSE)\n'
-        helper = "\nlayers <- function(make, rows) {\n    build <- function(x) {\n"
-        for k in nested:
-            param = k[0].upper() + k[1:] + "Params"
-            helper += f"        if (!is.null(x${k})) {{\n            x${param} <- do.call({param}, x${k})\n            x${k} <- NULL\n        }}\n"
-        helper += "        do.call(make, x)\n    }\n    do.call(ComponentsParams, lapply(rows, build))\n}\n"
-        code = (
-            head
-            + (helper if "layers(" in call else "")
-            + "\nchart <- "
-            + call
-            + f'\nExport(chart, "{key}-r")'
+        head = (
+            f'library(PlotEngine)\nmarks <- jsonlite::read_json("{path}", simplifyVector = FALSE)\n'
         )
+        if family == "Surface3D":
+            head += "delays <- data.table::as.data.table(lapply(marks$columns, unlist))\n"
+        code = head + f'\nchart <- {call}\nExport(chart, "{key}-r")'
     else:
         head = f'import json\nimport plotengine as pe\n\nwith open("{path}", encoding="utf-8") as f:\n    marks = json.load(f)\n'
-        helper = "\ndef layers(make, rows):\n    def build(**x):\n"
-        for k in nested:
-            param = k[0].upper() + k[1:] + "Params"
-            helper += f'        if "{k}" in x:\n            x["{param}"] = pe.{param}(**x.pop("{k}"))\n'
-        helper += "        return make(**x)\n    return pe.ComponentsParams(*(build(**row) for row in rows))\n"
-        code = (
-            head
-            + (helper if "layers(" in call else "")
-            + "\nchart = "
-            + call
-            + f'\npe.Export(chart, "{key}-python")'
-        )
-    if family == "Surface3D":
-        if r:
-            code = code.replace("chart <- ", "scene <- " + scene + "\ndelays <- data.table::as.data.table(lapply(marks$columns, unlist))\nchart <- ")
-        else:
-            code = "import polars as pl\n" + code.replace("chart = ", 'scene = ' + scene + '\ndelays = pl.DataFrame(marks["columns"])\nchart = ')
+        if family == "Surface3D":
+            head = "import polars as pl\n" + head + 'delays = pl.DataFrame(marks["columns"])\n'
+        code = head + f'\nchart = {call}\npe.Export(chart, "{key}-python")'
     return code, inputs
 
 

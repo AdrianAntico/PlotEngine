@@ -1,17 +1,6 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("card-lines.json", simplifyVector = FALSE)
 
-layers <- function(make, rows) {
-    build <- function(x) {
-        if (!is.null(x$style)) {
-            x$StyleParams <- do.call(StyleParams, x$style)
-            x$style <- NULL
-        }
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
         AreaStyleParams=AreaStyleParams(color="#ac87ff", opacity=0.11),
@@ -33,7 +22,13 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=layers(GraphicParams, marks$graphic),
+    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+        if (!is.null(row$style)) {
+            row$StyleParams <- do.call(StyleParams, row$style)
+            row$style <- NULL
+        }
+        do.call(GraphicParams, row)
+    })),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

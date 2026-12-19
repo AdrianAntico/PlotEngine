@@ -22,8 +22,6 @@ OUT = Path(__file__).resolve().parent / "docs/images/showcase"
 BG = "#071127"
 BLUE, ICE, MINT, PURPLE, CORAL, GOLD = (
     "#3986ff", "#64e5ff", "#34f3c0", "#a07aff", "#ff5889", "#ffb969")
-S = pe.SeriesParams
-many = pe.ComponentsParams
 sin, cos, exp, pi = math.sin, math.cos, math.exp, math.pi
 
 
@@ -41,7 +39,7 @@ def ramp(colors, t):
 def chart(series, **options):
     return pe.NativeChart(backgroundColor=BG, animation=False, LegendParams=pe.LegendParams(show=False), height=options.pop("height",240),
                           ToolboxParams=pe.ToolboxParams(show=False),
-                          SeriesParams=many(*series), **options)
+                          SeriesParams=pe.ComponentsParams(*series), **options)
 
 
 def xy(series, xmax, ymax, pad=24, **options):
@@ -51,7 +49,7 @@ def xy(series, xmax, ymax, pad=24, **options):
 
 
 def curve(data, color, width, opacity=1, glow=0):
-    return S(type="line", data=data, showSymbol=False,
+    return pe.SeriesParams(type="line", data=data, showSymbol=False,
              LineStyleParams=pe.LineStyleParams(color=color, width=width, opacity=opacity,
                                                 shadowBlur=glow, shadowColor=color))
 
@@ -59,7 +57,7 @@ def curve(data, color, width, opacity=1, glow=0):
 def hero():
     # An interference pattern. Each line is a sampled function of x and phase.
     rng = random.Random(31)
-    series = [S(type="scatter", data=[[rng.uniform(0,100), rng.uniform(0,100)] for _ in range(340)],
+    series = [pe.SeriesParams(type="scatter", data=[[rng.uniform(0,100), rng.uniform(0,100)] for _ in range(340)],
                 symbolSize=1.4, ItemStyleParams=pe.ItemStyleParams(color=ICE, opacity=.32))]
     for j in range(65):
         t = j/64
@@ -90,7 +88,7 @@ def lines():
 def bars():
     series = []
     for j,c in enumerate([BLUE,ICE,MINT]):
-        series.append(S(type="bar", stack="layers", barWidth=15,
+        series.append(pe.SeriesParams(type="bar", stack="layers", barWidth=15,
                         data=[round(6+23*(1+sin(.45*i+j*1.6))*.5+27*exp(-((i-12)/3)**2)) for i in range(19)],
                         ItemStyleParams=pe.ItemStyleParams(color=c,borderColor=BG,borderWidth=1)))
     return chart(series, XAxisParams=pe.XAxisParams(type="category",show=False,data=list(range(19))),
@@ -108,7 +106,7 @@ def points():
             r=rng.gauss(4+5.1*t,1.6)
             a=t+j*2*pi/3
             values.append([50+1.22*r*cos(a),33+r*.84*sin(a)])
-        series.append(S(type="scatter",data=values,symbolSize=5.7,
+        series.append(pe.SeriesParams(type="scatter",data=values,symbolSize=5.7,
                         ItemStyleParams=pe.ItemStyleParams(color=c,opacity=.92)))
     return xy(series,100,66,16)
 
@@ -116,7 +114,7 @@ def points():
 def heatmap():
     data=[[x,y,sin(.46*x+.63*y)+cos(.64*x-.48*y)+.4*cos(x*y)]
           for x in range(26) for y in range(14)]
-    return chart([S(type="heatmap",data=data,ItemStyleParams=pe.ItemStyleParams(borderColor=BG,borderWidth=2))],
+    return chart([pe.SeriesParams(type="heatmap",data=data,ItemStyleParams=pe.ItemStyleParams(borderColor=BG,borderWidth=2))],
         XAxisParams=pe.XAxisParams(type="category",show=False,data=list(range(26))),
         YAxisParams=pe.YAxisParams(type="category",show=False,data=list(range(14))),
         GridParams=pe.GridParams(top=20,bottom=20,left=20,right=20),
@@ -131,8 +129,8 @@ def pie():
         c=ramp([MINT,ICE,BLUE,PURPLE,CORAL,GOLD,MINT],i/28)
         sectors.append(pe.DataParams(name=str(i),value=8+3.5*sin(angle*3+.8)+2.1*cos(angle*5),
                                      ItemStyleParams=pe.ItemStyleParams(color=c)))
-    return chart([S(type="pie",roseType="area",radius=["21%","89%"],padAngle=1.6,
-                    DataParams=many(*sectors),LabelParams=pe.LabelParams(show=False))])
+    return chart([pe.SeriesParams(type="pie",roseType="area",radius=["21%","89%"],padAngle=1.6,
+                    DataParams=pe.ComponentsParams(*sectors),LabelParams=pe.LabelParams(show=False))])
 
 
 def sankey():
@@ -141,8 +139,8 @@ def sankey():
     nodes=[pe.DataParams(name=n,ItemStyleParams=pe.ItemStyleParams(color=c)) for n,c in zip(names,colors)]
     flows=["AD6","AE3","BD1","BE5","BF2","CE2","CF4","DG5","DH2","EG7","EH3","FG1","FH5"]
     links=[pe.LinksParams(source=a,target=b,value=int(n)) for a,b,n in flows]
-    return chart([S(type="sankey",left=24,right=24,top=24,bottom=24,nodeWidth=10,nodeGap=18,
-                    DataParams=many(*nodes),LinksParams=many(*links),
+    return chart([pe.SeriesParams(type="sankey",left=24,right=24,top=24,bottom=24,nodeWidth=10,nodeGap=18,
+                    DataParams=pe.ComponentsParams(*nodes),LinksParams=pe.ComponentsParams(*links),
                     LineStyleParams=pe.LineStyleParams(color="gradient",opacity=.78,curveness=.55),
                     LabelParams=pe.LabelParams(show=False))])
 
@@ -163,8 +161,8 @@ def network():
                     links.append(pe.LinksParams(source=str(30*j+k),target=name))
             if j and i%4==0:
                 links.append(pe.LinksParams(source=str(30*(j-1)+i),target=name))
-    return chart([S(type="graph",layout="none",left=28,right=28,top=30,bottom=30,
-                    DataParams=many(*nodes),LinksParams=many(*links),
+    return chart([pe.SeriesParams(type="graph",layout="none",left=28,right=28,top=30,bottom=30,
+                    DataParams=pe.ComponentsParams(*nodes),LinksParams=pe.ComponentsParams(*links),
                     LineStyleParams=pe.LineStyleParams(color="source",opacity=.57,width=1.3))])
 
 
@@ -175,7 +173,7 @@ def candles():
         a=22+.95*i+10*sin(i*.39)+rng.uniform(-3,3)
         b=a+rng.uniform(-10,12)
         data.append([a,b,min(a,b)-rng.uniform(1,8),max(a,b)+rng.uniform(1,8)])
-    return chart([S(type="candlestick",data=data,
+    return chart([pe.SeriesParams(type="candlestick",data=data,
         ItemStyleParams=pe.ItemStyleParams(color=MINT,color0=CORAL,borderColor=MINT,borderColor0=CORAL))],
         XAxisParams=pe.XAxisParams(type="category",show=False,data=list(range(len(data)))),
         YAxisParams=pe.YAxisParams(type="value",show=False,scale=True),
@@ -188,7 +186,7 @@ def surface3d():
         for i in range(51):
             x,y=(i-25)/11,(j-25)/11
             data.append([x,y,cos(4*(x*x+y*y)**.5)*exp(-.41*(x*x+y*y))])
-    return chart([S(type="surface",data=data,shading="color",
+    return chart([pe.SeriesParams(type="surface",data=data,shading="color",
                      WireframeParams=pe.WireframeParams(show=True,LineStyleParams=pe.LineStyleParams(width=.6,color="#081538")))],
         XAxis3DParams=pe.XAxis3DParams(type="value",show=False),
         YAxis3DParams=pe.YAxis3DParams(type="value",show=False),

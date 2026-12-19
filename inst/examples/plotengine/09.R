@@ -14,7 +14,7 @@ chart
 support <- Bars(data, x = "Month", y = "Volume")
 
 board <- Display(list(main = chart, support = support), columns = 3L, layout = c("main main support"),
-    breakpoints = ComponentsParams(DisplayBreakpointParams(700L, c("main", "support"))))
+    breakpoints = ComponentsParams(DisplayBreakpointParams(max_width = 700L, layout = c("main", "support"))))
 
 board <- Update(board, view = "support", TitleParams = TitleParams(text = "Supplied volume"))
 

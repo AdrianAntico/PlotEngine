@@ -19,4 +19,4 @@ bars <- Bars(sales, x = "month", y = "amount", theme = theme, height = 460)
 points <- Points(sales, x = "amount", y = "plan", theme = theme, height = 460)
 
 chart <- Display(list(main = main, bars = bars, points = points), layout = c("main main", "bars points"),
-    breakpoints = ComponentsParams(DisplayBreakpointParams(700L, c("main", "bars", "points"))), row_height = 460)
+    breakpoints = ComponentsParams(DisplayBreakpointParams(max_width = 700L, layout = c("main", "bars", "points"))), row_height = 460)

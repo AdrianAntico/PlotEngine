@@ -4,14 +4,13 @@ import plotengine as pe
 with open("power.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=layers(pe.LinksParams, marks["links1"]),
+        LinksParams=pe.ComponentsParams(*(
+            pe.LinksParams(
+                **row
+            ) for row in marks["links1"]
+        )),
         bottom=38,
         data=marks["series1"],
         draggable=False,

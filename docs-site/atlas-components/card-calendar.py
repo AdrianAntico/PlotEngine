@@ -4,13 +4,6 @@ import plotengine as pe
 with open("card-calendar.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem='calendar', data=marks["series1"], type='heatmap')),
     width=480,
@@ -29,7 +22,12 @@ chart = pe.NativeChart(
         SplitLineParams=pe.SplitLineParams(show=False),
         top=110,
         YearLabelParams=pe.YearLabelParams(show=False)),
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

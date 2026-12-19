@@ -4,26 +4,8 @@ import plotengine as pe
 
 with open("card-surface3d.json", encoding="utf-8") as f:
     marks = json.load(f)
-
-def layers(make, rows):
-    def build(**x):
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
-scene = pe.Grid3DParams(
-    show=False,
-    left=0,
-    right=0,
-    top=5,
-    bottom=0,
-    boxDepth=100,
-    boxHeight=72,
-    boxWidth=175,
-    environment='#071127',
-    ViewControlParams=pe.ViewControlParams(alpha=26, beta=-24, center=[0, 0, 0], distance=234))
 delays = pl.DataFrame(marks["columns"])
+
 chart = pe.Surface3D(
     data=delays,
     x='hour',
@@ -37,10 +19,37 @@ chart = pe.Surface3D(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
+    Grid3DParams=pe.Grid3DParams(
+        bottom=0,
+        boxDepth=100,
+        boxHeight=72,
+        boxWidth=175,
+        environment='#071127',
+        left=0,
+        right=0,
+        show=False,
+        top=5,
+        ViewControlParams=pe.ViewControlParams(alpha=26, beta=-24, center=[0, 0, 0], distance=234)),
     LegendParams=pe.LegendParams(show=False),
     MediaParams=pe.MediaParams(
-        OptionParams=pe.OptionParams(Grid3DParams=scene),
+        OptionParams=pe.OptionParams(
+            Grid3DParams=pe.Grid3DParams(
+                bottom=0,
+                boxDepth=100,
+                boxHeight=72,
+                boxWidth=175,
+                environment='#071127',
+                left=0,
+                right=0,
+                show=False,
+                top=5,
+                ViewControlParams=pe.ViewControlParams(alpha=26, beta=-24, center=[0, 0, 0], distance=234))),
         QueryParams=pe.QueryParams(maxWidth=480)),
     TitleParams=pe.TitleParams(
         itemGap=8,
@@ -57,6 +66,5 @@ chart = pe.Surface3D(
         show=False),
     XAxis3DParams=pe.XAxis3DParams(max=21, min=6, show=False, type='value'),
     YAxis3DParams=pe.YAxis3DParams(max=12, min=1, show=False, type='value'),
-    ZAxis3DParams=pe.ZAxis3DParams(max=65, min=0, show=False, type='value'),
-    Grid3DParams=scene)
+    ZAxis3DParams=pe.ZAxis3DParams(max=65, min=0, show=False, type='value'))
 pe.Export(chart, "card-surface3d-python")

@@ -7,7 +7,7 @@ import tempfile
 import polars as pl
 from pathlib import Path
 from fieldnotes import sample, observations, SKY, SUN, ICE, HOT, VIOLET, label
-from showcase import chart, many, S, pe, ramp, OUT
+from showcase import chart, pe, ramp, OUT
 
 WHITE = "#f2f8ff"
 SOFT = "#b5cbe8"
@@ -16,41 +16,35 @@ W, H = 480, 330
 
 
 def card(plot, heading, sub, marks):
-    title = pe.TitleParams(
-        text=heading,
-        subtext=sub,
-        left=17,
-        top=11,
-        itemGap=8,
-        TextStyleParams=pe.TextStyleParams(
-            color=WHITE, fontSize=24, fontWeight="bold", textShadowBlur=0
-        ),
-        SubtextStyleParams=pe.SubtextStyleParams(
-            color=SOFT, fontSize=16, fontWeight="bold"
-        ),
-    )
+
     trigger = plot.option.get("tooltip", {}).get("trigger", "item")
     return pe.Update(
         plot,
         width=W,
-        TitleParams=title,
-        GraphicParams=many(*marks),
+        TitleParams=pe.TitleParams(
+            text=heading,
+            subtext=sub,
+            left=17,
+            top=11,
+            itemGap=8,
+            TextStyleParams=pe.TextStyleParams(
+                color=WHITE, fontSize=24, fontWeight="bold", textShadowBlur=0
+            ),
+            SubtextStyleParams=pe.SubtextStyleParams(color=SOFT, fontSize=16, fontWeight="bold"),
+        ),
+        GraphicParams=pe.ComponentsParams(*marks),
         TooltipParams=pe.TooltipParams(trigger=trigger, confine=True),
     )
 
 
 def xy(series, categories, low, high, kind="category", xmax=None, extra=None):
     options = dict(
-        TooltipParams=pe.TooltipParams(
-            trigger="axis" if kind == "category" else "item"
-        ),
+        TooltipParams=pe.TooltipParams(trigger="axis" if kind == "category" else "item"),
         XAxisParams=pe.XAxisParams(
             type=kind, show=False, data=categories, min=0 if xmax else None, max=xmax
         ),
         YAxisParams=pe.YAxisParams(type="value", show=False, min=low, max=high),
-        GridParams=pe.GridParams(
-            left=24, right=24, top=98, height=179, containLabel=False
-        ),
+        GridParams=pe.GridParams(left=24, right=24, top=98, height=179, containLabel=False),
     )
     options.update(extra or {})
     return chart(series, height=H, **options)
@@ -71,7 +65,7 @@ def lines():
             if r["source"] == name and int(r["Year"]) in years
         ]
         traces.append(
-            S(
+            pe.SeriesParams(
                 type="line",
                 name=name,
                 data=v,
@@ -95,7 +89,7 @@ def lines():
 def bars():
     r = [a for a in sample("flights") if a["airport"] == "NYC" and a["hour"] == "19"]
     vals = [round(100 * int(a["delayed"]) / int(a["departures"]), 1) for a in r]
-    bars = S(
+    bars = pe.SeriesParams(
         type="bar",
         name="Late (%)",
         barWidth="74%",
@@ -128,7 +122,7 @@ def points():
             if (float(r["depth"]) >= 70) + (float(r["depth"]) >= 300) == i
         ]
         items.append(
-            S(
+            pe.SeriesParams(
                 type="scatter",
                 name=["Shallow", "Intermediate", "Deep"][i],
                 data=pts,
@@ -160,18 +154,15 @@ def points():
 def heatmap():
     dates = [r for r in observations("gistemp") if 2000 <= int(r["year"]) <= 2025]
     pts = [
-        [int(r["year"]) - 2000, 12 - int(r["month_number"]), float(r["anomaly_c"])]
-        for r in dates
+        [int(r["year"]) - 2000, 12 - int(r["month_number"]), float(r["anomaly_c"])] for r in dates
     ]
     return card(
         xy(
             [
-                S(
+                pe.SeriesParams(
                     type="heatmap",
                     data=pts,
-                    ItemStyleParams=pe.ItemStyleParams(
-                        borderWidth=1, borderColor="#061328"
-                    ),
+                    ItemStyleParams=pe.ItemStyleParams(borderWidth=1, borderColor="#061328"),
                 )
             ],
             list(range(2000, 2026)),
@@ -196,8 +187,7 @@ def heatmap():
         ),
         "Warmer months stand out",
         "NASA   /   Jan–Dec down each column",
-        end("2000", "2025")
-        + label(240, 292, "0 to +1.5°C · 1951–80 base", SUN, 16, "center"),
+        end("2000", "2025") + label(240, 292, "0 to +1.5°C · 1951–80 base", SUN, 16, "center"),
     )
 
 
@@ -216,12 +206,12 @@ def pie():
     return card(
         chart(
             [
-                S(
+                pe.SeriesParams(
                     type="pie",
                     radius=[76, 101],
                     center=[130, 190],
                     padAngle=2,
-                    DataParams=many(
+                    DataParams=pe.ComponentsParams(
                         *(
                             pe.DataParams(
                                 name=k,
@@ -257,22 +247,11 @@ def sankey():
     ]
     values = {r["source"]: float(r["generation_twh"]) for r in rows}
     names = [a for a, b in flows] + ["Fossil", "Renewable", "Nuclear "]
-    nodes = many(
-        *(
-            pe.DataParams(name=n, ItemStyleParams=pe.ItemStyleParams(color=c))
-            for n, c in zip(
-                names,
-                [HOT, VIOLET, SKY, SKY, ICE, SUN, VIOLET, HOT, SUN, HOT, ICE, SUN],
-            )
-        )
-    )
-    links = many(
-        *(pe.LinksParams(source=a, target=b, value=values[a]) for a, b in flows)
-    )
+
     return card(
         chart(
             [
-                S(
+                pe.SeriesParams(
                     type="sankey",
                     left=26,
                     right=137,
@@ -281,8 +260,18 @@ def sankey():
                     nodeWidth=11,
                     nodeGap=5,
                     layoutIterations=0,
-                    DataParams=nodes,
-                    LinksParams=links,
+                    DataParams=pe.ComponentsParams(
+                        *(
+                            pe.DataParams(name=n, ItemStyleParams=pe.ItemStyleParams(color=c))
+                            for n, c in zip(
+                                names,
+                                [HOT, VIOLET, SKY, SKY, ICE, SUN, VIOLET, HOT, SUN, HOT, ICE, SUN],
+                            )
+                        )
+                    ),
+                    LinksParams=pe.ComponentsParams(
+                        *(pe.LinksParams(source=a, target=b, value=values[a]) for a, b in flows)
+                    ),
                     LineStyleParams=pe.LineStyleParams(
                         color="gradient", opacity=0.82, curveness=0.52
                     ),
@@ -339,15 +328,15 @@ def network():
     return card(
         chart(
             [
-                S(
+                pe.SeriesParams(
                     type="graph",
                     layout="none",
                     left=83,
                     right=81,
                     top=95,
                     bottom=52,
-                    DataParams=many(*nodes),
-                    LinksParams=many(*links),
+                    DataParams=pe.ComponentsParams(*nodes),
+                    LinksParams=pe.ComponentsParams(*links),
                 )
             ],
             height=H,
@@ -373,7 +362,7 @@ def candles():
     return card(
         xy(
             [
-                S(
+                pe.SeriesParams(
                     type="candlestick",
                     data=[[g[0], g[-1], min(g), max(g)] for g in groups],
                     ItemStyleParams=pe.ItemStyleParams(
@@ -387,8 +376,7 @@ def candles():
         ),
         "10-year yields jumped in 2022",
         "FRED   /   Jan to Dec and month-end range",
-        end("2010", "2025")
-        + label(240, 292, "2022   1.79% → 3.88%", ICE, 17, "center"),
+        end("2010", "2025") + label(240, 292, "2022   1.79% → 3.88%", ICE, 17, "center"),
     )
 
 
@@ -400,7 +388,7 @@ def calendar():
     return card(
         chart(
             [
-                S(
+                pe.SeriesParams(
                     type="heatmap",
                     coordinateSystem="calendar",
                     data=[[str(day), v] for day, v in zip(dates, values)],
@@ -417,9 +405,7 @@ def calendar():
                 MonthLabelParams=pe.MonthLabelParams(show=False),
                 YearLabelParams=pe.YearLabelParams(show=False),
                 SplitLineParams=pe.SplitLineParams(show=False),
-                ItemStyleParams=pe.ItemStyleParams(
-                    borderColor="#071127", borderWidth=1
-                ),
+                ItemStyleParams=pe.ItemStyleParams(borderColor="#071127", borderWidth=1),
             ),
             VisualMapParams=pe.VisualMapParams(
                 min=-5,
@@ -430,8 +416,7 @@ def calendar():
         ),
         "June 24 hit 37.2°C",
         "Central Park   /   Daily highs in 2025",
-        end("Jan   ·   NOAA", "Dec")
-        + label(240, 292, "−5°C → 37°C", SUN, 16, "center"),
+        end("Jan   ·   NOAA", "Dec") + label(240, 292, "−5°C → 37°C", SUN, 16, "center"),
     )
 
 
@@ -445,7 +430,7 @@ def treemap():
     return card(
         chart(
             [
-                S(
+                pe.SeriesParams(
                     type="treemap",
                     top=92,
                     bottom=54,
@@ -473,13 +458,11 @@ def distribution():
     bounds = list(range(-15, 45, 5))
     parts = []
     for first, color, name in [(1, SKY, "Jan–Mar"), (7, SUN, "Jul–Sep")]:
-        values = [
-            float(r["tmax_c"]) for r in rows if first <= int(r["date"][5:7]) < first + 3
-        ]
+        values = [float(r["tmax_c"]) for r in rows if first <= int(r["date"][5:7]) < first + 3]
         counts = [sum(lo <= v < lo + 5 for v in values) for lo in bounds]
         assert sum(counts) == len(values)
         parts.append(
-            S(
+            pe.SeriesParams(
                 type="bar",
                 name=name,
                 barWidth="70%",
@@ -502,11 +485,7 @@ def distribution():
 
 
 def surface3d():
-    rows = [
-        r
-        for r in sample("flights")
-        if r["airport"] == "NYC" and 6 <= int(r["hour"]) <= 21
-    ]
+    rows = [r for r in sample("flights") if r["airport"] == "NYC" and 6 <= int(r["hour"]) <= 21]
     assert len(rows) == 192
     data = [
         [
@@ -516,21 +495,15 @@ def surface3d():
         ]
         for r in rows
     ]
-    scene = pe.Grid3DParams(
-        show=False,
-        top=5, left=0, right=0, bottom=0, environment="#071127",
-        boxWidth=175,
-        boxHeight=72,
-        boxDepth=100,
-        ViewControlParams=pe.ViewControlParams(
-            alpha=26, beta=-24, distance=234, center=[0, 0, 0]
-        )
-    )
+
     return card(
         pe.Surface3D(
             pl.DataFrame(data, schema=["hour", "month", "late_pct"], orient="row"),
-            x="hour", y="month", z="late_pct",
-            backgroundColor="#071127", animation=False,
+            x="hour",
+            y="month",
+            z="late_pct",
+            backgroundColor="#071127",
+            animation=False,
             LegendParams=pe.LegendParams(show=False),
             ToolboxParams=pe.ToolboxParams(show=False),
             SeriesParams=pe.SeriesParams(
@@ -544,10 +517,38 @@ def surface3d():
             XAxis3DParams=pe.XAxis3DParams(type="value", show=False, min=6, max=21),
             YAxis3DParams=pe.YAxis3DParams(type="value", show=False, min=1, max=12),
             ZAxis3DParams=pe.ZAxis3DParams(type="value", show=False, min=0, max=65),
-            Grid3DParams=scene,
+            Grid3DParams=pe.Grid3DParams(
+                show=False,
+                top=5,
+                left=0,
+                right=0,
+                bottom=0,
+                environment="#071127",
+                boxWidth=175,
+                boxHeight=72,
+                boxDepth=100,
+                ViewControlParams=pe.ViewControlParams(
+                    alpha=26, beta=-24, distance=234, center=[0, 0, 0]
+                ),
+            ),
             MediaParams=pe.MediaParams(
                 QueryParams=pe.QueryParams(maxWidth=W),
-                OptionParams=pe.OptionParams(Grid3DParams=scene),
+                OptionParams=pe.OptionParams(
+                    Grid3DParams=pe.Grid3DParams(
+                        show=False,
+                        top=5,
+                        left=0,
+                        right=0,
+                        bottom=0,
+                        environment="#071127",
+                        boxWidth=175,
+                        boxHeight=72,
+                        boxDepth=100,
+                        ViewControlParams=pe.ViewControlParams(
+                            alpha=26, beta=-24, distance=234, center=[0, 0, 0]
+                        ),
+                    )
+                ),
             ),
             VisualMapParams=pe.VisualMapParams(
                 show=False,

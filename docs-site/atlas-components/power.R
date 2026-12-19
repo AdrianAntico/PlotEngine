@@ -1,16 +1,11 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("power.json", simplifyVector = FALSE)
 
-layers <- function(make, rows) {
-    build <- function(x) {
-        do.call(make, x)
-    }
-    do.call(ComponentsParams, lapply(rows, build))
-}
-
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
-        LinksParams=layers(LinksParams, marks$links1),
+        LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
+            do.call(LinksParams, row)
+        })),
         bottom=38,
         data=marks$series1,
         draggable=FALSE,

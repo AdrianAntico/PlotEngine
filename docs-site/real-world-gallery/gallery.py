@@ -71,8 +71,11 @@ def paint(chart, colors, *, area=False, scatter=False):
     for series in pe.PlotOption(chart)["series"]:
         name = series["name"].split(" / ")[0]
         color = colors[name]
-        item = pe.ItemStyleParams(color=color, opacity=0.9) if scatter else pe.ItemStyleParams(color=color)
-        fields = dict(target=series["id"], ItemStyleParams=item)
+        fields = dict(
+            target=series["id"],
+            ItemStyleParams=pe.ItemStyleParams(color=color, opacity=0.9) if scatter
+            else pe.ItemStyleParams(color=color),
+        )
         if area or not scatter:
             fields["LineStyleParams"] = pe.LineStyleParams(color=color, width=1.6)
         if area:

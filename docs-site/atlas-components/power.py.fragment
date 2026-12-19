@@ -4,14 +4,13 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"power.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">layers</span>(<span class="hljs-params">make, rows</span>):
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">**x</span>):
-        <span class="hljs-keyword">return</span> make(**x)
-    <span class="hljs-keyword">return</span> pe.ComponentsParams(*(build(**row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=layers(pe.LinksParams, marks[<span class="hljs-string">"links1"</span>]),
+        LinksParams=pe.ComponentsParams(*(
+            pe.LinksParams(
+                **row
+            ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
+        )),
         bottom=<span class="hljs-number">38</span>,
         data=marks[<span class="hljs-string">"series1"</span>],
         draggable=<span class="hljs-literal">False</span>,

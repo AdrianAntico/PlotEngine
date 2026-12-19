@@ -4,13 +4,6 @@ import plotengine as pe
 with open("terrain.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks["series1"],
@@ -22,7 +15,12 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
     Grid3DParams=pe.Grid3DParams(
         boxDepth=94,
         boxHeight=85,

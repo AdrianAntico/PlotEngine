@@ -4,25 +4,25 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"corridors-LGA-100.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">layers</span>(<span class="hljs-params">make, rows</span>):
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">**x</span>):
-        <span class="hljs-keyword">if</span> <span class="hljs-string">"itemStyle"</span> <span class="hljs-keyword">in</span> x:
-            x[<span class="hljs-string">"ItemStyleParams"</span>] = pe.ItemStyleParams(**x.pop(<span class="hljs-string">"itemStyle"</span>))
-        <span class="hljs-keyword">if</span> <span class="hljs-string">"lineStyle"</span> <span class="hljs-keyword">in</span> x:
-            x[<span class="hljs-string">"LineStyleParams"</span>] = pe.LineStyleParams(**x.pop(<span class="hljs-string">"lineStyle"</span>))
-        <span class="hljs-keyword">if</span> <span class="hljs-string">"style"</span> <span class="hljs-keyword">in</span> x:
-            x[<span class="hljs-string">"StyleParams"</span>] = pe.StyleParams(**x.pop(<span class="hljs-string">"style"</span>))
-        <span class="hljs-keyword">return</span> make(**x)
-    <span class="hljs-keyword">return</span> pe.ComponentsParams(*(build(**row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> rows))
-
 chart = pe.NativeChart(
-    SeriesParams=layers(pe.SeriesParams, marks[<span class="hljs-string">"series"</span>]),
+    SeriesParams=pe.ComponentsParams(*(
+        pe.SeriesParams(
+            **{key: value <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> row.items() <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">'itemStyle'</span>, <span class="hljs-string">'lineStyle'</span>)},
+            **({<span class="hljs-string">"ItemStyleParams"</span>: pe.ItemStyleParams(**row[<span class="hljs-string">"itemStyle"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"itemStyle"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
+            **({<span class="hljs-string">"LineStyleParams"</span>: pe.LineStyleParams(**row[<span class="hljs-string">"lineStyle"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"lineStyle"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
+        ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"series"</span>]
+    )),
     width=<span class="hljs-number">1040</span>,
     height=<span class="hljs-number">608</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=layers(pe.GraphicParams, marks[<span class="hljs-string">"graphic"</span>]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> row.items() <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">'style'</span>,)},
+            **({<span class="hljs-string">"StyleParams"</span>: pe.StyleParams(**row[<span class="hljs-string">"style"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"style"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
+        ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
+    )),
     GridParams=pe.GridParams(containLabel=<span class="hljs-literal">False</span>, height=<span class="hljs-number">608</span>, left=<span class="hljs-number">0</span>, top=<span class="hljs-number">0</span>, width=<span class="hljs-number">1040</span>),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),

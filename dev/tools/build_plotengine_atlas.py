@@ -202,13 +202,13 @@ def main():
             "main = pe.Areas(sales, x='month', y=['amount', 'plan'], theme=theme, height=460)",
             "bars = pe.Bars(sales, x='month', y='amount', theme=theme, height=460)",
             "points = pe.Points(sales, x='amount', y='plan', theme=theme, height=460)",
-            "chart = pe.Display({'main': main, 'bars': bars, 'points': points}, layout=['main main', 'bars points'], breakpoints={700: ['main', 'bars', 'points']}, row_height=460)"])+"\n"
+            "chart = pe.Display({'main': main, 'bars': bars, 'points': points}, layout=['main main', 'bars points'], breakpoints=pe.ComponentsParams(pe.DisplayBreakpointParams(max_width=700, layout=['main', 'bars', 'points'])), row_height=460)"])+"\n"
         r=m.standalone_r('chart <- Areas(sales,x="month",y=c("amount","plan"))').replace('invisible(vi_config(trust=TRUE))\n','')
         r=r.rsplit("chart <-",1)[0]+"theme <- Theme("+json.dumps(name)+")\nprint(theme)\n"+"\n".join([
             'main <- Areas(sales, x="month", y=c("amount","plan"), theme=theme, height=460)',
             'bars <- Bars(sales, x="month", y="amount", theme=theme, height=460)',
             'points <- Points(sales, x="amount", y="plan", theme=theme, height=460)',
-            'chart <- Display(list(main=main,bars=bars,points=points), layout=c("main main","bars points"), breakpoints=list("700"=c("main","bars","points")), row_height=460)'])+"\n"
+            'chart <- Display(list(main=main,bars=bars,points=points), layout=c("main main","bars points"), breakpoints=ComponentsParams(DisplayBreakpointParams(max_width = 700L, layout = c("main","bars","points"))), row_height=460)'])+"\n"
         py=format_calls(py,"python");r=format_calls(r,"R")
         for ext,src in [("py",py),("R",r)]:
             (theme_dir/(name+"."+ext)).write_text(src,encoding="utf-8",newline="\n")

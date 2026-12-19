@@ -11,7 +11,7 @@ from random import Random
 import subprocess
 import tempfile
 
-from showcase import OUT, ICE, MINT, BLUE, CORAL, GOLD, PURPLE, chart, S, pe, sync_playwright
+from showcase import OUT, ICE, MINT, BLUE, CORAL, GOLD, PURPLE, chart, pe, sync_playwright
 
 
 def knot():
@@ -43,7 +43,7 @@ def shell():
 
 
 def sculpture(shape, palette, size, opacity):
-    return chart([S(type="scatter3D", data=list(shape()), symbolSize=size, silent=True,
+    return chart([pe.SeriesParams(type="scatter3D", data=list(shape()), symbolSize=size, silent=True,
                     ItemStyleParams=pe.ItemStyleParams(opacity=opacity))],
         height=330,
         XAxis3DParams=pe.XAxis3DParams(type="value", show=False, min=-4, max=4),

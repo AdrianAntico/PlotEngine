@@ -4,13 +4,6 @@ import plotengine as pe
 with open("flight.json", encoding="utf-8") as f:
     marks = json.load(f)
 
-def layers(make, rows):
-    def build(**x):
-        if "style" in x:
-            x["StyleParams"] = pe.StyleParams(**x.pop("style"))
-        return make(**x)
-    return pe.ComponentsParams(*(build(**row) for row in rows))
-
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(data=marks["series1"], symbol='rect', symbolSize=[12, 18], type='scatter'), pe.SeriesParams(data=marks["series2"], symbol='rect', symbolSize=[12, 18], type='scatter'), pe.SeriesParams(data=marks["series3"], symbol='rect', symbolSize=[12, 18], type='scatter'), pe.SeriesParams(data=marks["series4"], symbol='rect', symbolSize=[12, 18], type='scatter')),
     width=1040,
@@ -18,7 +11,12 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=layers(pe.GraphicParams, marks["graphic"]),
+    GraphicParams=pe.ComponentsParams(*(
+        pe.GraphicParams(
+            **{key: value for key, value in row.items() if key not in ('style',)},
+            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
+        ) for row in marks["graphic"]
+    )),
     GridParams=pe.GridParams(containLabel=False, height=512, left=0, top=0, width=1040),
     LegendParams=pe.LegendParams(show=False),
     ToolboxParams=pe.ToolboxParams(show=False),
