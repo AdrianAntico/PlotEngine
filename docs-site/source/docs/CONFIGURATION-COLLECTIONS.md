@@ -43,6 +43,26 @@ AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Amount"))
 AxisParams=pe.AxisParams(axis=['x', 'y'], name=["Month", "Amount"])
 ```
 
+For a computed collection, pass the typed items to the matching constructor.
+Each series below has its own id and line width.
+
+```r
+SeriesParams(
+  ComponentsParams = ComponentsParams(items = lapply(1:3, function(i) {
+    SeriesParams(id = paste0("line", i), LineStyleParams = LineStyleParams(width = i))
+  }))
+)
+```
+
+```python
+pe.SeriesParams(
+    ComponentsParams=pe.ComponentsParams(items=[
+        pe.SeriesParams(id=f"line{i}", LineStyleParams=pe.LineStyleParams(width=i))
+        for i in range(1, 4)
+    ])
+)
+```
+
 Additional zoom modes use `DataZoomParams(ComponentsParams=ComponentsParams(
 InsideZoomParams(id="touch", ...), SliderZoomParams(id="overview", ...)))`.
 InsideZoomParams and SliderZoomParams come first, in that order; additional modes follow.
@@ -57,13 +77,13 @@ become ECharts component ids. For example:
 
 ```python
 pe.LabelParams(
-    RichParams=pe.NamedComponentsParams(
+    RichParams=pe.RichParams(NamedComponentsParams=pe.NamedComponentsParams(
         names=["important", "quiet"],
         ComponentsParams=pe.ComponentsParams(
             pe.RichParams(fontSize=18),
             pe.RichParams(fontSize=12),
         ),
-    ),
+    )),
 )
 ```
 

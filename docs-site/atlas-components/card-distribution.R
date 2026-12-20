@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-distribution.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         barGap="-100%",
         barWidth="70%",
         data=marks$series1,
@@ -14,13 +14,13 @@ chart <- NativeChart(
         data=marks$series2,
         ItemStyleParams=ItemStyleParams(borderRadius=list(5, 5, 0, 0), color="#ffc75a", opacity=0.85),
         name="Jul\u2013Sep",
-        type="bar")),
+        type="bar"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -59,7 +59,7 @@ chart <- NativeChart(
         type="text",
         x=456,
         y=290,
-        z=100)),
+        z=100))),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

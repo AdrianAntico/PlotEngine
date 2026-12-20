@@ -8,7 +8,7 @@ d <- data.table::data.table(
 chart <- NativeChart(
     XAxisParams=XAxisParams(name="Month", nameLocation="middle", nameGap=32, type="category", data=d$Month),
     YAxisParams=YAxisParams(name="USD thousands", type="value"),
-    SeriesParams=ComponentsParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(
     SeriesParams(
         type="line",
         name="Sales",
@@ -20,7 +20,7 @@ chart <- NativeChart(
         name="Plan",
         data=d$Plan,
         ItemStyleParams=ItemStyleParams(color="#bf9bff"),
-        LineStyleParams=LineStyleParams(width=3, type="dashed"))),
+        LineStyleParams=LineStyleParams(width=3, type="dashed")))),
     animation=FALSE,
     theme="nocturne",
     height=420,

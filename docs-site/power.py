@@ -76,8 +76,8 @@ def power():
                 nodeGap=26,
                 layoutIterations=0,
                 draggable=False,
-                DataParams=pe.ComponentsParams(*nodes),
-                LinksParams=pe.ComponentsParams(*links),
+                DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*nodes)),
+                LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(*links)),
                 LineStyleParams=pe.LineStyleParams(color="gradient", opacity=0.8, curveness=0.56),
             )
         ],

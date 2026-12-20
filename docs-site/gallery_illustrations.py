@@ -45,10 +45,10 @@ def bars():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ComponentsParams(
+                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                         pe.ColorStopsParams(offset=0, color=top),
                         pe.ColorStopsParams(offset=1, color=base),
-                    ),
+                    )),
                 ),
                 borderColor=BG,
                 borderWidth=1,
@@ -104,10 +104,10 @@ def pie():
                         y=0,
                         x2=0,
                         y2=1,
-                        ColorStopsParams=pe.ComponentsParams(
+                        ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                             pe.ColorStopsParams(offset=0, color=mix(c, "#f1fbff", 0.27)),
                             pe.ColorStopsParams(offset=1, color=mix(c, BG, 0.36)),
-                        ),
+                        )),
                     ),
                     borderRadius=3,
                     shadowColor=c,
@@ -127,7 +127,7 @@ def pie():
                 roseType="area",
                 radius=["25%", "92%"],
                 padAngle=1.8,
-                DataParams=pe.ComponentsParams(*sectors),
+                DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*sectors)),
                 LabelParams=pe.LabelParams(show=False),
             ),
             pe.SeriesParams(
@@ -135,7 +135,7 @@ def pie():
                 radius=["19%", "19.8%"],
                 silent=True,
                 TooltipParams=pe.TooltipParams(show=False),
-                DataParams=pe.ComponentsParams(*center),
+                DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*center)),
                 LabelParams=pe.LabelParams(show=False),
             ),
         ]
@@ -165,10 +165,10 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ComponentsParams(
+                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                         pe.ColorStopsParams(offset=0, color="#86ffda"),
                         pe.ColorStopsParams(offset=1, color="#17978d"),
-                    ),
+                    )),
                 ),
                 Color0Params=pe.Color0Params(
                     type="linear",
@@ -176,10 +176,10 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ComponentsParams(
+                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                         pe.ColorStopsParams(offset=0, color="#ff90bc"),
                         pe.ColorStopsParams(offset=1, color="#a22471"),
-                    ),
+                    )),
                 ),
                 borderColor="#7affd2",
                 borderColor0="#ff6da7",
@@ -201,10 +201,10 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ComponentsParams(
+                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                         pe.ColorStopsParams(offset=0, color="#5678ef49"),
                         pe.ColorStopsParams(offset=1, color="#1516470a"),
-                    ),
+                    )),
                 )
             ),
             z=2,
@@ -272,7 +272,7 @@ def planets():
         GridParams=pe.GridParams(left=40, right=27, top=82, bottom=56),
         XAxisParams=pe.XAxisParams(**axes, min=0.1, max=1e9),
         YAxisParams=pe.YAxisParams(**axes, min=0.1, max=100),
-        GraphicParams=pe.ComponentsParams(
+        GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(
             pe.GraphicParams(
                 type="text",
                 left="center",
@@ -294,7 +294,7 @@ def planets():
                     lineHeight=15,
                 ),
             ),
-        ),
+        )),
         TitleParams=pe.TitleParams(
             text="Distant worlds",
             subtext=f"{len(rows):,} worlds  /  NASA Exoplanet Archive",
@@ -346,10 +346,10 @@ def yields():
                                 y=0,
                                 x2=0,
                                 y2=1,
-                                ColorStopsParams=pe.ComponentsParams(
+                                ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                                     pe.ColorStopsParams(offset=0, color="#28aeef32"),
                                     pe.ColorStopsParams(offset=1, color="#233f8006"),
-                                ),
+                                )),
                             )
                         )
                     }
@@ -380,7 +380,7 @@ def yields():
                 show=True, LineStyleParams=pe.LineStyleParams(color="#203253", type="dashed")
             ),
         ),
-        GraphicParams=pe.ComponentsParams(
+        GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(
             *[
                 pe.GraphicParams(
                     type="text",
@@ -397,7 +397,7 @@ def yields():
                     ]
                 )
             ]
-        ),
+        )),
         TitleParams=pe.TitleParams(
             text="Treasury yields",
             subtext=f"{len(terms)} maturities   /   {months[0][:4]}–{months[-1][:4]}   /   FRED",

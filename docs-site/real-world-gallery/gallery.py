@@ -71,17 +71,26 @@ def paint(chart, colors, *, area=False, scatter=False):
     for series in pe.PlotOption(chart)["series"]:
         name = series["name"].split(" / ")[0]
         color = colors[name]
-        fields = dict(
-            target=series["id"],
-            ItemStyleParams=pe.ItemStyleParams(color=color, opacity=0.9) if scatter
-            else pe.ItemStyleParams(color=color),
-        )
-        if area or not scatter:
-            fields["LineStyleParams"] = pe.LineStyleParams(color=color, width=1.6)
         if area:
-            fields["AreaStyleParams"] = pe.AreaStyleParams(color=color, opacity=0.92)
-        pieces.append(pe.SeriesParams(**fields))
-    return pe.Update(chart, SeriesParams=pe.ComponentsParams(*pieces))
+            style = pe.SeriesParams(
+                target=series["id"],
+                ItemStyleParams=pe.ItemStyleParams(color=color),
+                LineStyleParams=pe.LineStyleParams(color=color, width=1.6),
+                AreaStyleParams=pe.AreaStyleParams(color=color, opacity=0.92),
+            )
+        elif scatter:
+            style = pe.SeriesParams(
+                target=series["id"],
+                ItemStyleParams=pe.ItemStyleParams(color=color, opacity=0.9),
+            )
+        else:
+            style = pe.SeriesParams(
+                target=series["id"],
+                ItemStyleParams=pe.ItemStyleParams(color=color),
+                LineStyleParams=pe.LineStyleParams(color=color, width=1.6),
+            )
+        pieces.append(style)
+    return pe.Update(chart, SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(items=pieces)))
 
 
 def earthquakes(atlas):
@@ -302,7 +311,7 @@ def carbon():
             target=trend["id"],
             MarkLineParams=pe.MarkLineParams(
                 symbol="none",
-                DataParams=pe.ComponentsParams(pe.DataParams(yAxis=400, name="400 ppm")),
+                DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(yAxis=400, name="400 ppm"))),
                 LineStyleParams=pe.LineStyleParams(type="dashed", color="#94a3b8", width=1),
                 LabelParams=pe.LabelParams(formatter="400 ppm"),
             ),
@@ -439,7 +448,7 @@ def wellbeing():
         TooltipParams=pe.TooltipParams(
             formatter="{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people",
         ),
-        VisualMapParams=pe.ComponentsParams(*maps),
+        VisualMapParams=pe.VisualMapParams(ComponentsParams=pe.ComponentsParams(items=maps)),
     )
     # Legend swatches read the series color. The hidden size scale uses the same color.
     return paint(chart, REGION_COLOR, scatter=True)

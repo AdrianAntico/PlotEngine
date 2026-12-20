@@ -5,12 +5,12 @@ test_that("native arrays preserve exact element types and literal aliases", {
     for (v in list(list("bad"), list(Inf), list(TRUE))) expect_error(LineStyleParams(type = v), "native|requires|union/array/tuple")
     expect_equal(unlist(.pe_native(BrushParams(toolbox = c("rect", "polygon")))$toolbox), c("rect", "polygon"))
     expect_error(BrushParams(toolbox = "invented"), "union/array/tuple")
-    gradient <- AreaColorParams(type = "linear", x = 0, y = 0, x2 = 1, y2 = 0, global = FALSE, ColorStopsParams = ComponentsParams(ColorStopsParams(offset = 0,
-        color = "red"), ColorStopsParams(offset = 1, color = "blue")))
+    gradient <- AreaColorParams(type = "linear", x = 0, y = 0, x2 = 1, y2 = 0, global = FALSE, ColorStopsParams = ColorStopsParams(ComponentsParams=ComponentsParams(ColorStopsParams(offset = 0,
+        color = "red"), ColorStopsParams(offset = 1, color = "blue"))))
     stop_color <- .pe_native(gradient)$colorStops[[2]]
     expect_equal(stop_color$color, "blue")
     expect_equal(stop_color$offset, 1)
-    expect_error(AreaColorParams(ColorStopsParams = ComponentsParams(TitleParams(text = "wrong object"))),
+    expect_error(AreaColorParams(ColorStopsParams = ColorStopsParams(ComponentsParams=ComponentsParams(TitleParams(text = "wrong object")))),
         "structurally compatible|union/array/tuple|matching")
 })
 
@@ -68,10 +68,10 @@ test_that("native emphasis literal retains strict basis validation", {
 test_that("callback-containing objects and object arrays retain native shape", {
     label <- LabelParams(precision = "auto")
     expect_identical(PlotEngine:::.pe_native(AxisPointerParams(LabelParams = label))$label, list(precision = "auto"))
-    expect_identical(PlotEngine:::.pe_native(AxisPointerParams(SeriesDataIndicesParams = ComponentsParams()))$seriesDataIndices,
+    expect_identical(PlotEngine:::.pe_native(AxisPointerParams(SeriesDataIndicesParams = SeriesDataIndicesParams(ComponentsParams=ComponentsParams())))$seriesDataIndices,
         list())
     item <- SeriesDataIndicesParams(seriesIndex = 0, dataIndex = 1, dataIndexInside = 1)
-    expect_identical(PlotEngine:::.pe_native(AxisPointerParams(SeriesDataIndicesParams = ComponentsParams(item)))$seriesDataIndices[[1]]$dataIndex,
+    expect_identical(PlotEngine:::.pe_native(AxisPointerParams(SeriesDataIndicesParams = SeriesDataIndicesParams(ComponentsParams=ComponentsParams(item))))$seriesDataIndices[[1]]$dataIndex,
         1)
     expect_error(Update(Lines(data.table::data.table(x = 1, y = 2), x = "x", y = "y"), AxisPointerParams = AxisPointerParams(SeriesDataIndicesParams = item)),
         "not applicable")
@@ -117,7 +117,7 @@ test_that("nested targeted states follow actual native series applicability", {
 test_that("recovered native array items preserve exact data through update and archive", {
     items <- ComponentsParams(DataParams(name = "A", value = -0, ItemStyleParams = ItemStyleParams(color = "#ff5500")),
         DataParams(name = "B", value = 1))
-    c <- NativeChart(SeriesParams = SeriesParams(type = "bar", id = "native-bars", DataParams = items),
+    c <- NativeChart(SeriesParams = SeriesParams(type = "bar", id = "native-bars", DataParams = DataParams(ComponentsParams = items)),
         XAxisParams = XAxisParams(type = "category", data = c("A", "B")),
         YAxisParams = YAxisParams(type = "value"))
     before <- PlotOption(c)
@@ -129,7 +129,7 @@ test_that("recovered native array items preserve exact data through update and a
     reopened <- PlotOption(Open(f))
     for (i in seq_along(items$items)) expect_identical(writeBin(reopened$series[[1]]$data[[i]]$value, raw(),
         size = 8), writeBin(c(-0, 1)[[i]], raw(), size = 8))
-    expect_error(SeriesParams(type = "bar", DataParams = ComponentsParams(TitleParams(text = "wrong item"))))
+    expect_error(SeriesParams(type = "bar", DataParams = DataParams(ComponentsParams=ComponentsParams(TitleParams(text = "wrong item")))))
 })
 
 test_that("native mapped visual channels have explicit fields and preserve science", {
@@ -206,7 +206,7 @@ test_that("finite native mapped keys and supplied category values are typed", {
     axis <- AxisParams(
       axis = "x",
       type = "category",
-      DataParams = ComponentsParams(DataParams(value = 1)),
+      DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(value = 1))),
     )
     expect_identical(.pe_native(axis)$xAxis$data[[1]]$value, 1)
     legend <- LegendParams(ItemStyleParams = ItemStyleParams(color = "inherit", borderWidth = "auto"),
@@ -215,8 +215,8 @@ test_that("finite native mapped keys and supplied category values are typed", {
     formatter <- FormatterParams(year = "{yyyy}", MonthParams = MonthParams(day = "{dd}"))
     expect_identical(.pe_native(AxisLabelParams(FormatterParams = formatter))$formatter$month$day, "{dd}")
     expect_error(FormatterParams(year = 42))
-    magic <- MagicTypeParams(OptionParams = NamedComponentsParams(names = "line", ComponentsParams = ComponentsParams(OptionParams(SeriesParams = SeriesParams(type = "line",
-        smooth = TRUE)))), title = list(line = "Lines"))
+    magic <- MagicTypeParams(OptionParams = OptionParams(NamedComponentsParams=NamedComponentsParams(names = "line", ComponentsParams = ComponentsParams(OptionParams(SeriesParams = SeriesParams(type = "line",
+        smooth = TRUE))))), title = list(line = "Lines"))
     expect_true(.pe_native(magic)$option$line$series$smooth)
     expect_error(MagicTypeParams(title = list(invented = "No")))
     cb <- htmlwidgets::JS("function(event){return false;}")

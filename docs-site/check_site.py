@@ -67,12 +67,12 @@ def check_public_settings(errors):
         source = path.read_text("utf8")
         for match in re.finditer(r"\b(\w+Params)\s*=\s*(?:\w+::|pe\.)?(?:do\.call\(\s*)?(\w+)\s*([,(])", source):
             key, ctor, separator = match.groups()
-            if ctor not in (key, "ComponentsParams", "NamedComponentsParams", "NULL", "None"):
+            if ctor not in (key, "NULL", "None"):
                 errors.append(f"{path}: show {key} directly instead of {ctor}")
         if re.search(r"DisplayBreakpointParams\(\s*\d", source):
             errors.append(f"{path}: name max_width and layout")
         if path.parent.name == "atlas-components":
-            if re.search(r"do\.call\((?!ComponentsParams)\w+Params,|\*\*row\b|row\$\w+ <-", source):
+            if re.search(r"do\.call\(\w+Params,|\*\*row\b|row\$\w+ <-", source):
                 errors.append(f"{path}: use direct typed constructors for Atlas marks")
             fragment = Path(str(path) + ".fragment")
             parsed = Code()

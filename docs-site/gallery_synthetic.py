@@ -70,7 +70,7 @@ def effects():
 
 def sculpture(*series):
     return pe.NativeChart(
-        SeriesParams=pe.ComponentsParams(*series),
+        SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(*series)),
         Grid3DParams=pe.Grid3DParams(show=True),
         XAxis3DParams=pe.XAxis3DParams(type="value",splitNumber=4),
         YAxis3DParams=pe.YAxis3DParams(type="value",splitNumber=4),

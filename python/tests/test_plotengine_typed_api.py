@@ -144,7 +144,7 @@ def test_typed_presentation_cannot_override_supplied_science_or_identity():
     assert pe.PlotOption(chart) == before
 
 def test_native_typed_series_and_explicit_data_update(tmp_path):
-    c = pe.NativeChart(SeriesParams=pe.ComponentsParams(pe.SeriesParams(type='line', data=[1.0, 2.0, 3.0])), XAxisParams=pe.XAxisParams(type='category', data=['A', 'B', 'C']),
+    c = pe.NativeChart(SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(type='line', data=[1.0, 2.0, 3.0]))), XAxisParams=pe.XAxisParams(type='category', data=['A', 'B', 'C']),
     YAxisParams=pe.YAxisParams(type='value'))
     assert pe.PlotOption(c)['series'][0]['type'] == 'line'
     assert pe.PlotOption(c)['series'][0]['data'] == [1.0, 2.0, 3.0]

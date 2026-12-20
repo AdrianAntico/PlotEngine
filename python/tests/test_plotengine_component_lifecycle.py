@@ -6,13 +6,13 @@ def source():
     return pl.DataFrame({'x': ['A', 'B'], 'a': [1.0000000000000002, -0.0], 'b': [3.0, 4.0]})
 
 def test_clear_replace_and_reintroduce_components_keep_science(tmp_path):
-    c = pe.Lines(source(), x='x', y=['a', 'b'], LegendParams=pe.ComponentsParams(pe.LegendParams(id='first', data=['a']), pe.LegendParams(id='second', data=['b'], orient='vertical')))
+    c = pe.Lines(source(), x='x', y=['a', 'b'], LegendParams=pe.LegendParams(ComponentsParams=pe.ComponentsParams(pe.LegendParams(id='first', data=['a']), pe.LegendParams(id='second', data=['b'], orient='vertical'))))
     before = pe.PlotOption(c)
     cleared = pe.Update(c, LegendParams=None)
     assert pe.PlotOption(cleared)['legend'] == []
     assert pe.PlotOption(cleared)['series'] == before['series']
     assert pe.PlotOption(cleared)['dataset'] == before['dataset']
-    replaced = pe.Update(c, LegendParams=pe.ComponentsParams(pe.LegendParams(id='second', right=12)), replaceMerge=['legend'])
+    replaced = pe.Update(c, LegendParams=pe.LegendParams(ComponentsParams=pe.ComponentsParams(pe.LegendParams(id='second', right=12))), replaceMerge=['legend'])
     assert len(pe.PlotOption(replaced)['legend']) == 1
     assert pe.PlotOption(replaced)['legend'][0]['id'] == 'second'
     assert pe.PlotOption(replaced)['legend'][0]['orient'] == 'vertical'
@@ -67,4 +67,4 @@ def test_live_empty_option_manager_collections_refuse_before_send():
         for kwargs in ({'MediaParams': []}, {'OptionsParams': []}):
             with pytest.raises(TypeError, match='cardinality'):
                 pe.Update(live, **kwargs)
-    assert pe.PlotOption(pe.Update(c, MediaParams=pe.ComponentsParams())).get('media') == []
+    assert pe.PlotOption(pe.Update(c, MediaParams=pe.MediaParams(ComponentsParams=pe.ComponentsParams()))).get('media') == []

@@ -14,16 +14,24 @@ def _contains(value,types):
 
 def _typed(value,name,field):
     if value is None:return True
-    if isinstance(value,Configuration):return value._name==name
+    if isinstance(value,Configuration):
+        if value._name != name:
+            return False
+        group = value._values.get('__collection')
+        if isinstance(group, NamedComponentsParams):
+            return field.get('record', False)
+        if isinstance(group, ComponentsParams):
+            return field.get('array') or field.get('collection') == 'ComponentsParams'
+        return True
     if isinstance(value,perTarget):return all(_typed(v,name,field) for v in (value.values.values() if isinstance(value.values,Mapping) else value.values))
-    if isinstance(value,ComponentsParams) and field.get('array') and name!='dataZoom':return all(isinstance(v,Configuration) and v._name==name for v in value.items)
-    if isinstance(value,NamedComponentsParams) and field.get('record'):return all(isinstance(v,Configuration) and v._name==name for v in value.items)
     return False
 
 def _lower_typed(value):
     if isinstance(value,perTarget):
         source=value.values
         return perTarget({k:_lower_typed(v) for k,v in source.items()} if isinstance(source,Mapping) else [_lower_typed(v) for v in source])
+    if isinstance(value,Configuration) and '__collection' in value._values:
+        value = value._values['__collection']
     if isinstance(value,NamedComponentsParams):return dict(zip(value.names,value.items))
     if isinstance(value,ComponentsParams):return list(value.items)
     if isinstance(value,Configuration) and value._name=='dataZoom':return list(value._values['__parts'])
@@ -41,6 +49,18 @@ def _config(name,fields):
 def _public_values(operation,values):
     kind,name=operation.split(':',1)
     interface=SCHEMA['public_api']['interface']['constructors' if kind=='config' else 'operations'][name]
+    if kind == 'config':
+        for key, cls in (('ComponentsParams', ComponentsParams), ('NamedComponentsParams', NamedComponentsParams)):
+            group = values.get(key, UNSET)
+            if group is UNSET:
+                continue
+            if key not in interface or not isinstance(group, cls):
+                raise TypeError(f'{key} requires {key}(...)')
+            if any(k != key and v is not UNSET for k,v in values.items()):
+                raise TypeError(f'Supply {key} alone, without individual settings')
+            if any(not isinstance(x,Configuration) or x._name != name or '__collection' in x._values for x in group.items):
+                raise TypeError(f'{key} requires matching individual {name[0].upper()+name[1:]}Params values')
+            return {'__collection': group}
     out={};assigned={};presentation={};shortcut=UNSET
     for key,value in values.items():
         if value is UNSET:continue
@@ -64,16 +84,12 @@ def _public_values(operation,values):
             shortcut=value;continue
         if kind=='config' and name=='axis' and mode=='params' and isinstance(value,(list,tuple)) and not isinstance(value,ComponentsParams):
             ctor=field['constructor']
-            if not value or any(not isinstance(item,Configuration) or item._name!=ctor for item in value):raise TypeError(public+' requires one '+public+' value per axis')
+            if not value or any(not isinstance(item,Configuration) or '__collection' in item._values or item._name!=ctor for item in value):raise TypeError(public+' requires one '+public+' value per axis')
             out[native]=list(value);assigned[native]=public;continue
-        # Axis data, ticks and breaks are one native array for every targeted axis.
-        # A list remains the per-axis form above. ComponentsParams is that array.
-        if kind=='config' and name=='axis' and mode=='params' and isinstance(value,ComponentsParams) and (field.get('array') or field.get('collection')=='ComponentsParams'):
-            ctor=field['constructor']
-            if any(not isinstance(item,Configuration) or item._name!=ctor for item in value.items):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
-            out[native]=value;assigned[native]=public;continue
         if mode=='params' and not _typed(value,field['constructor'],field):raise TypeError(public+' requires matching '+public+' values with its declared cardinality')
-        if mode=='params':value=_lower_typed(value)
+        # The axis router forwards public values to the concrete role constructor.
+        if mode=='params' and name!='axis':
+            value=_lower_typed(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
         if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):
             shapes=SCHEMA['public_api']['constructors'].get(name,{}).get('properties',{}).get(native,{}).get('accepted_shapes') or []

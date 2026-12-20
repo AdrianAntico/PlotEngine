@@ -41,7 +41,7 @@ def comparison(frame):
         height=590,
         backgroundColor="#061328",
         animation=False,
-        TitleParams=pe.ComponentsParams(
+        TitleParams=pe.TitleParams(ComponentsParams=pe.ComponentsParams(
             pe.TitleParams(
                 text="Counter takings",
                 subtext=f"{months} added {best['change'].sum()} of the {lead} extra units",
@@ -75,7 +75,7 @@ def comparison(frame):
                 ),
                 SubtextStyleParams=pe.SubtextStyleParams(fontSize=16, color="#bdcee8"),
             ),
-        ),
+        )),
         LegendParams=pe.LegendParams(
             top=90,
             left="5%",
@@ -102,7 +102,7 @@ def comparison(frame):
             AxisLabelParams=pe.AxisLabelParams(fontSize=14, color="#adc5e6"),
             SplitLineParams=pe.SplitLineParams(LineStyleParams=pe.LineStyleParams(color="#263b59")),
         ),
-        SeriesParams=pe.ComponentsParams(
+        SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
             pe.SeriesParams(
                 type="line",
                 name="This year",
@@ -140,7 +140,7 @@ def comparison(frame):
                 barWidth="57%",
                 LabelParams=pe.LabelParams(show=True, fontSize=16, fontWeight="bold"),
             ),
-        ),
+        )),
     )
 
 

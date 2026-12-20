@@ -24,10 +24,10 @@ test_that("long grouped lines retain independent layers, axes, overrides and ide
     d <- data.table::data.table(id = 1:4, g = c("A", "A", "B", "B"), x = c(0, 1, 0, 1), y = c(-0, 1,
         2, 3), limit = c(10, 11, 12, 13))
     z <- Lines(d, x = "x", y = "y", group = "g", layers = list(LineLayer("limit", axis = 1L, name = "Limit",
-        LineStyleParams = LineStyleParams(color = "#123456"))), theme = "studio", SeriesParams = ComponentsParams(SeriesParams(target = "A",
+        LineStyleParams = LineStyleParams(color = "#123456"))), theme = "studio", SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(target = "A",
         LineStyleParams = LineStyleParams(width = 2)), SeriesParams(target = "B", LineStyleParams = LineStyleParams(width = 2)),
         SeriesParams(target = "A / Limit", LineStyleParams = LineStyleParams(color = "#654321")), SeriesParams(target = "B / Limit",
-            LineStyleParams = LineStyleParams(color = "#123456"))))
+            LineStyleParams = LineStyleParams(color = "#123456")))))
     o <- vi_plot_option(z)
     expect_identical(vapply(o$series, `[[`, "", "name"), c("A", "B", "A / Limit", "B / Limit"))
     expect_identical(o$series[[3]]$yAxisIndex, 1L)

@@ -1,13 +1,13 @@
 test_that("clear replace and reintroduce native components preserve scientific tables", {
     d <- data.table::data.table(x = c("A", "B"), a = c(1, -0), b = c(3, 4))
-    c <- Lines(d, x = "x", y = c("a", "b"), LegendParams = ComponentsParams(LegendParams(id = "first",
-        data = "a"), LegendParams(id = "second", data = "b", orient = "vertical")))
+    c <- Lines(d, x = "x", y = c("a", "b"), LegendParams = LegendParams(ComponentsParams=ComponentsParams(LegendParams(id = "first",
+        data = "a"), LegendParams(id = "second", data = "b", orient = "vertical"))))
     before <- PlotOption(c)
     cleared <- Update(c, LegendParams = NULL)
     expect_equal(PlotOption(cleared)$legend, list())
     expect_identical(cleared$prepared$data, c$prepared$data)
     expect_equal(PlotOption(cleared)$series, before$series)
-    replaced <- Update(c, LegendParams = ComponentsParams(LegendParams(id = "second", right = 12)), replaceMerge = "legend")
+    replaced <- Update(c, LegendParams = LegendParams(ComponentsParams=ComponentsParams(LegendParams(id = "second", right = 12))), replaceMerge = "legend")
     expect_equal(length(PlotOption(replaced)$legend), 1L)
     expect_equal(PlotOption(replaced)$legend[[1L]]$id, "second")
     expect_equal(PlotOption(replaced)$legend[[1L]]$orient, "vertical")
@@ -97,11 +97,11 @@ test_that("live empty OptionManager collections refuse before transport", {
     proxy <- Live("chart", session, chart = c)
     before <- proxy$sequence
     expect_error(Update(proxy, MediaParams = NULL), "UPDATE_OPTION_COLLECTION")
-    expect_error(Update(proxy, MediaParams = ComponentsParams()), "UPDATE_OPTION_COLLECTION")
+    expect_error(Update(proxy, MediaParams = MediaParams(ComponentsParams=ComponentsParams())), "UPDATE_OPTION_COLLECTION")
     expect_error(Update(proxy, OptionsParams = NULL), "UPDATE_OPTION_COLLECTION")
-    expect_error(Update(proxy, OptionsParams = ComponentsParams()), "UPDATE_OPTION_COLLECTION")
+    expect_error(Update(proxy, OptionsParams = OptionsParams(ComponentsParams=ComponentsParams())), "UPDATE_OPTION_COLLECTION")
     expect_identical(proxy$sequence, before)
-    expect_length(PlotOption(Update(c, MediaParams = ComponentsParams()))$media, 0L)
+    expect_length(PlotOption(Update(c, MediaParams = MediaParams(ComponentsParams=ComponentsParams())))$media, 0L)
 })
 
 test_that("editable R persistence refuses HTML with current public guidance", {

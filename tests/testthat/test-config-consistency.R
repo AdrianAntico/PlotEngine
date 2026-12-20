@@ -19,8 +19,18 @@ test_that("all declared public configuration surfaces have installed signatures"
     expect_s3_class(admitted,'error')
     expect_match(conditionMessage(admitted),'matching')
    }
+   if(isTRUE(f$record)) {
+    named <- NamedComponentsParams(names="label", ComponentsParams=ComponentsParams(child))
+    expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(named),key)), 'requires matching')
+    wrapped <- getExportedValue('PlotEngine',ctor)(NamedComponentsParams=named)
+    got <- PlotEngine:::.pe_public_values(context,stats::setNames(list(wrapped),key))
+    expect_named(got[[f$native]], 'label')
+   }
    if(isTRUE(f$array)&&f$constructor!='dataZoom') {
-    got<-PlotEngine:::.pe_public_values(context,stats::setNames(list(ComponentsParams(child)),key));expect_true(is.list(got[[f$native]]));seen<-seen+1L
+    group <- ComponentsParams(child)
+    expect_error(PlotEngine:::.pe_public_values(context,stats::setNames(list(group),key)), 'requires matching')
+    wrapped <- getExportedValue('PlotEngine',ctor)(ComponentsParams=group)
+    got<-PlotEngine:::.pe_public_values(context,stats::setNames(list(wrapped),key));expect_true(is.list(got[[f$native]]));seen<-seen+1L
    }
   }
  }
@@ -37,7 +47,7 @@ test_that("zoom children and native lowering preserve independent supplied setti
  path<-tempfile(fileext='.rds');Save(chart,path);expect_equal(PlotOption(Open(path)),o)
  expect_error(ComponentsParams(TitleParams(id='same'),TitleParams(id='same')),'duplicate')
  expect_error(ComponentsParams(list(TitleParams())),'typed')
- lab<-LabelParams(RichParams=NamedComponentsParams(names=c('loud','quiet'),ComponentsParams=ComponentsParams(RichParams(fontSize=18),RichParams(fontSize=12))))
+ lab<-LabelParams(RichParams=RichParams(NamedComponentsParams=NamedComponentsParams(names=c('loud','quiet'),ComponentsParams=ComponentsParams(RichParams(fontSize=18),RichParams(fontSize=12)))))
  expect_equal(PlotEngine:::.pe_native(lab)$rich$loud$fontSize,18)
  expect_error(LabelParams(RichParams=list(loud=RichParams())),'matching')
  expect_error(AreaStyleParams(color=list(type='linear')),'named Params')
@@ -45,11 +55,21 @@ test_that("zoom children and native lowering preserve independent supplied setti
 })
 
 test_that("explicit per-target typed collections lower without losing native arrays", {
- stops<-ComponentsParams(ColorStopsParams(offset=0,color='#112233'),ColorStopsParams(offset=1,color='#445566'))
+ stops<-ColorStopsParams(ComponentsParams=ComponentsParams(ColorStopsParams(offset=0,color='#112233'),ColorStopsParams(offset=1,color='#445566')))
  values<-PlotEngine:::.pe_public_values('config:color',list(ColorStopsParams=perTarget(list(stops,stops))))
  expect_length(values$colorStops$values,2L);expect_true(all(lengths(values$colorStops$values)==2L))
  d<-data.table::data.table(x=1:2,a=c(2,3),b=c(-0,1.0000000000000002))
  gradient<-ColorParams(type='linear',ColorStopsParams=perTarget(list(stops,stops)))
  chart<-Areas(d,'x',c('a','b'),SeriesParams=SeriesParams(target=c('a','b'),AreaStyleParams=AreaStyleParams(ColorParams=gradient)))
  expect_true(all(vapply(PlotOption(chart)$series,function(s)length(s$areaStyle$color$colorStops)==2L,logical(1))))
+})
+
+test_that("Atlas graphics require matching constructors for computed collections", {
+ marks <- lapply(1:3, function(i) GraphicParams(type="text", StyleParams=StyleParams(text=as.character(i))))
+ group <- GraphicParams(ComponentsParams=ComponentsParams(items=marks))
+ expect_identical(PlotEngine:::.pe_native(group),lapply(marks,PlotEngine:::.pe_native))
+ expect_error(NativeChart(SeriesParams=SeriesParams(type="line"), GraphicParams=ComponentsParams(items=marks)), "matching")
+ expect_error(GraphicParams(ComponentsParams=ComponentsParams(items=list(group))))
+ expect_error(ComponentsParams(marks[[1]],items=marks))
+ expect_error(GraphicParams(type="text", ComponentsParams=ComponentsParams(items=marks)))
 })

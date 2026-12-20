@@ -11,15 +11,15 @@ chart = pe.Surface3D(
     x='hour',
     y='month',
     z='late_pct',
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         shading='color',
-        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color='#071127', width=1.5), show=True))),
+        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color='#071127', width=1.5), show=True)))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='6 am → 9 pm', verticalAlign='top'),
         type='text',
@@ -36,7 +36,7 @@ chart = pe.Surface3D(
         type='text',
         x=455,
         y=292,
-        z=100)),
+        z=100))),
     Grid3DParams=pe.Grid3DParams(
         bottom=0,
         boxDepth=100,

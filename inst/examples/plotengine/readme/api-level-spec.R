@@ -14,12 +14,12 @@ sales <- data.table(
 print(sales)
 
 chart <- NativeChart(
-  SeriesParams = ComponentsParams(
+  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
     SeriesParams(
       type = "line",
       data = sales[["amount"]]
     )
-  ),
+  )),
   XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
   YAxisParams = YAxisParams(type = "value"),
   TitleParams = TitleParams(

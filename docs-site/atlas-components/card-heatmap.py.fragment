@@ -5,16 +5,16 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks[<span class="hljs-string">"series1"</span>],
         ItemStyleParams=pe.ItemStyleParams(borderColor=<span class="hljs-string">'#061328'</span>, borderWidth=<span class="hljs-number">1</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'heatmap'</span>)),
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'heatmap'</span>))),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(align=<span class="hljs-string">'left'</span>, fill=<span class="hljs-string">'#b5cbe8'</span>, font=<span class="hljs-string">'bold 17px Arial'</span>, text=<span class="hljs-string">'2000'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
@@ -37,7 +37,7 @@ chart = pe.NativeChart(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
         x=<span class="hljs-number">240</span>,
         y=<span class="hljs-number">292</span>,
-        z=<span class="hljs-number">100</span>)),
+        z=<span class="hljs-number">100</span>))),
     GridParams=pe.GridParams(containLabel=<span class="hljs-literal">False</span>, height=<span class="hljs-number">179</span>, left=<span class="hljs-number">24</span>, right=<span class="hljs-number">24</span>, top=<span class="hljs-number">98</span>),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(

@@ -2,17 +2,17 @@ library(PlotEngine)
 marks <- jsonlite::read_json("terrain.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         data=marks$series1,
         shading="color",
         type="surface",
-        WireframeParams=WireframeParams(LineStyleParams=LineStyleParams(color="#071a3e", width=1), show=TRUE))),
+        WireframeParams=WireframeParams(LineStyleParams=LineStyleParams(color="#071a3e", width=1), show=TRUE)))),
     width=1040,
     height=526,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=lapply(marks$graphic, function(row) {
         GraphicParams(
             silent=TRUE,
             StyleParams=StyleParams(
@@ -25,7 +25,7 @@ chart <- NativeChart(
             x=row$x,
             y=row$y,
             z=100)
-    })),
+    }))),
     Grid3DParams=Grid3DParams(
         boxDepth=94,
         boxHeight=85,

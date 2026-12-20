@@ -151,7 +151,7 @@ Several rows return a display of one gauge each.
       TitleParams = TitleParams(
         text = "Roaster"
       ),
-      SeriesParams = ComponentsParams(
+      SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
         SeriesParams(
           AxisLineParams = AxisLineParams(
             LineStyleParams = LineStyleParams(
@@ -159,7 +159,7 @@ Several rows return a display of one gauge each.
             )
           )
         )
-      )
+      ))
     )
     ```
 
@@ -189,7 +189,7 @@ Several rows return a display of one gauge each.
         TitleParams=pe.TitleParams(
             text='Roaster',
         ),
-        SeriesParams=pe.ComponentsParams(
+        SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
             pe.SeriesParams(
                 AxisLineParams=pe.AxisLineParams(
                     LineStyleParams=pe.LineStyleParams(
@@ -197,7 +197,7 @@ Several rows return a display of one gauge each.
                     ),
                 ),
             ),
-        ),
+        )),
     )
     ```
 

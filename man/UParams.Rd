@@ -11,5 +11,5 @@
 }
 \details{Native fields preserve their ECharts names after normalization. Multiple root components use documented ordered collections. SeriesParams targets exact identities; scalar leaves broadcast, positional assignments require complete coverage, and named assignments select exact targets. perTarget disambiguates native arrays/objects. Update keeps omitted settings and clears settings explicitly supplied as null. TitleParams.subtext prepends local text while retaining required scientific/source context; context visibility cannot be disabled.}
 \value{An immutable typed configuration value.}
-\examples{UParams(max=1)}
+\examples{UParams(min=1)}
 \seealso{\code{Update}, \code{Lines}}

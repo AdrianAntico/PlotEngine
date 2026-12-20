@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-treemap.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         bottom=54,
         BreadcrumbParams=BreadcrumbParams(show=FALSE),
         data=marks$series1,
@@ -13,13 +13,13 @@ chart <- NativeChart(
         right=23,
         roam=FALSE,
         top=92,
-        type="treemap")),
+        type="treemap"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -36,7 +36,7 @@ chart <- NativeChart(
         type="text",
         x=450,
         y=292,
-        z=100)),
+        z=100))),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

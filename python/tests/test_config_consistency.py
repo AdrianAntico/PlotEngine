@@ -17,19 +17,27 @@ def test_complete_public_configuration_signatures_and_collection_admission():
             for key,f in fields.items():
                 if f['kind']!='params':continue
                 annotation=str(sig.parameters[key].annotation)
-                if f.get('record'):assert 'NamedComponentsParams' in annotation and 'Mapping[' not in annotation
-                if f.get('array') and f['constructor']!='dataZoom':assert 'ComponentsParams' in annotation and 'Sequence[' not in annotation
+                if f.get('record'):assert 'NamedComponentsParams' not in annotation and 'Mapping[' not in annotation
+                if f.get('array') and f['constructor']!='dataZoom':assert 'ComponentsParams' not in annotation and 'Sequence[' not in annotation
                 ctor=f['constructor'][0].upper()+f['constructor'][1:]+'Params'
                 child=pe.AxisParams(axis='y') if ctor=='AxisParams' else getattr(pe,ctor)()
                 context=('config:' if kind=='constructors' else 'operation:')+owner
                 if owner!='axis':
                     with pytest.raises(TypeError):_public_values(context,{key:[child]})
                 if f.get('array') and f['constructor']!='dataZoom':
-                    native=_public_values(context,{key:pe.ComponentsParams(child)})
+                    group = pe.ComponentsParams(child)
+                    with pytest.raises(TypeError):
+                        _public_values(context, {key: group})
+                    wrapped = getattr(pe,ctor)(ComponentsParams=group)
+                    native=_public_values(context,{key:wrapped})
                     assert isinstance(native[f['native']],list)
                     count+=1
                 if f.get('record'):
-                    native=_public_values(context,{key:pe.NamedComponentsParams(names=['supplied'],ComponentsParams=pe.ComponentsParams(child))})
+                    group = pe.NamedComponentsParams(names=['supplied'],ComponentsParams=pe.ComponentsParams(child))
+                    with pytest.raises(TypeError):
+                        _public_values(context, {key: group})
+                    wrapped = getattr(pe,ctor)(NamedComponentsParams=group)
+                    native=_public_values(context,{key:wrapped})
                     assert list(native[f['native']])==['supplied'];count+=1
     expected=sum((int(bool(f.get('array') and f['constructor']!='dataZoom'))+int(bool(f.get('record')))) for kind in ('constructors','operations') for fields in SCHEMA['public_api']['interface'][kind].values() for f in fields.values() if f['kind']=='params')
     assert count==expected>1300
@@ -55,10 +63,10 @@ def test_zoom_parent_and_specialized_modes_are_explicit_and_independent(tmp_path
     with pytest.raises(TypeError):pe.ComponentsParams([pe.TitleParams()])
 
 def test_nested_collections_records_and_native_options():
-    label=pe.LabelParams(RichParams=pe.NamedComponentsParams(names=['emphasis','quiet'],ComponentsParams=pe.ComponentsParams(pe.RichParams(fontSize=18),pe.RichParams(fontSize=12))))
+    label=pe.LabelParams(RichParams=pe.RichParams(NamedComponentsParams=pe.NamedComponentsParams(names=['emphasis','quiet'],ComponentsParams=pe.ComponentsParams(pe.RichParams(fontSize=18),pe.RichParams(fontSize=12)))))
     assert label.native()['rich']['emphasis']['fontSize']==18
     with pytest.raises(TypeError):pe.LabelParams(RichParams={'emphasis':pe.RichParams()})
-    gradient=pe.ColorParams(type='linear',ColorStopsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566')))
+    gradient=pe.ColorParams(type='linear',ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566'))))
     assert [s['offset'] for s in gradient.native()['colorStops']]==[0,1]
     with pytest.raises(TypeError):pe.AreaStyleParams(color={'type':'linear'})
     tool=pe.FeatureParams(ToolboxZoomParams=pe.ToolboxZoomParams(filterMode='none'))
@@ -78,7 +86,7 @@ def test_typed_host_layout_and_supplied_guide():
 
 def test_explicit_per_target_typed_collections_preserve_native_arrays():
     from plotengine._public_parameters import _public_values
-    stops=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566'))
+    stops=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0,color='#112233'),pe.ColorStopsParams(offset=1,color='#445566')))
     values=_public_values('config:color',{'ColorStopsParams':pe.perTarget([stops,stops])})
     assert len(values['colorStops'].values)==2
     assert all(len(v)==2 for v in values['colorStops'].values)
@@ -86,3 +94,16 @@ def test_explicit_per_target_typed_collections_preserve_native_arrays():
     gradient=pe.ColorParams(type='linear',ColorStopsParams=pe.perTarget([stops,stops]))
     chart=pe.Areas(data,'x',['a','b'],SeriesParams=pe.SeriesParams(target=['a','b'],AreaStyleParams=pe.AreaStyleParams(ColorParams=gradient)))
     assert all(len(s['areaStyle']['color']['colorStops'])==2 for s in pe.PlotOption(chart)['series'])
+
+def test_atlas_graphics_use_matching_typed_collections():
+    marks = [pe.GraphicParams(type="text", StyleParams=pe.StyleParams(text=str(i))) for i in range(3)]
+    group = pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=marks))
+    assert group.native() == [mark.native() for mark in marks]
+    with pytest.raises(TypeError, match="GraphicParams requires matching"):
+        pe.NativeChart(SeriesParams=pe.SeriesParams(type="line"), GraphicParams=pe.ComponentsParams(items=marks))
+    with pytest.raises(TypeError):
+        pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=[group]))
+    with pytest.raises(TypeError):
+        pe.ComponentsParams(marks[0], items=marks)
+    with pytest.raises(TypeError):
+        pe.GraphicParams(type="text", ComponentsParams=pe.ComponentsParams(items=marks))

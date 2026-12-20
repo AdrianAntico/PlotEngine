@@ -5,11 +5,11 @@ with open("card-sankey.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
             pe.LinksParams(source=row["source"], target=row["target"], value=row["value"])
             for row in marks["links1"]
-        )),
+        ])),
         bottom=26,
         data=marks["series1"],
         LabelParams=pe.LabelParams(show=False),
@@ -20,13 +20,13 @@ chart = pe.NativeChart(
         nodeWidth=11,
         right=137,
         top=92,
-        type='sankey')),
+        type='sankey'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(
             align='left',
@@ -59,7 +59,7 @@ chart = pe.NativeChart(
         type='text',
         x=355,
         y=283,
-        z=100)),
+        z=100))),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

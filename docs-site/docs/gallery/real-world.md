@@ -408,7 +408,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
           target = series_target(trend),
           MarkLineParams = MarkLineParams(
             symbol = "none",
-            DataParams = ComponentsParams(DataParams(yAxis = 400, name = "400 ppm")),
+            DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 400, name = "400 ppm"))),
             LineStyleParams = LineStyleParams(type = "dashed", color = "#94a3b8", width = 1),
             LabelParams = LabelParams(formatter = "400 ppm")
           )
@@ -466,7 +466,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
                 target=trend["id"],
                 MarkLineParams=pe.MarkLineParams(
                     symbol="none",
-                    DataParams=pe.ComponentsParams(pe.DataParams(yAxis=400, name="400 ppm")),
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(yAxis=400, name="400 ppm"))),
                     LineStyleParams=pe.LineStyleParams(type="dashed", color="#94a3b8", width=1),
                     LabelParams=pe.LabelParams(formatter="400 ppm"),
                 ),
@@ -696,7 +696,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
         GridParams = GridParams(top = 128, bottom = 78, left = 72, right = 250, containLabel = TRUE),
         LegendParams = LegendParams(show = TRUE, type = "scroll", orient = "vertical", right = 12, top = 108, left = "auto"),
         TooltipParams = TooltipParams(formatter = "{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people"),
-        VisualMapParams = do.call(ComponentsParams, maps)
+        VisualMapParams = VisualMapParams(ComponentsParams = ComponentsParams(items = maps))
       )
       paint(chart, region_color, scatter = TRUE)
     }
@@ -751,7 +751,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
             TooltipParams=pe.TooltipParams(
                 formatter="{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people",
             ),
-            VisualMapParams=pe.ComponentsParams(*maps),
+            VisualMapParams=pe.VisualMapParams(ComponentsParams=pe.ComponentsParams(items=maps)),
         )
         # Legend swatches read the series color. The hidden size scale uses the same color.
         return paint(chart, REGION_COLOR, scatter=True)

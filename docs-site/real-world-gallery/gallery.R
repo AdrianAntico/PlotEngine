@@ -47,17 +47,25 @@ paint <- function(chart, colors, area = FALSE, scatter = FALSE) {
   pieces <- lapply(PlotOption(chart)$series, function(series) {
     name <- strsplit(series$name, " / ", fixed = TRUE)[[1]][[1]]
     color <- unname(colors[[name]])
-    args <- list(target = series_target(series))
-    if (isTRUE(scatter)) {
-      args$ItemStyleParams <- ItemStyleParams(color = color, opacity = 0.9)
+    if (isTRUE(area)) {
+      SeriesParams(
+        target = series_target(series),
+        ItemStyleParams = ItemStyleParams(color = color),
+        LineStyleParams = LineStyleParams(color = color, width = 1.6),
+        AreaStyleParams = AreaStyleParams(color = color, opacity = 0.92)
+      )
+    } else if (isTRUE(scatter)) {
+      SeriesParams(target = series_target(series),
+                   ItemStyleParams = ItemStyleParams(color = color, opacity = 0.9))
     } else {
-      args$ItemStyleParams <- ItemStyleParams(color = color)
+      SeriesParams(
+        target = series_target(series),
+        ItemStyleParams = ItemStyleParams(color = color),
+        LineStyleParams = LineStyleParams(color = color, width = 1.6)
+      )
     }
-    if (isTRUE(area) || !isTRUE(scatter)) args$LineStyleParams <- LineStyleParams(color = color, width = 1.6)
-    if (isTRUE(area)) args$AreaStyleParams <- AreaStyleParams(color = color, opacity = 0.92)
-    do.call(SeriesParams, args)
   })
-  Update(chart, SeriesParams = do.call(ComponentsParams, pieces))
+  Update(chart, SeriesParams = SeriesParams(ComponentsParams = ComponentsParams(items = pieces)))
 }
 
 earthquakes <- function(atlas) {
@@ -213,7 +221,7 @@ carbon <- function() {
       target = series_target(trend),
       MarkLineParams = MarkLineParams(
         symbol = "none",
-        DataParams = ComponentsParams(DataParams(yAxis = 400, name = "400 ppm")),
+        DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 400, name = "400 ppm"))),
         LineStyleParams = LineStyleParams(type = "dashed", color = "#94a3b8", width = 1),
         LabelParams = LabelParams(formatter = "400 ppm")
       )
@@ -313,7 +321,7 @@ wellbeing <- function() {
     GridParams = GridParams(top = 128, bottom = 78, left = 72, right = 250, containLabel = TRUE),
     LegendParams = LegendParams(show = TRUE, type = "scroll", orient = "vertical", right = 12, top = 108, left = "auto"),
     TooltipParams = TooltipParams(formatter = "{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people"),
-    VisualMapParams = do.call(ComponentsParams, maps)
+    VisualMapParams = VisualMapParams(ComponentsParams = ComponentsParams(items = maps))
   )
   paint(chart, region_color, scatter = TRUE)
 }

@@ -122,7 +122,7 @@ test_that('caller media replaces the generated option collection and survives re
  d<-data.table::data.table(term=c('A','B'),estimate=c(1,2),lower=c(.5,1.5),upper=c(1.5,2.5))
  c<-Forest(d,label='term',estimate='estimate',lower='lower',upper='upper')
  units<-list(MediaParams(QueryParams=QueryParams(maxWidth=600),OptionParams=OptionParams(GridParams=GridParams(right=18))),MediaParams(OptionParams=OptionParams(GridParams=GridParams(right=500))))
- edited<-Update(c,MediaParams=ComponentsParams(units[[1]],units[[2]]));o<-PlotOption(edited)
+ edited<-Update(c,MediaParams=MediaParams(ComponentsParams=ComponentsParams(units[[1]],units[[2]])));o<-PlotOption(edited)
  expect_identical(o$media,lapply(units,.pe_native))
  strip<-function(items)lapply(items,function(s){s$viHeaderAuto<-NULL;s})
  expect_identical(strip(o$series),strip(PlotOption(c)$series))

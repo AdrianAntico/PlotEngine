@@ -19,7 +19,7 @@ Help topics from the package manual. Each topic includes its usage and arguments
 - [AxisLabelParams](../rd/AxisLabelParams.html) — AxisLabelParams typed configuration
 - [AxisLineParams](../rd/AxisLineParams.html) — AxisLineParams typed configuration
 - [AxisNameParams](../rd/AxisNameParams.html) — AxisNameParams typed configuration
-- [AxisParams](../rd/AxisParams.html) — Vectorized axis configuration
+- [AxisParams](../rd/AxisParams.html) — AxisParams typed configuration
 - [AxisPointerParams](../rd/AxisPointerParams.html) — AxisPointerParams typed configuration
 - [AxisTickParams](../rd/AxisTickParams.html) — AxisTickParams typed configuration
 - [BackgroundColorParams](../rd/BackgroundColorParams.html) — BackgroundColorParams typed configuration

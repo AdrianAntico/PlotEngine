@@ -5,16 +5,16 @@ with open("card-candles.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks["series1"],
         ItemStyleParams=pe.ItemStyleParams(borderColor='#54f4cf', borderColor0='#ff5374', color='#54f4cf', color0='#ff5374'),
-        type='candlestick')),
+        type='candlestick'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='2010', verticalAlign='top'),
         type='text',
@@ -37,7 +37,7 @@ chart = pe.NativeChart(
         type='text',
         x=240,
         y=292,
-        z=100)),
+        z=100))),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

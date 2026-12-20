@@ -48,9 +48,9 @@ def author(key, plot, r, *, inline_series=False):
                 if isinstance(v, list):
                     val = (
                         host
-                        + "ComponentsParams("
+                        + name + "(ComponentsParams=" + host + "ComponentsParams("
                         + ", ".join(emit(name, x, level + 1) for x in v)
-                        + ")"
+                        + "))"
                     )
                 else:
                     val = emit(name, v, level + 1)
@@ -103,15 +103,15 @@ def author(key, plot, r, *, inline_series=False):
             branches.append((json.dumps(kind), call))
         pad = "    " * depth
         if r:
-            lines = ["do.call(ComponentsParams, lapply(marks$" + key + ", function(row) {"]
+            lines = [name + "(ComponentsParams=ComponentsParams(items=lapply(marks$" + key + ", function(row) {"]
             for kind, call in branches[:-1]:
                 lines.append(f"    if (row$type == {kind}) return({call})")
-            lines.extend(["    " + branches[-1][1], "}))"])
+            lines.extend(["    " + branches[-1][1], "})))"])
         else:
-            lines = ["pe.ComponentsParams(*("]
+            lines = ["pe." + name + "(ComponentsParams=pe.ComponentsParams(items=["]
             for kind, call in branches[:-1]:
                 lines.append(f'    {call} if row["type"] == {kind} else')
-            lines.extend(["    " + branches[-1][1], f'    for row in marks["{key}"]', "))"])
+            lines.extend(["    " + branches[-1][1], f'    for row in marks["{key}"]', "]))"])
         return Raw(("\n" + pad).join(lines))
 
     inputs = {}

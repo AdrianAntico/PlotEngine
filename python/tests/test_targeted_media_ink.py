@@ -25,5 +25,5 @@ def test_targeted_ink_survives_generated_phone_branch_and_archive(theme, tmp_pat
 def test_authored_native_media_remains_authoritative():
     data = pl.DataFrame({'x': ['A', 'B'], 'value': [1.0, 2.0], 'comparison': [2.0, 3.0]})
     chart = pe.Lines(data, x='x', y=['value', 'comparison'])
-    chart = pe.Update(chart, SeriesParams=pe.SeriesParams(target='comparison', LineStyleParams=pe.LineStyleParams(width=5)), MediaParams=pe.ComponentsParams(pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=420), OptionParams=pe.OptionParams(SeriesParams=pe.ComponentsParams(pe.SeriesParams(type='line', id='vi:0:1:comparison', LineStyleParams=pe.LineStyleParams(width=9)))))))
+    chart = pe.Update(chart, SeriesParams=pe.SeriesParams(target='comparison', LineStyleParams=pe.LineStyleParams(width=5)), MediaParams=pe.MediaParams(ComponentsParams=pe.ComponentsParams(pe.MediaParams(QueryParams=pe.QueryParams(maxWidth=420), OptionParams=pe.OptionParams(SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(type='line', id='vi:0:1:comparison', LineStyleParams=pe.LineStyleParams(width=9)))))))))
     assert pe.PlotOption(chart)['media'][0]['option']['series'][0]['lineStyle']['width'] == 9

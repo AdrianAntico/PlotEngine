@@ -11,20 +11,20 @@ def frame():
 def gradient(start, end):
     return pe.ColorParams(
         type="linear", x=0, y=0, x2=0, y2=1,
-        ColorStopsParams=pe.ComponentsParams(
+        ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
             pe.ColorStopsParams(offset=0, color=start),
             pe.ColorStopsParams(offset=1, color=end),
-        ),
+        )),
     )
 
 
 def paper(start, end):
     return pe.BackgroundColorParams(
         type="linear", x=0, y=0, x2=1, y2=0,
-        ColorStopsParams=pe.ComponentsParams(
+        ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
             pe.ColorStopsParams(offset=0, color=start),
             pe.ColorStopsParams(offset=1, color=end),
-        ),
+        )),
     )
 
 

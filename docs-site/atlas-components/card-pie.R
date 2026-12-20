@@ -2,19 +2,19 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-pie.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         center=list(130, 190),
         data=marks$series1,
         LabelParams=LabelParams(show=FALSE),
         padAngle=2,
         radius=list(76, 101),
-        type="pie")),
+        type="pie"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -48,7 +48,7 @@ chart <- NativeChart(
         type="text",
         x=130,
         y=174,
-        z=100)),
+        z=100))),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

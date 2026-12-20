@@ -1,6 +1,7 @@
 # Explicit disambiguation for native arrays/objects; never emitted to ECharts.
-ComponentsParams <- function(...) {
- items<-unname(list(...))
+ComponentsParams <- function(..., items=.pe_missing) {
+ if(identical(items,.pe_missing))items<-unname(list(...))
+ else if(length(list(...))||!is.list(items)||is.object(items)||any(nzchar(names(items))))stop('Use either typed arguments or items = an unnamed list of typed values',call.=FALSE)
  if(any(nzchar(names(list(...)))))stop('ComponentsParams entries are ordered, not named; author native id inside each component',call.=FALSE)
  if(!all(vapply(items,function(v)inherits(v,c('pe_configuration','pe_display_breakpoint_params','pe_display_aspect_params')),logical(1))))stop('ComponentsParams accepts typed Params values, not lists',call.=FALSE)
  ids<-unlist(lapply(items,function(v)if(inherits(v,'pe_configuration'))v$id else NULL),use.names=FALSE)
@@ -325,6 +326,7 @@ perTarget <- function(values) {
  }
 })
 .pe_configuration <- function(name,values) {
+ if(inherits(values,'pe_collection_config'))return(values)
  rec <- .vi_cfg_record("parameters", name);out<-list()
  if(name=='axis')return(.pe_expand_axis(values))
  if(name=='series'&&!identical(values$type,.pe_missing)&&!is.null(values$type)) {
@@ -392,6 +394,7 @@ perTarget <- function(values) {
  result
 }
 .pe_native <- function(value) {
+ if(inherits(value,'pe_collection_config'))return(lapply(.pe_public_lower_typed(value),.pe_native))
  if(inherits(value,'pe_per_target'))stop('Per-target values require an explicit multiple series target',call.=FALSE)
  if(inherits(value,'Date'))return(as.character(value))
  if(inherits(value,'POSIXt'))return(as.numeric(value)*1000)

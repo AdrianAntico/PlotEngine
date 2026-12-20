@@ -9,7 +9,7 @@ d = pl.DataFrame({
 chart = pe.NativeChart(
     XAxisParams=pe.XAxisParams(name=<span class="hljs-string">"Month"</span>, nameLocation=<span class="hljs-string">"middle"</span>, nameGap=<span class="hljs-number">32</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"category"</span>, data=d[<span class="hljs-string">"Month"</span>].to_list()),
     YAxisParams=pe.YAxisParams(name=<span class="hljs-string">"USD thousands"</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"value"</span>),
-    SeriesParams=pe.ComponentsParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
     pe.SeriesParams(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">"line"</span>,
         name=<span class="hljs-string">"Sales"</span>,
@@ -21,7 +21,7 @@ chart = pe.NativeChart(
         name=<span class="hljs-string">"Plan"</span>,
         data=d[<span class="hljs-string">"Plan"</span>].to_list(),
         ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">"#bf9bff"</span>),
-        LineStyleParams=pe.LineStyleParams(width=<span class="hljs-number">3</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"dashed"</span>))),
+        LineStyleParams=pe.LineStyleParams(width=<span class="hljs-number">3</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">"dashed"</span>)))),
     animation=<span class="hljs-literal">False</span>,
     theme=<span class="hljs-string">"nocturne"</span>,
     height=<span class="hljs-number">420</span>,

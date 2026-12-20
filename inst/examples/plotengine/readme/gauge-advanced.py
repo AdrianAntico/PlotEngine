@@ -17,7 +17,7 @@ chart = pe.Gauge(
     TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    SeriesParams=pe.ComponentsParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
         pe.SeriesParams(
             AxisLineParams=pe.AxisLineParams(
                 LineStyleParams=pe.LineStyleParams(
@@ -25,5 +25,5 @@ chart = pe.Gauge(
                 ),
             ),
         ),
-    ),
+    )),
 )

@@ -2,27 +2,27 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-network.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
-        LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
+        LinksParams=LinksParams(ComponentsParams=ComponentsParams(items=lapply(marks$links1, function(row) {
             LinksParams(
                 LineStyleParams=LineStyleParams(color=row$lineStyle$color, curveness=0.12, opacity=0.85, width=row$lineStyle$width),
                 source=row$source,
                 target=row$target,
                 value=row$value)
-        })),
+        }))),
         bottom=52,
         data=marks$series1,
         layout="none",
         left=83,
         right=81,
         top=95,
-        type="graph")),
+        type="graph"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -33,7 +33,7 @@ chart <- NativeChart(
         type="text",
         x=22,
         y=296,
-        z=100)),
+        z=100))),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

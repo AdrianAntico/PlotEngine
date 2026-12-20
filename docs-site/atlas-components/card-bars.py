@@ -5,13 +5,13 @@ with open("card-bars.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(barWidth='74%', data=marks["series1"], name='Late (%)', type='bar')),
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(barWidth='74%', data=marks["series1"], name='Late (%)', type='bar'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='Jan', verticalAlign='top'),
         type='text',
@@ -34,7 +34,7 @@ chart = pe.NativeChart(
         type='text',
         x=225,
         y=293,
-        z=100)),
+        z=100))),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

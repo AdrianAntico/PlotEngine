@@ -5,7 +5,7 @@ with open("card-points.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks["series1"],
         ItemStyleParams=pe.ItemStyleParams(color='#51baff', opacity=0.72),
         name='Shallow',
@@ -20,13 +20,13 @@ chart = pe.NativeChart(
         ItemStyleParams=pe.ItemStyleParams(color='#ff5374', opacity=0.72),
         name='Deep',
         symbolSize=7,
-        type='scatter')),
+        type='scatter'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='M5', verticalAlign='top'),
         type='text',
@@ -44,7 +44,7 @@ chart = pe.NativeChart(
         type='text',
         x=448,
         y=250,
-        z=100)),
+        z=100))),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

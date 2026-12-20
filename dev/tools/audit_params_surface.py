@@ -40,7 +40,7 @@ def check(root,write=True):
    expected=names[field['constructor']];annotation=annotations.get(pyname(key))
    found={n.id for n in ast.walk(annotation) if isinstance(n,ast.Name) and n.id in public} if annotation else set()
    if key!=expected or found!={expected}:errors.append(name+'.'+key+' does not match its typed constructor')
-   if field['kind']=='params' and not field.get('array') and annotation is not None and any(isinstance(n,ast.Name) and n.id=='ComponentsParams' for n in ast.walk(annotation)):
+   if field['kind']=='params' and annotation is not None and any(isinstance(n,ast.Name) and n.id in ('ComponentsParams','NamedComponentsParams') for n in ast.walk(annotation)):
     errors.append(name+'.'+key+' hides a known semantic child in ComponentsParams')
   rows.append({'name':name,'kind':kind,'R_formals':len(fields),'Python_formals':len(pyexpected)})
  for native,fields in interface['constructors'].items():

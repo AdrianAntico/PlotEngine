@@ -2,13 +2,13 @@ library(PlotEngine)
 marks <- jsonlite::read_json("flight.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(data=marks$series1, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series2, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series3, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series4, symbol="rect", symbolSize=list(12, 18), type="scatter")),
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(data=marks$series1, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series2, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series3, symbol="rect", symbolSize=list(12, 18), type="scatter"), SeriesParams(data=marks$series4, symbol="rect", symbolSize=list(12, 18), type="scatter"))),
     width=1040,
     height=512,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=lapply(marks$graphic, function(row) {
         GraphicParams(
             silent=TRUE,
             StyleParams=StyleParams(
@@ -21,7 +21,7 @@ chart <- NativeChart(
             x=row$x,
             y=row$y,
             z=100)
-    })),
+    }))),
     GridParams=GridParams(containLabel=FALSE, height=512, left=0, top=0, width=1040),
     LegendParams=LegendParams(show=FALSE),
     ToolboxParams=ToolboxParams(show=FALSE),

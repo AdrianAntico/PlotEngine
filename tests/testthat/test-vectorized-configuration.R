@@ -118,8 +118,8 @@ test_that("construction mixed layers stacking and 3D share exact target rules", 
     expect_error(Update(mixed, SeriesParams = SeriesParams(target = targets, LineStyleParams = LineStyleParams(width = c(4,
         2, 3)))), "not applicable")
     rows <- list(c(-0, 1, 1), c(1, 2, 3))
-    gl <- NativeChart(SeriesParams = ComponentsParams(SeriesParams(type = "scatter3D", id = "a", name = "A",
-        data = rows), SeriesParams(type = "scatter3D", id = "b", name = "B", data = rows)), Grid3DParams = Grid3DParams(),
+    gl <- NativeChart(SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(type = "scatter3D", id = "a", name = "A",
+        data = rows), SeriesParams(type = "scatter3D", id = "b", name = "B", data = rows))), Grid3DParams = Grid3DParams(),
         XAxis3DParams = XAxis3DParams(type = "value"), YAxis3DParams = YAxis3DParams(type = "value"),
         ZAxis3DParams = ZAxis3DParams(type = "value"))
     changed <- Update(gl, SeriesParams = SeriesParams(target = c("A", "B"), symbolSize = perTarget(values = c(8,

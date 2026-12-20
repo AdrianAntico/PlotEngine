@@ -47,30 +47,6 @@ def direct(node, key):
         return True
     if not isinstance(node, ast.Call):
         return False
-    if (
-        key != "ComponentsParams"
-        and name(node.func) == "ComponentsParams"
-        and ENGINE == "PlotEngine"
-    ):
-        return bool(node.args) and all(
-            isinstance(item, ast.Starred)
-            and isinstance(item.value, ast.Name)
-            or direct(
-                item.value.elt
-                if isinstance(item, ast.Starred)
-                and isinstance(item.value, ast.GeneratorExp)
-                else item,
-                key,
-            )
-            for item in node.args
-        )
-    if name(node.func) == "NamedComponentsParams" and ENGINE == "PlotEngine":
-        return any(
-            arg.arg == "ComponentsParams" and direct(arg.value, key)
-            for arg in node.keywords
-        )
-    if key == "ComponentsParams" and name(node.func) == key:
-        return True
     return name(node.func) == key
 
 
@@ -342,6 +318,9 @@ def regression_tests():
         ("Chart(TitleParams=heading('Title'))", False),
         ("Table(InteractionParams=quiet)", False),
         ("Table(interaction_params=quiet)", False),
+        ("Chart(GraphicParams=pe.ComponentsParams(pe.GraphicParams()))", False),
+        ("Chart(GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=marks)))", True),
+        ("Chart(SeriesParams=pe.SeriesParams(ComponentsParams=make_group()))", False),
         ("Chart(GridParams=TitleParams(text='x'))", False),
         ("Chart(GridParams={'top': 20})", False),
         ("Chart(TitleParams=pe.TitleParams('Title'))", False),

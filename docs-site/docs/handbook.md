@@ -4706,7 +4706,7 @@ chart = pe.Gauge(
     TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    SeriesParams=pe.ComponentsParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
         pe.SeriesParams(
             AxisLineParams=pe.AxisLineParams(
                 LineStyleParams=pe.LineStyleParams(
@@ -4714,7 +4714,7 @@ chart = pe.Gauge(
                 ),
             ),
         ),
-    ),
+    )),
 )
 ```
 
@@ -4748,7 +4748,7 @@ chart <- Gauge(
   TitleParams = TitleParams(
     text = "Roaster"
   ),
-  SeriesParams = ComponentsParams(
+  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
     SeriesParams(
       AxisLineParams = AxisLineParams(
         LineStyleParams = LineStyleParams(
@@ -4756,7 +4756,7 @@ chart <- Gauge(
         )
       )
     )
-  )
+  ))
 )
 ```
 
@@ -12586,12 +12586,12 @@ sales = pl.DataFrame(
 print(sales)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
         pe.SeriesParams(
             type='line',
             data=sales['amount'].to_list(),
         ),
-    ),
+    )),
     XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
     YAxisParams=pe.YAxisParams(type='value'),
     TitleParams=pe.TitleParams(
@@ -12631,12 +12631,12 @@ sales <- data.table(
 print(sales)
 
 chart <- NativeChart(
-  SeriesParams = ComponentsParams(
+  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
     SeriesParams(
       type = "line",
       data = sales[["amount"]]
     )
-  ),
+  )),
   XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
   YAxisParams = YAxisParams(type = "value"),
   TitleParams = TitleParams(

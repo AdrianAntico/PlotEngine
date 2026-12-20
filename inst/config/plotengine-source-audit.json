@@ -1,10 +1,10 @@
 {
   "contract": "Params/JS 2.0.0",
   "scope": "Independent source/formal/type-name/discoverability-order check only; no exhaustive runtime or browser claim.",
-  "source_schema_sha256": "09d72effdac1830094b48b03dae146a17d1520e359a61c5eaad87f47fd278834",
+  "source_schema_sha256": "2e9d6ac6ecb65e283176a30aee3af1c2aeafde71a8e9348fddf0731ab74b93fe",
   "constructors": 238,
   "operations": 43,
-  "native_fields": 6338,
+  "native_fields": 6339,
   "helper_parameter_order": {
     "constructors": {
       "FXAAParams": [
@@ -111,7 +111,8 @@
         "NameTruncateParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "AreaColorParams": [
         "type",
@@ -440,7 +441,8 @@
         "LinkParams",
         "SeriesDataIndicesParams",
         "ShadowStyleParams",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "AxisTickParams": [
         "show",
@@ -452,7 +454,8 @@
         "customValues",
         "intervalJS",
         "length",
-        "LineStyleParams"
+        "LineStyleParams",
+        "ComponentsParams"
       ],
       "BackgroundColorParams": [
         "type",
@@ -963,7 +966,8 @@
         "start",
         "end",
         "gap",
-        "isExpanded"
+        "isExpanded",
+        "ComponentsParams"
       ],
       "BrushParams": [
         "show",
@@ -1020,7 +1024,8 @@
         "OutOfBrushParams",
         "SeriesIndexParams",
         "TitleParams",
-        "ToolboxParams"
+        "ToolboxParams",
+        "ComponentsParams"
       ],
       "BrushStyleParams": [
         "color",
@@ -1065,7 +1070,8 @@
         "ItemStyleParams",
         "MonthLabelParams",
         "SplitLineParams",
-        "YearLabelParams"
+        "YearLabelParams",
+        "ComponentsParams"
       ],
       "CategoriesParams": [
         "name",
@@ -1080,7 +1086,8 @@
         "ItemStyleParams",
         "LabelParams",
         "SelectParams",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "CategorySortInfoParams": [
         "ordinalNumbers"
@@ -1225,7 +1232,8 @@
         "UpperLabelParams",
         "ValueParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "CircularParams": [
         "rotateLabel"
@@ -1317,7 +1325,9 @@
         "ColorStopsParams",
         "SvgElementParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams",
+        "NamedComponentsParams"
       ],
       "Color0Params": [
         "type",
@@ -1374,7 +1384,8 @@
         "ColorStopsParams",
         "SvgElementParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "ColorMaterialParams": [
         "detailTexture",
@@ -1385,7 +1396,8 @@
       "ColorStopsParams": [
         "offset",
         "color",
-        "ColorParams"
+        "ColorParams",
+        "ComponentsParams"
       ],
       "ConnectedBackgroundColorParams": [
         "type",
@@ -1627,7 +1639,8 @@
         "XAxisParams",
         "XParams",
         "YAxisParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "DataBackgroundParams": [
         "AreaStyleParams",
@@ -1636,6 +1649,7 @@
       "DataViewParams": [
         "show",
         "backgroundColor",
+        "layout",
         "buttonColor",
         "buttonTextColor",
         "contentToOptionJS",
@@ -1682,7 +1696,8 @@
         "DimensionsParams",
         "EncodeParams",
         "SourceParams",
-        "TransformParams"
+        "TransformParams",
+        "ComponentsParams"
       ],
       "DayParams": [
         "day",
@@ -1785,7 +1800,9 @@
         "DecalsParams",
         "SvgElementParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams",
+        "NamedComponentsParams"
       ],
       "DecalsParams": [
         "color",
@@ -1799,7 +1816,8 @@
         "symbolKeepAspect",
         "symbolSize",
         "BackgroundColorParams",
-        "ColorParams"
+        "ColorParams",
+        "ComponentsParams"
       ],
       "DefaultItemStyleColorParams": [
         "type",
@@ -1893,7 +1911,8 @@
       "DimensionsParams": [
         "name",
         "type",
-        "displayName"
+        "displayName",
+        "ComponentsParams"
       ],
       "DividerLineStyleParams": [
         "type",
@@ -1990,7 +2009,8 @@
         "SelectParams",
         "SourceParams",
         "TargetParams",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "EffectParams": [
         "show",
@@ -2075,7 +2095,8 @@
         "TooltipParams",
         "UpdateAnimationParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "EmphasisParams": [
         "scale",
@@ -2322,7 +2343,8 @@
         "TextConfigParams",
         "TextContentParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "NamedComponentsParams"
       ],
       "EquationParams": [
         "zJS",
@@ -2528,7 +2550,8 @@
         "ScaleLimitParams",
         "SelectParams",
         "StateAnimationParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "Geo3DParams": [
         "show",
@@ -2559,7 +2582,8 @@
         "RealisticMaterialParams",
         "RegionsParams",
         "TemporalSuperSamplingParams",
-        "ViewControlParams"
+        "ViewControlParams",
+        "ComponentsParams"
       ],
       "GlobeParams": [
         "show",
@@ -2592,7 +2616,8 @@
         "PostEffectParams",
         "RealisticMaterialParams",
         "TemporalSuperSamplingParams",
-        "ViewControlParams"
+        "ViewControlParams",
+        "ComponentsParams"
       ],
       "GraphicParams": [
         "name",
@@ -2678,7 +2703,8 @@
         "TooltipParams",
         "UpdateAnimationParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "GridParams": [
         "show",
@@ -2717,7 +2743,8 @@
         "BackgroundColorParams",
         "BorderColorParams",
         "OuterBoundsParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "Grid3DParams": [
         "show",
@@ -2741,7 +2768,8 @@
         "SplitAreaParams",
         "SplitLineParams",
         "TemporalSuperSamplingParams",
-        "ViewControlParams"
+        "ViewControlParams",
+        "ComponentsParams"
       ],
       "GroundPlaneParams": [
         "show",
@@ -2826,7 +2854,8 @@
         "BarParams",
         "LineParams",
         "RectParams",
-        "StackParams"
+        "StackParams",
+        "NamedComponentsParams"
       ],
       "IconStyleParams": [
         "color",
@@ -2916,7 +2945,8 @@
         "max",
         "color",
         "axisType",
-        "ColorParams"
+        "ColorParams",
+        "ComponentsParams"
       ],
       "IndicatorStyleParams": [
         "color",
@@ -3022,12 +3052,14 @@
         "easingJS",
         "keyframes",
         "loop",
-        "KeyframesParams"
+        "KeyframesParams",
+        "ComponentsParams"
       ],
       "KeyframesParams": [
         "easing",
         "easingJS",
-        "percent"
+        "percent",
+        "ComponentsParams"
       ],
       "LabelParams": [
         "show",
@@ -3141,7 +3173,8 @@
         "intensity",
         "shading",
         "texture",
-        "textureJS"
+        "textureJS",
+        "ComponentsParams"
       ],
       "LayoutRectParams": [
         "width",
@@ -3285,7 +3318,8 @@
         "TextConfigParams",
         "TextContentParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "NamedComponentsParams"
       ],
       "LeavesParams": [
         "BlurParams",
@@ -3373,7 +3407,8 @@
         "SelectorLabelParams",
         "SelectorParams",
         "TextStyleParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "LevelsParams": [
         "color",
@@ -3400,7 +3435,8 @@
         "LabelParams",
         "LineStyleParams",
         "SelectParams",
-        "UpperLabelParams"
+        "UpperLabelParams",
+        "ComponentsParams"
       ],
       "LightParams": [
         "AmbientCubemapParams",
@@ -3738,7 +3774,8 @@
         "xAxisName",
         "yAxisId",
         "yAxisIndex",
-        "yAxisName"
+        "yAxisName",
+        "ComponentsParams"
       ],
       "LinksParams": [
         "target",
@@ -3761,7 +3798,8 @@
         "SelectParams",
         "SourceParams",
         "TargetParams",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "MagicTypeParams": [
         "show",
@@ -3803,7 +3841,8 @@
         "PostEffectParams",
         "RealisticMaterialParams",
         "StyleParams",
-        "TemporalSuperSamplingParams"
+        "TemporalSuperSamplingParams",
+        "ComponentsParams"
       ],
       "Maptalks3DParams": [
         "altitudeScale",
@@ -3817,7 +3856,8 @@
         "zoom",
         "LightParams",
         "PostEffectParams",
-        "TemporalSuperSamplingParams"
+        "TemporalSuperSamplingParams",
+        "ComponentsParams"
       ],
       "MarkAreaParams": [
         "name",
@@ -3967,11 +4007,13 @@
         "CornerParams",
         "TooltipParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "MediaParams": [
         "OptionParams",
-        "QueryParams"
+        "QueryParams",
+        "ComponentsParams"
       ],
       "MillisecondParams": [
         "day",
@@ -4192,7 +4234,8 @@
         "SelectParams",
         "ValueParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams"
       ],
       "OptionParams": [
         "show",
@@ -4535,7 +4578,8 @@
         "XAxisParams",
         "YAxis3DParams",
         "YAxisParams",
-        "ZAxis3DParams"
+        "ZAxis3DParams",
+        "NamedComponentsParams"
       ],
       "OptionsParams": [
         "color",
@@ -4606,7 +4650,8 @@
         "XAxisParams",
         "YAxis3DParams",
         "YAxisParams",
-        "ZAxis3DParams"
+        "ZAxis3DParams",
+        "ComponentsParams"
       ],
       "OutOfBrushParams": [
         "color",
@@ -4777,7 +4822,8 @@
         "matrixIndex",
         "z",
         "zlevel",
-        "ParallelAxisDefaultParams"
+        "ParallelAxisDefaultParams",
+        "ComponentsParams"
       ],
       "ParallelAxisParams": [
         "show",
@@ -4851,7 +4897,8 @@
         "NameTruncateParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "ParallelAxisDefaultParams": [
         "show",
@@ -5023,7 +5070,8 @@
         "ColorParams",
         "DecalParams",
         "LabelParams",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "PointerParams": [
         "show",
@@ -5051,7 +5099,8 @@
         "matrixIndex",
         "radius",
         "z",
-        "zlevel"
+        "zlevel",
+        "ComponentsParams"
       ],
       "PositionParams": [
         "left",
@@ -5059,7 +5108,8 @@
         "top",
         "bottom",
         "width",
-        "height"
+        "height",
+        "ComponentsParams"
       ],
       "PostEffectParams": [
         "enable",
@@ -5126,7 +5176,8 @@
         "IndicatorParams",
         "ShapeParams",
         "SplitAreaParams",
-        "SplitLineParams"
+        "SplitLineParams",
+        "ComponentsParams"
       ],
       "RadiusAxisParams": [
         "show",
@@ -5198,7 +5249,8 @@
         "NameTruncateParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "RealisticMaterialParams": [
         "detailTexture",
@@ -5232,7 +5284,8 @@
         "ItemStyleParams",
         "LabelParams",
         "SelectParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "RestoreParams": [
         "show",
@@ -5295,7 +5348,8 @@
         "BorderColorParams",
         "ColorParams",
         "FillParams",
-        "StrokeParams"
+        "StrokeParams",
+        "NamedComponentsParams"
       ],
       "RippleEffectParams": [
         "scale",
@@ -5375,7 +5429,8 @@
       "SelectorParams": [
         "type",
         "title",
-        "TitleParams"
+        "TitleParams",
+        "ComponentsParams"
       ],
       "SelectorLabelParams": [
         "show",
@@ -5730,25 +5785,29 @@
         "UniversalTransitionParams",
         "UpperLabelParams",
         "ViewControlParams",
-        "WireframeParams"
+        "WireframeParams",
+        "ComponentsParams"
       ],
       "SeriesDataIndicesParams": [
         "dataIndex",
         "dataIndexInside",
         "seriesIndex",
-        "SeriesIndexParams"
+        "SeriesIndexParams",
+        "ComponentsParams"
       ],
       "SeriesIndexParams": [
         "bar",
         "line",
         "BarParams",
-        "LineParams"
+        "LineParams",
+        "ComponentsParams"
       ],
       "SeriesTargetsParams": [
         "dimension",
         "seriesId",
         "seriesIndex",
-        "SeriesIndexParams"
+        "SeriesIndexParams",
+        "ComponentsParams"
       ],
       "ShadowStyleParams": [
         "color",
@@ -5767,7 +5826,8 @@
         "EnterFromParams",
         "LeaveAnimationParams",
         "LeaveToParams",
-        "UpdateAnimationParams"
+        "UpdateAnimationParams",
+        "NamedComponentsParams"
       ],
       "SingleParams": [
         "prefix",
@@ -5855,7 +5915,8 @@
         "PositionParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "SizeParams": [
         "left",
@@ -5863,7 +5924,8 @@
         "top",
         "bottom",
         "width",
-        "height"
+        "height",
+        "ComponentsParams"
       ],
       "SliderZoomParams": [
         "show",
@@ -5943,7 +6005,8 @@
         "childGroupId",
         "groupId",
         "id",
-        "ValueParams"
+        "ValueParams",
+        "NamedComponentsParams"
       ],
       "SplitAreaParams": [
         "show",
@@ -6439,7 +6502,9 @@
         "StrokeParams",
         "UpdateAnimationParams",
         "XParams",
-        "YParams"
+        "YParams",
+        "ComponentsParams",
+        "NamedComponentsParams"
       ],
       "SubtextStyleParams": [
         "show",
@@ -6673,7 +6738,8 @@
         "zlevel",
         "ItemStyleParams",
         "SeriesIndexParams",
-        "WindowStyleParams"
+        "WindowStyleParams",
+        "ComponentsParams"
       ],
       "TimelineParams": [
         "show",
@@ -6727,7 +6793,8 @@
         "LabelParams",
         "LineStyleParams",
         "ProgressParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "TitleParams": [
         "show",
@@ -6835,7 +6902,9 @@
         "StackParams",
         "SubtextStyleParams",
         "TargetParams",
-        "TextStyleParams"
+        "TextStyleParams",
+        "ComponentsParams",
+        "NamedComponentsParams"
       ],
       "ToolboxParams": [
         "show",
@@ -6878,7 +6947,8 @@
         "FeatureParams",
         "IconStyleParams",
         "TextStyleParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "ToolboxZoomParams": [
         "show",
@@ -6947,7 +7017,8 @@
         "BorderColorParams",
         "FormatterParams",
         "PositionParams",
-        "TextStyleParams"
+        "TextStyleParams",
+        "ComponentsParams"
       ],
       "TransformParams": [
         "type",
@@ -7039,7 +7110,8 @@
         "childGroupId",
         "groupId",
         "id",
-        "ValueParams"
+        "ValueParams",
+        "ComponentsParams"
       ],
       "ViewControlParams": [
         "distance",
@@ -7157,7 +7229,8 @@
         "SeriesIndexParams",
         "SeriesTargetsParams",
         "TargetParams",
-        "TextStyleParams"
+        "TextStyleParams",
+        "ComponentsParams"
       ],
       "WindowStyleParams": [
         "color",
@@ -7275,7 +7348,8 @@
         "PositionParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "XAxis3DParams": [
         "show",
@@ -7299,7 +7373,8 @@
         "DataParams",
         "NameTextStyleParams",
         "SplitAreaParams",
-        "SplitLineParams"
+        "SplitLineParams",
+        "ComponentsParams"
       ],
       "YParams": [
         "show",
@@ -7393,7 +7468,8 @@
         "PositionParams",
         "SplitAreaParams",
         "SplitLineParams",
-        "TooltipParams"
+        "TooltipParams",
+        "ComponentsParams"
       ],
       "YAxis3DParams": [
         "show",
@@ -7417,7 +7493,8 @@
         "DataParams",
         "NameTextStyleParams",
         "SplitAreaParams",
-        "SplitLineParams"
+        "SplitLineParams",
+        "ComponentsParams"
       ],
       "YearParams": [
         "day",
@@ -7513,7 +7590,8 @@
         "DataParams",
         "NameTextStyleParams",
         "SplitAreaParams",
-        "SplitLineParams"
+        "SplitLineParams",
+        "ComponentsParams"
       ]
     },
     "operations": {
@@ -8831,6 +8909,7 @@
         "y",
         "value",
         "domain",
+        "cell_contrast",
         "group",
         "DisplayParams",
         "keys",
@@ -10515,6 +10594,12 @@
       "Theme": [
         "name",
         "extends",
+        "colors",
+        "fill",
+        "background",
+        "foreground",
+        "grid_color",
+        "grid_type",
         "smooth",
         "step",
         "barGap",
@@ -13467,8 +13552,8 @@
     {
       "name": "AngleAxisParams",
       "kind": "configuration",
-      "R_formals": 73,
-      "Python_formals": 73
+      "R_formals": 74,
+      "Python_formals": 74
     },
     {
       "name": "AreaColorParams",
@@ -13527,14 +13612,14 @@
     {
       "name": "AxisPointerParams",
       "kind": "configuration",
-      "R_formals": 30,
-      "Python_formals": 30
+      "R_formals": 31,
+      "Python_formals": 31
     },
     {
       "name": "AxisTickParams",
       "kind": "configuration",
-      "R_formals": 10,
-      "Python_formals": 10
+      "R_formals": 11,
+      "Python_formals": 11
     },
     {
       "name": "BackgroundColorParams",
@@ -13611,14 +13696,14 @@
     {
       "name": "BreaksParams",
       "kind": "configuration",
-      "R_formals": 4,
-      "Python_formals": 4
+      "R_formals": 5,
+      "Python_formals": 5
     },
     {
       "name": "BrushParams",
       "kind": "configuration",
-      "R_formals": 55,
-      "Python_formals": 55
+      "R_formals": 56,
+      "Python_formals": 56
     },
     {
       "name": "BrushStyleParams",
@@ -13629,14 +13714,14 @@
     {
       "name": "CalendarParams",
       "kind": "configuration",
-      "R_formals": 23,
-      "Python_formals": 23
+      "R_formals": 24,
+      "Python_formals": 24
     },
     {
       "name": "CategoriesParams",
       "kind": "configuration",
-      "R_formals": 13,
-      "Python_formals": 13
+      "R_formals": 14,
+      "Python_formals": 14
     },
     {
       "name": "CategorySortInfoParams",
@@ -13653,8 +13738,8 @@
     {
       "name": "ChildrenParams",
       "kind": "configuration",
-      "R_formals": 111,
-      "Python_formals": 111
+      "R_formals": 112,
+      "Python_formals": 112
     },
     {
       "name": "CircularParams",
@@ -13671,8 +13756,8 @@
     {
       "name": "ColorParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 24,
+      "Python_formals": 24
     },
     {
       "name": "Color0Params",
@@ -13689,8 +13774,8 @@
     {
       "name": "ColorLayerParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "ColorMaterialParams",
@@ -13701,8 +13786,8 @@
     {
       "name": "ColorStopsParams",
       "kind": "configuration",
-      "R_formals": 3,
-      "Python_formals": 3
+      "R_formals": 4,
+      "Python_formals": 4
     },
     {
       "name": "ConnectedBackgroundColorParams",
@@ -13743,8 +13828,8 @@
     {
       "name": "DataParams",
       "kind": "configuration",
-      "R_formals": 128,
-      "Python_formals": 128
+      "R_formals": 129,
+      "Python_formals": 129
     },
     {
       "name": "DataBackgroundParams",
@@ -13755,8 +13840,8 @@
     {
       "name": "DataViewParams",
       "kind": "configuration",
-      "R_formals": 20,
-      "Python_formals": 20
+      "R_formals": 21,
+      "Python_formals": 21
     },
     {
       "name": "DataZoomParams",
@@ -13767,8 +13852,8 @@
     {
       "name": "DatasetParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "DayParams",
@@ -13785,14 +13870,14 @@
     {
       "name": "DecalParams",
       "kind": "configuration",
-      "R_formals": 30,
-      "Python_formals": 30
+      "R_formals": 32,
+      "Python_formals": 32
     },
     {
       "name": "DecalsParams",
       "kind": "configuration",
-      "R_formals": 12,
-      "Python_formals": 12
+      "R_formals": 13,
+      "Python_formals": 13
     },
     {
       "name": "DefaultItemStyleColorParams",
@@ -13815,8 +13900,8 @@
     {
       "name": "DimensionsParams",
       "kind": "configuration",
-      "R_formals": 3,
-      "Python_formals": 3
+      "R_formals": 4,
+      "Python_formals": 4
     },
     {
       "name": "DividerLineStyleParams",
@@ -13839,8 +13924,8 @@
     {
       "name": "EdgesParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "EffectParams",
@@ -13851,8 +13936,8 @@
     {
       "name": "ElementsParams",
       "kind": "configuration",
-      "R_formals": 65,
-      "Python_formals": 65
+      "R_formals": 66,
+      "Python_formals": 66
     },
     {
       "name": "EmphasisParams",
@@ -13887,8 +13972,8 @@
     {
       "name": "EnterFromParams",
       "kind": "configuration",
-      "R_formals": 128,
-      "Python_formals": 128
+      "R_formals": 129,
+      "Python_formals": 129
     },
     {
       "name": "EquationParams",
@@ -13947,38 +14032,38 @@
     {
       "name": "GeoParams",
       "kind": "configuration",
-      "R_formals": 65,
-      "Python_formals": 65
+      "R_formals": 66,
+      "Python_formals": 66
     },
     {
       "name": "Geo3DParams",
       "kind": "configuration",
-      "R_formals": 29,
-      "Python_formals": 29
+      "R_formals": 30,
+      "Python_formals": 30
     },
     {
       "name": "GlobeParams",
       "kind": "configuration",
-      "R_formals": 31,
-      "Python_formals": 31
+      "R_formals": 32,
+      "Python_formals": 32
     },
     {
       "name": "GraphicParams",
       "kind": "configuration",
-      "R_formals": 84,
-      "Python_formals": 84
+      "R_formals": 85,
+      "Python_formals": 85
     },
     {
       "name": "GridParams",
       "kind": "configuration",
-      "R_formals": 37,
-      "Python_formals": 37
+      "R_formals": 38,
+      "Python_formals": 38
     },
     {
       "name": "Grid3DParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "GroundPlaneParams",
@@ -14025,8 +14110,8 @@
     {
       "name": "IconParams",
       "kind": "configuration",
-      "R_formals": 15,
-      "Python_formals": 15
+      "R_formals": 16,
+      "Python_formals": 16
     },
     {
       "name": "IconStyleParams",
@@ -14055,8 +14140,8 @@
     {
       "name": "IndicatorParams",
       "kind": "configuration",
-      "R_formals": 7,
-      "Python_formals": 7
+      "R_formals": 8,
+      "Python_formals": 8
     },
     {
       "name": "IndicatorStyleParams",
@@ -14079,14 +14164,14 @@
     {
       "name": "KeyframeAnimationParams",
       "kind": "configuration",
-      "R_formals": 7,
-      "Python_formals": 7
+      "R_formals": 8,
+      "Python_formals": 8
     },
     {
       "name": "KeyframesParams",
       "kind": "configuration",
-      "R_formals": 3,
-      "Python_formals": 3
+      "R_formals": 4,
+      "Python_formals": 4
     },
     {
       "name": "LabelParams",
@@ -14115,8 +14200,8 @@
     {
       "name": "LayersParams",
       "kind": "configuration",
-      "R_formals": 9,
-      "Python_formals": 9
+      "R_formals": 10,
+      "Python_formals": 10
     },
     {
       "name": "LayoutRectParams",
@@ -14133,8 +14218,8 @@
     {
       "name": "LeaveToParams",
       "kind": "configuration",
-      "R_formals": 128,
-      "Python_formals": 128
+      "R_formals": 129,
+      "Python_formals": 129
     },
     {
       "name": "LeavesParams",
@@ -14145,14 +14230,14 @@
     {
       "name": "LegendParams",
       "kind": "configuration",
-      "R_formals": 78,
-      "Python_formals": 78
+      "R_formals": 79,
+      "Python_formals": 79
     },
     {
       "name": "LevelsParams",
       "kind": "configuration",
-      "R_formals": 25,
-      "Python_formals": 25
+      "R_formals": 26,
+      "Python_formals": 26
     },
     {
       "name": "LightParams",
@@ -14175,14 +14260,14 @@
     {
       "name": "LinkParams",
       "kind": "configuration",
-      "R_formals": 16,
-      "Python_formals": 16
+      "R_formals": 17,
+      "Python_formals": 17
     },
     {
       "name": "LinksParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "MagicTypeParams",
@@ -14199,14 +14284,14 @@
     {
       "name": "Mapbox3DParams",
       "kind": "configuration",
-      "R_formals": 16,
-      "Python_formals": 16
+      "R_formals": 17,
+      "Python_formals": 17
     },
     {
       "name": "Maptalks3DParams",
       "kind": "configuration",
-      "R_formals": 12,
-      "Python_formals": 12
+      "R_formals": 13,
+      "Python_formals": 13
     },
     {
       "name": "MarkAreaParams",
@@ -14235,14 +14320,14 @@
     {
       "name": "MatrixParams",
       "kind": "configuration",
-      "R_formals": 23,
-      "Python_formals": 23
+      "R_formals": 24,
+      "Python_formals": 24
     },
     {
       "name": "MediaParams",
       "kind": "configuration",
-      "R_formals": 2,
-      "Python_formals": 2
+      "R_formals": 3,
+      "Python_formals": 3
     },
     {
       "name": "MillisecondParams",
@@ -14307,20 +14392,20 @@
     {
       "name": "NodesParams",
       "kind": "configuration",
-      "R_formals": 29,
-      "Python_formals": 29
+      "R_formals": 30,
+      "Python_formals": 30
     },
     {
       "name": "OptionParams",
       "kind": "configuration",
-      "R_formals": 341,
-      "Python_formals": 341
+      "R_formals": 342,
+      "Python_formals": 342
     },
     {
       "name": "OptionsParams",
       "kind": "configuration",
-      "R_formals": 69,
-      "Python_formals": 69
+      "R_formals": 70,
+      "Python_formals": 70
     },
     {
       "name": "OutOfBrushParams",
@@ -14367,14 +14452,14 @@
     {
       "name": "ParallelParams",
       "kind": "configuration",
-      "R_formals": 30,
-      "Python_formals": 30
+      "R_formals": 31,
+      "Python_formals": 31
     },
     {
       "name": "ParallelAxisParams",
       "kind": "configuration",
-      "R_formals": 72,
-      "Python_formals": 72
+      "R_formals": 73,
+      "Python_formals": 73
     },
     {
       "name": "ParallelAxisDefaultParams",
@@ -14397,8 +14482,8 @@
     {
       "name": "PiecesParams",
       "kind": "configuration",
-      "R_formals": 21,
-      "Python_formals": 21
+      "R_formals": 22,
+      "Python_formals": 22
     },
     {
       "name": "PointerParams",
@@ -14409,14 +14494,14 @@
     {
       "name": "PolarParams",
       "kind": "configuration",
-      "R_formals": 15,
-      "Python_formals": 15
+      "R_formals": 16,
+      "Python_formals": 16
     },
     {
       "name": "PositionParams",
       "kind": "configuration",
-      "R_formals": 6,
-      "Python_formals": 6
+      "R_formals": 7,
+      "Python_formals": 7
     },
     {
       "name": "PostEffectParams",
@@ -14445,14 +14530,14 @@
     {
       "name": "RadarParams",
       "kind": "configuration",
-      "R_formals": 31,
-      "Python_formals": 31
+      "R_formals": 32,
+      "Python_formals": 32
     },
     {
       "name": "RadiusAxisParams",
       "kind": "configuration",
-      "R_formals": 70,
-      "Python_formals": 70
+      "R_formals": 71,
+      "Python_formals": 71
     },
     {
       "name": "RealisticMaterialParams",
@@ -14469,8 +14554,8 @@
     {
       "name": "RegionsParams",
       "kind": "configuration",
-      "R_formals": 10,
-      "Python_formals": 10
+      "R_formals": 11,
+      "Python_formals": 11
     },
     {
       "name": "RestoreParams",
@@ -14481,8 +14566,8 @@
     {
       "name": "RichParams",
       "kind": "configuration",
-      "R_formals": 50,
-      "Python_formals": 50
+      "R_formals": 51,
+      "Python_formals": 51
     },
     {
       "name": "RippleEffectParams",
@@ -14535,8 +14620,8 @@
     {
       "name": "SelectorParams",
       "kind": "configuration",
-      "R_formals": 3,
-      "Python_formals": 3
+      "R_formals": 4,
+      "Python_formals": 4
     },
     {
       "name": "SelectorLabelParams",
@@ -14553,26 +14638,26 @@
     {
       "name": "SeriesParams",
       "kind": "configuration",
-      "R_formals": 296,
-      "Python_formals": 296
+      "R_formals": 297,
+      "Python_formals": 297
     },
     {
       "name": "SeriesDataIndicesParams",
       "kind": "configuration",
-      "R_formals": 4,
-      "Python_formals": 4
+      "R_formals": 5,
+      "Python_formals": 5
     },
     {
       "name": "SeriesIndexParams",
       "kind": "configuration",
-      "R_formals": 4,
-      "Python_formals": 4
+      "R_formals": 5,
+      "Python_formals": 5
     },
     {
       "name": "SeriesTargetsParams",
       "kind": "configuration",
-      "R_formals": 4,
-      "Python_formals": 4
+      "R_formals": 5,
+      "Python_formals": 5
     },
     {
       "name": "ShadowStyleParams",
@@ -14583,8 +14668,8 @@
     {
       "name": "ShapeParams",
       "kind": "configuration",
-      "R_formals": 8,
-      "Python_formals": 8
+      "R_formals": 9,
+      "Python_formals": 9
     },
     {
       "name": "SingleParams",
@@ -14595,14 +14680,14 @@
     {
       "name": "SingleAxisParams",
       "kind": "configuration",
-      "R_formals": 81,
-      "Python_formals": 81
+      "R_formals": 82,
+      "Python_formals": 82
     },
     {
       "name": "SizeParams",
       "kind": "configuration",
-      "R_formals": 6,
-      "Python_formals": 6
+      "R_formals": 7,
+      "Python_formals": 7
     },
     {
       "name": "SliderZoomParams",
@@ -14613,8 +14698,8 @@
     {
       "name": "SourceParams",
       "kind": "configuration",
-      "R_formals": 7,
-      "Python_formals": 7
+      "R_formals": 8,
+      "Python_formals": 8
     },
     {
       "name": "SplitAreaParams",
@@ -14655,8 +14740,8 @@
     {
       "name": "StyleParams",
       "kind": "configuration",
-      "R_formals": 72,
-      "Python_formals": 72
+      "R_formals": 74,
+      "Python_formals": 74
     },
     {
       "name": "SubtextStyleParams",
@@ -14709,26 +14794,26 @@
     {
       "name": "ThumbnailParams",
       "kind": "configuration",
-      "R_formals": 25,
-      "Python_formals": 25
+      "R_formals": 26,
+      "Python_formals": 26
     },
     {
       "name": "TimelineParams",
       "kind": "configuration",
-      "R_formals": 52,
-      "Python_formals": 52
+      "R_formals": 53,
+      "Python_formals": 53
     },
     {
       "name": "TitleParams",
       "kind": "configuration",
-      "R_formals": 106,
-      "Python_formals": 106
+      "R_formals": 108,
+      "Python_formals": 108
     },
     {
       "name": "ToolboxParams",
       "kind": "configuration",
-      "R_formals": 41,
-      "Python_formals": 41
+      "R_formals": 42,
+      "Python_formals": 42
     },
     {
       "name": "ToolboxZoomParams",
@@ -14739,8 +14824,8 @@
     {
       "name": "TooltipParams",
       "kind": "configuration",
-      "R_formals": 50,
-      "Python_formals": 50
+      "R_formals": 51,
+      "Python_formals": 51
     },
     {
       "name": "TransformParams",
@@ -14781,8 +14866,8 @@
     {
       "name": "ValueParams",
       "kind": "configuration",
-      "R_formals": 7,
-      "Python_formals": 7
+      "R_formals": 8,
+      "Python_formals": 8
     },
     {
       "name": "ViewControlParams",
@@ -14793,8 +14878,8 @@
     {
       "name": "VisualMapParams",
       "kind": "configuration",
-      "R_formals": 85,
-      "Python_formals": 85
+      "R_formals": 86,
+      "Python_formals": 86
     },
     {
       "name": "WindowStyleParams",
@@ -14817,14 +14902,14 @@
     {
       "name": "XAxisParams",
       "kind": "configuration",
-      "R_formals": 74,
-      "Python_formals": 74
+      "R_formals": 75,
+      "Python_formals": 75
     },
     {
       "name": "XAxis3DParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "YParams",
@@ -14835,14 +14920,14 @@
     {
       "name": "YAxisParams",
       "kind": "configuration",
-      "R_formals": 74,
-      "Python_formals": 74
+      "R_formals": 75,
+      "Python_formals": 75
     },
     {
       "name": "YAxis3DParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "YearParams",
@@ -14859,8 +14944,8 @@
     {
       "name": "ZAxis3DParams",
       "kind": "configuration",
-      "R_formals": 22,
-      "Python_formals": 22
+      "R_formals": 23,
+      "Python_formals": 23
     },
     {
       "name": "AreaLayer",
@@ -14967,8 +15052,8 @@
     {
       "name": "Heatmap",
       "kind": "operation",
-      "R_formals": 88,
-      "Python_formals": 88
+      "R_formals": 89,
+      "Python_formals": 89
     },
     {
       "name": "Histogram",
@@ -15081,8 +15166,8 @@
     {
       "name": "Theme",
       "kind": "operation",
-      "R_formals": 119,
-      "Python_formals": 119
+      "R_formals": 125,
+      "Python_formals": 125
     },
     {
       "name": "Transitions",

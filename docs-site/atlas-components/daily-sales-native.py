@@ -9,7 +9,7 @@ d = pl.DataFrame({
 chart = pe.NativeChart(
     XAxisParams=pe.XAxisParams(name="Month", nameLocation="middle", nameGap=32, type="category", data=d["Month"].to_list()),
     YAxisParams=pe.YAxisParams(name="USD thousands", type="value"),
-    SeriesParams=pe.ComponentsParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
     pe.SeriesParams(
         type="line",
         name="Sales",
@@ -21,7 +21,7 @@ chart = pe.NativeChart(
         name="Plan",
         data=d["Plan"].to_list(),
         ItemStyleParams=pe.ItemStyleParams(color="#bf9bff"),
-        LineStyleParams=pe.LineStyleParams(width=3, type="dashed"))),
+        LineStyleParams=pe.LineStyleParams(width=3, type="dashed")))),
     animation=False,
     theme="nocturne",
     height=420,

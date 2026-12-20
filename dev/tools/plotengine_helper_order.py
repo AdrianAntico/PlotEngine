@@ -104,6 +104,9 @@ def constructor_order(native, fields):
     names = list(fields)
     if native == 'dataZoom':
         return names
+    if any(k in fields for k in ('ComponentsParams','NamedComponentsParams')):
+        scalar = {k:v for k,v in fields.items() if v['kind'] != 'collection'}
+        return constructor_order(native, scalar) + [k for k in fields if k not in scalar]
     if native == 'axis':
         head = ['axis', 'index', 'name', 'position', 'nameGap']
         if names[:5] != head:

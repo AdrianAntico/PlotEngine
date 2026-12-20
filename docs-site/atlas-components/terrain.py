@@ -5,17 +5,17 @@ with open("terrain.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks["series1"],
         shading='color',
         type='surface',
-        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color='#071a3e', width=1), show=True))),
+        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color='#071a3e', width=1), show=True)))),
     width=1040,
     height=526,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=[
         pe.GraphicParams(
             silent=True,
             StyleParams=pe.StyleParams(
@@ -29,7 +29,7 @@ chart = pe.NativeChart(
             y=row["y"],
             z=100)
         for row in marks["graphic"]
-    )),
+    ])),
     Grid3DParams=pe.Grid3DParams(
         boxDepth=94,
         boxHeight=85,

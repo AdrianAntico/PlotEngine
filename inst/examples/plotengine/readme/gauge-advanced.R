@@ -18,7 +18,7 @@ chart <- Gauge(
   TitleParams = TitleParams(
     text = "Roaster"
   ),
-  SeriesParams = ComponentsParams(
+  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
     SeriesParams(
       AxisLineParams = AxisLineParams(
         LineStyleParams = LineStyleParams(
@@ -26,5 +26,5 @@ chart <- Gauge(
         )
       )
     )
-  )
+  ))
 )

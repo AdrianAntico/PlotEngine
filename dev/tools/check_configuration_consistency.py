@@ -28,7 +28,7 @@ def inventory():
                     if f.get('record'):disposition+='; NamedComponentsParams preserves exact native record keys'
                     routes.setdefault(child,[]).append(public+'.'+key)
                 elif mode=='zoom':disposition='explicit named specialized native zoom mode; no type string'
-                elif mode=='collection':disposition='ordered typed additional zoom modes'
+                elif mode=='collection':disposition='ordered typed additional zoom modes' if owner=='dataZoom' else 'typed collection of matching '+public+' values'
                 elif mode=='guide':disposition='GuideParams binds supplied column names, existing compiler only'
                 elif mode=='display':disposition='DisplayParams with typed breakpoint/aspect children'
                 elif mode=='js':disposition='explicit JS argument; existing trust/security boundary'

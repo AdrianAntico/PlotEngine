@@ -102,7 +102,7 @@ def example(f, theme, layout=None):
                 max=70,
                 InRangeParams=pe.InRangeParams(symbolSize=[6, 20]),
             ),
-            SeriesParams=pe.ComponentsParams(*layers),
+            SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(*layers)),
             XAxisParams=pe.XAxisParams(type="value", name="Orders"),
             YAxisParams=pe.YAxisParams(type="value", name="Minutes"),
             **kw,

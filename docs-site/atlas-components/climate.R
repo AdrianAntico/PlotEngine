@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("climate.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=do.call(ComponentsParams, lapply(marks$series, function(row) {
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(items=lapply(marks$series, function(row) {
         if (row$type == "line") return(SeriesParams(
             data=row$data,
             LineStyleParams=LineStyleParams(
@@ -14,13 +14,13 @@ chart <- NativeChart(
             showSymbol=FALSE,
             type="line"))
         SeriesParams(data=row$data, symbol="rect", symbolSize=row$symbolSize, type="scatter")
-    })),
+    }))),
     width=1040,
     height=520,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=lapply(marks$graphic, function(row) {
         GraphicParams(
             silent=TRUE,
             StyleParams=StyleParams(
@@ -33,7 +33,7 @@ chart <- NativeChart(
             x=row$x,
             y=row$y,
             z=100)
-    })),
+    }))),
     GridParams=GridParams(containLabel=FALSE, height=520, left=0, top=0, width=1040),
     LegendParams=LegendParams(show=FALSE),
     ToolboxParams=ToolboxParams(show=FALSE),

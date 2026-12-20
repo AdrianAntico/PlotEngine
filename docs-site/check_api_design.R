@@ -14,14 +14,7 @@ direct <- function(value, key) {
   if (is.null(value)) return(TRUE)
   if (!is.call(value)) return(FALSE)
   what <- op(value[[1]])
-  if (what == "do.call") {
-    ctor <- op(value[[2]])
-    return(ctor == key || (engine == "PlotEngine" && ctor == "ComponentsParams" &&
-      (is.symbol(value[[3]]) || key %in% all.names(value[[3]]))))
-  }
   if (what == "if") return(all(vapply(as.list(value)[-(1:2)], direct, logical(1), key)))
-  if (what == "ComponentsParams" && engine == "PlotEngine")
-    return(length(value) > 1 && all(vapply(as.list(value)[-1], direct, logical(1), key)))
   what == key
 }
 walk <- function(x) {
@@ -54,6 +47,10 @@ fail <- function(msg) {
   bad <<- TRUE
 }
 controls <- c(
+  "Chart(GraphicParams=ComponentsParams(GraphicParams()))" = FALSE,
+  "Chart(GraphicParams=do.call(ComponentsParams, marks))" = FALSE,
+  "Chart(GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=marks)))" = TRUE,
+  "Chart(SeriesParams=SeriesParams(ComponentsParams=make_group()))" = FALSE,
   "Chart(TitleParams=heading('Title'))" = FALSE,
   "Table(InteractionParams=quiet)" = FALSE,
   "Table(interaction_params=quiet)" = FALSE,

@@ -11,15 +11,15 @@ chart = pe.Surface3D(
     x=<span class="hljs-string">'hour'</span>,
     y=<span class="hljs-string">'month'</span>,
     z=<span class="hljs-string">'late_pct'</span>,
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         shading=<span class="hljs-string">'color'</span>,
-        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#071127'</span>, width=<span class="hljs-number">1.5</span>), show=<span class="hljs-literal">True</span>))),
+        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#071127'</span>, width=<span class="hljs-number">1.5</span>), show=<span class="hljs-literal">True</span>)))),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(align=<span class="hljs-string">'left'</span>, fill=<span class="hljs-string">'#b5cbe8'</span>, font=<span class="hljs-string">'bold 17px Arial'</span>, text=<span class="hljs-string">'6 am → 9 pm'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
@@ -36,7 +36,7 @@ chart = pe.Surface3D(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
         x=<span class="hljs-number">455</span>,
         y=<span class="hljs-number">292</span>,
-        z=<span class="hljs-number">100</span>)),
+        z=<span class="hljs-number">100</span>))),
     Grid3DParams=pe.Grid3DParams(
         bottom=<span class="hljs-number">0</span>,
         boxDepth=<span class="hljs-number">100</span>,

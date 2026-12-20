@@ -5,7 +5,7 @@ with open("card-distribution.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         barGap='-100%',
         barWidth='70%',
         data=marks["series1"],
@@ -17,13 +17,13 @@ chart = pe.NativeChart(
         data=marks["series2"],
         ItemStyleParams=pe.ItemStyleParams(borderRadius=[5, 5, 0, 0], color='#ffc75a', opacity=0.85),
         name='Jul–Sep',
-        type='bar')),
+        type='bar'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(align='left', fill='#bed1e8', font='bold 16px Arial', text='−15°C', verticalAlign='top'),
         type='text',
@@ -47,7 +47,7 @@ chart = pe.NativeChart(
         type='text',
         x=456,
         y=290,
-        z=100)),
+        z=100))),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

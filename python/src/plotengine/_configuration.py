@@ -17,10 +17,14 @@ class Configuration:
     __slots__=('_name','_values')
     def _initialize(self,name,values):
         object.__setattr__(self,'_name',name)
-        object.__setattr__(self,'_values',MappingProxyType(_configuration(name,values)))
+        object.__setattr__(self,'_values',MappingProxyType(values if '__collection' in values else _configuration(name,values)))
     def __setattr__(self,name,value):raise TypeError('PlotEngine configuration values are immutable')
     def __repr__(self):return (self._name[0].upper()+self._name[1:]+'Params')+'('+', '.join(k+'='+repr(v) for k,v in self._values.items())+')'
     def native(self):
+        group = self._values.get('__collection')
+        if group is not None:
+            values = [item.native() for item in group.items]
+            return dict(zip(group.names, values)) if isinstance(group, NamedComponentsParams) else values
         if self._name=='dataZoom' and '__parts' in self._values:return _native(self._values['__parts'])
         rec=PUBLIC[self._name];out={}
         for k,v in self._values.items():
@@ -36,14 +40,18 @@ class Configuration:
 class ComponentsParams:
     """ComponentsParams is an immutable ordered collection of typed configurations.
 
-    items: zero or more matching Params values, passed directly (not in a list).
+    Pass individual typed arguments or items=[...] for a computed sequence.
     Native id fields identify components; order is exactly argument order.
     Duplicate authored ids refuse; omitted ids retain native positional semantics.
     Empty collections explicitly retire array components. Mixed types refuse at
     the enclosing parameter, which declares the supported component type.
     """
     __slots__=('items',)
-    def __init__(self,*items: Configuration) -> None:
+    def __init__(self, *components: Configuration, items: Sequence[Configuration] = UNSET) -> None:
+        if items is UNSET:
+            items = components
+        elif components or not isinstance(items, (list, tuple)):
+            raise TypeError('Use either typed arguments or items=[...]')
         from .display_params import DisplayBreakpointParams,DisplayAspectParams
         if any(not isinstance(v,(Configuration,DisplayBreakpointParams,DisplayAspectParams)) for v in items):raise TypeError('ComponentsParams accepts typed Params values, not lists/dictionaries')
         ids=[v._values.get('id') for v in items if isinstance(v,Configuration) and v._values.get('id') is not None]

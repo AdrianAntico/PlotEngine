@@ -5,7 +5,7 @@ with open("epicenters.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks["series1"],
         ItemStyleParams=pe.ItemStyleParams(color='#64e5ff', opacity=0.84, shadowBlur=8, shadowColor='#64e5ff'),
         type='scatter'), pe.SeriesParams(
@@ -14,7 +14,7 @@ chart = pe.NativeChart(
         type='scatter'), pe.SeriesParams(
         data=marks["series3"],
         ItemStyleParams=pe.ItemStyleParams(color='#ff5889', opacity=0.84, shadowBlur=8, shadowColor='#ff5889'),
-        type='scatter')),
+        type='scatter'))),
     width='100%',
     height=470,
     theme='nocturne',

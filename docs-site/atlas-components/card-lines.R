@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-lines.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         AreaStyleParams=AreaStyleParams(color="#ac87ff", opacity=0.11),
         data=marks$series1,
         LineStyleParams=LineStyleParams(color="#ac87ff", shadowBlur=6, shadowColor="#ac87ff", width=4),
@@ -16,13 +16,13 @@ chart <- NativeChart(
         name="Solar",
         showSymbol=FALSE,
         smooth=0.25,
-        type="line")),
+        type="line"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -44,7 +44,7 @@ chart <- NativeChart(
         type="text",
         x=455,
         y=291,
-        z=100)),
+        z=100))),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

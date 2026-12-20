@@ -5,11 +5,11 @@ with open("power.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
             pe.LinksParams(source=row["source"], target=row["target"], value=row["value"])
             for row in marks["links1"]
-        )),
+        ])),
         bottom=38,
         data=marks["series1"],
         draggable=False,
@@ -20,7 +20,7 @@ chart = pe.NativeChart(
         nodeWidth=12,
         right=244,
         top=114,
-        type='sankey')),
+        type='sankey'))),
     width='100%',
     height=625,
     theme='nocturne',

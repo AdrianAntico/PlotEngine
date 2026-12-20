@@ -113,7 +113,7 @@ def test_constructor_stack_mixed_layers_and_native_3d(tmp_path):
     with pytest.raises(ValueError, match='not applicable'):
         pe.Update(mixed, SeriesParams=pe.SeriesParams(target=TARGETS, LineStyleParams=pe.LineStyleParams(width=[4, 2, 3])))
     rows = [[-0.0, 1.0, 1.0000000000000002], [1.0, 2.0, 3.0]]
-    gl = pe.NativeChart(SeriesParams=pe.ComponentsParams(pe.SeriesParams(type='scatter3D', id='a', name='A', data=rows), pe.SeriesParams(type='scatter3D', id='b', name='B', data=rows)), Grid3DParams=pe.Grid3DParams(), XAxis3DParams=pe.XAxis3DParams(type='value'), YAxis3DParams=pe.YAxis3DParams(type='value'), ZAxis3DParams=pe.ZAxis3DParams(type='value'))
+    gl = pe.NativeChart(SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(type='scatter3D', id='a', name='A', data=rows), pe.SeriesParams(type='scatter3D', id='b', name='B', data=rows))), Grid3DParams=pe.Grid3DParams(), XAxis3DParams=pe.XAxis3DParams(type='value'), YAxis3DParams=pe.YAxis3DParams(type='value'), ZAxis3DParams=pe.ZAxis3DParams(type='value'))
     changed = pe.Update(gl, SeriesParams=pe.SeriesParams(target=['A', 'B'], symbolSize=pe.perTarget(values=[8, 12]), ItemStyleParams=pe.ItemStyleParams(opacity=[0.4, 0.8])))
     assert [s['symbolSize'] for s in options(changed)] == [8, 12]
     assert [struct.pack('>d', v) for s in options(changed) for r in s['data'] for v in r] == [struct.pack('>d', v) for s in options(gl) for r in s['data'] for v in r]

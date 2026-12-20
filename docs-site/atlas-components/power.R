@@ -2,10 +2,10 @@ library(PlotEngine)
 marks <- jsonlite::read_json("power.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
-        LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
+        LinksParams=LinksParams(ComponentsParams=ComponentsParams(items=lapply(marks$links1, function(row) {
             LinksParams(source=row$source, target=row$target, value=row$value)
-        })),
+        }))),
         bottom=38,
         data=marks$series1,
         draggable=FALSE,
@@ -16,7 +16,7 @@ chart <- NativeChart(
         nodeWidth=12,
         right=244,
         top=114,
-        type="sankey")),
+        type="sankey"))),
     width="100%",
     height=625,
     theme="nocturne",

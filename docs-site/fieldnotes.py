@@ -1014,7 +1014,7 @@ def annotated(fn, *args):
     title = label(26, 19, section.split(" / ", 1)[-1].strip(), accent, 14)
     title += label(25, 43, headline, "#f4f8ff", 34 if w > 600 else 27)
     title += label(26, 86 if w > 600 else 79, caption, size=17 if w > 600 else 16)
-    return pe.Update(plot, width=w, GraphicParams=pe.ComponentsParams(*(title + marks)))
+    return pe.Update(plot, width=w, GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(*(title + marks))))
 
 
 def render():

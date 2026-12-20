@@ -63,7 +63,7 @@ def program(key, native, r):
             if kind == "scatter":
                 parts.append("symbolSize=16")
             series.append(prefix+"SeriesParams(\n        "+",\n        ".join(parts)+")")
-        args.append("SeriesParams=" + (series[0] if len(series)==1 else prefix+"ComponentsParams(\n    "+",\n    ".join(series)+")"))
+        args.append("SeriesParams=" + (series[0] if len(series)==1 else prefix+"SeriesParams(ComponentsParams="+prefix+"ComponentsParams(\n    "+",\n    ".join(series)+"))"))
     else:
         family_name = family
         args.append(f'd, x="{x}", y={literal(ys if len(ys)>1 else ys[0])}')

@@ -25,7 +25,7 @@ def test_native_graphic_update_preserves_all_annotations():
         )
         for i in range(32)
     ]
-    updated = pe.Update(plot, width=1040, GraphicParams=pe.ComponentsParams(*labels))
+    updated = pe.Update(plot, width=1040, GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(*labels)))
     assert [g["style"]["text"] for g in updated.option["graphic"]] == [
         f"Flight {i}" for i in range(32)
     ]

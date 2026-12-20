@@ -5,7 +5,7 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         data=marks[<span class="hljs-string">"series1"</span>],
         ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">'#64e5ff'</span>, opacity=<span class="hljs-number">0.84</span>, shadowBlur=<span class="hljs-number">8</span>, shadowColor=<span class="hljs-string">'#64e5ff'</span>),
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>), pe.SeriesParams(
@@ -14,7 +14,7 @@ chart = pe.NativeChart(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>), pe.SeriesParams(
         data=marks[<span class="hljs-string">"series3"</span>],
         ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">'#ff5889'</span>, opacity=<span class="hljs-number">0.84</span>, shadowBlur=<span class="hljs-number">8</span>, shadowColor=<span class="hljs-string">'#ff5889'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>)),
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>))),
     width=<span class="hljs-string">'100%'</span>,
     height=<span class="hljs-number">470</span>,
     theme=<span class="hljs-string">'nocturne'</span>,

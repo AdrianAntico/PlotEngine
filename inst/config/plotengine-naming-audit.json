@@ -1,8 +1,9 @@
 {
-  "contract": "Current typed configuration naming/discovery is audited in one complete inventory.",
+  "contract": "Typed parameter = PascalCase Params constructor recursively; ordinary fields retain native names; callbacks use JS-suffixed arguments.",
   "public_surface_authority": "public-configuration-audit.json",
   "native_context_authority": "../schema/echarts-option-6.1.0.json",
   "constructors": 238,
   "host_constructors": 6,
-  "scope": "This pointer replaces the obsolete pre-specialization naming snapshot; predecessor bytes remain in Git history. No runtime qualification is implied."
+  "scope": "This pointer replaces the obsolete pre-specialization naming snapshot; predecessor bytes remain in Git history. No runtime qualification is implied.",
+  "verification": "Native/schema/signature projection. Installed examples and native-browser behavior require separate evidence."
 }

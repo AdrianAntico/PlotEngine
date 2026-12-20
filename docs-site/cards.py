@@ -32,7 +32,7 @@ def card(plot, heading, sub, marks):
             ),
             SubtextStyleParams=pe.SubtextStyleParams(color=SOFT, fontSize=16, fontWeight="bold"),
         ),
-        GraphicParams=pe.ComponentsParams(*marks),
+        GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(*marks)),
         TooltipParams=pe.TooltipParams(trigger=trigger, confine=True),
     )
 
@@ -211,7 +211,7 @@ def pie():
                     radius=[76, 101],
                     center=[130, 190],
                     padAngle=2,
-                    DataParams=pe.ComponentsParams(
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(
                         *(
                             pe.DataParams(
                                 name=k,
@@ -220,7 +220,7 @@ def pie():
                             )
                             for i, (k, n) in enumerate(parts)
                         )
-                    ),
+                    )),
                     LabelParams=pe.LabelParams(show=False),
                 )
             ],
@@ -260,7 +260,7 @@ def sankey():
                     nodeWidth=11,
                     nodeGap=5,
                     layoutIterations=0,
-                    DataParams=pe.ComponentsParams(
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(
                         *(
                             pe.DataParams(name=n, ItemStyleParams=pe.ItemStyleParams(color=c))
                             for n, c in zip(
@@ -268,10 +268,10 @@ def sankey():
                                 [HOT, VIOLET, SKY, SKY, ICE, SUN, VIOLET, HOT, SUN, HOT, ICE, SUN],
                             )
                         )
-                    ),
-                    LinksParams=pe.ComponentsParams(
+                    )),
+                    LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(
                         *(pe.LinksParams(source=a, target=b, value=values[a]) for a, b in flows)
-                    ),
+                    )),
                     LineStyleParams=pe.LineStyleParams(
                         color="gradient", opacity=0.82, curveness=0.52
                     ),
@@ -335,8 +335,8 @@ def network():
                     right=81,
                     top=95,
                     bottom=52,
-                    DataParams=pe.ComponentsParams(*nodes),
-                    LinksParams=pe.ComponentsParams(*links),
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*nodes)),
+                    LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(*links)),
                 )
             ],
             height=H,

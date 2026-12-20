@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-calendar.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(coordinateSystem="calendar", data=marks$series1, type="heatmap")),
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(coordinateSystem="calendar", data=marks$series1, type="heatmap"))),
     width=480,
     height=330,
     theme="nocturne",
@@ -19,7 +19,7 @@ chart <- NativeChart(
         SplitLineParams=SplitLineParams(show=FALSE),
         top=110,
         YearLabelParams=YearLabelParams(show=FALSE)),
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -47,7 +47,7 @@ chart <- NativeChart(
         type="text",
         x=240,
         y=292,
-        z=100)),
+        z=100))),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

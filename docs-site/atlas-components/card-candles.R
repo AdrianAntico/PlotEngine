@@ -2,16 +2,16 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-candles.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         data=marks$series1,
         ItemStyleParams=ItemStyleParams(borderColor="#54f4cf", borderColor0="#ff5374", color="#54f4cf", color0="#ff5374"),
-        type="candlestick")),
+        type="candlestick"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(align="left", fill="#b5cbe8", font="bold 17px Arial", text="2010", verticalAlign="top"),
         type="text",
@@ -34,7 +34,7 @@ chart <- NativeChart(
         type="text",
         x=240,
         y=292,
-        z=100)),
+        z=100))),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

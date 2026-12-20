@@ -5,19 +5,19 @@ with open("card-pie.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         center=[130, 190],
         data=marks["series1"],
         LabelParams=pe.LabelParams(show=False),
         padAngle=2,
         radius=[76, 101],
-        type='pie')),
+        type='pie'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(
             align='left',
@@ -51,7 +51,7 @@ chart = pe.NativeChart(
         type='text',
         x=130,
         y=174,
-        z=100)),
+        z=100))),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

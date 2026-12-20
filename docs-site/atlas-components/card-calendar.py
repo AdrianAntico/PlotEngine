@@ -5,7 +5,7 @@ with open("card-calendar.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem='calendar', data=marks["series1"], type='heatmap')),
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem='calendar', data=marks["series1"], type='heatmap'))),
     width=480,
     height=330,
     theme='nocturne',
@@ -22,7 +22,7 @@ chart = pe.NativeChart(
         SplitLineParams=pe.SplitLineParams(show=False),
         top=110,
         YearLabelParams=pe.YearLabelParams(show=False)),
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(
             align='left',
@@ -50,7 +50,7 @@ chart = pe.NativeChart(
         type='text',
         x=240,
         y=292,
-        z=100)),
+        z=100))),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

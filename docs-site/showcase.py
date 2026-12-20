@@ -39,7 +39,7 @@ def ramp(colors, t):
 def chart(series, **options):
     return pe.NativeChart(backgroundColor=BG, animation=False, LegendParams=pe.LegendParams(show=False), height=options.pop("height",240),
                           ToolboxParams=pe.ToolboxParams(show=False),
-                          SeriesParams=pe.ComponentsParams(*series), **options)
+                          SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(*series)), **options)
 
 
 def xy(series, xmax, ymax, pad=24, **options):
@@ -130,7 +130,7 @@ def pie():
         sectors.append(pe.DataParams(name=str(i),value=8+3.5*sin(angle*3+.8)+2.1*cos(angle*5),
                                      ItemStyleParams=pe.ItemStyleParams(color=c)))
     return chart([pe.SeriesParams(type="pie",roseType="area",radius=["21%","89%"],padAngle=1.6,
-                    DataParams=pe.ComponentsParams(*sectors),LabelParams=pe.LabelParams(show=False))])
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*sectors)),LabelParams=pe.LabelParams(show=False))])
 
 
 def sankey():
@@ -140,7 +140,7 @@ def sankey():
     flows=["AD6","AE3","BD1","BE5","BF2","CE2","CF4","DG5","DH2","EG7","EH3","FG1","FH5"]
     links=[pe.LinksParams(source=a,target=b,value=int(n)) for a,b,n in flows]
     return chart([pe.SeriesParams(type="sankey",left=24,right=24,top=24,bottom=24,nodeWidth=10,nodeGap=18,
-                    DataParams=pe.ComponentsParams(*nodes),LinksParams=pe.ComponentsParams(*links),
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*nodes)),LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(*links)),
                     LineStyleParams=pe.LineStyleParams(color="gradient",opacity=.78,curveness=.55),
                     LabelParams=pe.LabelParams(show=False))])
 
@@ -162,7 +162,7 @@ def network():
             if j and i%4==0:
                 links.append(pe.LinksParams(source=str(30*(j-1)+i),target=name))
     return chart([pe.SeriesParams(type="graph",layout="none",left=28,right=28,top=30,bottom=30,
-                    DataParams=pe.ComponentsParams(*nodes),LinksParams=pe.ComponentsParams(*links),
+                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(*nodes)),LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(*links)),
                     LineStyleParams=pe.LineStyleParams(color="source",opacity=.57,width=1.3))])
 
 

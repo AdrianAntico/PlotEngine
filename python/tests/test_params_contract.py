@@ -88,7 +88,7 @@ def test_label_templates_require_encoded_dimensions():
     pe.Update(chart, LabelParams=pe.LabelParams(formatter='{@[1]}'))
 
 def test_native_component_collections_keep_declared_cardinality():
-    chart = pe.Lines(data=pl.DataFrame({'x': [1.0, 2.0], 'y': [3.0, 4.0]}), x='x', y='y', DataZoomParams=pe.DataZoomParams(InsideZoomParams=pe.InsideZoomParams(), SliderZoomParams=pe.SliderZoomParams()), TitleParams=pe.ComponentsParams(pe.TitleParams(text='First'), pe.TitleParams(text='Second')))
+    chart = pe.Lines(data=pl.DataFrame({'x': [1.0, 2.0], 'y': [3.0, 4.0]}), x='x', y='y', DataZoomParams=pe.DataZoomParams(InsideZoomParams=pe.InsideZoomParams(), SliderZoomParams=pe.SliderZoomParams()), TitleParams=pe.TitleParams(ComponentsParams=pe.ComponentsParams(pe.TitleParams(text='First'), pe.TitleParams(text='Second'))))
     option = pe.PlotOption(chart)
     assert [z['type'] for z in option['dataZoom']] == ['inside', 'slider']
     assert [t['text'] for t in option['title']] == ['First', 'Second']

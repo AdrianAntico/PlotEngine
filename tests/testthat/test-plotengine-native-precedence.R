@@ -42,8 +42,8 @@ test_that("empty typed native configurations are objects and explicit arrays rem
     expect_identical(as.character(jsonlite::toJSON(empty, auto_unbox = TRUE)), "{}")
     title <- .pe_native(TitleParams(TextStyleParams = TextStyleParams()))
     expect_identical(as.character(jsonlite::toJSON(title, auto_unbox = TRUE)), "{\"textStyle\":{}}")
-    rich <- .pe_native(TitleParams(TextStyleParams = TextStyleParams(RichParams = NamedComponentsParams(names = "note",
-        ComponentsParams = ComponentsParams(RichParams())))))
+    rich <- .pe_native(TitleParams(TextStyleParams = TextStyleParams(RichParams = RichParams(NamedComponentsParams=NamedComponentsParams(names = "note",
+        ComponentsParams = ComponentsParams(RichParams()))))))
     expect_identical(as.character(jsonlite::toJSON(rich, auto_unbox = TRUE)), "{\"textStyle\":{\"rich\":{\"note\":{}}}}")
     expect_identical(.pe_native(TitleParams(TextStyleParams = NULL))$textStyle, NULL)
     empty_series <- jsonlite::fromJSON(as.character(jsonlite::toJSON(.pe_native(SeriesParams(type = "line", data = list())),
@@ -67,8 +67,8 @@ test_that("native runtime accepts recovered data unions and preserves rejection 
     bad <- raw
     bad$series[[1L]]$data <- list(list(value = new.env()))
     expect_error(vi_config_validate(bad), "R value|schema")
-    gradient <- BackgroundColorParams(x = 0, y = 0, x2 = 0, y2 = 1, ColorStopsParams = ComponentsParams(ColorStopsParams(offset = 0,
-        color = "red"), ColorStopsParams(offset = 1, color = "blue")))
+    gradient <- BackgroundColorParams(x = 0, y = 0, x2 = 0, y2 = 1, ColorStopsParams = ColorStopsParams(ComponentsParams=ComponentsParams(ColorStopsParams(offset = 0,
+        color = "red"), ColorStopsParams(offset = 1, color = "blue"))))
     expect_identical(.pe_native(gradient)$colorStops[[1L]]$offset, 0)
 })
 

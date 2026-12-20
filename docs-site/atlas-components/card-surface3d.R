@@ -7,15 +7,15 @@ chart <- Surface3D(
     x="hour",
     y="month",
     z="late_pct",
-    SeriesParams=ComponentsParams(SeriesParams(
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
         shading="color",
-        WireframeParams=WireframeParams(LineStyleParams=LineStyleParams(color="#071127", width=1.5), show=TRUE))),
+        WireframeParams=WireframeParams(LineStyleParams=LineStyleParams(color="#071127", width=1.5), show=TRUE)))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -37,7 +37,7 @@ chart <- Surface3D(
         type="text",
         x=455,
         y=292,
-        z=100)),
+        z=100))),
     Grid3DParams=Grid3DParams(
         bottom=0,
         boxDepth=100,

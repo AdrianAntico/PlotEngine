@@ -20,10 +20,10 @@ plots <- list(
       opacity = 0.9,
       ColorParams = ColorParams(
         type = "linear", x = 0, y = 0, x2 = 0, y2 = 1,
-        ColorStopsParams = ComponentsParams(
+        ColorStopsParams = ColorStopsParams(ComponentsParams=ComponentsParams(
           ColorStopsParams(offset = 0, color = "#7DD3FC"),
           ColorStopsParams(offset = 1, color = "#0B1B2B")
-        )
+        ))
       )
     )
   ),
@@ -54,7 +54,7 @@ plots <- list(
     MarkLineParams = MarkLineParams(
       silent = TRUE,
       symbol = "none",
-      DataParams = ComponentsParams(DataParams(yAxis = 0, name = "Zero")),
+      DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 0, name = "Zero"))),
       LineStyleParams = LineStyleParams(type = "dashed", color = "#7D8794", width = 1),
       LabelParams = LabelParams(show = FALSE)
     )
@@ -135,7 +135,7 @@ plots$area_compact_card <- Areas(
   MarkLineParams = MarkLineParams(
     silent = TRUE,
     symbol = "none",
-    DataParams = ComponentsParams(DataParams(yAxis = 100, name = NULL)),
+    DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 100, name = NULL))),
     LineStyleParams = LineStyleParams(type = "dashed", color = "#7D8794", width = 1),
     LabelParams = LabelParams(show = FALSE)
   ),

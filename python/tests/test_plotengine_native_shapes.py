@@ -11,10 +11,10 @@ def test_native_array_aliases_and_elements():
         pe.BrushParams(toolbox=['invented'])
 
 def test_nested_gradient_stops_have_native_element_types():
-    gradient = pe.AreaColorParams(type='linear', x=0, y=0, x2=1, y2=0, global_=False, ColorStopsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0, color='red'), pe.ColorStopsParams(offset=1, color='blue')))
+    gradient = pe.AreaColorParams(type='linear', x=0, y=0, x2=1, y2=0, global_=False, ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(pe.ColorStopsParams(offset=0, color='red'), pe.ColorStopsParams(offset=1, color='blue'))))
     assert gradient.native()['colorStops'][1] == {'offset': 1, 'color': 'blue'}
     with pytest.raises((TypeError, ValueError)):
-        pe.AreaColorParams(ColorStopsParams=pe.ComponentsParams(pe.TitleParams(text='wrong object')))
+        pe.AreaColorParams(ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(pe.TitleParams(text='wrong object'))))
 
 def test_native_fixed_length_tuples():
     assert pe.DataZoomParams(SliderZoomParams=pe.SliderZoomParams(rangeMode=['value', 'percent'])).native()[0]['rangeMode'] == ['value', 'percent']
@@ -69,9 +69,9 @@ def test_native_emphasis_basis_literal_preserves_refusals():
 def test_objects_with_callbacks_and_arrays_of_objects_keep_native_shape():
     label = pe.LabelParams(precision='auto')
     assert pe.AxisPointerParams(LabelParams=label).native()['label'] == {'precision': 'auto'}
-    assert pe.AxisPointerParams(SeriesDataIndicesParams=pe.ComponentsParams()).native()['seriesDataIndices'] == []
+    assert pe.AxisPointerParams(SeriesDataIndicesParams=pe.SeriesDataIndicesParams(ComponentsParams=pe.ComponentsParams())).native()['seriesDataIndices'] == []
     item = pe.SeriesDataIndicesParams(seriesIndex=0, dataIndex=1, dataIndexInside=1)
-    assert pe.AxisPointerParams(SeriesDataIndicesParams=pe.ComponentsParams(item)).native()['seriesDataIndices'][0]['dataIndex'] == 1
+    assert pe.AxisPointerParams(SeriesDataIndicesParams=pe.SeriesDataIndicesParams(ComponentsParams=pe.ComponentsParams(item))).native()['seriesDataIndices'][0]['dataIndex'] == 1
     with pytest.raises((TypeError, ValueError)):
         import polars as pl
         pe.Update(pe.Lines(pl.DataFrame({'x': [1.0], 'y': [2.0]}), x='x', y='y'), AxisPointerParams=pe.AxisPointerParams(SeriesDataIndicesParams=item))
@@ -105,7 +105,7 @@ def test_source_conditionals_intersections_dates_and_explicit_clears():
 def test_recovered_native_array_items_update_and_archive_exact_values(tmp_path):
     import struct
     items = pe.ComponentsParams(pe.DataParams(name='A', value=-0.0, ItemStyleParams=pe.ItemStyleParams(color='#ff5500')), pe.DataParams(name='B', value=1.0000000000000002))
-    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='native-bars', DataParams=items), XAxisParams=pe.XAxisParams(type='category', data=['A', 'B']),
+    c = pe.NativeChart(SeriesParams=pe.SeriesParams(type='bar', id='native-bars', DataParams=pe.DataParams(ComponentsParams=items)), XAxisParams=pe.XAxisParams(type='category', data=['A', 'B']),
     YAxisParams=pe.YAxisParams(type='value'))
     before = pe.PlotOption(c)
     edited = pe.Update(c, SeriesParams=pe.SeriesParams(target='native-bars', ItemStyleParams=pe.ItemStyleParams(opacity=0.6)))
@@ -117,7 +117,7 @@ def test_recovered_native_array_items_update_and_archive_exact_values(tmp_path):
     for item, value in zip(reopened['series'][0]['data'], [-0.0, 1.0000000000000002]):
         assert struct.pack('>d', item['value']) == struct.pack('>d', value)
     with pytest.raises((TypeError, ValueError)):
-        pe.SeriesParams(type='bar', DataParams=pe.ComponentsParams(pe.TitleParams(text='wrong item')))
+        pe.SeriesParams(type='bar', DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.TitleParams(text='wrong item'))))
 
 def test_mapped_native_visual_channels_are_explicit_and_keep_science(tmp_path):
     range_ = pe.InRangeParams(color=['#112233', '#aabbcc'], opacity=[0.2, 0.9])
@@ -163,7 +163,7 @@ def test_gl_typed_arrays_and_positive_geometry_shape_preserve_values():
     for key in ('data', 'nodes', 'edges', 'links'):
         if key in ('edges', 'links'):
             item = getattr(pe, key[0].upper() + key[1:] + 'Params')(source='a', target='b', value=1.0000000000000002)
-            value = pe.ComponentsParams(item)
+            value = type(item)(ComponentsParams=pe.ComponentsParams(item))
             expected = [item.native()]
         else:
             value = [[0, 1, -0.0]]
@@ -207,7 +207,7 @@ def test_finite_native_mapped_keys_and_nested_category_values():
     axis = pe.AxisParams(
         axis='x',
         type='category',
-        DataParams=pe.ComponentsParams(item),
+        DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(item)),
     )
     assert axis.native()['xAxis']['data'][0]['value'] == 1.0000000000000002
     legend = pe.LegendParams(ItemStyleParams=pe.ItemStyleParams(color='inherit', borderWidth='auto'), LineStyleParams=pe.LineStyleParams(width='auto', color='inherit'))
@@ -216,7 +216,7 @@ def test_finite_native_mapped_keys_and_nested_category_values():
     assert pe.AxisLabelParams(FormatterParams=formatter).native()['formatter'] == {'year': '{yyyy}', 'month': {'day': '{dd}'}}
     with pytest.raises((ValueError, TypeError)):
         pe.FormatterParams(year=42)
-    magic = pe.MagicTypeParams(OptionParams=pe.NamedComponentsParams(names=['line'], ComponentsParams=pe.ComponentsParams(pe.OptionParams(SeriesParams=pe.SeriesParams(type='line', smooth=True)))), title={'line': 'Lines'})
+    magic = pe.MagicTypeParams(OptionParams=pe.OptionParams(NamedComponentsParams=pe.NamedComponentsParams(names=['line'], ComponentsParams=pe.ComponentsParams(pe.OptionParams(SeriesParams=pe.SeriesParams(type='line', smooth=True))))), title={'line': 'Lines'})
     assert magic.native()['option']['line']['series']['smooth'] is True
     with pytest.raises((ValueError, TypeError)):
         pe.MagicTypeParams(title={'invented': 'No'})

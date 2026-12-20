@@ -2,10 +2,10 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-sankey.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(
-        LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
+        LinksParams=LinksParams(ComponentsParams=ComponentsParams(items=lapply(marks$links1, function(row) {
             LinksParams(source=row$source, target=row$target, value=row$value)
-        })),
+        }))),
         bottom=26,
         data=marks$series1,
         LabelParams=LabelParams(show=FALSE),
@@ -16,13 +16,13 @@ chart <- NativeChart(
         nodeWidth=11,
         right=137,
         top=92,
-        type="sankey")),
+        type="sankey"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(
             align="left",
@@ -55,7 +55,7 @@ chart <- NativeChart(
         type="text",
         x=355,
         y=283,
-        z=100)),
+        z=100))),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

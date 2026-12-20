@@ -5,7 +5,7 @@ with open("corridors-JFK-250.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(items=[
         pe.SeriesParams(
             data=row["data"],
             LineStyleParams=pe.LineStyleParams(
@@ -26,13 +26,13 @@ chart = pe.NativeChart(
             symbolSize=row["symbolSize"],
             type='scatter')
         for row in marks["series"]
-    )),
+    ])),
     width=1040,
     height=608,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=[
         pe.GraphicParams(
             silent=True,
             StyleParams=pe.StyleParams(
@@ -46,7 +46,7 @@ chart = pe.NativeChart(
             y=row["y"],
             z=100)
         for row in marks["graphic"]
-    )),
+    ])),
     GridParams=pe.GridParams(containLabel=False, height=608, left=0, top=0, width=1040),
     LegendParams=pe.LegendParams(show=False),
     ToolboxParams=pe.ToolboxParams(show=False),

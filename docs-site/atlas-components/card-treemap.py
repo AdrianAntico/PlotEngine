@@ -5,7 +5,7 @@ with open("card-treemap.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
         bottom=54,
         BreadcrumbParams=pe.BreadcrumbParams(show=False),
         data=marks["series1"],
@@ -16,13 +16,13 @@ chart = pe.NativeChart(
         right=23,
         roam=False,
         top=92,
-        type='treemap')),
+        type='treemap'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(
             align='left',
@@ -39,7 +39,7 @@ chart = pe.NativeChart(
         type='text',
         x=450,
         y=292,
-        z=100)),
+        z=100))),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

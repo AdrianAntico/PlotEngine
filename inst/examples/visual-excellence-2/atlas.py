@@ -29,10 +29,10 @@ charts = {
             opacity=0.9,
             ColorParams=pe.ColorParams(
                 type="linear", x=0, y=0, x2=0, y2=1,
-                ColorStopsParams=pe.ComponentsParams(
+                ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                     pe.ColorStopsParams(offset=0, color="#7DD3FC"),
                     pe.ColorStopsParams(offset=1, color="#0B1B2B"),
-                ),
+                )),
             ),
         ),
     ),
@@ -77,7 +77,7 @@ charts = {
         MarkLineParams=pe.MarkLineParams(
             silent=True,
             symbol="none",
-            DataParams=pe.ComponentsParams(pe.DataParams(yAxis=0, name="Zero")),
+            DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(yAxis=0, name="Zero"))),
             LineStyleParams=pe.LineStyleParams(type="dashed", color="#7D8794", width=1),
             LabelParams=pe.LabelParams(show=False),
         ),
@@ -190,7 +190,7 @@ charts["area-compact-card"] = pe.Areas(
     MarkLineParams=pe.MarkLineParams(
         silent=True,
         symbol="none",
-        DataParams=pe.ComponentsParams(pe.DataParams(yAxis=100, name=None)),
+        DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(yAxis=100, name=None))),
         LineStyleParams=pe.LineStyleParams(type="dashed", color="#7D8794", width=1),
         LabelParams=pe.LabelParams(show=False),
     ),

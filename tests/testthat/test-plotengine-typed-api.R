@@ -97,7 +97,7 @@ test_that("typed presentation cannot replace supplied observations or existing i
 })
 
 test_that("typed native construction and explicit data updates reuse admitted lifecycles", {
-    c <- NativeChart(SeriesParams = ComponentsParams(SeriesParams(type = "line", data = c(1, 2, 3))),
+    c <- NativeChart(SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(type = "line", data = c(1, 2, 3)))),
         XAxisParams = XAxisParams(type = "category", data = c("A", "B", "C")),
         YAxisParams = YAxisParams(type = "value"))
     expect_identical(PlotOption(c)$series[[1L]]$type, "line")

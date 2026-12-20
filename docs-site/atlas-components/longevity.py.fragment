@@ -5,7 +5,7 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(items=[
         pe.SeriesParams(
             data=row[<span class="hljs-string">"data"</span>],
             LineStyleParams=pe.LineStyleParams(
@@ -26,13 +26,13 @@ chart = pe.NativeChart(
             symbolSize=<span class="hljs-number">8</span>,
             <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>)
         <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"series"</span>]
-    )),
+    ])),
     width=<span class="hljs-number">1040</span>,
     height=<span class="hljs-number">549</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.ComponentsParams(*(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=[
         pe.GraphicParams(
             silent=<span class="hljs-literal">True</span>,
             StyleParams=pe.StyleParams(
@@ -46,7 +46,7 @@ chart = pe.NativeChart(
             y=row[<span class="hljs-string">"y"</span>],
             z=<span class="hljs-number">100</span>)
         <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
-    )),
+    ])),
     GridParams=pe.GridParams(containLabel=<span class="hljs-literal">False</span>, height=<span class="hljs-number">549</span>, left=<span class="hljs-number">0</span>, top=<span class="hljs-number">0</span>, width=<span class="hljs-number">1040</span>),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),

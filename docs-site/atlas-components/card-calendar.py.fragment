@@ -5,7 +5,7 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem=<span class="hljs-string">'calendar'</span>, data=marks[<span class="hljs-string">"series1"</span>], <span class="hljs-built_in">type</span>=<span class="hljs-string">'heatmap'</span>)),
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem=<span class="hljs-string">'calendar'</span>, data=marks[<span class="hljs-string">"series1"</span>], <span class="hljs-built_in">type</span>=<span class="hljs-string">'heatmap'</span>))),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
@@ -22,7 +22,7 @@ chart = pe.NativeChart(
         SplitLineParams=pe.SplitLineParams(show=<span class="hljs-literal">False</span>),
         top=<span class="hljs-number">110</span>,
         YearLabelParams=pe.YearLabelParams(show=<span class="hljs-literal">False</span>)),
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(
             align=<span class="hljs-string">'left'</span>,
@@ -50,7 +50,7 @@ chart = pe.NativeChart(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
         x=<span class="hljs-number">240</span>,
         y=<span class="hljs-number">292</span>,
-        z=<span class="hljs-number">100</span>)),
+        z=<span class="hljs-number">100</span>))),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
         itemGap=<span class="hljs-number">8</span>,

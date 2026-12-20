@@ -38,7 +38,7 @@ def test_recovered_graphic_event_fields_keep_explicit_callback_admission(tmp_pat
     with pytest.raises((TypeError, ValueError)):
         pe.ChildrenParams(onclickJS='function(){return null;}')
     with pe.Trust(True):
-        group = pe.ElementsParams(id='note', ChildrenParams=pe.ComponentsParams(), ignore=False, silent=False, onclickJS=pe.JS('function(){return null;}'))
-        graphic = pe.GraphicParams(ElementsParams=pe.ComponentsParams(group))
+        group = pe.ElementsParams(id='note', ChildrenParams=pe.ChildrenParams(ComponentsParams=pe.ComponentsParams()), ignore=False, silent=False, onclickJS=pe.JS('function(){return null;}'))
+        graphic = pe.GraphicParams(ElementsParams=pe.ElementsParams(ComponentsParams=pe.ComponentsParams(group)))
         chart = pe.Lines(pl.DataFrame({'x': [1.0, 2.0], 'y': [2.0, 3.0]}), x='x', y='y', GraphicParams=graphic)
         assert pe.PlotOption(chart)['graphic']['elements'][0]['ignore'] is False

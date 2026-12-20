@@ -5,8 +5,8 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
             pe.LinksParams(
                 LineStyleParams=pe.LineStyleParams(
                     color=row[<span class="hljs-string">"lineStyle"</span>][<span class="hljs-string">"color"</span>],
@@ -17,20 +17,20 @@ chart = pe.NativeChart(
                 target=row[<span class="hljs-string">"target"</span>],
                 value=row[<span class="hljs-string">"value"</span>])
             <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
-        )),
+        ])),
         bottom=<span class="hljs-number">52</span>,
         data=marks[<span class="hljs-string">"series1"</span>],
         layout=<span class="hljs-string">'none'</span>,
         left=<span class="hljs-number">83</span>,
         right=<span class="hljs-number">81</span>,
         top=<span class="hljs-number">95</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'graph'</span>)),
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'graph'</span>))),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(
             align=<span class="hljs-string">'left'</span>,
@@ -41,7 +41,7 @@ chart = pe.NativeChart(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
         x=<span class="hljs-number">22</span>,
         y=<span class="hljs-number">296</span>,
-        z=<span class="hljs-number">100</span>)),
+        z=<span class="hljs-number">100</span>))),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
         itemGap=<span class="hljs-number">8</span>,

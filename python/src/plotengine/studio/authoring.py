@@ -81,7 +81,7 @@ def typed(options, operation):
                 raise StudioError("Supply a finite numeric reference.")
             if "name" in point and not isinstance(point["name"], str):
                 raise StudioError("Reference label must be text.")
-            result[name] = pe.MarkLineParams(DataParams=pe.ComponentsParams(pe.DataParams(**point)))
+            result[name] = pe.MarkLineParams(DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(**point))))
         elif name in PARAMS and name in admitted:
             fields = obj(value, name)
             if not fields or fields.keys() - PARAMS[name] or any(
@@ -105,7 +105,7 @@ def option_code(options):
     for name, fields in options.items():
         if name == "MarkLineParams":
             point = keywords(fields["DataParams"])
-            value = f"pe.MarkLineParams(DataParams=pe.ComponentsParams(pe.DataParams({point})))"
+            value = f"pe.MarkLineParams(DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams({point}))))"
         elif name in PARAMS:
             value = f"pe.{name}({keywords(fields)})"
         else:
@@ -182,7 +182,10 @@ def source_values(values):
             _, fields = call(node, "pe", name)
             if node.args or fields.keys() != {"DataParams"}:
                 raise StudioError("Use the native reference line structure shown in Python.", "unsupported_source")
-            points = fields["DataParams"]
+            _, group = call(fields["DataParams"], "pe", "DataParams")
+            if fields["DataParams"].args or group.keys() != {"ComponentsParams"}:
+                raise StudioError("Supply DataParams(ComponentsParams=ComponentsParams(...)).", "unsupported_source")
+            points = group["ComponentsParams"]
             _, point_options = call(points, "pe", "ComponentsParams")
             if point_options or len(points.args) != 1:
                 raise StudioError("Use one named reference line.", "unsupported_source")

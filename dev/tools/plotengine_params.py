@@ -71,11 +71,9 @@ def ordinary_annotation(node,config_names):
 def annotation(field,old,public):
  if field['kind']=='params':
   n=params_name(field['constructor']);value=n
-  if field.get('array') and field['constructor']!='dataZoom':value+=' | ComponentsParams'
-  if field.get('record'):value+=' | NamedComponentsParams'
   return ast.parse(value+' | None',mode='eval').body
  if field['kind']=='zoom':return ast.parse(params_name(field['constructor'])+' | None',mode='eval').body
- if field['kind']=='collection':return ast.parse('ComponentsParams | None',mode='eval').body
+ if field['kind']=='collection':return ast.parse(('NamedComponentsParams' if field['native']=='NamedComponentsParams' else 'ComponentsParams')+' | None',mode='eval').body
  if field['kind']=='guide':return ast.parse('GuideParams | None',mode='eval').body
  if field['kind']=='display':return ast.parse('DisplayParams | None',mode='eval').body
  if field['kind']=='title':return ast.parse('str | None',mode='eval').body

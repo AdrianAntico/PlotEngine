@@ -2,7 +2,7 @@ library(PlotEngine)
 marks <- jsonlite::read_json("spread.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=do.call(ComponentsParams, lapply(marks$series, function(row) {
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(items=lapply(marks$series, function(row) {
         SeriesParams(
             data=row$data,
             LineStyleParams=LineStyleParams(
@@ -13,13 +13,13 @@ chart <- NativeChart(
                 width=row$lineStyle$width),
             showSymbol=FALSE,
             type="line")
-    })),
+    }))),
     width=510,
     height=445,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=lapply(marks$graphic, function(row) {
         GraphicParams(
             silent=TRUE,
             StyleParams=StyleParams(
@@ -32,7 +32,7 @@ chart <- NativeChart(
             x=row$x,
             y=row$y,
             z=100)
-    })),
+    }))),
     GridParams=GridParams(containLabel=FALSE, height=445, left=0, top=0, width=510),
     LegendParams=LegendParams(show=FALSE),
     ToolboxParams=ToolboxParams(show=FALSE),

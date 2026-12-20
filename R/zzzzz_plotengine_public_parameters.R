@@ -13,13 +13,17 @@
 }
 .pe_public_typed <- function(value,name,field) {
  if(is.null(value))return(TRUE)
+ if(inherits(value,'pe_collection_config')){
+  if(!identical(attr(value,'pe_constructor'),name))return(FALSE)
+  if(inherits(value$group,'pe_named_components_params'))return(isTRUE(field$record))
+  return(isTRUE(field$array)||identical(field$collection,'ComponentsParams'))
+ }
  if(inherits(value,'pe_configuration'))return(identical(attr(value,'pe_constructor'),name))
  if(inherits(value,'pe_per_target'))return(all(vapply(value$values,.pe_public_typed,logical(1),name,field)))
- if(inherits(value,'pe_components_params')&&isTRUE(field$array)&&name!='dataZoom')return(all(vapply(value$items,function(v)inherits(v,'pe_configuration')&&identical(attr(v,'pe_constructor'),name),logical(1))))
- if(inherits(value,'pe_named_components_params')&&isTRUE(field$record))return(all(vapply(value$items,function(v)inherits(v,'pe_configuration')&&identical(attr(v,'pe_constructor'),name),logical(1))))
  FALSE
 }
 .pe_public_lower_typed <- function(value) {
+ if(inherits(value,'pe_collection_config'))value<-value$group
  if(inherits(value,'pe_per_target'))return(perTarget(lapply(value$values,.pe_public_lower_typed)))
  if(inherits(value,'pe_named_components_params'))return(stats::setNames(value$items,value$names))
  if(inherits(value,'pe_components_params'))return(value$items)
@@ -34,6 +38,16 @@
 .pe_public_values <- function(operation,values) {
  parts<-strsplit(operation,':',fixed=TRUE)[[1L]];kind<-parts[[1L]];name<-parts[[2L]]
  fields<-.vi_cfg_record(if(kind=="config") "constructors" else "operations", name)
+ if(kind=='config')for(key in intersect(names(values),c('ComponentsParams','NamedComponentsParams'))){
+  group<-values[[key]]
+  if(identical(group,.pe_missing))next
+  cls<-if(key=='ComponentsParams')'pe_components_params' else 'pe_named_components_params'
+  if(is.null(fields[[key]])||!inherits(group,cls))stop(key,' requires ',key,'(...)',call.=FALSE)
+  if(length(values)!=1L)stop('Supply ',key,' alone, without individual settings',call.=FALSE)
+  valid<-vapply(group$items,function(x)inherits(x,'pe_configuration')&&!inherits(x,'pe_collection_config')&&identical(attr(x,'pe_constructor'),name),logical(1))
+  if(!all(valid))stop(key,' requires matching individual ',toupper(substr(name,1,1)),substring(name,2),'Params values',call.=FALSE)
+  return(structure(list(group=group),class=c('pe_collection_config','pe_configuration'),pe_constructor=name))
+ }
  out<-list();assigned<-list();presentation<-list();shortcut<-.pe_missing
  for(key in names(values)) {
   value<-values[[key]];if(identical(value,.pe_missing))next
@@ -48,18 +62,11 @@
   }
   if(identical(kind,'config')&&identical(name,'axis')&&identical(mode,'params')&&is.list(value)&&!inherits(value,c('pe_configuration','pe_components_params','pe_per_target','pe_named_components_params'))&&(is.null(names(value))||!any(nzchar(names(value))))) {
    ctor<-field$constructor
-   if(!length(value)||!all(vapply(value,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires one ',key,' value per axis',call.=FALSE)
-   out[native]<-list(value);assigned[[native]]<-key;next
-  }
-  # Axis data, ticks and breaks are one native array for every targeted axis.
-  # A raw list remains the per-axis form above. ComponentsParams is that array.
-  if(identical(kind,'config')&&identical(name,'axis')&&identical(mode,'params')&&inherits(value,'pe_components_params')&&(isTRUE(field$array)||identical(field$collection,'ComponentsParams'))) {
-   ctor<-field$constructor
-   if(!all(vapply(value$items,function(item)inherits(item,'pe_configuration')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
+   if(!length(value)||!all(vapply(value,function(item)inherits(item,'pe_configuration')&&!inherits(item,'pe_collection_config')&&identical(attr(item,'pe_constructor'),ctor),logical(1))))stop(key,' requires one ',key,' value per axis',call.=FALSE)
    out[native]<-list(value);assigned[[native]]<-key;next
   }
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
-  if(mode=='params')value<-.pe_public_lower_typed(value)
+  if(mode=='params')value<-if(name=='axis')value else .pe_public_lower_typed(value)
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
   if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode')){
    ctor<-.vi_cfg_record("parameters", name)

@@ -36,12 +36,12 @@ bars <- lapply(sales$change, function(v) {
 })
 chart <- NativeChart(
   height = 590, backgroundColor = "#061328", animation = FALSE,
-  TitleParams = ComponentsParams(
+  TitleParams = TitleParams(ComponentsParams=ComponentsParams(
     heading("Counter takings", sprintf("%s added %d of the %d extra units",
       paste(best$month, collapse = " and "), sum(best$change), gain), 12),
     heading(sprintf("%d → %d", sum(sales$prior), sum(sales$current)),
       sprintf("%+d for the year   /   %+.1f%%", gain, 100*gain/sum(sales$prior)), 12, "64%", 27, mint),
-    heading("Monthly change  /  units above or below last year", "", 544, size = 16, color = "#b7cde8")),
+    heading("Monthly change  /  units above or below last year", "", 544, size = 16, color = "#b7cde8"))),
   LegendParams = LegendParams(top = 90, left = "5%", data = c("This year", "Last year"),
     TextStyleParams = TextStyleParams(color = "#ecf6ff", fontSize = 16, fontWeight = "bold")),
   ToolboxParams = ToolboxParams(show = FALSE),
@@ -54,10 +54,10 @@ chart <- NativeChart(
   YAxisParams = YAxisParams(type = "value", min = -40, max = 80, interval = 20,
     AxisLabelParams = AxisLabelParams(fontSize = 14, color = "#adc5e6"),
     SplitLineParams = SplitLineParams(LineStyleParams = LineStyleParams(color = "#263b59"))),
-  SeriesParams = ComponentsParams(
+  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
     track(sales$current, "This year", "#54e7ff"),
     track(sales$prior, "Last year", "#bc9aff"),
     SeriesParams(type = "bar", name = "Change", data = bars, barWidth = "57%",
-      LabelParams = LabelParams(show = TRUE, fontSize = 16, fontWeight = "bold")))
+      LabelParams = LabelParams(show = TRUE, fontSize = 16, fontWeight = "bold"))))
 )
 Export(chart, "counter-comparison-r")

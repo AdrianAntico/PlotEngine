@@ -5,8 +5,8 @@ with open("card-network.json", encoding="utf-8") as f:
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.ComponentsParams(*(
+    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
             pe.LinksParams(
                 LineStyleParams=pe.LineStyleParams(
                     color=row["lineStyle"]["color"],
@@ -17,20 +17,20 @@ chart = pe.NativeChart(
                 target=row["target"],
                 value=row["value"])
             for row in marks["links1"]
-        )),
+        ])),
         bottom=52,
         data=marks["series1"],
         layout='none',
         left=83,
         right=81,
         top=95,
-        type='graph')),
+        type='graph'))),
     width=480,
     height=330,
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
         silent=True,
         StyleParams=pe.StyleParams(
             align='left',
@@ -41,7 +41,7 @@ chart = pe.NativeChart(
         type='text',
         x=22,
         y=296,
-        z=100)),
+        z=100))),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

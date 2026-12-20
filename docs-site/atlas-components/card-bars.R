@@ -2,13 +2,13 @@ library(PlotEngine)
 marks <- jsonlite::read_json("card-bars.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
-    SeriesParams=ComponentsParams(SeriesParams(barWidth="74%", data=marks$series1, name="Late (%)", type="bar")),
+    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(barWidth="74%", data=marks$series1, name="Late (%)", type="bar"))),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=ComponentsParams(GraphicParams(
+    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
         silent=TRUE,
         StyleParams=StyleParams(align="left", fill="#b5cbe8", font="bold 17px Arial", text="Jan", verticalAlign="top"),
         type="text",
@@ -31,7 +31,7 @@ chart <- NativeChart(
         type="text",
         x=225,
         y=293,
-        z=100)),
+        z=100))),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

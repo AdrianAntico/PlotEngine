@@ -43,7 +43,17 @@ class RestorationTests(unittest.TestCase):
   images=re.findall(r'!\[([^]\n]*)\]\(([^)\n]+)\)',text)
   self.assertEqual(len(codes),baseline['fenced_blocks']);proof=json.loads((EX/'DISPLAY-PARAMS-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(proof['prior_presentation_code_sha256'],baseline['code_multiset_sha256']);migration=json.loads((EX/'CONFIGURATION-MIGRATION.json').read_text(encoding='utf-8'));self.assertEqual(migration['prior_presentation_code_sha256'],proof['current_presentation_code_sha256']);named=json.loads((EX/'BREAKPOINT-MIGRATION.json').read_text(encoding='utf-8'))
   self.assertEqual(named['previous'],migration['current_presentation_code_sha256'])
-  self.assertEqual(digest(codes),named['current'])
+  typed=json.loads((EX/'COLLECTION-MIGRATION.json').read_bytes())
+  self.assertEqual(typed['previous'],named['current'])
+  self.assertEqual(digest(codes),typed['current'])
+  self.assertEqual(len(typed['programs']),4)
+  for path,(before,after,option) in typed['programs'].items():
+   data=(ROOT/path).read_bytes()
+   self.assertEqual(hashlib.sha256(data).hexdigest(),after)
+   original,n=re.subn(rb'(SeriesParams\s*=\s*)(?:pe\.)?SeriesParams\(ComponentsParams=((?:pe\.)?ComponentsParams\(.*?\n *)\)\)',rb'\1\2)',data,flags=re.S)
+   self.assertEqual(n,1)
+   if Path(path).stem=='gauge-advanced':original=original.replace(b'\n',b'\r\n')
+   self.assertEqual(hashlib.sha256(original).hexdigest(),before,path)
   self.assertEqual(len(named['programs']),64)
   for path,(before,after) in named['programs'].items():
    data=(ROOT/path).read_bytes()
@@ -59,7 +69,11 @@ class RestorationTests(unittest.TestCase):
   application_fields = [(f['owner'], f['parameter']) for f in result['fields']
                         if f['owner'] == 'ExportApplication' or (f['owner'], f['parameter']) == ('Mount', 'separate_readers')]
   self.assertCountEqual(application_fields, [('ExportApplication', name) for name in ('chart', 'path', 'template', 'overwrite')] + [('Mount', 'separate_readers')])
-  self.assertEqual(len(result['fields']) - len(links) - len(application_fields), 11004)
+  additions=[f['parameter'] for f in result['fields']
+             if (f['kind']=='collection' and f['owner']!='DataZoomParams')
+             or (f['owner'],f['parameter'])==('ComponentsParams','items')]
+  self.assertCountEqual(additions,['ComponentsParams']*66+['NamedComponentsParams']*11+['items'])
+  self.assertEqual(len(result['fields']) - len(links) - len(application_fields) - len(additions), 11004)
   layout=[f for f in result['fields'] if f['owner']=='DataViewParams' and f['parameter']=='layout']
   self.assertEqual([f['native'] for f in layout],['layout'])
  def test_progressive_disclosure_and_visible_indexes(self):
@@ -91,6 +105,11 @@ class RestorationTests(unittest.TestCase):
    self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
    self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
    current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
+   collections_changed=json.loads((EX/'COLLECTION-MIGRATION.json').read_bytes())['programs']
+   if row['source'] in collections_changed:
+    before,after,_=collections_changed[row['source']]
+    self.assertEqual(current,after)
+    current=before
    widths=json.loads((EX/'BREAKPOINT-MIGRATION.json').read_text(encoding='utf-8'))['programs']
    if row['source'] in widths:
     before,after=widths[row['source']]

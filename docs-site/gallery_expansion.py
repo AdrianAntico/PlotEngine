@@ -112,10 +112,10 @@ def _targets(option, colors, observed):
                         y=0,
                         x2=0,
                         y2=1,
-                        ColorStopsParams=pe.ComponentsParams(
+                        ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                             pe.ColorStopsParams(offset=0, color=c),
                             pe.ColorStopsParams(offset=1, color=edge),
-                        ),
+                        )),
                     ),
                     opacity=0.50,
                 )
@@ -128,10 +128,10 @@ def _targets(option, colors, observed):
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ComponentsParams(
+                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
                         pe.ColorStopsParams(offset=0, color=c),
                         pe.ColorStopsParams(offset=1, color=edge),
-                    ),
+                    )),
                 ),
                 borderRadius=3,
                 borderColor=edge,
@@ -290,7 +290,7 @@ def _leaf(chart, key, group, observed):
             containLabel=False,
             outerBoundsMode="none",
         )
-        kwargs["MediaParams"] = pe.ComponentsParams(
+        kwargs["MediaParams"] = pe.MediaParams(ComponentsParams=pe.ComponentsParams(
             pe.MediaParams(
                 QueryParams=pe.QueryParams(maxWidth=430),
                 OptionParams=pe.OptionParams(
@@ -306,7 +306,7 @@ def _leaf(chart, key, group, observed):
                     )
                 ),
             )
-        )
+        ))
     if key in {"treemap", "sunburst"} and not observed:
         kwargs["MediaParams"] = None
     if key == "surfaceviews" and any(
@@ -323,7 +323,7 @@ def _leaf(chart, key, group, observed):
             top=50, left=25, right=20, bottom=24, containLabel=True
         )
     if key == "forest":
-        kwargs["GraphicParams"] = pe.ComponentsParams()
+        kwargs["GraphicParams"] = pe.GraphicParams(ComponentsParams=pe.ComponentsParams())
     if key == "calendar":
         kwargs["CalendarParams"] = pe.CalendarParams(
             orient="horizontal", top=47, bottom=78, left=45, right=22, cellSize=["auto", "auto"]
@@ -377,7 +377,7 @@ def _leaf(chart, key, group, observed):
         )
     mark = _targets(option, colors, observed)
     if mark:
-        kwargs["SeriesParams"] = pe.ComponentsParams(*mark)
+        kwargs["SeriesParams"] = pe.SeriesParams(ComponentsParams=pe.ComponentsParams(*mark))
     # World charts already carry named colors and meaningful scales. Keep them,
     # while giving the demo samples a coordinated dark presentation palette.
     if not observed:
