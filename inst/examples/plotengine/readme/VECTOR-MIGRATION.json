@@ -1,0 +1,26 @@
+{
+  "previous": "c1c6b7f3c8ddd561eb7f6afc9b26df455358fd12793381b052f1346a1a14bec4",
+  "current": "eeb39bafdfe7449bc1ff1125a771afb43bdebda576a112114cf2db6977f96145",
+  "programs": {
+    "inst/examples/plotengine/readme/gauge-advanced.py": [
+      "6899a01ada57e9755d0f2962d234761d73941770624bfdb581a637462d81dbe3",
+      "2f3d71cb3f9c50fe963e9cc6bcdeeea0ca652f11c7e49f16d6e3072b3ba6379f",
+      "109722074a56a3f1d71d98d491e7e37faa41344e94fee39230b0982242c3910a"
+    ],
+    "inst/examples/plotengine/readme/gauge-advanced.R": [
+      "15d5a94f451c53d4ddd80306be69d9f9e83c7553a0a05c72a4e6adb1c2204be0",
+      "5390aacc5273972395c9301f43b45e2a3af5897618618127944605fd8d464308",
+      "cb2510805d2f22021568a931185e0a85bdd63d93c8d921bcaa31ccd83f55a9d2"
+    ],
+    "inst/examples/plotengine/readme/api-level-spec.py": [
+      "3362321d63278f666eb1a2ac67bb7b00d4d3969b1ed1ebb458dddd96f007c7da",
+      "2d808aa1155f9a189f1e635a9a915b9b293743301c42be21471f25faff4269a8",
+      "77b6a571f351c13832255e8b296b099b50753c35ed97ffe2ee6532515c0a61b7"
+    ],
+    "inst/examples/plotengine/readme/api-level-spec.R": [
+      "589b889d7680333afdcf4a856d4246c13f2b77a7667088c927c4b6fe225a3f55",
+      "61897f08b73bbc60cab2715f7302dfd4ae374fb6b318e8cd4130a18ea26562c3",
+      "6b06945bfe75904b833fd939f8054432454cdc5e914fec0c157e5394f30191e6"
+    ]
+  }
+}

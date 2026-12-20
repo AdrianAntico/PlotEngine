@@ -22,12 +22,10 @@ sales = pl.DataFrame(
 print(sales)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
-        pe.SeriesParams(
-            type='line',
-            data=sales['amount'].to_list(),
-        ),
-    )),
+    SeriesParams=pe.SeriesParams(
+        type='line',
+        data=sales['amount'].to_list(),
+    ),
     XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
     YAxisParams=pe.YAxisParams(type='value'),
     TitleParams=pe.TitleParams(

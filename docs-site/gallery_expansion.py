@@ -112,10 +112,7 @@ def _targets(option, colors, observed):
                         y=0,
                         x2=0,
                         y2=1,
-                        ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                            pe.ColorStopsParams(offset=0, color=c),
-                            pe.ColorStopsParams(offset=1, color=edge),
-                        )),
+                        ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=[c, edge]),
                     ),
                     opacity=0.50,
                 )
@@ -128,10 +125,7 @@ def _targets(option, colors, observed):
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                        pe.ColorStopsParams(offset=0, color=c),
-                        pe.ColorStopsParams(offset=1, color=edge),
-                    )),
+                    ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=[c, edge]),
                 ),
                 borderRadius=3,
                 borderColor=edge,

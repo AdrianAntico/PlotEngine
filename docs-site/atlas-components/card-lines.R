@@ -3,38 +3,22 @@ marks <- jsonlite::read_json("card-lines.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
+series <- marks$series
+
 chart <- NativeChart(
     SeriesParams=SeriesParams(
-        ComponentsParams=ComponentsParams(
-            SeriesParams(
-                type="line",
-                name="Nuclear",
-                AreaStyleParams=AreaStyleParams(color="#ac87ff", opacity=0.11),
-                data=marks$series1,
-                LineStyleParams=LineStyleParams(
-                    color="#ac87ff",
-                    shadowBlur=6,
-                    shadowColor="#ac87ff",
-                    width=4
-                ),
-                showSymbol=FALSE,
-                smooth=0.25
-            ),
-            SeriesParams(
-                type="line",
-                name="Solar",
-                AreaStyleParams=AreaStyleParams(color="#ffc75a", opacity=0.11),
-                data=marks$series2,
-                LineStyleParams=LineStyleParams(
-                    color="#ffc75a",
-                    shadowBlur=6,
-                    shadowColor="#ffc75a",
-                    width=4
-                ),
-                showSymbol=FALSE,
-                smooth=0.25
-            )
-        )
+        type="line",
+        name=series$name,
+        AreaStyleParams=AreaStyleParams(color=perTarget(values=series$color), opacity=0.11),
+        data=perTarget(values=series$data),
+        LineStyleParams=LineStyleParams(
+            color=perTarget(values=series$lineStyleColor),
+            shadowBlur=6,
+            shadowColor=series$shadowColor,
+            width=4
+        ),
+        showSymbol=FALSE,
+        smooth=0.25
     ),
     width=480,
     height=330,

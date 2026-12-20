@@ -47,23 +47,34 @@ def program(key, native, r):
         axis = 'type="category", data=' + ("d$" + x if r else f'd["{x}"].to_list()') if category else 'type="value"'
         args.extend([f'XAxisParams={prefix}XAxisParams(name="{x}", nameLocation="middle", nameGap=32, {axis})',
                      f'YAxisParams={prefix}YAxisParams(name="{ys[0] if len(ys)==1 else "USD thousands"}", type="value")'])
-        series = []
-        for i,y in enumerate(ys):
+        if len(ys) == 1:
+            y = ys[0]
             if category:
                 data = "d$" + y if r else f'd["{y}"].to_list()'
             else:
                 data = f'Map(c, d${x}, d${y})' if r else f'd.select("{x}", "{y}").rows()'
-            color = ["#55e6cc", "#bf9bff"][i]
+            color = "#55e6cc"
             parts = [f'type="{kind}"', f'name="{y}"', f'data={data}',
                      f'ItemStyleParams={prefix}ItemStyleParams(color="{color}")']
             if kind == "line":
-                parts.append(f'LineStyleParams={prefix}LineStyleParams(width=3' + (', type="dashed"' if i else '') + ')')
+                parts.append(f'LineStyleParams={prefix}LineStyleParams(width=3)')
             if family == "Areas":
                 parts.append(f'AreaStyleParams={prefix}AreaStyleParams(opacity=0.28)')
             if kind == "scatter":
                 parts.append("symbolSize=16")
-            series.append(prefix+"SeriesParams(\n        "+",\n        ".join(parts)+")")
-        args.append("SeriesParams=" + (series[0] if len(series)==1 else prefix+"SeriesParams(ComponentsParams="+prefix+"ComponentsParams(\n    "+",\n    ".join(series)+"))"))
+            args.append("SeriesParams=" + prefix+"SeriesParams(\n        "+",\n        ".join(parts)+")")
+        else:
+            assert category and kind == "line" and len(ys) == 2
+            source = "list(" + ", ".join("d$" + y for y in ys) + ")" if r else "[" + ", ".join(f'd["{y}"].to_list()' for y in ys) + "]"
+            colors = literal(["#55e6cc", "#bf9bff"])
+            styles = literal(["solid", "dashed"])
+            args.append(
+                f'SeriesParams={prefix}SeriesParams(\n'
+                f'        type="line", name={literal(ys)},\n'
+                f'        data={prefix}perTarget(values={source}),\n'
+                f'        ItemStyleParams={prefix}ItemStyleParams(color={prefix}perTarget(values={colors})),\n'
+                f'        LineStyleParams={prefix}LineStyleParams(width=3, type={prefix}perTarget(values={styles}))\n    )'
+            )
     else:
         family_name = family
         args.append(f'd, x="{x}", y={literal(ys if len(ys)>1 else ys[0])}')

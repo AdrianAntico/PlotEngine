@@ -112,8 +112,16 @@ def _public_values(operation,values):
         # The axis router forwards public values to the concrete role constructor.
         if mode=='params' and name!='axis':
             value=_lower_typed(value)
-            if field.get('array') and field['constructor'] in ('graphic', 'links', 'edges') and isinstance(value, Configuration):
-                value = _expand_marks(value)
+            if field.get('array') and isinstance(value, Configuration):
+                # Targeted edits belong to the chart's identity resolver. Only
+                # native construction creates new series from aligned columns.
+                ctor = field['constructor']
+                if (ctor in ('graphic', 'links', 'edges', 'colorStops', 'visualMap')
+                        or (ctor == 'data' and name in ('markLine', 'markPoint', 'markArea'))
+                        or (ctor == 'series' and name == 'NativeChart' and 'target' not in value._values)):
+                    value = _expand_marks(value)
+                if ctor == 'data' and name in ('markLine', 'markPoint', 'markArea') and isinstance(value, Configuration):
+                    value = [value]
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
         if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):
             shapes=SCHEMA['public_api']['constructors'].get(name,{}).get('properties',{}).get(native,{}).get('accepted_shapes') or []

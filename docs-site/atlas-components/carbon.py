@@ -6,24 +6,21 @@ with open("carbon.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
-series = [
-    pe.SeriesParams(
-        type='line',
-        data=row["data"],
-        LineStyleParams=pe.LineStyleParams(
-            color=row["lineStyle"]["color"],
-            opacity=row["lineStyle"]["opacity"],
-            shadowBlur=0,
-            shadowColor=row["lineStyle"]["shadowColor"],
-            width=row["lineStyle"]["width"]
-        ),
-        showSymbol=False
-    )
-    for row in marks["series"]
-]
+series = marks["series"]
 
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(items=series)),
+    SeriesParams=pe.SeriesParams(
+        type='line',
+        data=pe.perTarget(values=series["data"]),
+        LineStyleParams=pe.LineStyleParams(
+            color=pe.perTarget(values=series["color"]),
+            opacity=series["opacity"],
+            shadowBlur=0,
+            shadowColor=series["shadowColor"],
+            width=pe.perTarget(values=series["width"])
+        ),
+        showSymbol=False
+    ),
     width=1040,
     height=531,
     theme='nocturne',

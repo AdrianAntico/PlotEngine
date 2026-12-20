@@ -3,38 +3,22 @@ marks <span class="hljs-operator">&lt;-</span> jsonlite<span class="hljs-operato
 
 labels <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>graphic
 
+series <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>series
+
 chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punctuation">(</span>
     SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>
-        ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>
-            SeriesParams<span class="hljs-punctuation">(</span>
-                type<span class="hljs-operator">=</span><span class="hljs-string">"line"</span><span class="hljs-punctuation">,</span>
-                name<span class="hljs-operator">=</span><span class="hljs-string">"Nuclear"</span><span class="hljs-punctuation">,</span>
-                AreaStyleParams<span class="hljs-operator">=</span>AreaStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.11</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span>
-                LineStyleParams<span class="hljs-operator">=</span>LineStyleParams<span class="hljs-punctuation">(</span>
-                    color<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span>
-                    shadowBlur<span class="hljs-operator">=</span><span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
-                    shadowColor<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span>
-                    width<span class="hljs-operator">=</span><span class="hljs-number">4</span>
-                <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                showSymbol<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span>
-                smooth<span class="hljs-operator">=</span><span class="hljs-number">0.25</span>
-            <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-            SeriesParams<span class="hljs-punctuation">(</span>
-                type<span class="hljs-operator">=</span><span class="hljs-string">"line"</span><span class="hljs-punctuation">,</span>
-                name<span class="hljs-operator">=</span><span class="hljs-string">"Solar"</span><span class="hljs-punctuation">,</span>
-                AreaStyleParams<span class="hljs-operator">=</span>AreaStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ffc75a"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.11</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series2<span class="hljs-punctuation">,</span>
-                LineStyleParams<span class="hljs-operator">=</span>LineStyleParams<span class="hljs-punctuation">(</span>
-                    color<span class="hljs-operator">=</span><span class="hljs-string">"#ffc75a"</span><span class="hljs-punctuation">,</span>
-                    shadowBlur<span class="hljs-operator">=</span><span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
-                    shadowColor<span class="hljs-operator">=</span><span class="hljs-string">"#ffc75a"</span><span class="hljs-punctuation">,</span>
-                    width<span class="hljs-operator">=</span><span class="hljs-number">4</span>
-                <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                showSymbol<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span>
-                smooth<span class="hljs-operator">=</span><span class="hljs-number">0.25</span>
-            <span class="hljs-punctuation">)</span>
-        <span class="hljs-punctuation">)</span>
+        type<span class="hljs-operator">=</span><span class="hljs-string">"line"</span><span class="hljs-punctuation">,</span>
+        name<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>name<span class="hljs-punctuation">,</span>
+        AreaStyleParams<span class="hljs-operator">=</span>AreaStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>color<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.11</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        data<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>data<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        LineStyleParams<span class="hljs-operator">=</span>LineStyleParams<span class="hljs-punctuation">(</span>
+            color<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>lineStyleColor<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+            shadowBlur<span class="hljs-operator">=</span><span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
+            shadowColor<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>shadowColor<span class="hljs-punctuation">,</span>
+            width<span class="hljs-operator">=</span><span class="hljs-number">4</span>
+        <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        showSymbol<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span>
+        smooth<span class="hljs-operator">=</span><span class="hljs-number">0.25</span>
     <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     width<span class="hljs-operator">=</span><span class="hljs-number">480</span><span class="hljs-punctuation">,</span>
     height<span class="hljs-operator">=</span><span class="hljs-number">330</span><span class="hljs-punctuation">,</span>

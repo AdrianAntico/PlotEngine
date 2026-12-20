@@ -11,7 +11,7 @@ chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punc
                 color<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>color<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
                 curveness<span class="hljs-operator">=</span><span class="hljs-number">0.12</span><span class="hljs-punctuation">,</span>
                 opacity<span class="hljs-operator">=</span><span class="hljs-number">0.85</span><span class="hljs-punctuation">,</span>
-                width<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>width
+                width<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>width<span class="hljs-punctuation">)</span>
             <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
             source<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>source<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
             target<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>target<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>

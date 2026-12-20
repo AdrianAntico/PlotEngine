@@ -20,7 +20,7 @@ series <- lapply(marks$series, function(row) {
         type="scatter",
         data=row$data,
         symbol="rect",
-        symbolSize=row$symbolSize
+        symbolSize=list(5.8, 9.2)
     )
 })
 

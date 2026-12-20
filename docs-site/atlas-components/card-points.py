@@ -6,31 +6,18 @@ with open("card-points.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
+series = marks["series"]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='scatter',
-                name='Shallow',
-                data=marks["series1"],
-                ItemStyleParams=pe.ItemStyleParams(color='#51baff', opacity=0.72),
-                symbolSize=5
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                name='Intermediate',
-                data=marks["series2"],
-                ItemStyleParams=pe.ItemStyleParams(color='#ac87ff', opacity=0.72),
-                symbolSize=6
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                name='Deep',
-                data=marks["series3"],
-                ItemStyleParams=pe.ItemStyleParams(color='#ff5374', opacity=0.72),
-                symbolSize=7
-            )
-        )
+        type='scatter',
+        name=series["name"],
+        data=pe.perTarget(values=series["data"]),
+        ItemStyleParams=pe.ItemStyleParams(
+            color=pe.perTarget(values=series["color"]),
+            opacity=0.72
+        ),
+        symbolSize=pe.perTarget(values=series["symbolSize"])
     ),
     width=480,
     height=330,

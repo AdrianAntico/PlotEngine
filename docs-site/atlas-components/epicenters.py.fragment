@@ -4,39 +4,17 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"epicenters.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+series = marks[<span class="hljs-string">"series"</span>]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
-                data=marks[<span class="hljs-string">"series1"</span>],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color=<span class="hljs-string">'#64e5ff'</span>,
-                    opacity=<span class="hljs-number">0.84</span>,
-                    shadowBlur=<span class="hljs-number">8</span>,
-                    shadowColor=<span class="hljs-string">'#64e5ff'</span>
-                )
-            ),
-            pe.SeriesParams(
-                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
-                data=marks[<span class="hljs-string">"series2"</span>],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color=<span class="hljs-string">'#a07aff'</span>,
-                    opacity=<span class="hljs-number">0.84</span>,
-                    shadowBlur=<span class="hljs-number">8</span>,
-                    shadowColor=<span class="hljs-string">'#a07aff'</span>
-                )
-            ),
-            pe.SeriesParams(
-                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
-                data=marks[<span class="hljs-string">"series3"</span>],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color=<span class="hljs-string">'#ff5889'</span>,
-                    opacity=<span class="hljs-number">0.84</span>,
-                    shadowBlur=<span class="hljs-number">8</span>,
-                    shadowColor=<span class="hljs-string">'#ff5889'</span>
-                )
-            )
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
+        data=pe.perTarget(values=series[<span class="hljs-string">"data"</span>]),
+        ItemStyleParams=pe.ItemStyleParams(
+            color=pe.perTarget(values=series[<span class="hljs-string">"color"</span>]),
+            opacity=<span class="hljs-number">0.84</span>,
+            shadowBlur=<span class="hljs-number">8</span>,
+            shadowColor=series[<span class="hljs-string">"shadowColor"</span>]
         )
     ),
     width=<span class="hljs-string">'100%'</span>,

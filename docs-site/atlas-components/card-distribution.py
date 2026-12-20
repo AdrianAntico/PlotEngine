@@ -6,33 +6,19 @@ with open("card-distribution.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
+series = marks["series"]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='bar',
-                name='Jan–Mar',
-                barGap='-100%',
-                barWidth='70%',
-                data=marks["series1"],
-                ItemStyleParams=pe.ItemStyleParams(
-                    borderRadius=[5, 5, 0, 0],
-                    color='#51baff',
-                    opacity=0.85
-                )
-            ),
-            pe.SeriesParams(
-                type='bar',
-                name='Jul–Sep',
-                barGap='-100%',
-                barWidth='70%',
-                data=marks["series2"],
-                ItemStyleParams=pe.ItemStyleParams(
-                    borderRadius=[5, 5, 0, 0],
-                    color='#ffc75a',
-                    opacity=0.85
-                )
-            )
+        type='bar',
+        name=series["name"],
+        barGap='-100%',
+        barWidth='70%',
+        data=pe.perTarget(values=series["data"]),
+        ItemStyleParams=pe.ItemStyleParams(
+            borderRadius=[5, 5, 0, 0],
+            color=pe.perTarget(values=series["color"]),
+            opacity=0.85
         )
     ),
     width=480,

@@ -408,7 +408,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
           target = series_target(trend),
           MarkLineParams = MarkLineParams(
             symbol = "none",
-            DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 400, name = "400 ppm"))),
+            DataParams = DataParams(yAxis = 400, name = "400 ppm"),
             LineStyleParams = LineStyleParams(type = "dashed", color = "#94a3b8", width = 1),
             LabelParams = LabelParams(formatter = "400 ppm")
           )
@@ -466,7 +466,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
                 target=trend["id"],
                 MarkLineParams=pe.MarkLineParams(
                     symbol="none",
-                    DataParams=pe.DataParams(ComponentsParams=pe.ComponentsParams(pe.DataParams(yAxis=400, name="400 ppm"))),
+                    DataParams=pe.DataParams(yAxis=400, name="400 ppm"),
                     LineStyleParams=pe.LineStyleParams(type="dashed", color="#94a3b8", width=1),
                     LabelParams=pe.LabelParams(formatter="400 ppm"),
                 ),
@@ -675,13 +675,8 @@ Ten interactive charts use published measurements. [Data sources and display cho
       low <- min(view$diameter)
       high <- max(view$diameter)
       regions <- unique(view$region)
-      maps <- lapply(seq_along(regions), function(index) {
-        color <- unname(region_color[[regions[[index]]]])
-        VisualMapParams(
-          show = FALSE, dimension = 2, seriesIndex = index - 1L, min = low, max = high,
-          InRangeParams = InRangeParams(symbolSize = c(6, 64), color = c(color, color))
-        )
-      })
+      palette <- unname(region_color[regions])
+      ramps <- data.table::transpose(list(palette, palette))
       chart <- Points(
         view, x = "gdp_per_capita", y = "life_expectancy", group = "region", theme = "editorial", height = 740,
         TitleParams = TitleParams(
@@ -696,7 +691,11 @@ Ten interactive charts use published measurements. [Data sources and display cho
         GridParams = GridParams(top = 128, bottom = 78, left = 72, right = 250, containLabel = TRUE),
         LegendParams = LegendParams(show = TRUE, type = "scroll", orient = "vertical", right = 12, top = 108, left = "auto"),
         TooltipParams = TooltipParams(formatter = "{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people"),
-        VisualMapParams = VisualMapParams(ComponentsParams = ComponentsParams(items = maps))
+        VisualMapParams = VisualMapParams(
+          show = FALSE, dimension = 2, seriesIndex = perTarget(values = seq_along(regions) - 1L),
+          min = low, max = high,
+          InRangeParams = InRangeParams(symbolSize = c(6, 64), color = perTarget(values = ramps))
+        )
       )
       paint(chart, region_color, scatter = TRUE)
     }
@@ -719,17 +718,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
         # The size scale has to be present at construction. A numeric visualMap
         # dimension is what keeps population, country, and diameter in the dataset.
         regions = list(dict.fromkeys(view["region"].to_list()))
-        maps = [
-            pe.VisualMapParams(
-                show=False,
-                dimension=2,
-                seriesIndex=index,
-                min=low,
-                max=high,
-                InRangeParams=pe.InRangeParams(symbolSize=[6, 64], color=[REGION_COLOR[name], REGION_COLOR[name]]),
-            )
-            for index, name in enumerate(regions)
-        ]
+        ramps = [[REGION_COLOR[name]] * 2 for name in regions]
         chart = pe.Points(
             view,
             x="gdp_per_capita",
@@ -751,7 +740,11 @@ Ten interactive charts use published measurements. [Data sources and display cho
             TooltipParams=pe.TooltipParams(
                 formatter="{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people",
             ),
-            VisualMapParams=pe.VisualMapParams(ComponentsParams=pe.ComponentsParams(items=maps)),
+            VisualMapParams=pe.VisualMapParams(
+                show=False, dimension=2, seriesIndex=pe.perTarget(values=list(range(len(regions)))),
+                min=low, max=high,
+                InRangeParams=pe.InRangeParams(symbolSize=[6, 64], color=pe.perTarget(values=ramps)),
+            ),
         )
         # Legend swatches read the series color. The hidden size scale uses the same color.
         return paint(chart, REGION_COLOR, scatter=True)
@@ -842,7 +835,7 @@ Ten interactive charts use published measurements. [Data sources and display cho
       nodes[parent == "", parent := NA_character_]
       root_row <- nodes[id == "WLD"]
       regions <- nodes[parent == "WLD"][order(-value)]
-      countries <- rbindlist(lapply(regions$id, function(region) nodes[parent == region][order(-value)]))
+      countries <- nodes[parent %in% regions$id][order(match(parent, regions$id), -value)]
       ordered <- rbindlist(list(root_row, regions, countries), use.names = TRUE)
       Sunburst(
         ordered, roots = "WLD", label = "label", theme = "nocturne", height = 820,
@@ -870,10 +863,12 @@ Ten interactive charts use published measurements. [Data sources and display cho
         nodes = load("population.csv")
         root = nodes.filter(pl.col("id") == "WLD")
         regions = nodes.filter(pl.col("parent") == "WLD").sort("value", descending=True)
-        countries = pl.concat([
-            nodes.filter(pl.col("parent") == region).sort("value", descending=True)
-            for region in regions["id"].to_list()
-        ])
+        region_order = regions.select(pl.col("id").alias("parent")).with_row_index("region_order")
+        countries = (
+            nodes.join(region_order, on="parent", how="inner", maintain_order="left")
+            .sort(["region_order", "value"], descending=[False, True], maintain_order=True)
+            .drop("region_order")
+        )
         ordered = pl.concat([root, regions, countries])
         return pe.Sunburst(
             ordered,

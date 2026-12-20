@@ -23,7 +23,7 @@ series = [
         type='scatter',
         data=row["data"],
         symbol='rect',
-        symbolSize=row["symbolSize"]
+        symbolSize=[5.8, 9.2]
     )
     for row in marks["series"]
 ]

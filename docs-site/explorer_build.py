@@ -127,7 +127,7 @@ def compile_designs(dest, cards, originals):
             card["recipeCode"] = {}
             card["recipeData"] = stem + ".json"
             for lang, ext in (("R", ".R"), ("Python", ".py")):
-                code, inputs = author(stem, opted, lang == "R", inline_series=True)
+                code, inputs = author(stem, opted, lang == "R")
                 card["recipeCode"][lang] = code
                 (dest / (stem + ext)).write_text(code + "\n", encoding="utf-8")
                 payload = json.dumps(inputs, allow_nan=False, ensure_ascii=False)

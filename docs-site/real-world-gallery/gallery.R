@@ -44,28 +44,26 @@ series_target <- function(series) {
 }
 
 paint <- function(chart, colors, area = FALSE, scatter = FALSE) {
-  pieces <- lapply(PlotOption(chart)$series, function(series) {
-    name <- strsplit(series$name, " / ", fixed = TRUE)[[1]][[1]]
-    color <- unname(colors[[name]])
-    if (isTRUE(area)) {
-      SeriesParams(
-        target = series_target(series),
-        ItemStyleParams = ItemStyleParams(color = color),
-        LineStyleParams = LineStyleParams(color = color, width = 1.6),
-        AreaStyleParams = AreaStyleParams(color = color, opacity = 0.92)
-      )
-    } else if (isTRUE(scatter)) {
-      SeriesParams(target = series_target(series),
-                   ItemStyleParams = ItemStyleParams(color = color, opacity = 0.9))
-    } else {
-      SeriesParams(
-        target = series_target(series),
-        ItemStyleParams = ItemStyleParams(color = color),
-        LineStyleParams = LineStyleParams(color = color, width = 1.6)
-      )
-    }
-  })
-  Update(chart, SeriesParams = SeriesParams(ComponentsParams = ComponentsParams(items = pieces)))
+  series <- PlotOption(chart)$series
+  ids <- vapply(series, series_target, character(1), USE.NAMES = FALSE)
+  labels <- sub(" / .*", "", vapply(series, function(item) item$name, character(1)))
+  palette <- unname(colors[labels])
+  if (anyNA(palette)) stop("Missing color for a series")
+  if (scatter) return(Update(chart, SeriesParams = SeriesParams(
+    target = ids,
+    ItemStyleParams = ItemStyleParams(color = perTarget(values = palette), opacity = 0.9)
+  )))
+  if (area) return(Update(chart, SeriesParams = SeriesParams(
+    target = ids,
+    ItemStyleParams = ItemStyleParams(color = perTarget(values = palette)),
+    LineStyleParams = LineStyleParams(color = perTarget(values = palette), width = 1.6),
+    AreaStyleParams = AreaStyleParams(color = perTarget(values = palette), opacity = 0.92)
+  )))
+  Update(chart, SeriesParams = SeriesParams(
+    target = ids,
+    ItemStyleParams = ItemStyleParams(color = perTarget(values = palette)),
+    LineStyleParams = LineStyleParams(color = perTarget(values = palette), width = 1.6)
+  ))
 }
 
 earthquakes <- function(atlas) {
@@ -221,7 +219,7 @@ carbon <- function() {
       target = series_target(trend),
       MarkLineParams = MarkLineParams(
         symbol = "none",
-        DataParams = DataParams(ComponentsParams=ComponentsParams(DataParams(yAxis = 400, name = "400 ppm"))),
+        DataParams = DataParams(yAxis = 400, name = "400 ppm"),
         LineStyleParams = LineStyleParams(type = "dashed", color = "#94a3b8", width = 1),
         LabelParams = LabelParams(formatter = "400 ppm")
       )
@@ -300,13 +298,8 @@ wellbeing <- function() {
   low <- min(view$diameter)
   high <- max(view$diameter)
   regions <- unique(view$region)
-  maps <- lapply(seq_along(regions), function(index) {
-    color <- unname(region_color[[regions[[index]]]])
-    VisualMapParams(
-      show = FALSE, dimension = 2, seriesIndex = index - 1L, min = low, max = high,
-      InRangeParams = InRangeParams(symbolSize = c(6, 64), color = c(color, color))
-    )
-  })
+  palette <- unname(region_color[regions])
+  ramps <- data.table::transpose(list(palette, palette))
   chart <- Points(
     view, x = "gdp_per_capita", y = "life_expectancy", group = "region", theme = "editorial", height = 740,
     TitleParams = TitleParams(
@@ -321,7 +314,11 @@ wellbeing <- function() {
     GridParams = GridParams(top = 128, bottom = 78, left = 72, right = 250, containLabel = TRUE),
     LegendParams = LegendParams(show = TRUE, type = "scroll", orient = "vertical", right = 12, top = 108, left = "auto"),
     TooltipParams = TooltipParams(formatter = "{@country}<br/>{@region}<br/>{@life_expectancy} years<br/>{@gdp_per_capita} international dollars<br/>{@population} people"),
-    VisualMapParams = VisualMapParams(ComponentsParams = ComponentsParams(items = maps))
+    VisualMapParams = VisualMapParams(
+      show = FALSE, dimension = 2, seriesIndex = perTarget(values = seq_along(regions) - 1L),
+      min = low, max = high,
+      InRangeParams = InRangeParams(symbolSize = c(6, 64), color = perTarget(values = ramps))
+    )
   )
   paint(chart, region_color, scatter = TRUE)
 }
@@ -354,7 +351,7 @@ population <- function() {
   nodes[parent == "", parent := NA_character_]
   root_row <- nodes[id == "WLD"]
   regions <- nodes[parent == "WLD"][order(-value)]
-  countries <- rbindlist(lapply(regions$id, function(region) nodes[parent == region][order(-value)]))
+  countries <- nodes[parent %in% regions$id][order(match(parent, regions$id), -value)]
   ordered <- rbindlist(list(root_row, regions, countries), use.names = TRUE)
   Sunburst(
     ordered, roots = "WLD", label = "label", theme = "nocturne", height = 820,

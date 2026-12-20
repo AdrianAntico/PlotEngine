@@ -98,7 +98,18 @@ python docs-site/check_api_design.py --site docs-site/site
 
 In R and Python, spell structured settings in PascalCase and show the matching
 constructor at the call site. Name its fields. A helper, variable, raw mapping
-or different constructor hides the contract. Use ComponentsParams for repeated components and name breakpoint fields.
+or different constructor hides the contract. Name breakpoint fields.
+
+Vectorization is a package-wide API Design 2.0 requirement for 10/10 qualification.
+Use one typed constructor for a common configuration shape. Supply aligned
+columns, broadcast scalars and reject unequal lengths. Preserve native arrays
+as one value. Use perTarget(values=...) for a column of arrays or an ambiguous
+field. Target edits by identity. Use ordered collections for heterogeneous
+components, explicit retirement or native distinctions that cannot be expressed
+as columns. Do not wrap one series, loop over identical constructors, or
+move those loops into a helper. For each new family test native equivalence,
+ordering, bad lengths, updates and save/reopen on both installed hosts.
+Run docs-site/check_atlas_programs.py from docs-site against the same installs.
 Keep ordinary data arguments separate from configuration.
 
 The checks parse source programs, README and guide examples, R help examples,

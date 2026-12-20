@@ -3,18 +3,16 @@ marks <- jsonlite::read_json("people.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
-series <- lapply(marks$series, function(row) {
-    SeriesParams(
-        type="scatter",
-        data=row$data,
-        ItemStyleParams=ItemStyleParams(color=row$itemStyle$color),
-        symbol="rect",
-        symbolSize=row$symbolSize
-    )
-})
+series <- marks$series
 
 chart <- NativeChart(
-    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(items=series)),
+    SeriesParams=SeriesParams(
+        type="scatter",
+        data=perTarget(values=series$data),
+        ItemStyleParams=ItemStyleParams(color=perTarget(values=series$color)),
+        symbol="rect",
+        symbolSize=perTarget(values=series$symbolSize)
+    ),
     width=1040,
     height=536,
     theme="nocturne",

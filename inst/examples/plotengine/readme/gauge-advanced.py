@@ -17,13 +17,11 @@ chart = pe.Gauge(
     TitleParams=pe.TitleParams(
         text='Roaster',
     ),
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
-        pe.SeriesParams(
-            AxisLineParams=pe.AxisLineParams(
-                LineStyleParams=pe.LineStyleParams(
-                    width=14,
-                ),
+    SeriesParams=pe.SeriesParams(
+        AxisLineParams=pe.AxisLineParams(
+            LineStyleParams=pe.LineStyleParams(
+                width=14,
             ),
         ),
-    )),
+    ),
 )

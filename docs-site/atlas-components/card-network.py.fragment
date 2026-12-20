@@ -14,7 +14,7 @@ chart = pe.NativeChart(
                 color=pe.perTarget(values=links1[<span class="hljs-string">"color"</span>]),
                 curveness=<span class="hljs-number">0.12</span>,
                 opacity=<span class="hljs-number">0.85</span>,
-                width=links1[<span class="hljs-string">"width"</span>]
+                width=pe.perTarget(values=links1[<span class="hljs-string">"width"</span>])
             ),
             source=pe.perTarget(values=links1[<span class="hljs-string">"source"</span>]),
             target=pe.perTarget(values=links1[<span class="hljs-string">"target"</span>]),

@@ -4,39 +4,17 @@ import plotengine as pe
 with open("epicenters.json", encoding="utf-8") as f:
     marks = json.load(f)
 
+series = marks["series"]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series1"],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color='#64e5ff',
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor='#64e5ff'
-                )
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series2"],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color='#a07aff',
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor='#a07aff'
-                )
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series3"],
-                ItemStyleParams=pe.ItemStyleParams(
-                    color='#ff5889',
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor='#ff5889'
-                )
-            )
+        type='scatter',
+        data=pe.perTarget(values=series["data"]),
+        ItemStyleParams=pe.ItemStyleParams(
+            color=pe.perTarget(values=series["color"]),
+            opacity=0.84,
+            shadowBlur=8,
+            shadowColor=series["shadowColor"]
         )
     ),
     width='100%',

@@ -11,7 +11,7 @@ chart <- NativeChart(
                 color=perTarget(values=links1$color),
                 curveness=0.12,
                 opacity=0.85,
-                width=links1$width
+                width=perTarget(values=links1$width)
             ),
             source=perTarget(values=links1$source),
             target=perTarget(values=links1$target),

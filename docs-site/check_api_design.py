@@ -57,9 +57,26 @@ def python_errors(source):
         yield exc.lineno or 1, exc.msg
         return
     for call in ast.walk(tree):
+        if isinstance(call, (ast.ListComp, ast.GeneratorExp)) and isinstance(call.elt, ast.Call):
+            op = name(call.elt.func)
+            if op in {"SeriesParams", "GraphicParams", "DataParams", "ColorStopsParams",
+                      "VisualMapParams", "LinksParams", "EdgesParams"}:
+                yield call.lineno, f"vectorize repeated {op} fields"
         if not isinstance(call, ast.Call):
             continue
         op = name(call.func)
+        if op.endswith("Params"):
+            for kw in call.keywords:
+                if kw.arg != "ComponentsParams" or not isinstance(kw.value, ast.Call):
+                    continue
+                group = kw.value
+                if op in {"SeriesParams", "GraphicParams", "DataParams", "ColorStopsParams",
+                          "VisualMapParams", "LinksParams", "EdgesParams"}:
+                    if len(group.args) == 1 and isinstance(group.args[0], ast.Call) and name(group.args[0].func) == op:
+                        yield call.lineno, f"remove the single-item {op} wrapper"
+                    for item in group.keywords:
+                        if item.arg == "items" and isinstance(item.value, (ast.List, ast.Tuple)) and len(item.value.elts) == 1:
+                            yield call.lineno, f"remove the single-item {op} wrapper"
         limit = LIMIT.get(op)
         if op.endswith("Params") and op != "ComponentsParams":
             limit = 0
@@ -318,6 +335,11 @@ def regression_tests():
         ("Chart(TitleParams=heading('Title'))", False),
         ("Table(InteractionParams=quiet)", False),
         ("Table(interaction_params=quiet)", False),
+        ("SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(type='line')))", False),
+        ("VisualMapParams(ComponentsParams=ComponentsParams(items=[VisualMapParams(min=i) for i in ids]))", False),
+        ("rows = [pe.GraphicParams(x=i) for i in xs]", False),
+        ("SeriesParams(ComponentsParams=ComponentsParams(items=[SeriesParams(type='line')]))", False),
+        ("SeriesParams(type='line', data=pe.perTarget(values=observations))", True),
         ("Chart(GraphicParams=pe.ComponentsParams(pe.GraphicParams()))", False),
         ("Chart(GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=marks)))", True),
         ("Chart(SeriesParams=pe.SeriesParams(ComponentsParams=make_group()))", False),

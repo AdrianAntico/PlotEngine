@@ -3,31 +3,15 @@ marks <span class="hljs-operator">&lt;-</span> jsonlite<span class="hljs-operato
 
 labels <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>graphic
 
+series <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>series
+
 chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punctuation">(</span>
     SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>
-        ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>
-            SeriesParams<span class="hljs-punctuation">(</span>
-                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
-                name<span class="hljs-operator">=</span><span class="hljs-string">"Shallow"</span><span class="hljs-punctuation">,</span>
-                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span>
-                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#51baff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">5</span>
-            <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-            SeriesParams<span class="hljs-punctuation">(</span>
-                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
-                name<span class="hljs-operator">=</span><span class="hljs-string">"Intermediate"</span><span class="hljs-punctuation">,</span>
-                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series2<span class="hljs-punctuation">,</span>
-                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">6</span>
-            <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-            SeriesParams<span class="hljs-punctuation">(</span>
-                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
-                name<span class="hljs-operator">=</span><span class="hljs-string">"Deep"</span><span class="hljs-punctuation">,</span>
-                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series3<span class="hljs-punctuation">,</span>
-                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ff5374"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">7</span>
-            <span class="hljs-punctuation">)</span>
-        <span class="hljs-punctuation">)</span>
+        type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
+        name<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>name<span class="hljs-punctuation">,</span>
+        data<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>data<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>color<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        symbolSize<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>series<span class="hljs-operator">$</span>symbolSize<span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     width<span class="hljs-operator">=</span><span class="hljs-number">480</span><span class="hljs-punctuation">,</span>
     height<span class="hljs-operator">=</span><span class="hljs-number">330</span><span class="hljs-punctuation">,</span>

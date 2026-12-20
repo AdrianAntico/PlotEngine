@@ -173,3 +173,28 @@ test_that("ordinary R capture reuses only the acknowledged retained recipe", {
     p$retained_capture_sequence <- NULL
     expect_error(Snapshot(p), "RECIPE")
 })
+
+
+test_that("native series columns preserve position, data arrays and singleton marks", {
+    lines <- function(width) NativeChart(
+        SeriesParams = SeriesParams(
+            type = "line", id = paste0("line", 1:3),
+            data = perTarget(values = list(c(1, 2), c(3, 4), c(5, 6))),
+            LineStyleParams = LineStyleParams(width = width)),
+        XAxisParams = XAxisParams(type = "category", data = c("Jan", "Feb")),
+        YAxisParams = YAxisParams(type = "value"))
+    chart <- lines(c(1, 2, 3))
+    series <- PlotOption(chart)$series
+    expect_identical(vapply(series, function(s) s$id, ""), paste0("line", 1:3))
+    expect_equal(lapply(series, function(s) s$data), list(c(1, 2), c(3, 4), c(5, 6)))
+    expect_equal(vapply(series, function(s) s$lineStyle$width, 0), c(1, 2, 3))
+    path <- tempfile(fileext = ".rds")
+    Save(chart, path)
+    expect_identical(PlotOption(Open(path)), PlotOption(chart))
+    expect_error(lines(c(1, 2)), "equal lengths")
+    mark <- PlotEngine:::.pe_native(MarkLineParams(DataParams = DataParams(yAxis = 400)))
+    expect_equal(mark$data, list(list(yAxis = 400)))
+    fill <- PlotEngine:::.pe_native(ColorParams(type = "linear",
+        ColorStopsParams = ColorStopsParams(offset = c(0, 1), color = c("red", "blue"))))
+    expect_equal(fill$colorStops, list(list(offset = 0, color = "red"), list(offset = 1, color = "blue")))
+})

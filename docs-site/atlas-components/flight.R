@@ -3,34 +3,14 @@ marks <- jsonlite::read_json("flight.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
+series <- marks$series
+
 chart <- NativeChart(
     SeriesParams=SeriesParams(
-        ComponentsParams=ComponentsParams(
-            SeriesParams(
-                type="scatter",
-                data=marks$series1,
-                symbol="rect",
-                symbolSize=list(12, 18)
-            ),
-            SeriesParams(
-                type="scatter",
-                data=marks$series2,
-                symbol="rect",
-                symbolSize=list(12, 18)
-            ),
-            SeriesParams(
-                type="scatter",
-                data=marks$series3,
-                symbol="rect",
-                symbolSize=list(12, 18)
-            ),
-            SeriesParams(
-                type="scatter",
-                data=marks$series4,
-                symbol="rect",
-                symbolSize=list(12, 18)
-            )
-        )
+        type="scatter",
+        data=perTarget(values=series$data),
+        symbol="rect",
+        symbolSize=list(12, 18)
     ),
     width=1040,
     height=512,

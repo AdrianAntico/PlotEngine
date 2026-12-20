@@ -3,33 +3,19 @@ marks <- jsonlite::read_json("card-distribution.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
+series <- marks$series
+
 chart <- NativeChart(
     SeriesParams=SeriesParams(
-        ComponentsParams=ComponentsParams(
-            SeriesParams(
-                type="bar",
-                name="Jan\u2013Mar",
-                barGap="-100%",
-                barWidth="70%",
-                data=marks$series1,
-                ItemStyleParams=ItemStyleParams(
-                    borderRadius=list(5, 5, 0, 0),
-                    color="#51baff",
-                    opacity=0.85
-                )
-            ),
-            SeriesParams(
-                type="bar",
-                name="Jul\u2013Sep",
-                barGap="-100%",
-                barWidth="70%",
-                data=marks$series2,
-                ItemStyleParams=ItemStyleParams(
-                    borderRadius=list(5, 5, 0, 0),
-                    color="#ffc75a",
-                    opacity=0.85
-                )
-            )
+        type="bar",
+        name=series$name,
+        barGap="-100%",
+        barWidth="70%",
+        data=perTarget(values=series$data),
+        ItemStyleParams=ItemStyleParams(
+            borderRadius=list(5, 5, 0, 0),
+            color=perTarget(values=series$color),
+            opacity=0.85
         )
     ),
     width=480,

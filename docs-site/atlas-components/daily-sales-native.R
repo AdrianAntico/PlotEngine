@@ -8,19 +8,12 @@ d <- data.table::data.table(
 chart <- NativeChart(
     XAxisParams=XAxisParams(name="Month", nameLocation="middle", nameGap=32, type="category", data=d$Month),
     YAxisParams=YAxisParams(name="USD thousands", type="value"),
-    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(
-    SeriesParams(
-        type="line",
-        name="Sales",
-        data=d$Sales,
-        ItemStyleParams=ItemStyleParams(color="#55e6cc"),
-        LineStyleParams=LineStyleParams(width=3)),
-    SeriesParams(
-        type="line",
-        name="Plan",
-        data=d$Plan,
-        ItemStyleParams=ItemStyleParams(color="#bf9bff"),
-        LineStyleParams=LineStyleParams(width=3, type="dashed")))),
+    SeriesParams=SeriesParams(
+        type="line", name=c("Sales", "Plan"),
+        data=perTarget(values=list(d$Sales, d$Plan)),
+        ItemStyleParams=ItemStyleParams(color=perTarget(values=c("#55e6cc", "#bf9bff"))),
+        LineStyleParams=LineStyleParams(width=3, type=perTarget(values=c("solid", "dashed")))
+    ),
     animation=FALSE,
     theme="nocturne",
     height=420,

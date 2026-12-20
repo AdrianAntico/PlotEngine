@@ -73,23 +73,34 @@ AxisParams = AxisParams(axis = c("x", "y"), name = c("Month", "Amount"))
 AxisParams=pe.AxisParams(axis=['x', 'y'], name=["Month", "Amount"])
 ```
 
-For a computed collection, pass the typed items to the matching constructor.
-Each series below has its own id and line width.
+For three lines, supply the three sets of observations together. Each series has
+its own id and width. Use `perTarget` when a value is itself an array, such as
+one line’s observations. Plain data arrays remain a single series. A scalar
+applies to all series. Unequal column lengths are an error.
 
 ```r
-SeriesParams(
-  ComponentsParams = ComponentsParams(items = lapply(1:3, function(i) {
-    SeriesParams(id = paste0("line", i), LineStyleParams = LineStyleParams(width = i))
-  }))
+chart <- NativeChart(
+  SeriesParams = SeriesParams(
+    type = "line",
+    id = paste0("line", 1:3),
+    data = perTarget(values = list(c(1, 2), c(3, 4), c(5, 6))),
+    LineStyleParams = LineStyleParams(width = c(1, 2, 3))
+  ),
+  XAxisParams = XAxisParams(type = "category", data = c("Jan", "Feb")),
+  YAxisParams = YAxisParams(type = "value")
 )
 ```
 
 ```python
-pe.SeriesParams(
-    ComponentsParams=pe.ComponentsParams(items=[
-        pe.SeriesParams(id=f"line{i}", LineStyleParams=pe.LineStyleParams(width=i))
-        for i in range(1, 4)
-    ])
+chart = pe.NativeChart(
+    SeriesParams=pe.SeriesParams(
+        type="line",
+        id=["line1", "line2", "line3"],
+        data=pe.perTarget(values=[[1, 2], [3, 4], [5, 6]]),
+        LineStyleParams=pe.LineStyleParams(width=[1, 2, 3]),
+    ),
+    XAxisParams=pe.XAxisParams(type="category", data=["Jan", "Feb"]),
+    YAxisParams=pe.YAxisParams(type="value"),
 )
 ```
 

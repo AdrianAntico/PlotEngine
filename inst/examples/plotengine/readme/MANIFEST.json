@@ -3434,7 +3434,7 @@
       "id": "gauge-advanced",
       "language": "python",
       "source": "inst/examples/plotengine/readme/gauge-advanced.py",
-      "source_sha256": "6899a01ada57e9755d0f2962d234761d73941770624bfdb581a637462d81dbe3",
+      "source_sha256": "2f3d71cb3f9c50fe963e9cc6bcdeeea0ca652f11c7e49f16d6e3072b3ba6379f",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -3460,7 +3460,7 @@
       "id": "gauge-advanced",
       "language": "r",
       "source": "inst/examples/plotengine/readme/gauge-advanced.R",
-      "source_sha256": "15d5a94f451c53d4ddd80306be69d9f9e83c7553a0a05c72a4e6adb1c2204be0",
+      "source_sha256": "5390aacc5273972395c9301f43b45e2a3af5897618618127944605fd8d464308",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7911,7 +7911,7 @@
       "id": "api-level-spec",
       "language": "python",
       "source": "inst/examples/plotengine/readme/api-level-spec.py",
-      "source_sha256": "3362321d63278f666eb1a2ac67bb7b00d4d3969b1ed1ebb458dddd96f007c7da",
+      "source_sha256": "2d808aa1155f9a189f1e635a9a915b9b293743301c42be21471f25faff4269a8",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",
@@ -7937,7 +7937,7 @@
       "id": "api-level-spec",
       "language": "r",
       "source": "inst/examples/plotengine/readme/api-level-spec.R",
-      "source_sha256": "589b889d7680333afdcf4a856d4246c13f2b77a7667088c927c4b6fe225a3f55",
+      "source_sha256": "61897f08b73bbc60cab2715f7302dfd4ae374fb6b318e8cd4130a18ea26562c3",
       "installed_returncode": 0,
       "runtime_binding": {
         "commit": "44598524267ff215c3e4168a7ca8799ede2f4f09",

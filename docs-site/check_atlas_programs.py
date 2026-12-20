@@ -89,6 +89,19 @@ def verify(rscript):
         assert (
             len(list(CACHE.glob("*.R"))) == len(list(CACHE.glob("*.py"))) == len(source) + len(daily)
         )
+        from live_showcase import DESIGNS, chart_for
+        from atlas_recipes import author
+        for key in DESIGNS:
+            plot = chart_for(key)
+            name = "studio-" + key
+            source[name] = plot.to_spec()["native"]
+            for ext in ("R", "py"):
+                code, inputs = author(name, plot, ext == "R")
+                (base / (name + "." + ext)).write_text(code, "utf8")
+                data = base / (name + ".json")
+                if data.exists():
+                    assert json.loads(data.read_text("utf8")) == json.loads(json.dumps(inputs))
+                data.write_text(json.dumps(inputs, allow_nan=False), "utf8")
         driver = base / "verify.rscript"
         driver.write_text(
             """for(f in list.files(pattern="[.]R$")){

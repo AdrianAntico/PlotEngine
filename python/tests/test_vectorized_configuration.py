@@ -120,3 +120,26 @@ def test_constructor_stack_mixed_layers_and_native_3d(tmp_path):
     path = tmp_path / 'gl.json'
     pe.Save(changed, path)
     assert pe.PlotOption(pe.Open(path)) == pe.PlotOption(changed)
+
+
+def test_native_series_columns_use_aligned_values_without_splitting_data(tmp_path):
+    def lines(width):
+        return pe.NativeChart(
+            SeriesParams=pe.SeriesParams(
+                type="line", id=["line1", "line2", "line3"],
+                data=pe.perTarget(values=[[1, 2], [3, 4], [5, 6]]),
+                LineStyleParams=pe.LineStyleParams(width=width)),
+            XAxisParams=pe.XAxisParams(type="category", data=["Jan", "Feb"]),
+            YAxisParams=pe.YAxisParams(type="value"))
+    vector = lines([1, 2, 3])
+    assert [(s["id"], s["data"], s["lineStyle"]["width"]) for s in options(vector)] == [
+        ("line1", [1, 2], 1), ("line2", [3, 4], 2), ("line3", [5, 6], 3)]
+    path = tmp_path / "columns.json"
+    pe.Save(vector, path)
+    assert pe.PlotOption(pe.Open(path)) == pe.PlotOption(vector)
+    with pytest.raises(ValueError, match="equal lengths"):
+        lines([1, 2])
+    assert pe.MarkLineParams(DataParams=pe.DataParams(yAxis=400)).native()["data"] == [{"yAxis": 400}]
+    stops = pe.ColorParams(type="linear", ColorStopsParams=pe.ColorStopsParams(
+        offset=[0, 1], color=["red", "blue"])).native()["colorStops"]
+    assert stops == [{"offset": 0, "color": "red"}, {"offset": 1, "color": "blue"}]

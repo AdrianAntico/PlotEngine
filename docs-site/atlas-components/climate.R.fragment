@@ -20,7 +20,7 @@ series <span class="hljs-operator">&lt;-</span> lapply<span class="hljs-punctuat
         type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
         data<span class="hljs-operator">=</span>row<span class="hljs-operator">$</span>data<span class="hljs-punctuation">,</span>
         symbol<span class="hljs-operator">=</span><span class="hljs-string">"rect"</span><span class="hljs-punctuation">,</span>
-        symbolSize<span class="hljs-operator">=</span>row<span class="hljs-operator">$</span>symbolSize
+        symbolSize<span class="hljs-operator">=</span><span class="hljs-built_in">list</span><span class="hljs-punctuation">(</span><span class="hljs-number">5.8</span><span class="hljs-punctuation">,</span> <span class="hljs-number">9.2</span><span class="hljs-punctuation">)</span>
     <span class="hljs-punctuation">)</span>
 <span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span>
 

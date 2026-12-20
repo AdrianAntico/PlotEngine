@@ -45,10 +45,26 @@ class RestorationTests(unittest.TestCase):
   self.assertEqual(named['previous'],migration['current_presentation_code_sha256'])
   typed=json.loads((EX/'COLLECTION-MIGRATION.json').read_bytes())
   self.assertEqual(typed['previous'],named['current'])
-  self.assertEqual(digest(codes),typed['current'])
+  short=json.loads((EX/'VECTOR-MIGRATION.json').read_bytes())
+  self.assertEqual(short['previous'],typed['current'])
+  self.assertEqual(set(short['programs']),set(typed['programs']))
+  self.assertEqual(digest(codes),short['current'])
   self.assertEqual(len(typed['programs']),4)
   for path,(before,after,option) in typed['programs'].items():
    data=(ROOT/path).read_bytes()
+   prior,now,serialized=short['programs'][path]
+   self.assertEqual((prior,serialized),(after,option))
+   self.assertEqual(hashlib.sha256(data).hexdigest(),now)
+   # Reconstruct the prior singleton wrapper and authenticate all historical hashes.
+   lines=data.decode().splitlines(True)
+   i=next(j for j,s in enumerate(lines) if s.lstrip().startswith('SeriesParams'))
+   pad='    ' if path.endswith('.py') else '  '
+   prefix='pe.' if path.endswith('.py') else ''
+   end=next(j for j in range(i+1,len(lines)) if lines[j].startswith(pad+')'))
+   lines[i:end+1]=[lines[i].rstrip()+'ComponentsParams='+prefix+'ComponentsParams(\n',
+                   pad*2+prefix+'SeriesParams(\n']+[pad+x for x in lines[i+1:end]]+[
+                   pad*2+('),\n' if prefix else ')\n'),pad+')'+lines[end].lstrip()]
+   data=''.join(lines).encode()
    self.assertEqual(hashlib.sha256(data).hexdigest(),after)
    original,n=re.subn(rb'(SeriesParams\s*=\s*)(?:pe\.)?SeriesParams\(ComponentsParams=((?:pe\.)?ComponentsParams\(.*?\n *)\)\)',rb'\1\2)',data,flags=re.S)
    self.assertEqual(n,1)
@@ -105,6 +121,11 @@ class RestorationTests(unittest.TestCase):
    self.assertTrue(row['authored_ast_equal_after_native_name_normalization'],row['source'])
    self.assertEqual(row['prior_native_ast_sha256'],row['current_native_ast_sha256'],row['source'])
    current=hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()
+   shortened=json.loads((EX/'VECTOR-MIGRATION.json').read_bytes())['programs']
+   if row['source'] in shortened:
+    before,after,_=shortened[row['source']]
+    self.assertEqual(current,after)
+    current=before
    collections_changed=json.loads((EX/'COLLECTION-MIGRATION.json').read_bytes())['programs']
    if row['source'] in collections_changed:
     before,after,_=collections_changed[row['source']]

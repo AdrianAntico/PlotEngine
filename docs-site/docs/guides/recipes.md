@@ -57,12 +57,10 @@
     print(sales)
 
     chart <- NativeChart(
-      SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
-        SeriesParams(
-          type = "line",
-          data = sales[["amount"]]
-        )
-      )),
+      SeriesParams = SeriesParams(
+        type = "line",
+        data = sales[["amount"]]
+      ),
       XAxisParams = XAxisParams(type = "category", data = sales[["month"]]),
       YAxisParams = YAxisParams(type = "value"),
       TitleParams = TitleParams(
@@ -107,12 +105,10 @@
     print(sales)
 
     chart = pe.NativeChart(
-        SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='line',
-                data=sales['amount'].to_list(),
-            ),
-        )),
+        SeriesParams=pe.SeriesParams(
+            type='line',
+            data=sales['amount'].to_list(),
+        ),
         XAxisParams=pe.XAxisParams(type='category', data=sales['month'].to_list()),
         YAxisParams=pe.YAxisParams(type='value'),
         TitleParams=pe.TitleParams(

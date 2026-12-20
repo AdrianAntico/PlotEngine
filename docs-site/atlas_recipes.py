@@ -27,7 +27,7 @@ def plots():
         yield "card-" + name.lower(), fn()
 
 
-def author(key, plot, r, *, inline_series=False):
+def author(key, plot, r):
     spec = plot.to_spec()
     opts = spec["native"]
     host = "" if r else "pe."
@@ -50,6 +50,8 @@ def author(key, plot, r, *, inline_series=False):
             ):
                 if isinstance(v, list) and len(v) == 1 and name == "SeriesParams":
                     val = emit(name, v[0], level + 1)
+                elif name == "ColorStopsParams" and isinstance(v, list) and all(set(stop) == {"offset", "color"} for stop in v):
+                    val = emit(name, {field: [stop[field] for stop in v] for field in ("offset", "color")}, level + 1)
                 elif isinstance(v, list):
                     pad = "    " * (level + 2)
                     inner = pad + "    "
@@ -97,6 +99,8 @@ def author(key, plot, r, *, inline_series=False):
 
         columns = {}
         vector = name in ("GraphicParams", "LinksParams", "EdgesParams") and len(groups) == 1
+        if name == "SeriesParams" and len(groups) == 1:
+            vector = all(shape(row) == shape(rows[0]) for row in rows)
 
         def typed(group, prefix):
             sample = group[0]
@@ -113,14 +117,18 @@ def author(key, plot, r, *, inline_series=False):
                     literal = json.dumps(value)
                     seq = f"list({literal})" if r else f"[{literal}]"
                     result[field] = Raw(host + f"perTarget(values={seq})")
-                elif isinstance(value, (bool, str, int, float)) and all(v == value for v in values):
+                elif field != "data" and isinstance(value, (bool, str, int, float, list)) and all(v == value for v in values):
                     result[field] = value
                 elif vector:
-                    if field in columns:
-                        raise ValueError(f"Duplicate column {field} in {key}")
-                    columns[field] = values
-                    access = prefix_name + ("$" + field if r else f'["{field}"]')
-                    if field in ("source", "value", "target", "color"):
+                    column = field
+                    if column in columns:
+                        parent = prefix.split("$")[-1] if r else prefix.split('"')[-2]
+                        column = parent + field.capitalize()
+                    if column in columns:
+                        raise ValueError(f"Duplicate column {column} in {key}")
+                    columns[column] = values
+                    access = prefix_name + ("$" + column if r else f'["{column}"]')
+                    if field in ("source", "value", "target", "color", "symbolSize", "data", "width"):
                         access = host + "perTarget(values=" + access + ")"
                     result[field] = Raw(access)
                 else:
@@ -173,10 +181,12 @@ def author(key, plot, r, *, inline_series=False):
             many = isinstance(v, list)
             items = v if many else [v]
             # Group repeated mark shapes and keep the data in a separate file.
-            repeat = len(items) > 5
+            repeat = len(items) > 5 and (k != "series" or len({row.get("type") for row in items}) > 1)
+            if k == "series" and len(items) > 1 and all(shape(x) == shape(items[0]) and x.get("type") == items[0].get("type") for x in items):
+                repeat = True
             if k == "graphic":
                 repeat = many and bool(items) and "x" in items[0] and all(shape(x) == shape(items[0]) for x in items)
-            if repeat and not (inline_series and k == "series"):
+            if repeat:
                 inputs[k] = items
                 name = k[0].upper() + k[1:] + "Params"
                 args[name] = components(name, k, items, 1)

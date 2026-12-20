@@ -45,10 +45,7 @@ def bars():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                        pe.ColorStopsParams(offset=0, color=top),
-                        pe.ColorStopsParams(offset=1, color=base),
-                    )),
+                    ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=[top, base]),
                 ),
                 borderColor=BG,
                 borderWidth=1,
@@ -165,10 +162,7 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                        pe.ColorStopsParams(offset=0, color="#86ffda"),
-                        pe.ColorStopsParams(offset=1, color="#17978d"),
-                    )),
+                    ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=["#86ffda", "#17978d"]),
                 ),
                 Color0Params=pe.Color0Params(
                     type="linear",
@@ -176,10 +170,7 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                        pe.ColorStopsParams(offset=0, color="#ff90bc"),
-                        pe.ColorStopsParams(offset=1, color="#a22471"),
-                    )),
+                    ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=["#ff90bc", "#a22471"]),
                 ),
                 borderColor="#7affd2",
                 borderColor0="#ff6da7",
@@ -201,10 +192,7 @@ def candles():
                     y=0,
                     x2=0,
                     y2=1,
-                    ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                        pe.ColorStopsParams(offset=0, color="#5678ef49"),
-                        pe.ColorStopsParams(offset=1, color="#1516470a"),
-                    )),
+                    ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=["#5678ef49", "#1516470a"]),
                 )
             ),
             z=2,
@@ -346,10 +334,7 @@ def yields():
                                 y=0,
                                 x2=0,
                                 y2=1,
-                                ColorStopsParams=pe.ColorStopsParams(ComponentsParams=pe.ComponentsParams(
-                                    pe.ColorStopsParams(offset=0, color="#28aeef32"),
-                                    pe.ColorStopsParams(offset=1, color="#233f8006"),
-                                )),
+                                ColorStopsParams=pe.ColorStopsParams(offset=[0, 1], color=["#28aeef32", "#233f8006"]),
                             )
                         )
                     }

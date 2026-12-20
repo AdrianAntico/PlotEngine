@@ -1,39 +1,17 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("epicenters.json", simplifyVector = FALSE)
 
+series <- marks$series
+
 chart <- NativeChart(
     SeriesParams=SeriesParams(
-        ComponentsParams=ComponentsParams(
-            SeriesParams(
-                type="scatter",
-                data=marks$series1,
-                ItemStyleParams=ItemStyleParams(
-                    color="#64e5ff",
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor="#64e5ff"
-                )
-            ),
-            SeriesParams(
-                type="scatter",
-                data=marks$series2,
-                ItemStyleParams=ItemStyleParams(
-                    color="#a07aff",
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor="#a07aff"
-                )
-            ),
-            SeriesParams(
-                type="scatter",
-                data=marks$series3,
-                ItemStyleParams=ItemStyleParams(
-                    color="#ff5889",
-                    opacity=0.84,
-                    shadowBlur=8,
-                    shadowColor="#ff5889"
-                )
-            )
+        type="scatter",
+        data=perTarget(values=series$data),
+        ItemStyleParams=ItemStyleParams(
+            color=perTarget(values=series$color),
+            opacity=0.84,
+            shadowBlur=8,
+            shadowColor=series$shadowColor
         )
     ),
     width="100%",

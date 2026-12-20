@@ -6,38 +6,25 @@
 
 labels = marks[<span class="hljs-string">"graphic"</span>]
 
+series = marks[<span class="hljs-string">"series"</span>]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                <span class="hljs-built_in">type</span>=<span class="hljs-string">'line'</span>,
-                name=<span class="hljs-string">'Nuclear'</span>,
-                AreaStyleParams=pe.AreaStyleParams(color=<span class="hljs-string">'#ac87ff'</span>, opacity=<span class="hljs-number">0.11</span>),
-                data=marks[<span class="hljs-string">"series1"</span>],
-                LineStyleParams=pe.LineStyleParams(
-                    color=<span class="hljs-string">'#ac87ff'</span>,
-                    shadowBlur=<span class="hljs-number">6</span>,
-                    shadowColor=<span class="hljs-string">'#ac87ff'</span>,
-                    width=<span class="hljs-number">4</span>
-                ),
-                showSymbol=<span class="hljs-literal">False</span>,
-                smooth=<span class="hljs-number">0.25</span>
-            ),
-            pe.SeriesParams(
-                <span class="hljs-built_in">type</span>=<span class="hljs-string">'line'</span>,
-                name=<span class="hljs-string">'Solar'</span>,
-                AreaStyleParams=pe.AreaStyleParams(color=<span class="hljs-string">'#ffc75a'</span>, opacity=<span class="hljs-number">0.11</span>),
-                data=marks[<span class="hljs-string">"series2"</span>],
-                LineStyleParams=pe.LineStyleParams(
-                    color=<span class="hljs-string">'#ffc75a'</span>,
-                    shadowBlur=<span class="hljs-number">6</span>,
-                    shadowColor=<span class="hljs-string">'#ffc75a'</span>,
-                    width=<span class="hljs-number">4</span>
-                ),
-                showSymbol=<span class="hljs-literal">False</span>,
-                smooth=<span class="hljs-number">0.25</span>
-            )
-        )
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'line'</span>,
+        name=series[<span class="hljs-string">"name"</span>],
+        AreaStyleParams=pe.AreaStyleParams(
+            color=pe.perTarget(values=series[<span class="hljs-string">"color"</span>]),
+            opacity=<span class="hljs-number">0.11</span>
+        ),
+        data=pe.perTarget(values=series[<span class="hljs-string">"data"</span>]),
+        LineStyleParams=pe.LineStyleParams(
+            color=pe.perTarget(values=series[<span class="hljs-string">"lineStyleColor"</span>]),
+            shadowBlur=<span class="hljs-number">6</span>,
+            shadowColor=series[<span class="hljs-string">"shadowColor"</span>],
+            width=<span class="hljs-number">4</span>
+        ),
+        showSymbol=<span class="hljs-literal">False</span>,
+        smooth=<span class="hljs-number">0.25</span>
     ),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,

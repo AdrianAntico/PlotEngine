@@ -6,34 +6,14 @@ with open("flight.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
+series = marks["series"]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series1"],
-                symbol='rect',
-                symbolSize=[12, 18]
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series2"],
-                symbol='rect',
-                symbolSize=[12, 18]
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series3"],
-                symbol='rect',
-                symbolSize=[12, 18]
-            ),
-            pe.SeriesParams(
-                type='scatter',
-                data=marks["series4"],
-                symbol='rect',
-                symbolSize=[12, 18]
-            )
-        )
+        type='scatter',
+        data=pe.perTarget(values=series["data"]),
+        symbol='rect',
+        symbolSize=[12, 18]
     ),
     width=1040,
     height=512,

@@ -3,31 +3,15 @@ marks <- jsonlite::read_json("card-points.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
+series <- marks$series
+
 chart <- NativeChart(
     SeriesParams=SeriesParams(
-        ComponentsParams=ComponentsParams(
-            SeriesParams(
-                type="scatter",
-                name="Shallow",
-                data=marks$series1,
-                ItemStyleParams=ItemStyleParams(color="#51baff", opacity=0.72),
-                symbolSize=5
-            ),
-            SeriesParams(
-                type="scatter",
-                name="Intermediate",
-                data=marks$series2,
-                ItemStyleParams=ItemStyleParams(color="#ac87ff", opacity=0.72),
-                symbolSize=6
-            ),
-            SeriesParams(
-                type="scatter",
-                name="Deep",
-                data=marks$series3,
-                ItemStyleParams=ItemStyleParams(color="#ff5374", opacity=0.72),
-                symbolSize=7
-            )
-        )
+        type="scatter",
+        name=series$name,
+        data=perTarget(values=series$data),
+        ItemStyleParams=ItemStyleParams(color=perTarget(values=series$color), opacity=0.72),
+        symbolSize=perTarget(values=series$symbolSize)
     ),
     width=480,
     height=330,

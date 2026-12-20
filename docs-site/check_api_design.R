@@ -24,6 +24,25 @@ walk <- function(x) {
   if (is.call(x)) fields <- fields[-1]
   keys <- names(fields)
   if (is.null(keys)) keys <- rep("", length(fields))
+  vector_roles <- c("SeriesParams","GraphicParams","DataParams","ColorStopsParams",
+                    "VisualMapParams","LinksParams","EdgesParams")
+  if (what %in% vector_roles && "ComponentsParams" %in% keys) {
+    group <- fields[["ComponentsParams"]]
+    if (is.call(group) && length(group) == 2L && is.call(group[[2]])) {
+      child <- group[[2]]
+      if (op(child[[1]]) == what || (op(child[[1]]) == "list" && length(child) == 2L))
+        fail(paste("remove the single-item", what, "wrapper"))
+    }
+  }
+  if (what %in% c("lapply","Map","sapply") && length(x) >= 3L) {
+    fun <- if (what == "Map") x[[2]] else x[[3]]
+    if (is.call(fun) && op(fun[[1]]) == "function") {
+      body <- fun[[3]]
+      if (is.call(body) && op(body[[1]]) == "{" && length(body) == 2L) body <- body[[2]]
+      if (is.call(body) && op(body[[1]]) %in% vector_roles)
+        fail(paste("vectorize repeated", op(body[[1]]), "fields"))
+    }
+  }
   limit <- if (what %in% names(limits)) limits[[what]] else Inf
   if (endsWith(what, "Params") && what != "ComponentsParams") limit <- 0
   if (is.finite(limit)) {
@@ -47,6 +66,11 @@ fail <- function(msg) {
   bad <<- TRUE
 }
 controls <- c(
+  "rows <- lapply(xs, function(i) GraphicParams(x=i))" = FALSE,
+  "SeriesParams(ComponentsParams=ComponentsParams(items=list(SeriesParams(type='line'))))" = FALSE,
+  "SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(type='line')))" = FALSE,
+  "VisualMapParams(ComponentsParams=ComponentsParams(items=lapply(ids,function(i) VisualMapParams(min=i))))" = FALSE,
+  "SeriesParams(type='line',data=perTarget(values=observations))" = TRUE,
   "Chart(GraphicParams=ComponentsParams(GraphicParams()))" = FALSE,
   "Chart(GraphicParams=do.call(ComponentsParams, marks))" = FALSE,
   "Chart(GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(items=marks)))" = TRUE,
@@ -62,9 +86,13 @@ controls <- c(
   "Chart(data, TitleParams=PlotEngine::TitleParams(text='x'))" = TRUE,
   "Table(data, InteractionParams=InteractionParams(search=FALSE))" = TRUE
 )
-if (engine == "TextEngine") controls <- c(controls,
+if (engine == "TextEngine") controls <- c(
+  "rows <- lapply(xs, function(i) GraphicParams(x=i))" = FALSE,
+  "SeriesParams(ComponentsParams=ComponentsParams(items=list(SeriesParams(type='line'))))" = FALSE,controls,
   "Metric('Rate','42')" = FALSE, "Metric(label='Rate',value='42')" = TRUE)
-if (engine == "DiagramEngine") controls <- c(controls,
+if (engine == "DiagramEngine") controls <- c(
+  "rows <- lapply(xs, function(i) GraphicParams(x=i))" = FALSE,
+  "SeriesParams(ComponentsParams=ComponentsParams(items=list(SeriesParams(type='line'))))" = FALSE,controls,
   "Node('id','label', NodeParams(x=1))" = FALSE,
   "Node('id','label', NodeParams=NodeParams(x=1))" = TRUE)
 header <- "R regression control"

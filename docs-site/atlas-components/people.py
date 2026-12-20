@@ -6,19 +6,16 @@ with open("people.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
-series = [
-    pe.SeriesParams(
-        type='scatter',
-        data=row["data"],
-        ItemStyleParams=pe.ItemStyleParams(color=row["itemStyle"]["color"]),
-        symbol='rect',
-        symbolSize=row["symbolSize"]
-    )
-    for row in marks["series"]
-]
+series = marks["series"]
 
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(items=series)),
+    SeriesParams=pe.SeriesParams(
+        type='scatter',
+        data=pe.perTarget(values=series["data"]),
+        ItemStyleParams=pe.ItemStyleParams(color=pe.perTarget(values=series["color"])),
+        symbol='rect',
+        symbolSize=pe.perTarget(values=series["symbolSize"])
+    ),
     width=1040,
     height=536,
     theme='nocturne',

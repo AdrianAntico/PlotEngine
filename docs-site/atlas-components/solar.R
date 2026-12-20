@@ -3,23 +3,21 @@ marks <- jsonlite::read_json("solar.json", simplifyVector = FALSE)
 
 labels <- marks$graphic
 
-series <- lapply(marks$series, function(row) {
-    SeriesParams(
-        type="line",
-        data=row$data,
-        LineStyleParams=LineStyleParams(
-            color=row$lineStyle$color,
-            opacity=row$lineStyle$opacity,
-            shadowBlur=row$lineStyle$shadowBlur,
-            shadowColor=row$lineStyle$shadowColor,
-            width=row$lineStyle$width
-        ),
-        showSymbol=FALSE
-    )
-})
+series <- marks$series
 
 chart <- NativeChart(
-    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(items=series)),
+    SeriesParams=SeriesParams(
+        type="line",
+        data=perTarget(values=series$data),
+        LineStyleParams=LineStyleParams(
+            color=perTarget(values=series$color),
+            opacity=series$opacity,
+            shadowBlur=series$shadowBlur,
+            shadowColor=series$shadowColor,
+            width=perTarget(values=series$width)
+        ),
+        showSymbol=FALSE
+    ),
     width=1040,
     height=555,
     theme="nocturne",

@@ -6,38 +6,25 @@ with open("card-lines.json", encoding="utf-8") as f:
 
 labels = marks["graphic"]
 
+series = marks["series"]
+
 chart = pe.NativeChart(
     SeriesParams=pe.SeriesParams(
-        ComponentsParams=pe.ComponentsParams(
-            pe.SeriesParams(
-                type='line',
-                name='Nuclear',
-                AreaStyleParams=pe.AreaStyleParams(color='#ac87ff', opacity=0.11),
-                data=marks["series1"],
-                LineStyleParams=pe.LineStyleParams(
-                    color='#ac87ff',
-                    shadowBlur=6,
-                    shadowColor='#ac87ff',
-                    width=4
-                ),
-                showSymbol=False,
-                smooth=0.25
-            ),
-            pe.SeriesParams(
-                type='line',
-                name='Solar',
-                AreaStyleParams=pe.AreaStyleParams(color='#ffc75a', opacity=0.11),
-                data=marks["series2"],
-                LineStyleParams=pe.LineStyleParams(
-                    color='#ffc75a',
-                    shadowBlur=6,
-                    shadowColor='#ffc75a',
-                    width=4
-                ),
-                showSymbol=False,
-                smooth=0.25
-            )
-        )
+        type='line',
+        name=series["name"],
+        AreaStyleParams=pe.AreaStyleParams(
+            color=pe.perTarget(values=series["color"]),
+            opacity=0.11
+        ),
+        data=pe.perTarget(values=series["data"]),
+        LineStyleParams=pe.LineStyleParams(
+            color=pe.perTarget(values=series["lineStyleColor"]),
+            shadowBlur=6,
+            shadowColor=series["shadowColor"],
+            width=4
+        ),
+        showSymbol=False,
+        smooth=0.25
     ),
     width=480,
     height=330,

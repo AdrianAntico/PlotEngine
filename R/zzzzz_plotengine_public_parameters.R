@@ -84,7 +84,13 @@
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
   if(mode=='params'&&name!='axis'){
    value<-.pe_public_lower_typed(value)
-   if(isTRUE(field$array)&&field$constructor%in%c('graphic','links','edges')&&inherits(value,'pe_configuration'))value<-.pe_expand_marks(value)
+   if(isTRUE(field$array)&&inherits(value,'pe_configuration')){
+    # Keep explicit series targets with the chart's identity resolver.
+    if(field$constructor%in%c('graphic','links','edges','colorStops','visualMap')||
+       (field$constructor=='data'&&name%in%c('markLine','markPoint','markArea'))||
+       (field$constructor=='series'&&name=='NativeChart'&&is.null(value[['target']])))value<-.pe_expand_marks(value)
+    if(field$constructor=='data'&&name%in%c('markLine','markPoint','markArea')&&inherits(value,'pe_configuration'))value<-list(value)
+   }
   }
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
   if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode')){

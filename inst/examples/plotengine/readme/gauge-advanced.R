@@ -18,13 +18,11 @@ chart <- Gauge(
   TitleParams = TitleParams(
     text = "Roaster"
   ),
-  SeriesParams = SeriesParams(ComponentsParams=ComponentsParams(
-    SeriesParams(
-      AxisLineParams = AxisLineParams(
-        LineStyleParams = LineStyleParams(
-          width = 14
-        )
+  SeriesParams = SeriesParams(
+    AxisLineParams = AxisLineParams(
+      LineStyleParams = LineStyleParams(
+        width = 14
       )
     )
-  ))
+  )
 )

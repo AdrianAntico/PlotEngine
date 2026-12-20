@@ -76,6 +76,10 @@ def check_public_settings(errors):
                 errors.append(f"{path}: use direct typed constructors for Atlas marks")
             if re.search(r"(?:Graphic|Links|Edges)Params\s*\(\s*ComponentsParams\s*=|items\s*=\s*(?:lapply\(|\[\s*pe\.)", source):
                 errors.append(f"{path}: use columns for repeated marks and prepare mixed series before the chart")
+            if re.search(r"items\s*=\s*series\b|lapply\(marks\$series|for row in marks\[.series.\]", source):
+                rows = json.loads(path.with_suffix(".json").read_text("utf8"))["series"]
+                if not isinstance(rows, list) or len({row["type"] for row in rows}) < 2:
+                    errors.append(f"{path}: supply same-type series as columns")
             fragment = Path(str(path) + ".fragment")
             parsed = Code()
             parsed.feed(fragment.read_text("utf8"))
