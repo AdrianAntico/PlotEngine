@@ -4,48 +4,58 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"terrain.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+labels = marks[<span class="hljs-string">"graphic"</span>]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'surface'</span>,
         data=marks[<span class="hljs-string">"series1"</span>],
         shading=<span class="hljs-string">'color'</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'surface'</span>,
-        WireframeParams=pe.WireframeParams(LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#071a3e'</span>, width=<span class="hljs-number">1</span>), show=<span class="hljs-literal">True</span>)))),
+        WireframeParams=pe.WireframeParams(
+            LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#071a3e'</span>, width=<span class="hljs-number">1</span>),
+            show=<span class="hljs-literal">True</span>
+        )
+    ),
     width=<span class="hljs-number">1040</span>,
     height=<span class="hljs-number">526</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(items=[
-        pe.GraphicParams(
-            silent=<span class="hljs-literal">True</span>,
-            StyleParams=pe.StyleParams(
-                align=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"align"</span>],
-                fill=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"fill"</span>],
-                font=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"font"</span>],
-                text=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"text"</span>],
-                verticalAlign=<span class="hljs-string">'top'</span>),
-            <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-            x=row[<span class="hljs-string">"x"</span>],
-            y=row[<span class="hljs-string">"y"</span>],
-            z=<span class="hljs-number">100</span>)
-        <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
-    ])),
+    GraphicParams=pe.GraphicParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+        x=labels[<span class="hljs-string">"x"</span>],
+        y=labels[<span class="hljs-string">"y"</span>],
+        silent=<span class="hljs-literal">True</span>,
+        StyleParams=pe.StyleParams(
+            text=labels[<span class="hljs-string">"text"</span>],
+            align=labels[<span class="hljs-string">"align"</span>],
+            fill=labels[<span class="hljs-string">"fill"</span>],
+            font=labels[<span class="hljs-string">"font"</span>],
+            verticalAlign=<span class="hljs-string">'top'</span>
+        ),
+        z=<span class="hljs-number">100</span>
+    ),
     Grid3DParams=pe.Grid3DParams(
         boxDepth=<span class="hljs-number">94</span>,
         boxHeight=<span class="hljs-number">85</span>,
         boxWidth=<span class="hljs-number">290</span>,
         show=<span class="hljs-literal">False</span>,
-        ViewControlParams=pe.ViewControlParams(alpha=<span class="hljs-number">28</span>, beta=<span class="hljs-number">14</span>, distance=<span class="hljs-number">225</span>)),
+        ViewControlParams=pe.ViewControlParams(alpha=<span class="hljs-number">28</span>, beta=<span class="hljs-number">14</span>, distance=<span class="hljs-number">225</span>)
+    ),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
     VisualMapParams=pe.VisualMapParams(
         dimension=<span class="hljs-number">2</span>,
-        InRangeParams=pe.InRangeParams(color=[<span class="hljs-string">'#3131a1'</span>, <span class="hljs-string">'#416bfa'</span>, <span class="hljs-string">'#26c9f0'</span>, <span class="hljs-string">'#44f6ca'</span>, <span class="hljs-string">'#dcf665'</span>, <span class="hljs-string">'#ffaf40'</span>, <span class="hljs-string">'#ff547c'</span>]),
+        InRangeParams=pe.InRangeParams(
+            color=[<span class="hljs-string">'#3131a1'</span>, <span class="hljs-string">'#416bfa'</span>, <span class="hljs-string">'#26c9f0'</span>, <span class="hljs-string">'#44f6ca'</span>, <span class="hljs-string">'#dcf665'</span>, <span class="hljs-string">'#ffaf40'</span>, <span class="hljs-string">'#ff547c'</span>]
+        ),
         <span class="hljs-built_in">max</span>=<span class="hljs-number">6</span>,
         <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>,
         seriesIndex=<span class="hljs-number">0</span>,
-        show=<span class="hljs-literal">False</span>),
-    XAxis3DParams=pe.XAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">83</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
-    YAxis3DParams=pe.YAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">10</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
-    ZAxis3DParams=pe.ZAxis3DParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">6</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>))
+        show=<span class="hljs-literal">False</span>
+    ),
+    XAxis3DParams=pe.XAxis3DParams(<span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>, <span class="hljs-built_in">max</span>=<span class="hljs-number">83</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>),
+    YAxis3DParams=pe.YAxis3DParams(<span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>, <span class="hljs-built_in">max</span>=<span class="hljs-number">10</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>),
+    ZAxis3DParams=pe.ZAxis3DParams(<span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>, <span class="hljs-built_in">max</span>=<span class="hljs-number">6</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>)
+)
 pe.Export(chart, <span class="hljs-string">"terrain-python"</span>)</code>

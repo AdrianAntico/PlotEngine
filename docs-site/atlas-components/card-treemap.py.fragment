@@ -4,8 +4,11 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"card-treemap.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+labels = marks[<span class="hljs-string">"graphic"</span>]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'treemap'</span>,
         bottom=<span class="hljs-number">54</span>,
         BreadcrumbParams=pe.BreadcrumbParams(show=<span class="hljs-literal">False</span>),
         data=marks[<span class="hljs-string">"series1"</span>],
@@ -15,40 +18,43 @@ chart = pe.NativeChart(
         nodeClick=<span class="hljs-literal">False</span>,
         right=<span class="hljs-number">23</span>,
         roam=<span class="hljs-literal">False</span>,
-        top=<span class="hljs-number">92</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'treemap'</span>))),
+        top=<span class="hljs-number">92</span>
+    ),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+        x=labels[<span class="hljs-string">"x"</span>],
+        y=<span class="hljs-number">292</span>,
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(
-            align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#ac87ff'</span>,
+            text=labels[<span class="hljs-string">"text"</span>],
+            align=labels[<span class="hljs-string">"align"</span>],
+            fill=labels[<span class="hljs-string">"fill"</span>],
             font=<span class="hljs-string">'bold 16px Arial'</span>,
-            text=<span class="hljs-string">'East Asia &amp; Pacific'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">24</span>,
-        y=<span class="hljs-number">292</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(align=<span class="hljs-string">'right'</span>, fill=<span class="hljs-string">'#4e5eda'</span>, font=<span class="hljs-string">'bold 16px Arial'</span>, text=<span class="hljs-string">'South Asia'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">450</span>,
-        y=<span class="hljs-number">292</span>,
-        z=<span class="hljs-number">100</span>))),
+            verticalAlign=<span class="hljs-string">'top'</span>
+        ),
+        z=<span class="hljs-number">100</span>
+    ),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
+        text=<span class="hljs-string">'4.02 billion in two regions'</span>,
         itemGap=<span class="hljs-number">8</span>,
         left=<span class="hljs-number">17</span>,
         subtext=<span class="hljs-string">'World Bank   /   2023 population by region'</span>,
         SubtextStyleParams=pe.SubtextStyleParams(color=<span class="hljs-string">'#b5cbe8'</span>, fontSize=<span class="hljs-number">16</span>, fontWeight=<span class="hljs-string">'bold'</span>),
-        text=<span class="hljs-string">'4.02 billion in two regions'</span>,
-        TextStyleParams=pe.TextStyleParams(color=<span class="hljs-string">'#f2f8ff'</span>, fontSize=<span class="hljs-number">24</span>, fontWeight=<span class="hljs-string">'bold'</span>, textShadowBlur=<span class="hljs-number">0</span>),
-        top=<span class="hljs-number">11</span>),
+        TextStyleParams=pe.TextStyleParams(
+            color=<span class="hljs-string">'#f2f8ff'</span>,
+            fontSize=<span class="hljs-number">24</span>,
+            fontWeight=<span class="hljs-string">'bold'</span>,
+            textShadowBlur=<span class="hljs-number">0</span>
+        ),
+        top=<span class="hljs-number">11</span>
+    ),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
-    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>))
+    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>)
+)
 pe.Export(chart, <span class="hljs-string">"card-treemap-python"</span>)</code>

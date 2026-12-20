@@ -4,12 +4,18 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"card-sankey.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+labels = marks[<span class="hljs-string">"graphic"</span>]
+
+links1 = marks[<span class="hljs-string">"links1"</span>]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
-            pe.LinksParams(source=row[<span class="hljs-string">"source"</span>], target=row[<span class="hljs-string">"target"</span>], value=row[<span class="hljs-string">"value"</span>])
-            <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
-        ])),
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'sankey'</span>,
+        LinksParams=pe.LinksParams(
+            source=pe.perTarget(values=links1[<span class="hljs-string">"source"</span>]),
+            target=pe.perTarget(values=links1[<span class="hljs-string">"target"</span>]),
+            value=pe.perTarget(values=links1[<span class="hljs-string">"value"</span>])
+        ),
         bottom=<span class="hljs-number">26</span>,
         data=marks[<span class="hljs-string">"series1"</span>],
         LabelParams=pe.LabelParams(show=<span class="hljs-literal">False</span>),
@@ -19,56 +25,43 @@ chart = pe.NativeChart(
         nodeGap=<span class="hljs-number">5</span>,
         nodeWidth=<span class="hljs-number">11</span>,
         right=<span class="hljs-number">137</span>,
-        top=<span class="hljs-number">92</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'sankey'</span>))),
+        top=<span class="hljs-number">92</span>
+    ),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(
-            align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#ff5374'</span>,
-            font=<span class="hljs-string">'bold 16px Arial'</span>,
-            text=<span class="hljs-string">'Fossil 57.4%'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
+    GraphicParams=pe.GraphicParams(
         <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
         x=<span class="hljs-number">355</span>,
-        y=<span class="hljs-number">143</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
+        y=labels[<span class="hljs-string">"y"</span>],
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(
+            text=labels[<span class="hljs-string">"text"</span>],
             align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#54f4cf'</span>,
+            fill=labels[<span class="hljs-string">"fill"</span>],
             font=<span class="hljs-string">'bold 16px Arial'</span>,
-            text=<span class="hljs-string">'Renew. 33.8%'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">355</span>,
-        y=<span class="hljs-number">241</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(
-            align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#ffc75a'</span>,
-            font=<span class="hljs-string">'bold 16px Arial'</span>,
-            text=<span class="hljs-string">'Nuclear 8.8%'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">355</span>,
-        y=<span class="hljs-number">283</span>,
-        z=<span class="hljs-number">100</span>))),
+            verticalAlign=<span class="hljs-string">'top'</span>
+        ),
+        z=<span class="hljs-number">100</span>
+    ),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
+        text=<span class="hljs-string">'Fossil fuels still led in 2025'</span>,
         itemGap=<span class="hljs-number">8</span>,
         left=<span class="hljs-number">17</span>,
         subtext=<span class="hljs-string">'Global generation   /   Ember and OWID'</span>,
         SubtextStyleParams=pe.SubtextStyleParams(color=<span class="hljs-string">'#b5cbe8'</span>, fontSize=<span class="hljs-number">16</span>, fontWeight=<span class="hljs-string">'bold'</span>),
-        text=<span class="hljs-string">'Fossil fuels still led in 2025'</span>,
-        TextStyleParams=pe.TextStyleParams(color=<span class="hljs-string">'#f2f8ff'</span>, fontSize=<span class="hljs-number">24</span>, fontWeight=<span class="hljs-string">'bold'</span>, textShadowBlur=<span class="hljs-number">0</span>),
-        top=<span class="hljs-number">11</span>),
+        TextStyleParams=pe.TextStyleParams(
+            color=<span class="hljs-string">'#f2f8ff'</span>,
+            fontSize=<span class="hljs-number">24</span>,
+            fontWeight=<span class="hljs-string">'bold'</span>,
+            textShadowBlur=<span class="hljs-number">0</span>
+        ),
+        top=<span class="hljs-number">11</span>
+    ),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
-    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>))
+    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>)
+)
 pe.Export(chart, <span class="hljs-string">"card-sankey-python"</span>)</code>

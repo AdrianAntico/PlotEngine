@@ -74,6 +74,8 @@ def check_public_settings(errors):
         if path.parent.name == "atlas-components":
             if re.search(r"do\.call\(\w+Params,|\*\*row\b|row\$\w+ <-", source):
                 errors.append(f"{path}: use direct typed constructors for Atlas marks")
+            if re.search(r"(?:Graphic|Links|Edges)Params\s*\(\s*ComponentsParams\s*=|items\s*=\s*(?:lapply\(|\[\s*pe\.)", source):
+                errors.append(f"{path}: use columns for repeated marks and prepare mixed series before the chart")
             fragment = Path(str(path) + ".fragment")
             parsed = Code()
             parsed.feed(fragment.read_text("utf8"))

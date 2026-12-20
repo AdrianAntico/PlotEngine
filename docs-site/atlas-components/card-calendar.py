@@ -4,8 +4,14 @@ import plotengine as pe
 with open("card-calendar.json", encoding="utf-8") as f:
     marks = json.load(f)
 
+labels = marks["graphic"]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(coordinateSystem='calendar', data=marks["series1"], type='heatmap'))),
+    SeriesParams=pe.SeriesParams(
+        type='heatmap',
+        coordinateSystem='calendar',
+        data=marks["series1"]
+    ),
     width=480,
     height=330,
     theme='nocturne',
@@ -21,50 +27,46 @@ chart = pe.NativeChart(
         right=24,
         SplitLineParams=pe.SplitLineParams(show=False),
         top=110,
-        YearLabelParams=pe.YearLabelParams(show=False)),
-    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
+        YearLabelParams=pe.YearLabelParams(show=False)
+    ),
+    GraphicParams=pe.GraphicParams(
+        type='text',
+        x=labels["x"],
+        y=292,
         silent=True,
         StyleParams=pe.StyleParams(
-            align='left',
-            fill='#b5cbe8',
-            font='bold 17px Arial',
-            text='Jan   ·   NOAA',
-            verticalAlign='top'),
-        type='text',
-        x=25,
-        y=292,
-        z=100), pe.GraphicParams(
-        silent=True,
-        StyleParams=pe.StyleParams(align='right', fill='#b5cbe8', font='bold 17px Arial', text='Dec', verticalAlign='top'),
-        type='text',
-        x=455,
-        y=292,
-        z=100), pe.GraphicParams(
-        silent=True,
-        StyleParams=pe.StyleParams(
-            align='center',
-            fill='#ffc75a',
-            font='bold 16px Arial',
-            text='−5°C → 37°C',
-            verticalAlign='top'),
-        type='text',
-        x=240,
-        y=292,
-        z=100))),
+            text=labels["text"],
+            align=labels["align"],
+            fill=labels["fill"],
+            font=labels["font"],
+            verticalAlign='top'
+        ),
+        z=100
+    ),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
+        text='June 24 hit 37.2°C',
         itemGap=8,
         left=17,
         subtext='Central Park   /   Daily highs in 2025',
         SubtextStyleParams=pe.SubtextStyleParams(color='#b5cbe8', fontSize=16, fontWeight='bold'),
-        text='June 24 hit 37.2°C',
-        TextStyleParams=pe.TextStyleParams(color='#f2f8ff', fontSize=24, fontWeight='bold', textShadowBlur=0),
-        top=11),
+        TextStyleParams=pe.TextStyleParams(
+            color='#f2f8ff',
+            fontSize=24,
+            fontWeight='bold',
+            textShadowBlur=0
+        ),
+        top=11
+    ),
     ToolboxParams=pe.ToolboxParams(show=False),
     TooltipParams=pe.TooltipParams(confine=True, trigger='item'),
     VisualMapParams=pe.VisualMapParams(
-        InRangeParams=pe.InRangeParams(color=['#546dff', '#51baff', '#54f4cf', '#ffc75a', '#ff5374']),
+        InRangeParams=pe.InRangeParams(
+            color=['#546dff', '#51baff', '#54f4cf', '#ffc75a', '#ff5374']
+        ),
         max=37.2,
         min=-5,
-        show=False))
+        show=False
+    )
+)
 pe.Export(chart, "card-calendar-python")

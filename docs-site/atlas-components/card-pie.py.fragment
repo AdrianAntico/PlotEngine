@@ -4,63 +4,52 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"card-pie.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+labels = marks[<span class="hljs-string">"graphic"</span>]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'pie'</span>,
         center=[<span class="hljs-number">130</span>, <span class="hljs-number">190</span>],
         data=marks[<span class="hljs-string">"series1"</span>],
         LabelParams=pe.LabelParams(show=<span class="hljs-literal">False</span>),
         padAngle=<span class="hljs-number">2</span>,
-        radius=[<span class="hljs-number">76</span>, <span class="hljs-number">101</span>],
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'pie'</span>))),
+        radius=[<span class="hljs-number">76</span>, <span class="hljs-number">101</span>]
+    ),
     width=<span class="hljs-number">480</span>,
     height=<span class="hljs-number">330</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.GraphicParams(ComponentsParams=pe.ComponentsParams(pe.GraphicParams(
+    GraphicParams=pe.GraphicParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+        x=labels[<span class="hljs-string">"x"</span>],
+        y=labels[<span class="hljs-string">"y"</span>],
         silent=<span class="hljs-literal">True</span>,
         StyleParams=pe.StyleParams(
-            align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#54f4cf'</span>,
-            font=<span class="hljs-string">'bold 17px Arial'</span>,
-            text=<span class="hljs-string">'Transit   4,796'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">250</span>,
-        y=<span class="hljs-number">122</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(
-            align=<span class="hljs-string">'left'</span>,
-            fill=<span class="hljs-string">'#51baff'</span>,
-            font=<span class="hljs-string">'bold 17px Arial'</span>,
-            text=<span class="hljs-string">'Radial velocity   1,168'</span>,
-            verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">250</span>,
-        y=<span class="hljs-number">172</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(align=<span class="hljs-string">'left'</span>, fill=<span class="hljs-string">'#ac87ff'</span>, font=<span class="hljs-string">'bold 17px Arial'</span>, text=<span class="hljs-string">'Other   99'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">250</span>,
-        y=<span class="hljs-number">222</span>,
-        z=<span class="hljs-number">100</span>), pe.GraphicParams(
-        silent=<span class="hljs-literal">True</span>,
-        StyleParams=pe.StyleParams(align=<span class="hljs-string">'center'</span>, fill=<span class="hljs-string">'#f2f8ff'</span>, font=<span class="hljs-string">'bold 30px Arial'</span>, text=<span class="hljs-string">'79%'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
-        x=<span class="hljs-number">130</span>,
-        y=<span class="hljs-number">174</span>,
-        z=<span class="hljs-number">100</span>))),
+            text=labels[<span class="hljs-string">"text"</span>],
+            align=labels[<span class="hljs-string">"align"</span>],
+            fill=labels[<span class="hljs-string">"fill"</span>],
+            font=labels[<span class="hljs-string">"font"</span>],
+            verticalAlign=<span class="hljs-string">'top'</span>
+        ),
+        z=<span class="hljs-number">100</span>
+    ),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
+        text=<span class="hljs-string">'Transits dominate discovery'</span>,
         itemGap=<span class="hljs-number">8</span>,
         left=<span class="hljs-number">17</span>,
         subtext=<span class="hljs-string">'NASA   /   6,063 exoplanets in this sample'</span>,
         SubtextStyleParams=pe.SubtextStyleParams(color=<span class="hljs-string">'#b5cbe8'</span>, fontSize=<span class="hljs-number">16</span>, fontWeight=<span class="hljs-string">'bold'</span>),
-        text=<span class="hljs-string">'Transits dominate discovery'</span>,
-        TextStyleParams=pe.TextStyleParams(color=<span class="hljs-string">'#f2f8ff'</span>, fontSize=<span class="hljs-number">24</span>, fontWeight=<span class="hljs-string">'bold'</span>, textShadowBlur=<span class="hljs-number">0</span>),
-        top=<span class="hljs-number">11</span>),
+        TextStyleParams=pe.TextStyleParams(
+            color=<span class="hljs-string">'#f2f8ff'</span>,
+            fontSize=<span class="hljs-number">24</span>,
+            fontWeight=<span class="hljs-string">'bold'</span>,
+            textShadowBlur=<span class="hljs-number">0</span>
+        ),
+        top=<span class="hljs-number">11</span>
+    ),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
-    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>))
+    TooltipParams=pe.TooltipParams(confine=<span class="hljs-literal">True</span>, trigger=<span class="hljs-string">'item'</span>)
+)
 pe.Export(chart, <span class="hljs-string">"card-pie-python"</span>)</code>

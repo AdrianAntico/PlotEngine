@@ -22,6 +22,36 @@ Inside and slider constructors expose only their own pinned native properties.
 Their `type` is fixed by the constructor. Toolbox zoom is a different native
 component: `FeatureParams(ToolboxZoomParams=ToolboxZoomParams(...))`.
 
+## Place several labels at once
+
+On GitHub main, pass one position and text value per label. A scalar such as
+the shared height applies to every label. Columns must have equal lengths.
+These calls add two labels to an existing chart.
+
+```r
+chart <- Update(
+  chart,
+  GraphicParams = GraphicParams(
+    type = "text",
+    x = c(25, 150),
+    y = 20,
+    StyleParams = StyleParams(text = c("West", "East"))
+  )
+)
+```
+
+```python
+chart = pe.Update(
+    chart,
+    GraphicParams=pe.GraphicParams(
+        type="text",
+        x=[25, 150],
+        y=20,
+        StyleParams=pe.StyleParams(text=["West", "East"]),
+    ),
+)
+```
+
 ## Arbitrary repeated components
 
 `ComponentsParams(first, second, ...)` contains typed values in argument order.

@@ -107,3 +107,21 @@ def test_atlas_graphics_use_matching_typed_collections():
         pe.ComponentsParams(marks[0], items=marks)
     with pytest.raises(TypeError):
         pe.GraphicParams(type="text", ComponentsParams=pe.ComponentsParams(items=marks))
+
+def test_text_marks_broadcast_only_scalars_and_preserve_order():
+    def labels(y):
+        return pe.NativeChart(
+            SeriesParams=pe.SeriesParams(type="line", data=[[0, 1], [1, 2]]),
+            GraphicParams=pe.GraphicParams(
+                type="text", x=[25, 50], y=y,
+                StyleParams=pe.StyleParams(text=["West", "East"], fill="#5588ff"),
+            ),
+        )
+    rows = pe.PlotOption(labels(15))["graphic"]
+    assert [(r["x"], r["y"], r["style"]["text"], r["style"]["fill"]) for r in rows] == [
+        (25, 15, "West", "#5588ff"), (50, 15, "East", "#5588ff")
+    ]
+    with pytest.raises(ValueError, match="equal lengths"):
+        labels([1, 2, 3])
+    with pytest.raises(ValueError, match="positional"):
+        labels(pe.perTarget(values={"unknown": 15}))

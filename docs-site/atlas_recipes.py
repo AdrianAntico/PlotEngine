@@ -33,10 +33,13 @@ def author(key, plot, r, *, inline_series=False):
     host = "" if r else "pe."
     path = key + ".json"
 
+    preparation = []
+
     def emit(cls, items, level=0):
         fields = inspect.signature(getattr(pe, cls)).parameters
         params = []
-        for k, v in items.items() if level == 0 else sorted(items.items()):
+        priority = {"type": 0, "name": 1, "x": 2, "y": 3, "text": 4}
+        for k, v in items.items() if level == 0 else sorted(items.items(), key=lambda pair: (priority.get(pair[0], 5), pair[0])):
             name = k[0].upper() + k[1:] + "Params"
             if name in fields and (
                 isinstance(v, dict)
@@ -45,12 +48,16 @@ def author(key, plot, r, *, inline_series=False):
                 and isinstance(v[0], dict)
                 and k != "data"
             ):
-                if isinstance(v, list):
+                if isinstance(v, list) and len(v) == 1 and name == "SeriesParams":
+                    val = emit(name, v[0], level + 1)
+                elif isinstance(v, list):
+                    pad = "    " * (level + 2)
+                    inner = pad + "    "
                     val = (
                         host
-                        + name + "(ComponentsParams=" + host + "ComponentsParams("
-                        + ", ".join(emit(name, x, level + 1) for x in v)
-                        + "))"
+                        + name + "(\n" + pad + "ComponentsParams=" + host + "ComponentsParams(\n"
+                        + inner + (",\n" + inner).join(emit(name, x, level + 3) for x in v)
+                        + "\n" + pad + ")\n" + "    " * (level + 1) + ")"
                     )
                 else:
                     val = emit(name, v, level + 1)
@@ -69,17 +76,27 @@ def author(key, plot, r, *, inline_series=False):
                 val = repr(v)
             params.append(k + "=" + val)
         indent = "    " * (level + 1)
-        glue = ",\n" + indent if level == 0 or sum(map(len, params)) > 85 else ", "
-        return host + cls + "(" + ("\n" + indent if "\n" in glue else "") + glue.join(params) + ")"
+        glue = ",\n" + indent if level == 0 or any("\n" in p for p in params) or sum(map(len, params)) + len(cls) + 4 * level > 72 else ", "
+        return host + cls + "(" + ("\n" + indent if "\n" in glue else "") + glue.join(params) + ("\n" + "    " * level if "\n" in glue else "") + ")"
 
     class Raw(str):
         pass
+
+    def shape(row):
+        # Gallery decorations can mix different mark types and optional styles.
+        # Keep those explicit rather than filling missing fields with nulls.
+        if not isinstance(row, dict):
+            return None
+        return {field: shape(value) for field, value in row.items()}
 
     def components(name, key, rows, depth):
         # Generate explicit typed arguments from each mark schema.
         groups = {}
         for row in rows:
             groups.setdefault(row.get("type"), []).append(row)
+
+        columns = {}
+        vector = name in ("GraphicParams", "LinksParams", "EdgesParams") and len(groups) == 1
 
         def typed(group, prefix):
             sample = group[0]
@@ -91,28 +108,50 @@ def author(key, plot, r, *, inline_series=False):
                 access = prefix + ("$" + field if r else f'["{field}"]')
                 if isinstance(value, dict):
                     result[field] = typed(values, access)
+                elif vector and len(rows) == 1 and field == "x":
+                    # Explicit one-element vector preserves the native array shape.
+                    literal = json.dumps(value)
+                    seq = f"list({literal})" if r else f"[{literal}]"
+                    result[field] = Raw(host + f"perTarget(values={seq})")
                 elif isinstance(value, (bool, str, int, float)) and all(v == value for v in values):
                     result[field] = value
+                elif vector:
+                    if field in columns:
+                        raise ValueError(f"Duplicate column {field} in {key}")
+                    columns[field] = values
+                    access = prefix_name + ("$" + field if r else f'["{field}"]')
+                    if field in ("source", "value", "target", "color"):
+                        access = host + "perTarget(values=" + access + ")"
+                    result[field] = Raw(access)
                 else:
                     result[field] = Raw(access)
             return result
 
+        if vector:
+            prefix_name = "labels" if key == "graphic" else key
+            values = typed(rows, "")
+            if columns:
+                inputs[key] = columns
+                preparation.append(f"{prefix_name} <- marks${key}" if r else f'{prefix_name} = marks["{key}"]')
+            return Raw(emit(name, values, depth))
+
         branches = []
         for kind, group in groups.items():
-            call = emit(name, typed(group, "row"), depth + 1)
+            call = emit(name, typed(group, "row"), 1)
             branches.append((json.dumps(kind), call))
-        pad = "    " * depth
+        # Preserve the input order even when a line and its point alternate.
         if r:
-            lines = [name + "(ComponentsParams=ComponentsParams(items=lapply(marks$" + key + ", function(row) {"]
+            lines = [f"{key} <- lapply(marks${key}, function(row) {{"]
             for kind, call in branches[:-1]:
                 lines.append(f"    if (row$type == {kind}) return({call})")
-            lines.extend(["    " + branches[-1][1], "})))"])
+            lines.extend(["    " + branches[-1][1], "})"])
         else:
-            lines = ["pe." + name + "(ComponentsParams=pe.ComponentsParams(items=["]
+            lines = [f"{key} = ["]
             for kind, call in branches[:-1]:
                 lines.append(f'    {call} if row["type"] == {kind} else')
-            lines.extend(["    " + branches[-1][1], f'    for row in marks["{key}"]', "]))"])
-        return Raw(("\n" + pad).join(lines))
+            lines.extend(["    " + branches[-1][1], f'    for row in marks["{key}"]', "]"])
+        preparation.append("\n".join(lines))
+        return Raw(emit(name, {"ComponentsParams": Raw(host + f"ComponentsParams(items={key})")}, depth))
 
     inputs = {}
     args = dict(width=plot.width, height=plot.height, theme=spec["design"])
@@ -134,7 +173,10 @@ def author(key, plot, r, *, inline_series=False):
             many = isinstance(v, list)
             items = v if many else [v]
             # Group repeated mark shapes and keep the data in a separate file.
-            if len(items) > 5 and not (inline_series and k == "series"):
+            repeat = len(items) > 5
+            if k == "graphic":
+                repeat = many and bool(items) and "x" in items[0] and all(shape(x) == shape(items[0]) for x in items)
+            if repeat and not (inline_series and k == "series"):
                 inputs[k] = items
                 name = k[0].upper() + k[1:] + "Params"
                 args[name] = components(name, k, items, 1)
@@ -172,11 +214,15 @@ def author(key, plot, r, *, inline_series=False):
         )
         if family == "Surface3D":
             head += "delays <- data.table::as.data.table(lapply(marks$columns, unlist))\n"
+        if preparation:
+            head += "\n" + "\n\n".join(preparation) + "\n"
         code = head + f'\nchart <- {call}\nExport(chart, "{key}-r")'
     else:
         head = f'import json\nimport plotengine as pe\n\nwith open("{path}", encoding="utf-8") as f:\n    marks = json.load(f)\n'
         if family == "Surface3D":
             head = "import polars as pl\n" + head + 'delays = pl.DataFrame(marks["columns"])\n'
+        if preparation:
+            head += "\n" + "\n\n".join(preparation) + "\n"
         code = head + f'\nchart = {call}\npe.Export(chart, "{key}-python")'
     return code, inputs
 

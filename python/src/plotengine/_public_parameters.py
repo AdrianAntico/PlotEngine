@@ -26,6 +26,28 @@ def _typed(value,name,field):
     if isinstance(value,perTarget):return all(_typed(v,name,field) for v in (value.values.values() if isinstance(value.values,Mapping) else value.values))
     return False
 
+def _expand_marks(config):
+    """Infer count only from positional assignments, never from native data arrays."""
+    from ._configuration import _resolve_target
+
+    def lengths(node):
+        for child in node._values.values():
+            if isinstance(child, perTarget):
+                if isinstance(child.values, Mapping):
+                    raise ValueError("Repeated marks require positional columns, not named targets")
+                yield len(child.values)
+            elif isinstance(child, Configuration):
+                yield from lengths(child)
+
+    sizes = set(lengths(config))
+    if not sizes:
+        return config
+    if len(sizes) != 1:
+        raise ValueError("Repeated mark columns must have equal lengths")
+    indices = range(sizes.pop())
+    return list(ComponentsParams(items=[_resolve_target(config, indices, i) for i in indices]).items)
+
+
 def _lower_typed(value):
     if isinstance(value,perTarget):
         source=value.values
@@ -90,6 +112,8 @@ def _public_values(operation,values):
         # The axis router forwards public values to the concrete role constructor.
         if mode=='params' and name!='axis':
             value=_lower_typed(value)
+            if field.get('array') and field['constructor'] in ('graphic', 'links', 'edges') and isinstance(value, Configuration):
+                value = _expand_marks(value)
         if mode=='js' and not _javascript(value):raise TypeError(public+' requires JS(...); callback trust is still required')
         if mode=='ordinary' and isinstance(value,Mapping) and any(f.get('kind')=='params' and f['native']==native for f in interface.values()) and native not in ('data','source','value','dimensions','encode'):
             shapes=SCHEMA['public_api']['constructors'].get(name,{}).get('properties',{}).get(native,{}).get('accepted_shapes') or []

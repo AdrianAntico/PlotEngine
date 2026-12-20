@@ -1,59 +1,72 @@
 <code class="language-r">library<span class="hljs-punctuation">(</span>PlotEngine<span class="hljs-punctuation">)</span>
 marks <span class="hljs-operator">&lt;-</span> jsonlite<span class="hljs-operator">::</span>read_json<span class="hljs-punctuation">(</span><span class="hljs-string">"card-points.json"</span><span class="hljs-punctuation">,</span> simplifyVector <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span>
 
+labels <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>graphic
+
 chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punctuation">(</span>
-    SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>SeriesParams<span class="hljs-punctuation">(</span>
-        data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span>
-        ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#51baff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        name<span class="hljs-operator">=</span><span class="hljs-string">"Shallow"</span><span class="hljs-punctuation">,</span>
-        symbolSize<span class="hljs-operator">=</span><span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> SeriesParams<span class="hljs-punctuation">(</span>
-        data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series2<span class="hljs-punctuation">,</span>
-        ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        name<span class="hljs-operator">=</span><span class="hljs-string">"Intermediate"</span><span class="hljs-punctuation">,</span>
-        symbolSize<span class="hljs-operator">=</span><span class="hljs-number">6</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> SeriesParams<span class="hljs-punctuation">(</span>
-        data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series3<span class="hljs-punctuation">,</span>
-        ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ff5374"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        name<span class="hljs-operator">=</span><span class="hljs-string">"Deep"</span><span class="hljs-punctuation">,</span>
-        symbolSize<span class="hljs-operator">=</span><span class="hljs-number">7</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>
+        ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>
+            SeriesParams<span class="hljs-punctuation">(</span>
+                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
+                name<span class="hljs-operator">=</span><span class="hljs-string">"Shallow"</span><span class="hljs-punctuation">,</span>
+                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span>
+                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#51baff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">5</span>
+            <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+            SeriesParams<span class="hljs-punctuation">(</span>
+                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
+                name<span class="hljs-operator">=</span><span class="hljs-string">"Intermediate"</span><span class="hljs-punctuation">,</span>
+                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series2<span class="hljs-punctuation">,</span>
+                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ac87ff"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">6</span>
+            <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+            SeriesParams<span class="hljs-punctuation">(</span>
+                type<span class="hljs-operator">=</span><span class="hljs-string">"scatter"</span><span class="hljs-punctuation">,</span>
+                name<span class="hljs-operator">=</span><span class="hljs-string">"Deep"</span><span class="hljs-punctuation">,</span>
+                data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series3<span class="hljs-punctuation">,</span>
+                ItemStyleParams<span class="hljs-operator">=</span>ItemStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#ff5374"</span><span class="hljs-punctuation">,</span> opacity<span class="hljs-operator">=</span><span class="hljs-number">0.72</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+                symbolSize<span class="hljs-operator">=</span><span class="hljs-number">7</span>
+            <span class="hljs-punctuation">)</span>
+        <span class="hljs-punctuation">)</span>
+    <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     width<span class="hljs-operator">=</span><span class="hljs-number">480</span><span class="hljs-punctuation">,</span>
     height<span class="hljs-operator">=</span><span class="hljs-number">330</span><span class="hljs-punctuation">,</span>
     theme<span class="hljs-operator">=</span><span class="hljs-string">"nocturne"</span><span class="hljs-punctuation">,</span>
     animation<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span>
     backgroundColor<span class="hljs-operator">=</span><span class="hljs-string">"#071127"</span><span class="hljs-punctuation">,</span>
-    GraphicParams<span class="hljs-operator">=</span>GraphicParams<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>GraphicParams<span class="hljs-punctuation">(</span>
-        silent<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span>
-        StyleParams<span class="hljs-operator">=</span>StyleParams<span class="hljs-punctuation">(</span>align<span class="hljs-operator">=</span><span class="hljs-string">"left"</span><span class="hljs-punctuation">,</span> fill<span class="hljs-operator">=</span><span class="hljs-string">"#b5cbe8"</span><span class="hljs-punctuation">,</span> font<span class="hljs-operator">=</span><span class="hljs-string">"bold 17px Arial"</span><span class="hljs-punctuation">,</span> text<span class="hljs-operator">=</span><span class="hljs-string">"M5"</span><span class="hljs-punctuation">,</span> verticalAlign<span class="hljs-operator">=</span><span class="hljs-string">"top"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    GraphicParams<span class="hljs-operator">=</span>GraphicParams<span class="hljs-punctuation">(</span>
         type<span class="hljs-operator">=</span><span class="hljs-string">"text"</span><span class="hljs-punctuation">,</span>
-        x<span class="hljs-operator">=</span><span class="hljs-number">25</span><span class="hljs-punctuation">,</span>
-        y<span class="hljs-operator">=</span><span class="hljs-number">292</span><span class="hljs-punctuation">,</span>
-        z<span class="hljs-operator">=</span><span class="hljs-number">100</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> GraphicParams<span class="hljs-punctuation">(</span>
+        x<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>x<span class="hljs-punctuation">,</span>
+        y<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>y<span class="hljs-punctuation">,</span>
         silent<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span>
-        StyleParams<span class="hljs-operator">=</span>StyleParams<span class="hljs-punctuation">(</span>align<span class="hljs-operator">=</span><span class="hljs-string">"right"</span><span class="hljs-punctuation">,</span> fill<span class="hljs-operator">=</span><span class="hljs-string">"#b5cbe8"</span><span class="hljs-punctuation">,</span> font<span class="hljs-operator">=</span><span class="hljs-string">"bold 17px Arial"</span><span class="hljs-punctuation">,</span> text<span class="hljs-operator">=</span><span class="hljs-string">"M8"</span><span class="hljs-punctuation">,</span> verticalAlign<span class="hljs-operator">=</span><span class="hljs-string">"top"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"text"</span><span class="hljs-punctuation">,</span>
-        x<span class="hljs-operator">=</span><span class="hljs-number">455</span><span class="hljs-punctuation">,</span>
-        y<span class="hljs-operator">=</span><span class="hljs-number">292</span><span class="hljs-punctuation">,</span>
-        z<span class="hljs-operator">=</span><span class="hljs-number">100</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span> GraphicParams<span class="hljs-punctuation">(</span>
-        silent<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span>
-        StyleParams<span class="hljs-operator">=</span>StyleParams<span class="hljs-punctuation">(</span>align<span class="hljs-operator">=</span><span class="hljs-string">"right"</span><span class="hljs-punctuation">,</span> fill<span class="hljs-operator">=</span><span class="hljs-string">"#ff5374"</span><span class="hljs-punctuation">,</span> font<span class="hljs-operator">=</span><span class="hljs-string">"bold 16px Arial"</span><span class="hljs-punctuation">,</span> text<span class="hljs-operator">=</span><span class="hljs-string">"670 km"</span><span class="hljs-punctuation">,</span> verticalAlign<span class="hljs-operator">=</span><span class="hljs-string">"top"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"text"</span><span class="hljs-punctuation">,</span>
-        x<span class="hljs-operator">=</span><span class="hljs-number">448</span><span class="hljs-punctuation">,</span>
-        y<span class="hljs-operator">=</span><span class="hljs-number">250</span><span class="hljs-punctuation">,</span>
-        z<span class="hljs-operator">=</span><span class="hljs-number">100</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        StyleParams<span class="hljs-operator">=</span>StyleParams<span class="hljs-punctuation">(</span>
+            text<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>text<span class="hljs-punctuation">,</span>
+            align<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>align<span class="hljs-punctuation">,</span>
+            fill<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>fill<span class="hljs-punctuation">,</span>
+            font<span class="hljs-operator">=</span>labels<span class="hljs-operator">$</span>font<span class="hljs-punctuation">,</span>
+            verticalAlign<span class="hljs-operator">=</span><span class="hljs-string">"top"</span>
+        <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        z<span class="hljs-operator">=</span><span class="hljs-number">100</span>
+    <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     GridParams<span class="hljs-operator">=</span>GridParams<span class="hljs-punctuation">(</span>containLabel<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span> height<span class="hljs-operator">=</span><span class="hljs-number">179</span><span class="hljs-punctuation">,</span> left<span class="hljs-operator">=</span><span class="hljs-number">24</span><span class="hljs-punctuation">,</span> right<span class="hljs-operator">=</span><span class="hljs-number">24</span><span class="hljs-punctuation">,</span> top<span class="hljs-operator">=</span><span class="hljs-number">98</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     LegendParams<span class="hljs-operator">=</span>LegendParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     TitleParams<span class="hljs-operator">=</span>TitleParams<span class="hljs-punctuation">(</span>
+        text<span class="hljs-operator">=</span><span class="hljs-string">"Most quakes were shallow"</span><span class="hljs-punctuation">,</span>
         itemGap<span class="hljs-operator">=</span><span class="hljs-number">8</span><span class="hljs-punctuation">,</span>
         left<span class="hljs-operator">=</span><span class="hljs-number">17</span><span class="hljs-punctuation">,</span>
         subtext<span class="hljs-operator">=</span><span class="hljs-string">"USGS   /   83.5% were less than 70 km deep"</span><span class="hljs-punctuation">,</span>
         SubtextStyleParams<span class="hljs-operator">=</span>SubtextStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#b5cbe8"</span><span class="hljs-punctuation">,</span> fontSize<span class="hljs-operator">=</span><span class="hljs-number">16</span><span class="hljs-punctuation">,</span> fontWeight<span class="hljs-operator">=</span><span class="hljs-string">"bold"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        text<span class="hljs-operator">=</span><span class="hljs-string">"Most quakes were shallow"</span><span class="hljs-punctuation">,</span>
-        TextStyleParams<span class="hljs-operator">=</span>TextStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#f2f8ff"</span><span class="hljs-punctuation">,</span> fontSize<span class="hljs-operator">=</span><span class="hljs-number">24</span><span class="hljs-punctuation">,</span> fontWeight<span class="hljs-operator">=</span><span class="hljs-string">"bold"</span><span class="hljs-punctuation">,</span> textShadowBlur<span class="hljs-operator">=</span><span class="hljs-number">0</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        top<span class="hljs-operator">=</span><span class="hljs-number">11</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        TextStyleParams<span class="hljs-operator">=</span>TextStyleParams<span class="hljs-punctuation">(</span>
+            color<span class="hljs-operator">=</span><span class="hljs-string">"#f2f8ff"</span><span class="hljs-punctuation">,</span>
+            fontSize<span class="hljs-operator">=</span><span class="hljs-number">24</span><span class="hljs-punctuation">,</span>
+            fontWeight<span class="hljs-operator">=</span><span class="hljs-string">"bold"</span><span class="hljs-punctuation">,</span>
+            textShadowBlur<span class="hljs-operator">=</span><span class="hljs-number">0</span>
+        <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        top<span class="hljs-operator">=</span><span class="hljs-number">11</span>
+    <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     ToolboxParams<span class="hljs-operator">=</span>ToolboxParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     TooltipParams<span class="hljs-operator">=</span>TooltipParams<span class="hljs-punctuation">(</span>confine<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span> trigger<span class="hljs-operator">=</span><span class="hljs-string">"item"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-    XAxisParams<span class="hljs-operator">=</span>XAxisParams<span class="hljs-punctuation">(</span><span class="hljs-built_in">max</span><span class="hljs-operator">=</span><span class="hljs-number">8</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">min</span><span class="hljs-operator">=</span><span class="hljs-number">5</span><span class="hljs-punctuation">,</span> show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span> type<span class="hljs-operator">=</span><span class="hljs-string">"value"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-    YAxisParams<span class="hljs-operator">=</span>YAxisParams<span class="hljs-punctuation">(</span>inverse<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">max</span><span class="hljs-operator">=</span><span class="hljs-number">670</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">min</span><span class="hljs-operator">=</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span> type<span class="hljs-operator">=</span><span class="hljs-string">"value"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>
+    XAxisParams<span class="hljs-operator">=</span>XAxisParams<span class="hljs-punctuation">(</span>type<span class="hljs-operator">=</span><span class="hljs-string">"value"</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">max</span><span class="hljs-operator">=</span><span class="hljs-number">8</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">min</span><span class="hljs-operator">=</span><span class="hljs-number">5</span><span class="hljs-punctuation">,</span> show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    YAxisParams<span class="hljs-operator">=</span>YAxisParams<span class="hljs-punctuation">(</span>type<span class="hljs-operator">=</span><span class="hljs-string">"value"</span><span class="hljs-punctuation">,</span> inverse<span class="hljs-operator">=</span><span class="hljs-literal">TRUE</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">max</span><span class="hljs-operator">=</span><span class="hljs-number">670</span><span class="hljs-punctuation">,</span> <span class="hljs-built_in">min</span><span class="hljs-operator">=</span><span class="hljs-number">0</span><span class="hljs-punctuation">,</span> show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">)</span>
 Export<span class="hljs-punctuation">(</span>chart<span class="hljs-punctuation">,</span> <span class="hljs-string">"card-points-r"</span><span class="hljs-punctuation">)</span></code>

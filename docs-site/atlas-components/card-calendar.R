@@ -1,8 +1,14 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("card-calendar.json", simplifyVector = FALSE)
 
+labels <- marks$graphic
+
 chart <- NativeChart(
-    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(coordinateSystem="calendar", data=marks$series1, type="heatmap"))),
+    SeriesParams=SeriesParams(
+        type="heatmap",
+        coordinateSystem="calendar",
+        data=marks$series1
+    ),
     width=480,
     height=330,
     theme="nocturne",
@@ -18,50 +24,46 @@ chart <- NativeChart(
         right=24,
         SplitLineParams=SplitLineParams(show=FALSE),
         top=110,
-        YearLabelParams=YearLabelParams(show=FALSE)),
-    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
+        YearLabelParams=YearLabelParams(show=FALSE)
+    ),
+    GraphicParams=GraphicParams(
+        type="text",
+        x=labels$x,
+        y=292,
         silent=TRUE,
         StyleParams=StyleParams(
-            align="left",
-            fill="#b5cbe8",
-            font="bold 17px Arial",
-            text="Jan   \u00b7   NOAA",
-            verticalAlign="top"),
-        type="text",
-        x=25,
-        y=292,
-        z=100), GraphicParams(
-        silent=TRUE,
-        StyleParams=StyleParams(align="right", fill="#b5cbe8", font="bold 17px Arial", text="Dec", verticalAlign="top"),
-        type="text",
-        x=455,
-        y=292,
-        z=100), GraphicParams(
-        silent=TRUE,
-        StyleParams=StyleParams(
-            align="center",
-            fill="#ffc75a",
-            font="bold 16px Arial",
-            text="\u22125\u00b0C \u2192 37\u00b0C",
-            verticalAlign="top"),
-        type="text",
-        x=240,
-        y=292,
-        z=100))),
+            text=labels$text,
+            align=labels$align,
+            fill=labels$fill,
+            font=labels$font,
+            verticalAlign="top"
+        ),
+        z=100
+    ),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
+        text="June 24 hit 37.2\u00b0C",
         itemGap=8,
         left=17,
         subtext="Central Park   /   Daily highs in 2025",
         SubtextStyleParams=SubtextStyleParams(color="#b5cbe8", fontSize=16, fontWeight="bold"),
-        text="June 24 hit 37.2\u00b0C",
-        TextStyleParams=TextStyleParams(color="#f2f8ff", fontSize=24, fontWeight="bold", textShadowBlur=0),
-        top=11),
+        TextStyleParams=TextStyleParams(
+            color="#f2f8ff",
+            fontSize=24,
+            fontWeight="bold",
+            textShadowBlur=0
+        ),
+        top=11
+    ),
     ToolboxParams=ToolboxParams(show=FALSE),
     TooltipParams=TooltipParams(confine=TRUE, trigger="item"),
     VisualMapParams=VisualMapParams(
-        InRangeParams=InRangeParams(color=list("#546dff", "#51baff", "#54f4cf", "#ffc75a", "#ff5374")),
+        InRangeParams=InRangeParams(
+            color=list("#546dff", "#51baff", "#54f4cf", "#ffc75a", "#ff5374")
+        ),
         max=37.2,
         min=-5,
-        show=FALSE))
+        show=FALSE
+    )
+)
 Export(chart, "card-calendar-r")

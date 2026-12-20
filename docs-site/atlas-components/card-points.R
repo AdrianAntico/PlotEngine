@@ -1,59 +1,72 @@
 library(PlotEngine)
 marks <- jsonlite::read_json("card-points.json", simplifyVector = FALSE)
 
+labels <- marks$graphic
+
 chart <- NativeChart(
-    SeriesParams=SeriesParams(ComponentsParams=ComponentsParams(SeriesParams(
-        data=marks$series1,
-        ItemStyleParams=ItemStyleParams(color="#51baff", opacity=0.72),
-        name="Shallow",
-        symbolSize=5,
-        type="scatter"), SeriesParams(
-        data=marks$series2,
-        ItemStyleParams=ItemStyleParams(color="#ac87ff", opacity=0.72),
-        name="Intermediate",
-        symbolSize=6,
-        type="scatter"), SeriesParams(
-        data=marks$series3,
-        ItemStyleParams=ItemStyleParams(color="#ff5374", opacity=0.72),
-        name="Deep",
-        symbolSize=7,
-        type="scatter"))),
+    SeriesParams=SeriesParams(
+        ComponentsParams=ComponentsParams(
+            SeriesParams(
+                type="scatter",
+                name="Shallow",
+                data=marks$series1,
+                ItemStyleParams=ItemStyleParams(color="#51baff", opacity=0.72),
+                symbolSize=5
+            ),
+            SeriesParams(
+                type="scatter",
+                name="Intermediate",
+                data=marks$series2,
+                ItemStyleParams=ItemStyleParams(color="#ac87ff", opacity=0.72),
+                symbolSize=6
+            ),
+            SeriesParams(
+                type="scatter",
+                name="Deep",
+                data=marks$series3,
+                ItemStyleParams=ItemStyleParams(color="#ff5374", opacity=0.72),
+                symbolSize=7
+            )
+        )
+    ),
     width=480,
     height=330,
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=GraphicParams(ComponentsParams=ComponentsParams(GraphicParams(
-        silent=TRUE,
-        StyleParams=StyleParams(align="left", fill="#b5cbe8", font="bold 17px Arial", text="M5", verticalAlign="top"),
+    GraphicParams=GraphicParams(
         type="text",
-        x=25,
-        y=292,
-        z=100), GraphicParams(
+        x=labels$x,
+        y=labels$y,
         silent=TRUE,
-        StyleParams=StyleParams(align="right", fill="#b5cbe8", font="bold 17px Arial", text="M8", verticalAlign="top"),
-        type="text",
-        x=455,
-        y=292,
-        z=100), GraphicParams(
-        silent=TRUE,
-        StyleParams=StyleParams(align="right", fill="#ff5374", font="bold 16px Arial", text="670 km", verticalAlign="top"),
-        type="text",
-        x=448,
-        y=250,
-        z=100))),
+        StyleParams=StyleParams(
+            text=labels$text,
+            align=labels$align,
+            fill=labels$fill,
+            font=labels$font,
+            verticalAlign="top"
+        ),
+        z=100
+    ),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
+        text="Most quakes were shallow",
         itemGap=8,
         left=17,
         subtext="USGS   /   83.5% were less than 70 km deep",
         SubtextStyleParams=SubtextStyleParams(color="#b5cbe8", fontSize=16, fontWeight="bold"),
-        text="Most quakes were shallow",
-        TextStyleParams=TextStyleParams(color="#f2f8ff", fontSize=24, fontWeight="bold", textShadowBlur=0),
-        top=11),
+        TextStyleParams=TextStyleParams(
+            color="#f2f8ff",
+            fontSize=24,
+            fontWeight="bold",
+            textShadowBlur=0
+        ),
+        top=11
+    ),
     ToolboxParams=ToolboxParams(show=FALSE),
     TooltipParams=TooltipParams(confine=TRUE, trigger="item"),
-    XAxisParams=XAxisParams(max=8, min=5, show=FALSE, type="value"),
-    YAxisParams=YAxisParams(inverse=TRUE, max=670, min=0, show=FALSE, type="value"))
+    XAxisParams=XAxisParams(type="value", max=8, min=5, show=FALSE),
+    YAxisParams=YAxisParams(type="value", inverse=TRUE, max=670, min=0, show=FALSE)
+)
 Export(chart, "card-points-r")

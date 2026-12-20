@@ -73,3 +73,20 @@ test_that("Atlas graphics require matching constructors for computed collections
  expect_error(ComponentsParams(marks[[1]],items=marks))
  expect_error(GraphicParams(type="text", ComponentsParams=ComponentsParams(items=marks)))
 })
+
+test_that("text marks broadcast only scalars and preserve order", {
+ labels <- function(y) NativeChart(
+  SeriesParams = SeriesParams(type="line", data=list(c(0,1), c(1,2))),
+  GraphicParams = GraphicParams(
+   type="text", x=c(25,50), y=y,
+   StyleParams = StyleParams(text=c("West","East"), fill="#5588ff")
+  )
+ )
+ rows <- PlotOption(labels(15))$graphic
+ expect_equal(vapply(rows, function(row) row$x, numeric(1)), c(25,50))
+ expect_equal(vapply(rows, function(row) row$y, numeric(1)), c(15,15))
+ expect_equal(vapply(rows, function(row) row$style$text, character(1)), c("West","East"))
+ expect_equal(vapply(rows, function(row) row$style$fill, character(1)), rep("#5588ff",2))
+ expect_error(labels(1:3), "equal lengths")
+ expect_error(labels(perTarget(values=list(unknown=15))), "positional")
+})

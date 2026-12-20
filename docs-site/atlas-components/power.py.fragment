@@ -4,12 +4,16 @@
 <span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">"power.json"</span>, encoding=<span class="hljs-string">"utf-8"</span>) <span class="hljs-keyword">as</span> f:
     marks = json.load(f)
 
+links1 = marks[<span class="hljs-string">"links1"</span>]
+
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
-        LinksParams=pe.LinksParams(ComponentsParams=pe.ComponentsParams(items=[
-            pe.LinksParams(source=row[<span class="hljs-string">"source"</span>], target=row[<span class="hljs-string">"target"</span>], value=row[<span class="hljs-string">"value"</span>])
-            <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
-        ])),
+    SeriesParams=pe.SeriesParams(
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'sankey'</span>,
+        LinksParams=pe.LinksParams(
+            source=pe.perTarget(values=links1[<span class="hljs-string">"source"</span>]),
+            target=pe.perTarget(values=links1[<span class="hljs-string">"target"</span>]),
+            value=pe.perTarget(values=links1[<span class="hljs-string">"value"</span>])
+        ),
         bottom=<span class="hljs-number">38</span>,
         data=marks[<span class="hljs-string">"series1"</span>],
         draggable=<span class="hljs-literal">False</span>,
@@ -19,8 +23,8 @@ chart = pe.NativeChart(
         nodeGap=<span class="hljs-number">26</span>,
         nodeWidth=<span class="hljs-number">12</span>,
         right=<span class="hljs-number">244</span>,
-        top=<span class="hljs-number">114</span>,
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'sankey'</span>))),
+        top=<span class="hljs-number">114</span>
+    ),
     width=<span class="hljs-string">'100%'</span>,
     height=<span class="hljs-number">625</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
@@ -28,12 +32,14 @@ chart = pe.NativeChart(
     backgroundColor=<span class="hljs-string">'#071127'</span>,
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
+        text=<span class="hljs-string">'What powered the world in 2025?'</span>,
         itemGap=<span class="hljs-number">3</span>,
         left=<span class="hljs-number">16</span>,
         subtext=<span class="hljs-string">'31,772 TWh generated   /   Share by source group   /   Generation by source in TWh'</span>,
         SubtextStyleParams=pe.SubtextStyleParams(color=<span class="hljs-string">'#b2c9ef'</span>, fontFamily=<span class="hljs-string">'Arial'</span>, fontSize=<span class="hljs-number">15</span>),
-        text=<span class="hljs-string">'What powered the world in 2025?'</span>,
         TextStyleParams=pe.TextStyleParams(color=<span class="hljs-string">'#f0f7ff'</span>, fontFamily=<span class="hljs-string">'Arial'</span>, fontSize=<span class="hljs-number">23</span>),
-        top=<span class="hljs-number">12</span>),
-    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>))
+        top=<span class="hljs-number">12</span>
+    ),
+    ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>)
+)
 pe.Export(chart, <span class="hljs-string">"power-python"</span>)</code>

@@ -1,11 +1,16 @@
 <code class="language-r">library<span class="hljs-punctuation">(</span>PlotEngine<span class="hljs-punctuation">)</span>
 marks <span class="hljs-operator">&lt;-</span> jsonlite<span class="hljs-operator">::</span>read_json<span class="hljs-punctuation">(</span><span class="hljs-string">"power.json"</span><span class="hljs-punctuation">,</span> simplifyVector <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span>
 
+links1 <span class="hljs-operator">&lt;-</span> marks<span class="hljs-operator">$</span>links1
+
 chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punctuation">(</span>
-    SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>SeriesParams<span class="hljs-punctuation">(</span>
-        LinksParams<span class="hljs-operator">=</span>LinksParams<span class="hljs-punctuation">(</span>ComponentsParams<span class="hljs-operator">=</span>ComponentsParams<span class="hljs-punctuation">(</span>items<span class="hljs-operator">=</span>lapply<span class="hljs-punctuation">(</span>marks<span class="hljs-operator">$</span>links1<span class="hljs-punctuation">,</span> <span class="hljs-keyword">function</span><span class="hljs-punctuation">(</span>row<span class="hljs-punctuation">)</span> <span class="hljs-punctuation">{</span>
-            LinksParams<span class="hljs-punctuation">(</span>source<span class="hljs-operator">=</span>row<span class="hljs-operator">$</span>source<span class="hljs-punctuation">,</span> target<span class="hljs-operator">=</span>row<span class="hljs-operator">$</span>target<span class="hljs-punctuation">,</span> value<span class="hljs-operator">=</span>row<span class="hljs-operator">$</span>value<span class="hljs-punctuation">)</span>
-        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    SeriesParams<span class="hljs-operator">=</span>SeriesParams<span class="hljs-punctuation">(</span>
+        type<span class="hljs-operator">=</span><span class="hljs-string">"sankey"</span><span class="hljs-punctuation">,</span>
+        LinksParams<span class="hljs-operator">=</span>LinksParams<span class="hljs-punctuation">(</span>
+            source<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>source<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+            target<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>target<span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+            value<span class="hljs-operator">=</span>perTarget<span class="hljs-punctuation">(</span>values<span class="hljs-operator">=</span>links1<span class="hljs-operator">$</span>value<span class="hljs-punctuation">)</span>
+        <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
         bottom<span class="hljs-operator">=</span><span class="hljs-number">38</span><span class="hljs-punctuation">,</span>
         data<span class="hljs-operator">=</span>marks<span class="hljs-operator">$</span>series1<span class="hljs-punctuation">,</span>
         draggable<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">,</span>
@@ -15,8 +20,8 @@ chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punc
         nodeGap<span class="hljs-operator">=</span><span class="hljs-number">26</span><span class="hljs-punctuation">,</span>
         nodeWidth<span class="hljs-operator">=</span><span class="hljs-number">12</span><span class="hljs-punctuation">,</span>
         right<span class="hljs-operator">=</span><span class="hljs-number">244</span><span class="hljs-punctuation">,</span>
-        top<span class="hljs-operator">=</span><span class="hljs-number">114</span><span class="hljs-punctuation">,</span>
-        type<span class="hljs-operator">=</span><span class="hljs-string">"sankey"</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+        top<span class="hljs-operator">=</span><span class="hljs-number">114</span>
+    <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     width<span class="hljs-operator">=</span><span class="hljs-string">"100%"</span><span class="hljs-punctuation">,</span>
     height<span class="hljs-operator">=</span><span class="hljs-number">625</span><span class="hljs-punctuation">,</span>
     theme<span class="hljs-operator">=</span><span class="hljs-string">"nocturne"</span><span class="hljs-punctuation">,</span>
@@ -24,12 +29,14 @@ chart <span class="hljs-operator">&lt;-</span> NativeChart<span class="hljs-punc
     backgroundColor<span class="hljs-operator">=</span><span class="hljs-string">"#071127"</span><span class="hljs-punctuation">,</span>
     LegendParams<span class="hljs-operator">=</span>LegendParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
     TitleParams<span class="hljs-operator">=</span>TitleParams<span class="hljs-punctuation">(</span>
+        text<span class="hljs-operator">=</span><span class="hljs-string">"What powered the world in 2025?"</span><span class="hljs-punctuation">,</span>
         itemGap<span class="hljs-operator">=</span><span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
         left<span class="hljs-operator">=</span><span class="hljs-number">16</span><span class="hljs-punctuation">,</span>
         subtext<span class="hljs-operator">=</span><span class="hljs-string">"31,772 TWh generated   /   Share by source group   /   Generation by source in TWh"</span><span class="hljs-punctuation">,</span>
         SubtextStyleParams<span class="hljs-operator">=</span>SubtextStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#b2c9ef"</span><span class="hljs-punctuation">,</span> fontFamily<span class="hljs-operator">=</span><span class="hljs-string">"Arial"</span><span class="hljs-punctuation">,</span> fontSize<span class="hljs-operator">=</span><span class="hljs-number">15</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        text<span class="hljs-operator">=</span><span class="hljs-string">"What powered the world in 2025?"</span><span class="hljs-punctuation">,</span>
         TextStyleParams<span class="hljs-operator">=</span>TextStyleParams<span class="hljs-punctuation">(</span>color<span class="hljs-operator">=</span><span class="hljs-string">"#f0f7ff"</span><span class="hljs-punctuation">,</span> fontFamily<span class="hljs-operator">=</span><span class="hljs-string">"Arial"</span><span class="hljs-punctuation">,</span> fontSize<span class="hljs-operator">=</span><span class="hljs-number">23</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-        top<span class="hljs-operator">=</span><span class="hljs-number">12</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
-    ToolboxParams<span class="hljs-operator">=</span>ToolboxParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>
+        top<span class="hljs-operator">=</span><span class="hljs-number">12</span>
+    <span class="hljs-punctuation">)</span><span class="hljs-punctuation">,</span>
+    ToolboxParams<span class="hljs-operator">=</span>ToolboxParams<span class="hljs-punctuation">(</span>show<span class="hljs-operator">=</span><span class="hljs-literal">FALSE</span><span class="hljs-punctuation">)</span>
+<span class="hljs-punctuation">)</span>
 Export<span class="hljs-punctuation">(</span>chart<span class="hljs-punctuation">,</span> <span class="hljs-string">"power-r"</span><span class="hljs-punctuation">)</span></code>

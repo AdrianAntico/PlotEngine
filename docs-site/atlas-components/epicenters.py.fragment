@@ -5,16 +5,40 @@
     marks = json.load(f)
 
 chart = pe.NativeChart(
-    SeriesParams=pe.SeriesParams(ComponentsParams=pe.ComponentsParams(pe.SeriesParams(
-        data=marks[<span class="hljs-string">"series1"</span>],
-        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">'#64e5ff'</span>, opacity=<span class="hljs-number">0.84</span>, shadowBlur=<span class="hljs-number">8</span>, shadowColor=<span class="hljs-string">'#64e5ff'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>), pe.SeriesParams(
-        data=marks[<span class="hljs-string">"series2"</span>],
-        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">'#a07aff'</span>, opacity=<span class="hljs-number">0.84</span>, shadowBlur=<span class="hljs-number">8</span>, shadowColor=<span class="hljs-string">'#a07aff'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>), pe.SeriesParams(
-        data=marks[<span class="hljs-string">"series3"</span>],
-        ItemStyleParams=pe.ItemStyleParams(color=<span class="hljs-string">'#ff5889'</span>, opacity=<span class="hljs-number">0.84</span>, shadowBlur=<span class="hljs-number">8</span>, shadowColor=<span class="hljs-string">'#ff5889'</span>),
-        <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>))),
+    SeriesParams=pe.SeriesParams(
+        ComponentsParams=pe.ComponentsParams(
+            pe.SeriesParams(
+                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
+                data=marks[<span class="hljs-string">"series1"</span>],
+                ItemStyleParams=pe.ItemStyleParams(
+                    color=<span class="hljs-string">'#64e5ff'</span>,
+                    opacity=<span class="hljs-number">0.84</span>,
+                    shadowBlur=<span class="hljs-number">8</span>,
+                    shadowColor=<span class="hljs-string">'#64e5ff'</span>
+                )
+            ),
+            pe.SeriesParams(
+                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
+                data=marks[<span class="hljs-string">"series2"</span>],
+                ItemStyleParams=pe.ItemStyleParams(
+                    color=<span class="hljs-string">'#a07aff'</span>,
+                    opacity=<span class="hljs-number">0.84</span>,
+                    shadowBlur=<span class="hljs-number">8</span>,
+                    shadowColor=<span class="hljs-string">'#a07aff'</span>
+                )
+            ),
+            pe.SeriesParams(
+                <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>,
+                data=marks[<span class="hljs-string">"series3"</span>],
+                ItemStyleParams=pe.ItemStyleParams(
+                    color=<span class="hljs-string">'#ff5889'</span>,
+                    opacity=<span class="hljs-number">0.84</span>,
+                    shadowBlur=<span class="hljs-number">8</span>,
+                    shadowColor=<span class="hljs-string">'#ff5889'</span>
+                )
+            )
+        )
+    ),
     width=<span class="hljs-string">'100%'</span>,
     height=<span class="hljs-number">470</span>,
     theme=<span class="hljs-string">'nocturne'</span>,
@@ -23,14 +47,16 @@ chart = pe.NativeChart(
     GridParams=pe.GridParams(bottom=<span class="hljs-number">15</span>, left=<span class="hljs-number">25</span>, right=<span class="hljs-number">25</span>, top=<span class="hljs-number">77</span>),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
+        text=<span class="hljs-string">'The Pacific Ring of Fire'</span>,
         itemGap=<span class="hljs-number">3</span>,
         left=<span class="hljs-number">16</span>,
         subtext=<span class="hljs-string">'2,031 earthquakes worldwide  /  Magnitude 5 and above  /  Nov 2025 – Oct 2026'</span>,
         SubtextStyleParams=pe.SubtextStyleParams(color=<span class="hljs-string">'#b2c9ef'</span>, fontFamily=<span class="hljs-string">'Arial'</span>, fontSize=<span class="hljs-number">15</span>),
-        text=<span class="hljs-string">'The Pacific Ring of Fire'</span>,
         TextStyleParams=pe.TextStyleParams(color=<span class="hljs-string">'#f0f7ff'</span>, fontFamily=<span class="hljs-string">'Arial'</span>, fontSize=<span class="hljs-number">23</span>),
-        top=<span class="hljs-number">12</span>),
+        top=<span class="hljs-number">12</span>
+    ),
     ToolboxParams=pe.ToolboxParams(show=<span class="hljs-literal">False</span>),
-    XAxisParams=pe.XAxisParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">360</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>),
-    YAxisParams=pe.YAxisParams(<span class="hljs-built_in">max</span>=<span class="hljs-number">80</span>, <span class="hljs-built_in">min</span>=-<span class="hljs-number">75</span>, show=<span class="hljs-literal">False</span>, <span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>))
+    XAxisParams=pe.XAxisParams(<span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>, <span class="hljs-built_in">max</span>=<span class="hljs-number">360</span>, <span class="hljs-built_in">min</span>=<span class="hljs-number">0</span>, show=<span class="hljs-literal">False</span>),
+    YAxisParams=pe.YAxisParams(<span class="hljs-built_in">type</span>=<span class="hljs-string">'value'</span>, <span class="hljs-built_in">max</span>=<span class="hljs-number">80</span>, <span class="hljs-built_in">min</span>=-<span class="hljs-number">75</span>, show=<span class="hljs-literal">False</span>)
+)
 pe.Export(chart, <span class="hljs-string">"epicenters-python"</span>)</code>

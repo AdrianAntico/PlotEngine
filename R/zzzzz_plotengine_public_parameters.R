@@ -22,6 +22,22 @@
  if(inherits(value,'pe_per_target'))return(all(vapply(value$values,.pe_public_typed,logical(1),name,field)))
  FALSE
 }
+.pe_expand_marks <- function(config) {
+ # Native arrays are data. Only positional assignments determine the count.
+ sizes <- function(node) {
+  if(inherits(node,"pe_per_target")) {
+   if(!is.null(names(node$values)))stop("Repeated marks require positional columns, not named targets",call.=FALSE)
+   return(length(node$values))
+  }
+  if(inherits(node,"pe_configuration"))return(unlist(lapply(node,sizes),use.names=FALSE))
+  NULL
+ }
+ counts <- unique(sizes(config))
+ if(!length(counts))return(config)
+ if(length(counts)!=1L)stop("Repeated mark columns must have equal lengths",call.=FALSE)
+ indices <- seq_len(counts)
+ ComponentsParams(items=lapply(indices,function(i).pe_resolve_target(config,indices,i)))$items
+}
 .pe_public_lower_typed <- function(value) {
  if(inherits(value,'pe_collection_config'))value<-value$group
  if(inherits(value,'pe_per_target'))return(perTarget(lapply(value$values,.pe_public_lower_typed)))
@@ -66,7 +82,10 @@
    out[native]<-list(value);assigned[[native]]<-key;next
   }
   if(mode=='params'&&!.pe_public_typed(value,field$constructor,field))stop(key,' requires matching ',key,' values with its declared cardinality',call.=FALSE)
-  if(mode=='params')value<-if(name=='axis')value else .pe_public_lower_typed(value)
+  if(mode=='params'&&name!='axis'){
+   value<-.pe_public_lower_typed(value)
+   if(isTRUE(field$array)&&field$constructor%in%c('graphic','links','edges')&&inherits(value,'pe_configuration'))value<-.pe_expand_marks(value)
+  }
   if(mode=='js'&&!.pe_public_js(value))stop(key,' requires JS(...); callback trust is still required',call.=FALSE)
   if(mode=='ordinary'&&is.list(value)&&!inherits(value,'pe_per_target')&&!is.null(names(value))&&any(vapply(fields,function(f)identical(f$kind,'params')&&identical(f$native,native),logical(1)))&&!native%in%c('data','source','value','dimensions','encode')){
    ctor<-.vi_cfg_record("parameters", name)
