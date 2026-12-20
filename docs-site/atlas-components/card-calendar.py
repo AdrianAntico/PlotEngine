@@ -22,12 +22,35 @@ chart = pe.NativeChart(
         SplitLineParams=pe.SplitLineParams(show=False),
         top=110,
         YearLabelParams=pe.YearLabelParams(show=False)),
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#b5cbe8',
+            font='bold 17px Arial',
+            text='Jan   ·   NOAA',
+            verticalAlign='top'),
+        type='text',
+        x=25,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='right', fill='#b5cbe8', font='bold 17px Arial', text='Dec', verticalAlign='top'),
+        type='text',
+        x=455,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='center',
+            fill='#ffc75a',
+            font='bold 16px Arial',
+            text='−5°C → 37°C',
+            verticalAlign='top'),
+        type='text',
+        x=240,
+        y=292,
+        z=100)),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

@@ -22,12 +22,24 @@ chart = pe.NativeChart(
     theme=<span class="hljs-string">'nocturne'</span>,
     animation=<span class="hljs-literal">False</span>,
     backgroundColor=<span class="hljs-string">'#071127'</span>,
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> row.items() <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">'style'</span>,)},
-            **({<span class="hljs-string">"StyleParams"</span>: pe.StyleParams(**row[<span class="hljs-string">"style"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"style"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
-        ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=<span class="hljs-literal">True</span>,
+        StyleParams=pe.StyleParams(
+            align=<span class="hljs-string">'left'</span>,
+            fill=<span class="hljs-string">'#ac87ff'</span>,
+            font=<span class="hljs-string">'bold 16px Arial'</span>,
+            text=<span class="hljs-string">'East Asia &amp; Pacific'</span>,
+            verticalAlign=<span class="hljs-string">'top'</span>),
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+        x=<span class="hljs-number">24</span>,
+        y=<span class="hljs-number">292</span>,
+        z=<span class="hljs-number">100</span>), pe.GraphicParams(
+        silent=<span class="hljs-literal">True</span>,
+        StyleParams=pe.StyleParams(align=<span class="hljs-string">'right'</span>, fill=<span class="hljs-string">'#4e5eda'</span>, font=<span class="hljs-string">'bold 16px Arial'</span>, text=<span class="hljs-string">'South Asia'</span>, verticalAlign=<span class="hljs-string">'top'</span>),
+        <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+        x=<span class="hljs-number">450</span>,
+        y=<span class="hljs-number">292</span>,
+        z=<span class="hljs-number">100</span>)),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),
     TitleParams=pe.TitleParams(
         itemGap=<span class="hljs-number">8</span>,

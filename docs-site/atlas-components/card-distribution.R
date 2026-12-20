@@ -20,13 +20,46 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#bed1e8",
+            font="bold 16px Arial",
+            text="\u221215\u00b0C",
+            verticalAlign="top"),
+        type="text",
+        x=23,
+        y=290,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#51baff",
+            font="bold 17px Arial",
+            text="Jan\u2013Mar",
+            verticalAlign="top"),
+        type="text",
+        x=115,
+        y=290,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#ffc75a",
+            font="bold 17px Arial",
+            text="Jul\u2013Sep",
+            verticalAlign="top"),
+        type="text",
+        x=260,
+        y=290,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="right", fill="#bed1e8", font="bold 16px Arial", text="45\u00b0C", verticalAlign="top"),
+        type="text",
+        x=456,
+        y=290,
+        z=100)),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

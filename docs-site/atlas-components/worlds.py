@@ -7,10 +7,21 @@ with open("worlds.json", encoding="utf-8") as f:
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(*(
         pe.SeriesParams(
-            **{key: value for key, value in row.items() if key not in ('itemStyle', 'lineStyle')},
-            **({"ItemStyleParams": pe.ItemStyleParams(**row["itemStyle"])} if "itemStyle" in row else {}),
-            **({"LineStyleParams": pe.LineStyleParams(**row["lineStyle"])} if "lineStyle" in row else {}),
-        ) for row in marks["series"]
+            data=row["data"],
+            LineStyleParams=pe.LineStyleParams(
+                color=row["lineStyle"]["color"],
+                opacity=row["lineStyle"]["opacity"],
+                shadowBlur=0,
+                shadowColor=row["lineStyle"]["shadowColor"],
+                width=row["lineStyle"]["width"]),
+            showSymbol=False,
+            type='line') if row["type"] == "line" else
+        pe.SeriesParams(
+            data=row["data"],
+            ItemStyleParams=pe.ItemStyleParams(color=row["itemStyle"]["color"], opacity=0.62),
+            symbolSize=4,
+            type='scatter')
+        for row in marks["series"]
     )),
     width=510,
     height=445,
@@ -19,9 +30,18 @@ chart = pe.NativeChart(
     backgroundColor='#071127',
     GraphicParams=pe.ComponentsParams(*(
         pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
+            silent=True,
+            StyleParams=pe.StyleParams(
+                align=row["style"]["align"],
+                fill=row["style"]["fill"],
+                font=row["style"]["font"],
+                text=row["style"]["text"],
+                verticalAlign='top'),
+            type='text',
+            x=row["x"],
+            y=row["y"],
+            z=100)
+        for row in marks["graphic"]
     )),
     GridParams=pe.GridParams(containLabel=False, height=445, left=0, top=0, width=510),
     LegendParams=pe.LegendParams(show=False),

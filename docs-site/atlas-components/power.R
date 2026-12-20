@@ -4,7 +4,7 @@ marks <- jsonlite::read_json("power.json", simplifyVector = FALSE)
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
         LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
-            do.call(LinksParams, row)
+            LinksParams(source=row$source, target=row$target, value=row$value)
         })),
         bottom=38,
         data=marks$series1,

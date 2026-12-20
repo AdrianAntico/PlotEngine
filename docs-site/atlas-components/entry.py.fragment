@@ -7,10 +7,30 @@
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(*(
         pe.SeriesParams(
-            **{key: value <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> row.items() <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">'itemStyle'</span>, <span class="hljs-string">'lineStyle'</span>)},
-            **({<span class="hljs-string">"ItemStyleParams"</span>: pe.ItemStyleParams(**row[<span class="hljs-string">"itemStyle"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"itemStyle"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
-            **({<span class="hljs-string">"LineStyleParams"</span>: pe.LineStyleParams(**row[<span class="hljs-string">"lineStyle"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"lineStyle"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
-        ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"series"</span>]
+            data=row[<span class="hljs-string">"data"</span>],
+            LineStyleParams=pe.LineStyleParams(
+                color=row[<span class="hljs-string">"lineStyle"</span>][<span class="hljs-string">"color"</span>],
+                opacity=row[<span class="hljs-string">"lineStyle"</span>][<span class="hljs-string">"opacity"</span>],
+                shadowBlur=<span class="hljs-number">0</span>,
+                shadowColor=row[<span class="hljs-string">"lineStyle"</span>][<span class="hljs-string">"shadowColor"</span>],
+                width=row[<span class="hljs-string">"lineStyle"</span>][<span class="hljs-string">"width"</span>]),
+            showSymbol=<span class="hljs-literal">False</span>,
+            <span class="hljs-built_in">type</span>=<span class="hljs-string">'line'</span>) <span class="hljs-keyword">if</span> row[<span class="hljs-string">"type"</span>] == <span class="hljs-string">"line"</span> <span class="hljs-keyword">else</span>
+        pe.SeriesParams(
+            coordinateSystem=<span class="hljs-string">'cartesian2d'</span>,
+            data=row[<span class="hljs-string">"data"</span>],
+            LineStyleParams=pe.LineStyleParams(color=<span class="hljs-string">'#5893bb'</span>, opacity=<span class="hljs-number">0.62</span>, width=<span class="hljs-number">0.85</span>),
+            <span class="hljs-built_in">type</span>=<span class="hljs-string">'lines'</span>) <span class="hljs-keyword">if</span> row[<span class="hljs-string">"type"</span>] == <span class="hljs-string">"lines"</span> <span class="hljs-keyword">else</span>
+        pe.SeriesParams(
+            data=row[<span class="hljs-string">"data"</span>],
+            ItemStyleParams=pe.ItemStyleParams(
+                color=row[<span class="hljs-string">"itemStyle"</span>][<span class="hljs-string">"color"</span>],
+                opacity=<span class="hljs-number">0.85</span>,
+                shadowBlur=row[<span class="hljs-string">"itemStyle"</span>][<span class="hljs-string">"shadowBlur"</span>],
+                shadowColor=row[<span class="hljs-string">"itemStyle"</span>][<span class="hljs-string">"shadowColor"</span>]),
+            symbolSize=row[<span class="hljs-string">"symbolSize"</span>],
+            <span class="hljs-built_in">type</span>=<span class="hljs-string">'scatter'</span>)
+        <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"series"</span>]
     )),
     width=<span class="hljs-number">1040</span>,
     height=<span class="hljs-number">570</span>,
@@ -19,9 +39,18 @@ chart = pe.NativeChart(
     backgroundColor=<span class="hljs-string">'#071127'</span>,
     GraphicParams=pe.ComponentsParams(*(
         pe.GraphicParams(
-            **{key: value <span class="hljs-keyword">for</span> key, value <span class="hljs-keyword">in</span> row.items() <span class="hljs-keyword">if</span> key <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> (<span class="hljs-string">'style'</span>,)},
-            **({<span class="hljs-string">"StyleParams"</span>: pe.StyleParams(**row[<span class="hljs-string">"style"</span>])} <span class="hljs-keyword">if</span> <span class="hljs-string">"style"</span> <span class="hljs-keyword">in</span> row <span class="hljs-keyword">else</span> {}),
-        ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
+            silent=<span class="hljs-literal">True</span>,
+            StyleParams=pe.StyleParams(
+                align=<span class="hljs-string">'left'</span>,
+                fill=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"fill"</span>],
+                font=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"font"</span>],
+                text=row[<span class="hljs-string">"style"</span>][<span class="hljs-string">"text"</span>],
+                verticalAlign=<span class="hljs-string">'top'</span>),
+            <span class="hljs-built_in">type</span>=<span class="hljs-string">'text'</span>,
+            x=row[<span class="hljs-string">"x"</span>],
+            y=row[<span class="hljs-string">"y"</span>],
+            z=<span class="hljs-number">100</span>)
+        <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"graphic"</span>]
     )),
     GridParams=pe.GridParams(containLabel=<span class="hljs-literal">False</span>, height=<span class="hljs-number">570</span>, left=<span class="hljs-number">0</span>, top=<span class="hljs-number">0</span>, width=<span class="hljs-number">1040</span>),
     LegendParams=pe.LegendParams(show=<span class="hljs-literal">False</span>),

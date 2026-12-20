@@ -13,11 +13,18 @@ chart <- NativeChart(
     animation=FALSE,
     backgroundColor="#071127",
     GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
+        GraphicParams(
+            silent=TRUE,
+            StyleParams=StyleParams(
+                align=row$style$align,
+                fill=row$style$fill,
+                font=row$style$font,
+                text=row$style$text,
+                verticalAlign="top"),
+            type="text",
+            x=row$x,
+            y=row$y,
+            z=100)
     })),
     Grid3DParams=Grid3DParams(
         boxDepth=94,

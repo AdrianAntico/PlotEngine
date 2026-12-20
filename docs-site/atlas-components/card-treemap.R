@@ -19,13 +19,24 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#ac87ff",
+            font="bold 16px Arial",
+            text="East Asia & Pacific",
+            verticalAlign="top"),
+        type="text",
+        x=24,
+        y=292,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="right", fill="#4e5eda", font="bold 16px Arial", text="South Asia", verticalAlign="top"),
+        type="text",
+        x=450,
+        y=292,
+        z=100)),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

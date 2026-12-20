@@ -23,12 +23,31 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#bed1e8', font='bold 16px Arial', text='−15°C', verticalAlign='top'),
+        type='text',
+        x=23,
+        y=290,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#51baff', font='bold 17px Arial', text='Jan–Mar', verticalAlign='top'),
+        type='text',
+        x=115,
+        y=290,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#ffc75a', font='bold 17px Arial', text='Jul–Sep', verticalAlign='top'),
+        type='text',
+        x=260,
+        y=290,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='right', fill='#bed1e8', font='bold 16px Arial', text='45°C', verticalAlign='top'),
+        type='text',
+        x=456,
+        y=290,
+        z=100)),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

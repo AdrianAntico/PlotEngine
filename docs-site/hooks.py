@@ -132,6 +132,8 @@ def on_post_build(config):
         code_display.render(Path(config.site_dir))
         compile_site = runpy.run_path(str(SITE/"explorer_build.py"))["compile_site"]
         compile_site(Path(config.site_dir))
+        from doc_tables import render_tables
+        render_tables(Path(config.site_dir))
     finally:
         sys.path.pop(0)
     temp.cleanup()

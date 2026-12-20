@@ -7,9 +7,8 @@ with open("power.json", encoding="utf-8") as f:
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
         LinksParams=pe.ComponentsParams(*(
-            pe.LinksParams(
-                **row
-            ) for row in marks["links1"]
+            pe.LinksParams(source=row["source"], target=row["target"], value=row["value"])
+            for row in marks["links1"]
         )),
         bottom=38,
         data=marks["series1"],

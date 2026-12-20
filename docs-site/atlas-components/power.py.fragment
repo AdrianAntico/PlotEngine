@@ -7,9 +7,8 @@
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
         LinksParams=pe.ComponentsParams(*(
-            pe.LinksParams(
-                **row
-            ) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
+            pe.LinksParams(source=row[<span class="hljs-string">"source"</span>], target=row[<span class="hljs-string">"target"</span>], value=row[<span class="hljs-string">"value"</span>])
+            <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> marks[<span class="hljs-string">"links1"</span>]
         )),
         bottom=<span class="hljs-number">38</span>,
         data=marks[<span class="hljs-string">"series1"</span>],

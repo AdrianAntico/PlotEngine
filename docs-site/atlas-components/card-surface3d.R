@@ -15,13 +15,29 @@ chart <- Surface3D(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#b5cbe8",
+            font="bold 17px Arial",
+            text="6 am \u2192 9 pm",
+            verticalAlign="top"),
+        type="text",
+        x=25,
+        y=292,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="right",
+            fill="#b5cbe8",
+            font="bold 17px Arial",
+            text="Jan \u2192 Dec in depth",
+            verticalAlign="top"),
+        type="text",
+        x=455,
+        y=292,
+        z=100)),
     Grid3DParams=Grid3DParams(
         bottom=0,
         boxDepth=100,

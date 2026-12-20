@@ -17,12 +17,41 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#54f4cf',
+            font='bold 17px Arial',
+            text='Transit   4,796',
+            verticalAlign='top'),
+        type='text',
+        x=250,
+        y=122,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#51baff',
+            font='bold 17px Arial',
+            text='Radial velocity   1,168',
+            verticalAlign='top'),
+        type='text',
+        x=250,
+        y=172,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#ac87ff', font='bold 17px Arial', text='Other   99', verticalAlign='top'),
+        type='text',
+        x=250,
+        y=222,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='center', fill='#f2f8ff', font='bold 30px Arial', text='79%', verticalAlign='top'),
+        type='text',
+        x=130,
+        y=174,
+        z=100)),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

@@ -7,9 +7,8 @@ with open("card-sankey.json", encoding="utf-8") as f:
 chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
         LinksParams=pe.ComponentsParams(*(
-            pe.LinksParams(
-                **row
-            ) for row in marks["links1"]
+            pe.LinksParams(source=row["source"], target=row["target"], value=row["value"])
+            for row in marks["links1"]
         )),
         bottom=26,
         data=marks["series1"],
@@ -27,12 +26,40 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#ff5374',
+            font='bold 16px Arial',
+            text='Fossil 57.4%',
+            verticalAlign='top'),
+        type='text',
+        x=355,
+        y=143,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#54f4cf',
+            font='bold 16px Arial',
+            text='Renew. 33.8%',
+            verticalAlign='top'),
+        type='text',
+        x=355,
+        y=241,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#ffc75a',
+            font='bold 16px Arial',
+            text='Nuclear 8.8%',
+            verticalAlign='top'),
+        type='text',
+        x=355,
+        y=283,
+        z=100)),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

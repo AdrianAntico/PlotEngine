@@ -22,12 +22,24 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#ac87ff',
+            font='bold 16px Arial',
+            text='East Asia & Pacific',
+            verticalAlign='top'),
+        type='text',
+        x=24,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='right', fill='#4e5eda', font='bold 16px Arial', text='South Asia', verticalAlign='top'),
+        type='text',
+        x=450,
+        y=292,
+        z=100)),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,

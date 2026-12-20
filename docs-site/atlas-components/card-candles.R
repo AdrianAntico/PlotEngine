@@ -11,13 +11,30 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="left", fill="#b5cbe8", font="bold 17px Arial", text="2010", verticalAlign="top"),
+        type="text",
+        x=25,
+        y=292,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="right", fill="#b5cbe8", font="bold 17px Arial", text="2025", verticalAlign="top"),
+        type="text",
+        x=455,
+        y=292,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="center",
+            fill="#54f4cf",
+            font="bold 17px Arial",
+            text="2022   1.79% \u2192 3.88%",
+            verticalAlign="top"),
+        type="text",
+        x=240,
+        y=292,
+        z=100)),
     GridParams=GridParams(containLabel=FALSE, height=179, left=24, right=24, top=98),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(

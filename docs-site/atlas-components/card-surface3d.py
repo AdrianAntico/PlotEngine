@@ -19,12 +19,24 @@ chart = pe.Surface3D(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='6 am → 9 pm', verticalAlign='top'),
+        type='text',
+        x=25,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='right',
+            fill='#b5cbe8',
+            font='bold 17px Arial',
+            text='Jan → Dec in depth',
+            verticalAlign='top'),
+        type='text',
+        x=455,
+        y=292,
+        z=100)),
     Grid3DParams=pe.Grid3DParams(
         bottom=0,
         boxDepth=100,

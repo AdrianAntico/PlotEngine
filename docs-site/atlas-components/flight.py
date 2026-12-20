@@ -13,9 +13,18 @@ chart = pe.NativeChart(
     backgroundColor='#071127',
     GraphicParams=pe.ComponentsParams(*(
         pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
+            silent=True,
+            StyleParams=pe.StyleParams(
+                align=row["style"]["align"],
+                fill=row["style"]["fill"],
+                font=row["style"]["font"],
+                text=row["style"]["text"],
+                verticalAlign='top'),
+            type='text',
+            x=row["x"],
+            y=row["y"],
+            z=100)
+        for row in marks["graphic"]
     )),
     GridParams=pe.GridParams(containLabel=False, height=512, left=0, top=0, width=1040),
     LegendParams=pe.LegendParams(show=False),

@@ -4,11 +4,11 @@ marks <- jsonlite::read_json("card-network.json", simplifyVector = FALSE)
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
         LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
-            if (!is.null(row$lineStyle)) {
-                row$LineStyleParams <- do.call(LineStyleParams, row$lineStyle)
-                row$lineStyle <- NULL
-            }
-            do.call(LinksParams, row)
+            LinksParams(
+                LineStyleParams=LineStyleParams(color=row$lineStyle$color, curveness=0.12, opacity=0.85, width=row$lineStyle$width),
+                source=row$source,
+                target=row$target,
+                value=row$value)
         })),
         bottom=52,
         data=marks$series1,
@@ -22,13 +22,18 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#bed1e8",
+            font="bold 16px Arial",
+            text="2013   /   6\u201310 am and 5\u20139 pm windows",
+            verticalAlign="top"),
+        type="text",
+        x=22,
+        y=296,
+        z=100)),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

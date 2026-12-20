@@ -14,12 +14,30 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='left', fill='#b5cbe8', font='bold 17px Arial', text='2010', verticalAlign='top'),
+        type='text',
+        x=25,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(align='right', fill='#b5cbe8', font='bold 17px Arial', text='2025', verticalAlign='top'),
+        type='text',
+        x=455,
+        y=292,
+        z=100), pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='center',
+            fill='#54f4cf',
+            font='bold 17px Arial',
+            text='2022   1.79% → 3.88%',
+            verticalAlign='top'),
+        type='text',
+        x=240,
+        y=292,
+        z=100)),
     GridParams=pe.GridParams(containLabel=False, height=179, left=24, right=24, top=98),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(

@@ -4,7 +4,7 @@ marks <- jsonlite::read_json("card-sankey.json", simplifyVector = FALSE)
 chart <- NativeChart(
     SeriesParams=ComponentsParams(SeriesParams(
         LinksParams=do.call(ComponentsParams, lapply(marks$links1, function(row) {
-            do.call(LinksParams, row)
+            LinksParams(source=row$source, target=row$target, value=row$value)
         })),
         bottom=26,
         data=marks$series1,
@@ -22,13 +22,40 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#ff5374",
+            font="bold 16px Arial",
+            text="Fossil 57.4%",
+            verticalAlign="top"),
+        type="text",
+        x=355,
+        y=143,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#54f4cf",
+            font="bold 16px Arial",
+            text="Renew. 33.8%",
+            verticalAlign="top"),
+        type="text",
+        x=355,
+        y=241,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#ffc75a",
+            font="bold 16px Arial",
+            text="Nuclear 8.8%",
+            verticalAlign="top"),
+        type="text",
+        x=355,
+        y=283,
+        z=100)),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

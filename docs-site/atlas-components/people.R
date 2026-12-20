@@ -3,11 +3,12 @@ marks <- jsonlite::read_json("people.json", simplifyVector = FALSE)
 
 chart <- NativeChart(
     SeriesParams=do.call(ComponentsParams, lapply(marks$series, function(row) {
-        if (!is.null(row$itemStyle)) {
-            row$ItemStyleParams <- do.call(ItemStyleParams, row$itemStyle)
-            row$itemStyle <- NULL
-        }
-        do.call(SeriesParams, row)
+        SeriesParams(
+            data=row$data,
+            ItemStyleParams=ItemStyleParams(color=row$itemStyle$color),
+            symbol="rect",
+            symbolSize=row$symbolSize,
+            type="scatter")
     })),
     width=1040,
     height=536,
@@ -15,11 +16,18 @@ chart <- NativeChart(
     animation=FALSE,
     backgroundColor="#071127",
     GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
+        GraphicParams(
+            silent=TRUE,
+            StyleParams=StyleParams(
+                align=row$style$align,
+                fill=row$style$fill,
+                font=row$style$font,
+                text=row$style$text,
+                verticalAlign="top"),
+            type="text",
+            x=row$x,
+            y=row$y,
+            z=100)
     })),
     GridParams=GridParams(containLabel=FALSE, height=536, left=0, top=0, width=1040),
     LegendParams=LegendParams(show=FALSE),

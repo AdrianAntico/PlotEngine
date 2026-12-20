@@ -14,13 +14,41 @@ chart <- NativeChart(
     theme="nocturne",
     animation=FALSE,
     backgroundColor="#071127",
-    GraphicParams=do.call(ComponentsParams, lapply(marks$graphic, function(row) {
-        if (!is.null(row$style)) {
-            row$StyleParams <- do.call(StyleParams, row$style)
-            row$style <- NULL
-        }
-        do.call(GraphicParams, row)
-    })),
+    GraphicParams=ComponentsParams(GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#54f4cf",
+            font="bold 17px Arial",
+            text="Transit   4,796",
+            verticalAlign="top"),
+        type="text",
+        x=250,
+        y=122,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(
+            align="left",
+            fill="#51baff",
+            font="bold 17px Arial",
+            text="Radial velocity   1,168",
+            verticalAlign="top"),
+        type="text",
+        x=250,
+        y=172,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="left", fill="#ac87ff", font="bold 17px Arial", text="Other   99", verticalAlign="top"),
+        type="text",
+        x=250,
+        y=222,
+        z=100), GraphicParams(
+        silent=TRUE,
+        StyleParams=StyleParams(align="center", fill="#f2f8ff", font="bold 30px Arial", text="79%", verticalAlign="top"),
+        type="text",
+        x=130,
+        y=174,
+        z=100)),
     LegendParams=LegendParams(show=FALSE),
     TitleParams=TitleParams(
         itemGap=8,

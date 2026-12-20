@@ -72,6 +72,8 @@ def check_public_settings(errors):
         if re.search(r"DisplayBreakpointParams\(\s*\d", source):
             errors.append(f"{path}: name max_width and layout")
         if path.parent.name == "atlas-components":
+            if re.search(r"do\.call\((?!ComponentsParams)\w+Params,|\*\*row\b|row\$\w+ <-", source):
+                errors.append(f"{path}: use direct typed constructors for Atlas marks")
             fragment = Path(str(path) + ".fragment")
             parsed = Code()
             parsed.feed(fragment.read_text("utf8"))

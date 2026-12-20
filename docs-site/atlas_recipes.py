@@ -76,37 +76,42 @@ def author(key, plot, r, *, inline_series=False):
         pass
 
     def components(name, key, rows, depth):
-        # Keep typed constructors visible even for large, data-driven groups.
+        # Generate explicit typed arguments from each mark schema.
+        groups = {}
+        for row in rows:
+            groups.setdefault(row.get("type"), []).append(row)
+
+        def typed(group, prefix):
+            sample = group[0]
+            if any(set(item) != set(sample) for item in group):
+                raise ValueError(f"Inconsistent fields in {key}")
+            result = {}
+            for field, value in sample.items():
+                values = [item[field] for item in group]
+                access = prefix + ("$" + field if r else f'["{field}"]')
+                if isinstance(value, dict):
+                    result[field] = typed(values, access)
+                elif isinstance(value, (bool, str, int, float)) and all(v == value for v in values):
+                    result[field] = value
+                else:
+                    result[field] = Raw(access)
+            return result
+
+        branches = []
+        for kind, group in groups.items():
+            call = emit(name, typed(group, "row"), depth + 1)
+            branches.append((json.dumps(kind), call))
         pad = "    " * depth
-        nested = sorted({k for row in rows for k, v in row.items() if isinstance(v, dict)})
-        lines = []
         if r:
-            lines.append(f"do.call(ComponentsParams, lapply(marks${key}, function(row) {{")
-            for k in nested:
-                param = k[0].upper() + k[1:] + "Params"
-                lines.extend(
-                    [
-                        f"    if (!is.null(row${k})) {{",
-                        f"        row${param} <- do.call({param}, row${k})",
-                        f"        row${k} <- NULL",
-                        "    }",
-                    ]
-                )
-            lines.extend([f"    do.call({name}, row)", "}))"])
+            lines = ["do.call(ComponentsParams, lapply(marks$" + key + ", function(row) {"]
+            for kind, call in branches[:-1]:
+                lines.append(f"    if (row$type == {kind}) return({call})")
+            lines.extend(["    " + branches[-1][1], "}))"])
         else:
-            lines.extend(["pe.ComponentsParams(*(", f"    pe.{name}("])
-            if nested:
-                lines.append(
-                    f"        **{{key: value for key, value in row.items() if key not in {tuple(nested)!r}}},"
-                )
-                for k in nested:
-                    param = k[0].upper() + k[1:] + "Params"
-                    lines.append(
-                        f'        **({{"{param}": pe.{param}(**row["{k}"])}} if "{k}" in row else {{}}),'
-                    )
-            else:
-                lines.append("        **row")
-            lines.extend([f'    ) for row in marks["{key}"]', "))"])
+            lines = ["pe.ComponentsParams(*("]
+            for kind, call in branches[:-1]:
+                lines.append(f'    {call} if row["type"] == {kind} else')
+            lines.extend(["    " + branches[-1][1], f'    for row in marks["{key}"]', "))"])
         return Raw(("\n" + pad).join(lines))
 
     inputs = {}
@@ -129,7 +134,7 @@ def author(key, plot, r, *, inline_series=False):
             many = isinstance(v, list)
             items = v if many else [v]
             # Group repeated mark shapes and keep the data in a separate file.
-            if k == "graphic" or (len(items) > 5 and not (inline_series and k == "series")):
+            if len(items) > 5 and not (inline_series and k == "series"):
                 inputs[k] = items
                 name = k[0].upper() + k[1:] + "Params"
                 args[name] = components(name, k, items, 1)

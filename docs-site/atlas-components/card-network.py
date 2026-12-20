@@ -8,9 +8,15 @@ chart = pe.NativeChart(
     SeriesParams=pe.ComponentsParams(pe.SeriesParams(
         LinksParams=pe.ComponentsParams(*(
             pe.LinksParams(
-                **{key: value for key, value in row.items() if key not in ('lineStyle',)},
-                **({"LineStyleParams": pe.LineStyleParams(**row["lineStyle"])} if "lineStyle" in row else {}),
-            ) for row in marks["links1"]
+                LineStyleParams=pe.LineStyleParams(
+                    color=row["lineStyle"]["color"],
+                    curveness=0.12,
+                    opacity=0.85,
+                    width=row["lineStyle"]["width"]),
+                source=row["source"],
+                target=row["target"],
+                value=row["value"])
+            for row in marks["links1"]
         )),
         bottom=52,
         data=marks["series1"],
@@ -24,12 +30,18 @@ chart = pe.NativeChart(
     theme='nocturne',
     animation=False,
     backgroundColor='#071127',
-    GraphicParams=pe.ComponentsParams(*(
-        pe.GraphicParams(
-            **{key: value for key, value in row.items() if key not in ('style',)},
-            **({"StyleParams": pe.StyleParams(**row["style"])} if "style" in row else {}),
-        ) for row in marks["graphic"]
-    )),
+    GraphicParams=pe.ComponentsParams(pe.GraphicParams(
+        silent=True,
+        StyleParams=pe.StyleParams(
+            align='left',
+            fill='#bed1e8',
+            font='bold 16px Arial',
+            text='2013   /   6–10 am and 5–9 pm windows',
+            verticalAlign='top'),
+        type='text',
+        x=22,
+        y=296,
+        z=100)),
     LegendParams=pe.LegendParams(show=False),
     TitleParams=pe.TitleParams(
         itemGap=8,
